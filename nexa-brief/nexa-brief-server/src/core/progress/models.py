@@ -20,6 +20,7 @@ class JobProgress(BaseModel):
     step_count: int = 0
     percent: float = 0.0           # whole job, 0-100
     step_percent: float | None = None  # current step, when the step reports it (renders)
+    progress_source: str | None = None  # e.g. VPS worker; lets the UI show signal freshness
     queue_position: int | None = None  # 1-based, only while queued
     eta_seconds: int | None = None
     started_at: float | None = None

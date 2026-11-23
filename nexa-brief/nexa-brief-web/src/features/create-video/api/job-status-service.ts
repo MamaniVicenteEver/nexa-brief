@@ -32,6 +32,8 @@ export interface JobProgressDto {
   step_count: number;
   percent: number;
   step_percent: number | null;
+  progress_source?: "vps" | null;
+  updated_at: number;
   queue_position: number | null;
   eta_seconds: number | null;
 }
@@ -62,6 +64,8 @@ export function mapJobProgress(dto: JobProgressDto): JobProgress {
     stepCount: dto.step_count,
     percent: dto.percent,
     stepPercent: dto.step_percent,
+    progressSource: dto.progress_source ?? null,
+    updatedAt: dto.updated_at,
     queuePosition: dto.queue_position,
     etaSeconds: dto.eta_seconds,
   };

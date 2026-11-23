@@ -785,13 +785,13 @@ class HyperframesAdapter(RecorderPort):
             profile = profiles.get(settings.hyperframes_quality)
             package_path = site_dir.parent / f"_hyperframes_package_{uuid4().hex}.zip"
             done, total = progress_span
-            last_status: tuple[str | None, str | None] | None = None
+            last_status: tuple[str | None, str | None, str | None] | None = None
 
             def on_status(status: dict) -> None:
                 nonlocal last_status
-                current = (status.get("state"), status.get("phase"))
+                current = (status.get("state"), status.get("phase"), status.get("progress"))
                 if current != last_status:
-                    logger.info("hyperframes_vps_status", state=current[0], phase=current[1], pass_number=done + 1, total_passes=total)
+                    logger.info("hyperframes_vps_status", state=current[0], phase=current[1], progress=current[2], pass_number=done + 1, total_passes=total)
                     last_status = current
 
             try:

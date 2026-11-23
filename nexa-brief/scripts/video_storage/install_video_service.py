@@ -12,7 +12,7 @@ value = {
     "profile": str(profile),
     "templates": str(project / "nexa-brief-server/src/templates"),
     "mount": str(home / ".local/mnt/nexa-backups"),
-    "uuid": "6E2621FB2621C4C5",
+    "uuid": "ec0e26ba-1a89-474d-b7af-a68e756e2614",
     "interval_seconds": 15,
 }
 if config.exists():

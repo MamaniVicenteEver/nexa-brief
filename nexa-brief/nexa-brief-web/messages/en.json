@@ -1784,10 +1784,14 @@
     },
     "renderTargetSection": {
       "title": "Render engine",
+      "targetServerDefault": "Server default",
       "targetLocal": "Local",
       "targetAws": "Cloud (AWS)",
+      "targetVps": "Private VPS",
+      "hintServerDefault": "Uses the destination configured on the server for this engine.",
       "hintLocal": "Renders on the local server.",
-      "hintAws": "Renders on AWS Lambda — incurs real cost on the AWS account."
+      "hintAws": "Renders on AWS Lambda — incurs real cost on the AWS account.",
+      "hintVps": "Renders on Nexa’s private VPS (requires HyperFrames)."
     },
     "resourceFields": {
       "backgroundLabel": "Background (image or video)",
@@ -1809,8 +1813,10 @@
       "rowDuracion": "Duration",
       "rowEngine": "Recording engine",
       "rowRenderTarget": "Render engine",
+      "renderTargetServerDefault": "Server default",
       "renderTargetAws": "Cloud (AWS)",
       "renderTargetLocal": "Local",
+      "renderTargetVps": "Private VPS",
       "rowPublish": "Publish to",
       "publishAccountsCount": "{count, plural, one {# account} other {# accounts}}",
       "publishManual": "Manual"
@@ -1823,10 +1829,14 @@
       "queuePosition": "Queued · #{position}",
       "queuedHint": "Starts when a running video finishes.",
       "working": "Processing",
+      "started": "Started",
       "ready": "Ready",
       "failed": "Failed",
       "stepOf": "step {index} of {count}",
       "waitingRecorder": "Waiting for a recording slot",
+      "vpsStarted": "VPS started; waiting for the first milestone",
+      "vpsSignal": "Last VPS signal: {age} ago",
+      "vpsNoSignal": "No VPS signal for {age}; waiting for confirmation",
       "calculating": "Estimating time left…",
       "eta": {
         "seconds": "≈ {value} s left",

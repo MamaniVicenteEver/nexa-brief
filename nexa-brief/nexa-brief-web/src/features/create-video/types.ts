@@ -92,6 +92,10 @@ export interface JobProgress {
   percent: number;
   /** Paso actual, cuando el paso lo reporta (renders). */
   stepPercent: number | null;
+  /** Proveedor que emite estados por eventos; se muestra con señal reciente. */
+  progressSource: "vps" | null;
+  /** Epoch seconds of the most recent progress event or worker heartbeat. */
+  updatedAt: number;
   queuePosition: number | null;
   etaSeconds: number | null;
 }

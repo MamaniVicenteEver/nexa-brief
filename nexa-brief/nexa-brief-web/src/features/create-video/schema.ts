@@ -40,8 +40,10 @@ export const createVideoSchema = z
     // Solo relevante si el motor efectivo (recorderEngineOverride o el
     // default del niche) es "remotion" u "hyperframes" (ver Niche.supportedEngines
     // en types.ts) — el backend rechaza este campo en cualquier otro caso.
-    // undefined = usa el default global del servidor (hoy "local").
-    renderTarget: z.enum(["local", "aws"]).optional(),
+    // undefined = usa el destino configurado para el motor en el servidor.
+    // VPS solo está soportado por HyperFrames; el componente oculta la opción
+    // para otros motores y limpia un valor restaurado si el motor cambia.
+    renderTarget: z.enum(["local", "aws", "vps"]).optional(),
     // Override del motor de grabación (ver RecorderEngineSection.tsx) — solo
     // se manda cuando el usuario elige explícitamente una opción distinta al
     // default del niche, filtrada por Niche.supportedEngines. undefined =

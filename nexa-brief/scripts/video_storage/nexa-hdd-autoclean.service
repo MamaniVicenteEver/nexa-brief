@@ -1,0 +1,13 @@
+[Unit]
+Description=Nexa: limpia el bit sucio del disco de respaldos solo si el chequeo NTFS es limpio
+# Espera a que el dispositivo exista y se ejecuta antes del montaje de fstab.
+After=dev-disk-by\x2duuid-6E2621FB2621C4C5.device
+Before=home-alfred-.local-mnt-nexa\x2dbackups.mount
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/nexa-hdd-autoclean.sh
+TimeoutStartSec=900
+
+[Install]
+WantedBy=local-fs.target

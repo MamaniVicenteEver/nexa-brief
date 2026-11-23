@@ -46,6 +46,11 @@ export function SummaryCard({
   } = values;
   const repeatCount = values.repeatCount || 1;
   const publishingAccounts = values.publishingAccounts ?? [];
+  const effectiveEngine =
+    recorderEngineOverride ?? niches?.find((niche) => niche.id === categoryName)?.recorderEngine;
+  const supportsRenderTarget = effectiveEngine === "remotion" || effectiveEngine === "hyperframes";
+  const effectiveRenderTarget =
+    renderTarget === "vps" && effectiveEngine !== "hyperframes" ? undefined : renderTarget;
 
   const nicho = niches?.find((n) => n.id === categoryName)?.displayName ?? categoryName;
   // Con plantilla: lo elegido en cada lugar (o automático / IA).
@@ -92,11 +97,18 @@ export function SummaryCard({
           },
         ]
       : []),
-    ...(renderTarget
+    ...(supportsRenderTarget
       ? [
           {
             label: t("rowRenderTarget"),
-            value: renderTarget === "aws" ? t("renderTargetAws") : t("renderTargetLocal"),
+            value:
+              effectiveRenderTarget === "aws"
+                ? t("renderTargetAws")
+                : effectiveRenderTarget === "vps"
+                  ? t("renderTargetVps")
+                  : effectiveRenderTarget === "local"
+                    ? t("renderTargetLocal")
+                    : t("renderTargetServerDefault"),
           },
         ]
       : []),

@@ -27,7 +27,7 @@ def main():
     config_path = config_dir / "full-backup.json"
     config = {
         "home": str(home), "mount": str(home / ".local/mnt/nexa-backups"),
-        "uuid": "6E2621FB2621C4C5", "repository": "nexa-brief/full-profile-backups",
+        "uuid": "ec0e26ba-1a89-474d-b7af-a68e756e2614", "repository": "nexa-brief/full-profile-backups",
         "restic": str(home / ".local/bin/restic"), "password_file": str(key),
         "host": "alfred-server", "state_dir": str(home / ".local/state/nexa-brief/full-backup"),
         "sources": [str(project.parent), str(home / ".local/share/nexa-brief/profiles"), str(config_dir)],

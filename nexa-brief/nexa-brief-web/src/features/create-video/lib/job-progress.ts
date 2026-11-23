@@ -11,6 +11,8 @@ export interface JobProgressView {
   stepIndex: number;
   stepCount: number;
   stepPercent: number | null;
+  progressSource: "vps" | null;
+  updatedAt: number | null;
   queuePosition: number | null;
   etaSeconds: number | null;
 }
@@ -28,11 +30,16 @@ export function deriveJobProgress(
     stepIndex: progress?.stepIndex ?? 0,
     stepCount: progress?.stepCount ?? 0,
     stepPercent: null,
+    progressSource: null,
+    updatedAt: null,
     queuePosition: null,
     etaSeconds: null,
   };
 
-  if (stage === "failed") return { ...base, status: "failed", percent: progress?.percent ?? null };
+  const activeStepPercent = progress?.progressSource === "vps" ? progress.stepPercent : null;
+  const displayPercent = activeStepPercent ?? progress?.percent ?? null;
+
+  if (stage === "failed") return { ...base, status: "failed", percent: displayPercent };
   if (detail?.isSuccess || (isTerminalStage(stage) && !PUBLISHING_STAGES.includes(stage))) {
     return { ...base, status: "done", percent: 100 };
   }
@@ -42,11 +49,13 @@ export function deriveJobProgress(
   }
   return {
     status: progress.status,
-    percent: progress.status === "queued" ? 0 : progress.percent,
+    percent: progress.status === "queued" ? 0 : displayPercent,
     step: progress.step,
     stepIndex: progress.stepIndex,
     stepCount: progress.stepCount,
     stepPercent: progress.stepPercent,
+    progressSource: progress.progressSource,
+    updatedAt: progress.updatedAt,
     queuePosition: progress.queuePosition,
     etaSeconds: progress.etaSeconds,
   };

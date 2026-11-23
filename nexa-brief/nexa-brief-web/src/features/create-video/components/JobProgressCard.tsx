@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { ProgressBar, type ProgressTone } from "@/shared/components/ui/progress-bar";
@@ -40,6 +41,8 @@ function StatusPill({ view }: { view: JobProgressView }) {
         ? t("ready")
         : view.status === "failed"
           ? t("failed")
+          : view.progressSource === "vps" && view.percent === 0
+            ? t("started")
           : view.percent === null
             ? t("working")
             : `${Math.floor(view.percent)}%`;
@@ -61,6 +64,13 @@ function StatusPill({ view }: { view: JobProgressView }) {
 
 function StatusLine({ view }: { view: JobProgressView }) {
   const t = useTranslations("createVideo");
+  const [now, setNow] = useState(Date.now());
+
+  useEffect(() => {
+    if (view.progressSource !== "vps") return;
+    const timer = window.setInterval(() => setNow(Date.now()), 15_000);
+    return () => window.clearInterval(timer);
+  }, [view.progressSource]);
 
   if (view.status === "queued") {
     return <p className="text-[12px] text-nb-mute">{t("jobProgress.queuedHint")}</p>;
@@ -70,11 +80,30 @@ function StatusLine({ view }: { view: JobProgressView }) {
   const waitingForRecorder = view.step === "video_recorder" && view.stepPercent === 0;
   const stepLabel = view.step ? t(`steps.${view.step}`) : t("jobProgress.working");
   const eta = view.etaSeconds !== null ? formatEta(view.etaSeconds) : null;
+  const signalAge =
+    view.progressSource === "vps" && view.updatedAt !== null
+      ? Math.max(0, Math.floor((now - view.updatedAt * 1000) / 1000))
+      : null;
+  const formatSignalAge = (seconds: number) => {
+    if (seconds < 60) return `${seconds} s`;
+    if (seconds < 3600) return `${Math.floor(seconds / 60)} min`;
+    return `${Math.floor(seconds / 3600)} h ${Math.floor((seconds % 3600) / 60)} min`;
+  };
+  const vpsSignal =
+    signalAge === null
+      ? null
+      : signalAge > 120
+        ? t("jobProgress.vpsNoSignal", { age: formatSignalAge(signalAge) })
+        : t("jobProgress.vpsSignal", { age: formatSignalAge(signalAge) });
 
   return (
     <div className="flex flex-col gap-0.5 text-[12px]">
       <p className="font-semibold text-nb-ink-soft">
-        {waitingForRecorder ? t("jobProgress.waitingRecorder") : stepLabel}
+        {view.progressSource === "vps" && view.stepPercent === 0
+          ? t("jobProgress.vpsStarted")
+          : waitingForRecorder
+            ? t("jobProgress.waitingRecorder")
+            : stepLabel}
         {view.stepCount > 0 && (
           <span className="font-normal text-nb-mute">
             {" · "}
@@ -83,7 +112,7 @@ function StatusLine({ view }: { view: JobProgressView }) {
         )}
       </p>
       <p className="text-nb-mute">
-        {eta ? t(`jobProgress.eta.${eta.unit}`, eta) : t("jobProgress.calculating")}
+        {vpsSignal ?? (eta ? t(`jobProgress.eta.${eta.unit}`, eta) : t("jobProgress.calculating"))}
       </p>
     </div>
   );

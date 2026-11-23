@@ -59,6 +59,8 @@ class ProgressTracker:
         self._queue_position: int | None = None
         self._started_at: float | None = None
         self._ticker: asyncio.Task | None = None
+        self._event_driven = False
+        self._progress_source: str | None = None
 
     # ── lifecycle ───────────────────────────────────────────────────────────
 
@@ -86,16 +88,25 @@ class ProgressTracker:
         self._current = next((i for i, s in enumerate(self._steps) if s.name == name), self._current + 1)
         self._step_started = time.monotonic()
         self._reported_fraction = None
+        self._event_driven = False
+        self._progress_source = None
         if self._status != "running":
             self._status, self._queue_position = "running", None
             self._started_at = time.time()
+        if self._ticker is None or self._ticker.done():
             self._ticker = asyncio.create_task(self._tick())
         await self.publish()
 
-    def report_fraction(self, fraction: float) -> None:
+    def report_fraction(self, fraction: float, *, event_driven: bool = False, source: str | None = None) -> None:
         """Monotonic within a step: a multi-pass step (e.g. several recordings) never goes backwards."""
         fraction = min(max(fraction, 0.0), 1.0)
         self._reported_fraction = max(fraction, self._reported_fraction or 0.0)
+        if event_driven:
+            self._event_driven = True
+            self._progress_source = source
+            if self._ticker is not None and not self._ticker.done():
+                self._ticker.cancel()
+                self._ticker = None
 
     async def finish(self, success: bool) -> None:
         if success:
@@ -125,6 +136,7 @@ class ProgressTracker:
             step_count=len(self._steps),
             queue_position=self._queue_position,
             started_at=self._started_at,
+            progress_source=self._progress_source,
         )
         if self._status == "done":
             return base.model_copy(update={"percent": 100.0, "eta_seconds": 0, "step_index": len(self._steps)})
@@ -160,7 +172,7 @@ class ProgressTracker:
 
     async def _tick(self) -> None:
         with contextlib.suppress(asyncio.CancelledError):
-            while True:
+            while not self._event_driven:
                 await asyncio.sleep(TICK_SECONDS)
                 await self.publish()
 
@@ -199,8 +211,19 @@ def bind_tracker(tracker: ProgressTracker) -> Iterator[None]:
         _current_tracker.reset(token)
 
 
-def report_step_progress(fraction: float) -> None:
-    """Called by long-running steps (renders) with 0.0-1.0; no-op outside a tracked job."""
+def report_step_progress(
+    fraction: float,
+    *,
+    event_driven: bool = False,
+    publish: bool = False,
+    source: str | None = None,
+) -> None:
+    """Report step progress; event-driven sources can publish only on real updates."""
     tracker = _current_tracker.get()
     if tracker is not None:
-        tracker.report_fraction(fraction)
+        tracker.report_fraction(fraction, event_driven=event_driven, source=source)
+        if publish:
+            try:
+                asyncio.get_running_loop().create_task(tracker.publish())
+            except RuntimeError:
+                pass

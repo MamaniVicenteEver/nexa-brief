@@ -1,8 +1,9 @@
 """Authenticated asynchronous transport for the private media worker.
 
 Uploads are never retried after an ambiguous connection failure: the server
-may already have accepted them. Status requests are safe to retry. Outputs
-are acknowledged only after they have been completely received locally.
+may already have accepted them. Job status is followed over the worker's SSE
+event stream and reconnects receive a fresh snapshot. Outputs are acknowledged
+only after they have been completely received locally.
 """
 from __future__ import annotations
 
@@ -88,16 +89,10 @@ class PrivateMediaClient:
         )
 
     async def transcribe(self, audio_path: Path, *, model: str, language: str | None) -> dict[str, Any]:
-        def progress(status: dict[str, Any]) -> None:
-            try:
-                if status.get("phase") == "transcribing":
-                    report_step_progress(min(0.99, max(0.0, float(status.get("progress") or 0) / 100)))
-            except (ValueError, TypeError):
-                pass
-
         async with self._http() as client:
+            report_step_progress(0.0, event_driven=True, publish=True, source="vps")
             job_id = await self._submit(client, "/v1/transcriptions", "file", audio_path, {"model": model, "language": language or ""})
-            await self._wait_or_cancel(client, job_id, settings.nexa_private_media_timeout_seconds, progress)
+            await self._wait_or_cancel(client, job_id, settings.nexa_private_media_timeout_seconds, None)
             data = await self._download(client, job_id)
             try:
                 result = json.loads(data)
@@ -106,10 +101,12 @@ class PrivateMediaClient:
             if not isinstance(result, dict):
                 raise PrivateMediaError("La transcripción recibida tiene un formato inválido.")
             await self._ack(client, job_id)
+            report_step_progress(1.0, event_driven=True, publish=True, source="vps")
             return result
 
     async def render(self, package_path: Path, dest_path: Path, *, quality: str, resolution: str | None, timeout: float, on_status: StatusCallback | None = None) -> None:
         async with self._http() as client:
+            report_step_progress(0.0, event_driven=True, publish=True, source="vps")
             job_id = await self._submit(client, "/v1/renders", "package", package_path, {"quality": quality, "resolution": resolution or ""})
             await self._wait_or_cancel(client, job_id, timeout, on_status)
             temp = dest_path.parent / f".{dest_path.name}.{uuid4().hex}.part"
@@ -119,6 +116,7 @@ class PrivateMediaClient:
                     raise PrivateMediaError("El video descargado está vacío.")
                 os.replace(temp, dest_path)
                 await self._ack(client, job_id)
+                report_step_progress(1.0, event_driven=True, publish=True, source="vps")
             finally:
                 temp.unlink(missing_ok=True)
 
@@ -172,37 +170,74 @@ class PrivateMediaClient:
         failures = 0
         while time.monotonic() < deadline:
             try:
-                response = await client.get(f"/v1/jobs/{job_id}")
+                remaining = max(0.1, deadline - time.monotonic())
+                stream_timeout = httpx.Timeout(connect=min(10, remaining), read=min(30, remaining), write=120, pool=10)
+                async with client.stream("GET", f"/v1/jobs/{job_id}/events", timeout=stream_timeout) as response:
+                    if response.status_code != 200:
+                        raise _http_error(response.status_code)
+                    data_lines: list[str] = []
+                    async for line in response.aiter_lines():
+                        if time.monotonic() >= deadline:
+                            raise PrivateMediaError("La tarea del VPS excedió el tiempo de espera configurado.")
+                        if line.startswith("data:"):
+                            data_lines.append(line[5:].lstrip())
+                            continue
+                        if line or not data_lines:
+                            continue
+                        try:
+                            status = json.loads("\n".join(data_lines))
+                            state, phase = status["state"], status.get("phase")
+                        except (ValueError, KeyError, TypeError) as exc:
+                            raise PrivateMediaError("El VPS devolvió un estado de tarea inválido.") from exc
+                        data_lines.clear()
+                        failures = 0
+                        if phase != last_phase:
+                            logger.info("private_media_job_state", job_id=job_id, state=state, phase=phase)
+                            last_phase = phase
+                        self._report_remote_progress(status)
+                        if on_status:
+                            on_status(status)
+                        if state == "succeeded":
+                            return
+                        if state == "failed":
+                            await self._ack(client, job_id)
+                            raise _RemoteJobFailed("La tarea falló en el VPS. Consulta el registro de Nexa con el identificador de tarea.")
+                        if state in {"cancelled", "cancel_requested"}:
+                            raise PrivateMediaError("La tarea del VPS fue cancelada.")
+                        if state not in {"queued", "running"}:
+                            raise PrivateMediaError("El VPS devolvió un estado de tarea desconocido.")
+            except _RemoteJobFailed:
+                raise
+            except PrivateMediaError:
+                raise
             except httpx.TransportError as exc:
+                if time.monotonic() >= deadline:
+                    raise PrivateMediaError("La tarea del VPS excedió el tiempo de espera configurado.") from exc
                 failures += 1
                 if failures >= 5:
                     raise PrivateMediaError("Se perdió la conexión con el VPS durante el seguimiento.") from exc
                 await asyncio.sleep(min(5, failures))
                 continue
-            failures = 0
-            if response.status_code != 200:
-                raise _http_error(response.status_code)
-            try:
-                status = response.json()
-                state, phase = status["state"], status.get("phase")
-            except (ValueError, KeyError, TypeError) as exc:
-                raise PrivateMediaError("El VPS devolvió un estado de tarea inválido.") from exc
-            if phase != last_phase:
-                logger.info("private_media_job_state", job_id=job_id, state=state, phase=phase)
-                last_phase = phase
-            if on_status:
-                on_status(status)
-            if state == "succeeded":
-                return
-            if state == "failed":
-                await self._ack(client, job_id)
-                raise _RemoteJobFailed("La tarea falló en el VPS. Consulta el registro de Nexa con el identificador de tarea.")
-            if state in {"cancelled", "cancel_requested"}:
-                raise PrivateMediaError("La tarea del VPS fue cancelada.")
-            if state not in {"queued", "running"}:
-                raise PrivateMediaError("El VPS devolvió un estado de tarea desconocido.")
-            await asyncio.sleep(min(2.0, max(0.0, deadline - time.monotonic())))
+            else:
+                failures += 1
+                if failures >= 5:
+                    raise PrivateMediaError("El VPS cerró repetidamente el canal de seguimiento.")
+                await asyncio.sleep(min(5, failures))
         raise PrivateMediaError("La tarea del VPS excedió el tiempo de espera configurado.")
+
+    @staticmethod
+    def _report_remote_progress(status: dict[str, Any]) -> None:
+        if status.get("state") not in {"queued", "running", "succeeded"}:
+            return
+        try:
+            percent = max(0, min(100, int(float(status.get("progress") or 0))))
+        except (ValueError, TypeError):
+            percent = 0
+        if status.get("state") == "succeeded":
+            percent = 80  # Local download and acknowledgement must finish before the step reaches 100%.
+        else:
+            percent = min(80, (percent // 20) * 20)
+        report_step_progress(percent / 100, event_driven=True, publish=True, source="vps")
 
     async def _download(self, client: httpx.AsyncClient, job_id: str, destination: Path | None = None) -> bytes:
         data = bytearray()
