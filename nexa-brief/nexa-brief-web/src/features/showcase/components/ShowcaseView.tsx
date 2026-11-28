@@ -231,8 +231,8 @@ export function ShowcaseView() {
                   }}
                   className="min-w-0 rounded-xl border border-nb-line bg-background px-3 py-2.5 text-left text-nb-ink transition-colors hover:bg-nb-bg-2 aria-pressed:border-nb-ink aria-pressed:bg-nb-ink aria-pressed:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
-                  <span className="block truncate text-xs font-semibold">{item.name}</span>
-                  <span className="mt-1 block truncate text-[11px] opacity-65">
+                  <span className="block truncate text-xs font-semibold max-sm:text-[0.94875rem]">{item.name}</span>
+                  <span className="mt-1 block truncate text-[11px] opacity-65 max-sm:text-[0.831875rem]">
                     {displayDesignId(item)} · {item.category.replace(/^node_?/, "Node ")}
                   </span>
                 </button>
@@ -258,24 +258,24 @@ export function ShowcaseView() {
               className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-nb-line bg-nb-surface p-4 sm:p-5"
             >
               <div className="min-w-0">
-                <h2 className="text-base font-semibold text-nb-ink">
+                <h2 className="text-base font-semibold text-nb-ink max-sm:text-[1.265rem]">
                   {design.name}{" "}
                   <span className="font-normal text-nb-ink-soft">· {design.description}</span>
                 </h2>
-                <p className="mt-1 text-xs text-nb-ink-soft">
+                <p className="mt-1 text-xs text-nb-ink-soft max-sm:text-[0.9075rem]">
                   {design.state === "produccion" ? "Producción" : "Sandbox"} · {displayDesignId(design)} · {design.category.replace(/^node_?/, "Node ")} ·{" "}
-                  {all.length} entradas disponibles
+                  <span className="max-sm:text-[0.94875rem]">{all.length}</span> entradas disponibles
                 </p>
                 {design.category_path && (
-                  <p className="mt-1 text-xs text-nb-ink-soft">
+                  <p className="mt-1 text-xs text-nb-ink-soft max-sm:text-[0.9075rem]">
                     Principal: {promotionCategories.find((node) => node.path === design.category_path)?.displayName ?? design.category_path}
                     {(design.shared_categories ?? []).length > 0 && ` · Compartido: ${(design.shared_categories ?? []).map((path) => promotionCategories.find((node) => node.path === path)?.displayName ?? path).join(", ")}`}
                   </p>
                 )}
                 {design.episodes?.length > 0 && (
-                  <details className="mt-2 text-xs text-nb-ink-soft">
+                  <details className="mt-2 text-xs text-nb-ink-soft max-sm:text-[0.9075rem]">
                     <summary className="cursor-pointer">
-                      {design.episodes.length} videos con este diseño
+                      <span className="max-sm:text-[0.94875rem]">{design.episodes.length}</span> videos con este diseño
                     </summary>
                     <ul className="mt-2 flex flex-wrap gap-2">
                       {design.episodes.map((episode) => {
@@ -419,7 +419,7 @@ export function ShowcaseView() {
                       key={value}
                       type="button"
                       aria-pressed={format === value}
-                      className="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium aria-pressed:bg-nb-ink aria-pressed:text-white"
+                      className="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium max-sm:text-[0.9075rem] aria-pressed:bg-nb-ink aria-pressed:text-white"
                       onClick={() => setFormat(value)}
                     >
                       <Icon aria-hidden className="size-3.5" />
@@ -427,8 +427,8 @@ export function ShowcaseView() {
                     </button>
                   ))}
                 </fieldset>
-                <p role="status" className="text-xs text-nb-ink-soft">
-                  {entries.length} de {all.length} entradas
+                <p role="status" className="text-xs text-nb-ink-soft max-sm:text-[0.9075rem]">
+                  <span className="max-sm:text-[0.94875rem]">{entries.length}</span> de <span className="max-sm:text-[0.94875rem]">{all.length}</span> entradas
                 </p>
               </div>
               {all.length > 0 && (
@@ -450,7 +450,7 @@ export function ShowcaseView() {
                     >
                       <span
                         aria-hidden
-                        className="mr-1 text-[11px] font-medium uppercase text-nb-mute"
+                        className="mr-1 text-[11px] font-medium uppercase text-nb-mute max-sm:text-[0.831875rem]"
                       >
                         Estilo
                       </span>

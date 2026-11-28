@@ -10,6 +10,8 @@ import time
 from pathlib import Path
 
 from src.config.profile_layout import layout_for_settings
+from src.config.profile_layout import resolve_profile_layout
+from src.config.render_storage import assert_render_storage_mounted, is_external_render_root
 from src.config.settings import settings
 
 _MAX_TTL_SECONDS = 3600
@@ -34,7 +36,16 @@ def _publication_roots() -> dict[str, Path]:
     }
     if layout.schema_version >= 3:
         candidates["publications_v3"] = layout.renders_dir
+        if is_external_render_root(layout):
+            candidates["publications_legacy_v3"] = resolve_profile_layout(
+                layout.root, layout.schema_version
+            ).renders_dir
     for path in candidates.values():
+        if path == layout.renders_dir and is_external_render_root(layout):
+            if path.is_symlink():
+                raise ValueError("Symlinks are not allowed in publication roots")
+            assert_render_storage_mounted(layout)
+            continue
         current = path
         while True:
             if current.is_symlink():
@@ -53,8 +64,17 @@ def _output_roots() -> dict[str, Path]:
     if layout.schema_version == 1:
         return {"output": Path(settings.output_dir).resolve()}
     roots = {"output": layout.renders_dir, "output_legacy": layout.root / "output"}
+    if is_external_render_root(layout):
+        roots["output_legacy_profile"] = resolve_profile_layout(
+            layout.root, layout.schema_version
+        ).renders_dir
     profile = layout.root.resolve()
     for path in roots.values():
+        if path == layout.renders_dir and is_external_render_root(layout):
+            if path.is_symlink():
+                raise ValueError("Symlinks are not allowed in output roots")
+            assert_render_storage_mounted(layout)
+            continue
         current = path
         while True:
             if current.is_symlink():
@@ -230,7 +250,10 @@ def resolve_signed_media_token(token: str) -> Path:
             raise ValueError("Invalid media root")
         candidates = [roots[root_name]]
         if layout.schema_version >= 2 and root_name == "output" and "profile" not in payload:
-            candidates = [roots["output_legacy"], roots["output"]]
+            candidates = [roots["output_legacy"]]
+            if "output_legacy_profile" in roots:
+                candidates.append(roots["output_legacy_profile"])
+            candidates.append(roots["output"])
         for root in candidates:
             try:
                 resolved, mime, digest = _resolve_media(root / relative)

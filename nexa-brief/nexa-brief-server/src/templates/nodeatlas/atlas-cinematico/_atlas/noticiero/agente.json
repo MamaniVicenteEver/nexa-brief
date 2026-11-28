@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "diseno": "sandbox-a476d9552a6cf43f01c78eb8",
+  "nota": "Contrato de este diseno para el modo asistente (MCP). Solo datos: limites y que secciones de los documentos del kit se muestran en cada etapa. Los textos no se copian aqui: se leen de los documentos originales.",
+  "fijo": {
+    "voz": "Charon",
+    "tono": "aceleración",
+    "intensidad": 0.5,
+    "estilo": "original",
+    "silencio_cierre_s": 7.2,
+    "cierre": 1
+  },
+  "limites": {
+    "investigacion": {
+      "markdown_min_chars": 600,
+      "markdown_max_chars": 30000,
+      "fuentes_min": 8,
+      "fuentes_max": 40
+    },
+    "guion": {
+      "segmentos": [
+        8,
+        16
+      ],
+      "palabras": [
+        400,
+        520
+      ],
+      "palabras_por_segmento_max": 70
+    },
+    "voz": {
+      "duracion_s": [
+        120,
+        200
+      ],
+      "palabras_por_minuto": [
+        140,
+        210
+      ],
+      "wer_max": 0.25
+    },
+    "medios": {
+      "imagenes_min": 4,
+      "imagenes_max": 16
+    },
+    "escenas": {
+      "segmentos_sin_pieza_visual": 0
+    }
+  },
+  "documentos": {
+    "investigacion": [
+      {
+        "doc": "INVESTIGACION.md",
+        "secciones": [
+          "1.",
+          "2."
+        ]
+      }
+    ],
+    "guion": [
+      {
+        "doc": "AGENTE.md",
+        "secciones": [
+          "1."
+        ]
+      },
+      {
+        "doc": "GUION.md",
+        "secciones": [
+          "1.",
+          "2.",
+          "3.",
+          "6."
+        ]
+      }
+    ],
+    "medios": [
+      {
+        "doc": "INVESTIGACION.md",
+        "secciones": [
+          "3."
+        ],
+        "excluir": [
+          "Cómo se consiguen"
+        ]
+      }
+    ],
+    "escenas": [
+      {
+        "doc": "AGENTE.md",
+        "secciones": [
+          "5."
+        ]
+      },
+      {
+        "doc": "MENU.md",
+        "secciones": [
+          "2.",
+          "3."
+        ]
+      }
+    ]
+  },
+  "catalogo": "componentes.json",
+  "camara": [
+    "t",
+    "focus",
+    "center",
+    "span",
+    "zoom",
+    "pitch",
+    "bearing",
+    "dur",
+    "drift",
+    "ease",
+    "lift",
+    "through",
+    "settle",
+    "arc"
+  ],
+  "publicacion": {
+    "categoria": "node_politics",
+    "preserve_opening": true,
+    "nota": "La publicacion (paquete v2) la entrega la IA en su propia etapa; las reglas salen de las estrategias vigentes y los componentes de miniatura del Showcase.",
+    "ejemplo": {
+      "titulos": {
+        "youtube": [
+          {
+            "opcion": "A",
+            "texto": "<titular A, máximo 60 caracteres>",
+            "estrategia": 13,
+            "emocion": "<emoción del gancho>"
+          },
+          {
+            "opcion": "B",
+            "texto": "<titular B, otro gancho>",
+            "estrategia": 14,
+            "emocion": "<emoción>"
+          },
+          {
+            "opcion": "C",
+            "texto": "<titular C, otro gancho>",
+            "estrategia": 6,
+            "emocion": "<emoción>"
+          }
+        ],
+        "elegido": "A",
+        "facebook": {
+          "titulo": "<título para Facebook>",
+          "primera_linea": "<primera línea, máximo 125 caracteres>"
+        },
+        "tiktok": {
+          "texto": "<texto corto con una pregunta>"
+        }
+      },
+      "miniatura": {
+        "elegida": "B",
+        "texto": {
+          "lineas": [
+            "<renglón 1>",
+            "<renglón 2>"
+          ],
+          "resaltado": "<palabra del renglón 1>",
+          "pareja": "B"
+        },
+        "texto_imagen": {
+          "texto": "<2 a 5 palabras>",
+          "imagen": "<id de un medio de la lista>",
+          "lado": "right",
+          "composicion": "<qué muestra la foto y dónde queda el texto>",
+          "pareja": "A",
+          "revision": [
+            {
+              "imagen": "<id de un medio>",
+              "veredicto": "elegida",
+              "razon": "<por qué comunica el tema>"
+            }
+          ]
+        },
+        "tabloide": {
+          "texto": "<máximo 6 palabras>",
+          "imagen": "<id de un medio>",
+          "acento": "<palabra del texto>",
+          "cifra": "<cifra con dígitos del guion y leyenda>",
+          "paleta": "brand",
+          "modo": "impact",
+          "marca": false,
+          "pareja": "A",
+          "lado": "right"
+        }
+      },
+      "descripcion": {
+        "gancho": "<dos frases que enganchan con el hecho principal>",
+        "contexto": "<párrafo con el contexto y las fuentes>",
+        "reflexion": "<una frase>",
+        "pregunta": "<una pregunta para el público>",
+        "capitulos": [
+          {
+            "segmento": "s01",
+            "titulo": "<tema>"
+          },
+          {
+            "segmento": "<otro segmento>",
+            "titulo": "<tema>"
+          },
+          {
+            "segmento": "<otro segmento>",
+            "titulo": "<tema>"
+          }
+        ]
+      },
+      "etiquetas": {
+        "youtube": [
+          "<etiqueta 1>",
+          "<etiqueta 2>",
+          "<etiqueta 3>",
+          "<etiqueta 4>",
+          "<etiqueta 5>",
+          "<etiqueta 6>",
+          "<etiqueta 7>",
+          "<etiqueta 8>",
+          "<etiqueta 9>",
+          "<etiqueta 10>"
+        ],
+        "hashtags_youtube": [
+          "<hashtag fijo de YouTube>",
+          "#<tema>",
+          "#<tema>"
+        ],
+        "tiktok": [
+          "<hashtag fijo de TikTok>",
+          "#<tema>",
+          "#<tema>"
+        ],
+        "facebook": [
+          "<hashtag fijo de Facebook>",
+          "#<tema>"
+        ]
+      },
+      "comentario_fijado": "Dato extra: <dato verificado del guion>. <pregunta 1>? <pregunta 2>?"
+    }
+  }
+}

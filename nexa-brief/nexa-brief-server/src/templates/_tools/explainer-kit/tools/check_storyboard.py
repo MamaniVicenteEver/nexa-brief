@@ -174,6 +174,44 @@ def find(words, anchor, frm=0):
         if all(i + k < len(words) and words[i + k]["n"] == t for k, t in enumerate(toks)): return i
     return -1
 
+def shared_domain_components(config, beats):
+    """Cuenta piezas compartidas con datos del tema y ancladas en la narración."""
+    if config.get("design") != "rough" or config.get("assistant_shared_domain_components") is not True:
+        return set()
+    path = KIT.parent / "design-definitions" / "rough" / "catalog.json"
+    try:
+        entries = json.loads(path.read_text(encoding="utf-8"))["entries"]
+        approved = {e["name"]: (e.get("data") or {}).get("domain_requirements", {}) for e in entries
+                    if e.get("id") == e.get("name") and (e.get("data") or {}).get("domain_specific") is True}
+    except (OSError, KeyError, TypeError, ValueError):
+        return set()
+
+    def filled(value, rule):
+        if rule == "text":
+            return isinstance(value, str) and len(value.strip()) >= 3
+        if rule == "number":
+            return isinstance(value, (int, float)) and not isinstance(value, bool)
+        if rule == "labeled":
+            return isinstance(value, dict) and filled(value.get("label"), "text")
+        if rule in {"items", "labels"}:
+            if not isinstance(value, list) or len(value) < 2:
+                return False
+            return all(filled(item, "labeled" if rule == "labels" else "text") for item in value)
+        return False
+
+    result = set()
+    for beat in beats:
+        name, raw = beat["use"], beat["b"]
+        if name not in approved or not isinstance(raw.get("at"), str) or not raw["at"].strip():
+            continue
+        if not isinstance(raw.get("domain_reason"), str) or len(raw["domain_reason"].strip()) < 24:
+            continue
+        params, required = raw.get("params") or {}, approved[name]
+        if isinstance(required, dict) and all(filled(params.get(field), rule) for field, rule in required.items()):
+            result.add(name)
+    return result
+
+
 def quality_check(proto, config, script, beats, words, total, errs, catalog=None, warns=None):
     """Piso configurable por diseño y métricas; los tiempos son los resueltos por el storyboard."""
     if config.get("quality_policy_version", 1) >= 3:
@@ -207,6 +245,7 @@ def quality_check(proto, config, script, beats, words, total, errs, catalog=None
         custom_names.update(names & used)
         if not names & used:
             errs.append(f"componente assets/components/{path.name}: no se usa en ningún beat; úsalo o elimina el archivo")
+    domain_names = custom_names | shared_domain_components(config, beats)
     catalog = catalog if catalog is not None else load_catalog(proto)
     from collections import Counter
     custom_counts = Counter(x["use"] for x in beats if x["use"] in custom_names)
@@ -295,8 +334,8 @@ def quality_check(proto, config, script, beats, words, total, errs, catalog=None
     target = script.get("target_minutes") or minutes
     if target >= settings["distinct_min_minutes"] and len(used) < settings["distinct_min"]:
         errs.append(f"storyboard: {len(used)} componentes distintos, mínimo {settings['distinct_min']}; amplía la variedad")
-    if target >= settings["custom_min_minutes"] and len(custom_names) < settings["custom_min"]:
-        errs.append(f"storyboard: {len(custom_names)} componentes propios usados, mínimo {settings['custom_min']}; crea, revisa y usa componentes del tema")
+    if target >= settings["custom_min_minutes"] and len(domain_names) < settings["custom_min"]:
+        errs.append(f"storyboard: {len(domain_names)} componentes específicos usados, mínimo {settings['custom_min']}; crea, revisa y usa componentes del tema")
     cuts = 0
     for x in beats:
         if x["use"] not in ("common.lyric", "common.punch"):
@@ -323,7 +362,7 @@ def quality_check(proto, config, script, beats, words, total, errs, catalog=None
             if segment.get("act") not in settings["check_opening_acts"] and found >= 0:
                 end = words[found]["s"]
                 for x in mains:
-                    if x["i"] and x["t0"] < end and not (has_media(x) or x["use"] in custom_names or x["use"] == "common.punch"):
+                    if x["i"] and x["t0"] < end and not (has_media(x) or x["use"] in domain_names or x["use"] == "common.punch"):
                         errs.append(f"beat #{x['i']} ({x['use']}) en golpe/miedo: usa foto, clip, componente propio o punch")
                 break
         else:
@@ -337,7 +376,7 @@ def quality_check(proto, config, script, beats, words, total, errs, catalog=None
         layout = ((design.get("defaults") or {}).get("clip") or {}).get("layout", "full")
         support = visual_support.check(config, beats, catalog, total, settings["visual_support_v5"], errs,
                                        warns if warns is not None else [], layout)
-    result = {"icon_share": round(share, 4), "distinct_components": len(used), "custom_components_used": len(custom_names),
+    result = {"icon_share": round(share, 4), "distinct_components": len(used), "custom_components_used": len(domain_names),
             "media_per_min": round(media_rate, 3), "hedge_hits_hook": hedge_count, "lyric_cuts": cuts}
     if support is not None:
         result["visual_support"] = support

@@ -61,6 +61,7 @@ class ProgressTracker:
         self._ticker: asyncio.Task | None = None
         self._event_driven = False
         self._progress_source: str | None = None
+        self._worker_state: str | None = None
 
     # ── lifecycle ───────────────────────────────────────────────────────────
 
@@ -90,6 +91,7 @@ class ProgressTracker:
         self._reported_fraction = None
         self._event_driven = False
         self._progress_source = None
+        self._worker_state = None
         if self._status != "running":
             self._status, self._queue_position = "running", None
             self._started_at = time.time()
@@ -97,13 +99,14 @@ class ProgressTracker:
             self._ticker = asyncio.create_task(self._tick())
         await self.publish()
 
-    def report_fraction(self, fraction: float, *, event_driven: bool = False, source: str | None = None) -> None:
+    def report_fraction(self, fraction: float, *, event_driven: bool = False, source: str | None = None, worker_state: str | None = None) -> None:
         """Monotonic within a step: a multi-pass step (e.g. several recordings) never goes backwards."""
         fraction = min(max(fraction, 0.0), 1.0)
         self._reported_fraction = max(fraction, self._reported_fraction or 0.0)
         if event_driven:
             self._event_driven = True
             self._progress_source = source
+            self._worker_state = worker_state
             if self._ticker is not None and not self._ticker.done():
                 self._ticker.cancel()
                 self._ticker = None
@@ -137,6 +140,7 @@ class ProgressTracker:
             queue_position=self._queue_position,
             started_at=self._started_at,
             progress_source=self._progress_source,
+            worker_state=self._worker_state,
         )
         if self._status == "done":
             return base.model_copy(update={"percent": 100.0, "eta_seconds": 0, "step_index": len(self._steps)})
@@ -217,11 +221,12 @@ def report_step_progress(
     event_driven: bool = False,
     publish: bool = False,
     source: str | None = None,
+    worker_state: str | None = None,
 ) -> None:
     """Report step progress; event-driven sources can publish only on real updates."""
     tracker = _current_tracker.get()
     if tracker is not None:
-        tracker.report_fraction(fraction, event_driven=event_driven, source=source)
+        tracker.report_fraction(fraction, event_driven=event_driven, source=source, worker_state=worker_state)
         if publish:
             try:
                 asyncio.get_running_loop().create_task(tracker.publish())

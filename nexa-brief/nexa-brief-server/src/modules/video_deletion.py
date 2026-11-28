@@ -164,9 +164,18 @@ def _remove_output_dir(record: dict[str, Any]) -> bool | None:
     production_root = layout.productions_dir.resolve()
     if layout.schema_version >= 2 and path.is_relative_to(production_root):
         job_id = record.get("job_id", "")
-        expected = [(path, production_root),
-                    (Path(record["render_dir"]).resolve(), layout.renders_dir.resolve()) if record.get("render_dir") else None,
-                    (Path(record["log_dir"]).resolve(), layout.logs_dir.resolve()) if record.get("log_dir") else None]
+        render_roots = [layout.renders_dir.resolve()]
+        if not layout.renders_dir.resolve().is_relative_to(layout.root.resolve()):
+            from src.config.profile_layout import resolve_profile_layout
+            render_roots.append(resolve_profile_layout(layout.root, layout.schema_version).renders_dir.resolve())
+        expected = [(path, production_root)]
+        if record.get("render_dir"):
+            expected.append((Path(record["render_dir"]).resolve(), next(
+                (root for root in render_roots if Path(record["render_dir"]).resolve().is_relative_to(root)),
+                layout.renders_dir.resolve(),
+            )))
+        if record.get("log_dir"):
+            expected.append((Path(record["log_dir"]).resolve(), layout.logs_dir.resolve()))
         cleared = True
         for item in expected:
             if item is None:
@@ -237,7 +246,10 @@ async def _remove_v3_explainer_recording(record: dict[str, Any]) -> None:
         asset_rows = []
         paths = set()
         foreign_ids = set()
-        render_root = layout.renders_dir / 'videos'
+        render_roots = [layout.renders_dir / 'videos']
+        if not layout.renders_dir.resolve().is_relative_to(layout.root.resolve()):
+            from src.config.profile_layout import resolve_profile_layout
+            render_roots.append(resolve_profile_layout(layout.root, layout.schema_version).renders_dir / 'videos')
         for asset_id in set(asset_ids):
             asset = resources.get(asset_id)
             if not isinstance(asset, dict) or asset.get('video_id') != video_id:
@@ -245,8 +257,17 @@ async def _remove_v3_explainer_recording(record: dict[str, Any]) -> None:
             key = asset.get('storage_key')
             if not isinstance(key, str) or '\\' in key or Path(key).is_absolute() or '..' in Path(key).parts:
                 raise ValueError('La ruta del recurso es inválida')
-            candidate = layout.root / key
-            checked_profile_path(candidate, render_root, layout.root)
+            from src.core.content_registry import resolve_resource_path
+            try:
+                candidate = resolve_resource_path(key)
+            except ValueError as exc:
+                if "symbolic link" in str(exc).lower():
+                    raise ValueError('La ruta del recurso atraviesa un enlace simbólico') from exc
+                raise
+            render_root = next((root for root in render_roots if candidate.is_relative_to(root)), None)
+            if render_root is None:
+                raise ValueError('El recurso no está en una carpeta de renders autorizada')
+            checked_profile_path(candidate, render_root, layout.root, allow_external=not render_root.is_relative_to(layout.root))
             parts = candidate.relative_to(render_root).parts
             if len(parts) != 4 or parts[1] != video_id or parts[3] != 'video.mp4':
                 raise ValueError('El recurso no pertenece a la grabación')
@@ -278,7 +299,8 @@ async def _remove_v3_explainer_recording(record: dict[str, Any]) -> None:
         own_ids = {item['asset_id'] for item in asset_rows}
         for item in resources.list():
             if item.get('asset_id') not in own_ids and isinstance(item.get('storage_key'), str):
-                shared_paths.add(layout.root / item['storage_key'])
+                from src.core.content_registry import resolve_resource_path
+                shared_paths.add(resolve_resource_path(item['storage_key']))
         for other in collection('jobs').list():
             if other.get('job_id') == job_id:
                 continue
@@ -303,10 +325,15 @@ async def _remove_v3_explainer_recording(record: dict[str, Any]) -> None:
         summary = checked_profile_path(summary_dir / '08_resumen_final.json', layout.logs_dir, layout.root)
         removals = []
         for asset in asset_rows:
-            path = layout.root / asset['storage_key']
+            from src.core.content_registry import resolve_resource_path
+            path = resolve_resource_path(asset['storage_key'])
             if asset['asset_id'] not in shared_ids | foreign_ids and path not in shared_paths:
+                render_root = next((root for root in render_roots if path.is_relative_to(root)), None)
+                if render_root is None:
+                    raise ValueError('El recurso no está en una carpeta de renders autorizada')
                 removals.extend((path, checked_profile_path(path.with_suffix(path.suffix + '.sha256'),
-                                                            render_root, layout.root)))
+                                                            render_root, layout.root,
+                                                            allow_external=not render_root.is_relative_to(layout.root))))
         if not shared_log:
             removals.extend((log_file, summary))
         try:
@@ -325,8 +352,9 @@ async def _remove_v3_explainer_recording(record: dict[str, Any]) -> None:
             raise ValueError('No se pudieron eliminar todos los archivos de la grabación') from exc
 
         for asset in asset_rows:
-            if (asset['asset_id'] not in shared_ids | foreign_ids
-                    and layout.root / asset['storage_key'] not in shared_paths):
+            from src.config.content_paths import resolve_content_key
+            asset_path = resolve_content_key(asset['storage_key'])
+            if asset['asset_id'] not in shared_ids | foreign_ids and asset_path not in shared_paths:
                 await resources.delete(asset['asset_id'])
         if log_id and not shared_log:
             await collection('execution_logs').delete(log_id)
@@ -344,16 +372,29 @@ def _remove_v3_pipeline_outputs(record: dict[str, Any]) -> bool:
     job_id = record.get('job_id')
     if not isinstance(job_id, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,127}', job_id):
         raise ValueError('El job no tiene una identidad válida')
-    fields = (('output_dir', layout.productions_dir), ('render_dir', layout.renders_dir),
-              ('log_dir', layout.logs_dir))
+    render_roots = [layout.renders_dir]
+    if not layout.renders_dir.resolve().is_relative_to(layout.root.resolve()):
+        from src.config.profile_layout import resolve_profile_layout
+        render_roots.append(resolve_profile_layout(layout.root, layout.schema_version).renders_dir)
+    fields = (('output_dir', (layout.productions_dir,)), ('render_dir', tuple(render_roots)),
+              ('log_dir', (layout.logs_dir,)))
     candidates = []
-    for field, root in fields:
+    field_names = tuple(field for field, _roots in fields)
+    for field, roots in fields:
         value = record.get(field)
         if not value:
             continue
         if not isinstance(value, str) or '\\' in value:
             raise ValueError('La ruta del job es inválida')
-        path = checked_profile_path(Path(value), root, layout.root)
+        stored_path = Path(value)
+        path = None
+        for root in roots:
+            if stored_path.is_relative_to(root):
+                path = checked_profile_path(stored_path, root, layout.root,
+                                            allow_external=field == 'render_dir')
+                break
+        if path is None:
+            raise ValueError('La ruta del job está fuera de sus carpetas permitidas')
         if path.name != job_id:
             raise ValueError('La carpeta no pertenece al job')
         if path.exists() and not path.is_dir():
@@ -366,7 +407,7 @@ def _remove_v3_pipeline_outputs(record: dict[str, Any]) -> bool:
     other_jobs = [other for other in collection('jobs').list() if other.get('job_id') != job_id]
     shared = {path for path in candidates if any(
         isinstance(other.get(field), str) and Path(other[field]) == path
-        for other in other_jobs for field, _ in fields
+        for other in other_jobs for field in field_names
     )}
     try:
         for path in candidates:

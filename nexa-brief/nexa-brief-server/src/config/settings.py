@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     )
 
     storage_profile_dir: Path | None = Field(default=None, alias="NEXA_PROFILE_DIR")
+    # Final video renders may live on a dedicated mounted volume.
+    video_storage_dir: str = Field(default="profile", alias="NEXA_VIDEO_STORAGE_DIR")
+    render_storage_root: Path | None = None
     storage_profile_id: str = "legacy"
     storage_profile_label: str = "Local"
     storage_layout_version: int = 1
@@ -43,6 +46,18 @@ class Settings(BaseSettings):
     def configure_storage_profile(cls, values):
         from src.config.storage_profile import apply_profile
         return apply_profile(values)
+
+    @model_validator(mode="after")
+    def validate_video_storage_dir(self):
+        value = self.video_storage_dir.strip()
+        if value.lower() == "profile":
+            self.video_storage_dir = "profile"
+            return self
+        path = Path(value).expanduser()
+        if not path.is_absolute():
+            raise ValueError("NEXA_VIDEO_STORAGE_DIR debe ser 'profile' o una ruta absoluta")
+        self.video_storage_dir = str(path)
+        return self
 
     # ── API boundary secrets ─────────────────────────────────────────────────
     app_env: str = Field(default="development", alias="APP_ENV")

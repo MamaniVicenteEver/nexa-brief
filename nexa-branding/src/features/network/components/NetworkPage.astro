@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import SiteLayout from '@/layouts/SiteLayout.astro';
 import Button from '@/shared/ui/Button.astro';
 import NetworkEmblem from './NetworkEmblem.astro';
+import SecondaryIdentities from './SecondaryIdentities.astro';
 import ChannelCard from '@/features/channels/components/ChannelCard.astro';
 import PreviewDialog from '@/features/profiles/components/PreviewDialog.astro';
 import { getNetworkChannels, networks } from '@/features/channels/model/registry';
@@ -143,6 +144,7 @@ const principles =
         <ChannelCard channel={channel} locale={locale} wide={i === channels.length - 1} />
       ))}
     </div>
+    <SecondaryIdentities locale={locale} />
   </section>
   <section
     class="perspective-section section-space"

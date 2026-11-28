@@ -183,6 +183,32 @@ def prompt(record, phase, qc=""):
     )
 
 
+NEWS_INDEX = "nodeatlas/atlas-cinematico/_atlas/noticiero/plantilla/index.html"
+
+
+def news_index_source():
+    """Entrada HTML de los videos de noticiero: la trae el kit del diseño (una sola fuente)."""
+    return settings.templates_dir / NEWS_INDEX
+
+
+def write_news_index(root):
+    """Copia la entrada del kit a la carpeta del video. Los videos de noticiero nunca llevan HTML escrito a mano."""
+    target = Path(root) / "index.html"
+    if target.is_symlink():
+        target.unlink()
+    shutil.copyfile(news_index_source(), target)
+
+
+def news_index_problems(root):
+    """Problemas de la entrada de un video de noticiero: tiene que ser idéntica a la del kit."""
+    target = Path(root) / "index.html"
+    if target.is_symlink() or not target.is_file():
+        return ["falta index.html de la plantilla del motor"]
+    if target.read_bytes() != news_index_source().read_bytes():
+        return ["index.html no coincide con la plantilla del motor de noticiero"]
+    return []
+
+
 def scaffold(rec, root):
     if root.exists():
         raise ValueError("La carpeta del nuevo episodio ya existe")
@@ -229,6 +255,9 @@ def scaffold(rec, root):
     (root / "PLAN.md").write_text(
         "# Plan del episodio\n\nFuentes, guion, plan visual y revisión pendientes.\n"
     )
+    if is_news(rec["design"]):
+        write_news_index(root)
+        return
     prefix = "/api/v1/explainer/files/"
     scripts = [f'<script src="{prefix}sandbox/_proto/proto.js"></script>']
     if rec["design"] == "mapas-satelitales":
@@ -248,10 +277,6 @@ def scaffold(rec, root):
             f'<script src="{prefix}bundled/{engine_relative}/{name}.js"></script>'
             for name in ["geo", "camera", "flags", "layers", "mapas"]
         ]
-    elif is_news(rec['design']):
-        from src.core.explainer.engine_locations import engine_root
-        engine_relative = engine_root(settings.templates_dir, 'nodehistory/_atlas').relative_to(settings.templates_dir).as_posix()
-        scripts += [f'<script type="module" src="{prefix}bundled/{engine_relative}/atlas.js"></script>']
     else:
         scripts += [
             f'<script type="module" src="{ATLAS_ENGINE_URL}"></script>'

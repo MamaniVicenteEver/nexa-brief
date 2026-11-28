@@ -8,19 +8,36 @@ from src.config.profile_layout import layout_for_settings
 from src.config.settings import settings
 
 
-def checked_profile_path(path: Path, allowed_root: Path, profile_root: Path) -> Path:
+def _render_roots(layout) -> tuple[Path, ...]:
+    roots = [layout.renders_dir]
+    if not layout.renders_dir.resolve().is_relative_to(layout.root.resolve()):
+        from src.config.profile_layout import resolve_profile_layout
+        roots.append(resolve_profile_layout(layout.root, layout.schema_version).renders_dir)
+    return tuple(roots)
+
+
+def checked_profile_path(path: Path, allowed_root: Path, profile_root: Path, *, allow_external: bool = False) -> Path:
     """Reject traversal and every symlink, including a symlink to an in-profile file."""
     if not path.is_absolute() or not path.is_relative_to(allowed_root) or path == allowed_root:
         raise ValueError('La ruta no pertenece al perfil seleccionado')
-    if '..' in path.parts or not allowed_root.is_relative_to(profile_root):
+    external = allow_external and not allowed_root.is_relative_to(profile_root)
+    if '..' in path.parts or not external and not allowed_root.is_relative_to(profile_root):
         raise ValueError('La ruta no pertenece al perfil seleccionado')
     for part in (path, *path.parents):
         if part.is_symlink():
             raise ValueError('La ruta atraviesa un enlace simbólico')
-        if part == profile_root:
+        if part == (allowed_root if external else profile_root):
             break
     if not path.resolve().is_relative_to(allowed_root.resolve()):
         raise ValueError('La ruta no pertenece al perfil seleccionado')
+    if external:
+        from src.config.profile_layout import layout_for_settings
+        from src.config.settings import settings
+        from src.config.render_storage import assert_render_storage_mounted
+        layout = layout_for_settings(settings)
+        if not allowed_root.resolve().is_relative_to(layout.renders_dir.resolve()):
+            raise ValueError('La ruta externa no es el almacenamiento de renders configurado')
+        assert_render_storage_mounted(layout)
     return path
 
 
@@ -32,12 +49,22 @@ def resolve_v3_job_output(stored_path: str) -> Path | None:
     original = Path(stored_path)
     if '..' in original.parts:
         return None
-    candidate = original if original.is_absolute() else layout.root / original
-    allowed = (layout.renders_dir, layout.productions_dir)
+    if original.is_absolute():
+        candidate = original
+    elif original.parts[:1] == ("renders",):
+        from src.config.content_paths import resolve_content_key
+        try:
+            candidate = resolve_content_key(original.as_posix())
+        except ValueError:
+            return None
+    else:
+        candidate = layout.root / original
+    allowed = (*_render_roots(layout), layout.productions_dir)
     for root in allowed:
         if candidate.is_relative_to(root):
             try:
-                checked_profile_path(candidate, root, layout.root)
+                checked_profile_path(candidate, root, layout.root,
+                                     allow_external=root == layout.renders_dir)
             except ValueError:
                 return None
             if candidate.is_file():
@@ -52,11 +79,19 @@ def resolve_v3_job_output(stored_path: str) -> Path | None:
     if not isinstance(target, str) or not target or '\\' in target or '..' in Path(target).parts:
         return None
     path = Path(target)
-    path = path if path.is_absolute() else layout.root / path
+    if not path.is_absolute() and path.parts[:1] == ("renders",):
+        from src.config.content_paths import resolve_content_key
+        try:
+            path = resolve_content_key(path.as_posix())
+        except ValueError:
+            return None
+    else:
+        path = path if path.is_absolute() else layout.root / path
     for root in allowed:
         if path.is_relative_to(root):
             try:
-                checked_profile_path(path, root, layout.root)
+                checked_profile_path(path, root, layout.root,
+                                     allow_external=root == layout.renders_dir)
             except ValueError:
                 return None
             if path.is_file():

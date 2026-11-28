@@ -41,11 +41,17 @@ function StatusPill({ view }: { view: JobProgressView }) {
         ? t("ready")
         : view.status === "failed"
           ? t("failed")
-          : view.progressSource === "vps" && view.percent === 0
-            ? t("started")
-          : view.percent === null
-            ? t("working")
-            : `${Math.floor(view.percent)}%`;
+          : view.progressSource === "vps" && view.workerState === "queued"
+            ? t("vpsQueued")
+            : view.progressSource === "vps" && view.workerState === "succeeded"
+              ? t("vpsDownloading")
+              : view.progressSource === "vps" && view.stepPercent === 0
+                ? t("started")
+                : view.progressSource === "vps" && view.stepPercent !== null
+                  ? `${Math.floor(view.stepPercent)}%`
+                : view.percent === null
+                  ? t("working")
+                  : `${Math.floor(view.percent)}%`;
 
   return (
     <span
@@ -90,20 +96,28 @@ function StatusLine({ view }: { view: JobProgressView }) {
     return `${Math.floor(seconds / 3600)} h ${Math.floor((seconds % 3600) / 60)} min`;
   };
   const vpsSignal =
-    signalAge === null
-      ? null
-      : signalAge > 120
-        ? t("jobProgress.vpsNoSignal", { age: formatSignalAge(signalAge) })
-        : t("jobProgress.vpsSignal", { age: formatSignalAge(signalAge) });
+    view.workerState === "queued"
+      ? t("jobProgress.vpsQueuedHint", { age: formatSignalAge(signalAge ?? 0) })
+      : view.workerState === "succeeded"
+        ? t("jobProgress.vpsDownloadingHint")
+        : signalAge === null
+          ? null
+          : signalAge > 120
+            ? t("jobProgress.vpsNoSignal", { age: formatSignalAge(signalAge) })
+            : t("jobProgress.vpsSignal", { age: formatSignalAge(signalAge) });
 
   return (
     <div className="flex flex-col gap-0.5 text-[12px]">
       <p className="font-semibold text-nb-ink-soft">
-        {view.progressSource === "vps" && view.stepPercent === 0
-          ? t("jobProgress.vpsStarted")
-          : waitingForRecorder
-            ? t("jobProgress.waitingRecorder")
-            : stepLabel}
+        {view.workerState === "queued"
+          ? t("jobProgress.vpsQueued")
+          : view.workerState === "succeeded"
+            ? t("jobProgress.vpsDownloading")
+            : view.progressSource === "vps" && view.stepPercent === 0
+              ? t("jobProgress.vpsStarted")
+              : waitingForRecorder
+                ? t("jobProgress.waitingRecorder")
+                : stepLabel}
         {view.stepCount > 0 && (
           <span className="font-normal text-nb-mute">
             {" · "}

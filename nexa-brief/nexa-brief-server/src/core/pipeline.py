@@ -133,6 +133,9 @@ async def run(
         render_dir = (layout.renders_dir / "videos" / output_dir.relative_to(layout.productions_dir).parts[0] / job.job_id
                       if layout.schema_version >= 3 else layout.renders_dir / job.job_id / job.job_id)
         log_dir = layout.logs_dir / "jobs" / job.job_id
+        if layout.schema_version >= 3:
+            from src.adapters.data.runtime_paths import assert_profile_path
+            assert_profile_path(render_dir)
         for path, root in ((output_dir, layout.productions_dir), (render_dir, layout.renders_dir), (log_dir, layout.logs_dir)):
             if not path.resolve().is_relative_to(root.resolve()):
                 raise ValueError("Ruta del job fuera del perfil")

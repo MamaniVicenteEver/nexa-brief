@@ -398,7 +398,8 @@ def cmd_render(a):
             assert_profile_path(destination)
             if destination.exists():
                 sys.exit("El render ya existe; no se reemplaza un máster")
-            os.replace(out_dir / f"{a.id}-{f}{suffix}.mp4", destination)
+            from src.adapters.data.render_storage import move_completed_render
+            move_completed_render(out_dir / f"{a.id}-{f}{suffix}.mp4", destination)
             final_paths[f] = destination
     if not a.seconds:
         from src.core.explainer.production_templates import shared_demo

@@ -192,6 +192,12 @@ def prompt(rec, phase, qc=""):
         intro += " Actos válidos para segments[].act: " + json.dumps([
             {"id": act.id, "function": act.function, "narrative_intensity": act.intensity}
             for act in story.spoken_acts], ensure_ascii=False) + ". "
+        if story.voice.allowed_tones:
+            intro += (" Valor EXACTO de segments[].tone para los actos que lo restringen (sin añadir palabras): "
+                      + json.dumps(story.voice.allowed_tones, ensure_ascii=False) + ". ")
+        if story.checks.question_on_screen and story.question:
+            intro += (f" El segmento del acto {story.question.act} lleva además on_screen_question: "
+                      "una pregunta corta de 3 a 7 palabras. ")
     if phase == "media_seleccion":
         return intro + (
             "Lee work/agent-context/media-candidates.json y las imágenes candidatas. "

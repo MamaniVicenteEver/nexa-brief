@@ -15,9 +15,24 @@ def data_directory() -> Path:
 
 
 def assert_profile_path(target: Path) -> None:
-    """A local v2 adapter must never fall back to another profile's paths."""
+    """Validate profile paths and the explicitly configured external render disk."""
     layout = layout_for_settings(settings)
     if layout.schema_version < 2:
+        return
+    render_root = layout.renders_dir.absolute()
+    profile_root = layout.root.absolute()
+    target = Path(target).absolute()
+    if not render_root.is_relative_to(profile_root) and target.is_relative_to(render_root):
+        from src.config.render_storage import assert_render_storage_mounted
+
+        assert_render_storage_mounted(layout)
+        for part in (target, *target.parents):
+            if part.is_symlink():
+                raise ValueError("Symlinks are not allowed in render storage")
+            if part == render_root:
+                break
+        if not target.resolve().is_relative_to(render_root.resolve()):
+            raise ValueError("Technical path is outside configured render storage")
         return
     if not target.is_relative_to(layout.root):
         raise ValueError("Technical path is outside the selected profile")

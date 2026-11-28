@@ -572,7 +572,8 @@ class ExplainerRecorder:
                     assert_profile_path(dst)
                     if dst.exists():
                         raise FileExistsError("El render ya existe; no se reemplaza un máster")
-                    os.replace(src, dst)
+                    from src.adapters.data.render_storage import move_completed_render
+                    move_completed_render(src, dst)
                     stamp_render(dst, signature)
                 else:
                     shutil.copy2(src, dst)

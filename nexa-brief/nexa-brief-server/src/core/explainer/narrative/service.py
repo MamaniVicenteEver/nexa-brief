@@ -36,14 +36,15 @@ class NarrativeService:
     def get(self, narrative_id: str) -> NarrativeStrategy:
         return self.repository.load(narrative_id)
 
-    def default_id(self, category_id: str) -> str:
+    def default_id(self, category_id: str) -> str | None:
         return self.repository.default_id(category_id)
 
     def resolve(self, category_id: str, narrative_id: str | None = None) -> NarrativeStrategy | None:
         if narrative_id:
             return self.get(narrative_id)       # elegida a mano: si no existe, que se sepa
         try:
-            return self.get(self.default_id(category_id))
+            default = self.default_id(category_id)
+            return self.get(default) if default else None
         except NarrativeError as exc:
             logger.error("narrative_default_unavailable", category=category_id, **exc.context())
             return None

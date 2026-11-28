@@ -89,6 +89,7 @@ export interface PromoLegacyResource {
 	author: string | null;
 	license: string | null;
 	scene_uses?: { scene: number; slot: string | null }[] | null;
+	positions?: number[] | null;
 }
 export interface PromoLegacyResources {
 	draft_id: string;

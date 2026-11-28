@@ -20,6 +20,7 @@ from PIL import Image
 from src.adapters.data.layout import PUBLICATIONS_ROOT
 from src.adapters.data.runtime_paths import assert_profile_path, temporary_dir
 from src.config.profile_layout import layout_for_settings
+from src.config.render_storage import assert_render_storage_mounted, is_external_render_root
 from src.config.settings import settings
 from src.core.image_posts.profiles import IMAGE_FORMAT_PROFILES
 from src.core.ports.media_storage_port import MediaObject
@@ -64,6 +65,9 @@ class LocalPublicationMedia:
         roots = [self._legacy_root] if self._legacy_root is not None else []
         if self._uses_profile_layout(layout) and layout.schema_version >= 3:
             roots.insert(0, layout.productions_dir / "_publicaciones")
+            if is_external_render_root(layout):
+                from src.config.profile_layout import resolve_profile_layout
+                roots.append(resolve_profile_layout(layout.root, layout.schema_version).renders_dir)
         return roots
 
     @property
@@ -83,7 +87,12 @@ class LocalPublicationMedia:
         if any(not _SAFE_PART.fullmatch(part) for part in parts):
             raise ValueError("Clave de medios inválida")
         layout = layout_for_settings(settings)
-        boundary = (layout.root if self._uses_profile_layout(layout) and layout.schema_version >= 2
+        external_render_root = (storage_root.resolve() == layout.renders_dir.resolve()
+                                and is_external_render_root(layout))
+        if external_render_root:
+            assert_render_storage_mounted(layout)
+        boundary = (storage_root if external_render_root else
+                    layout.root if self._uses_profile_layout(layout) and layout.schema_version >= 2
                     else storage_root.parent)
         path = storage_root.joinpath(*parts)
         for parent in (path, *path.parents):

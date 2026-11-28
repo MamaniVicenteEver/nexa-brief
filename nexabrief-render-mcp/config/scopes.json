@@ -1,0 +1,6 @@
+{
+  "roles": {
+    "creador": ["video:create", "video:read"],
+    "admin": ["video:create", "video:read", "components:write"]
+  }
+}

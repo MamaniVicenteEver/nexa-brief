@@ -83,6 +83,9 @@ def content_key(path: Path) -> str:
     if layout.schema_version >= 2:
         namespaces += [(layout.productions_dir, "productions"), (layout.sandbox_dir, "sandbox"),
                        (layout.renders_dir, "renders")]
+        if not layout.renders_dir.resolve().is_relative_to(layout.root.resolve()):
+            from src.config.profile_layout import resolve_profile_layout
+            namespaces.append((resolve_profile_layout(layout.root, layout.schema_version).renders_dir, "renders"))
     namespaces.append((settings.templates_dir, "bundled" if layout.schema_version >= 2 else ""))
     resolved = path.resolve()
     for root, prefix in namespaces:
@@ -180,6 +183,9 @@ def resolve_content_key(key: str) -> Path:
         if layout.schema_version >= 2 and not is_shared_template_key(parts):
             raise ValueError("Content is not owned by the selected profile")
         root, tail = settings.templates_dir, parts
+    if parts[0] == "renders" and layout.schema_version >= 2:
+        from src.config.render_storage import assert_render_storage_mounted
+        assert_render_storage_mounted(layout)
     if root.is_symlink():
         raise ValueError("Content roots cannot be symbolic links")
     current = root
@@ -190,6 +196,21 @@ def resolve_content_key(key: str) -> Path:
     target = root.joinpath(*tail).resolve()
     if target == root.resolve() or not target.is_relative_to(root.resolve()):
         raise ValueError("Content key escapes its root")
+    if parts[0] == "renders" and not target.is_file() and layout.schema_version >= 2:
+        from src.config.profile_layout import resolve_profile_layout
+        legacy_root = resolve_profile_layout(layout.root, layout.schema_version).renders_dir
+        legacy_root = legacy_root.absolute()
+        if legacy_root.is_symlink():
+            raise ValueError("Content roots cannot be symbolic links")
+        legacy_target_unresolved = legacy_root.joinpath(*tail)
+        current = legacy_target_unresolved
+        while current != legacy_root:
+            if current.is_symlink():
+                raise ValueError("Content keys cannot traverse symbolic links")
+            current = current.parent
+        legacy_target = legacy_target_unresolved.resolve()
+        if legacy_target.is_relative_to(legacy_root.resolve()) and legacy_target.is_file():
+            return legacy_target
     return target
 
 

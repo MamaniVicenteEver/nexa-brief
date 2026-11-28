@@ -11,9 +11,41 @@
 Uso (desde nexa-brief-server/):
   .venv/bin/python src/templates/_tools/explainer-kit/tools/transcribe.py AUDIO.mp3 SCRIPT.json OUT_lyrics.json
 """
-import copy, difflib, json, pathlib, re, sys, unicodedata
+import asyncio
+import copy
+import difflib
+import json
+import pathlib
+import re
+import sys
+import unicodedata
+from typing import Any
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import edition_context  # noqa: E402
+
+SERVER_ROOT = pathlib.Path(__file__).resolve().parents[5]
+sys.path.insert(0, str(SERVER_ROOT))
+
+
+def _effective_transcription_provider() -> str:
+    # This script is also invoked directly by the Explainer Kit, outside the API
+    # process. Read the same selector there so all Explainer entry points agree.
+    from src.config.settings import settings
+    return settings.effective_transcription_provider()
+
+
+def _transcribe_vps(audio: str | pathlib.Path, language: str) -> dict[str, Any]:
+    """Submit only the audio to the private worker; keep script alignment local."""
+    from src.adapters.private_media.client import PrivateMediaClient
+    from src.adapters.lyrics.infrastructure.private_media_adapter import _normalize_result
+
+    result = asyncio.run(
+        PrivateMediaClient().transcribe(
+            pathlib.Path(audio), model="large-v3", language=language,
+        )
+    )
+    return _normalize_result(result, filename=pathlib.Path(audio).name, expected_model="large-v3")
+
 
 def norm(w):
     w = unicodedata.normalize("NFD", w.lower()); w = "".join(c for c in w if unicodedata.category(c) != "Mn")
@@ -22,40 +54,109 @@ def norm(w):
 def main(audio, script_path, out, ctx=None):
     """ctx (edición): idioma y prompt de Whisper del idioma; además guarda transcript-raw.json
     (lo que reconoció Whisper antes de corregir con el guion) junto a `out`."""
-    from faster_whisper import WhisperModel
     script = json.loads(pathlib.Path(script_path).read_text())
     ref_txt = " ".join(s["text"] for s in script["segments"])
     names = ", ".join(sorted(set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+(?:\s[A-Z][a-z]+)*", ref_txt))))[:400]
     language = ctx.whisper_language if ctx is not None else "es"
-    prompt = ctx.initial_prompt(names) if ctx is not None else f"Documental narrado en español. Nombres: {names}."
-    m = WhisperModel("large-v3", device="cpu", compute_type="int8")
-    # condition_on_previous_text=False + VAD: con True, Whisper entró en bucle e inventó frases
-    # ("un millón de pulgadas", "el código de la vida"…) que la voz nunca dijo
-    segs, info = m.transcribe(audio, language=language, word_timestamps=True, beam_size=5, vad_filter=True,
-                              initial_prompt=prompt, condition_on_previous_text=False)
+    provider = _effective_transcription_provider()
+    print(f"Whisper: proveedor seleccionado: {provider}.", flush=True)
+    if provider == "vps":
+        remote = _transcribe_vps(audio, language)
+        whisper_segments = remote["segments"]
+        duration = float(remote["metadata"]["audio_duration_sec"])
+        remote_language = remote["metadata"]["language"]
+        print("Whisper: transcripción recibida desde el worker privado; alineando con el guion en Alfred.", flush=True)
+    else:
+        from faster_whisper import WhisperModel
+        prompt = ctx.initial_prompt(names) if ctx is not None else f"Documental narrado en español. Nombres: {names}."
+        m = WhisperModel("large-v3", device="cpu", compute_type="int8")
+        # condition_on_previous_text=False + VAD: con True, Whisper entró en bucle e inventó frases
+        # ("un millón de pulgadas", "el código de la vida"…) que la voz nunca dijo
+        segs, info = m.transcribe(audio, language=language, word_timestamps=True, beam_size=5, vad_filter=True,
+                                  initial_prompt=prompt, condition_on_previous_text=False)
+        whisper_segments = list(segs)
+        duration = float(info.duration)
+        remote_language = language
     segments, dropped = [], 0
-    for s in segs:
-        print(f"Whisper: procesados {s.end:.1f} / {info.duration:.1f} segundos de audio", flush=True)
-        ws = [w for w in (s.words or [])]
+    for s in whisper_segments:
+        if provider == "vps":
+            ws = s.get("words") or []
+            segment_end = float(s.get("end") or 0)
+        else:
+            ws = [
+                {"word": w.word, "start": w.start, "end": w.end, "probability": w.probability}
+                for w in (s.words or [])
+            ]
+            segment_end = float(s.end)
+        print(f"Whisper: procesados {segment_end:.1f} / {duration:.1f} segundos de audio", flush=True)
         # huella de alucinación: palabras de duración ~0 (en racha); se descartan
-        keep = [w for i, w in enumerate(ws) if not ((w.end - w.start) < 0.03 and any((x.end - x.start) < 0.03 for x in ws[max(0, i - 1):i + 2] if x is not w))]
+        keep = [
+            word for index, word in enumerate(ws)
+            if not (
+                float(word["end"]) - float(word["start"]) < 0.03
+                and any(
+                    float(neighbor["end"]) - float(neighbor["start"]) < 0.03
+                    for neighbor in ws[max(0, index - 1):index + 2]
+                    if neighbor is not word
+                )
+            )
+        ]
         # palabra repetida pegada a sí misma y ultracorta ("llegó[1,0 s] Llegó[0,14 s]"): eco de Whisper
-        keep = [w for i, w in enumerate(keep) if not (i and norm(w.word) == norm(keep[i - 1].word) and (w.end - w.start) < 0.25)]
+        keep = [
+            word for index, word in enumerate(keep)
+            if not (
+                index
+                and norm(word["word"]) == norm(keep[index - 1]["word"])
+                and float(word["end"]) - float(word["start"]) < 0.25
+            )
+        ]
         dropped += len(ws) - len(keep)
         if not keep: continue
-        segments.append({"start": round(keep[0].start, 3), "end": round(keep[-1].end, 3), "text": "".join(w.word for w in keep),
-                         "words": [{"word": w.word, "start": round(w.start, 3), "end": round(w.end, 3), "probability": round(w.probability, 3)} for w in keep]})
+        segments.append({
+            "start": round(float(keep[0]["start"]), 3),
+            "end": round(float(keep[-1]["end"]), 3),
+            "text": "".join(word["word"] for word in keep),
+            "words": [
+                {
+                    "word": word["word"],
+                    "start": round(float(word["start"]), 3),
+                    "end": round(float(word["end"]), 3),
+                    "probability": round(float(word.get("probability") or 0), 3),
+                }
+                for word in keep
+            ],
+        })
     if ctx is not None:
-        raw = {"metadata": {"source": pathlib.Path(audio).name, "model": "faster-whisper large-v3", "language": language,
-                            "duration": round(info.duration, 3), "locale": ctx.locale}, "segments": copy.deepcopy(segments)}
+        raw = {
+            "metadata": {
+                "source": pathlib.Path(audio).name,
+                "model": "faster-whisper large-v3",
+                "provider": provider,
+                "language": remote_language,
+                "duration": round(duration, 3),
+                "locale": ctx.locale,
+            },
+            "segments": copy.deepcopy(segments),
+        }
         pathlib.Path(out).with_name("transcript-raw.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1))
     merge_split_numbers(segments)
     fixed, extra = clean_with_script(segments, ref_txt)
-    doc = {"metadata": {"source": pathlib.Path(audio).name, "model": "faster-whisper large-v3", "language": language,
-                        "duration": round(info.duration, 3), "script_fixes": fixed, "dropped_zero_len": dropped, "dropped_not_in_script": extra}, "segments": segments}
+    doc = {
+        "metadata": {
+            "source": pathlib.Path(audio).name,
+            "model": "faster-whisper large-v3",
+            "provider": provider,
+            "language": remote_language,
+            "duration": round(duration, 3),
+            "script_fixes": fixed,
+            "dropped_zero_len": dropped,
+            "dropped_not_in_script": extra,
+        },
+        "segments": segments,
+    }
     pathlib.Path(out).write_text(json.dumps(doc, ensure_ascii=False, indent=1))
     n = sum(len(s["words"]) for s in segments)
-    print(f"✓ {out}: {len(segments)} segmentos, {n} palabras, {info.duration:.1f} s, {fixed} correcciones del guion, {dropped} palabras-fantasma, {extra} palabras fuera del guion descartadas")
+    print(f"✓ {out}: {len(segments)} segmentos, {n} palabras, {duration:.1f} s, {fixed} correcciones del guion, {dropped} palabras-fantasma, {extra} palabras fuera del guion descartadas")
 
 def merge_split_numbers(segments):
     """Whisper parte las cifras con decimales o guion en dos palabras (" 2" ",2" · " STS" "-61"):

@@ -16,7 +16,7 @@ Otras carpetas:
 | `nexa-academy/`, `nexa-explainer/` | Proyectos hermanos derivados de nexa-brief |
 | `nexa-render/` | Variante de render con diseño dinámico |
 | `nexa-docs/` | Documentación e investigaciones |
-| `html-templates-poc/`, `nexa-brief-web-scraping/` | Pruebas de concepto |
+| `html-templates-poc/`, `nexa-scraping/` | Pruebas de concepto |
 | `nexa-branding/` | Marca |
 
 

@@ -1,0 +1,1 @@
+"""Estado propio del MCP."""

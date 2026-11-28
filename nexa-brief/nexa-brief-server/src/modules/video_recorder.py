@@ -98,7 +98,8 @@ async def run(job: Job, niche_cfg: "NicheConfig") -> Job:
                 raise FileExistsError("El render ya existe; no se reemplaza un máster")
         moved = {}
         for source, destination in planned.items():
-            os.replace(source, destination)
+            from src.adapters.data.render_storage import move_completed_render
+            move_completed_render(source, destination)
             moved[source] = destination
         def moved_path(path):
             if path is None:

@@ -3,6 +3,8 @@ import type { ImagePost } from "@/features/image-posts/types";
 
 export function isPreparedVideo(video: ExplainerVideo): boolean {
   if (video.status === "en preparación") return true;
+  // El noticiero del asistente espera su paquete de publicación: sigue en Preparación.
+  if (video.status === "en publicacion") return true;
   if (video.scriptReviewRequired)
     return !(video.lastJob && ACTIVE_JOB_STATES.includes(video.lastJob.state));
   return (

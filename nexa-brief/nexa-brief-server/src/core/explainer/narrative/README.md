@@ -6,7 +6,7 @@ editar un JSON. Estudio que lo originó: `docs/investigaciones/estrategia-amaril
 | qué | dónde |
 |---|---|
 | estrategias | `src/skills/explainer/strategies/narrative/<id>.json` |
-| default por categoría | `src/skills/explainer/strategies/narrative/_active.json` (hoy: amarillista para todas) |
+| default por categoría | `src/skills/explainer/strategies/narrative/_active.json` (hoy: amarillista; NodeNews va sin arco: `"node_actualidad": null`) |
 | esquema | `models.py` (actos con orden + peso + intensidad, **sin segundos**; técnicas de retención; niveles de título; pregunta final; checks) |
 | puerto / adapter | `src/core/ports/narrative_port.py` / `src/adapters/narrative/` (JSON con caché por fecha) |
 | prompts | `prompts.py` (brief: bloque `narrativa`, incluida `retention`; producción: `production_lines`, con técnicas de retención) |

@@ -21,6 +21,7 @@ class ProfileLayout:
     tiktok_dir: Path
     web_data_dir: Path
     config_dir: Path
+    render_storage_root: Path | None = None
 
     @property
     def designs_dir(self) -> Path:
@@ -56,8 +57,18 @@ def layout_for_settings(settings) -> ProfileLayout:
     root = getattr(settings, "storage_profile_dir", None)
     version = getattr(settings, "storage_layout_version", 1)
     if root:
-        return resolve_profile_layout(Path(root), version)
+        layout = resolve_profile_layout(Path(root), version)
+        render_root = getattr(settings, "renders_dir", None)
+        storage_root = getattr(settings, "render_storage_root", None)
+        return replace(
+            layout,
+            renders_dir=Path(render_root) if render_root else layout.renders_dir,
+            render_storage_root=Path(storage_root) if storage_root else None,
+        )
     data = Path(settings.data_dir)
     layout = resolve_profile_layout(data.parent, 1)
+    render_root = getattr(settings, "renders_dir", None) or settings.output_dir
+    storage_root = getattr(settings, "render_storage_root", None)
     return replace(layout, data_dir=data, runtime_dir=data, cache_dir=data,
-                   resources_dir=data / "library/files", renders_dir=Path(settings.output_dir))
+                   resources_dir=data / "library/files", renders_dir=Path(render_root),
+                   render_storage_root=Path(storage_root) if storage_root else None)

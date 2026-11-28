@@ -56,6 +56,12 @@ export function AdminHeader() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const activeManagementLink = MANAGEMENT_LINKS.find((link) => isActive(link.href));
 
+  const handleSignOut = async () => {
+    await signOut({ redirect: false, redirectTo: "/" });
+    // Navega desde el origen actual para no usar 0.0.0.0 como host de destino.
+    window.location.replace("/");
+  };
+
   return (
     <nav className="nb-glass-nav fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-2 px-3 py-1 sm:px-6 2xl:px-10">
       <Link
@@ -269,7 +275,7 @@ export function AdminHeader() {
           type="button"
           aria-label={t("salir")}
           title={t("salir")}
-          onClick={() => signOut({ callbackUrl: "/" })}
+          onClick={handleSignOut}
           className="nb-btn-pill inline-flex size-9 items-center justify-center p-0"
         >
           <LogOutIcon className="size-4" aria-hidden="true" />

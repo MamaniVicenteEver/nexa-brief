@@ -1870,7 +1870,11 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.flow",
       "data": {
-        "native_name": "rough.flow"
+        "native_name": "rough.flow",
+        "domain_specific": true,
+        "domain_requirements": {
+          "nodes": "labels"
+        }
       }
     },
     {
@@ -1946,7 +1950,12 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.compare",
       "data": {
-        "native_name": "rough.compare"
+        "native_name": "rough.compare",
+        "domain_specific": true,
+        "domain_requirements": {
+          "small": "labeled",
+          "big": "labeled"
+        }
       }
     },
     {
@@ -2013,7 +2022,11 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.stack",
       "data": {
-        "native_name": "rough.stack"
+        "native_name": "rough.stack",
+        "domain_specific": true,
+        "domain_requirements": {
+          "items": "labels"
+        }
       }
     },
     {
@@ -2082,7 +2095,8 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.dsky",
       "data": {
-        "native_name": "rough.dsky"
+        "native_name": "rough.dsky",
+        "domain_specific": true
       }
     },
     {
@@ -2133,7 +2147,8 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.rope",
       "data": {
-        "native_name": "rough.rope"
+        "native_name": "rough.rope",
+        "domain_specific": true
       }
     },
     {
@@ -2222,7 +2237,13 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.gauge",
       "data": {
-        "native_name": "rough.gauge"
+        "native_name": "rough.gauge",
+        "domain_specific": true,
+        "domain_requirements": {
+          "from": "number",
+          "to": "number",
+          "label": "text"
+        }
       }
     },
     {
@@ -2304,7 +2325,8 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.descent",
       "data": {
-        "native_name": "rough.descent"
+        "native_name": "rough.descent",
+        "domain_specific": true
       }
     },
     {
@@ -2457,7 +2479,12 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.tally",
       "data": {
-        "native_name": "rough.tally"
+        "native_name": "rough.tally",
+        "domain_specific": true,
+        "domain_requirements": {
+          "count": "number",
+          "label": "text"
+        }
       }
     },
     {
@@ -2522,7 +2549,11 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.choice",
       "data": {
-        "native_name": "rough.choice"
+        "native_name": "rough.choice",
+        "domain_specific": true,
+        "domain_requirements": {
+          "options": "items"
+        }
       }
     },
     {
@@ -2586,7 +2617,11 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.timeline",
       "data": {
-        "native_name": "rough.timeline"
+        "native_name": "rough.timeline",
+        "domain_specific": true,
+        "domain_requirements": {
+          "items": "labels"
+        }
       }
     },
     {
@@ -2692,7 +2727,11 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.load",
       "data": {
-        "native_name": "rough.load"
+        "native_name": "rough.load",
+        "domain_specific": true,
+        "domain_requirements": {
+          "tasks": "items"
+        }
       }
     },
     {
@@ -2762,7 +2801,12 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.note",
       "data": {
-        "native_name": "rough.note"
+        "native_name": "rough.note",
+        "domain_specific": true,
+        "domain_requirements": {
+          "title": "text",
+          "note": "text"
+        }
       }
     },
     {
@@ -2857,7 +2901,12 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.network",
       "data": {
-        "native_name": "rough.network"
+        "native_name": "rough.network",
+        "domain_specific": true,
+        "domain_requirements": {
+          "center": "text",
+          "labels": "items"
+        }
       }
     },
     {
@@ -2929,7 +2978,12 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.browser",
       "data": {
-        "native_name": "rough.browser"
+        "native_name": "rough.browser",
+        "domain_specific": true,
+        "domain_requirements": {
+          "url": "text",
+          "title": "text"
+        }
       }
     },
     {
@@ -3020,7 +3074,12 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.counter",
       "data": {
-        "native_name": "rough.counter"
+        "native_name": "rough.counter",
+        "domain_specific": true,
+        "domain_requirements": {
+          "to": "number",
+          "label": "text"
+        }
       }
     },
     {
@@ -3127,7 +3186,12 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.notemark",
       "data": {
-        "native_name": "rough.notemark"
+        "native_name": "rough.notemark",
+        "domain_specific": true,
+        "domain_requirements": {
+          "title": "text",
+          "marks": "items"
+        }
       }
     },
     {
@@ -3424,7 +3488,8 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.careerLadder",
       "data": {
-        "native_name": "rough.careerLadder"
+        "native_name": "rough.careerLadder",
+        "domain_specific": true
       }
     },
     {
@@ -3522,7 +3587,8 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.codeReview",
       "data": {
-        "native_name": "rough.codeReview"
+        "native_name": "rough.codeReview",
+        "domain_specific": true
       }
     },
     {
@@ -3624,7 +3690,8 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.layoffMail",
       "data": {
-        "native_name": "rough.layoffMail"
+        "native_name": "rough.layoffMail",
+        "domain_specific": true
       }
     },
     {
@@ -3654,7 +3721,8 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.legalWarrant",
       "data": {
-        "native_name": "rough.legalWarrant"
+        "native_name": "rough.legalWarrant",
+        "domain_specific": true
       }
     },
     {
@@ -3685,7 +3753,8 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.temporaryChat",
       "data": {
-        "native_name": "rough.temporaryChat"
+        "native_name": "rough.temporaryChat",
+        "domain_specific": true
       }
     },
     {
@@ -3715,7 +3784,8 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.chatRedaction",
       "data": {
-        "native_name": "rough.chatRedaction"
+        "native_name": "rough.chatRedaction",
+        "domain_specific": true
       }
     },
     {
@@ -3746,7 +3816,8 @@
       "preview_kind": "iframe",
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.retentionCalendar",
       "data": {
-        "native_name": "rough.retentionCalendar"
+        "native_name": "rough.retentionCalendar",
+        "domain_specific": true
       }
     },
     {

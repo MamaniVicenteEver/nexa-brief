@@ -237,7 +237,13 @@ class PrivateMediaClient:
             percent = 80  # Local download and acknowledgement must finish before the step reaches 100%.
         else:
             percent = min(80, (percent // 20) * 20)
-        report_step_progress(percent / 100, event_driven=True, publish=True, source="vps")
+        report_step_progress(
+            percent / 100,
+            event_driven=True,
+            publish=True,
+            source="vps",
+            worker_state=status.get("state"),
+        )
 
     async def _download(self, client: httpx.AsyncClient, job_id: str, destination: Path | None = None) -> bytes:
         data = bytearray()

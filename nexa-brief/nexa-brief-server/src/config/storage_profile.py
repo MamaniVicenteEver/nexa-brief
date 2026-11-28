@@ -34,6 +34,12 @@ def load_profile(root: Path) -> dict:
 
 def apply_profile(values: dict) -> dict:
     values = dict(values)
+    render_storage = values.get("NEXA_VIDEO_STORAGE_DIR", values.get("video_storage_dir", "profile"))
+    render_storage_path = None
+    if render_storage and str(render_storage).strip().lower() != "profile":
+        render_storage_path = Path(str(render_storage)).expanduser()
+        if not render_storage_path.is_absolute():
+            raise ValueError("NEXA_VIDEO_STORAGE_DIR debe ser 'profile' o una ruta absoluta")
     root = values.get("NEXA_PROFILE_DIR")
     if "NEXA_PROFILE_DIR" not in values:
         selector = (
@@ -45,6 +51,11 @@ def apply_profile(values: dict) -> dict:
         # Path("") becomes "." in Pydantic; an explicit empty selection disables profiles.
         if "NEXA_PROFILE_DIR" in values:
             values["NEXA_PROFILE_DIR"] = None
+        if render_storage_path is not None:
+            render_root = render_storage_path / "profiles" / "default" / "renders"
+            values["render_storage_root"] = render_storage_path
+            values["renders_dir"] = render_root
+            values["output_dir"] = render_root
         return values
     root = Path(root).expanduser()
     profile = load_profile(root)
@@ -83,4 +94,9 @@ def apply_profile(values: dict) -> dict:
             "image_styles_dir": layout.config_dir / "image-styles",
         }
     )
+    if render_storage_path is not None:
+        render_root = render_storage_path / "profiles" / profile["id"] / "renders"
+        values["render_storage_root"] = render_storage_path
+        values["renders_dir"] = render_root
+        values["output_dir"] = render_root
     return values

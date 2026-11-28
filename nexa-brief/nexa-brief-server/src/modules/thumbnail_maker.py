@@ -183,18 +183,30 @@ async def ensure_for_job(file_paths: dict[str, str]) -> Path | None:
             return None
         path = Path(value)
         if layout.schema_version >= 3:
+            from src.adapters.data.job_output_paths import resolve_v3_job_output
             from src.adapters.data.runtime_paths import assert_profile_path
 
-            if not path.is_absolute():
-                path = layout.root / path
-            try:
-                assert_profile_path(path)
-            except ValueError:
-                return None
-            if not any(path.is_relative_to(root) for root in (
-                layout.productions_dir, layout.renders_dir, layout.resources_dir, layout.cache_dir,
-            )):
-                return None
+            if not path.is_absolute() and path.parts[:1] == ("renders",):
+                resolved = resolve_v3_job_output(path.as_posix())
+                if resolved is None:
+                    return None
+                path = resolved
+            else:
+                if not path.is_absolute():
+                    path = layout.root / path
+                if path.is_relative_to(layout.renders_dir):
+                    path = resolve_v3_job_output(str(path))
+                    if path is None:
+                        return None
+                else:
+                    try:
+                        assert_profile_path(path)
+                    except ValueError:
+                        return None
+                    if not any(path.is_relative_to(root) for root in (
+                        layout.productions_dir, layout.resources_dir, layout.cache_dir,
+                    )):
+                        return None
         return path if path.is_file() else None
 
     existing = selected_path(file_paths.get("thumbnail"))
@@ -206,10 +218,14 @@ async def ensure_for_job(file_paths: dict[str, str]) -> Path | None:
     out_dir = landscape.parent
     manifest = out_dir / "manifest.json"
     if layout.schema_version >= 3:
-        try:
-            parts = landscape.relative_to(layout.renders_dir).parts
-        except ValueError:
+        render_roots = [layout.renders_dir]
+        if layout.render_storage_root is not None:
+            from src.config.profile_layout import resolve_profile_layout
+            render_roots.append(resolve_profile_layout(layout.root, layout.schema_version).renders_dir)
+        render_root = next((root for root in render_roots if landscape.is_relative_to(root)), None)
+        if render_root is None:
             return None
+        parts = landscape.relative_to(render_root).parts
         if len(parts) != 5 or parts[0] != "videos" or parts[-1] != "video.mp4":
             return None
         production = layout.productions_dir / parts[1] / parts[2]

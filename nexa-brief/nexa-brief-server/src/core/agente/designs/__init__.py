@@ -1,0 +1,33 @@
+"""Adaptadores por diseno del modo asistente.
+
+El flujo comun (etapas, investigacion, imagenes, reintentos) esta en `flow.py`. Todo lo que cambia de un diseno a otro
+vive en un modulo de esta carpeta que expone las mismas funciones:
+
+    characters(), durations(), plan_request(minutes), create(producer, ...), research_limits(), media_limits(),
+    brief(rec, stage), scene_context(root, rec), deliver_script(...), audio(producer, production_id),
+    deliver_scene(producer, rec, escenas), progress(root)
+
+Agregar un diseno: escribir su modulo aqui y anadir en `enabled.json` su entrada con `"adaptador": "<modulo>"`.
+Lo que el asistente lee (instrucciones) sale de los documentos del propio diseno, no de este codigo.
+"""
+from __future__ import annotations
+
+import importlib
+
+from src.core.agente import catalog
+
+
+def optional(design_id: str):
+    """Modulo del diseno, o None si no esta habilitado para el modo asistente."""
+    entry = catalog.design(design_id)
+    if entry is None or not entry.get("adaptador"):
+        return None
+    return importlib.import_module(f"{__name__}.{entry['adaptador']}")
+
+
+def for_design(design_id: str):
+    module = optional(design_id)
+    if module is None:
+        from src.core.agente.flow import StageError
+        raise StageError([{"campo": "diseno", "problema": "no disponible en modo asistente"}], "ERR_NOT_FOUND")
+    return module

@@ -22,6 +22,6 @@ class NarrativeRepositoryPort(Protocol):
         """La estrategia validada. NarrativeNotFound / NarrativeInvalid si no se puede."""
         ...
 
-    def default_id(self, category_id: str) -> str:
+    def default_id(self, category_id: str) -> str | None:
         """La estrategia por defecto de la categoría (o la general)."""
         ...

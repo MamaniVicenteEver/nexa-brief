@@ -69,19 +69,19 @@ export function ComponentCardView({
     >
       <div
         data-preview-frame
-        className="relative w-full overflow-hidden bg-black"
+        className="relative w-full overflow-hidden bg-black max-sm:[&>*]:scale-[1.05]"
         style={{ aspectRatio: `${preset.width} / ${preset.height}` }}
       >
         {preview}
       </div>
       <div className="space-y-2 border-t border-nb-line p-4">
         <div className="flex min-w-0 items-baseline justify-between gap-1">
-          <h2 id={titleId} className={`min-w-0 break-words font-mono font-semibold ${subtitle ? "text-[11px] tracking-tight" : "text-xs"}`}>
+          <h2 id={titleId} className={`min-w-0 break-words font-mono font-semibold ${subtitle ? "text-[11px] tracking-tight max-sm:text-[0.869rem]" : "text-xs max-sm:text-[0.94875rem]"}`}>
             {name}
           </h2>
-          {subtitle && <p className="min-w-0 text-right text-[11px] font-medium tracking-tight">{subtitle}</p>}
+          {subtitle && <p className="min-w-0 text-right text-[11px] font-medium tracking-tight max-sm:text-[0.831875rem]">{subtitle}</p>}
         </div>
-        <p className="text-sm leading-relaxed text-nb-ink-soft">
+        <p className="text-sm leading-relaxed text-nb-ink-soft max-sm:text-[1.106875rem]">
           {summary || "Sin descripción disponible."}
         </p>
         {tags?.length ? (
@@ -89,14 +89,14 @@ export function ComponentCardView({
             {[...new Set(tags)].map((tag) => (
               <li
                 key={tag}
-                className="rounded-full border border-nb-line px-2 py-0.5 text-xs text-nb-ink-soft"
+                className="rounded-full border border-nb-line px-2 py-0.5 text-xs text-nb-ink-soft max-sm:text-[0.9075rem]"
               >
                 {tag}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-xs text-nb-ink-soft">Sin etiquetas</p>
+          <p className="text-xs text-nb-ink-soft max-sm:text-[0.9075rem]">Sin etiquetas</p>
         )}
       </div>
     </article>

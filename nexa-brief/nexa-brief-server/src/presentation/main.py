@@ -38,6 +38,7 @@ from src.presentation.api.routers import (
     image_posts,
     publications,
     showcase,
+    agente,
 )
 
 
@@ -51,6 +52,10 @@ async def lifespan(app: FastAPI):
     setup_logging(settings.log_level)
     from src.config.profile_layout import layout_for_settings
     startup_layout = layout_for_settings(settings)
+    from src.config.render_storage import validate_render_storage
+    render_root = validate_render_storage(settings, startup_layout)
+    if settings.output_dir.resolve() != render_root.resolve():
+        raise RuntimeError("OUTPUT_DIR y NEXA_VIDEO_STORAGE_DIR no apuntan al mismo almacenamiento de renders")
     settings.output_dir.mkdir(parents=True, exist_ok=True)
     (startup_layout.logs_dir if startup_layout.schema_version >= 3 else settings.output_dir / "logs").mkdir(parents=True, exist_ok=True)
     # output/node_tech, output/node_history, output/node_motion/letras, …
@@ -275,6 +280,7 @@ app.include_router(sound_design.router, prefix="/api/v1")
 app.include_router(categories.router, prefix="/api/v1")
 app.include_router(catalog.router, prefix="/api/v1")
 app.include_router(voice.router, prefix="/api/v1")
+app.include_router(agente.router, prefix="/api/v1")
 # YouTube OAuth 2.0 server-side flow
 app.include_router(youtube_oauth.router)
 

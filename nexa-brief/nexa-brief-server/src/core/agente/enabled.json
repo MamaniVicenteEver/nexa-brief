@@ -1,0 +1,51 @@
+{
+  "agente_productor": "claude",
+  "categorias": [
+    {
+      "id": "node_actualidad",
+      "nombre": "NodeNews",
+      "disenos": [
+        {
+          "id": "cara-a-cara",
+          "nombre": "Cara a Cara",
+          "descripcion": "Video vertical 9:16 con una presentadora animada que explica el tema, con fotos y clips de apoyo.",
+          "requiere_personaje": true,
+          "formato": "9:16",
+          "adaptador": "cara_a_cara",
+          "miniatura": false
+        }
+      ]
+    },
+    {
+      "id": "node_atlas",
+      "nombre": "NodeAtlas",
+      "disenos": [
+        {
+          "id": "sandbox-a476d9552a6cf43f01c78eb8",
+          "nombre": "Resumen geopolítico · Atlas noticiero",
+          "descripcion": "Resumen de noticias de la semana o del día sobre un globo 3D: mapa, cifras, hemiciclos, retratos y trayectos, con voz de locutor de noticiero.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "noticiero",
+          "contrato": "nodeatlas/atlas-cinematico/_atlas/noticiero/agente.json",
+          "miniatura": true
+        }
+      ]
+    },
+    {
+      "id": "node_tech",
+      "nombre": "NodeTech",
+      "disenos": [
+        {
+          "id": "rough",
+          "nombre": "Prototipo",
+          "descripcion": "Video explicativo con narracion directa y dibujos tipo boceto, sin personaje.",
+          "requiere_personaje": false,
+          "formato": "16:9",
+          "miniatura": true,
+          "adaptador": "rough"
+        }
+      ]
+    }
+  ]
+}

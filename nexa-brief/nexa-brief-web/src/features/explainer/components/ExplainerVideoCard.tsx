@@ -145,11 +145,13 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
     ? tx("studio.scriptReview")
     : isReviewDemo(video)
       ? t("prep.statusReadyForReview")
-      : !video.ready
-        ? t("prep.statusPreparing")
-        : recorded
-          ? t("prep.statusRendered")
-          : t("prep.statusReady");
+      : video.status === "en publicacion"
+        ? t("prep.statusAwaitingPublication")
+        : !video.ready
+          ? t("prep.statusPreparing")
+          : recorded
+            ? t("prep.statusRendered")
+            : t("prep.statusReady");
 
   const trigger = (
     <button

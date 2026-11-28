@@ -65,7 +65,7 @@ class JsonNarrativeRepository:
 
         return self._read(path, parse)
 
-    def default_id(self, category_id: str) -> str:
+    def default_id(self, category_id: str) -> str | None:
         path = self.root / ACTIVE_FILE
         if not path.is_file():
             raise NarrativeNotFound("falta el archivo de defaults", path=path)
@@ -75,12 +75,14 @@ class JsonNarrativeRepository:
                 data = json.loads(text)
             except json.JSONDecodeError as exc:
                 raise NarrativeInvalid(f"JSON mal formado: {exc}", path=path) from exc
-            if not isinstance(data, dict) or not all(isinstance(v, str) for v in data.values()):
+            if not isinstance(data, dict) or not all(v is None or isinstance(v, str) for v in data.values()):
                 raise NarrativeInvalid('debe ser {"_default": "<id>", "<categoría>": "<id>"}', path=path)
             return data
 
         active = self._read(path, parse)
-        selected = active.get(category_id) or active.get("_default")
+        if category_id in active:
+            return active[category_id]          # null: esta categoría va sin arco narrativo
+        selected = active.get("_default")
         if not selected:
             raise NarrativeInvalid(f"no define '_default' ni '{category_id}'", path=path, field="_default")
         return selected

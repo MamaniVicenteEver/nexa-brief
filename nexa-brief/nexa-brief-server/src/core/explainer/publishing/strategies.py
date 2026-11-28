@@ -68,6 +68,8 @@ class TitleStrategy(_Strategy):
     hook_strategies: dict[str, HookStrategy]
     # Guía para quien escribe (persona o IA); no se valida automáticamente.
     wow_filter: list[str]
+    # Tono que recibe el agente del brief de guion; vacío = no se envía.
+    guia_brief: str = ""
 
 
 class TextOnlyRules(_Rules):
@@ -256,6 +258,15 @@ def active_strategies(category_id: str, overrides: dict[str, str] | None = None)
         raise StrategyError(f"active.json no define estrategia para {missing} en '{category_id}'")
     loaded = {piece: load_strategy(piece, selection[piece]) for piece in PIECES}
     return ActiveStrategies(category=load_category(category_id), **loaded)  # type: ignore[arg-type]
+
+
+def title_strategy_for(category_id: str) -> TitleStrategy:
+    """Estrategia de títulos de una categoría, sin exigir el perfil de categoría (para el brief del asistente)."""
+    active = _read_cached(explainer_skills_dir() / "active.json", _parse_active)
+    chosen = {**active.get("_default", {}), **active.get(category_id, {})}.get("title")
+    if not chosen:
+        raise StrategyError(f"active.json no define título para {category_id}")
+    return load_strategy("title", chosen)  # type: ignore[return-value]
 
 
 @dataclass(frozen=True)

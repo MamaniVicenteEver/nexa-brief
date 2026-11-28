@@ -33,20 +33,58 @@ def _resource_path(key: str | Path) -> tuple[str, Path]:
     key = Path(key)
     if key.is_absolute() or not key.parts or ".." in key.parts or "\\" in str(key):
         raise ValueError("storage_key debe ser una ruta relativa válida")
-    root = layout.root.resolve()
-    unresolved = root / key
+    render_key = key.parts[0] == "renders"
+    root = layout.renders_dir if render_key else layout.root
+    relative = Path(*key.parts[1:]) if render_key else key
+    if not relative.parts:
+        raise ValueError("storage_key debe señalar un archivo de render")
+    root = root.absolute()
+    if root.is_symlink():
+        raise ValueError("storage_key no puede atravesar enlaces simbólicos")
+    if render_key and not root.is_relative_to(layout.root.absolute()):
+        from src.config.render_storage import assert_render_storage_mounted
+
+        assert_render_storage_mounted(layout)
+    unresolved = root / relative
     for part in (unresolved, *unresolved.parents):
         if part.is_symlink():
             raise ValueError("storage_key no puede atravesar enlaces simbólicos")
         if part == root:
             break
-    path = (root / key).resolve()
-    allowed = (layout.productions_dir, layout.renders_dir, layout.resources_dir, layout.sandbox_dir)
-    if not path.is_relative_to(root) or not any(
-        path != directory.resolve() and path.is_relative_to(directory.resolve()) for directory in allowed
-    ):
+    path = unresolved.resolve()
+    if render_key:
+        render_root = root.resolve()
+        valid = path != render_root and path.is_relative_to(render_root)
+        if valid and not path.exists() and not render_root.is_relative_to(layout.root.resolve()):
+            from src.config.profile_layout import resolve_profile_layout
+            legacy_root = resolve_profile_layout(layout.root, layout.schema_version).renders_dir.absolute()
+            if legacy_root.is_symlink():
+                raise ValueError("storage_key no puede atravesar enlaces simbólicos")
+            legacy_unresolved = legacy_root / relative
+            current = legacy_unresolved
+            while current != legacy_root:
+                if current.is_symlink():
+                    raise ValueError("storage_key no puede atravesar enlaces simbólicos")
+                current = current.parent
+            if legacy_root.is_symlink():
+                raise ValueError("storage_key no puede atravesar enlaces simbólicos")
+            legacy_path = legacy_unresolved.resolve()
+            if legacy_path.is_relative_to(legacy_root.resolve()) and legacy_path.is_file():
+                path = legacy_path
+    else:
+        profile_root = layout.root.resolve()
+        allowed = (layout.productions_dir, layout.resources_dir, layout.sandbox_dir)
+        valid = path.is_relative_to(profile_root) and any(
+            path != directory.resolve() and path.is_relative_to(directory.resolve()) for directory in allowed
+        )
+    if not valid:
         raise ValueError("storage_key fuera de las carpetas de contenido del perfil")
     return key.as_posix(), path
+
+
+def resolve_resource_path(storage_key: str | Path) -> Path:
+    """Resolve a registered resource key (render or profile asset) safely."""
+    return _resource_path(storage_key)[1]
 
 
 async def upsert_video(video_id: str, production_id: str, *, details: dict[str, Any] | None = None) -> dict:
@@ -155,7 +193,6 @@ async def register_recording(video_id: str, recording_id: str, *, outputs: list[
     """Agrega una grabación y sus archivos sin duplicar sus bytes."""
     import hashlib
     from src.core.data import get_data_store
-    root = _layout().root.resolve()
     _id(video_id, "video_id")
     _id(recording_id, "recording_id")
     from src.core.markets import normalize_locale
@@ -164,7 +201,8 @@ async def register_recording(video_id: str, recording_id: str, *, outputs: list[
         raise ValueError("revision inválida")
     refs = []
     for path in outputs:
-        key = path.relative_to(root).as_posix()
+        from src.config.content_paths import content_key
+        key = content_key(path)
         asset_id = hashlib.sha256(f"{video_id}:{key}".encode()).hexdigest()
         refs.append((await register_resource(video_id, key, kind="video", asset_id=asset_id))["asset_id"])
     async with get_data_store().coordination("content-video-" + video_id):

@@ -6265,6 +6265,194 @@
         "native_name": "noticiero.timeline"
       },
       "family": "noticiero"
+    },
+    {
+      "id": "noticiero.miniatura-texto",
+      "name": "noticiero.miniatura-texto",
+      "label": "Miniatura A · Texto",
+      "kind": "component",
+      "summary": "Miniatura solo texto sobre el cuadro del video: titular de 2 o 3 renglones con una palabra en acento.",
+      "tags": [
+        "miniatura",
+        "intro",
+        "noticiero",
+        "texto",
+        "A"
+      ],
+      "family": "noticiero",
+      "params": {
+        "text": {
+          "type": "string",
+          "required": true,
+          "doc": "Titular en renglones separados por salto de línea: 2 o 3 renglones, 5 a 9 palabras en total, máximo 18 caracteres por renglón."
+        },
+        "accent": {
+          "type": "string",
+          "default": "",
+          "doc": "Palabra del titular que va en acento; debe estar entera dentro de un renglón."
+        },
+        "strap": {
+          "type": "string",
+          "default": "",
+          "doc": "Antetítulo opcional (lugar · fecha). Déjalo vacío salvo que aporte un dato."
+        },
+        "palette": {
+          "type": "enum",
+          "default": "brand",
+          "options": [
+            "brand",
+            "alert"
+          ],
+          "doc": "brand = identidad del diseño; alert = alerta clásica."
+        }
+      },
+      "example": {
+        "text": "NOTICIAS\nDE HOY",
+        "accent": "HOY",
+        "palette": "brand"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=atlas&c=common.tabloid&p=%7B%22text%22%3A+%22NOTICIAS+DE+HOY%22%2C+%22accent%22%3A+%22HOY%22%2C+%22palette%22%3A+%22brand%22%7D&paused=1&solo=1",
+      "data": {
+        "native_name": "common.tabloid",
+        "design": "atlas",
+        "opcion": "A",
+        "uso": "Úsala cuando el titular basta por sí solo y no hay una foto que lo acompañe bien. Es la alternativa A de la pareja de títulos."
+      }
+    },
+    {
+      "id": "noticiero.miniatura-texto-imagen",
+      "name": "noticiero.miniatura-texto-imagen",
+      "label": "Miniatura B · Texto e imagen",
+      "kind": "component",
+      "summary": "Miniatura con una foto real a un lado y el texto en la zona oscura: la imagen dice de qué trata y el texto qué pasó.",
+      "tags": [
+        "miniatura",
+        "intro",
+        "noticiero",
+        "texto",
+        "imagen",
+        "B"
+      ],
+      "family": "noticiero",
+      "params": {
+        "text": {
+          "type": "string",
+          "required": true,
+          "doc": "2 a 5 palabras. No repitas palabras de 4 letras o más del título de su pareja."
+        },
+        "src": {
+          "type": "image",
+          "required": true,
+          "doc": "Id de un medio de la lista del video, con crédito. Retrato o foto del hecho; el sujeto ocupa 40 % o más del cuadro."
+        },
+        "imageSide": {
+          "type": "enum",
+          "default": "right",
+          "options": [
+            "left",
+            "right"
+          ],
+          "doc": "Lado de la foto."
+        },
+        "composition": {
+          "type": "string",
+          "required": true,
+          "doc": "Qué muestra la foto y dónde queda el texto: zona libre de un tercio, rostro sin tapar."
+        }
+      },
+      "example": {
+        "text": "CITA EN SHENZHEN",
+        "imageSide": "right"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=atlas&c=common.tabloid&p=%7B%22text%22%3A+%22CITA+EN+SHENZHEN%22%2C+%22imageSide%22%3A+%22right%22%7D&paused=1&solo=1",
+      "data": {
+        "native_name": "common.tabloid",
+        "design": "atlas",
+        "opcion": "B",
+        "uso": "Es la miniatura por defecto cuando hay un retrato o una foto del hecho con crédito. La imagen dice de qué trata la noticia y el texto dice qué pasó."
+      }
+    },
+    {
+      "id": "noticiero.miniatura-tabloide",
+      "name": "noticiero.miniatura-tabloide",
+      "label": "Miniatura C · Tabloide",
+      "kind": "component",
+      "summary": "Miniatura de alerta: titular grande con acento, foto y una cifra en recuadro. Es la de mayor contraste.",
+      "tags": [
+        "miniatura",
+        "intro",
+        "noticiero",
+        "tabloide",
+        "C"
+      ],
+      "family": "noticiero",
+      "params": {
+        "text": {
+          "type": "string",
+          "required": true,
+          "doc": "Máximo 6 palabras; no repitas palabras de 4 letras o más del título de su pareja."
+        },
+        "src": {
+          "type": "image",
+          "required": true,
+          "doc": "Id de un medio con crédito; el foco debe caer en el sujeto."
+        },
+        "accent": {
+          "type": "string",
+          "default": "",
+          "doc": "Palabra del titular que va en acento; entera dentro del titular."
+        },
+        "bullet": {
+          "type": "string",
+          "default": "",
+          "doc": "Cifra con dígitos y leyenda (ej.: «250 PUESTOS»). El dato debe estar en el guion."
+        },
+        "palette": {
+          "type": "enum",
+          "default": "brand",
+          "options": [
+            "brand",
+            "alert"
+          ],
+          "doc": "brand = identidad; alert = rojo y amarillo de alerta."
+        },
+        "mode": {
+          "type": "enum",
+          "default": "impact",
+          "options": [
+            "impact",
+            "split"
+          ],
+          "doc": "Foto única (impact) o dos fotos (split)."
+        },
+        "marker": {
+          "type": "bool",
+          "default": false,
+          "doc": "Marca alrededor del foco; exige focus."
+        },
+        "focus": {
+          "type": "array",
+          "default": null,
+          "doc": "[x, y, r] normalizados sobre el recorte visible de la foto; 0 < r ≤ 0.5."
+        }
+      },
+      "example": {
+        "text": "TRES POTENCIAS EN LA MESA",
+        "accent": "TRES",
+        "bullet": "SHENZHEN · PRÓXIMA SEMANA",
+        "palette": "brand",
+        "mode": "impact"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=atlas&c=common.tabloid&p=%7B%22text%22%3A+%22TRES+POTENCIAS+EN+LA+MESA%22%2C+%22accent%22%3A+%22TRES%22%2C+%22bullet%22%3A+%22SHENZHEN+%C2%B7+PR%C3%93XIMA+SEMANA%22%2C+%22palette%22%3A+%22brand%22%2C+%22mode%22%3A+%22impact%22%7D&paused=1&solo=1",
+      "data": {
+        "native_name": "common.tabloid",
+        "design": "atlas",
+        "opcion": "C",
+        "uso": "Úsala para el dato más fuerte del video. La cifra debe estar en el guion y la foto debe tener al sujeto en el foco."
+      }
     }
   ],
   "groups": [

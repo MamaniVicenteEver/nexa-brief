@@ -1,0 +1,217 @@
+---
+import { ArrowRight, Download, X } from '@lucide/astro';
+import { text, type Locale } from '@/shared/lib/locale';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+// Explorations are kept separate from the confirmed channel catalog.
+const identities = [
+  { name: 'NodeScience', logo: 'nodescience-cocodrilo.png', description: { es: 'Ciencia, descubrimientos e investigación.', en: 'Science, discoveries and research.' } },
+  { name: 'NodeNature', logo: 'nodenature-colibri.png', description: { es: 'Animales, ecosistemas y conservación.', en: 'Animals, ecosystems and conservation.' } },
+  { name: 'NodeOcean', logo: 'nodeocean-ballena.png', description: { es: 'Vida marina, océanos y sus misterios.', en: 'Marine life, oceans and their mysteries.' } },
+  { name: 'NodeSpace', logo: 'nodespace-cohete.png', description: { es: 'Exploración espacial, astronomía y universo.', en: 'Space exploration, astronomy and the universe.' } },
+  { name: 'NodeNews', logo: 'nodenews-elefante.png', description: { es: 'Actualidad explicada con claridad y contexto.', en: 'Current affairs explained with clarity and context.' } },
+  { name: 'NodeBusiness', logo: 'nodebusiness-leon.png', description: { es: 'Empresas, emprendimiento y estrategias.', en: 'Companies, entrepreneurship and strategy.' } },
+  { name: 'NodeEngineering', logo: 'nodeengineering-castor.png', description: { es: 'Máquinas, construcciones e infraestructuras.', en: 'Machines, construction and infrastructure.' } },
+  { name: 'NodeMoney', logo: 'nodemoney-hormiga.png', description: { es: 'Finanzas personales, ahorro y decisiones.', en: 'Personal finance, saving and decisions.' } },
+  { name: 'NodeJustice', logo: 'nodejustice-dama.png', description: { es: 'Justicia, derechos y sociedad.', en: 'Justice, rights and society.' } },
+  { name: 'NodeSports', logo: 'nodesports-atleta.png', description: { es: 'Deporte, atletas e historias de esfuerzo.', en: 'Sport, athletes and stories of effort.' } },
+  { name: 'NodeTravel', logo: 'nodetravel-avion.png', description: { es: 'Destinos, culturas y maneras de viajar.', en: 'Destinations, cultures and ways to travel.' } },
+  { name: 'NodeCulture', logo: 'nodeculture-pavo.png', description: { es: 'Arte, tradiciones y expresiones culturales.', en: 'Art, traditions and cultural expression.' } },
+  { name: 'NodeHealth', logo: 'nodehealth-vida.png', description: { es: 'Salud, bienestar y hábitos de vida.', en: 'Health, wellbeing and daily habits.' } },
+  { name: 'NodeGaming', logo: 'nodegaming-poliedro.png', description: { es: 'Videojuegos, mundos y comunidad.', en: 'Video games, worlds and community.' } },
+  { name: 'NodeVersus', logo: 'nodeversus-vs.png', description: { es: 'Comparativas para entender las diferencias.', en: 'Comparisons that clarify the differences.' } },
+];
+---
+<section class="secondary" aria-labelledby="secondary-title">
+  <div class="secondary__heading">
+    <div>
+      <span class="eyebrow">{text(locale, 'LA RED SIGUE CRECIENDO', 'THE NETWORK KEEPS GROWING')}</span>
+      <h2 id="secondary-title">{text(locale, 'Nuevas perspectivas.', 'New perspectives.')}</h2>
+    </div>
+    <p>{text(locale, 'Identidades en desarrollo para explorar nuevas ideas y contar más historias.', 'Identities in development to explore new ideas and tell more stories.')}</p>
+  </div>
+  <div class="secondary__grid">
+    {identities.map(({ name, logo, description }) => (
+      <article class="secondary__card">
+        <div class="secondary__main">
+          <div class:list={['secondary__mark', { 'secondary__mark--inverse': name === 'NodeTravel' }]}>
+            <img src={`/assets/secondary/${logo}`} alt="" loading="lazy" width="96" height="96" />
+          </div>
+          <div class="secondary__copy">
+            <h3>{name}</h3>
+            <p>{description[locale]}</p>
+          </div>
+        </div>
+        <div class="secondary__actions">
+          <button
+            class="text-button secondary__identity"
+            type="button"
+            aria-haspopup="dialog"
+            data-secondary-identity-open
+            data-identity-name={name}
+            data-identity-description={description[locale]}
+            data-identity-logo={`/assets/secondary/${logo}`}
+          >
+            {text(locale, 'Ver identidad', 'View identity')}
+            <ArrowRight size={16} />
+          </button>
+          <span class="secondary__channel-state">
+            {text(locale, 'Canal en preparación', 'Channel in preparation')}
+          </span>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+<dialog class="preview-dialog secondary-dialog" id="secondary-identity-dialog" aria-labelledby="secondary-dialog-title" data-locale={locale}>
+  <div class="preview-dialog__top">
+    <div>
+      <span class="eyebrow">NODE / {text(locale, 'IDENTIDAD EN DESARROLLO', 'IDENTITY IN DEVELOPMENT')}</span>
+      <h2 id="secondary-dialog-title">NODE</h2>
+    </div>
+    <button type="button" class="icon-button" data-secondary-dialog-close aria-label={text(locale, 'Cerrar identidad', 'Close identity')}>
+      <X size={22} />
+    </button>
+  </div>
+  <div class="secondary-dialog__content">
+    <div class="secondary-dialog__mark" data-secondary-dialog-mark>
+      <img data-secondary-dialog-image alt="" width="240" height="240" />
+    </div>
+    <div>
+      <p class="secondary-dialog__description" data-secondary-dialog-description></p>
+      <p class="secondary-dialog__note">{text(locale, 'El canal y sus perfiles públicos se añadirán cuando estén confirmados.', 'The channel and its public profiles will be added once confirmed.')}</p>
+    </div>
+  </div>
+  <div class="secondary-dialog__downloads">
+    <a class="button button--secondary button--small" data-secondary-logo-download>
+      <Download size={16} />
+      {text(locale, 'Descargar logo PNG', 'Download PNG logo')}
+    </a>
+    <div class="secondary-dialog__covers">
+      <span class="eyebrow">{text(locale, 'PORTADAS', 'COVERS')}</span>
+      <div>
+        <button class="button button--secondary button--small" type="button" data-secondary-cover="youtube">YouTube · 16:9</button>
+        <button class="button button--secondary button--small" type="button" data-secondary-cover="facebook">Facebook · 16:9</button>
+        <button class="button button--secondary button--small" type="button" data-secondary-cover="instagram">Instagram · 1:1</button>
+        <button class="button button--secondary button--small" type="button" data-secondary-cover="tiktok">TikTok · 1:1</button>
+      </div>
+    </div>
+  </div>
+  <p class="secondary-dialog__status" data-secondary-dialog-status role="status" aria-live="polite"></p>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#secondary-identity-dialog');
+  if (dialog) {
+    let activeLogo = '';
+    let activeName = '';
+    let activeDescription = '';
+    const image = dialog.querySelector<HTMLImageElement>('[data-secondary-dialog-image]');
+    const mark = dialog.querySelector<HTMLElement>('[data-secondary-dialog-mark]');
+    const status = dialog.querySelector<HTMLElement>('[data-secondary-dialog-status]');
+    const isEnglish = dialog.dataset.locale === 'en';
+    const feedback = (es: string, en: string) => { if (status) status.textContent = isEnglish ? en : es; };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-secondary-identity-open]').forEach((button) => {
+      button.addEventListener('click', () => {
+        activeName = button.dataset.identityName ?? '';
+        activeLogo = button.dataset.identityLogo ?? '';
+        activeDescription = button.dataset.identityDescription ?? '';
+        const title = dialog.querySelector<HTMLElement>('#secondary-dialog-title');
+        const description = dialog.querySelector<HTMLElement>('[data-secondary-dialog-description]');
+        const download = dialog.querySelector<HTMLAnchorElement>('[data-secondary-logo-download]');
+        if (title) title.textContent = activeName;
+        if (description) description.textContent = activeDescription;
+        if (image) { image.src = activeLogo; image.alt = activeName; }
+        mark?.classList.toggle('secondary-dialog__mark--inverse', activeName === 'NodeTravel');
+        if (download) { download.href = activeLogo; download.download = `${activeName.toLowerCase()}-logo.png`; }
+        feedback('', '');
+        dialog.showModal();
+        document.documentElement.classList.add('dialog-open');
+      });
+    });
+    dialog.querySelector('[data-secondary-dialog-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => document.documentElement.classList.remove('dialog-open'));
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+    dialog.querySelectorAll<HTMLButtonElement>('[data-secondary-cover]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const platform = button.dataset.secondaryCover ?? 'youtube';
+        const formats: Record<string, [number, number]> = {
+          youtube: [2560, 1440], facebook: [1640, 924], instagram: [1080, 1080], tiktok: [1080, 1080],
+        };
+        const [width, height] = formats[platform] ?? [2560, 1440];
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { feedback('No se pudo crear la portada.', 'Could not create the cover.'); return; }
+        ctx.fillStyle = '#172a22'; ctx.fillRect(0, 0, width, height);
+        ctx.strokeStyle = '#6b7b64'; ctx.globalAlpha = 0.24; ctx.lineWidth = Math.max(1, width / 2560);
+        for (let x = -height; x < width; x += width / 16) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + height, height); ctx.stroke(); }
+        ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.fillStyle = '#d2c4a8';
+        ctx.font = `600 ${width * 0.012}px Arial`; ctx.fillText('NODE MEDIA NETWORK', width / 2, height * 0.16);
+        const emblem = new Image(); emblem.src = activeLogo;
+        try {
+          await emblem.decode();
+          const size = Math.min(height * 0.34, width * 0.2);
+          const frame = size * 1.18;
+          const frameX = (width - frame) / 2;
+          const frameY = height * 0.22 - (frame - size) / 2;
+          ctx.beginPath();
+          ctx.roundRect(frameX, frameY, frame, frame, Math.max(8, width * 0.004));
+          ctx.fillStyle = activeName === 'NodeTravel' ? '#172a22' : '#f0eadb';
+          ctx.fill();
+          ctx.strokeStyle = '#b9a77f';
+          ctx.lineWidth = Math.max(2, width * 0.001);
+          ctx.stroke();
+          ctx.drawImage(emblem, (width - size) / 2, height * 0.22, size, size);
+        } catch { /* Continue with the typographic cover if an image cannot be decoded. */ }
+        ctx.fillStyle = '#f3f0e8'; ctx.font = `500 ${width * 0.06}px Georgia`;
+        ctx.fillText(activeName.toUpperCase(), width / 2, height * 0.69);
+        ctx.fillStyle = '#d2c4a8'; ctx.font = `500 ${width * 0.014}px Arial`;
+        const line = activeDescription;
+        ctx.fillText(line, width / 2, height * 0.76, width * 0.78);
+        const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) { feedback('No se pudo crear la portada.', 'Could not create the cover.'); return; }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a'); link.href = url;
+        link.download = `${activeName.toLowerCase()}-${platform}-cover.png`;
+        document.body.append(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        feedback('Portada descargada.', 'Cover downloaded.');
+      });
+    });
+  }
+</script>
+<style>
+  .secondary { margin-top: var(--space-9); padding-top: var(--space-7); border-top: 1px solid var(--color-border); }
+  .secondary__heading { display: flex; align-items: end; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-6); }
+  .secondary__heading h2 { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 400; line-height: 1.1; }
+  .secondary__heading > p { max-width: 25rem; margin: 0; color: var(--color-muted); font-size: var(--text-base); line-height: 1.65; }
+  .secondary__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .secondary__card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3); min-width: 0; min-height: 160px; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+  .secondary__main { display: flex; align-items: center; gap: var(--space-4); min-width: 0; flex: 1; }
+  .secondary__actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); border-top: 1px solid var(--color-border); padding-top: 11px; }
+  .secondary__identity { font-size: .73rem; }
+  .secondary__channel-state { color: var(--color-muted); font-size: .62rem; font-weight: 600; text-align: right; }
+  .secondary__mark { display: grid; flex: 0 0 76px; width: 76px; height: 76px; place-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-button); background: #f0eadb; }
+  .secondary__mark img { width: 86%; height: 86%; object-fit: contain; }
+  .secondary__mark--inverse { background: #172a22; }
+  .secondary__mark--inverse img { filter: invert(1); }
+  .secondary__copy { min-width: 0; }
+  .secondary__copy h3 { margin: 0 0 5px; font-family: var(--font-body); color: var(--color-ink); font-size: var(--text-sm); font-weight: 800; letter-spacing: .035em; text-transform: uppercase; }
+  .secondary__copy p { margin: 0; color: var(--color-muted); font-size: var(--text-sm); line-height: 1.5; }
+  .secondary-dialog { width: min(680px, calc(100% - 32px)); }
+  .secondary-dialog__content { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 24px; padding: 24px 28px; background: var(--color-page); }
+  .secondary-dialog__mark { display: grid; aspect-ratio: 1; place-items: center; padding: 15px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: #f0eadb; }
+  .secondary-dialog__mark img { width: 100%; height: 100%; object-fit: contain; }
+  .secondary-dialog__mark--inverse { background: #172a22; }
+  .secondary-dialog__description { margin: 0; color: var(--color-ink); font-size: var(--text-base); line-height: 1.65; }
+  .secondary-dialog__note { margin: 12px 0 0; color: var(--color-muted); font-size: var(--text-sm); line-height: 1.6; }
+  .secondary-dialog__downloads { display: grid; gap: 18px; padding: 20px 28px 8px; }
+  .secondary-dialog__downloads > a { justify-self: start; }
+  .secondary-dialog__covers > span { display: block; margin-bottom: 10px; }
+  .secondary-dialog__covers > div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .secondary-dialog__status { min-height: 1.2em; margin: 8px 28px 20px; color: var(--color-success); font-size: var(--text-sm); }
+  @media (max-width: 650px) { .secondary-dialog__content { grid-template-columns: 1fr; gap: 16px; padding: 16px; } .secondary-dialog__mark { width: 150px; margin-inline: auto; } .secondary-dialog__downloads { padding-inline: 16px; } .secondary-dialog__status { margin-inline: 16px; } .secondary__channel-state { font-size: .58rem; } }
+  @media (max-width: 900px) { .secondary__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 650px) { .secondary { margin-top: var(--space-7); } .secondary__heading { display: block; } .secondary__heading > p { margin-top: var(--space-4); } .secondary__grid { grid-template-columns: 1fr; gap: var(--space-3); } }
+</style>

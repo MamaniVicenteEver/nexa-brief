@@ -1,0 +1,34 @@
+{
+  "id": "title_noticia_neutral_v1",
+  "piece": "title",
+  "name": "NOTICIA NEUTRAL: qué pasó, qué se sabe, por qué importa; 3 opciones",
+  "description": "Título de noticias explicadas: dice lo que pasó o lo que se confirma, y trae fecha o contexto cuando hay cifras. Sin alarma, sin suspenso ni ganchos de casi-desastre: el video tiene que cumplir lo que promete. Tres títulos con enfoques distintos (qué pasó, qué se sabe, por qué importa). Calidad: solo hechos de las fuentes del guion; no inventar cifras, citas ni consecuencias; lo no confirmado se dice como tal («según», «aún no se confirma», «se investiga»). Sin emojis. No copiar el ejemplo.",
+  "options": 3,
+  "max_chars": 60,
+  "distinct_emotions": false,
+  "hook_strategies": {
+    "1": {
+      "name": "Qué pasó",
+      "emotion": "Claridad",
+      "template": "{Sujeto} {hecho confirmado} ({fecha o lugar})"
+    },
+    "2": {
+      "name": "Qué se sabe",
+      "emotion": "Claridad",
+      "template": "{Tema}: lo confirmado y lo que falta"
+    },
+    "3": {
+      "name": "Por qué importa",
+      "emotion": "Contexto",
+      "template": "{Hecho} y cómo afecta a {quién}"
+    }
+  },
+  "wow_filter": [
+    "¿El título dice solo lo que confirman las fuentes del guion?",
+    "¿Se entiende el tema sin conocerlo de antes?",
+    "¿Sin palabras de alarma (peligro, terrible, increíble, casi, el día que)?",
+    "¿Si hay cifra, trae fecha o contexto?",
+    "¿Los tres títulos enfocan ángulos distintos?"
+  ],
+  "guia_brief": "neutral: solo lo que confirman las fuentes; sin alarma, suspenso ni ganchos de casi-desastre; lo no confirmado se marca como tal"
+}
