@@ -57,10 +57,13 @@ def design(design_id: str) -> dict | None:
     return None
 
 
-def miniatura(design_id: str) -> bool:
+def thumbnail_enabled(design_id: str) -> bool:
     """¿El diseño tiene miniatura? Campo `miniatura` de enabled.json (por defecto, no)."""
     found = design(design_id)
     return bool(found and found.get("miniatura"))
+
+
+miniatura = thumbnail_enabled
 
 
 def public_state(record: dict) -> tuple[str, str | None, int]:

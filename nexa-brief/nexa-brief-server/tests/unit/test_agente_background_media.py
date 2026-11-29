@@ -56,7 +56,7 @@ def test_interrupted_media_can_be_delivered_again(monkeypatch, ownership):
     monkeypatch.setattr(task_ownership, 'task_is_owned', lambda kind, pid:False)
     rec = asyncio.run(flow.recover_media(producer, producer.get('p')))
     assert rec['agente_media'] == 'interrupted' and rec['agente_stage'] == 'medios'
-    assert rec['agente_wait'] == 'input' and 'vuelve' in rec['agente_msg']
+    assert rec['agente_wait'] == 'input' and 'submit the remaining media again' in rec['agente_msg']
 
 
 def test_media_error_returns_input_without_marking_video_ready(monkeypatch, ownership):
@@ -139,12 +139,12 @@ def test_audio_is_owned_before_running_state_and_recoverable(monkeypatch, owners
 
 
 def test_post_processing_is_recoverable_after_restart(monkeypatch, ownership):
-    from src.core.agente import revision
+    from src.core.agente import review
     producer = Producer()
     async def scenario():
         gate = asyncio.Event()
         async def inspect(*args): await gate.wait()
-        monkeypatch.setattr(revision, 'run_post', inspect)
+        monkeypatch.setattr(review, 'review_production', inspect)
         await flow.launch_owned_post(producer, 'p', 'revision', agente_post='running',
                                      agente_post_kind='revision', agente_wait='running', state='incomplete')
         task = flow._POST_TASKS['p']
@@ -158,7 +158,7 @@ def test_post_processing_is_recoverable_after_restart(monkeypatch, ownership):
 
 
 def test_concurrent_publication_cannot_overwrite_winning_package(tmp_path, monkeypatch):
-    from src.core.agente import publicacion
+    from src.core.agente import publication
     producer = Producer(); producer.rec.update(agente_stage='publicacion', agente_wait='input')
     saved=[]
     lock=asyncio.Lock()
@@ -167,17 +167,17 @@ def test_concurrent_publication_cannot_overwrite_winning_package(tmp_path, monke
         async with lock: yield
     monkeypatch.setattr(runtime, 'named_lock', admission)
     monkeypatch.setattr(task_ownership, 'task_is_owned', lambda *args: False)
-    monkeypatch.setattr(publicacion, 'PublicacionIn', SimpleNamespace(model_validate=lambda body: body))
-    monkeypatch.setattr(publicacion, 'paquete_datos', lambda payload, **kw: payload)
-    monkeypatch.setattr(publicacion, 'validar', lambda root, data, **kw: (data, []))
-    monkeypatch.setattr(publicacion, 'save_package', lambda root, package, strategies: saved.append(package))
+    monkeypatch.setattr(publication, 'PublicationInput', SimpleNamespace(model_validate=lambda body: body))
+    monkeypatch.setattr(publication, 'build_package_data', lambda payload, **kw: payload)
+    monkeypatch.setattr(publication, 'validate_package', lambda root, data, **kw: (data, []))
+    monkeypatch.setattr(publication, 'save_package', lambda root, package, strategies: saved.append(package))
     async def launch(producer, pid, kind, **patch):
         await asyncio.sleep(0)
         await producer._update(pid, **patch)
     monkeypatch.setattr(flow, 'launch_owned_post', launch)
     async def submit(body):
-        return await publicacion.entregar(producer, producer.get('p'), tmp_path, body, categoria='node_tech',
-            design_id='rough', inicios={}, duration=10, research=[], licencias=[], estrategias=object())
+        return await publication.deliver(producer, producer.get('p'), tmp_path, body, category='node_tech',
+            design_id='rough', segment_starts={}, duration=10, research=[], licenses=[], strategies=object())
     async def scenario(): return await asyncio.gather(submit({'id':1}), submit({'id':2}), return_exceptions=True)
     results=asyncio.run(scenario())
     assert saved == [{'id':1}]

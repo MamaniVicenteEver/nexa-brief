@@ -1,0 +1,44 @@
+name: nexabrief-render-mcp
+
+# MCP gateway; the tunnel connects to 127.0.0.1:8780.
+services:
+  mcp:
+    build:
+      context: .
+      args:
+        APP_UID: "${APP_UID:-1000}"
+    image: nexabrief-render-mcp:latest
+    container_name: nexabrief-render-mcp
+    restart: unless-stopped
+    # Host networking: the firewall blocks Docker bridge access to the host.
+    # Bind to loopback and reach the backend through localhost.
+    network_mode: host
+    environment:
+      BACKEND_URL: "http://127.0.0.1:8000"
+      BIND_HOST: "127.0.0.1"
+      BIND_PORT: "8780"
+      PUBLIC_HOST: "${PUBLIC_HOST:-mcp-nexa-brief.everdev.space}"
+      LIMITS_FILE: "/app/config/limits.json"
+    secrets:
+      - agente_token
+      - api_keys
+    volumes:
+      - mcp-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 128
+
+secrets:
+  agente_token:
+    file: ${HOME}/.config/nexabrief-render-mcp/agente.token
+  api_keys:
+    file: ${HOME}/.config/nexabrief-render-mcp/api_keys.json
+
+volumes:
+  mcp-data:

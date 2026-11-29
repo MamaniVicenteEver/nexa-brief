@@ -1,0 +1,13 @@
+[Unit]
+Description=nexabrief-render-mcp
+
+[Service]
+User=<unprivileged-user>
+ExecStart=<path>/.venv/bin/python -m nexa_render_mcp.main
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

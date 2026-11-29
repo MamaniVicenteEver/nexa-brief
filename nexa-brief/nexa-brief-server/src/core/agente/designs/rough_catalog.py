@@ -20,11 +20,13 @@ _INTERNAL_PATH = re.compile(r'(?:assets/|work/|_tools/|/home/|\.\./)', re.I)
 _EXCLUDED = {'common.logo', 'common.capas'}
 
 
-def components() -> dict[str, dict]:
-    path = settings.templates_dir / '_tools/design-definitions/rough/catalog.json'
+def components(design: str = 'rough') -> dict[str, dict]:
+    if design not in {'rough', 'atlas'}:
+        raise ValueError('Unsupported storyboard design')
+    path = settings.templates_dir / '_tools/design-definitions' / design / 'catalog.json'
     entries = json.loads(path.read_text(encoding='utf-8'))['entries']
     return {e['name']: e for e in entries
-            if e.get('kind') == 'component' and e.get('id') == e.get('name') and e.get('name', '').startswith(('rough.', 'common.'))
+            if e.get('kind') == 'component' and e.get('id') == e.get('name') and e.get('name', '').startswith((design + '.', 'common.'))
             and e['name'] not in _EXCLUDED}
 
 
@@ -47,10 +49,10 @@ def _generic_example(value, kind='', key=''):
     return None
 
 
-def public_catalog() -> list[dict]:
+def public_catalog(design: str = 'rough') -> list[dict]:
     """Devuelve únicamente contratos de componentes; nunca ejemplos con rutas del servidor."""
     result = []
-    for name, entry in components().items():
+    for name, entry in components(design).items():
         params = {}
         for key, spec in entry.get('params', {}).items():
             if not isinstance(spec, dict):
@@ -77,16 +79,16 @@ def public_catalog() -> list[dict]:
 
 def _safe_value(value, field: str, *, depth: int = 0):
     if depth > 5:
-        raise StageError([{'campo': field, 'problema': 'estructura demasiado profunda'}])
+        raise StageError([{'campo': field, 'problema': 'structure is too deeply nested'}])
     if value is None or isinstance(value, bool):
         return
     if isinstance(value, (int, float)):
         if not math.isfinite(value):
-            raise StageError([{'campo': field, 'problema': 'número no válido'}])
+            raise StageError([{'campo': field, 'problema': 'invalid number'}])
         return
     if isinstance(value, str):
         if len(value) > 1200 or _CONTROL.search(value) or _INTERNAL_PATH.search(value) or '://' in value:
-            raise StageError([{'campo': field, 'problema': 'texto no permitido'}])
+            raise StageError([{'campo': field, 'problema': 'text is not allowed'}])
         return
     if isinstance(value, list) and len(value) <= 100:
         for item in value:
@@ -95,26 +97,26 @@ def _safe_value(value, field: str, *, depth: int = 0):
     if isinstance(value, dict) and len(value) <= 100:
         for key, item in value.items():
             if not isinstance(key, str) or _CONTROL.search(key):
-                raise StageError([{'campo': field, 'problema': 'clave no válida'}])
+                raise StageError([{'campo': field, 'problema': 'invalid key'}])
             _safe_value(item, field, depth=depth + 1)
         return
-    raise StageError([{'campo': field, 'problema': 'valor o estructura no válida'}])
+    raise StageError([{'campo': field, 'problema': 'invalid value or structure'}])
 
 
-def validate_params(root: Path, component: str, params: dict, field='parametros') -> dict:
+def validate_params(root: Path, component: str, params: dict, field='parametros', *, design='rough') -> dict:
     """Valida parámetros y convierte únicamente IDs de medios existentes en referencias internas."""
-    entry = components().get(component)
+    entry = components(design).get(component)
     if entry is None:
-        raise StageError([{'campo': field, 'problema': 'pieza desconocida'}])
+        raise StageError([{'campo': field, 'problema': 'unknown component'}])
     if not isinstance(params, dict):
-        raise StageError([{'campo': field, 'problema': 'se requiere un objeto'}])
+        raise StageError([{'campo': field, 'problema': 'an object is required'}])
     specs = entry.get('params', {})
     errors, out = [], {}
     for key in params.keys() - specs.keys():
-        errors.append({'campo': f'{field}.{key}', 'problema': 'parámetro no permitido'})
+        errors.append({'campo': f'{field}.{key}', 'problema': 'parameter is not allowed'})
     for key, spec in specs.items():
         if spec.get('required') and key not in params:
-            errors.append({'campo': f'{field}.{key}', 'problema': 'obligatorio'})
+            errors.append({'campo': f'{field}.{key}', 'problema': 'required'})
     if errors:
         raise StageError(errors[:30])
     for key, value in params.items():
@@ -123,7 +125,7 @@ def validate_params(root: Path, component: str, params: dict, field='parametros'
         if kind in {'image', 'video'}:
             ext = '.jpg' if kind == 'image' else '.mp4'
             if not isinstance(value, str) or not _ID.fullmatch(value) or not (root / 'assets/media' / (value + ext)).is_file():
-                errors.append({'campo': path, 'problema': 'medio no entregado o tipo incorrecto'})
+                errors.append({'campo': path, 'problema': 'media was not submitted or has the wrong type'})
                 continue
             out[key] = f'assets/media/{value}{ext}'
             continue
@@ -133,16 +135,16 @@ def validate_params(root: Path, component: str, params: dict, field='parametros'
                  or kind == 'array' and isinstance(value, list)
                  or kind == 'object' and isinstance(value, dict))
         if not valid:
-            errors.append({'campo': path, 'problema': f'se requiere {kind}'})
+            errors.append({'campo': path, 'problema': f'{kind} is required'})
             continue
         _safe_value(value, path)
         options = spec.get('options')
         if options and value not in options:
-            errors.append({'campo': path, 'problema': 'opción no válida'})
+            errors.append({'campo': path, 'problema': 'invalid option'})
             continue
         if kind == 'number' and ((spec.get('min') is not None and value < spec['min']) or
                                  (spec.get('max') is not None and value > spec['max'])):
-            errors.append({'campo': path, 'problema': 'fuera del rango permitido'})
+            errors.append({'campo': path, 'problema': 'outside the allowed range'})
             continue
         out[key] = value
     if errors:

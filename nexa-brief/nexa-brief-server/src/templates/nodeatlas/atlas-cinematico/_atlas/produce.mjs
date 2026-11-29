@@ -47,6 +47,9 @@ export function geographicPreparation(scene) {
   return {layers:(scene.layers||[]).map(l=>['highlight','flag-fill'].includes(l.type)&&!scene.regions?.[l.region]
     ? {region:l.region,...(l.detail?{detail:l.detail}:{})} : {})};
 }
+export function geographicSceneArguments(scenePath) {
+  return ['geo','scene',scenePath,'--data-dir',path.join(ATLAS,'data','geo')];
+}
 export function newEpisode() {
   throw Error('produce.mjs new está deshabilitado: crea el episodio con el productor host/API del perfil activo (scripts/atlas_factory.py init o Crear video), nunca dentro del repositorio');
 }
@@ -125,7 +128,7 @@ export function main(args=process.argv.slice(2)) {
     // GeoData sólo recibe regiones administrativas. focus de fotos es un recorte 0–1.
     const {scene}=resolveScene(root,flags.selection||'');
     const scratch=path.join(path.dirname(scenePath),`.atlas-geoprep-${process.pid}.json`);
-    try {write(scratch,geographicPreparation(scene));run('src.templates._tools.atlas.geo_cli',['geo','scene',scratch],{module:true});}
+    try {write(scratch,geographicPreparation(scene));run('src.templates._tools.atlas.geo_cli',geographicSceneArguments(scratch),{module:true});}
     finally {fs.rmSync(scratch,{force:true});}
     run('src/templates/_tools/atlas/atlas.py',['plan',scenePath,'--width',String(w),'--height',String(h),...(flags.selection?['--selection',flags.selection]:[]),...(flags.fetch?['--fetch']:[])]);
     if(flags.verify) {

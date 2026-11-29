@@ -1,0 +1,28 @@
+[project]
+name = "nexabrief-render-mcp"
+version = "0.1.0"
+description = "MCP gateway for requesting Nexa Brief videos without exposing the server."
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=1.30,<2",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["nexa_render_mcp", "nexa_render_mcp.auth", "nexa_render_mcp.gateway", "nexa_render_mcp.schemas", "nexa_render_mcp.security", "nexa_render_mcp.store", "nexa_render_mcp.tools"]
+package-dir = {nexa_render_mcp = "src"}
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src"]

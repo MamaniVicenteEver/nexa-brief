@@ -3,9 +3,10 @@ import io
 import json
 from pathlib import Path
 from types import SimpleNamespace
+import pytest
 from PIL import Image
 from src.core.agente import flow, clip_media
-from src.core.agente.designs import rough
+from src.core.agente.designs import rough, atlas_neon
 
 class Producer:
     def __init__(self, base, rec): self.base, self.rec = base, rec
@@ -14,7 +15,8 @@ class Producer:
     async def _update(self, pid, **fields): self.rec.update(fields)
 
 
-def test_research_script_media_and_scene_handoff(tmp_path, monkeypatch):
+@pytest.mark.parametrize(("design", "adapter"), [("rough", rough), ("atlas", atlas_neon)])
+def test_research_script_media_and_scene_handoff(tmp_path, monkeypatch, design, adapter):
     root = tmp_path / 'video'
     assets = root / 'assets'
     assets.mkdir(parents=True)
@@ -25,9 +27,10 @@ def test_research_script_media_and_scene_handoff(tmp_path, monkeypatch):
     (assets / 'lyrics.json').write_text(json.dumps({'metadata':{'duration':120}, 'segments':[]}))
     (root / 'manifest.json').write_text(json.dumps({'status':'en progreso'}))
     rec = {'production_id':'p','video_id':'video','design':'rough', 'target_minutes':2,
-           'short_test':True, 'narrative_id':None, 'topic':'Tema', 'agente_audio':'ready'}
+           'short_test':True, 'narrative_id':None, 'topic':'Tema', 'agente_audio':'ready',
+           'agente_stage':'investigacion', 'agente_wait':'input'}
     producer = Producer(tmp_path, rec)
-    monkeypatch.setattr(flow, 'adapter', lambda rec: rough)
+    monkeypatch.setattr(flow, 'adapter', lambda rec: adapter)
     async def start_audio(producer, rec):
         await producer._update('p', agente_stage='medios')
         return {'etapa':'medios'}
@@ -38,7 +41,7 @@ def test_research_script_media_and_scene_handoff(tmp_path, monkeypatch):
     result = asyncio.run(flow.deliver_research(producer, rec, research, sources))
     assert result['etapa'] == 'guion'
     text = ' '.join(['tecnología'] * 40)
-    result = asyncio.run(rough.deliver_script(producer, rec, [
+    result = asyncio.run(adapter.deliver_script(producer, rec, [
         {'id':f's{i:02d}', 'text':text, 'tone':'natural', 'intensity':0.5} for i in range(1,7)], {}))
     assert result['etapa'] == 'medios'
     assert len(json.loads((assets / 'script.json').read_text())['segments']) == 6
@@ -58,10 +61,10 @@ def test_research_script_media_and_scene_handoff(tmp_path, monkeypatch):
     monkeypatch.setattr(flow, 'start_post', start_post)
     from src.core.explainer import producer as producer_module
     monkeypatch.setattr(producer_module, '_write_phase', lambda *args: None)
-    result = asyncio.run(rough.deliver_scene(producer, rec, {'planos':[{'tipo':'rough.introv1',
+    result = asyncio.run(adapter.deliver_scene(producer, rec, {'planos':[{'tipo':(design + ".introv1"),
         'segundo':0, 'parametros':{'text':'TEMA'}}]}))
     assert result['etapa'] == 'revision'
-    assert json.loads((assets / 'storyboard.json').read_text())['beats'][0]['use'] == 'rough.introv1'
+    assert json.loads((assets / 'storyboard.json').read_text())['beats'][0]['use'] == (design + ".introv1")
 
 
 def test_create_uses_existing_kit_and_stays_in_research(tmp_path):
@@ -112,25 +115,25 @@ def test_audio_rejects_unreliable_narration_before_transcription(tmp_path, monke
 
 
 def test_uniform_frames_are_rejected_by_visual_review():
-    from src.core.agente import revision
+    from src.core.agente import review
     buf = io.BytesIO(); Image.new('RGB', (20,20), 'black').save(buf, 'PNG')
-    assert revision.empty_frame(buf.getvalue())
+    assert review.is_empty_frame(buf.getvalue())
     image = Image.new('RGB', (20,20), 'black'); image.paste('white', (0,0,10,10))
     buf = io.BytesIO(); image.save(buf, 'PNG')
-    assert not revision.empty_frame(buf.getvalue())
+    assert not review.is_empty_frame(buf.getvalue())
 
 
 def test_visual_review_failure_never_marks_rough_ready(tmp_path, monkeypatch):
-    from src.core.agente import revision
+    from src.core.agente import review
     root = tmp_path / 'video'; root.mkdir()
     (root / 'manifest.json').write_text(json.dumps({'status':'en revision','duration_seconds':120}))
     rec = {'video_id':'video','production_id':'p','design':'rough'}
     producer = Producer(tmp_path, rec)
     async def broken(root, times, prepare=None, *, strict=False):
         assert strict is True
-        raise revision.RevisionError('error del reproductor')
-    monkeypatch.setattr(revision, 'inspect', broken)
-    asyncio.run(revision.run_post(producer, 'p'))
+        raise review.ReviewError('error del reproductor')
+    monkeypatch.setattr(review, 'inspect_video', broken)
+    asyncio.run(review.review_production(producer, 'p'))
     assert rec['state'] == 'failed' and rec['agente_post'] == 'failed'
     assert json.loads((root / 'manifest.json').read_text())['status'] == 'en revision'
 

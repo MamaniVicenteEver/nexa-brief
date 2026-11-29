@@ -8,7 +8,7 @@
         {
           "id": "cara-a-cara",
           "nombre": "Cara a Cara",
-          "descripcion": "Video vertical 9:16 con una presentadora animada que explica el tema, con fotos y clips de apoyo.",
+          "descripcion": "Vertical 9:16 video with an animated presenter explaining the topic, supported by photographs.",
           "requiere_personaje": true,
           "formato": "9:16",
           "adaptador": "cara_a_cara",
@@ -23,11 +23,48 @@
         {
           "id": "sandbox-a476d9552a6cf43f01c78eb8",
           "nombre": "Resumen geopolítico · Atlas noticiero",
-          "descripcion": "Resumen de noticias de la semana o del día sobre un globo 3D: mapa, cifras, hemiciclos, retratos y trayectos, con voz de locutor de noticiero.",
+          "descripcion": "Daily or weekly news summary on a 3D globe, with maps, figures, parliamentary chambers, portraits and routes, narrated in a newsreader voice.",
           "requiere_personaje": false,
           "formato": "9:16 y 16:9",
           "adaptador": "noticiero",
           "contrato": "nodeatlas/atlas-cinematico/_atlas/noticiero/agente.json",
+          "miniatura": true
+        },
+        {
+          "id": "atlas-en-movimiento",
+          "nombre": "Atlas en Movimiento",
+          "descripcion": "Animated tactical maps and territories with selectable visual styles.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "atlas_en_movimiento",
+          "miniatura": true
+        },
+        {
+          "id": "mapas-satelitales",
+          "nombre": "Mapas satelitales",
+          "descripcion": "Animated geographic maps with images and selectable styles.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "mapas_satelitales",
+          "miniatura": true
+        },
+        {
+          "id": "atlas-cinematico",
+          "nombre": "Atlas Cinemático",
+          "descripcion": "Narrated geographic videos with cinematic camera work, maps, overlays and interchangeable looks.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "atlas_cinematico",
+          "native_scene_schema": "atlas-v1",
+          "miniatura": true
+        },
+        {
+          "id": "atlas",
+          "nombre": "Atlas · Neón Geopolítica",
+          "descripcion": "Geographic stories using the Atlas map, country highlights, routes and catalog components.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "atlas_neon",
           "miniatura": true
         }
       ]
@@ -39,7 +76,7 @@
         {
           "id": "rough",
           "nombre": "Prototipo",
-          "descripcion": "Video explicativo con narracion directa y dibujos tipo boceto, sin personaje.",
+          "descripcion": "Explainer video with direct narration and sketch-style illustrations, without a character.",
           "requiere_personaje": false,
           "formato": "16:9",
           "miniatura": true,

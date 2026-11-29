@@ -140,7 +140,7 @@ class GeoData:
         for key in keys:
             features, url, version = self._natural_earth(key, tolerance)
             _write(self.data_dir / (key + '.geojson'), _collection(features))
-            if key in ('admin1', 'admin2-US'):
+            if key in ('admin0', 'admin1', 'admin2-US'):
                 _write(self.data_dir / ('labels-' + key + '.geojson'), _labels(features))
             sources[key] = f'Natural Earth, dominio público; versión {version}; descarga {date.today().isoformat()}; {url}; simplificación Shapely {tolerance}° (topología por geometría).'
         self._write_sources(sources)

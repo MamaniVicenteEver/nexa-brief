@@ -14,7 +14,7 @@ INTERNAL = re.compile(
     r"(\.py\b|\.mjs\b|\.js\b|python3?\b|\$N\b|\$EP\b|\bssh\b|src/|/home/|work/|assets/|build_scene|escena_lib|"
     r"check\.py|medios\.py|voz\.py|nuevo\.py|sin-copias|\bE\.[A-Za-z]+\(|Escena\(|HECHOS\.md|research\.json|"
     r"lyrics\.json|scene\.json|script\.json|config\.json|credits\.json|song[.-]|PIEZAS\.md|MENU\.md|AGENTE\.md|"
-    r"GUION\.md|INVESTIGACION\.md|HUD\.md|QUICK\.md|Codex|Terra|Haiku|\bl[ií]der\b|"
+    r"GUION\.md|INVESTIGACION\.md|HUD\.md|QUICK\.md|\b(?:Codex|Terra|Haiku)\b|\bl[ií]der\b|"
     r"nodehistory|_atlas|hud\.js|atlas\.js|proto\.js|commit|MP4|sandbox)",
     re.I,
 )

@@ -7,18 +7,24 @@ los fallos salen como codigos fijos y el detalle va al log.
 from __future__ import annotations
 
 import hmac
+import hashlib
 import io
+import inspect
+import json
 import os
 import re
 from pathlib import Path
+from typing import Annotated
 
 import structlog
-from fastapi import APIRouter, Body, Depends, Header, HTTPException
+from fastapi import APIRouter, Body, Depends, Header, HTTPException, Query
 from fastapi.responses import Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from src.core.agente import catalog, flow
 from src.core.agente import designs as design_adapters
+from src.core.agente.designs import atlas_en_mov_catalog as atlas_motion_catalog
+from src.core.agente.designs import docs as design_docs
 from src.presentation.api.routers.explainer import get_producer
 
 logger = structlog.get_logger(__name__)
@@ -28,7 +34,7 @@ TOKEN_FILE = Path(os.environ.get("NEXA_AGENTE_TOKEN_FILE",
 _token_cache: dict = {"mtime": None, "value": ""}
 
 
-def _agente_token() -> str:
+def _agent_token() -> str:
     try:
         mtime = TOKEN_FILE.stat().st_mtime
         if _token_cache["mtime"] != mtime:
@@ -38,16 +44,18 @@ def _agente_token() -> str:
         return ""
 
 
-def require_agente(x_nexa_agente: str | None = Header(default=None, alias="X-Nexa-Agente")) -> None:
+def require_agent(x_nexa_agent: str | None = Header(default=None, alias="X-Nexa-Agente")) -> None:
     """Credencial propia de la pasarela MCP: un archivo aparte, rotable, valido solo para /agente."""
-    expected = _agente_token()
+    expected = _agent_token()
     if not expected:
         raise HTTPException(status_code=503, detail={"codigo": "ERR_UNAVAILABLE"})
-    if not x_nexa_agente or not hmac.compare_digest(x_nexa_agente, expected):
+    if not x_nexa_agent or not hmac.compare_digest(x_nexa_agent, expected):
         raise HTTPException(status_code=403, detail={"codigo": "ERR_FORBIDDEN"})
 
 
-router = APIRouter(prefix="/agente", tags=["agente"], dependencies=[Depends(require_agente)])
+require_agente = require_agent
+_agente_token = _agent_token
+router = APIRouter(prefix="/agente", tags=["agente"], dependencies=[Depends(require_agent)])
 
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _FRAME = re.compile(r"^frame-(\d+)-t([0-9.]+)\.png$")
@@ -61,19 +69,21 @@ def _fail(status: int, code: str, fields: list[dict] | None = None) -> HTTPExcep
 
 
 class JobRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    categoria: str = Field(pattern=r"^[a-z][a-z0-9_]{1,40}$")
-    diseno: str = Field(pattern=r"^[a-z][a-z0-9-]{1,40}$")
-    tema: str = Field(min_length=5, max_length=200)
-    detalles: str = Field("", max_length=2000)
-    duracion_min: float | None = Field(None, ge=1, le=30)
-    personaje: str | None = Field(None, pattern=r"^[a-z][a-z0-9-]{1,40}$")
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+    category: str = Field(alias="categoria", pattern=r"^[a-z][a-z0-9_]{1,40}$")
+    design: str = Field(alias="diseno", pattern=r"^[a-z][a-z0-9-]{1,40}$")
+    topic: str = Field(alias="tema", min_length=5, max_length=200)
+    details: str = Field("", alias="detalles", max_length=2000)
+    duration_minutes: float | None = Field(None, alias="duracion_min", ge=1, le=30)
+    character: str | None = Field(None, alias="personaje", pattern=r"^[a-z][a-z0-9-]{1,40}$")
+    style: str | None = Field(None, alias="estilo", pattern=r"^[a-z][a-z0-9-]{0,63}$")
+    voice: str | None = Field(None, alias="voz", pattern=r"^[A-Za-z][A-Za-z0-9_-]{0,63}$")
 
-    @field_validator("tema", "detalles")
+    @field_validator("topic", "details")
     @classmethod
     def _clean(cls, value: str) -> str:
         if _CONTROL.search(value) or "<" in value or ">" in value:
-            raise ValueError("caracteres no permitidos")
+            raise ValueError("unsupported characters")
         return value.strip()
 
 
@@ -82,8 +92,42 @@ def _characters(design_id: str) -> list[dict]:
     return module.characters() if module else []
 
 
-@router.get("/catalogo")
-async def catalogo() -> dict:
+def _options(module, capability: str, pattern: str) -> dict:
+    """Solo se anuncian las opciones declaradas por el adaptador del diseño."""
+    provider = getattr(module, capability, None) if module else None
+    if not callable(provider):
+        return {capability: [], "default": None}
+    result = provider()
+    rows = result.get(capability, [])
+    public = []
+    for row in rows:
+        ident = row["id"]
+        if not re.fullmatch(pattern, ident):
+            raise ValueError("identificador de opción inválido")
+        description = row.get("idea", row.get("description", ""))
+        if design_docs.INTERNAL.search(description):
+            description = ""
+        name = row.get("name", ident)
+        if design_docs.INTERNAL.search(name):
+            name = ident
+        public.append({"id": ident, "nombre": name, "descripcion": description})
+    default = result.get("default")
+    ids = [row["id"] for row in public]
+    if len(ids) != len(set(ids)) or (default is not None and default not in ids):
+        raise ValueError("catálogo de opciones inválido")
+    return {capability: public, "default": default}
+
+
+def _styles(module) -> dict:
+    return _options(module, "styles", r"[a-z][a-z0-9-]{0,63}")
+
+
+def _voices(module) -> dict:
+    return _options(module, "voices", r"[A-Za-z][A-Za-z0-9_-]{0,63}")
+
+
+@router.get("/catalogo", name="catalogo")
+async def list_catalog() -> dict:
     result = []
     for category in catalog.load()["categorias"]:
         designs = []
@@ -93,6 +137,12 @@ async def catalogo() -> dict:
             module = design_adapters.optional(design["id"])
             if module:
                 item["duracion"] = module.durations()
+            styles = _styles(module)
+            item["estilos"] = styles["styles"]
+            item["estilo_predeterminado"] = styles["default"]
+            voices = _voices(module)
+            item["voces"] = voices["voices"]
+            item["voz_predeterminada"] = voices["default"]
             designs.append(item)
         result.append({"id": category["id"], "nombre": category["nombre"], "disenos": designs})
     return {"categorias": result,
@@ -111,6 +161,32 @@ def _stage_guard(record: dict, stage: str) -> None:
         raise _fail(409, "ERR_WRONG_STAGE")
 
 
+def _atlas_catalog_pair(record: dict):
+    """Load the selected style catalogs once, and require the saved revision in both formats."""
+    if record.get("design") != atlas_motion_catalog.DESIGN:
+        raise _fail(404, "ERR_NOT_FOUND")
+    style_id = record.get("estilo")
+    if not isinstance(style_id, str):
+        raise flow.StageError([{"campo": "estilo", "problema": "the requested style is no longer available"}])
+    adapter = design_adapters.optional(atlas_motion_catalog.DESIGN)
+    if adapter is None or not callable(getattr(adapter, "_service", None)):
+        raise flow.StageError([{"campo": "catalogo", "problema": "could not load the style catalog"}])
+    service = adapter._service()
+    catalogs = {
+        orientation: atlas_motion_catalog.catalog_for_style(service, style_id, orientation)
+        for orientation in atlas_motion_catalog.FORMATS
+    }
+    saved_revision = record.get("style_revision")
+    revisions = {item.get("estilo_revision") for item in catalogs.values()}
+    if not isinstance(saved_revision, str) or len(revisions) != 1 or saved_revision not in revisions:
+        raise flow.StageError([{"campo": "estilo", "problema": "the style revision changed; select the style again"}])
+    return service, catalogs
+
+
+def _component_types(catalog: dict) -> set[str]:
+    return {piece["tipo"] for piece in catalog["piezas"]}
+
+
 async def _run_stage(coro):
     try:
         return await coro
@@ -124,37 +200,106 @@ async def _run_stage(coro):
         raise _fail(503, "ERR_UNAVAILABLE") from None
 
 
-@router.post("/jobs", status_code=202)
-async def crear(body: JobRequest) -> dict:
-    found = catalog.find(body.categoria, body.diseno)
+@router.get("/capabilities", name="agent_capabilities")
+async def agent_capabilities() -> dict:
+    try:
+        fields = inspect.signature(get_producer().submit).parameters
+        if not {"mcp_creation_key", "mcp_request_digest"} <= fields.keys():
+            return {"idempotent_creation": 0}
+        for category in catalog.load()["categorias"]:
+            for design in category["disenos"]:
+                adapter = design_adapters.optional(design["id"])
+                parameters = inspect.signature(adapter.create).parameters
+                if not {"creation_key", "request_digest"} <= parameters.keys():
+                    return {"idempotent_creation": 0}
+    except (AttributeError, KeyError, TypeError, ValueError, OSError):
+        return {"idempotent_creation": 0}
+    return {"idempotent_creation": 1}
+
+
+class CreationStatusRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    request_key: str = Field(pattern=r"^[0-9a-f]{48}$")
+
+
+@router.post("/creation-status", name="agent_creation_status")
+async def agent_creation_status(body: CreationStatusRequest) -> dict:
+    request_key = body.request_key
+    from src.core.explainer import runtime
+    async with runtime.named_lock(f"mcp-create-{request_key}"):
+        rows = [row for row in get_producer()._col().list() if row.get("mcp_creation_key") == request_key]
+        if len(rows) > 1:
+            raise _fail(503, "ERR_UNAVAILABLE")
+        if not rows:
+            return {"state": "not_found"}
+        return {"state": "ready" if rows[0].get("mcp_creation_complete") else "incomplete"}
+
+
+@router.post("/jobs", status_code=202, name="crear")
+async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key")] = None) -> dict:
+    if idempotency_key is not None and not re.fullmatch(r"[0-9a-f]{48}", idempotency_key):
+        raise _fail(422, "ERR_INVALID_INPUT")
+    found = catalog.find(body.category, body.design)
     if found is None:
         raise _fail(404, "ERR_NOT_FOUND")
     _category, design = found
     fields: list[dict] = []
-    character = body.personaje
+    character = body.character
     if design["requiere_personaje"]:
         known = {c["id"] for c in _characters(design["id"])}
         if character not in known:
-            fields.append({"campo": "personaje", "problema": "obligatorio y debe ser uno del catalogo"})
+            fields.append({"campo": "personaje", "problema": "required; select a character from the catalog"})
     elif character:
-        fields.append({"campo": "personaje", "problema": "este diseno no usa personaje"})
+        fields.append({"campo": "personaje", "problema": "this design does not use a character"})
     module = design_adapters.optional(design["id"])
     if module is None:
-        fields.append({"campo": "diseno", "problema": "este diseno aun no esta disponible en modo asistente"})
-        minutes, short = body.duracion_min, False
+        fields.append({"campo": "diseno", "problema": "this design is not yet available in assistant mode"})
+        minutes, short = body.duration_minutes, False
     else:
-        minutes, short, duration_fields = module.plan_request(body.duracion_min)
+        minutes, short, duration_fields = module.plan_request(body.duration_minutes)
         fields += duration_fields
+        if body.style is not None and body.style not in {row["id"] for row in _styles(module)["styles"]}:
+            fields.append({"campo": "estilo", "problema": "style is not available for this design"})
+        if body.voice is not None and body.voice not in {row["id"] for row in _voices(module)["voices"]}:
+            fields.append({"campo": "voz", "problema": "voice is not available for this design"})
     if fields:
         raise _fail(422, "ERR_INVALID_INPUT", fields)
     producer = get_producer()
 
     async def go():
         await producer.recover_interrupted()
-        return await flow.create(producer, category=body.categoria, design=body.diseno, topic=body.tema,
-                                 description=body.detalles, minutes=minutes, short=short, character=character)
+        options = {}
+        if idempotency_key is not None:
+            options = {"creation_key": idempotency_key, "request_digest": digest}
+        return await flow.create(producer, category=body.category, design=body.design, topic=body.topic,
+                                 description=body.details, minutes=minutes, short=short, character=character,
+                                 style=body.style, voice=body.voice, **options)
+    digest = hashlib.sha256(json.dumps(body.model_dump(by_alias=True), sort_keys=True,
+                                       separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
     try:
-        record = await go()
+        if idempotency_key is None:
+            record = await go()
+        else:
+            from src.core.explainer import runtime
+            async with runtime.named_lock(f"mcp-create-{idempotency_key}"):
+                matches = [row for row in producer._col().list() if row.get("mcp_creation_key") == idempotency_key]
+                if len(matches) > 1:
+                    raise _fail(409, "ERR_NEEDS_REVIEW")
+                if matches:
+                    record = matches[0]
+                    if record.get("mcp_request_digest") != digest:
+                        raise _fail(409, "ERR_INVALID_INPUT")
+                    if not record.get("mcp_creation_complete"):
+                        raise _fail(409, "ERR_NEEDS_REVIEW", [{"campo": "job", "problema":
+                                    "The previous creation was interrupted before setup completed."}])
+                else:
+                    record = await go()
+                    await producer._update(record["production_id"], mcp_creation_complete=True)
+                    record = producer.get(record["production_id"])
+                    if record is None or record.get("mcp_creation_complete") is not True:
+                        raise _fail(503, "ERR_UNAVAILABLE")
+    except HTTPException:
+        raise
     except ValueError as exc:
         logger.warning("agente_crear_rechazado", error=str(exc)[:300])
         raise _fail(429 if "cola" in str(exc) else 422, "ERR_QUOTA" if "cola" in str(exc) else "ERR_INVALID_INPUT") from exc
@@ -165,23 +310,25 @@ async def crear(body: JobRequest) -> dict:
             "siguiente": "entregar_investigacion", **flow.brief(record, "investigacion")}
 
 
-@router.get("/jobs/{production_id}")
-async def estado(production_id: str) -> dict:
+@router.get("/jobs/{production_id}", name="estado")
+async def get_job_status(production_id: str) -> dict:
     record = await flow.recover_audio(get_producer(), _own(production_id))
     record = await flow.recover_media(get_producer(), record)
     record = await flow.recover_post(get_producer(), record)
     return {"job_id": production_id, **flow.public_status(record)}
 
 
-@router.get("/jobs/{production_id}/instrucciones")
-async def instrucciones(production_id: str) -> dict:
+@router.get("/jobs/{production_id}/instrucciones", name="instrucciones")
+async def get_job_instructions(production_id: str) -> dict:
     record = await flow.recover_audio(get_producer(), _own(production_id))
     record = await flow.recover_media(get_producer(), record)
     record = await flow.recover_post(get_producer(), record)
     status = flow.public_status(record)
     if status["estado"] != "needs_input":
         raise _fail(409, "ERR_WRONG_STAGE")
-    out = {"job_id": production_id, **flow.brief(record, root=flow.root_of(get_producer(), record))}
+    # Private gateway metadata; not part of either public MCP response.
+    out = {"job_id": production_id, "_design_key": record["design"],
+           **flow.brief(record, root=flow.root_of(get_producer(), record))}
     if record["agente_stage"] == "escenas":
         out.update(flow.scene_context(get_producer(), record))
     if record["agente_stage"] == "medios":
@@ -190,16 +337,67 @@ async def instrucciones(production_id: str) -> dict:
     return out
 
 
-@router.post("/jobs/{production_id}/investigacion")
-async def investigacion(production_id: str, body: dict = Body(...)) -> dict:
+@router.get("/jobs/{production_id}/catalogo-piezas", name="buscar_piezas_atlas")
+async def search_atlas_components(
+    production_id: str,
+    query: str | None = Query(default=None, max_length=100),
+    family: str | None = Query(default=None, alias="familia", max_length=40, pattern=r"^[a-z][a-z0-9_-]{0,39}$"),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=atlas_motion_catalog.DEFAULT_PAGE_SIZE, ge=1, le=atlas_motion_catalog.MAX_PAGE_SIZE),
+) -> dict:
+    record = _own(production_id)
+    _stage_guard(record, "escenas")
+
+    async def read():
+        _service, catalogs = _atlas_catalog_pair(record)
+        common_types = _component_types(catalogs["9x16"]) & _component_types(catalogs["16x9"])
+        page = atlas_motion_catalog.catalog_index(
+            _service, record["estilo"], orientation="9x16", query=query, family=family,
+            offset=offset, limit=limit, _catalog=catalogs["9x16"], _allowed_types=common_types,
+        )
+        page.pop("formato", None)
+        page["formatos"] = list(atlas_motion_catalog.FORMATS)
+        return {"job_id": production_id, **page}
+
+    return await _run_stage(read())
+
+
+@router.get("/jobs/{production_id}/catalogo-piezas/{tipo}", name="detalle_pieza_atlas")
+async def get_atlas_component(production_id: str, tipo: str) -> dict:
+    record = _own(production_id)
+    _stage_guard(record, "escenas")
+
+    async def read():
+        service, catalogs = _atlas_catalog_pair(record)
+        pieces = {
+            orientation: atlas_motion_catalog.catalog_detail(
+                service, record["estilo"], tipo, orientation, _catalog=catalogs[orientation],
+            )["pieza"]
+            for orientation in atlas_motion_catalog.FORMATS
+        }
+        return {
+            "job_id": production_id,
+            "diseno": atlas_motion_catalog.DESIGN,
+            "estilo": record["estilo"],
+            "estilo_revision": record["style_revision"],
+            "formatos": list(atlas_motion_catalog.FORMATS),
+            "tipo": tipo,
+            "contratos_por_formato": pieces,
+        }
+
+    return await _run_stage(read())
+
+
+@router.post("/jobs/{production_id}/investigacion", name="investigacion")
+async def submit_research(production_id: str, body: dict = Body(...)) -> dict:
     record = _own(production_id)
     _stage_guard(record, "investigacion")
     data = await _run_stage(flow.deliver_research(get_producer(), record, body.get("markdown", ""), body.get("fuentes", [])))
     return {"job_id": production_id, "estado": "needs_input", "siguiente": "entregar_guion", **flow.brief(get_producer().get(production_id), "guion"), **data}
 
 
-@router.post("/jobs/{production_id}/guion")
-async def guion(production_id: str, body: dict = Body(...)) -> dict:
+@router.post("/jobs/{production_id}/guion", name="guion")
+async def submit_script(production_id: str, body: dict = Body(...)) -> dict:
     record = _own(production_id)
     _stage_guard(record, "guion")
     data = await _run_stage(flow.deliver_script(get_producer(), record, body.get("segmentos", []), body.get("publicacion", {})))
@@ -211,8 +409,8 @@ async def guion(production_id: str, body: dict = Body(...)) -> dict:
             **flow.brief(fresh, "medios"), **data}
 
 
-@router.post("/jobs/{production_id}/medios")
-async def medios(production_id: str, body: dict = Body(...)) -> dict:
+@router.post("/jobs/{production_id}/medios", name="medios")
+async def submit_media(production_id: str, body: dict = Body(...)) -> dict:
     record = await flow.recover_audio(get_producer(), _own(production_id))
     record = await flow.recover_media(get_producer(), record)
     record = await flow.recover_post(get_producer(), record)
@@ -225,23 +423,23 @@ async def medios(production_id: str, body: dict = Body(...)) -> dict:
     return {"job_id": production_id, "siguiente": "entregar_escenas" if data["etapa"] == "escenas" else "entregar_medios", **data}
 
 
-@router.post("/jobs/{production_id}/escenas")
-async def escenas(production_id: str, body: dict = Body(...)) -> dict:
+@router.post("/jobs/{production_id}/escenas", name="escenas")
+async def submit_scenes(production_id: str, body: dict = Body(...)) -> dict:
     record = _own(production_id)
     _stage_guard(record, "escenas")
     data = await _run_stage(flow.deliver_scene(get_producer(), record, body))
     return {"job_id": production_id, **data}
 
 
-@router.post("/jobs/{production_id}/publicacion")
-async def publicacion(production_id: str, body: dict = Body(...)) -> dict:
+@router.post("/jobs/{production_id}/publicacion", name="publicacion")
+async def submit_publication(production_id: str, body: dict = Body(...)) -> dict:
     record = _own(production_id)
     _stage_guard(record, "publicacion")
     return await _run_stage(flow.deliver_publication(get_producer(), record, body))
 
 
-@router.post("/jobs/{production_id}/reanudar", status_code=202)
-async def reanudar(production_id: str) -> dict:
+@router.post("/jobs/{production_id}/reanudar", status_code=202, name="reanudar")
+async def retry_job(production_id: str) -> dict:
     record = await flow.recover_audio(get_producer(), _own(production_id))
     record = await flow.recover_media(get_producer(), record)
     record = await flow.recover_post(get_producer(), record)
@@ -249,8 +447,8 @@ async def reanudar(production_id: str) -> dict:
     return {"job_id": production_id, "estado": "processing", **data}
 
 
-@router.get("/jobs/{production_id}/resultado")
-async def resultado(production_id: str) -> dict:
+@router.get("/jobs/{production_id}/resultado", name="resultado")
+async def get_job_result(production_id: str) -> dict:
     record = _own(production_id)
     if record.get("agente_stage") != "listo":
         raise _fail(409, "ERR_WRONG_STAGE")
@@ -258,7 +456,14 @@ async def resultado(production_id: str) -> dict:
             "titulo": record["topic"], "ubicacion": "Biblioteca", "grabado": False}
 
 
-@router.get("/jobs/{production_id}/avance")
-async def avance(production_id: str) -> dict:
+@router.get("/jobs/{production_id}/avance", name="avance")
+async def get_job_progress(production_id: str) -> dict:
     record = _own(production_id)
     return {"job_id": production_id, "escenas": flow.adapter(record).progress(flow.root_of(get_producer(), record))}
+
+
+# Preserve historical Python imports while keeping API paths and route names stable.
+catalogo, crear, estado, instrucciones = list_catalog, create_job, get_job_status, get_job_instructions
+buscar_piezas_atlas, detalle_pieza_atlas = search_atlas_components, get_atlas_component
+investigacion, guion, medios, escenas = submit_research, submit_script, submit_media, submit_scenes
+publicacion, reanudar, resultado, avance = submit_publication, retry_job, get_job_result, get_job_progress

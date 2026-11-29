@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {geographicPreparation} from '../produce.mjs';
+import path from 'node:path';
+import {ATLAS} from '../validate.mjs';
+import {geographicPreparation, geographicSceneArguments} from '../produce.mjs';
+
+test('la preparación geográfica consulta los datos del motor activo',()=>{
+  assert.deepEqual(geographicSceneArguments('/tmp/scene.json'),
+    ['geo','scene','/tmp/scene.json','--data-dir',path.join(ATLAS,'data','geo')]);
+});
 
 test('GeoData conserva índices tras títulos, flechas y geometrías propias',()=>{
   const scene={regions:{moscow:{geometry:{type:'Polygon',coordinates:[]}}},layers:[

@@ -9,6 +9,13 @@ vive en un modulo de esta carpeta que expone las mismas funciones:
 
 Agregar un diseno: escribir su modulo aqui y anadir en `enabled.json` su entrada con `"adaptador": "<modulo>"`.
 Lo que el asistente lee (instrucciones) sale de los documentos del propio diseno, no de este codigo.
+
+Capacidad opcional de estilos: `styles()` devuelve el catálogo del motor con `styles` y `default`;
+los adaptadores que la declaran aceptan `style=None` en `create` y la conservan en la producción.
+Sin esa función se rechaza cualquier selección explícita. Los personajes siguen su propio contrato;
+la existencia de ediciones multilingües en otro servicio no implica que estén disponibles en este modo.
+Capacidad opcional de voces: `voices()` devuelve `voices` y `default`; el adaptador acepta `voice=None`
+en `create`, conserva la selección y la aplica a la síntesis. No equivale a elegir un personaje.
 """
 from __future__ import annotations
 
@@ -29,5 +36,5 @@ def for_design(design_id: str):
     module = optional(design_id)
     if module is None:
         from src.core.agente.flow import StageError
-        raise StageError([{"campo": "diseno", "problema": "no disponible en modo asistente"}], "ERR_NOT_FOUND")
+        raise StageError([{"campo": "diseno", "problema": "not available in assistant mode"}], "ERR_NOT_FOUND")
     return module

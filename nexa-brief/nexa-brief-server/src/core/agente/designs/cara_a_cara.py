@@ -47,19 +47,20 @@ def plan_request(minutes: float | None) -> tuple[float | None, bool, list[dict]]
     fields, short = [], False
     if minutes is not None:
         if minutes < 2:
-            fields.append({"campo": "duracion_min", "problema": "minimo 2 (prueba corta) o 5 a 30"})
+            fields.append({"campo": "duracion_min", "problema": "minimum 2 (short test) or 5 to 30"})
         elif minutes == 2:
             short = True
         elif minutes < 5:
-            fields.append({"campo": "duracion_min", "problema": "usa 2 (prueba corta) o 5 a 30"})
+            fields.append({"campo": "duracion_min", "problema": "use 2 (short test) or 5 to 30"})
     return minutes, short, fields
 
 
-async def create(producer, *, category, design, topic, description, minutes, short, character) -> dict:
+async def create(producer, *, category, design, topic, description, minutes, short, character,
+                 creation_key=None, request_digest=None) -> dict:
     rec = await producer.submit(
         category_path=category, design=design, topic=topic, description=description, agent="claude",
         minutes=minutes, short_test=short, character_id=character, auto_record=False,
-        not_before=flow.FAR_FUTURE,
+        not_before=flow.FAR_FUTURE, **flow.creation_options(creation_key, request_digest),
     )
     rec = await flow.open_record(producer, rec)
     root = root_of(producer, rec)
@@ -99,13 +100,13 @@ def _identity(rec) -> dict:
 def brief(rec: dict, stage: str, root=None) -> dict:
     ident = _identity(rec)
     policy = json.loads((settings.templates_dir / "nodeactualidad/cara-a-cara/assets/guides/editorial-policy.json").read_text())
-    base = (f"Video de «{rec['topic']}». Detalles del pedido: {rec.get('description') or 'ninguno'}. "
-            "Todo en espanol latinoamericano.")
+    base = (f"Video about «{rec['topic']}». Request details: {rec.get('description') or 'none'}. "
+            "Produce editorial content in Latin American Spanish.")
     if stage == "investigacion":
         return {"etapa": stage, "instrucciones": base + (
-            " Investiga el tema con fuentes reales y escribe un documento en Markdown con: hechos verificables, cada cifra o dato "
-            "con su fuente y fecha (las cifras importantes con dos fuentes independientes), lo que no se sabe todavia y lo que se "
-            "descarta. No inventes datos ni fuentes. Entrega ademas la lista de fuentes con titulo y enlace."),
+            " Research the topic using real sources and write a Markdown document with verifiable facts, each figure or datum "
+            "with its source and date (important figures require two independent sources), what is not yet known and what is "
+            "ruled out. Do not invent data or sources. Also submit the source list with titles and links."),
             "limites": {"markdown_min_chars": 600, "markdown_max_chars": 20000, "fuentes_min": 3, "fuentes_max": 25}}
     if stage == "guion":
         story = narrative.get_service().get(rec["narrative_id"]) if rec.get("narrative_id") else None
@@ -117,30 +118,30 @@ def brief(rec: dict, stage: str, root=None) -> dict:
                         "regla": "termina en ?; va en el campo on_screen_question de ese segmento"}
         words = _words_range(rec)
         return {"etapa": stage, "instrucciones": base + (
-            f" Redacta el guion que dira {ident['nombre']} ({ident['tema']}). Objetivo: {ident['objetivo']} Publico: {ident['publico']} "
-            f"Personalidad: {', '.join(ident['personalidad'])}. Estilo: {ident['estilo']} "
-            f"Reglas editoriales: {policy['spoken']['all']} {policy['spoken'].get(ident['id'], '')} "
-            "Escribe cada segmento como texto hablado (sin acotaciones), con los numeros escritos en palabras, sin saludo ni "
-            "autopresentacion: entra directo al tema. Usa un segmento por acto, en el orden dado. Redacta tambien los textos de "
-            "publicacion para cada plataforma, sin enlaces y sin hashtags obligatorios."),
+            f" Write the script to be spoken by {ident['nombre']} ({ident['tema']}). Objective: {ident['objetivo']} Audience: {ident['publico']} "
+            f"Personality: {', '.join(ident['personalidad'])}. Style: {ident['estilo']} "
+            f"Editorial rules: {policy['spoken']['all']} {policy['spoken'].get(ident['id'], '')} "
+            "Write each segment as spoken text without stage directions, spelling out numbers and omitting greetings and "
+            "self-introductions: go directly to the topic. Use one segment per act in the specified order. Also write publication "
+            "text for each platform, without links or mandatory hashtags."),
             "limites": {"palabras_total": words, "titulo": flow.title_guide(rec), "actos": acts, "tone_exacto_por_acto": tones,
                         "pregunta_en_pantalla": question, "intensity": "numero entre 0 y 1",
                         "publicacion_max_caracteres": cc.PUBLICATION_LIMITS}}
     if stage == "medios":
         return {"etapa": stage, "instrucciones": base + (
-            " Busca fotos reales y pertinentes para lo que dice cada parte del guion y entrega la direccion directa de cada imagen "
-            "(JPG, PNG o WEBP). Solo fuentes de uso libre o con licencia que permita publicarlas (Wikimedia Commons, NASA, "
-            "Pexels, Pixabay, Unsplash u otras), indicando licencia y credito. Cada imagen lleva un id corto y una descripcion de "
-            "lo que muestra realmente. Entrega entre 6 y 10, repartidas por todo el guion; evita imagenes genericas sin relacion."),
+            " Find real photos relevant to each part of the script and submit a direct URL for each image "
+            "(JPG, PNG or WEBP). Use only freely usable sources or licenses permitting publication (Wikimedia Commons, NASA, "
+            "Pexels, Pixabay, Unsplash or others), with license and credit. Each image needs a short ID and a description of "
+            "what it actually shows. Submit 6 to 10 images distributed throughout the script; avoid unrelated generic images."),
             "limites": {"imagenes_min": 4, "imagenes_max": 12, "peso_max_mb": 15,
                         "formatos": ["jpg", "png", "webp"], "id": "letras minusculas, numeros y guiones, 3 a 40"}}
     poses = cc.visual_contract(rec["character_id"])["poses"]
     return {"etapa": stage, "instrucciones": base + (
-        " Compón las escenas del video vertical con la presentadora. Define sujetos (cada uno usa una imagen ya entregada, por su id) "
-        "y planos: cada plano indica en que momento empieza, si muestra uno o dos sujetos, cual, un titular corto y la pose de la "
-        "presentadora. Cambia de plano cada 4 a 9 segundos, empieza en el segundo 0 y cubre toda la duracion. Los apoyos asignan "
-        "una imagen a un sujeto durante unos segundos. Los momentos pueden ser segundos o una frase unica exacta del guion con @ "
-        "delante. Incluye un plano con la imagen que muestra el hecho o fenomeno principal y, si el guion compara dos cosas, un plano que las ponga juntas. El servidor valida y te devuelve los errores por campo para que los corrijas."),
+        " Compose the vertical video scenes with the presenter. Define subjects (each uses an already submitted image by ID) "
+        "and shots: each shot specifies its start, whether it shows one or two subjects and which, a short headline and the presenter's "
+        "pose. Change shots every 4 to 9 seconds, start at second 0 and cover the full duration. Inserts assign "
+        "an image to a subject for a few seconds. Times may be seconds or a unique exact phrase from the script prefixed with @. "
+        "Include a shot with the image showing the main fact or phenomenon; if the script compares two things, include a shot showing them together. The server validates the plan and returns errors by field for correction."),
         "limites": {"planos_min": 12, "modo": ["duo", "single"], "focus": ["left", "right", "both"], "poses": poses,
                     "titular": "3 a 7 palabras", "fit": ["cover", "contain"],
                     "ejemplo": {"sujetos": [{"id": "uno", "titulo": "TEMA", "medio": "id-de-imagen"}],
@@ -161,12 +162,14 @@ def _apply_script(root: Path, rec: dict, segments: list[dict], publication: dict
     script = json.loads(script_path.read_text())
     out = []
     for i, seg in enumerate(segments):
-        missing = [k for k in ("act", "tone", "intensity") if seg.get(k) in (None, "")]
+        required = ("act", "tone", "intensity") if rec.get("narrative_id") else ("tone", "intensity")
+        missing = [key for key in required if seg.get(key) in (None, "")]
         if missing:
-            raise StageError([{"campo": f"segmentos[{i}].{k}", "problema": "obligatorio en este diseno"} for k in missing])
+            raise StageError([{"campo": f"segmentos[{i}].{key}", "problema": "required for this design"} for key in missing])
         row = {"id": seg["id"], "text": clean(seg["text"], f"segmentos[{i}].text", max_len=2500),
-               "tone": clean(seg["tone"], f"segmentos[{i}].tone", max_len=80), "intensity": seg["intensity"],
-               "act": seg["act"]}
+               "tone": clean(seg["tone"], f"segmentos[{i}].tone", max_len=80), "intensity": seg["intensity"]}
+        if seg.get("act"):
+            row["act"] = clean(seg["act"], f"segmentos[{i}].act", max_len=30)
         if seg.get("on_screen_question"):
             row["on_screen_question"] = clean(seg["on_screen_question"], f"segmentos[{i}].on_screen_question", max_len=120)
         out.append(row)
@@ -194,7 +197,7 @@ async def deliver_script(producer, rec, segments, publication) -> dict:
         errors += cc._publication_errors(root)
         opening = " ".join(s["text"] for s in script["segments"])[:220].casefold()
         if re.match(r"\s*[¡¿]?\s*(hola\b|bienvenid[oa]s?\b|soy\b|me llamo\b)", opening):
-            errors.append("La apertura presenta al personaje en lugar de entrar al tema")
+            errors.append("The opening introduces the character instead of entering the topic")
     except StageError:
         for p, data in backup.items():
             (root / p).write_bytes(data)
@@ -234,9 +237,10 @@ async def audio(producer, production_id: str) -> None:
     if not 90 <= duration <= 300:
         words = len(" ".join(s["text"] for s in json.loads((root / "assets/script.json").read_text())["segments"]).split())
         await producer._update(production_id, agente_stage="guion", agente_wait="input", agente_audio="none", phase="guion",
-                               agente_msg=(f"La narracion duro {duration:.0f} s con {words} palabras; debe durar entre 90 y 300 s "
-                                           "(unas 130 palabras por minuto). Reescribe el guion con la extension adecuada."))
+                               agente_msg=(f"Narration lasted {duration:.0f} s with {words} words; it must last 90 to 300 s "
+                                           "(around 130 words per minute). Rewrite the script to the appropriate length."))
         return
+    await producer._update(production_id, phase="transcribe")
     await command([sys.executable, kit / "tools/transcribe.py", root / "assets/song.mp3", root / "assets/script.json",
                    root / "assets/lyrics.json"], log, timeout)
     if not (root / "assets/lyrics.json").exists():
@@ -248,41 +252,45 @@ async def audio(producer, production_id: str) -> None:
 # ── etapa 4: escenas ─────────────────────────────────────────────────────────
 
 class _Strict(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
 
-class _Sujeto(_Strict):
+class _Subject(_Strict):
     id: str = Field(pattern=r"^[a-z][a-z0-9_-]{0,29}$")
-    titulo: str = Field(min_length=1, max_length=60)
-    medio: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{2,39}$")
+    title: str = Field(alias="titulo", min_length=1, max_length=60)
+    media_id: str = Field(alias="medio", pattern=r"^[a-z0-9][a-z0-9-]{2,39}$")
     fit: Literal["cover", "contain"] = "cover"
 
 
-class _Plano(_Strict):
-    t: float | str
-    modo: Literal["duo", "single"]
+class _Shot(_Strict):
+    time: float | str = Field(alias="t")
+    mode: Literal["duo", "single"] = Field(alias="modo")
     focus: Literal["left", "right", "both"] = "both"
-    titular: str = Field(min_length=1, max_length=80)
+    headline: str = Field(alias="titular", min_length=1, max_length=80)
     pose: str = Field("talk", max_length=30)
-    sujetos: list[str] = Field(default_factory=list, max_length=2)
+    subjects: list[str] = Field(alias="sujetos", default_factory=list, max_length=2)
 
 
-class _Apoyo(_Strict):
-    sujeto: str = Field(pattern=r"^[a-z][a-z0-9_-]{0,29}$")
-    medio: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{2,39}$")
+class _Support(_Strict):
+    subject: str = Field(alias="sujeto", pattern=r"^[a-z][a-z0-9_-]{0,29}$")
+    media_id: str = Field(alias="medio", pattern=r"^[a-z0-9][a-z0-9-]{2,39}$")
     at: float | str
-    dur: float = Field(gt=0, le=30)
+    duration: float = Field(alias="dur", gt=0, le=30)
 
 
-class _Escenas(_Strict):
-    sujetos: list[_Sujeto] = Field(min_length=2, max_length=12)
-    planos: list[_Plano] = Field(min_length=12, max_length=80)
-    apoyos: list[_Apoyo] = Field(default_factory=list, max_length=60)
+class _Scenes(_Strict):
+    subjects: list[_Subject] = Field(alias="sujetos", min_length=2, max_length=12)
+    shots: list[_Shot] = Field(alias="planos", min_length=12, max_length=80)
+    supporting_media: list[_Support] = Field(alias="apoyos", default_factory=list, max_length=60)
+
+
+# Keep historical imports available while preserving the existing JSON contract.
+_Sujeto, _Plano, _Apoyo, _Escenas = _Subject, _Shot, _Support, _Scenes
 
 
 def _shape(scene_in: dict) -> dict:
     try:
-        return _Escenas.model_validate(scene_in).model_dump()
+        return _Scenes.model_validate(scene_in).model_dump(by_alias=True)
     except ValidationError as exc:
         raise StageError([{"campo": ".".join(str(p) for p in e["loc"]) or "escenas", "problema": e["msg"][:160]}
                           for e in exc.errors()[:20]]) from None
@@ -295,14 +303,14 @@ def _scene_files(root: Path, rec: dict, scene_in: dict) -> tuple[dict, dict]:
 
     def media(mid: str, field: str) -> str:
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,39}", str(mid)) or not (root / f"assets/media/{mid}.jpg").is_file():
-            errors.append({"campo": field, "problema": f"imagen '{mid}' no entregada"})
+            errors.append({"campo": field, "problema": f"image '{mid}' was not submitted"})
         return f"assets/media/{mid}.jpg"
 
     subjects = []
     for i, s in enumerate(scene_in.get("sujetos", [])):
         sid = s.get("id", "")
         if not re.fullmatch(r"[a-z][a-z0-9_-]{0,29}", sid):
-            errors.append({"campo": f"sujetos[{i}].id", "problema": "formato invalido"})
+            errors.append({"campo": f"sujetos[{i}].id", "problema": "invalid format"})
         subjects.append({"id": sid, "title": clean(s.get("titulo", ""), f"sujetos[{i}].titulo", max_len=60),
                          "src": media(s.get("medio", ""), f"sujetos[{i}].medio"),
                          "fit": s.get("fit", "cover") if s.get("fit") in {"cover", "contain"} else "cover"})
@@ -310,10 +318,10 @@ def _scene_files(root: Path, rec: dict, scene_in: dict) -> tuple[dict, dict]:
     shots = []
     for i, p in enumerate(scene_in.get("planos", [])):
         if p.get("pose", "talk") not in poses:
-            errors.append({"campo": f"planos[{i}].pose", "problema": f"usa una de {sorted(poses)}"})
+            errors.append({"campo": f"planos[{i}].pose", "problema": f"use one of {sorted(poses)}"})
         ref = [x for x in p.get("sujetos", [])]
         if any(x not in ids for x in ref):
-            errors.append({"campo": f"planos[{i}].sujetos", "problema": "sujeto no definido"})
+            errors.append({"campo": f"planos[{i}].sujetos", "problema": "undefined subject"})
         shots.append({"t": p.get("t"), "mode": p.get("modo"), "focus": p.get("focus", "both"),
                       "headline": clean(p.get("titular", ""), f"planos[{i}].titular", max_len=80),
                       "pose": p.get("pose", "talk"), "character": rec["character_id"],
@@ -321,7 +329,7 @@ def _scene_files(root: Path, rec: dict, scene_in: dict) -> tuple[dict, dict]:
     overlays = []
     for i, a in enumerate(scene_in.get("apoyos", [])):
         if a.get("sujeto") not in ids:
-            errors.append({"campo": f"apoyos[{i}].sujeto", "problema": "sujeto no definido"})
+            errors.append({"campo": f"apoyos[{i}].sujeto", "problema": "undefined subject"})
         overlays.append({"subject": a.get("sujeto"), "kind": "photo", "src": media(a.get("medio", ""), f"apoyos[{i}].medio"),
                          "at": a.get("at"), "dur": a.get("dur"), "shows": "", "media_review": ""})
     if errors:
@@ -334,7 +342,7 @@ async def deliver_scene(producer, rec, scene_in: dict) -> dict:
     from src.core.explainer.producer import _script_hash, _write_phase
     root = root_of(producer, rec)
     if rec.get("agente_audio") != "ready":
-        raise StageError([{"campo": "job", "problema": "la voz sigue en proceso"}], "ERR_WRONG_STAGE")
+        raise StageError([{"campo": "job", "problema": "voice preparation is still running"}], "ERR_WRONG_STAGE")
     scene, overlays = _scene_files(root, rec, _shape(scene_in))
     backup = {p: (root / p).read_bytes() if (root / p).exists() else None for p in ("assets/scene.json", "assets/overlays.json")}
     cc._json(root / "assets/scene.json", scene)

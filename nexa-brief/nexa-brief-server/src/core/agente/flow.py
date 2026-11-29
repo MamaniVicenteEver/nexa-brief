@@ -43,7 +43,7 @@ class StageError(Exception):
 
 def clean(text: str, field: str, *, max_len: int = 20000) -> str:
     if not isinstance(text, str) or _BAD.search(text) or len(text) > max_len:
-        raise StageError([{"campo": field, "problema": "texto invalido o demasiado largo"}])
+        raise StageError([{"campo": field, "problema": "invalid text or text is too long"}])
     return text.strip()
 
 
@@ -61,19 +61,32 @@ def title_guide(rec) -> dict:
     """Límite y tono de los títulos para el agente: la estrategia sale de active.json de publicación."""
     from src.core.explainer.publishing.strategies import title_strategy_for
     title = title_strategy_for(rec["category_path"].split("/", 1)[0])
-    guia = {"max_caracteres": title.max_chars}
+    guide = {"max_caracteres": title.max_chars}
     if title.guia_brief:
-        guia["tono"] = title.guia_brief
-    return guia
+        guide["tono"] = title.guia_brief
+    return guide
 
 
 # ── creacion ────────────────────────────────────────────────────────────────
 
-async def create(producer, *, category, design, topic, description, minutes, short, character) -> dict:
+def creation_options(creation_key, request_digest) -> dict:
+    return ({"mcp_creation_key": creation_key, "mcp_request_digest": request_digest}
+            if creation_key is not None else {})
+
+
+async def create(producer, *, category, design, topic, description, minutes, short, character, style=None, voice=None,
+                 creation_key=None, request_digest=None) -> dict:
     """Registra el video sin arrancar el productor (no hay agente) y deja la carpeta lista."""
-    return await adapter({"design": design}).create(
-        producer, category=category, design=design, topic=topic, description=description,
-        minutes=minutes, short=short, character=character)
+    options = {"category": category, "design": design, "topic": topic, "description": description,
+               "minutes": minutes, "short": short, "character": character}
+    if style is not None:
+        options["style"] = style
+    if voice is not None:
+        options["voice"] = voice
+    if creation_key is not None:
+        options["creation_key"] = creation_key
+        options["request_digest"] = request_digest
+    return await adapter({"design": design}).create(producer, **options)
 
 
 async def open_record(producer, rec: dict) -> dict:
@@ -97,14 +110,15 @@ def public_status(rec: dict) -> dict:
     if rec.get("agente_media") == "running":
         out.update(etapa="medios", estado="processing", siguiente="consultar_trabajo")
     elif rec.get("agente_post") == "running":
-        etapa = "miniaturas" if rec.get("agente_post_kind") == "publicacion" else "revision"
-        out.update(etapa=etapa, progreso=max(progress, 90), estado="processing")
+        post_stage = "miniaturas" if rec.get("agente_post_kind") == "publicacion" else "revision"
+        out.update(etapa=post_stage, progreso=max(progress, 90), estado="processing")
     elif stage == "listo":
         out["estado"] = "completed"
     elif wait == "failed" or rec.get("state") == "failed":
         out.update(estado="failed", error={"codigo": "ERR_RENDER_FAILED"}, siguiente="reintentar_trabajo")
     elif audio == "running" or (stage == "escenas" and audio != "ready"):
-        out.update(estado="processing", etapa="voz", progreso=max(progress, 40))
+        audio_stage = "transcripcion" if rec.get("phase") == "transcribe" else "voz"
+        out.update(estado="processing", etapa=audio_stage, progreso=max(progress, 40))
     else:
         out.update(estado="needs_input", siguiente=TOOL_FOR[stage])
     if rec.get("agente_media_resultado"):
@@ -117,7 +131,7 @@ def public_status(rec: dict) -> dict:
 def brief(rec: dict, stage: str | None = None, root: Path | None = None) -> dict:
     stage = stage or rec["agente_stage"]
     if stage not in TOOL_FOR:
-        raise StageError([{"campo": "etapa", "problema": "sin instrucciones"}], "ERR_WRONG_STAGE")
+        raise StageError([{"campo": "etapa", "problema": "no instructions available"}], "ERR_WRONG_STAGE")
     return adapter(rec).brief(rec, stage, root=root)
 
 
@@ -152,21 +166,32 @@ def transcript_hint(root: Path, *, text_chars: int = 80, with_end: bool = False)
 # ── etapa 1 ──────────────────────────────────────────────────────────────────
 
 async def deliver_research(producer, rec, markdown: str, sources: list[dict]) -> dict:
+    from src.core.explainer import runtime
+    async with runtime.named_lock(f"agente-research-{rec['production_id']}"):
+        current = producer.get(rec["production_id"])
+        if not current or current.get("agente_stage") != "investigacion" or current.get("agente_wait") != "input":
+            raise StageError([{"campo": "job", "problema": "the research stage is not available"}], "ERR_WRONG_STAGE")
+        return await _deliver_research_locked(producer, current, markdown, sources)
+
+
+async def _deliver_research_locked(producer, rec, markdown: str, sources: list[dict]) -> dict:
     limits = adapter(rec).research_limits()
     markdown = clean(markdown, "markdown", max_len=limits["markdown_max_chars"])
     errors = []
     if len(markdown) < limits["markdown_min_chars"]:
-        errors.append({"campo": "markdown", "problema": f"minimo {limits['markdown_min_chars']} caracteres"})
+        errors.append({"campo": "markdown", "problema": f"minimum {limits['markdown_min_chars']} characters"})
+    if len(sources) > limits["fuentes_max"]:
+        errors.append({"campo": "fuentes", "problema": f"maximum {limits['fuentes_max']} sources"})
     clean_sources = []
     for i, src in enumerate(sources[:limits["fuentes_max"]]):
         url = src.get("url", "")
         parts = urlsplit(url)
         if parts.scheme not in {"http", "https"} or not parts.netloc or _BAD.search(url + src.get("titulo", "")):
-            errors.append({"campo": f"fuentes[{i}]", "problema": "titulo o enlace invalido"})
+            errors.append({"campo": f"fuentes[{i}]", "problema": "invalid title or link"})
             continue
         clean_sources.append({"titulo": src["titulo"].strip()[:200], "url": url.strip(), "fecha": str(src.get("fecha", ""))[:20]})
     if len(clean_sources) < limits["fuentes_min"]:
-        errors.append({"campo": "fuentes", "problema": f"minimo {limits['fuentes_min']} fuentes validas"})
+        errors.append({"campo": "fuentes", "problema": f"minimum {limits['fuentes_min']} valid sources"})
     if not errors:
         validator = getattr(adapter(rec), "validate_research", None)
         if validator is not None:
@@ -185,7 +210,12 @@ async def deliver_research(producer, rec, markdown: str, sources: list[dict]) ->
 # ── etapa 2: guion; despues voz y transcripcion (mecanico) ───────────────────
 
 async def deliver_script(producer, rec, segments, publication) -> dict:
-    return await adapter(rec).deliver_script(producer, rec, segments, publication)
+    from src.core.explainer import runtime
+    async with runtime.named_lock(f"agente-script-{rec['production_id']}"):
+        current = producer.get(rec["production_id"])
+        if not current or current.get("agente_stage") != "guion" or current.get("agente_wait") != "input":
+            raise StageError([{"campo": "job", "problema": "the script stage is not available"}], "ERR_WRONG_STAGE")
+        return await adapter(current).deliver_script(producer, current, segments, publication)
 
 
 async def start_audio(producer, rec) -> dict:
@@ -205,7 +235,7 @@ async def launch_audio(producer, production_id: str, **patch) -> None:
             await _audio(producer, production_id)
         task = start_owned_task("agente-audio", production_id, owned_audio)
         if task is None:
-            raise StageError([{"campo": "voz", "problema": "la voz ya se está preparando"}], "ERR_WRONG_STAGE")
+            raise StageError([{"campo": "voz", "problema": "voice preparation is already running"}], "ERR_WRONG_STAGE")
         try:
             await producer._update(production_id, **patch)
         except BaseException:
@@ -231,7 +261,7 @@ async def recover_audio(producer, rec: dict) -> dict:
             return current
         await producer._update(pid, agente_audio="failed", agente_wait="failed", state="failed",
                                error="voz interrumpida; usa Reintentar",
-                               agente_msg="La voz se interrumpió; usa Reintentar.")
+                               agente_msg="Voice preparation was interrupted; use retry.")
         return producer.get(pid)
 
 
@@ -248,7 +278,6 @@ async def _audio(producer, production_id: str) -> None:
 async def retry(producer, rec) -> dict:
     if rec.get("agente_post") == "failed":
         if rec.get("agente_post_kind") == "publicacion":
-            from src.core.agente import publicacion
             await launch_owned_post(producer, rec["production_id"], "publicacion", agente_post="running", agente_wait="running", state="incomplete",
                                     error=None, agente_msg="", phase="miniaturas")
             return {"etapa": "miniaturas", "estado": "processing"}
@@ -259,7 +288,7 @@ async def retry(producer, rec) -> dict:
         await launch_audio(producer, rec["production_id"], agente_audio="running", agente_wait="input", state="incomplete",
                            error=None, agente_msg="", phase="voz")
         return {"etapa": "voz"}
-    raise StageError([{"campo": "job", "problema": "no hay nada que reintentar"}], "ERR_WRONG_STAGE")
+    raise StageError([{"campo": "job", "problema": "there is nothing to retry"}], "ERR_WRONG_STAGE")
 
 
 # ── etapa 3: imagenes ────────────────────────────────────────────────────────
@@ -335,23 +364,38 @@ async def _save_image_atomically(data: bytes, dest: Path) -> None:
 
 
 async def deliver_media(producer, rec, items: list[dict], clips: list[dict] | None = None, *, finalize: bool = True) -> dict:
+    from src.core.explainer import runtime
+    async with runtime.named_lock(f"agente-media-write-{rec['production_id']}"):
+        return await _deliver_media_locked(producer, rec, items, clips, finalize=finalize)
+
+
+async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[dict] | None = None, *, finalize: bool = True) -> dict:
     limits = adapter(rec).media_limits()
     root = root_of(producer, rec)
     media_dir = root / "assets/media"
     media_dir.mkdir(parents=True, exist_ok=True)
     errors, saved, saved_clips = [], [], []
     clips = clips or []
+    if len(items) > limits["imagenes_por_llamada"]:
+        errors.append({"campo": "imagenes", "problema": "maximum images per request exceeded"})
+    if len(clips) > limits.get("clips_por_llamada", 12):
+        errors.append({"campo": "clips", "problema": "maximum clips per request exceeded"})
+    image_ids = {p.stem for p in media_dir.glob("*.jpg")}
     for i, item in enumerate(items[:limits["imagenes_por_llamada"]]):
         mid = item.get("id", "")
-        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,39}", mid):
-            errors.append({"campo": f"imagenes[{i}].id", "problema": "formato invalido"})
+        if not isinstance(mid, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,39}", mid):
+            errors.append({"campo": f"imagenes[{i}].id", "problema": "invalid format"})
+            continue
+        if mid not in image_ids and len(image_ids) >= limits["imagenes_max"]:
+            errors.append({"campo": f"imagenes[{i}]", "problema": "maximum number of images reached"})
             continue
         if (media_dir / f"{mid}.mp4").exists():
-            errors.append({"campo": f"imagenes[{i}].id", "problema": "id ya usado por un clip"})
+            errors.append({"campo": f"imagenes[{i}].id", "problema": "ID already used by a clip"})
             continue
         try:
             for field in ("muestra", "licencia", "credito"):
-                clean(item.get(field, ""), f"imagenes[{i}].{field}", max_len=300)
+                if not clean(item.get(field, ""), f"imagenes[{i}].{field}", max_len=300):
+                    raise StageError([{"campo": f"imagenes[{i}].{field}", "problema": "required"}])
             data = await asyncio.to_thread(_download, item["url"])
             await _save_image_atomically(data, media_dir / f"{mid}.jpg")
         except StageError as exc:
@@ -359,22 +403,24 @@ async def deliver_media(producer, rec, items: list[dict], clips: list[dict] | No
             continue
         except Exception as exc:  # noqa: BLE001
             logger.warning("agente_medio_rechazado", media=mid, error=str(exc)[:200])
-            errors.append({"campo": f"imagenes[{i}]", "problema": "no se pudo descargar o no es una imagen valida (JPG, PNG o WEBP publica)"})
+            errors.append({"campo": f"imagenes[{i}]", "problema": "could not download a valid public image (JPG, PNG or WEBP)"})
             continue
         saved.append(item)
+        image_ids.add(mid)
     if saved:
         credits = media_dir / "CREDITS.md"
         licenses = root / "licencias.json"
         known = json.loads(licenses.read_text()) if licenses.exists() else {"medios": []}
         with credits.open("a", encoding="utf-8") as fh:
             for it in saved:
-                fh.write(f"{it['id']}.jpg — {it['muestra']} — {it['credito']} — {it['licencia']} — {it['url']}\n")
+                source = urlsplit(it["url"])._replace(query="", fragment="").geturl()
+                fh.write(f"{it['id']}.jpg — {it['muestra']} — {it['credito']} — {it['licencia']} — {source}\n")
                 known["medios"] = [m for m in known["medios"] if m["id"] != it["id"]] + [
                     {"id": it["id"], "archivo": f"assets/media/{it['id']}.jpg", "muestra": it["muestra"],
-                     "licencia": it["licencia"], "credito": it["credito"], "url": it["url"]}]
+                     "licencia": it["licencia"], "credito": it["credito"], "url": source}]
         licenses.write_text(json.dumps(known, ensure_ascii=False, indent=2) + "\n")
     if clips and not limits.get("clips_max"):
-        errors.append({"campo": "clips", "problema": "este diseño no admite clips"})
+        errors.append({"campo": "clips", "problema": "this design does not support clips"})
     elif clips:
         from src.core.agente import clip_media
         known_ids = {p.stem for p in media_dir.glob("*.mp4")}
@@ -382,25 +428,25 @@ async def deliver_media(producer, rec, items: list[dict], clips: list[dict] | No
         for i, item in enumerate(clips[:limits.get("clips_por_llamada", 12)]):
             mid = item.get("id", "")
             if not isinstance(mid, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,39}", mid):
-                errors.append({"campo": f"clips[{i}].id", "problema": "formato inválido"})
+                errors.append({"campo": f"clips[{i}].id", "problema": "invalid format"})
                 continue
             if (media_dir / f"{mid}.jpg").exists():
-                errors.append({"campo": f"clips[{i}].id", "problema": "id ya usado por una imagen"})
+                errors.append({"campo": f"clips[{i}].id", "problema": "ID already used by an image"})
                 continue
             if mid not in known_ids and len(known_ids) >= max_clips:
-                errors.append({"campo": f"clips[{i}]", "problema": "se alcanzó el máximo de clips"})
+                errors.append({"campo": f"clips[{i}]", "problema": "maximum number of clips reached"})
                 continue
             try:
                 for field in ("muestra", "licencia", "credito"):
                     if not clean(item.get(field, ""), f"clips[{i}].{field}", max_len=300):
-                        raise StageError([{"campo": f"clips[{i}].{field}", "problema": "obligatorio"}])
+                        raise StageError([{"campo": f"clips[{i}].{field}", "problema": "required"}])
                 await clip_media.prepare(item["url"], media_dir / f"{mid}.mp4")
             except StageError as exc:
                 errors += exc.fields
                 continue
             except Exception as exc:  # noqa: BLE001 - sin URL ni detalles internos al cliente
                 logger.warning("agente_clip_rechazado", media=mid, error=type(exc).__name__)
-                errors.append({"campo": f"clips[{i}]", "problema": "no se pudo preparar el clip"})
+                errors.append({"campo": f"clips[{i}]", "problema": "could not prepare the clip"})
                 continue
             known_ids.add(mid)
             saved_clips.append(item)
@@ -452,7 +498,7 @@ async def _recover_media_locked(producer, production_id: str) -> dict:
         return rec
     await producer._update(production_id, agente_media="interrupted", agente_wait="input",
                            state="incomplete", phase="medios", agente_stage="medios",
-                           agente_msg="La preparación de medios se interrumpió; vuelve a entregar los medios pendientes.",
+                           agente_msg="Media preparation was interrupted; submit the remaining media again.",
                            agente_media_resultado=None, error=None)
     return producer.get(production_id)
 
@@ -471,14 +517,14 @@ async def start_media(producer, rec: dict, images: list[dict], clips: list[dict]
     from src.core.explainer import runtime
     from src.core.task_ownership import start_owned_task
     if not isinstance(images, list) or not isinstance(clips, list) or not (images or clips) or len(images) > 12 or len(clips) > 12:
-        raise StageError([{"campo": "medios", "problema": "entrega de 1 a 12 imágenes o clips por tipo"}])
+        raise StageError([{"campo": "medios", "problema": "submit 1 to 12 images or clips per type"}])
     pid = rec["production_id"]
     async with runtime.named_lock(f"agente-medios-{pid}"):
         current = await _recover_media_locked(producer, pid)
         if current.get("agente_stage") not in {"medios", "escenas"} or current.get("agente_wait") != "input":
-            raise StageError([{"campo": "job", "problema": "la etapa de medios no está disponible"}], "ERR_WRONG_STAGE")
+            raise StageError([{"campo": "job", "problema": "the media stage is not available"}], "ERR_WRONG_STAGE")
         if current.get("agente_audio") != "ready":
-            raise StageError([{"campo": "job", "problema": "espera a que termine la voz antes de entregar medios"}], "ERR_WRONG_STAGE")
+            raise StageError([{"campo": "job", "problema": "wait for voice preparation to finish before submitting media"}], "ERR_WRONG_STAGE")
         # Reserva la propiedad antes de publicar el estado: otra instancia nunca ve
         # "running" sin un propietario y no puede confundir el arranque con un reinicio.
         started = asyncio.Event()
@@ -487,7 +533,7 @@ async def start_media(producer, rec: dict, images: list[dict], clips: list[dict]
             await _media_worker(producer, pid, images, clips)
         task = start_owned_task("agente-medios", pid, owned_worker)
         if task is None:
-            raise StageError([{"campo": "medios", "problema": "ya hay una entrega en curso"}], "ERR_WRONG_STAGE")
+            raise StageError([{"campo": "medios", "problema": "a submission is already in progress"}], "ERR_WRONG_STAGE")
         try:
             await producer._update(pid, agente_media="running", agente_wait="running", agente_media_resultado=None,
                                    agente_msg="", state="incomplete", phase="medios", error=None)
@@ -514,30 +560,35 @@ async def _media_worker(producer, production_id: str, images: list[dict], clips:
         await producer._update(production_id, agente_media="done", agente_stage=stage, agente_wait="input",
                                state="incomplete", phase=stage, error=None,
                                agente_media_resultado={"guardadas": [], "clips_guardados": [], "rechazadas": exc.fields},
-                               agente_msg="No se aceptaron los medios; revisa los errores y vuelve a entregarlos.")
+                               agente_msg="The media were not accepted; review the errors and submit them again.")
     except asyncio.CancelledError:
         await asyncio.shield(producer._update(production_id, agente_media="interrupted", agente_stage="medios",
                                               agente_wait="input", state="incomplete", phase="medios", error=None,
-                                              agente_msg="La preparación de medios se interrumpió; vuelve a entregarlos."))
+                                              agente_msg="Media preparation was interrupted; submit the media again."))
         raise
     except Exception as exc:  # noqa: BLE001 - no se exponen URLs ni errores internos
         logger.error("agente_medios_fallo", production_id=production_id, error=type(exc).__name__)
         await producer._update(production_id, agente_media="interrupted", agente_stage="medios", agente_wait="input",
                                state="incomplete", phase="medios", error=None,
-                               agente_msg="No se pudieron preparar los medios; vuelve a entregarlos.")
+                               agente_msg="Media preparation failed; submit the media again.")
 
 
 # ── etapa 4: escenas ─────────────────────────────────────────────────────────
 
 async def deliver_scene(producer, rec, scene_in: dict) -> dict:
-    return await adapter(rec).deliver_scene(producer, rec, scene_in)
+    from src.core.explainer import runtime
+    async with runtime.named_lock(f"agente-scene-{rec['production_id']}"):
+        current = producer.get(rec["production_id"])
+        if not current or current.get("agente_stage") != "escenas" or current.get("agente_wait") != "input":
+            raise StageError([{"campo": "job", "problema": "the scene stage is not available"}], "ERR_WRONG_STAGE")
+        return await adapter(current).deliver_scene(producer, current, scene_in)
 
 
 async def finish(producer, rec, root: Path, *, duration: float) -> None:
     """Deja el video listo en Preparacion (sin grabar ni publicar): manifiesto, inventario y estado del pedido."""
     if publishes_by_stage(rec):
-        from src.core.agente import publicacion
-        publicacion.validar_final(root, rec, duration=duration)
+        from src.core.agente import publication
+        publication.validate_final_package(root, rec, duration=duration)
     from src.adapters.content.local_inventory import LocalContentInventory
     from src.core.content_registry import index_production_assets
     path = root / "manifest.json"
@@ -575,14 +626,14 @@ async def launch_owned_post(producer, production_id: str, kind: str, **patch) ->
         async def owned_post():
             await ready.wait()
             if kind == "revision":
-                from src.core.agente import revision
-                await revision.run_post(producer, production_id)
+                from src.core.agente import review
+                await review.review_production(producer, production_id)
             else:
-                from src.core.agente import publicacion
-                await publicacion._renderizar(producer, production_id)
+                from src.core.agente import publication
+                await publication._render_thumbnails(producer, production_id)
         task = start_owned_task("agente-post", production_id, owned_post)
         if task is None:
-            raise StageError([{"campo": "revision", "problema": "ya hay una revisión en curso"}], "ERR_WRONG_STAGE")
+            raise StageError([{"campo": "revision", "problema": "a review is already in progress"}], "ERR_WRONG_STAGE")
         try:
             await producer._update(production_id, **patch)
         except BaseException:
@@ -607,8 +658,8 @@ async def recover_post(producer, rec: dict) -> dict:
         if current.get("agente_post") != "running":
             return current
         await producer._update(pid, agente_post="failed", agente_wait="failed", state="failed",
-                               error="revisión interrumpida; usa Reintentar",
-                               agente_msg="La revisión se interrumpió; usa Reintentar.")
+                               error="Review interrupted; use retry",
+                               agente_msg="Review was interrupted; use retry.")
         return producer.get(pid)
 
 
@@ -622,5 +673,5 @@ def publishes_by_stage(rec: dict) -> bool:
 async def deliver_publication(producer, rec, body: dict) -> dict:
     handler = getattr(adapter(rec), "deliver_publication", None)
     if handler is None:
-        raise StageError([{"campo": "job", "problema": "este diseño no tiene etapa de publicación"}], "ERR_WRONG_STAGE")
+        raise StageError([{"campo": "job", "problema": "this design does not have a publication stage"}], "ERR_WRONG_STAGE")
     return await handler(producer, rec, body)

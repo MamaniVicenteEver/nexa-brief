@@ -36,10 +36,10 @@ def test_noticiero_instructions_do_not_leak_internals(stage):
 
 
 def test_noticiero_instructions_come_from_kit_documents():
-    kit = noticiero.kit()
-    guion = noticiero.brief(REC, "guion")["instrucciones"]
-    expected = docs.read(kit / "GUION.md", ["1."])
-    assert expected and expected in guion
+    for stage in ("investigacion", "guion", "medios", "escenas"):
+        guidance = noticiero._docs(stage)
+        assert guidance and not guidance.startswith("[English guidance requires an update")
+    assert "Newsreader voice and structure" in noticiero.brief(REC, "guion")["instrucciones"]
 
 
 def test_docs_reader_drops_code_blocks_and_commands(tmp_path):
@@ -81,6 +81,10 @@ def _plan_from_demo(ep: Path) -> dict:
         if i is None or item.get("region") in {"SaharaOcupado", "SaharaLibre"}:
             return
         row = {("tipo" if k == "type" else k): v for k, v in item.items()} if key == "piezas" else dict(item)
+        # The reference scene's anchors are resolved against the whole voice.
+        # Pin each entry to its original absolute time before assigning it to a
+        # script segment; plan anchors in the assistant contract are local.
+        row["t"] = t
         if isinstance(row.get("src"), str):
             row["src"] = row["src"][6:-4]
         segs[i][key].append(row)
@@ -107,14 +111,14 @@ def test_plan_rebuilds_the_demo_scene_and_passes_the_kit_validators(tmp_path):
 
 @needs_demo
 @pytest.mark.parametrize("mutate,field,text", [
-    (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "hologram", "t": "@democratas"}), ".tipo", "pieza desconocida"),
-    (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "topic", "text": "x", "t": "@democratas", "glitter": 1}), ".glitter", "no permitido"),
-    (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "note", "text": "x", "t": "@ormuz"}), ".t", "segmento"),
-    (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "note", "text": "x", "t": "@zzzzzz"}), ".t", "no es una palabra"),
-    (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "photo-frame", "src": "no-existe", "t": "@democratas"}), ".src", "no entregada"),
-    (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "city", "at": "Narnia", "text": "N", "t": "@democratas"}), ".at", "sin declarar"),
+    (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "hologram", "t": "@democratas"}), ".tipo", "unknown piece"),
+    (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "topic", "text": "x", "t": "@democratas", "glitter": 1}), ".glitter", "not allowed"),
+    (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "note", "text": "x", "t": "@ormuz"}), ".t", "segment"),
+    (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "note", "text": "x", "t": "@zzzzzz"}), ".t", "not a spoken word"),
+    (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "photo-frame", "src": "no-existe", "t": "@democratas"}), ".src", "was not submitted"),
+    (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "city", "at": "Narnia", "text": "N", "t": "@democratas"}), ".at", "not declared"),
     (lambda p: p["segmentos"][1]["piezas"].append({"tipo": "counter", "value": "mucho", "t": "@democratas"}), ".value", "number"),
-    (lambda p: p["segmentos"].pop(), "segmentos", "un elemento por segmento"),
+    (lambda p: p["segmentos"].pop(), "segmentos", "one item per script segment"),
 ])
 def test_invalid_plans_are_rejected_with_the_field(tmp_path, mutate, field, text):
     ep = _episode(tmp_path)
@@ -154,23 +158,23 @@ def test_news_index_drift_is_detected_and_repaired(tmp_path):
 def test_frames_differ_ignores_identical_frames_and_flags_a_drawn_block():
     import io
     from PIL import Image
-    from src.core.agente import revision
+    from src.core.agente import review
     base = Image.new("RGB", (320, 180), (10, 10, 10))
     buf = io.BytesIO()
     base.save(buf, "PNG")
     same = buf.getvalue()
-    assert revision.frames_differ(same, same) is False
+    assert review.frames_differ(same, same) is False
     covered = base.copy()
     covered.paste((255, 255, 255), (40, 40, 200, 120))
     buf2 = io.BytesIO()
     covered.save(buf2, "PNG")
-    assert revision.frames_differ(same, buf2.getvalue()) is True
+    assert review.frames_differ(same, buf2.getvalue()) is True
 
 
 def test_sample_times_always_include_the_poster_moment():
-    from src.core.agente import revision
-    assert revision.POSTER_AT in revision.sample_times(139.9)
-    assert revision.sample_times(None) == [revision.POSTER_AT]
+    from src.core.agente import review
+    assert review.POSTER_TIME in review.sample_times(139.9)
+    assert review.sample_times(None) == [review.POSTER_TIME]
 
 
 def test_miniatura_flag_is_true_for_noticiero_and_false_for_cara_a_cara():
@@ -184,3 +188,12 @@ def test_public_status_reports_processing_while_the_final_review_runs():
     rec = {"agente_stage": "escenas", "agente_wait": "running", "agente_audio": "ready", "agente_post": "running"}
     status = flow.public_status(rec)
     assert status["estado"] == "processing" and status["etapa"] == "revision"
+
+
+@needs_demo
+def test_news_dynamic_style_is_used_in_scene_and_config(tmp_path):
+    ep = _episode(tmp_path)
+    plan = _plan_from_demo(ep)
+    prepared, _warnings, _summary = noticiero.assemble(ep, {**REC, 'estilo': 'dynamic-news'}, plan)
+    assert prepared['scene']['estilo'] == 'dynamic-news'
+    assert prepared['config']['configs'][0]['estilo'] == 'dynamic-news'

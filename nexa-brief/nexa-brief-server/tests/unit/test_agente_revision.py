@@ -13,13 +13,15 @@ import pytest
 from PIL import Image
 
 from src.core import content_registry
-from src.core.agente import flow, revision
+from src.core.agente import flow, review
 from src.core.agente.designs import noticiero
 
 
 def _png() -> bytes:
     buf = io.BytesIO()
-    Image.new("RGB", (8, 8), (20, 20, 20)).save(buf, "PNG")
+    image = Image.new("RGB", (8, 8), (20, 20, 20))
+    image.paste((220, 220, 220), (0, 0, 4, 4))
+    image.save(buf, "PNG")
     return buf.getvalue()
 
 
@@ -55,12 +57,13 @@ def stubs(monkeypatch):
 
 
 def test_noticiero_review_passes_the_video_to_the_publication_stage(tmp_path, monkeypatch, stubs):
-    async def clean(root, times, prepare=None):
-        return {6.0: _png()}, []
+    async def clean(root, times, prepare=None, *, strict=False, orientation="16x9"):
+        assert strict and orientation in {"16x9", "9x16"}
+        return {time: _png() for time in times}, []
 
-    monkeypatch.setattr(revision, "inspect", clean)
+    monkeypatch.setattr(review, "inspect_video", clean)
     producer, root = _video(tmp_path)
-    asyncio.run(revision.run_post(producer, "p1"))
+    asyncio.run(review.review_production(producer, "p1"))
 
     manifest = json.loads((root / "manifest.json").read_text())
     assert manifest["status"] == "en publicacion"
@@ -72,15 +75,16 @@ def test_noticiero_review_passes_the_video_to_the_publication_stage(tmp_path, mo
 
 
 def test_final_review_fails_with_a_reason_when_something_covers_the_text(tmp_path, monkeypatch, stubs):
-    async def covered(root, times, prepare=None):
-        return {6.0: _png()}, [6.0]
+    async def covered(root, times, prepare=None, *, strict=False, orientation="16x9"):
+        assert strict and orientation in {"16x9", "9x16"}
+        return {time: _png() for time in times}, [6.0]
 
-    monkeypatch.setattr(revision, "inspect", covered)
+    monkeypatch.setattr(review, "inspect_video", covered)
     producer, root = _video(tmp_path)
-    asyncio.run(revision.run_post(producer, "p1"))
+    asyncio.run(review.review_production(producer, "p1"))
 
     assert producer.rec["agente_post"] == "failed" and producer.rec["state"] == "failed"
-    assert "tapa" in producer.rec["agente_msg"]
+    assert "obscures" in producer.rec["agente_msg"]
     assert json.loads((root / "manifest.json").read_text())["status"] == "en revision"
     status = flow.public_status(producer.rec)
     assert status["estado"] == "failed" and status["siguiente"] == "reintentar_trabajo"
@@ -90,9 +94,9 @@ def test_designs_without_publication_stage_become_ready(tmp_path, monkeypatch, s
     async def clean(root, times, prepare=None):
         return {6.0: _png()}, []
 
-    monkeypatch.setattr(revision, "inspect", clean)
+    monkeypatch.setattr(review, "inspect_video", clean)
     producer, root = _video(tmp_path, design="cara-a-cara")
-    asyncio.run(revision.run_post(producer, "p1"))
+    asyncio.run(review.review_production(producer, "p1"))
 
     assert json.loads((root / "manifest.json").read_text())["status"] == "listo"
     assert producer.rec["state"] == "ready" and producer.rec["agente_post"] == "done"

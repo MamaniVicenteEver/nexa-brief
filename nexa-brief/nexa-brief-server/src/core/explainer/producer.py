@@ -670,7 +670,17 @@ class ExplainerProducer:
         short_test: bool = False,
         estilo: str | None = None,
         character_id: str | None = None,
+        mcp_creation_key: str | None = None,
+        mcp_request_digest: str | None = None,
     ) -> dict:
+        if (mcp_creation_key is None) != (mcp_request_digest is None):
+            raise ValueError("MCP creation key and request digest must be provided together")
+        if mcp_creation_key is not None:
+            if (not isinstance(mcp_creation_key, str) or len(mcp_creation_key) != 48 or
+                    any(ch not in "0123456789abcdef" for ch in mcp_creation_key) or
+                    not isinstance(mcp_request_digest, str) or len(mcp_request_digest) != 64 or
+                    any(ch not in "0123456789abcdef" for ch in mcp_request_digest)):
+                raise ValueError("Invalid MCP creation key or request digest")
         async with runtime.named_lock("admission"):
             runtime.validate_parallel(batch_parallel)
             if not_before:
@@ -800,6 +810,9 @@ class ExplainerProducer:
                 "created_at": _now(),
                 "updated_at": _now(),
             }
+            if mcp_creation_key is not None:
+                record.update(mcp_creation_key=mcp_creation_key, mcp_request_digest=mcp_request_digest,
+                              mcp_creation_complete=False)
             await self._col().insert(record)
             if brief and brief.usage_trace_id:
                 from src.core.explainer.usage_traces import link_brief

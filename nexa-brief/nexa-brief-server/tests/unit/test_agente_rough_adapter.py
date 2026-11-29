@@ -33,7 +33,7 @@ def test_durations_match_product_limits():
 def test_opening_synchronization_rolls_back_when_visual_check_fails(tmp_path, monkeypatch):
     import asyncio, json, subprocess
     from types import SimpleNamespace
-    from src.core.agente import revision
+    from src.core.agente import review
     from src.core.explainer import producer
     from src.core.explainer.publishing import opening, store
     root = tmp_path
@@ -58,7 +58,7 @@ def test_opening_synchronization_rolls_back_when_visual_check_fails(tmp_path, mo
     monkeypatch.setattr(opening, 'apply_opening', apply)
     monkeypatch.setattr(subprocess, 'run', lambda *args, **kw: SimpleNamespace(returncode=0))
     async def covered(*args, **kwargs): return {6.0:b'inutil'}, [6.0]
-    monkeypatch.setattr(revision, 'inspect', covered)
+    monkeypatch.setattr(review, 'inspect_video', covered)
     with pytest.raises(StageError):
         asyncio.run(rough.prepare_publication(None, {}, root))
     assert json.loads((root / 'assets/storyboard.json').read_text()) == initial
@@ -69,7 +69,7 @@ def test_selected_photo_becomes_opening_and_is_rechecked(tmp_path, monkeypatch):
     import asyncio, io, json, subprocess
     from types import SimpleNamespace
     from PIL import Image
-    from src.core.agente import revision
+    from src.core.agente import review
     from src.core.explainer import producer
     from src.core.explainer.publishing import opening, store
     root = tmp_path
@@ -96,8 +96,8 @@ def test_selected_photo_becomes_opening_and_is_rechecked(tmp_path, monkeypatch):
     monkeypatch.setattr(subprocess, 'run', lambda *args, **kw: SimpleNamespace(returncode=0))
     buf = io.BytesIO(); image = Image.new('RGB', (8,8), 'black'); image.putpixel((0,0),(255,255,255)); image.save(buf, format='PNG')
     async def clean(root, times, **kwargs): return {t:buf.getvalue() for t in times}, []
-    monkeypatch.setattr(revision, 'inspect', clean)
-    monkeypatch.setattr(revision, 'write_poster', lambda *args: None)
+    monkeypatch.setattr(review, 'inspect_video', clean)
+    monkeypatch.setattr(review, 'write_poster', lambda *args: None)
     asyncio.run(rough.prepare_publication(None, {}, root))
     opening_beat = json.loads((root / 'assets/storyboard.json').read_text())['beats'][0]
     assert opening_beat['use'] == 'rough.introv2'
@@ -161,18 +161,18 @@ def test_scene_context_provides_transcript_question_and_outro_anchor(tmp_path):
 def test_publication_brief_exposes_the_required_final_question(tmp_path, monkeypatch):
     import json
     from types import SimpleNamespace as N
-    from src.core.agente import publicacion
+    from src.core.agente import publication
     from src.core.agente.designs import noticiero
     from src.core.explainer import narrative
     assets = tmp_path / 'assets'; assets.mkdir()
     (assets/'script.json').write_text(json.dumps({'segments':[{'id':'s01','text':'Hola',
         'on_screen_question':'¿Qué opinas?'}]}))
-    monkeypatch.setattr(noticiero, '_inicios_por_segmento', lambda root: {'s01':0})
+    monkeypatch.setattr(noticiero, '_segment_start_times', lambda root: {'s01':0})
     monkeypatch.setattr(rough, '_publication_strategies', lambda rec, root: object())
-    monkeypatch.setattr(publicacion, 'contexto', lambda *args, **kw: {})
+    monkeypatch.setattr(publication, 'publication_context', lambda *args, **kw: {})
     story = N(checks=N(pinned_repeats_question=True))
     monkeypatch.setattr(narrative, 'get_service', lambda: N(get=lambda id:story))
     rec = {'category_path':'node_tech','narrative_id':'test','video_id':'v'}
-    context = rough.brief_publicacion(rec, tmp_path)['limites']
+    context = rough.brief_publication(rec, tmp_path)['limites']
     assert context['pregunta_final'] == '¿Qué opinas?'
     assert context['comentario_repite_pregunta'] is True

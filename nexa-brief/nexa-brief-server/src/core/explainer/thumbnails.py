@@ -51,6 +51,10 @@ class ThumbnailError(ValueError):
     """La miniatura no se puede generar o elegir para este video."""
 
 
+def _uses_atlas_package(design: str) -> bool:
+    return design in {"atlas-en-movimiento", "mapas-satelitales", "atlas-cinematico"} or design.startswith("sandbox-")
+
+
 def thumbnail_file(video: ExplainerVideo, option: Option | None = None, orientation: str = "16x9") -> Path:
     if orientation not in ("16x9", "9x16"):
         raise ThumbnailError(f"orientación inválida: {orientation}")
@@ -116,7 +120,7 @@ def _spec_design(video: ExplainerVideo, spec: dict) -> str:
 
 def _legacy_atlas_specs(video: ExplainerVideo, publish: dict) -> dict[str, dict]:
     """Renderiza variantes antiguas de Atlas como miniaturas sin cambiar la apertura."""
-    if video.design not in {"atlas-en-movimiento", "mapas-satelitales"} and not video.design.startswith("sandbox-"):
+    if not _uses_atlas_package(video.design):
         return {}
     variants = publish.get("thumbnail_variants")
     if not isinstance(variants, list):
@@ -131,7 +135,8 @@ def _legacy_atlas_specs(video: ExplainerVideo, publish: dict) -> dict[str, dict]
             pass
 
     specs: dict[str, dict] = {}
-    kicker = _kicker(video) or ("MAPAS SATELITALES" if video.design == "mapas-satelitales" else "ATLAS EN MOVIMIENTO")
+    default_kicker = "MAPAS SATELITALES" if video.design == "mapas-satelitales" else "ATLAS CINEMÁTICO" if video.design == "atlas-cinematico" else "ATLAS EN MOVIMIENTO"
+    kicker = _kicker(video) or default_kicker
     for variant in variants:
         if not isinstance(variant, dict):
             continue
@@ -168,7 +173,7 @@ def _legacy_atlas_specs(video: ExplainerVideo, publish: dict) -> dict[str, dict]
 
 def _atlas_package_specs(video: ExplainerVideo, package: PublishPackage) -> dict[str, dict]:
     """Adapta el paquete A/B/C al diseño Atlas legado sin tocar su apertura nativa."""
-    if video.design not in {"atlas-en-movimiento", "mapas-satelitales"} and not video.design.startswith("sandbox-"):
+    if not _uses_atlas_package(video.design):
         return {}
     thumb = package.thumbnail
     variants = [
@@ -226,7 +231,7 @@ def chosen_option(video: ExplainerVideo) -> Option:
     if package is not None:
         return CHOSEN_TO_OPTION[package.thumbnail.chosen]  # type: ignore[return-value]
     chosen = read_publish(video.path).get("thumbnail_option") if getattr(video, "edition_path", None) is None else None
-    if chosen in {"B", "C"} and (chosen == "B" or video.design in {"atlas-en-movimiento", "mapas-satelitales"} or video.design.startswith("sandbox-")):
+    if chosen in {"B", "C"} and (chosen == "B" or _uses_atlas_package(video.design)):
         return chosen
     return "A"
 
