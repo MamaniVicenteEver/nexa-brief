@@ -374,7 +374,7 @@ def progress(root):
             for i, row in enumerate(_load(root, 'assets/storyboard.json', {}).get('beats', []))]
 
 
-async def _inspect_opening(root, sampled_times, formats):
+async def _inspect_opening(root, sampled_times, formats, *, prepare=None):
     # Check the updated opening in every format declared by the design.
     from src.core.agente import review as video_review
     if not formats or any(fmt not in {'16x9', '9x16'} for fmt in formats):
@@ -382,10 +382,12 @@ async def _inspect_opening(root, sampled_times, formats):
     poster_frames = None
     for orientation in formats:
         try:
-            if orientation == '16x9':
-                frames, occluded = await video_review.inspect_video(root, sampled_times, strict=True)
-            else:
-                frames, occluded = await video_review.inspect_video(root, sampled_times, strict=True, orientation=orientation)
+            options = {'strict': True}
+            if orientation != '16x9':
+                options['orientation'] = orientation
+            if prepare is not None:
+                options['prepare'] = prepare
+            frames, occluded = await video_review.inspect_video(root, sampled_times, **options)
         except video_review.ReviewError as exc:
             raise StageError([{'campo': 'miniatura', 'problema': 'the player encountered an error in the opening'}]) from exc
         if occluded or set(frames) != set(sampled_times) or any(video_review.is_empty_frame(data) for data in frames.values()):
@@ -453,7 +455,8 @@ async def prepare_publication(producer, rec, root):
         sampled_times = video_review.sample_times(duration)
         module = flow.adapter(rec) if rec.get('design') else None
         formats = getattr(module, 'REVIEW_FORMATS', ('16x9',))
-        captured_frames = await _inspect_opening(root, sampled_times, formats)
+        prepare = getattr(module, 'prepare_review', None) if module else None
+        captured_frames = await _inspect_opening(root, sampled_times, formats, prepare=prepare)
         video_review.write_poster(root, captured_frames[video_review.POSTER_TIME])
         _write_phase(root, 'scene_ready', _script_hash(root))
     except Exception:

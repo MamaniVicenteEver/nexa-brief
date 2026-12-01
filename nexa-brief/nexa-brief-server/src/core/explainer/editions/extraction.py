@@ -6,11 +6,11 @@ import re
 
 from src.core.editions.strings import extract_strings
 from src.core.localization.texts import TextEntry, TextMemory, TextTable, names
-from .alignment import source_cues
+from .alignment import align, source_cues
 from .io import read, safe
 from .text_defaults import materialize
 from .research_context import documents, publication_sources, public_text
-from .publishing import platform_publish
+from .publishing import platform_publish, seconds
 
 
 @dataclass
@@ -38,6 +38,34 @@ def editorial_excerpt(text: str, max_words=3500) -> str:
                                     r"(?<![\w:/])/(?:[\w.-]+/)+[\w.-]+|\b[\w.-]+\.(?:py|js|json|md)\b)", line, re.I):
             selected.append(line)
     return " ".join("\n".join(selected).split()[:max_words])
+
+
+def chapter_segment_ids(script, lyrics, chapters):
+    """Map source chapter timestamps to distinct ordered narration segments."""
+    if not chapters:
+        return []
+    segments = script["segments"]
+    if len(chapters) > len(segments):
+        raise ValueError("Los capítulos no pueden vincularse a segmentos distintos")
+    timestamps = [seconds(c.get("t", c.get("seconds", c.get("at", 0)))) for c in chapters]
+    if timestamps != sorted(timestamps):
+        raise ValueError("Los capítulos originales están desordenados")
+    timing, _ = align(script, lyrics)
+    starts = [float(timing["segments"][s["id"]]["start"]) for s in segments]
+    # Dynamic programming chooses the closest increasing set of segment starts,
+    # keeping every original chapter, including when adjacent timestamps collide.
+    choices = {i: (abs(starts[i] - timestamps[0]), [i]) for i in range(len(starts))}
+    for stamp in timestamps[1:]:
+        next_choices = {}
+        for i in range(len(starts)):
+            previous = [v for j, v in choices.items() if j < i]
+            if previous:
+                cost, indices = min(previous, key=lambda v: v[0])
+                next_choices[i] = (cost + abs(starts[i] - stamp), indices + [i])
+        choices = next_choices
+    if not choices:
+        raise ValueError("No se pudieron alinear los capítulos originales")
+    return [segments[i]["id"] for i in min(choices.values(), key=lambda v: v[0])[1]]
 
 
 def extract(production, edition, *, source_identity: dict | None = None) -> Extracted:
@@ -115,6 +143,8 @@ def extract(production, edition, *, source_identity: dict | None = None) -> Extr
             "tiktok": {"caption", "hashtags"},
         }.items()
     }
+    chapter_ids = (chapter_segment_ids(script, lyrics, publication["youtube"].get("chapters", []))
+                   if edition.format.structure.chapters else [])
     publication["youtube"]["chapters"] = [
         {"title": chapter.get("title", "")} for chapter in publication["youtube"].get("chapters", [])
         if isinstance(chapter, dict)
@@ -122,7 +152,7 @@ def extract(production, edition, *, source_identity: dict | None = None) -> Extr
     story = {"editorial": briefs, "format": {"id": edition.format_id, "chapters": edition.format.structure.chapters},
              "segments": [dict(id=s["id"], **{k: s[k] for k in ("act", "tone", "intensity", "chapter") if k in s}) for s in segments],
              "scenes": {key: {k: c[k] for k in ("segment_id", "source_phrase", "anchored")} for key, c in cues.items()},
-             "publish_source": publication}
+             "publish_source": publication, "chapter_segment_ids": chapter_ids}
     raw_package = read(safe(production, "publish.json"))
     research, _ = documents(production)
     sources = publication_sources(raw_package)

@@ -24,12 +24,16 @@ LEGACY = {
 
 
 def contracts(templates: Path):
+    from src.core.agent.registry import packages
+    packaged = packages(templates)
     with tempfile.TemporaryDirectory(prefix="showcase-definitions-") as temporary:
         adapter = FilesystemShowcaseAdapter(Path(temporary), templates, schema_version=1)
         for ident, design in adapter._builtin().items():
             catalog = adapter.get_catalog(ident)
             yield clean(design, catalog, default_state="produccion", source="builtin")
         for ident, (category, name, description) in LEGACY.items():
+            if ident in packaged:
+                continue
             source_root = templates if category == "nodeactualidad" else templates / "sandbox"
             info = _read(source_root / category / ident / "info.json")
             entries, gallery, _ = _catalog(adapter, source_root, f"{category}/{ident}", info, ident)
@@ -120,7 +124,11 @@ def main():
     args = parser.parse_args()
     base = SERVER / "src/templates/_tools/design-definitions"
     expected = {}
+    from src.core.agent.registry import packages
+    packaged = packages(SERVER / "src/templates")
     for design, catalog in contracts(SERVER / "src/templates"):
+        if design["id"] in packaged:
+            continue
         for filename, value in [("design.json", design), ("catalog.json", catalog)]:
             expected[base / design["id"] / filename] = serialized(value)
     if args.write:

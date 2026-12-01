@@ -31,9 +31,11 @@ def represented(entry, description, *, credit=False):
         if not credit:
             return True
         pieces = [part.strip() for part in entry.split(" — ")]
-        if len(pieces) < 3:
+        if len(pieces) < 2:
             return False
-        author = _normal(pieces[1])
+        author = _normal(re.split(r",\s*v[ií]a\s+|\s*·\s*", pieces[1], maxsplit=1, flags=re.I)[0])
+        if not author:
+            return False
         license_terms = re.search(r"\bCC\s*(?:BY(?:-SA)?(?:\s+\d(?:\.\d)?)?(?:\s+fr)?|0)\b|Pixabay Content License", entry, re.I)
         matching = [line for line in description.splitlines() if urls.intersection(_urls(line))]
         return any(author in _normal(line) and (not license_terms or _normal(license_terms.group()) in _normal(line))

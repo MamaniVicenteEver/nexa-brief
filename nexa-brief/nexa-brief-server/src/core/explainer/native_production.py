@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from src.core.agent.registry import definition_file, packages
+
 import asyncio
 import hashlib
 import json
@@ -55,12 +57,8 @@ def _native_design_definition(design):
     """Read a local public design definition without consulting the MCP registry."""
     if not isinstance(design, str) or not _NATIVE_DESIGN_ID.fullmatch(design):
         return {}
-    root = settings.templates_dir / "_tools" / "design-definitions"
-    path = root / design / "design.json"
-    if root.is_symlink() or path.parent.is_symlink() or path.is_symlink():
-        return {}
     try:
-        path.resolve().relative_to(root.resolve())
+        path = definition_file(settings.templates_dir, design)
         value = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
@@ -361,8 +359,12 @@ def scaffold(rec, root):
         },
     )
     default_voice = "Charon"
-    if is_atlas_cinematic(rec["design"]):
-        profile_path = settings.templates_dir / "nodeatlas/atlas-cinematico/_atlas/voice.json"
+    if is_atlas_cinematic(rec["design"]) or rec["design"] == "mapas-satelitales":
+        packaged = packages(settings.templates_dir).get(rec["design"])
+        profile_path = (
+            packaged.root / "profiles/voices.json" if packaged is not None
+            else settings.templates_dir / "nodeatlas/atlas-cinematico/_atlas/voice.json"
+        )
         profile = json.loads(profile_path.read_text(encoding="utf-8"))
         voice = profile.get("voice") if isinstance(profile, dict) else None
         if not isinstance(voice, dict) or not isinstance(voice.get("voice"), str):
@@ -444,7 +446,7 @@ def write_atlas_cinematic_index(root):
     page = (
         '<!doctype html><html lang="es"><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlas Cinemático</title>'
-        '<style>html,body{margin:0;background:#000;overflow:hidden}#stage,canvas{position:fixed;inset:0}</style>'
+        '<style>html,body{margin:0;background:#000;overflow:hidden}#stage,#stage canvas{position:fixed;inset:0}</style>'
         '<body><audio id="audio" preload="auto"></audio><div id="stage"></div>'
         + "\n".join(scripts) + "</body></html>"
     )
@@ -501,6 +503,19 @@ def check_atlas_cinematic_scene(root, *, ready=True):
     if result.returncode or not payload or not payload.get("ok"):
         raise ValueError("El verificador oficial Atlas Cinemático rechazó la escena")
     return payload
+
+
+def direct_narration_options(design):
+    """Preserve the existing direct-producer voice recipe while resolving packaged policy."""
+    fallback = ["--design", "binary", "--lead", "1.2", "--tail", "6.0"]
+    package = packages(settings.templates_dir).get(design)
+    if package is None or (profile_path := package.profile("direct_narration")) is None:
+        return fallback
+    value = json.loads(profile_path.read_text(encoding="utf-8"))
+    if (not isinstance(value, dict) or value.get("design") != "binary"
+            or value.get("lead_seconds") != "1.2" or value.get("tail_seconds") != "6.0"):
+        raise ValueError("El perfil de narración directa no es compatible")
+    return ["--design", value["design"], "--lead", value["lead_seconds"], "--tail", value["tail_seconds"]]
 
 
 async def command(argv, log_path, timeout):
@@ -650,12 +665,7 @@ async def run(owner, rec, resume):
                 tools / "narrate.py",
                 root / "assets/script.json",
                 root / "work/narration",
-                "--design",
-                "binary",
-                "--lead",
-                "1.2",
-                "--tail",
-                "6.0",
+                *direct_narration_options(rec["design"]),
             ],
             log,
             host_timeout_seconds(rec.get("target_minutes")),

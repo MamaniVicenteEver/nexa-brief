@@ -40,7 +40,7 @@ def model_payload(facts=F):
         'items':[{'claim_id':f.claim_id,'body':'Adultos de EE. UU. que admitieron uso excesivo. Pew, 2026' if f.role=='prueba' else f.text,'image_query':'person using smartphone'} for f in facts]}
 
 CTX = StrategyContext('node_tech', '', '', '@nodetech_es', 'NodeTech')
-STYLE = parse_style(json.loads((Path(__file__).resolve().parents[3] / 'src/skills/image_posts/styles/node_tech.json').read_text()))
+STYLE = parse_style(json.loads((Path(__file__).resolve().parents[3] / 'src/designs/nodetech_img/rough/profiles/style.json').read_text()))
 
 
 def plan(level):
@@ -96,7 +96,9 @@ def test_generated_category_palettes():
     from src.core.image_posts.validate import validate_palette
     root = Path(__file__).resolve().parents[3] / 'src/skills/image_posts/styles'
     for category in ('node_tech', 'node_history', 'node_motion', 'node_politics', 'node_economy'):
-        style = parse_style(json.loads((root / (category + '.json')).read_text()))
+        path = (Path(__file__).resolve().parents[3] / 'src/designs/nodetech_img/rough/profiles/style.json'
+                if category == 'node_tech' else root / (category + '.json'))
+        style = parse_style(json.loads(path.read_text()))
         assert style.category_id == category and style.alarm['levels']['negro']['max_area'] == .2
         assert validate_palette(style).passed
 

@@ -23,7 +23,7 @@ from src.core.explainer import lengths
 SERVER = Path(__file__).resolve().parents[2]
 SRC = SERVER / "src"
 KIT = SRC / "templates/_tools/explainer-kit"
-DEFINITION = SRC / "templates/_tools/design-definitions/rough"
+DEFINITION = SRC / "designs/nodetech/prototype-rough/localization"
 DEMO = SRC / "templates/nodetech/lo-que-le-contas-a-la-ia-no-es-privado-tus-chats"
 
 
@@ -327,7 +327,9 @@ console.log(JSON.stringify([...Kit.registry.values()].map(({name,params})=>({nam
             if value and any(rule.translate and (pattern == key or pattern.startswith(key + ".")) for pattern, rule in fields.items()):
                 expected.setdefault(name, {})[key] = value
     assert defaults == expected
-    catalog = {e["name"]:e for e in read(DEFINITION / "catalog.json")["entries"]}
+    from src.core.agent.registry import definition_file
+    catalog = {e["name"]:e for e in read(definition_file(SRC / "templates", "rough", catalog=True))["entries"]
+               if (e.get("data") or {}).get("resource_type") != "sketch"}
     catalog.update({e["name"]:e for e in read(DEMO / "assets/components/catalog.json")["comps"]})
     catalog.update(library)
     assert set(catalog) == set(actual)
@@ -474,7 +476,7 @@ def test_visible_component_defaults_are_materialized_without_changing_source():
 def test_changed_episode_component_is_rejected_before_generation(tmp_path, monkeypatch):
     from src.core.explainer.editions import text_defaults
     spec = Localizable.model_validate(read(DEFINITION / "localizable.json"))
-    monkeypatch.setattr(text_defaults, "_DEFINITIONS", DEFINITION.parent)
+    # The component library remains in the shared explainer kit.
     episode = tmp_path / "episode"
     folder = episode / "assets/components"
     folder.mkdir(parents=True)

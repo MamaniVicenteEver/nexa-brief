@@ -49,6 +49,8 @@ function record(id: string, index: number) {
 		updated_at: "2026-11-01T00:01:00Z",
 		editorial: {
 			category_id: "node_tech",
+			source_kind: index === 0 ? "topic" : "video",
+			topic: index === 0 ? "Investigación de prueba" : undefined,
 			title: `Post ${index}`,
 			strategy_id: "amarillista",
 			slides: [{ slide_id: "s1", alt_text_ig: "Portada verificada" }],
@@ -153,6 +155,12 @@ afterEach(() => {
 });
 
 describe("revisión desde Editor y entregas", () => {
+	it("identifica el tema investigado como origen de un post del agente", async () => {
+		mount();
+		const card = (await screen.findByRole("button", { name: "Ver detalle de Post 0" })).closest("article");
+		expect(card?.textContent).toContain("Tema investigado: Investigación de prueba");
+	});
+
 	it.each(records.map((row, index) => [index, row] as const))(
 		"abre detalle y traza obtenida por ID (post %i)",
 		async (_index, row) => {

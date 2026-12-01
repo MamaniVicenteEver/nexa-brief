@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {resolveStyle,merge} from '../style.mjs';
+import {applyNewsStyle,resolveStyle,merge} from '../style.mjs';
 import {arrange,overlaps,wrap} from '../layout.mjs';
 import {createNewsHud,hemicyclePoints} from '../hud.mjs';
 import {drawNewsIcon,newsIconNames} from '../icons.mjs';
@@ -107,5 +107,16 @@ test('foto de apoyo se ajusta al plano denso horizontal sin reducir letras ni om
   hud.draw(canvas(),3,{W,H});const result=structuredClone(hud.layout());assert.deepEqual(result.overflow,[]);assert.equal(result.boxes.length,5);
   for(const [i,a] of result.boxes.entries())for(const b of result.boxes.slice(i+1))assert.ok(!overlaps(a,b,-.01));
   hud.draw(canvas(),0,{W,H});hud.draw(canvas(),3,{W,H});assert.deepEqual(hud.layout(),result);
+ }
+});
+
+test('Atlas Cinemático keeps its own look and does not load a news style',async()=>{
+ const query=new URLSearchParams({estilo:'satelite-realista'});
+ const native={scene:{format:'atlas-v1',estilo:'satelite-realista'},C:{}};
+ const legacy={scene:{estilo:'satelite-realista'},C:{design:'atlas-cinematico'}};
+ for(const context of [native,legacy]){
+  assert.equal(await applyNewsStyle(context,new URL('file:///unused/'),query),null);
+  assert.equal(context.scene.estilo,'satelite-realista');
+  assert.equal(context.newsStyle,undefined);
  }
 });

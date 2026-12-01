@@ -14,6 +14,7 @@ from src.adapters.showcase.filesystem import _id, _read, _safe  # noqa: E402
 from src.adapters.showcase.shared_definitions import SharedDefinitionsShowcaseAdapter  # noqa: E402
 from src.config.settings import settings  # noqa: E402
 from src.core.data import get_data_store  # noqa: E402
+from src.core.agent.registry import definition_ids  # noqa: E402
 from src.core.showcase.ports import ShowcaseInvalid  # noqa: E402
 
 
@@ -32,7 +33,7 @@ def plan(adapter):
             raise ShowcaseInvalid("Estado anterior inválido o duplicado")
         legacy[ident] = row["state"]
     changes, unavailable = [], []
-    definitions = {path.name for path in adapter.definitions.iterdir() if path.is_dir() and not path.is_symlink()}
+    definitions = set(definition_ids(adapter.templates))
     for ident in sorted(set(states) | set(legacy) | definitions):
         definition = adapter._definition(ident)
         if not definition:

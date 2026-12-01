@@ -84,6 +84,7 @@ class ExplainerVideo:
     revision: str | None = None
     edition_path: Path | None = None
     pinned_comment: str = ""
+    editorial_status: str | None = None
 
     @property
     def category_paths(self) -> list[str]:
@@ -95,10 +96,9 @@ class ExplainerVideo:
             return False
         if self.edition_path is not None:
             return True
-        # New standardized preparations are checked against their content;
-        # historical videos remain readable until explicitly prepared.
-        marker = self.path / 'work/editorial/effective-strategies.json'
-        if marker.is_file():
+        # Web preparations keep their content checks. A frozen publication strategy
+        # also exists for MCP episodes and does not start a web preparation.
+        if self.editorial_status:
             from src.core.explainer.editorial_preparation import EditorialPreparationService
             return EditorialPreparationService().status(self.video_id)['state'] == 'ready'
         return True
@@ -200,6 +200,7 @@ def load_video(video_dir: Path) -> ExplainerVideo | None:
         category_path=category_path,
         title=manifest.get("title") or video_dir.name,
         status=manifest.get("status", "en progreso"),
+        editorial_status=manifest.get("editorial_status"),
         duration_seconds=manifest.get("duration_seconds"),
         rendered=([] if manifest.get("render_revision_stale") else
                   sorted({render_label(video_dir, p) for p in full_render_files(video_dir)})),

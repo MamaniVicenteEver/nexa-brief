@@ -268,6 +268,31 @@ class FilesystemShowcaseAdapter:
             manifest["episodes"] = [{**item, "preview_url": None} for item in manifest.get("episodes", [])]
         return manifest
 
+    def _packaged_adapter(self):
+        """Read repository-owned packages without importing another profile's state."""
+        from src.adapters.showcase.shared_definitions import SharedDefinitionsShowcaseAdapter
+
+        class EmptyState:
+            def collection(self, name):
+                if name != "showcase_designs":
+                    raise ShowcaseInvalid("Registro compartido inválido")
+                return self
+
+            def list(self):
+                return []
+
+        adapter = SharedDefinitionsShowcaseAdapter(
+            self.root, self.templates, data_root=self.data, sandbox_root=self.sandbox, data_store=EmptyState())
+        adapter.schema_version = self.schema_version
+        return adapter
+
+    def _packaged_design(self, ident):
+        design = self._packaged_adapter()._design(ident, states={}, relations={})
+        if design is not None:
+            design.update(_packaged=True, promotable=False,
+                          promote_blocker="El diseño compartido es de solo lectura en este perfil")
+        return design
+
     @_read_guard
     def list_designs(self):
         builtins = self._builtin()
@@ -294,11 +319,29 @@ class FilesystemShowcaseAdapter:
             if ident in builtins and builtins[ident].get("engine_id") != managed.get("engine_id"):
                 raise ShowcaseConflict("ID de diseño heredado pertenece a otro motor")
             builtins[ident] = managed
+        # A migrated repository package is available read-only to legacy profiles.
+        # Existing built-ins, explicitly owned historical entries and managed
+        # bundles retain their existing precedence and profile-local state.
+        from src.core.agent.registry import packages
+
+        packaged = packages(self.templates)
+        if packaged:
+            for ident in packaged:
+                if ident not in builtins:
+                    builtins[ident] = self._packaged_design(ident)
         return list(builtins.values())
 
     @_read_guard
     def get_design(self, design_id):
         ident = _id(design_id)
+        from src.core.agent.registry import packages
+        from src.adapters.showcase.legacy_catalogs import legacy_designs
+
+        # The common empty-profile case needs only one package. Fall back to
+        # the complete merge whenever an owned or managed design may override it.
+        if (ident in packages(self.templates) and not self._rows()
+                and ident not in self._builtin() and not legacy_designs(self)):
+            return self._packaged_design(ident)
         return next((d for d in self.list_designs() if d["id"] == ident), None)
 
     @_read_guard
@@ -307,6 +350,8 @@ class FilesystemShowcaseAdapter:
         design = self.get_design(ident)
         if not design:
             return None
+        if design.get("_packaged"):
+            return self._packaged_adapter().get_catalog(ident)
         if design.get("legacy") and ident == "vida-en-escena":
             from src.adapters.showcase.bootstrap import legacy_vida
 
@@ -356,6 +401,8 @@ class FilesystemShowcaseAdapter:
             entries = self.get_catalog(design_id)["entries"]
             if not any(e["id"] == entry_id for e in entries):
                 return None
+        if design.get("_packaged"):
+            return self._packaged_adapter().preview(design_id, entry_id, format)
         if design.get("legacy") and design_id != "vida-en-escena":
             from src.adapters.showcase.legacy_catalogs import legacy_preview
 

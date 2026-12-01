@@ -68,3 +68,14 @@ def test_empty_reference_scaffold_and_docs_are_not_private_projects(tmp_path):
     assert audit_layout(templates)==[]
     (refs/'original.mov').write_bytes(b'original')
     assert audit_layout(templates)[0]['kind']=='references_in_repository'
+
+
+def test_packaged_principal_design_is_audited(tmp_path):
+    templates = tmp_path / "templates"
+    contract = tmp_path / "designs/nodeatlas/news/design.json"
+    contract.parent.mkdir(parents=True)
+    contract.write_text(json.dumps({"state": "prueba", "engine_id": "bad",
+                                    "production_template": {"demo": True}}))
+    assert {item["kind"] for item in audit_layout(templates)} == {
+        "principal_design_in_test", "principal_engine_in_sandbox"
+    }

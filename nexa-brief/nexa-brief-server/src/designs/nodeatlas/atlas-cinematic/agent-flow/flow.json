@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "scene_schema": "atlas-v1",
+  "review_formats": [
+    "16x9",
+    "9x16"
+  ],
+  "short_test_minutes": 2,
+  "standard_minutes": [
+    5,
+    30
+  ],
+  "research_limits": {
+    "markdown_min_chars": 800,
+    "markdown_max_chars": 30000,
+    "fuentes_min": 3,
+    "fuentes_max": 25
+  },
+  "media_limits": {
+    "imagenes_min": 1,
+    "imagenes_max": 24,
+    "imagenes_por_llamada": 12,
+    "clips_max": 0,
+    "clips_por_llamada": 0
+  },
+  "stages": [
+    {
+      "id": "research"
+    },
+    {
+      "id": "script",
+      "depends_on": [
+        "research"
+      ]
+    },
+    {
+      "id": "voice",
+      "depends_on": [
+        "script"
+      ]
+    },
+    {
+      "id": "transcription",
+      "depends_on": [
+        "voice"
+      ]
+    },
+    {
+      "id": "media",
+      "depends_on": [
+        "script"
+      ]
+    },
+    {
+      "id": "scenes",
+      "depends_on": [
+        "transcription",
+        "media"
+      ]
+    },
+    {
+      "id": "review",
+      "depends_on": [
+        "scenes"
+      ]
+    },
+    {
+      "id": "publication",
+      "depends_on": [
+        "review"
+      ]
+    }
+  ]
+}

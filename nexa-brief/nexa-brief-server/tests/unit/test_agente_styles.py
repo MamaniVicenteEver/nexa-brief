@@ -208,6 +208,8 @@ async def test_failed_scaffold_does_not_leave_a_job_waiting(monkeypatch, tmp_pat
     rec = {'production_id': 'created-job'}
     producer = SimpleNamespace(submit=AsyncMock(return_value=rec), _update=AsyncMock(), _prepare_video=lambda *_: None)
     monkeypatch.setattr(flow, 'open_record', AsyncMock(return_value=rec))
+    if module_name == "atlas_en_movimiento":
+        module = importlib.import_module(f"{module.__name__}.runtime")
     monkeypatch.setattr(module, 'root_of', lambda *_: tmp_path)
     def fail(*_): raise RuntimeError('test failure')
     monkeypatch.setattr(module, '_native', lambda: SimpleNamespace(scaffold=fail))

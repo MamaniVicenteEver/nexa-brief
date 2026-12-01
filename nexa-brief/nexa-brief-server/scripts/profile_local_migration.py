@@ -635,6 +635,8 @@ def stage_config_defaults(root: Path, staged: Path) -> None:
     defaults = [(server / "niches.json", Path("niches.json"))]
     styles = server / "src/skills/image_posts/styles"
     defaults.extend((p, Path("image-styles") / p.relative_to(styles)) for p in styles.rglob("*") if p.is_file())
+    defaults.append((server / "src/designs/nodetech_img/rough/profiles/style.json",
+                     Path("image-styles/node_tech.json")))
     for source, relative in defaults:
         destination = safe_path(root, (Path("config") / relative).as_posix())
         if destination.exists():

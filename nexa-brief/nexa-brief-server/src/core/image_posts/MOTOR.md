@@ -8,7 +8,7 @@ Rutas relativas a `nexa-brief-server/`. Cada capa se cambia sola: tocar una no r
 | Agregar una estrategia | crear `strategies/<id>.py` con `STRATEGY` + sumarla en `strategies/__init__.py` | la API y la web la leen del registro |
 | Cómo se redactan cifra/titular/contexto | `strategies/copywriter.py` (`SYSTEM`) | modelo del rol `copy_draft` en `src/skills/models/roles.json` |
 | Reglas sin modelo (cifras, cortes, fuentes) | `strategies/base.py` | `extract_stat`, `trim_words`, `spanish_numbers`, `readable_source` |
-| Orden visual de los bloques de una lámina | `src/templates/_tools/explainer-kit/engine/image-engine.js` → `LAYOUTS` | listas de bloques; `?` = opcional |
+| Orden visual de los bloques de una lámina | `src/templates/_tools/image-kit/engine/image-engine.js` → `LAYOUTS` | listas de bloques; `?` = opcional |
 | Tamaños de letra base y mínimos | `image-engine.js` → `TYPE` | el stage achica hasta el mínimo |
 | Cómo se dibuja un bloque | `image-engine.js` → `BLOCKS` | una función por bloque |
 | Estructura y espaciado (CSS) | `engine/image-engine.css` | columna flex dentro de `grid.margin_px` |

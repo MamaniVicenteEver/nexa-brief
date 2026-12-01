@@ -28,11 +28,13 @@ class PlanCreateRequest(StrictSchema):
 
 
 class PlanUpdateRequest(StrictSchema):
-    schema_version: Literal[1] = 1
+    schema_version: Literal[1, 2] = 1
     plan_id: str
     category_id: str
-    source_video_id: str
+    source_video_id: str | None
     source_revision: str
+    source_kind: Literal["topic"] | None = None
+    source_id: str | None = None
     style_id: str
     style_version: str
     template_id: Literal["daily_fact", "five_slides"]

@@ -16,7 +16,7 @@ CODES = {
     "ERR_NOT_FOUND": "The requested item was not found.",
     "ERR_WRONG_STAGE": "This job is not at that stage yet.",
     "ERR_QUOTA": "The request limit has been reached.",
-    "ERR_RATE_LIMIT": "Too many requests in a short time.",
+    "ERR_RATE_LIMIT": "Too many requests in a short time. Wait 60 seconds before retrying.",
     "ERR_FORBIDDEN": "You do not have permission to do this.",
     "ERR_RENDER_FAILED": "The request could not be processed.",
     "ERR_NEEDS_REVIEW": "This job needs manual review.",

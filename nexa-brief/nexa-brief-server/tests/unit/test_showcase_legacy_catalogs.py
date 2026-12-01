@@ -22,17 +22,39 @@ def write_json(path: Path, data):
     path.write_text(json.dumps(data), encoding="utf-8")
 
 
-def test_existing_legacy_catalog_shapes_and_safe_preview_paths():
-    source = adapter(TEMPLATES, TEMPLATES / "sandbox", 1)
+def test_existing_legacy_catalog_shapes_and_safe_preview_paths(tmp_path):
+    # Historical episode folders have been retired from the checkout. Exercise
+    # their actual reader with synthetic v1 content, not a copied engine.
+    templates = tmp_path / "templates"
+    sandbox = templates / "sandbox"
+    declarations = {
+        "cara-a-cara": ("nodeaction", [
+            {"name": "comparacion.dos-tarjetas", "params": {"mode": {"values": ["duo", "single"]}},
+             "demo": {"mode": "duo"}, "preview": {}},
+            {"name": "personajes.crear-personaje", "kind": "json", "demo": {"type": "character"}},
+        ]),
+        "atlas-cinematico": ("nodehistory", [{"name": "atlas.highlight", "demo": {"type": "highlight"}}]),
+        "atlas-en-movimiento": ("nodehistory", [{"name": "air.bomber", "demo": {"type": "bomber"}}]),
+    }
+    for ident, (category, components) in declarations.items():
+        root = sandbox / category / ident
+        contract = {"components": "components.json", "gallery": "showcase.html"}
+        if ident == "cara-a-cara":
+            contract.update(sprites="sprites.json", spritesDir="sprites")
+            write_json(root / "sprites.json", {"sprites": [{"name": "Alma", "file": "alma.png"}]})
+            (root / "sprites").mkdir(parents=True, exist_ok=True)
+            (root / "sprites/alma.png").write_bytes(b"synthetic")
+        write_json(root / "info.json", {"title": ident, "is_new_design": True, "catalog": contract})
+        write_json(root / "components.json", {"components": components})
+        (root / "showcase.html").write_text("synthetic", encoding="utf-8")
+    source = adapter(templates, sandbox, 1)
     designs = legacy_designs(source)
-    assert {"cara-a-cara", "atlas-cinematico", "atlas-en-movimiento"} <= designs.keys()
-    assert "vida-en-escena" not in designs
-    assert "atlas-demo" not in designs and "memorias-demo" not in designs
+    assert set(designs) == set(declarations)
     assert not any(item["promotable"] for item in designs.values())
 
     cara = legacy_catalog(source, "cara-a-cara")
-    assert len(cara["entries"]) == 55
-    assert sum(item["kind"] == "character" and item["preview_kind"] == "image" for item in cara["entries"]) == 4
+    assert len(cara["entries"]) == 3
+    assert sum(item["kind"] == "character" and item["preview_kind"] == "image" for item in cara["entries"]) == 1
     recipe = next(item for item in cara["entries"] if item["name"] == "personajes.crear-personaje")
     assert recipe["preview_kind"] == "json" and isinstance(recipe["data"], dict)
     component = next(item for item in cara["entries"] if item["name"] == "comparacion.dos-tarjetas")
@@ -40,14 +62,11 @@ def test_existing_legacy_catalog_shapes_and_safe_preview_paths():
     assert parse_qs(urlsplit(url).query)["only"] == [component["name"]]
     assert component["params"]["mode"]["values"] == ["duo", "single"]
 
-    atlas = legacy_catalog(source, "atlas-cinematico")
-    assert len(atlas["entries"]) == 36
-    assert all(item["preview_url"] for item in atlas["entries"])
-    tactical = legacy_catalog(source, "atlas-en-movimiento")
-    assert len(tactical["entries"]) == 360
-    assert all("/preview/tactico/demo.html" in item["preview_url"]
-               for item in tactical["entries"] if item["preview_kind"] == "iframe")
-    assert sum(item["preview_kind"] == "image" and bool(item["preview_url"]) for item in tactical["entries"]) == 269
+    for ident in ("atlas-cinematico", "atlas-en-movimiento"):
+        catalog = legacy_catalog(source, ident)
+        assert len(catalog["entries"]) == 1
+        assert catalog["entries"][0]["preview_url"]
+        assert legacy_preview(source, ident, catalog["entries"][0]["id"], "16x9")
     assert designs["atlas-en-movimiento"]["promote_blocker"]
 
 
@@ -180,3 +199,73 @@ async def test_legacy_designs_are_visible_through_api_v1(tmp_path, monkeypatch):
         assert (await client.get(entry["preview_url"], follow_redirects=True)).status_code == 200
         sprite = next(item for item in tactical["entries"] if item["preview_kind"] == "image" and item["preview_url"])
         assert (await client.get(sprite["preview_url"], follow_redirects=True)).status_code == 200
+
+
+def test_v1_legacy_vida_handles_missing_episode_without_copying_other_profile(tmp_path):
+    from src.adapters.showcase.bootstrap import legacy_vida
+
+    templates = tmp_path / "templates"
+    engine = templates / "sandbox/nodeaction/_vida"
+    write_json(engine / "showcase/components.json", {"components": [{"name": "characters.test"}]})
+    write_json(engine / "catalog.json", {})
+    (engine / "showcase.js").write_text("// synthetic")
+    (engine / "player.js").write_text("// synthetic")
+    episode = templates / "sandbox/nodeaction/vida-en-escena"
+    write_json(episode / "assets/episode.json", {"id": "un-dia-cualquiera", "title": "Propio"})
+    (episode / "index.html").write_text("synthetic")
+    source = SimpleNamespace(templates=templates, root=tmp_path / "profile",
+                             sandbox=tmp_path / "profile/sandbox", schema_version=1)
+    design, catalog = legacy_vida(source)
+    assert len(catalog["entries"]) == 1
+    assert design["episodes"][0]["preview_url"].endswith("/vida-en-escena/index.html")
+    assert design["episodes"][1]["id"] == "vida-en-escena-heladeria"
+    assert design["episodes"][1]["preview_url"] is None
+    assert not source.root.exists()
+
+
+@pytest.mark.asyncio
+async def test_v1_packaged_preview_does_not_expose_private_or_profile_only_files(tmp_path, monkeypatch):
+    from httpx import ASGITransport, AsyncClient
+    from src.config.settings import settings
+    from src.presentation.main import app
+
+    monkeypatch.setattr(settings, "storage_profile_dir", tmp_path / "profile")
+    monkeypatch.setattr(settings, "storage_layout_version", 1)
+    monkeypatch.setattr(settings, "data_dir", tmp_path / "profile/data")
+    monkeypatch.setattr(settings, "templates_dir", TEMPLATES)
+    prefix = "/api/v1/explainer/files/"
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        public = "bundled/nodeactualidad/cara-a-cara/showcase.html"
+        assert (await client.get(prefix + public)).status_code == 200
+        sprite = "sandbox/nodehistory/atlas-en-movimiento/engine/tactico/sprites/carrier-super.png"
+        assert (await client.get(prefix + sprite)).status_code == 200
+        for private in (
+            "bundled/nodeatlas/atlas-en-movimiento/assets/media/A04.png",
+            "bundled/sandbox/nodehistory/atlas-en-movimiento/assets/media/A04.png",
+            "bundled/nodeactualidad/cara-a-cara/work/result.json",
+            "bundled/nodeactualidad/cara-a-cara/assets/accounts.json",
+        ):
+            assert (await client.get(prefix + private)).status_code == 404
+
+
+def test_profile_owned_legacy_design_takes_precedence_over_packaged_fallback(tmp_path):
+    from src.adapters.showcase.filesystem import FilesystemShowcaseAdapter
+
+    sandbox = tmp_path / "sandbox"
+    root = sandbox / "nodeaction/cara-a-cara"
+    write_json(root / "info.json", {
+        "title": "Perfil propio", "is_new_design": True, "design": "cara-a-cara",
+        "catalog": {"components": "components.json", "gallery": "showcase.html"},
+    })
+    write_json(root / "components.json", {"components": [
+        {"name": "fixture.card", "summary": "Fixture", "demo": {"text": "Propio"}}
+    ]})
+    (root / "showcase.html").write_text("owned", encoding="utf-8")
+    source = FilesystemShowcaseAdapter(tmp_path, TEMPLATES, schema_version=2)
+    design = source.get_design("cara-a-cara")
+    assert design["legacy"] is True
+    assert not design.get("_packaged")
+    assert source.get_catalog("cara-a-cara")["entries"][0]["name"] == "fixture.card"
+    assert source.preview("cara-a-cara", "fixture.card", "16x9").startswith(
+        "/api/v1/explainer/files/sandbox/nodeaction/cara-a-cara/"
+    )

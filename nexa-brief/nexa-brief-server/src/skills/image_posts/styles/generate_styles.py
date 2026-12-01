@@ -4,13 +4,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 STYLES = Path(__file__).resolve().parent
+TECH_STYLE = ROOT / 'src/designs/nodetech_img/rough/profiles/style.json'
 KIT = ROOT / 'src/templates/_tools/explainer-kit'
 ALARM = {'red': '#B74A42', 'yellow': '#D3B35A', 'allowed': ['ribbon', 'marked_word', 'underline', 'arrow'],
          'levels': {'negro': {'max_area': .20, 'opacity': .9}, 'alto': {'max_area': .10, 'opacity': .8},
                     'medio': {'max_area': .05, 'opacity': .7}, 'basico': {'max_area': .02, 'opacity': .6}}}
 
 for category in ('node_tech', 'node_history'):
-    path = STYLES / (category + '.json')
+    path = TECH_STYLE if category == 'node_tech' else STYLES / (category + '.json')
     style = json.loads(path.read_text())
     design = json.loads((KIT / 'designs' / style['design_id'] / 'design.json').read_text())
     palette = design['defaults']['palette']
@@ -29,7 +30,7 @@ for category, design_id, family, filename, handle in (
     ('node_economy', 'dinero', 'Open Sans', 'Open-Sans-700.ttf', '@nodeconomy'),
 ):
     design = json.loads((KIT / 'designs' / design_id / 'design.json').read_text())
-    base = json.loads((STYLES / 'node_tech.json').read_text())
+    base = json.loads(TECH_STYLE.read_text())
     src = KIT / 'vendor/fonts' / filename
     dest = STYLES / 'fonts' / filename
     shutil.copyfile(src, dest)
@@ -50,7 +51,7 @@ for category, design_id, family, filename, handle in (
 
 # NodeMotion no tiene diseño explainer; la adaptación motion declara la procedencia Caution.
 design = json.loads((KIT / 'designs/motion/design.json').read_text())
-base = json.loads((STYLES / 'node_tech.json').read_text())
+base = json.loads(TECH_STYLE.read_text())
 src = KIT / 'vendor/fonts/Anton-Regular.ttf'
 dest = STYLES / 'fonts/Anton-Regular.ttf'
 shutil.copyfile(src, dest)

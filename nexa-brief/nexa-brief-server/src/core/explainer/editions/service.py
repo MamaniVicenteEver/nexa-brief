@@ -55,7 +55,8 @@ class EditionService:
     def _supported(video, locale=None):
         if not re.fullmatch(r"[A-Za-z0-9_-]+", video.design):
             return False
-        definition = DEFINITIONS_DIR / video.design
+        from src.core.agent.registry import localization_dir
+        definition = localization_dir(DEFINITIONS_DIR.parents[1], video.design)
         if not (definition / "identity/persona.json").is_file():
             return False
         return locale is None or (definition / f"identity/markets/{locale}.json").is_file()
@@ -246,7 +247,7 @@ class EditionService:
                                              error="El ejecutor anterior se interrumpió; puede recuperarse el trabajo guardado")
                 await self.repository.locale(row["video_id"], row["locale"], status="failed")
 
-    async def resume(self, job_id):
+    async def resume(self, job_id, *, require_codex=False):
         row = self.repository.job(job_id)
         if row is None:
             raise EditionError("Trabajo de idioma no encontrado", 404)
@@ -279,7 +280,10 @@ class EditionService:
                 # had a ledger or moving usage out of the original video.
                 write(safe(stage, "usage-context.json"), {"schema_version": 1, "locale": edition.locale,
                       "revision": edition.revision, "historical_usage_unattributed": True})
-            await self.repository.update(job_id, status="queued", error=None, resumable=True)
+            if require_codex:
+                row["require_codex"] = True
+            await self.repository.update(job_id, status="queued", error=None, resumable=True,
+                                         **({"require_codex": True} if require_codex else {}))
             task = start_owned_task("localization", job_id, lambda: self._run(video, stage, edition, row, final=final))
             if task is None:
                 raise EditionError("Ya hay un ejecutor para este intento", 409)
@@ -287,7 +291,7 @@ class EditionService:
             task.add_done_callback(lambda finished: self.tasks.pop(job_id, None))
         return {"job_id": job_id, "locale": row["locale"], "status": "queued"}
 
-    async def submit(self, video_id, locale):
+    async def submit(self, video_id, locale, *, require_codex=False):
         video, market, layout, edition = self._prepare(video_id, locale)
         requirements = await self.preflight(video_id, market.locale, for_creation=True)
         if not requirements["ready"]:
@@ -310,7 +314,8 @@ class EditionService:
             job_id = uuid.uuid4().hex
             row = {"job_id": job_id, "kind": "localization", "video_id": video_id, "locale": market.locale, "packaging_required": True,
                    "revision": revision, "status": "queued", "stage": "prepare", "percent": 0,
-                   "error": None, "created_at": now(), "updated_at": now()}
+                   "error": None, "created_at": now(), "updated_at": now(),
+                   **({"require_codex": True} if require_codex else {})}
             stage = safe(layout.runtime_dir, "localization", job_id)
             stage.mkdir(mode=0o700, parents=True)
             write(stage / "edition.json", edition.model_dump(by_alias=True))
@@ -356,7 +361,12 @@ class EditionService:
                     output = EditionOutput.model_validate(read(stage / "agent/edition.output.json"))
                     reused.append("agent")
                 else:
-                    output = await self.agent.generate(video.path, stage, edition, extracted)
+                    if row.get("external_editorial"):
+                        raise ValueError("La entrega editorial externa ya no coincide con el original; vuelve a enviarla")
+                    if row.get("require_codex"):
+                        output = await self.agent.generate(video.path, stage, edition, extracted, require_codex=True)
+                    else:
+                        output = await self.agent.generate(video.path, stage, edition, extracted)
                 errors = validate_output(extracted, output, edition)
                 if errors:
                     raise ValueError("Salida editorial inválida: " + str(errors)[:1800])

@@ -32,7 +32,9 @@ def public_strategy(value):
 
 def editorial_strategy(value, design):
     """Discard visual implementation notes from otherwise editorial strategies."""
-    others = [p.name for p in DEFINITIONS.iterdir() if p.is_dir() and p.name != design]
+    from src.core.agent.registry import definition_ids
+
+    others = [ident for ident in definition_ids(DEFINITIONS.parents[1]) if ident != design]
     forbidden = re.compile(r"(?:assets/|src/|\.js\b|\.py\b|\b(?:" + "|".join(map(re.escape, others)) + r")\b)", re.I)
     def clean(item):
         if isinstance(item, dict):
@@ -104,7 +106,7 @@ class EditionAgent:
             return output
         return None
 
-    async def generate(self, production: Path, stage: Path, edition, extracted):
+    async def generate(self, production: Path, stage: Path, edition, extracted, *, require_codex=False):
         workspace = safe(production, "work", "localization", stage.name)
         if workspace.exists():
             # The task lease has been recovered by this host. Never accept an
@@ -114,7 +116,8 @@ class EditionAgent:
         recovered = self._recover_output(stage, edition, extracted)
         if recovered is not None:
             return recovered
-        definition = DEFINITIONS / edition.design_id
+        from src.core.agent.registry import localization_dir
+        definition = localization_dir(DEFINITIONS.parents[1], edition.design_id)
         identity = {"persona": edition.persona.model_dump(by_alias=True),
                     "market": {"market": edition.locale, "persona_id": edition.persona_id, "status": edition.identity_status,
                         "voice": edition.voice.model_dump(include={"direction", "target_wpm"}),
@@ -143,7 +146,7 @@ class EditionAgent:
         (artifacts / f"{prefix}prompt.md").write_text(prompt, encoding="utf-8")
         role = roles_config()["roles"]["edition_lead"]
         try:
-            runner, scope = self._runner(role)
+            runner, scope = self._runner(role, require_codex=require_codex)
             raw = self._recover_partial(stage, edition, extracted)
             if raw is None:
                 raw = normalize_output(await self._call(runner, prompt, workspace, artifacts, scope, prefix + "initial"), extracted)
@@ -232,7 +235,7 @@ class EditionAgent:
         runner, scope = probe._runner(roles_config()["roles"]["edition_lead"])
         return {"name": runner.name, "model": scope.model, "status": "available", "quota_verified": False}
 
-    def _runner(self, role):
+    def _runner(self, role, *, require_codex=False):
         """Proveedor del rol; si su agente aislado no está disponible (p. ej. Codex sin verificar en
         este host), el respaldo declarado en roles.json con la política codex_unavailable_or_quota."""
         from src.adapters.agent.factory import get_agent
@@ -242,7 +245,7 @@ class EditionAgent:
 
         primary = AgentScope(writable_dir=".", model=model_for("edition_lead"), reasoning_effort=role["reasoning_effort"])
         try:
-            runner = agent_for("edition_lead")
+            runner = get_agent("codex") if require_codex else agent_for("edition_lead")
             if getattr(runner, "available", lambda: True)():
                 return runner, primary
             error: Exception = AgentIsolationUnavailableError("agent_unavailable")
@@ -250,6 +253,8 @@ class EditionAgent:
             if not codex_fallback_allowed(error=exc):
                 raise
             error = exc
+        if require_codex:
+            raise error
         fallback = role.get("fallback")
         if not fallback or role.get("fallback_policy") != "codex_unavailable_or_quota":
             raise error

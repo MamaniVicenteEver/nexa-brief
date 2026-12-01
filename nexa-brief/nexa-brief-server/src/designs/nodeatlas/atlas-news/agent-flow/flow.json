@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "scene_schema": "atlas-news",
+  "review_formats": [
+    "16x9",
+    "9x16"
+  ],
+  "research_limits": {
+    "markdown_min_chars": 600,
+    "markdown_max_chars": 30000,
+    "fuentes_min": 8,
+    "fuentes_max": 40
+  },
+  "media_limits": {
+    "imagenes_min": 4,
+    "imagenes_max": 16,
+    "imagenes_por_llamada": 12
+  },
+  "stages": [
+    {
+      "id": "research",
+      "prompt": "research.md"
+    },
+    {
+      "id": "script",
+      "depends_on": [
+        "research"
+      ],
+      "prompt": "script.md"
+    },
+    {
+      "id": "voice",
+      "depends_on": [
+        "script"
+      ]
+    },
+    {
+      "id": "transcription",
+      "depends_on": [
+        "voice"
+      ]
+    },
+    {
+      "id": "media",
+      "depends_on": [
+        "script"
+      ],
+      "prompt": "media.md"
+    },
+    {
+      "id": "scenes",
+      "depends_on": [
+        "transcription",
+        "media"
+      ],
+      "prompt": "scenes.md"
+    },
+    {
+      "id": "review",
+      "depends_on": [
+        "scenes"
+      ]
+    },
+    {
+      "id": "publication",
+      "depends_on": [
+        "review"
+      ]
+    }
+  ],
+  "fixed_duration_seconds": [
+    120,
+    200
+  ]
+}

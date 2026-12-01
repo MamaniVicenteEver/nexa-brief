@@ -1,0 +1,1 @@
+ Research the topic using real sources and write a Markdown document with verifiable facts, each figure or datum with its source and date (important figures require two independent sources), what is not yet known and what is ruled out. Do not invent data or sources. Also submit the source list with titles and links.

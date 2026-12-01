@@ -98,7 +98,8 @@ async def run(args):
         raise ValueError('Se requiere perfil v3')
     source = layout.productions_dir / args.folder / args.old_id
     target = settings.templates_dir / args.folder / args.new_id
-    definition = settings.templates_dir / '_tools/design-definitions' / args.design_id / 'design.json'
+    from src.core.agent.registry import definition_file
+    definition = definition_file(settings.templates_dir, args.design_id)
     journal_path = layout.runtime_dir / 'design-production-corrections' / f'{args.design_id}.json'
     async with coordination('showcase'), AsyncFileLock(settings.templates_dir / '.pass-to-production.lock'):
         if args.recover:

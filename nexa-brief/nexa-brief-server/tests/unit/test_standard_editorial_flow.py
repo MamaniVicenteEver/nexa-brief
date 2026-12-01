@@ -142,3 +142,25 @@ def test_selection_between_valid_alternatives_does_not_invalidate_readiness(vide
     assert input_signature(video,readiness=True)==before
     value['titles']['youtube']=[{'text':'A changed editorial title'}];path.write_text(json.dumps(value))
     assert input_signature(video,readiness=True)!=before
+
+
+
+def test_frozen_mcp_rules_do_not_require_a_separate_web_preparation(video, monkeypatch):
+    from src.core.explainer.catalog import load_video
+    from src.core.explainer.publishing.strategies import resolve_publication_rules
+
+    manifest = video.path / "manifest.json"
+    data = {"status": "listo", "design": "atlas-en-movimiento", "category": "node_atlas"}
+    manifest.write_text(json.dumps(data))
+    resolve_publication_rules(video.path, "node_atlas", data["design"], freeze=True)
+    status = SimpleNamespace(state="pending")
+    monkeypatch.setattr(EditorialPreparationService, "status", lambda *_: {"state": status.state})
+
+    assert load_video(video.path).ready
+
+    data["editorial_status"] = "ready"
+    manifest.write_text(json.dumps(data))
+    assert not load_video(video.path).ready
+
+    status.state = "ready"
+    assert load_video(video.path).ready

@@ -12,7 +12,7 @@ Crea `$NEXA_PROFILE_DIR/sandbox/<categoria>/<id>/` (sandbox: ahí se prueba; pro
     PLAN.md             pedido + decisiones (se rellena en el paso 0)
     assets/config.json  estilo «original», audio song-outro.mp3
     assets/media/CREDITS.md
-    work/voice.json     perfil de voz FIJO (copia de noticiero/voz.json)
+    work/voice.json     perfil de voz FIJO (copia de src/designs/nodeatlas/atlas-news/profiles/voices.json)
     work/build_scene.py generador de la escena (copia de plantilla/build_scene.py, con la biblioteca ya importada)
     work/{briefs,research,results}/
 No toca nada fuera de esa carpeta. Si ya existe, se niega (no pisa).
@@ -49,7 +49,7 @@ def main():
     for d in ("assets/media", "work/briefs", "work/research", "work/results"):
         (ep / d).mkdir(parents=True)
     shutil.copy(PLANTILLA / "index.html", ep / "index.html")
-    shutil.copy(NOTICIERO / "voz.json", ep / "work" / "voice.json")
+    shutil.copy(NOTICIERO.parents[4] / "designs/nodeatlas/atlas-news/profiles/voices.json", ep / "work" / "voice.json")
     # el generador sabe dónde está la biblioteca: ruta absoluta al motor compartido de ESTE servidor
     src = (PLANTILLA / "build_scene.py").read_text().replace("__TOOLS__", str(NOTICIERO / "tools"))
     (ep / "work" / "build_scene.py").write_text(src)

@@ -3,8 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from src.adapters.showcase.bootstrap import _definition
-from src.adapters.showcase.filesystem import FilesystemShowcaseAdapter
+from src.core.agent.registry import definition_file
 from src.adapters.showcase.legacy_bundle_validation import assert_legacy_bundle_equivalent
 from src.core.showcase.ports import ShowcaseConflict, ShowcaseInvalid
 
@@ -18,13 +17,19 @@ def write(path, value):
 
 
 @pytest.mark.parametrize("ident", ["vida-en-escena", "cara-a-cara", "atlas-cinematico", "atlas-en-movimiento"])
-def test_original_known_bundle_matches_shared_metadata(tmp_path, monkeypatch, ident):
-    monkeypatch.setattr("src.adapters.showcase.legacy_catalogs.atlas_cache_ready", lambda _: True)
-    adapter = FilesystemShowcaseAdapter(tmp_path, TEMPLATES, schema_version=1)
-    adapter.allow_legacy_repo = lambda: True
-    manifest, catalog = _definition(adapter, ident)
+def test_registered_legacy_bundle_matches_shared_metadata(tmp_path, ident):
+    # Build just a synthetic two-file bundle from the registered contracts.
+    # No historical episode, profile data, or shared engine is copied.
+    definition = json.loads(definition_file(TEMPLATES, ident).read_text())
+    catalog = json.loads(definition_file(TEMPLATES, ident, catalog=True).read_text())
+    fields = {"schema_version", "id", "name", "category", "state", "family", "engine_id",
+              "description", "revision", "preview_url", "episodes", "promotable",
+              "promote_blocker", "source_type", "source_key", "definition_source"}
+    manifest = {key: value for key, value in definition.items() if key in fields}
     row = {"id": ident, "category": manifest["category"], "state": "produccion"}
     manifest["state"] = row["state"]
+    if "1" in definition.get("legacy_revisions", []):
+        manifest["revision"] = catalog["revision"] = "1"
     bundle = tmp_path / "designs" / row["category"] / ident
     write(bundle / "design.json", manifest)
     write(bundle / "catalog.json", catalog)
@@ -33,6 +38,26 @@ def test_original_known_bundle_matches_shared_metadata(tmp_path, monkeypatch, id
     first["preview_url"] = first["preview_url"].replace("/files/sandbox/", "/files/bundled/sandbox/", 1)
     write(bundle / "catalog.json", catalog)
     assert_legacy_bundle_equivalent(tmp_path, row, SHARED)
+
+
+def test_legacy_vida_exact_unavailable_notice_is_accepted_but_custom_text_is_not(tmp_path):
+    ident = "vida-en-escena"
+    definition = json.loads(definition_file(TEMPLATES, ident).read_text())
+    catalog = json.loads(definition_file(TEMPLATES, ident, catalog=True).read_text())
+    fields = {"schema_version", "id", "name", "category", "state", "family", "engine_id",
+              "description", "revision", "preview_url", "episodes", "definition_source"}
+    manifest = {key: value for key, value in definition.items() if key in fields}
+    manifest["state"] = "prueba"
+    manifest["description"] += " Episodios aún no disponibles en este perfil."
+    row = {"id": ident, "category": manifest["category"], "state": "prueba"}
+    bundle = tmp_path / "sandbox/designs" / row["category"] / ident
+    write(bundle / "design.json", manifest)
+    write(bundle / "catalog.json", catalog)
+    assert_legacy_bundle_equivalent(tmp_path, row, SHARED)
+    manifest["description"] += " Personalizado"
+    write(bundle / "design.json", manifest)
+    with pytest.raises(ShowcaseConflict, match="description"):
+        assert_legacy_bundle_equivalent(tmp_path, row, SHARED)
 
 
 def test_semantic_override_and_unregistered_design_are_rejected_without_content(tmp_path):

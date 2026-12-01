@@ -7,7 +7,7 @@ Al delegar: [PLANTILLA-BRIEF.md](../../../../../skills/PLANTILLA-BRIEF.md). Al e
 
 > Lo lee quien escribe el guion (Codex Terra 6.1 alto; respaldo Haiku 5.5; o el líder) y quien lo revisa.
 > El estilo sale del demo `resumen-geopolitico-demo`: está medido, no inventado. Ejemplo completo en
-> `plantilla/ejemplo-demo/script.demo.json`. La voz que lo dice es siempre la de `voz.json` (Charon, tono aceleración, ≈180 palabras/min).
+> `plantilla/ejemplo-demo/script.demo.json`. La voz que lo dice es siempre la de `src/designs/nodeatlas/atlas-news/profiles/voices.json` (Charon, tono aceleración, ≈180 palabras/min).
 > No usa la estrategia narrativa amarillista ni la guía cercana de Atlas Cinemático: este es un **noticiero**.
 
 ## 1. Anatomía de un segmento (lo que hace el demo)

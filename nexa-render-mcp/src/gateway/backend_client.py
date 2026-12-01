@@ -14,7 +14,14 @@ _GET_JOB_PATH = re.compile(
     rf"^/jobs/{_JOB_ID}(?:/(?:instrucciones|resultado|avance|catalogo-piezas(?:/{_COMPONENT_TYPE})?))?$"
 )
 _POST_JOB_PATH = re.compile(rf"^/jobs/{_JOB_ID}/(?:investigacion|guion|medios|escenas|publicacion|reanudar)$")
+_LOCALIZATION_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/(?:en-US|pt-BR)$")
+_LOCALIZATION_CONTEXT_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/(?:en-US|pt-BR)/contexto$")
+_LOCALIZATION_SUBMISSION_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/(?:en-US|pt-BR)/entrega$")
 _COMPONENT_PAGE_PATH = re.compile(rf"^/jobs/{_JOB_ID}/catalogo-piezas$")
+_IMAGE_STAGE_PATH = re.compile(r"^/images/designs/[a-z][a-z0-9_-]{0,127}/stages/[a-z][a-z0-9_]{0,63}$")
+_IMAGE_JOB = r"ijob_[a-f0-9]{32}"
+_GET_IMAGE_JOB_PATH = re.compile(rf"^/images/jobs/{_IMAGE_JOB}(?:/instructions|/assets/[A-Za-z0-9_-]{{1,128}})?$")
+_POST_IMAGE_JOB_PATH = re.compile(rf"^/images/jobs/{_IMAGE_JOB}/(?:render|stages/(?:research|copy|media|slides|publication))$")
 _FAMILY = re.compile(r"^[a-z][a-z0-9_-]{0,39}$")
 _CONTROL = re.compile(r"[\x00-\x1f\x7f]")
 
@@ -34,14 +41,26 @@ class Backend:
         if not isinstance(path, str) or "?" in path or "#" in path or "\\" in path or "%" in path:
             raise ApiError("ERR_FORBIDDEN")
         allowed = (
-            method == "GET" and path in {"/catalogo", "/capabilities"}
-            or method == "POST" and path in {"/jobs", "/creation-status"}
+            method == "GET" and path in {"/catalogo", "/catalog-unified", "/capabilities", "/images/catalog", "/images/capabilities"}
+            or method == "POST" and path in {"/jobs", "/creation-status", "/images/jobs", "/images/creation-status"}
             or method == "GET" and bool(_GET_JOB_PATH.fullmatch(path))
             or method == "POST" and bool(_POST_JOB_PATH.fullmatch(path))
+            or method in {"GET", "POST"} and bool(_LOCALIZATION_PATH.fullmatch(path))
+            or method == "GET" and bool(_LOCALIZATION_CONTEXT_PATH.fullmatch(path))
+            or method == "POST" and bool(_LOCALIZATION_SUBMISSION_PATH.fullmatch(path))
+            or method == "GET" and bool(_IMAGE_STAGE_PATH.fullmatch(path))
+            or method == "GET" and bool(_GET_IMAGE_JOB_PATH.fullmatch(path))
+            or method == "POST" and bool(_POST_IMAGE_JOB_PATH.fullmatch(path))
         )
         if not allowed:
             raise ApiError("ERR_FORBIDDEN")
         if params is None:
+            return
+        if method == "GET" and path == "/catalog-unified":
+            if (not isinstance(params, dict) or set(params) != {"content_type"}
+                    or not isinstance(params["content_type"], str)
+                    or params["content_type"] not in {"all", "video", "image_post"}):
+                raise ApiError("ERR_INVALID_INPUT")
             return
         if method != "GET" or not _COMPONENT_PAGE_PATH.fullmatch(path) or not isinstance(params, dict):
             raise ApiError("ERR_FORBIDDEN")
@@ -64,7 +83,7 @@ class Backend:
                       params: dict | None = None, *, idempotency_key: str | None = None) -> httpx.Response:
         self._check(method, path, params)
         if idempotency_key is not None and (
-            method != "POST" or path != "/jobs" or not isinstance(idempotency_key, str)
+            method != "POST" or path not in {"/jobs", "/images/jobs"} or not isinstance(idempotency_key, str)
             or not re.fullmatch(r"[0-9a-f]{48}", idempotency_key)
         ):
             raise ApiError("ERR_INVALID_INPUT")
@@ -76,6 +95,7 @@ class Backend:
                 method, path, json=json,
                 params={key: value for key, value in (params or {}).items() if value is not None},
                 headers=headers,
+                timeout=180.0 if method == "POST" and path.endswith("/stages/media") else 30.0,
             )
         except httpx.HTTPError:
             raise ApiError("ERR_UNAVAILABLE") from None

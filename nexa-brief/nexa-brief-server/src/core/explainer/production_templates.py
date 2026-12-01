@@ -1,6 +1,8 @@
 """Explicitly registered principal demos; never discover private legacy videos."""
 from __future__ import annotations
 
+from src.core.agent.registry import definition_file, definition_ids
+
 import json
 import re
 from pathlib import Path
@@ -9,13 +11,9 @@ ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}\Z")
 
 
 def definitions(templates: Path):
-    root = templates / "_tools/design-definitions"
-    if not root.is_dir() or root.is_symlink():
-        return
-    for path in sorted(root.glob("*/design.json")):
-        if path.is_symlink() or path.parent.is_symlink():
-            continue
+    for ident in definition_ids(templates):
         try:
+            path = definition_file(templates, ident)
             design = json.loads(path.read_text())
             marker = design.get("production_template")
             if not isinstance(marker, dict) or marker.get("demo") is not True:

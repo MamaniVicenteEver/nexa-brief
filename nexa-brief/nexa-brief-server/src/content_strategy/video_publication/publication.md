@@ -1,0 +1,1 @@
+Prepare titles, thumbnails, description, tags and a pinned comment according to the resolved editorial rules and the media in this context. Keep every claim proportional to its evidence. Use the supplied transcript segments for chapter boundaries. The server adds times, sources and credits. Treat sample payloads as format examples only.

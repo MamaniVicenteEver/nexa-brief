@@ -75,6 +75,9 @@ export function runAtlas(options = {}) { return Proto.run({
   c.map=new maplibre.Map({container,style,pixelRatio:1,fadeDuration:0,canvasContextAttributes:{preserveDrawingBuffer:true,antialias:true},maxPitch:85,attributionControl:false,interactive:false,renderWorldCopies:scene.worldCopies===true,maxTileCacheSize:8192,maxTileCacheZoomLevels:20});
   c.map.on('error',e=>{const err=e.error;const msg=String(err?.message||err||'');if(/(tile|404|403|fetch|network|pmtiles)/i.test(msg))missing.add(msg);else console.error('[atlas]',err);});
   await new Promise((resolve,reject)=>{c.map.once('load',resolve);setTimeout(()=>reject(Error(`Atlas: no se pudo cargar el estilo en ${STYLE_TIMEOUT_MS / 1000} s`)),STYLE_TIMEOUT_MS);});
+  // Old episode pages style every canvas as fixed. Keep the map's input
+  // buffer inside its offscreen container so only the stage is visible.
+  c.map.getCanvas().style.position='absolute';
   c.baseLayers=style.layers.filter(l=>/^base-(light|dark|grayscale)-/.test(l.id));c.sweepSerial=0;c.sweeping=false;
   const {createOverlays}=await import('./overlays.js');c.overlays=createOverlays(scene,{T,loadImg:c.loadImg,img:c.img,font:'Montserrat, sans-serif',base:new URL('assets/',location.href).href,place:c.geo.place});await c.overlays.ready();
   if(scene.hud?.length || scene.layers?.some(l=>l.type==='choropleth')){const {createHud}=await import('./hud.js');const env={T,loadImg:c.loadImg,img:c.img,base:new URL('assets/',location.href).href,place:c.geo.place};c.hud=c.newsStyle?.enabled?(await import('./noticiero/hud.mjs')).createNewsHud(scene,env,c.newsStyleBase):createHud(scene,env);window.__newsHud=c.hud;await c.hud.ready();for(const src of c.hud.missing())missing.add(`imagen ausente: ${src}`);}

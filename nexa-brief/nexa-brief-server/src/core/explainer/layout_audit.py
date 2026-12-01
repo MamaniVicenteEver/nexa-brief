@@ -50,8 +50,14 @@ def audit_layout(templates: Path, profile: Path | None = None):
                     finding('project_in_repository_sandbox', project, 'profile/sandbox')
 
     definitions = templates/'_tools/design-definitions'
-    for file in sorted(definitions.glob('*/design.json')):
-        if file.is_symlink() or file.parent.is_symlink():
+    packaged = templates.parent/'designs'
+    files = list(definitions.glob('*/design.json'))
+    if packaged.is_symlink():
+        finding('symbolic_definition', packaged, 'real package directory')
+    else:
+        files.extend(packaged.glob('*/*/design.json'))
+    for file in sorted(files):
+        if file.is_symlink() or file.parent.is_symlink() or (packaged in file.parents and file.parent.parent.is_symlink()):
             finding('symbolic_definition', file, 'regular contract file')
             continue
         try:

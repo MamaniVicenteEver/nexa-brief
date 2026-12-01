@@ -1,5 +1,7 @@
 # Revisión y recuperación de las ediciones de NodeTech
 
+> Nota de ubicación: los árboles de este documento son históricos. Los contratos de Rough viven ahora en `src/designs/nodetech/prototype-rough/localization/`.
+
 > Informe de una intervención anterior. La
 > [guía compartida de implementación](estandar-implementacion-ediciones-multilingues-2026-11.md)
 > reúne el flujo actual y las comprobaciones posteriores de miniaturas, grabación y

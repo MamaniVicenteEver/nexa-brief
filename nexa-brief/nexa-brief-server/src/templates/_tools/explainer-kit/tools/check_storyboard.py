@@ -35,7 +35,11 @@ def unpublished_local_components(proto, design, storyboard):
     if not isinstance(design, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", design):
         return []
     local = pathlib.Path(proto) / LOCAL_CATALOG
-    shared = KIT.parent / "design-definitions" / design / "catalog.json"
+    server = str(KIT.parents[3])
+    if server not in sys.path:
+        sys.path.append(server)
+    from src.core.agent.registry import definition_file
+    shared = definition_file(KIT.parents[1], design, catalog=True)
     if not local.is_file() or not shared.is_file():
         return []
     local_names = {row.get("name") for row in json.loads(local.read_text(encoding="utf-8")).get("comps", [])}
@@ -178,7 +182,13 @@ def shared_domain_components(config, beats):
     """Cuenta piezas compartidas con datos del tema y ancladas en la narración."""
     if config.get("design") != "rough" or config.get("assistant_shared_domain_components") is not True:
         return set()
+    server = str(KIT.parents[3])
+    if server not in sys.path:
+        sys.path.append(server)
+    from src.core.agent.registry import definition_file
     path = KIT.parent / "design-definitions" / "rough" / "catalog.json"
+    if not path.is_file():
+        path = definition_file(KIT.parents[1], "rough", catalog=True)
     try:
         entries = json.loads(path.read_text(encoding="utf-8"))["entries"]
         approved = {e["name"]: (e.get("data") or {}).get("domain_requirements", {}) for e in entries

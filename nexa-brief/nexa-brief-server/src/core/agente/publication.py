@@ -217,7 +217,8 @@ def thumbnail_components(design_id: str) -> list[dict]:
         # El renderizador nativo de estas dos plantillas adapta el paquete v2 a
         # common.tabloid para las tres opciones. El catálogo canónico pertenece
         # al diseño compartido Atlas, no a los catálogos de sus escenas.
-        path = settings.templates_dir / "_tools" / "design-definitions" / "atlas" / "catalog.json"
+        from src.core.agent.registry import definition_file
+        path = definition_file(settings.templates_dir, "atlas", catalog=True)
         entries = {e["name"]: e for e in json.loads(path.read_text(encoding="utf-8")).get("entries", [])}
         entry = entries.get("common.tabloid")
         if entry is None:
@@ -229,7 +230,8 @@ def thumbnail_components(design_id: str) -> list[dict]:
                  "resumen": "Miniatura del video", "uso": "texto" if option == "A" else "texto e imagen",
                  "parametros": params, "ejemplo": {"text": "TÍTULO DE EJEMPLO"}}
                 for option in THUMBNAIL_OPTIONS]
-    path = settings.templates_dir / "_tools" / "design-definitions" / design_id / "catalog.json"
+    from src.core.agent.registry import definition_file
+    path = definition_file(settings.templates_dir, design_id, catalog=True)
     entries = {e["name"]: e for e in json.loads(path.read_text(encoding="utf-8")).get("entries", [])}
     result = []
     # Los componentes de Rough son las mismas aperturas que utiliza el renderizador.

@@ -13,6 +13,8 @@ export function resolveStyle(raw, overrides={}, format='escritorio') {
   const resolved=merge(result,result.formatos?.[format]||{});delete resolved.formatos;return resolved;
 }
 export async function applyNewsStyle(c, base, query=new URLSearchParams(location.search)) {
+  // Cinematic episodes have their own look IDs and revision.
+  if(c.scene.format==='atlas-v1'||c.C?.design==='atlas-cinematico')return null;
   const id=query.get('estilo')||c.scene.estilo||c.C.estilo||((c.scene.hud||[]).some(i=>['alert','headline','key-figure','date-card','message'].includes(i.type))?'dynamic-news':null);
   if(!id)return null;
   // Other Atlas users keep their own style namespace; only declared news styles opt in.

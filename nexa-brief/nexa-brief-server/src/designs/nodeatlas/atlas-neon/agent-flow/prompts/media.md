@@ -1,0 +1,1 @@
+Find relevant images and clips with licenses that permit publication. Provide each identifier, direct URL, description of what it shows, author, and license. Clips must come from Pexels or Pixabay, last at least 8 seconds, and are prepared up to 20 seconds. For videos of eight minutes or longer, use at least two clips that each appear for twelve seconds.

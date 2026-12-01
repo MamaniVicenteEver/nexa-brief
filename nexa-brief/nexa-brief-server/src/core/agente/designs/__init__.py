@@ -29,6 +29,12 @@ def optional(design_id: str):
     entry = catalog.design(design_id)
     if entry is None or not entry.get("adaptador"):
         return None
+    from src.config.settings import settings
+    from src.core.agent.registry import packages
+
+    package = packages(settings.templates_dir).get(design_id)
+    if package is not None:
+        return package.load_adapter()
     return importlib.import_module(f"{__name__}.{entry['adaptador']}")
 
 

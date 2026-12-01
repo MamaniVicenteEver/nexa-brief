@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from src.core.agent.registry import definition_file, definition_ids
+
 import asyncio
 from pathlib import Path
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
@@ -12,18 +14,14 @@ from src.core.showcase.ports import ShowcaseConflict, ShowcaseInvalid
 
 def load_shared_design_defaults(templates_root: Path) -> dict[str, dict[str, str]]:
     """Read only versioned repository contracts, independent of the active profile."""
-    root = _safe(Path(templates_root), "_tools", "design-definitions")
-    if not root.is_dir():
-        raise ShowcaseInvalid("No se encontraron las definiciones compartidas")
+    templates = Path(templates_root)
     defaults = {}
-    for directory in sorted(root.iterdir()):
-        if directory.is_symlink():
-            raise ShowcaseInvalid("Las definiciones no admiten enlaces simbólicos")
-        if not directory.is_dir():
+    for ident in definition_ids(templates):
+        path = definition_file(templates, ident)
+        if not path.is_file():
             continue
-        ident = _id(directory.name)
-        design = _read(_safe(root, ident, "design.json"))
-        catalog = _read(_safe(root, ident, "catalog.json"))
+        design = _read(path)
+        catalog = _read(definition_file(templates, ident, catalog=True))
         if (
             not isinstance(design, dict)
             or design.get("id") != ident
@@ -45,7 +43,6 @@ class SharedDefinitionsShowcaseAdapter(FilesystemShowcaseAdapter):
 
     def __init__(self, profile_root: Path, templates_root: Path, *, data_store=None, **kwargs):
         super().__init__(profile_root, templates_root, schema_version=3, **kwargs)
-        self.definitions = _safe(self.templates, "_tools", "design-definitions")
         self._data_store = data_store
 
     @property
@@ -58,11 +55,11 @@ class SharedDefinitionsShowcaseAdapter(FilesystemShowcaseAdapter):
 
     def _definition(self, ident):
         ident = _id(ident)
-        directory = _safe(self.definitions, ident)
-        if not directory.is_dir():
+        path = definition_file(self.templates, ident)
+        if not path.is_file():
             return None
-        design = _read(_safe(directory, "design.json"))
-        catalog = _read(_safe(directory, "catalog.json"))
+        design = _read(path)
+        catalog = _read(definition_file(self.templates, ident, catalog=True))
         if (
             not isinstance(design, dict)
             or design.get("id") != ident
@@ -187,10 +184,10 @@ class SharedDefinitionsShowcaseAdapter(FilesystemShowcaseAdapter):
         return design
 
     def list_designs(self):
-        if not self.definitions.is_dir():
+        names = definition_ids(self.templates)
+        if not names:
             return []
         states = self._states()
-        names = sorted(p.name for p in self.definitions.iterdir() if p.is_dir() and not p.is_symlink())
         from src.adapters.showcase.episode_relations import builtin_episode_relations
 
         relations = builtin_episode_relations(self, set(names))

@@ -190,10 +190,12 @@ if missing:
 camera = sorted({k['t']: k for k in camera}.values(), key=lambda k: k['t'])
 scene = {'format': 'atlas-v1', 'title': script.get('title', ''), 'duration': END, 'end': END, 'width': 1080, 'height': 1920, 'fps': 30,
          'lang': 'es', 'lyricsUrl': 'lyrics.json', 'intro': False, 'outro': False, 'captions': {'enabled': False}, 'planoLook': 'tactico',
-         'estilo': cfg.get('estilo', 'v4-atlas'), 'tiles': {'provider': 'gibs-bluemarble', 'manifest': 'assets/cache-inventory.json'},
+         'estilo': cfg.get('estilo', 'v4-atlas'), 'tiles': {'provider': 'gibs-bluemarble'},
          'motionBlur': {'samples': 4, 'fps': 30, 'shutter': .5, 'thresholdPx': 2, 'mode': 'affine'},
          'defs': {'fonts': {'label': 'AtlasDisplay, sans-serif', 'display': 'AtlasDisplay, sans-serif'}},
          'places': cfg.get('places', {}), 'camera': camera, 'layers': [], 'items': items,
          'sound': {'mix': 'assets/mix.mp3' if os.path.exists(E + '/assets/mix.mp3') else 'assets/song.mp3', 'cues': cfg.get('sonidos', [])}}
+if (Path(E) / "assets/cache-inventory.json").is_file():
+    scene["tiles"]["manifest"] = "assets/cache-inventory.json"
 json.dump(scene, open(E + '/assets/scene.json', 'w'), ensure_ascii=False, indent=1)
 print(f'escena {END} s · {len(items)} ítems · {len(set(i["type"] for i in items))} tipos · {len(camera)} cámaras')

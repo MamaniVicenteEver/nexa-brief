@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "stages": [
+    {"id": "research", "prompt": "research.md", "depends_on": []},
+    {"id": "copy", "prompt": "copy.md", "depends_on": ["research"]},
+    {"id": "media", "prompt": "media.md", "depends_on": ["research", "copy"]},
+    {"id": "slides", "prompt": "slides.md", "depends_on": ["copy", "media"]},
+    {"id": "publication", "prompt": "publication.md", "depends_on": ["slides"]}
+  ]
+}

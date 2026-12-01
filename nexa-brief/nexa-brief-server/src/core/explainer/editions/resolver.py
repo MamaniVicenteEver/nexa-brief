@@ -87,7 +87,8 @@ def build_edition(production: str | Path, locale="es-419", *, revision="rev-001"
     design_id = cfg.get("design", script.get("design", "binary"))
     if not isinstance(design_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", design_id):
         raise ValueError("Invalid design id")
-    definition = DEFINITIONS_DIR / design_id
+    from src.core.agent.registry import localization_dir
+    definition = localization_dir(DEFINITIONS_DIR.parents[1], design_id)
     if not (definition / "identity/persona.json").exists():
         raise ValueError(f"Design {design_id} has no edition identity; only its original language is supported")
     persona = Persona.model_validate(read_json(definition / "identity/persona.json"))
@@ -98,7 +99,8 @@ def build_edition(production: str | Path, locale="es-419", *, revision="rev-001"
     localizable = Localizable.model_validate(read_json(definition / "localizable.json"))
     if design_formats.design_id != design_id or localizable.design_id != design_id:
         raise ValueError("Design layer identity mismatch")
-    design = read_json(definition / "design.json")
+    from src.core.agent.registry import definition_file
+    design = read_json(definition_file(SRC / "templates", design_id))
     visual_outro = read_json(KIT / "designs" / design_id / "design.json").get("defaults", {}).get("outro", {})
     category_candidates = [path for path in (SRC / "skills/explainer/categories").glob("*.json")
                            if path.stem.replace("_", "") == design["category"]]

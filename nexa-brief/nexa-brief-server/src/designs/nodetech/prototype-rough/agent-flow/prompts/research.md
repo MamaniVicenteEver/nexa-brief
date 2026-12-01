@@ -1,0 +1,1 @@
+Research using verifiable sources, date each fact, and distinguish unconfirmed information. Submit sources with a title and link. Include a numbered facts table: each row must start with its number and contain a link from the submitted sources.

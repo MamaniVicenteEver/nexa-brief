@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Annotated, get_args, get_origin
+from typing import Annotated, Literal, get_args, get_origin
 
 from pydantic import BaseModel, Field, ValidationError
 
@@ -33,7 +33,7 @@ from .scene_translation import (
 log = logging.getLogger("nexa_render_mcp")
 _READ = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
 _WRITE = {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False}
-_PRIVATE_ID_FIELDS = {"video_id", "production_id", "_design_key"}
+_PRIVATE_ID_FIELDS = {"video_id", "production_id", "_design_key", "_category_key"}
 
 _FIELD_NAMES = {
     "job_id": "job_id",
@@ -793,6 +793,106 @@ def register(mcp, ctx: RequestContext) -> None:
     ) -> dict:
         """Final stage: submit the title, thumbnail, description, tags, and pinned comment package."""
         return await call_job_stage(job_id, "publicacion", _to_backend_final_publication(publication))
+
+    @mcp.tool(name="v2_find_videos", annotations=_READ)
+    @masked_v2
+    async def find_videos_v2(
+        query: Annotated[str, Field(max_length=120, description="Case-insensitive title or exact job ID; empty lists completed videos.")] = "",
+        offset: Annotated[int, Field(ge=0)] = 0,
+        limit: Annotated[int, Field(ge=1, le=25)] = 20,
+    ) -> dict:
+        """Find your completed video jobs by title or job ID, with category and design. Search scans one page at a time; continue with next_offset."""
+        owner = ctx.user("video:read")
+        rows = ctx.store.owned_jobs_page(owner, offset, limit + 1)
+        catalog = await fetch_catalog()
+        categories = {c["id"]: c for c in catalog["categorias"]}
+        videos = []
+        for row in rows[:limit]:
+            try:
+                data = await ctx.backend.json("GET", f"/jobs/{row['production_id']}/resultado")
+            except ApiError as exc:
+                if exc.code in {"ERR_WRONG_STAGE", "ERR_NOT_FOUND"}:
+                    continue
+                raise
+            title = data.get("titulo", "")
+            if query and query.casefold() not in title.casefold() and query.casefold() != row["job_id"].casefold():
+                continue
+            category = categories.get(data.get("_category_key"), {})
+            design = next((d for d in category.get("disenos", []) if d["id"] == data.get("_design_key")), {})
+            languages = [{"locale": "es-419", "status": "ready"}]
+            for locale in ("en-US", "pt-BR"):
+                try:
+                    language = await ctx.backend.json("GET", f"/jobs/{row['production_id']}/localizaciones/{locale}")
+                except ApiError as exc:
+                    if exc.code == "ERR_INVALID_INPUT":
+                        continue
+                    raise
+                state = "generating" if language.get("job_status") in {"queued", "running"} else language["status"]
+                languages.append({"locale": locale, "status": state})
+            videos.append({
+                "job_id": row["job_id"], "title": title,
+                "category": {"name": category.get("nombre", ""), "category_id": ctx.store.alias_for("category", category["id"], "cat")} if category else None,
+                "design": {"name": design.get("nombre", ""), "design_id": ctx.store.alias_for("design", design["id"], "des")} if design else None,
+                "original_locale": "es-419", "languages": languages,
+                "next_tool": "v2_get_language_context",
+            })
+        return {"videos": videos, "scanned": min(limit, len(rows)),
+                "next_offset": offset + limit if len(rows) > limit else None}
+
+    @mcp.tool(name="v2_get_language_context", annotations=_READ)
+    @masked_v2
+    async def get_language_context_v2(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        locale: Literal["en-US", "pt-BR"],
+    ) -> dict:
+        """Get original research, narration, scenes, packaging and language instructions. Adapt externally and submit with v2_submit_language_edition; do not run an editorial agent on the server."""
+        owner = ctx.user("video:read")
+        row = _validate_job_id(job_id, ctx, owner)
+        data = await ctx.backend.json("GET", f"/jobs/{row['production_id']}/localizaciones/{locale}/contexto")
+        return {"job_id": job_id, **data}
+
+    @mcp.tool(name="v2_submit_language_edition", annotations=_WRITE)
+    @masked_v2
+    async def submit_language_edition_v2(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        locale: Literal["en-US", "pt-BR"],
+        source_revision: Annotated[str, Field(min_length=1, max_length=100)],
+        source_hash: Annotated[str, Field(min_length=1, max_length=128)],
+        output: Annotated[dict, Field(description="Complete adapted editorial JSON following the schema returned by v2_get_language_context.")],
+    ) -> dict:
+        """Validate the external adaptation, then resume voice, timing, scenes and review without recording or publishing."""
+        if len(json.dumps(output, ensure_ascii=False)) > 1_000_000:
+            raise ApiError("ERR_INVALID_INPUT")
+        owner = ctx.user("video:create")
+        row = _validate_job_id(job_id, ctx, owner)
+        data = await ctx.backend.json("POST", f"/jobs/{row['production_id']}/localizaciones/{locale}/entrega", {
+            "source_revision": source_revision, "source_hash": source_hash, "output": output,
+        })
+        return {"job_id": job_id, **data}
+
+    @mcp.tool(name="v2_get_language_edition", annotations=_READ)
+    @masked_v2
+    async def get_language_edition_v2(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        locale: Literal["en-US", "pt-BR"],
+    ) -> dict:
+        """Inspect the requested language edition of your completed video."""
+        owner = ctx.user("video:read")
+        row = _validate_job_id(job_id, ctx, owner)
+        data = await ctx.backend.json("GET", f"/jobs/{row['production_id']}/localizaciones/{locale}")
+        return {"job_id": job_id, **data}
+
+    @mcp.tool(name="v2_create_language_edition", annotations=_WRITE)
+    @masked_v2
+    async def create_language_edition_v2(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        locale: Literal["en-US", "pt-BR"],
+    ) -> dict:
+        """Legacy server-agent workflow. For external editorial adaptation use v2_get_language_context and v2_submit_language_edition; these do not require a server agent."""
+        owner = ctx.user("video:create")
+        row = _validate_job_id(job_id, ctx, owner)
+        data = await ctx.backend.json("POST", f"/jobs/{row['production_id']}/localizaciones/{locale}", {})
+        return {"job_id": job_id, **data}
 
     @mcp.tool(name="v2_get_job_status", annotations=_READ)
     @masked_v2

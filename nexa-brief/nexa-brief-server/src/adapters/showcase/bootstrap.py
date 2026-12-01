@@ -39,8 +39,13 @@ def legacy_vida(adapter: FilesystemShowcaseAdapter):
         ("vida-en-escena-heladeria", "vida-en-escena-heladeria"),
     ):
         if adapter.schema_version == 1:
-            directory = _safe(root, folder)
-            url = f"{FILES_PREFIX}/sandbox/nodeaction/{folder}/index.html"
+            candidate = _safe(root, folder)
+            if (_safe(candidate, "assets", "episode.json").is_file()
+                    and _safe(candidate, "index.html").is_file()):
+                directory = candidate
+                url = f"{FILES_PREFIX}/sandbox/nodeaction/{folder}/index.html"
+            else:
+                directory, url = None, None
         else:
             candidates = [
                 (
@@ -157,6 +162,13 @@ def bootstrap(adapter: FilesystemShowcaseAdapter, *, design_id: str = "vida-en-e
                     _write(_safe(adapter.data, "showcase", "legacy-source.json"), {"schema_version": 1, "owned": True})
         return {"id": design_id, "status": "already_present", "entries": len(current_catalog["entries"]),
                 "episodes": len(existing.get("episodes", []))}
+    # A repository-owned package already supplies this design. Do not recreate
+    # its retired sandbox bundle or claim its historical episode files.
+    existing = adapter.get_design(design_id)
+    if existing and existing.get("_packaged"):
+        current_catalog = adapter.get_catalog(design_id)
+        return {"id": design_id, "status": "already_present",
+                "entries": len(current_catalog["entries"]), "episodes": len(existing.get("episodes", []))}
     source = _planning_adapter(adapter, confirm_ownership)
     manifest, catalog = _definition(source, design_id)
     if manifest is None:

@@ -36,6 +36,7 @@ from src.presentation.api.routers import (
     media_plans,
     voice,
     image_posts,
+    agent_image_catalog,
     publications,
     showcase,
     agente,
@@ -275,6 +276,7 @@ app.include_router(explainer.router, prefix="/api/v1")
 app.include_router(sandbox.router, prefix="/api/v1")
 app.include_router(prototypes.router, prefix="/api/v1")
 app.include_router(image_posts.router, prefix="/api/v1")
+app.include_router(agent_image_catalog.router, prefix="/api/v1")
 app.include_router(publications.router, prefix="/api/v1")
 app.include_router(sound_design.router, prefix="/api/v1")
 app.include_router(categories.router, prefix="/api/v1")

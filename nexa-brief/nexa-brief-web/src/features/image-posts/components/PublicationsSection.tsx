@@ -347,7 +347,7 @@ export function PublicationsSection({
 											</span>
 										</p>
 										<p className="mt-1 truncate text-[11px] text-nb-mute">
-											{t("section.source")}:{" "}
+											{t(post.sourceKind === "topic" ? "editor.topicSource" : "section.source")}:{" "}
 											{post.sourceTitle ||
 												post.sourceVideoId ||
 												t("common.noData")}

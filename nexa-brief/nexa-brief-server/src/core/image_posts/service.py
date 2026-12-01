@@ -996,7 +996,9 @@ class ImagePostService:
             "composition_plan": type(record.technical.composition_plan).model_validate(plan_data),
             "ai_usage": [AIUsage.model_validate({k: v for k, v in call.items() if k in AIUsage.model_fields}) for call in trace.calls] if trace and trace.calls else record.technical.ai_usage,
             "slides": stored_slides, "validations": validations,
-            "render": technical_manifest.get("render", manifest.get("render", {})),
+            "render": type(record.technical.render).model_validate(
+                technical_manifest.get("render", manifest.get("render", {}))
+            ),
         })
         updated_editorial = record.editorial.model_copy(update={
             "slides": [
@@ -1907,10 +1909,33 @@ class ImagePostService:
             delivery = await self._set_delivery(record, delivery, {"scheduled_at": None})
         return delivery
 
+    def _topic_facts(self, record: PublicationRecord) -> dict[str, dict[str, Any]]:
+        from src.core.image_posts.agent_jobs import ImageAgentJobs, _digest
+
+        editorial = record.editorial
+        plan = record.technical.composition_plan
+        if not editorial.source_id or plan.source_kind != "topic" or plan.source_id != editorial.source_id:
+            raise ImagePostError("UNSOURCED_CLAIM", "La fuente del tópico no coincide con el plan", 422)
+        data_dir = getattr(self.material_source, "data_dir", None)
+        job = ImageAgentJobs(data_dir).get(editorial.source_id)
+        research = job.get("outputs", {}).get("research") if job else None
+        if (not job or job["category_id"] != editorial.category_id or not research
+                or _digest(research) != plan.source_revision):
+            raise ImagePostError("UNSOURCED_CLAIM", "La investigación del tópico no está disponible", 422)
+        return {fact["id"]: fact for fact in research["facts"]}
+
     def _require_publishable(
         self, record: PublicationRecord, rendered_slides: list[Any], editorial: EditorialRecord
     ) -> ValidationResult:
         claims = [claim for slide in record.technical.composition_plan.slides for claim in slide.claim_refs]
+        if editorial.source_kind == "topic":
+            facts = self._topic_facts(record)
+            if any(
+                claim.id not in facts or claim.source_id != "source_" + claim.id
+                or claim.url != facts[claim.id]["url"] or claim.locator != facts[claim.id]["locator"]
+                for claim in claims
+            ):
+                raise ImagePostError("UNSOURCED_CLAIM", "Los hechos no coinciden con la investigación", 422)
         sources = {source.source_id: source for source in editorial.sources}
         if not claims or any(
             not claim.url or not claim.locator or claim.source_id not in sources
@@ -1933,12 +1958,17 @@ class ImagePostService:
                         "UNLICENSED_MEDIA", "Falta el enlace de licencia o la declaración de cambios CC BY", 422
                     )
                 if requires_attribution:
-                    required = ((item.author, item.license_id) if slide.layout.startswith("amarillista:") else
+                    compact = slide.layout.startswith(("amarillista:", "rough_fotografico:"))
+                    required = ((item.author, item.license_id) if compact else
                                 (item.author, item.license_id, item.license_url or "", item.changes or ""))
                     if not any(all(part in credit for part in required) for credit in visible_credits):
                         raise ImagePostError(
                             "UNLICENSED_MEDIA", "La lámina debe mostrar autor, licencia, enlace y cambios CC BY", 422
                         )
+                    if slide.layout.startswith("rough_fotografico:"):
+                        for network in (editorial.copy_data.facebook, editorial.copy_data.instagram):
+                            if not all(part in (network.first_comment or "") for part in (item.author, item.license_id, item.license_url or "", item.url, item.changes or "")):
+                                raise ImagePostError("UNLICENSED_MEDIA", "Faltan créditos completos en el comentario", 422)
         if not rendered_slides or len(editorial.slides) != len(rendered_slides):
             raise ImagePostError("INVALID_IMAGE", "Láminas publicadas y manifiesto no coinciden", 422)
         if any(not slide.alt_text_fb or not slide.alt_text_ig for slide in editorial.slides):
@@ -1957,7 +1987,9 @@ class ImagePostService:
             for claim in slide.claim_refs
         }
         cited_texts: dict[str, str] = {}
-        if self.material_source is not None:
+        if editorial.source_kind == "topic":
+            cited_texts = {claim_id: fact["text"] for claim_id, fact in self._topic_facts(record).items()}
+        elif self.material_source is not None:
             material = self.material_source.load_verified_material(
                 record.editorial.source_video_id, record.editorial.category_id
             )

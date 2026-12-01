@@ -105,9 +105,18 @@ def is_servable(parts: tuple[str, ...]) -> bool:
         return False
     if parts[0] == "bundled":
         from src.config.content_paths import is_public_showcase_engine_key, is_shared_template_key
-        if layout_for_settings(settings).schema_version >= 3 and is_public_showcase_engine_key(parts[1:]):
+        version = layout_for_settings(settings).schema_version
+        if version == 1:
+            # v1 packages reference the same public, repository-owned engines.
+            # The Atlas episode-assets aliases belong to an active v3 profile,
+            # so they must never fall back to repository files here.
+            tail = parts[1:]
+            private_alias = (tail[:3] == ("nodeatlas", "atlas-en-movimiento", "assets")
+                             or tail[:4] == ("sandbox", "nodehistory", "atlas-en-movimiento", "assets"))
+            return not private_alias and is_public_showcase_engine_key(tail)
+        if version >= 3 and is_public_showcase_engine_key(parts[1:]):
             return True
-        return (layout_for_settings(settings).schema_version >= 2 and len(parts) >= 3
+        return (version >= 2 and len(parts) >= 3
                 and is_shared_template_key(parts[1:]) and is_servable(parts[1:]))
     if parts[0] == "productions":
         if len(parts) > 3 and parts[3] == "languages":
@@ -881,8 +890,18 @@ async def get_explainer_file(file_path: str, request: Request) -> Response:
     if not is_servable(parts):
         raise HTTPException(status_code=404, detail="no encontrado")
     try:
-        target = (resolve_content_key(file_path) if layout_for_settings(settings).schema_version >= 2
-                  else root.joinpath(*parts).resolve())
+        if layout_for_settings(settings).schema_version >= 2:
+            target = resolve_content_key(file_path)
+        else:
+            # Historical engine URLs still resolve after the shared engine is
+            # moved; the allowlist and root confinement remain in force.
+            from src.core.explainer.engine_locations import public_engine_file
+            relative = parts[1:] if parts[0] == "bundled" else parts
+            atlas_legacy = ("sandbox", "nodehistory", "atlas-en-movimiento")
+            if relative[:3] == atlas_legacy and len(relative) > 3 and relative[3] in {"engine", "preview"}:
+                relative = ("nodeatlas", "atlas-en-movimiento", *relative[3:])
+            relocated = public_engine_file(root, relative)
+            target = (relocated or root.joinpath(*relative)).resolve()
     except ValueError:
         raise HTTPException(status_code=404, detail="no encontrado")
     if layout_for_settings(settings).schema_version < 2 and not target.is_relative_to(root):

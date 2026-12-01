@@ -6,8 +6,7 @@ description: Crear o recuperar una edición nativa de un video existente por idi
 # Ediciones nativas de videos existentes
 
 Esta guía corresponde al **agente operador** que recibe el pedido del humano.
-El servidor dirige el trabajo y entrega al agente editorial un workspace aislado.
-No ejecutes esta CLI desde ese workspace editorial ni amplíes sus permisos.
+El servidor dirige las etapas mecánicas. El agente externo puede preparar la adaptación por MCP; la vía histórica usa un workspace editorial aislado.
 
 Lee `../CALIDAD.md` y `../ORQUESTACION.md`. Este flujo adapta la intención, el
 gancho, los matices, el ritmo y las estrategias del mercado; conserva hechos,
@@ -52,6 +51,29 @@ El preflight verifica requisitos locales y disponibilidad del ejecutor sin
 llamar a modelos ni generar audio. `quota_verified: false` significa que no se
 ha confirmado la cuota del proveedor; no anuncies que está garantizada.
 
+## Entrada MCP para trabajos propios
+
+Localiza el video con v2_find_videos por título o job_id, avanzando por las
+páginas hasta encontrarlo. Devuelve categoría, diseño e idiomas con sus estados;
+cada búsqueda solo accede a los trabajos del mismo propietario. Usa un
+job_id público exacto y consulta v2_get_language_edition.
+
+Para una adaptación externa, llama a v2_get_language_context con el idioma
+en-US o pt-BR. Lee la investigación, guion, escenas, identidad, estrategias,
+fuentes, créditos y el esquema. Adapta todos los textos al mercado, conserva los
+IDs, cifras, matices, medios, autores, licencias y enlaces, y entrega el JSON
+completo mediante v2_submit_language_edition junto con source_revision y
+source_hash. Incluye fuentes y créditos adaptados en la descripción, sin
+alterar las atribuciones legales. El agente que conversa con MCP realiza la
+adaptación; el servidor valida y genera voz, transcripción, tiempos y miniaturas.
+
+Consulta v2_get_language_edition hasta que termine. Una entrega inválida no
+inicia trabajo; si el original cambió, pide de nuevo el contexto. Para dos
+idiomas, prepara una entrega independiente para cada uno. needs_review exige
+revisión humana y no implica aprobación ni publicación. La herramienta antigua
+v2_create_language_edition mantiene su compatibilidad con el ejecutor interno;
+no se necesita Codex ni Claude en el servidor para la entrada externa.
+
 ## Crear, seguir y recuperar
 
 Interpreta `next_action` antes de actuar:
@@ -95,8 +117,8 @@ el CLI.
 
 ## Qué hace el servidor y qué debe revisar el operador
 
-La API crea el contrato congelado de mercado, extrae la investigación y el
-guion originales y llama al agente editorial aislado con los prompts de
+La API crea el contrato congelado de mercado y extrae la investigación y el
+guion originales. En la vía histórica llama al agente editorial aislado con los prompts de
 `prompts/lead.md`, `prompts/task.md` y `prompts/output.schema.json`. Ese agente
 entrega **únicamente** `edition.output.json`: diálogo adaptado, rótulos, frases
 de anclaje y el paquete editorial A/B/C. El host valida el resultado, genera la

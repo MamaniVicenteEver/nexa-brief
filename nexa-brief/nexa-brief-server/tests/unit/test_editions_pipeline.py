@@ -178,3 +178,22 @@ def test_kit_staging_redirects_only_localized_revision_paths(tmp_path, monkeypat
     with pytest.raises(SystemExit, match="staging"):
         ctx.path_of("audio")
 
+
+
+def test_source_publication_chapters_are_mapped_to_distinct_segments():
+    from src.core.explainer.editions.extraction import chapter_segment_ids
+    script = {"segments": [
+        {"id": "a", "text": "alpha"}, {"id": "b", "text": "bravo"},
+        {"id": "c", "text": "charlie"}, {"id": "d", "text": "delta"},
+    ]}
+    lyrics = {"segments": [{"words": [
+        {"word": word, "start": i * 10, "end": i * 10 + 1}
+        for i, word in enumerate(("alpha", "bravo", "charlie", "delta"))
+    ]}]}
+    chapters = [{"t": 0}, {"t": 10}, {"t": 20}, {"t": 30}]
+    assert chapter_segment_ids(script, lyrics, chapters) == ["a", "b", "c", "d"]
+    # Two chapters near the same segment must not silently collapse.
+    chapters[2]["t"] = 11
+    assert chapter_segment_ids(script, lyrics, chapters) == ["a", "b", "c", "d"]
+    with pytest.raises(ValueError, match="distintos"):
+        chapter_segment_ids(script, lyrics, chapters + [{"t": 40}])

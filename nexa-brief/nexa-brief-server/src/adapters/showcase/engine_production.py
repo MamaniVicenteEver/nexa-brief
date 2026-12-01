@@ -10,6 +10,7 @@ from src.core.explainer.engine_locations import (
     apply_engine_move, contracts, engine_root, plan_engine_move, rollback_engine_move,
 )
 from src.core.explainer.production_templates import ID
+from src.core.agent.registry import definition_file
 
 
 def rewrite_engine_routes(value, source: str, target: str):
@@ -79,10 +80,15 @@ class RegisteredEngineProduction:
         validated = []
         for relative, before in journal['files'].items():
             parts = relative.split('/')
-            if (len(parts) != 4 or parts[:2] != ['_tools', 'design-definitions']
-                    or not ID.fullmatch(parts[2]) or parts[3] not in {'design.json', 'catalog.json'}):
+            if len(parts) == 4 and parts[:2] == ['_tools', 'design-definitions']:
+                ident, name = parts[2], parts[3]
+            elif len(parts) == 3 and parts[0] == 'contract':
+                ident, name = parts[1], parts[2]
+            else:
                 raise ValueError('Diario de motor inválido')
-            validated.append((_safe(self.templates, *parts), before))
+            if not ID.fullmatch(ident) or name not in {'design.json', 'catalog.json'}:
+                raise ValueError('Diario de motor inválido')
+            validated.append((definition_file(self.templates, ident, catalog=name == 'catalog.json'), before))
         for ident in journal['states']:
             if not ID.fullmatch(ident):
                 raise ValueError('Identidad de motor inválida')
@@ -138,10 +144,10 @@ class RegisteredEngineProduction:
             for file, consumer in contracts(self.templates):
                 if consumer.get('engine_id') != engine:
                     continue
-                parent = file.parent
-                payload = json.loads((parent / 'catalog.json').read_text())
+                catalog_file = definition_file(self.templates, consumer['id'], catalog=True)
+                payload = json.loads(catalog_file.read_text())
                 for name, original in [('design.json', consumer), ('catalog.json', payload)]:
-                    files[(parent / name).relative_to(self.templates).as_posix()] = original
+                    files[f"contract/{consumer['id']}/{name}"] = original
                 row = self.store.collection('showcase_designs').get(consumer['id'])
                 states[consumer['id']] = row
                 revised = rewrite_engine_routes(consumer, plan['source'], plan['target']) if plan else dict(consumer)
@@ -151,15 +157,15 @@ class RegisteredEngineProduction:
                         *consumer.get('legacy_engine_roots', []), plan['source']]))
                 if consumer.get('production_template'):
                     revised['state'] = 'produccion'
-                affected[consumer['id']] = (parent, revised, rewrite_engine_routes(payload, plan['source'], plan['target']) if plan else payload)
+                affected[consumer['id']] = (file, catalog_file, revised, rewrite_engine_routes(payload, plan['source'], plan['target']) if plan else payload)
             result = {'state': 'reviewed', 'design': ident, 'engine_move': plan,
                       'components': len(rows), 'consumers': sorted(affected)}
             if not apply:
                 return result
             if (plan is None and category_path is None and all(
                     original == revised and states[key] and states[key].get('state') == revised['state']
-                    for key, (parent, revised, _) in affected.items()
-                    for original in [json.loads((parent / 'design.json').read_text())])):
+                    for key, (design_file, _, revised, _) in affected.items()
+                    for original in [json.loads(design_file.read_text())])):
                 return {**result, 'state': 'already_production', 'engine_root': target_root}
             journal = {'state': 'moving', 'plan': plan, 'files': files, 'states': states}
             _write(path, journal)
@@ -167,9 +173,9 @@ class RegisteredEngineProduction:
             try:
                 apply_engine_move(self.templates, plan, {})
                 moved = True
-                for key, (parent, revised, payload) in affected.items():
-                    _write(parent / 'design.json', revised)
-                    _write(parent / 'catalog.json', payload)
+                for key, (design_file, catalog_file, revised, payload) in affected.items():
+                    _write(design_file, revised)
+                    _write(catalog_file, payload)
                     previous = states[key]
                     row = {**(previous or {}), 'id': key, 'definition_ref': key,
                            'revision': revised['revision'],

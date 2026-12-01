@@ -237,7 +237,7 @@ class ImagePlan:
     schema_version: int
     plan_id: str
     category_id: str
-    source_video_id: str
+    source_video_id: str | None
     source_revision: str
     style_id: str
     style_version: str
@@ -246,6 +246,8 @@ class ImagePlan:
     slides: tuple[SlidePlan, ...]
     seed: int
     renderer_version: str
+    source_kind: str | None = None
+    source_id: str | None = None
 
     @classmethod
     def from_dict(cls, raw: Any) -> ImagePlan:
@@ -258,6 +260,8 @@ class ImagePlan:
                 "category_id",
                 "source_video_id",
                 "source_revision",
+                "source_kind",
+                "source_id",
                 "style_id",
                 "style_version",
                 "template_id",
@@ -281,18 +285,30 @@ class ImagePlan:
                 "renderer_version",
             },
         )
-        if data["schema_version"] != 1:
-            raise ImagePlanError("schema_version debe ser 1")
+        version = data["schema_version"]
+        if type(version) is not int or version not in {1, 2}:
+            raise ImagePlanError("schema_version debe ser 1 o 2")
+        if version == 1:
+            source_video_id = _text(data["source_video_id"], "source_video_id")
+            if data.get("source_kind") is not None or data.get("source_id") is not None:
+                raise ImagePlanError("Un plan v1 solo admite fuente de video")
+            source_kind = source_id = None
+        else:
+            if data.get("source_kind") != "topic" or data.get("source_video_id") is not None:
+                raise ImagePlanError("Un plan v2 requiere fuente de tópico sin video")
+            source_video_id = None
+            source_kind = "topic"
+            source_id = _text(data.get("source_id"), "source_id")
         if not isinstance(data["slides"], list):
             raise ImagePlanError("slides debe ser una lista")
         seed = data["seed"]
         if not isinstance(seed, int):
             raise ImagePlanError("seed debe ser entero")
         return cls(
-            schema_version=1,
+            schema_version=version,
             plan_id=_text(data["plan_id"], "plan_id"),
             category_id=_text(data["category_id"], "category_id"),
-            source_video_id=_text(data["source_video_id"], "source_video_id"),
+            source_video_id=source_video_id,
             source_revision=_text(data["source_revision"], "source_revision"),
             style_id=_text(data["style_id"], "style_id"),
             style_version=_text(data["style_version"], "style_version"),
@@ -301,10 +317,12 @@ class ImagePlan:
             slides=tuple(SlidePlan.from_dict(item) for item in data["slides"]),
             seed=seed,
             renderer_version=_text(data["renderer_version"], "renderer_version"),
+            source_kind=source_kind,
+            source_id=source_id,
         )
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        data = {
             "schema_version": self.schema_version,
             "plan_id": self.plan_id,
             "category_id": self.category_id,
@@ -318,6 +336,9 @@ class ImagePlan:
             "seed": self.seed,
             "renderer_version": self.renderer_version,
         }
+        if self.schema_version == 2:
+            data.update({"source_kind": self.source_kind, "source_id": self.source_id})
+        return data
 
 
 def parse_image_plan(raw: Mapping[str, Any] | ImagePlan) -> ImagePlan:
@@ -341,7 +362,7 @@ def plan_hash(plan: ImagePlan | Mapping[str, Any], style: Any) -> str:
 def build_image_plan(
     *,
     category_id: str,
-    source_video_id: str,
+    source_video_id: str | None,
     source_revision: str,
     template_id: str,
     slides: list[Mapping[str, Any]],
@@ -349,6 +370,8 @@ def build_image_plan(
     seed: int = 0,
     renderer_version: str = "image-stage-1.1.1",
     format: str = DEFAULT_IMAGE_FORMAT,
+    source_kind: str | None = None,
+    source_id: str | None = None,
 ) -> ImagePlan:
     """Crea un plan estable desde láminas editoriales ya ligadas a sus fuentes."""
     style_data = style.to_dict() if hasattr(style, "to_dict") else style
@@ -357,7 +380,7 @@ def build_image_plan(
         raise ImagePlanError("La categoría del estilo y del plan deben coincidir")
     get_image_profile(format)
     draft = {
-        "schema_version": 1,
+        "schema_version": 2 if source_kind == "topic" else 1,
         "category_id": category_id,
         "source_video_id": source_video_id,
         "source_revision": source_revision,
@@ -369,5 +392,7 @@ def build_image_plan(
         "seed": seed,
         "renderer_version": renderer_version,
     }
+    if source_kind == "topic":
+        draft.update({"source_kind": source_kind, "source_id": source_id})
     stable_id = hashlib.sha256(canonical_json(draft)).hexdigest()[:20]
     return ImagePlan.from_dict({"plan_id": f"plan_{stable_id}", **draft})

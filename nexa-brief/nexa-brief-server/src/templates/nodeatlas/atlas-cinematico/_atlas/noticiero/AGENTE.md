@@ -16,7 +16,7 @@ Al delegar: [PLANTILLA-BRIEF.md](../../../../../skills/PLANTILLA-BRIEF.md). Al e
 | qué | valor fijo | dónde vive |
 |---|---|---|
 | **estilo visual** | `original` (por defecto). `dynamic-news` solo si el usuario lo pide en ese pedido | `scene.estilo` y `config.json → estilo`; `check.py` lo exige |
-| **voz** | Gemini 3.8 Flash TTS · **Charon** · tono **aceleración** · intensidad 0.5 · ≈180 palabras/min · lead 0.6 s · tail 1.5 s | `noticiero/voz.json` (la copia el scaffold a `work/voice.json`) |
+| **voz** | Gemini 3.8 Flash TTS · **Charon** · tono **aceleración** · intensidad 0.5 · ≈180 palabras/min · lead 0.6 s · tail 1.5 s | `src/designs/nodeatlas/atlas-news/profiles/voices.json` (la copia el scaffold a `work/voice.json`) |
 | **estilo del diálogo** | locutor de noticiero: tercera persona, frases con hecho + cifra + consecuencia, sin preguntas ni opiniones | `GUION.md` |
 | **look del mapa** | `noticiero-globo` (globo satelital oscuro, sin estrellas), sin crédito técnico (`attribution:false`) | `scene.look` |
 | **subtítulos** | Poppins 27, blancos, 4 palabras máx., abajo | `Escena.CAPTIONS` en `escena_lib.py` |

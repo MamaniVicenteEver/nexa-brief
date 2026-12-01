@@ -130,6 +130,39 @@ async def list_styles(category_id: str, identity: ImageSession = Depends(require
         _raise(exc)
 
 
+@router.get("/designs")
+async def list_designs(category_id: str, identity: ImageSession = Depends(require_image_session)) -> dict[str, Any]:
+    from src.config.settings import BASE_DIR
+    from src.core.image_posts.designs import list_image_designs
+
+    try:
+        require_category_access(identity, category_id)
+        designs = list_image_designs(BASE_DIR / "src/designs", category_id)
+        return {"designs": [design.public_dict() for design in designs]}
+    except Exception as exc:
+        _raise(exc)
+
+
+@router.get("/designs/{design_id}/stages/{stage_id}")
+async def image_design_stage(
+    design_id: str, stage_id: str, identity: ImageSession = Depends(require_image_session)
+) -> dict[str, Any]:
+    from src.config.settings import BASE_DIR
+    from src.core.image_posts.designs import list_image_designs
+
+    design = next((item for item in list_image_designs(BASE_DIR / "src/designs")
+                   if item.manifest["id"] == design_id), None)
+    if design is None:
+        raise HTTPException(status_code=404, detail="Diseño de imagen desconocido")
+    require_category_access(identity, design.manifest["category"])
+    try:
+        stage = design.flow.stage(stage_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Etapa de imagen desconocida") from None
+    return {"design_id": design_id, "stage": stage.id, "depends_on": list(stage.depends_on),
+            "instructions": design.stage_prompt(stage.id)}
+
+
 @router.get("/strategies")
 async def list_strategies() -> list[dict[str, Any]]:
     from src.core.image_posts import strategies

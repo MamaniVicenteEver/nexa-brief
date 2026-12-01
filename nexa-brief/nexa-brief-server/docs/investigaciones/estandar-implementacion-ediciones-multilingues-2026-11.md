@@ -114,7 +114,7 @@ Referencias principales del código:
 - [Servicio de ediciones](../../src/core/explainer/editions/service.py).
 - [Esquemas cerrados](../../src/core/editions/schemas.py).
 - [Registro de mercados](../../src/core/markets/markets.json).
-- [Definición de referencia de rough](../../src/templates/_tools/design-definitions/rough/).
+- [Paquete de Rough](../../src/designs/nodetech/prototype-rough/) y sus [contratos multilingües](../../src/designs/nodetech/prototype-rough/localization/).
 - [Distribución de perfiles v3](../profile-layout-v3-2026-11.md).
 
 **Precedencia documental:** para incorporar diseños, esta guía describe la línea de implementación vigente. Los documentos de propuesta del 11 de noviembre explican decisiones y alternativas históricas; sus nombres de módulos, APIs propuestas, equipos de agentes y cálculos de coste no sustituyen los contratos actuales. Cuando cambie el código, debe actualizarse esta guía junto con sus ejemplos y pruebas.

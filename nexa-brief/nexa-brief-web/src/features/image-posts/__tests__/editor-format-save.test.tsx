@@ -78,6 +78,35 @@ afterEach(() => {
 });
 
 describe("guardar formato y cambios editoriales", () => {
+  it("permite guardar una publicación de tópico sin video de origen", async () => {
+    const topicPost: ImagePost = {
+      ...original,
+      sourceVideoId: "",
+      sourceKind: "topic",
+      sourceTitle: "Noticia de tecnología",
+    };
+    save.mockResolvedValue(topicPost);
+    render(
+      <NextIntlClientProvider locale="es" messages={messages}>
+        <ImagePostEditor
+          categoryId="node_tech"
+          categoryName="NodeTech"
+          sources={[]}
+          styles={[{ styleId: "rough", categoryId: "node_tech", version: "1", designId: "rough", label: "Rough" }]}
+          strategies={[{ id: "fact", name: "Dato", description: "", goal: "", templateId: "daily_fact", factsNeeded: 1 }]}
+          capabilities={{ accounts: [], reviewRequired: true }}
+          isDemoData={false}
+          post={topicPost}
+          onClose={() => {}}
+          onPostCreated={() => {}}
+        />
+      </NextIntlClientProvider>,
+    );
+    expect((screen.getByLabelText("Tema investigado") as HTMLInputElement).value).toBe("Noticia de tecnología");
+    fireEvent.click(screen.getByRole("button", { name: "Guardar" }));
+    await waitFor(() => expect(save).toHaveBeenCalledOnce());
+  });
+
   it("conserva el texto editado y la revisión exportada si guardar el copy falla", async () => {
     const exported: ImagePost = { ...original, format: "9:16", revision: 8 };
     vi.mocked(setImagePostFormat).mockResolvedValue(exported);

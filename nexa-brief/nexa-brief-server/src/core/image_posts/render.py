@@ -9,7 +9,7 @@ from .plan import ImagePlan
 from .style import StyleSystem
 
 SERVER_ROOT = Path(__file__).resolve().parents[3]
-EXPORT_TOOLS = SERVER_ROOT / "src" / "templates" / "_tools" / "explainer-kit" / "tools"
+EXPORT_TOOLS = SERVER_ROOT / "src" / "templates" / "_tools" / "image-kit" / "tools"
 sys.path.insert(0, str(EXPORT_TOOLS))
 
 from image_export import (  # noqa: E402

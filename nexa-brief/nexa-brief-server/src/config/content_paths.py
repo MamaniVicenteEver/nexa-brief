@@ -46,6 +46,19 @@ def is_public_showcase_engine_key(parts: tuple[str, ...]) -> bool:
 
 def is_shared_template_key(parts: tuple[str, ...]) -> bool:
     """Repository code/examples are shared; legacy episodes have an owner."""
+    if len(parts) >= 3 and parts[:2] == ("_tools", "image-kit"):
+        # The image stage may load only its public runtime assets, never tools
+        # or other files next to the renderer.
+        return (
+            len(parts) == 4 and parts[2:] in {
+                ("showcase", "image-stage.html"), ("vendor", "rough.js"),
+                ("engine", "image-engine.js"), ("engine", "image-engine.css"),
+                ("engine", "image-skins.css"), ("engine", "image-stage-runtime.js"),
+            }
+            or len(parts) == 5 and parts[2] == "designs"
+            and parts[3].replace("-", "").replace("_", "").isalnum()
+            and parts[4] == "image-components.js"
+        )
     if len(parts) >= 3 and parts[:2] in {("_tools", "explainer-kit"), ("_tools", "player")}:
         return True
     if len(parts) >= 3 and parts[1] == "muestras":

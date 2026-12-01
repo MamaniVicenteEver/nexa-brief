@@ -22,6 +22,7 @@ import argparse, json, pathlib, re, subprocess, sys, time, unicodedata, wave
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import tts  # noqa: E402
 import edition_context  # noqa: E402
+from narration_design import load_design  # noqa: E402
 
 BASE = ("Narrador de documental, voz humana madura y cercana, español latinoamericano neutro "
         "(sin ceceo ni acento de España). No imitar a ninguna persona real. Dicción clara, respiración natural. "
@@ -158,11 +159,6 @@ def concat(parts: list[pathlib.Path], dest: pathlib.Path, gap=0.35):
         with wave.open(str(p)) as w: rate = w.getframerate(); frames += w.readframes(w.getnframes())
         if i < len(parts) - 1: frames += b"\x00\x00" * int(rate * gap)
     tts._save_pcm(frames, dest, rate)
-
-def load_design(d: str) -> dict:
-    p = pathlib.Path(d)
-    if not p.exists(): p = pathlib.Path(__file__).resolve().parents[1] / "designs" / d / "design.json"
-    return json.loads(p.read_text())
 
 VIDEO_DIR = None   # carpeta del video (assets/script.json → ../): ahí va el registro de uso
 

@@ -1,5 +1,7 @@
 # Ediciones nativas por mercado
 
+> Nota de ubicación: los árboles de este documento son históricos. Los contratos de Rough viven ahora en `src/designs/nodetech/prototype-rough/localization/`.
+
 > Visión editorial y propuesta histórica. Para el contrato ejecutable y la adopción
 > en otros diseños, consultar la
 > [guía operativa de ediciones multilingües](estandar-implementacion-ediciones-multilingues-2026-11.md).

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """voz.py · voz + transcripción + audio con cierre de un episodio noticiero. La voz es SIEMPRE la del perfil
-(`noticiero/voz.json`: Gemini 3.8 Flash TTS · Charon · tono «aceleración» · ≈180 palabras/min).
+(`src/designs/nodeatlas/atlas-news/profiles/voices.json`: Gemini 3.8 Flash TTS · Charon · tono «aceleración» · ≈180 palabras/min).
 
     python3 <_atlas>/noticiero/tools/voz.py <carpeta-del-episodio>              # ENSAYO: solo muestra los pedidos, no gasta cuota
     python3 <_atlas>/noticiero/tools/voz.py <carpeta-del-episodio> --ejecutar   # genera song.mp3 + song.qc.json
@@ -42,7 +42,7 @@ def main():
         sys.exit("falta assets/script.json")
     voz = ep / "work" / "voice.json"
     if not voz.is_file():
-        voz = NOTICIERO / "voz.json"          # perfil compartido (el scaffold lo copia a work/voice.json)
+        voz = NOTICIERO.parents[4] / "designs/nodeatlas/atlas-news/profiles/voices.json"          # perfil compartido (el scaffold lo copia a work/voice.json)
     py = PY if PY.is_file() else Path(sys.executable)
     song = ep / "assets" / "song"
     cmd = [py, KIT / "narrate.py", script, song, "--design", voz]

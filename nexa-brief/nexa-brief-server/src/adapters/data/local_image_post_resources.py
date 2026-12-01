@@ -27,6 +27,7 @@ class LocalImagePostResources:
         self.data_dir = Path(data_dir or settings.data_dir)
         self.templates_dir = Path(templates_dir or settings.templates_dir)
         self.skills_dir = Path(skills_dir or settings.skills_dir)
+        self._custom_skills_dir = skills_dir is not None and Path(skills_dir).resolve() != Path(settings.skills_dir).resolve()
         self.server_dir = Path(__file__).resolve().parents[3]
 
     def category_exists(self, category_id: str) -> bool:
@@ -123,25 +124,50 @@ class LocalImagePostResources:
             seen.add(key)
         return rows
 
-    def get_style(self, category_id: str, style_id: str | None = None) -> StyleSystem:
+    def _style_rows(self, category_id: str) -> list[tuple[dict[str, Any], Path]]:
         if not category_id or Path(category_id).name != category_id:
             raise ValueError(f"No hay estilo vigente para {category_id}")
-        path = (settings.image_styles_dir or self.skills_dir / "image_posts" / "styles") / f"{category_id}.json"
-        raw = json.loads(path.read_text(encoding="utf-8"))
-        style = self._style_with_fonts(raw, path.parent)
-        if style.category_id != category_id or style_id and style.style_id != style_id:
-            raise ValueError("El estilo no corresponde a la categoría solicitada")
-        return style
+        shared = self.skills_dir / "image_posts" / "styles"
+        directory = Path(settings.image_styles_dir) if settings.image_styles_dir else shared
+        path = directory / f"{category_id}.json"
+        result: list[tuple[dict[str, Any], Path]] = []
+        if path.is_file():
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            rows = raw.get("styles", [raw]) if isinstance(raw, dict) else raw
+            if not isinstance(rows, list):
+                raise ValueError("El catálogo de estilos no es una lista")
+            result.extend((row, path.parent) for row in rows)
+
+        if not self._custom_skills_dir:
+            from src.core.image_posts.designs import list_image_designs
+
+            for design in list_image_designs(self.server_dir / "src/designs", category_id):
+                if any(isinstance(row, dict) and row.get("style_id") == design.manifest["style_id"]
+                       for row, _ in result):
+                    continue
+                style_path = design.root / design.manifest["style_profile"]
+                raw = json.loads(style_path.read_text(encoding="utf-8"))
+                if not isinstance(raw, dict) or raw.get("style_id") != design.manifest["style_id"]:
+                    raise ValueError("El estilo del paquete no coincide con su manifiesto")
+                result.append((raw, shared))
+        return result
+
+    def get_style(self, category_id: str, style_id: str | None = None) -> StyleSystem:
+        for raw, font_dir in self._style_rows(category_id):
+            style = self._style_with_fonts(raw, font_dir)
+            if style.category_id != category_id:
+                raise ValueError("El estilo no corresponde a la categoría solicitada")
+            if style_id is None or style.style_id == style_id:
+                return style
+        raise ValueError(f"No hay estilo vigente para {category_id}")
 
     def list_styles(self, category_id: str) -> list[dict[str, Any]]:
         if not category_id or Path(category_id).name != category_id:
             return []
-        path = (settings.image_styles_dir or self.skills_dir / "image_posts" / "styles") / f"{category_id}.json"
-        if not path.is_file():
-            return []
-        raw = json.loads(path.read_text(encoding="utf-8"))
-        rows = raw.get("styles", [raw]) if isinstance(raw, dict) else raw
-        return [self._style_with_fonts(row, path.parent).to_dict() for row in rows]
+        styles = [self._style_with_fonts(row, font_dir) for row, font_dir in self._style_rows(category_id)]
+        if any(style.category_id != category_id for style in styles):
+            raise ValueError("El estilo no corresponde a la categoría solicitada")
+        return [style.to_dict() for style in styles]
 
     @staticmethod
     def _style_with_fonts(raw: dict[str, Any], style_dir: Path) -> StyleSystem:

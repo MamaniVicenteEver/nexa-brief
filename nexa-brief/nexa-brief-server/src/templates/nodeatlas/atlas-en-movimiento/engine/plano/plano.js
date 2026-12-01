@@ -5,6 +5,15 @@ import {createTerritories} from './territories.js';
 import {blurSettings,sampleTimes,createBlur} from './blur.js';
 import {applyComponentDefaults} from '../tactico/episode-data.js';
 
+async function readTileInventory(manifest) {
+  if (!manifest) return null;
+  const url = new URL(manifest, location.href);
+  const response = await fetch(url);
+  if (response.status === 404) return null;
+  if (!response.ok) throw Error(response.status + ': ' + url);
+  return response.json();
+}
+
 let resolveReady,rejectReady,context;
 const ready=new Promise((resolve,reject)=>{resolveReady=resolve;rejectReady=reject;});
 const timings=[];
@@ -81,7 +90,7 @@ Proto.run({
     const [shared,providers,collection,look,inventory]=await Promise.all([
       sharedModules(),readJSON(atlasURL('providers.json')),readJSON(atlasURL('data/geo/admin0.geojson')),
       readJSON(new URL(`${scene.planoLook||'tactico'}.json`,LOOKS)),
-      scene.tiles?.manifest?readJSON(new URL(scene.tiles.manifest,location.href)):null,
+      readTileInventory(scene.tiles?.manifest),
     ]);
     c.look={...look,...scene.planoLookOverrides};c.shared=shared;c.missing=[];
     const provider=providers.find(p=>p.id===(scene.tiles?.provider||'gibs-bluemarble'));

@@ -57,7 +57,8 @@ def validate_storyboard(storyboard: dict, format_id: str, design_id, *, localiza
         return []
     if not isinstance(design_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", design_id):
         raise ValueError("Invalid design id")
-    definitions = DEFINITIONS_DIR / design_id
+    from src.core.agent.registry import localization_dir
+    definitions = localization_dir(DEFINITIONS_DIR.parents[1], design_id)
     df = design_formats or DesignFormats.model_validate(read_json(definitions / "formats.json"))
     support = df.supports.get(format_id)
     if support is None:

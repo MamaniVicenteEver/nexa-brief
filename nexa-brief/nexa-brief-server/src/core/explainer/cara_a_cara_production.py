@@ -21,7 +21,8 @@ from src.config.settings import settings
 
 DESIGN = "cara-a-cara"
 PROFILE = "leo-comparaciones-v1"
-CHARACTERS = {"alma", "leo", "nara", "lia", "nora-vega"}
+_CHARACTER_PROFILE = json.loads((Path(__file__).resolve().parents[2] / "designs/nodeactualidad/cara-a-cara/profiles/characters.json").read_text(encoding="utf-8"))
+CHARACTERS = set(_CHARACTER_PROFILE["characters"])
 
 
 def _json(path, value):
@@ -67,9 +68,8 @@ def _script_review_pending(root):
 def identity(character_id):
     if character_id not in CHARACTERS:
         raise ValueError("Cara a Cara requiere un character_id registrado")
-    base = settings.templates_dir / "nodeactualidad/cara-a-cara/assets/avatar"
-    path = base / (f"identities/{character_id}.json" if character_id in {"leo", "lia"}
-                   else f"characters/{character_id}/identity.json")
+    base = settings.templates_dir / _CHARACTER_PROFILE["source"]
+    path = base / _CHARACTER_PROFILE["identities"][character_id]
     value = json.loads(path.read_text(encoding="utf-8"))
     if value.get("id") != character_id or not value.get("voz", {}).get("nombre"):
         raise ValueError("Identidad o voz del personaje incompleta")

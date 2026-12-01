@@ -14,7 +14,7 @@ import json
 import os
 import re
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 import structlog
 from fastapi import APIRouter, Body, Depends, Header, HTTPException, Query
@@ -147,6 +147,22 @@ async def list_catalog() -> dict:
         result.append({"id": category["id"], "nombre": category["nombre"], "disenos": designs})
     return {"categorias": result,
             "duraciones": {"prueba_corta_min": [2, 2], "normal_min": [5, 30]}}
+
+
+@router.get("/catalog-unified", name="catalog_unified")
+async def catalog_unified(content_type: Literal["all", "video", "image_post"] = "all") -> dict:
+    """Read existing catalogs and enrich video designs with declared language editions."""
+    result = {}
+    if content_type in {"all", "video"}:
+        from src.core.agente.unified_catalog import add_video_languages
+
+        templates = Path(__file__).resolve().parents[3] / "templates"
+        result["video"] = add_video_languages(await list_catalog(), templates)
+    if content_type in {"all", "image_post"}:
+        from src.presentation.api.routers.agent_image_catalog import image_catalog
+
+        result["image_post"] = image_catalog()
+    return result
 
 
 def _own(production_id: str) -> dict:
@@ -453,13 +469,135 @@ async def get_job_result(production_id: str) -> dict:
     if record.get("agente_stage") != "listo":
         raise _fail(409, "ERR_WRONG_STAGE")
     return {"job_id": production_id, "estado": "completed", "video_id": record["video_id"],
-            "titulo": record["topic"], "ubicacion": "Biblioteca", "grabado": False}
+            "titulo": record["topic"], "ubicacion": "Biblioteca", "grabado": False,
+            "_category_key": record["category_path"], "_design_key": record["design"]}
 
 
 @router.get("/jobs/{production_id}/avance", name="avance")
 async def get_job_progress(production_id: str) -> dict:
     record = _own(production_id)
     return {"job_id": production_id, "escenas": flow.adapter(record).progress(flow.root_of(get_producer(), record))}
+
+
+def _localization_record(production_id: str, locale: str):
+    from src.core.markets import get_market
+    try:
+        market = get_market(locale)
+    except ValueError:
+        raise _fail(422, "ERR_INVALID_INPUT") from None
+    if market.locale not in {"en-US", "pt-BR"}:
+        raise _fail(422, "ERR_INVALID_INPUT")
+    record = _own(production_id)
+    if record.get("agente_stage") != "listo":
+        raise _fail(409, "ERR_WRONG_STAGE")
+    return record, market.locale
+
+
+async def _localization_status(production_id: str, locale: str) -> dict:
+    from src.presentation.api.routers.explainer import get_edition_service
+    from src.core.explainer.editions.service import EditionError
+    record, locale = _localization_record(production_id, locale)
+    service = get_edition_service()
+    try:
+        await service.reconcile(video_id=record["video_id"])
+        preflight = await service.preflight(record["video_id"], locale)
+        entry = next((v for v in service.list(record["video_id"])["locales"] if v["locale"] == locale), None)
+        if entry is None:
+            raise _fail(404, "ERR_NOT_FOUND")
+        job = service.get_job(entry["job_id"]) if entry.get("job_id") else None
+        from src.adapters.agent.factory import get_agent
+        from src.core.ports.agent_port import AgentIsolationUnavailableError
+        try:
+            codex_ready = get_agent("codex").available()
+        except (AgentIsolationUnavailableError, OSError):
+            codex_ready = False
+        external_ready = not any(issue.get("level") == "error" and issue.get("field") != "agent"
+                                 for issue in preflight.get("issues", []))
+        external_next = {"wait": "v2_get_language_edition", "review": "review", "ready": "ready"}.get(
+            preflight.get("next_action"), "v2_get_language_context")
+        return {"external_editorial_ready": external_ready, "external_next_action": external_next,
+                "locale": locale, "status": entry["status"], "job_status": job.get("status") if job else None,
+                "stage": job.get("stage") if job else None, "percent": job.get("percent") if job else None,
+                "revision": entry.get("revision"), "resumable": bool(entry.get("resumable")),
+                "preflight_ready": bool(preflight.get("ready") and codex_ready), "next_action": preflight.get("next_action"),
+                "provider_status": (preflight.get("provider") or {}).get("status", "not_checked"),
+                "provider_quota_verified": bool((preflight.get("provider") or {}).get("quota_verified")),
+                "codex_ready": bool(codex_ready), "requires_review": entry["status"] == "needs_review"}
+    except EditionError as exc:
+        raise _fail(404 if exc.status == 404 else 422, "ERR_NOT_FOUND" if exc.status == 404 else "ERR_INVALID_INPUT") from None
+
+
+@router.get("/jobs/{production_id}/localizaciones/{locale}/contexto", name="contexto_idioma")
+async def localization_context(production_id: str, locale: str) -> dict:
+    from src.core.explainer.editions.external_editorial import editorial_context
+    from src.core.explainer.editions.service import EditionError
+    from src.presentation.api.routers.explainer import get_edition_service
+    record, locale = _localization_record(production_id, locale)
+    try:
+        video, _, _, edition = get_edition_service()._prepare(record["video_id"], locale)
+        context, _ = editorial_context(video.path, edition)
+        return context
+    except EditionError as exc:
+        raise _fail(404 if exc.status == 404 else 422,
+                    "ERR_NOT_FOUND" if exc.status == 404 else "ERR_INVALID_INPUT") from None
+    except (ValueError, OSError):
+        raise _fail(422, "ERR_INVALID_INPUT") from None
+
+
+class ExternalEditionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    source_revision: str = Field(min_length=1, max_length=100)
+    source_hash: str = Field(min_length=1, max_length=128)
+    output: dict
+
+
+@router.post("/jobs/{production_id}/localizaciones/{locale}/entrega", name="entregar_idioma")
+async def submit_localization_editorial(production_id: str, locale: str, body: ExternalEditionRequest) -> dict:
+    from src.core.explainer.editions.external_submission import submit_external
+    from src.core.explainer.editions.service import EditionError
+    from src.presentation.api.routers.explainer import get_edition_service
+    record, locale = _localization_record(production_id, locale)
+    if len(json.dumps(body.output, ensure_ascii=False)) > 1_000_000:
+        raise _fail(422, "ERR_INVALID_INPUT")
+    try:
+        return await submit_external(get_edition_service(), record["video_id"], locale,
+                                     body.source_revision, body.source_hash, body.output)
+    except EditionError as exc:
+        raise _fail(409 if exc.status == 409 else 422,
+                    "ERR_WRONG_STAGE" if exc.status == 409 else "ERR_INVALID_INPUT") from None
+
+
+@router.get("/jobs/{production_id}/localizaciones/{locale}", name="estado_idioma")
+async def localization_status(production_id: str, locale: str) -> dict:
+    return await _localization_status(production_id, locale)
+
+
+@router.post("/jobs/{production_id}/localizaciones/{locale}", status_code=202, name="preparar_idioma")
+async def prepare_localization(production_id: str, locale: str) -> dict:
+    from src.presentation.api.routers.explainer import get_edition_service
+    from src.core.explainer.editions.service import EditionError
+    record, locale = _localization_record(production_id, locale)
+    status = await _localization_status(production_id, locale)
+    if status["next_action"] in {"wait", "review", "ready"}:
+        return status
+    service = get_edition_service()
+    if not status["codex_ready"]:
+        raise _fail(409, "ERR_UNAVAILABLE")
+    try:
+        if status["next_action"] == "resume":
+            entry = next(v for v in service.list(record["video_id"])["locales"] if v["locale"] == locale)
+            await service.resume(entry["job_id"], require_codex=True)
+        else:
+            if not status["preflight_ready"]:
+                raise _fail(409, "ERR_UNAVAILABLE")
+            await service.submit(record["video_id"], locale, require_codex=True)
+        return await _localization_status(production_id, locale)
+    except EditionError as exc:
+        if exc.status == 409:
+            current = await _localization_status(production_id, locale)
+            if current["next_action"] in {"wait", "review", "ready"}:
+                return current
+        raise _fail(409 if exc.status == 409 else 422, "ERR_UNAVAILABLE" if exc.status == 409 else "ERR_INVALID_INPUT") from None
 
 
 # Preserve historical Python imports while keeping API paths and route names stable.

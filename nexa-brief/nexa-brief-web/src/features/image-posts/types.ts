@@ -163,6 +163,7 @@ export interface ImagePost {
 	postId: string;
 	categoryId: string;
 	sourceVideoId: string;
+	sourceKind?: "video" | "topic";
 	planId: string;
 	planHash: string;
 	format?: ImagePostFormat;

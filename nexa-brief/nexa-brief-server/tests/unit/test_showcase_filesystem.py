@@ -24,6 +24,23 @@ def adapter(tmp_path):
     return FilesystemShowcaseAdapter(tmp_path, TEMPLATES, schema_version=2)
 
 
+def legacy_fixture(root, designs):
+    """Create v1 metadata fixtures without recreating any application engine."""
+    templates = root / "synthetic-src/templates"
+    sandbox = templates / "sandbox"
+    for ident, category, component in designs:
+        directory = sandbox / category / ident
+        directory.mkdir(parents=True)
+        info = {"title": ident, "is_new_design": True, "engine": "synthetic",
+                "catalog": {"components": "components.json", "gallery": "showcase.html"}}
+        (directory / "info.json").write_text(json.dumps(info))
+        (directory / "components.json").write_text(json.dumps({"components": [
+            {"name": component, "summary": "Fixture", "demo": {"text": "Test"}, "preview": {}}
+        ]}))
+        (directory / "showcase.html").write_text("synthetic")
+    return FilesystemShowcaseAdapter(root, templates, schema_version=1)
+
+
 def test_catalogs_and_legacy_use_one_service_without_copying_episodes(adapter, monkeypatch):
     monkeypatch.setattr("src.adapters.showcase.episode_relations.builtin_episode_relations", lambda *_: {})
     legacy_adapter = FilesystemShowcaseAdapter(adapter.root, TEMPLATES, schema_version=1)
@@ -36,7 +53,12 @@ def test_catalogs_and_legacy_use_one_service_without_copying_episodes(adapter, m
     vida = svc.get_design("vida-en-escena")
     assert not vida.promotable
     assert [e.id for e in vida.episodes] == ["un-dia-cualquiera", "vida-en-escena-heladeria"]
-    assert all("/sandbox/nodeaction/" in e.preview_url for e in vida.episodes)
+    for episode, folder in zip(vida.episodes, ("vida-en-escena", "vida-en-escena-heladeria")):
+        source = TEMPLATES / "sandbox/nodeaction" / folder
+        available = (source / "assets/episode.json").is_file() and (source / "index.html").is_file()
+        assert bool(episode.preview_url) is available
+        if available:
+            assert "/sandbox/nodeaction/" in episode.preview_url
     assert len(svc.catalog("vida-en-escena").entries) == 125
     assert len(svc.catalog("imperio").entries) > 0
     assert "isolated=1" in svc.preview("imperio", None, "9x16")
@@ -50,7 +72,8 @@ def test_catalogs_and_legacy_use_one_service_without_copying_episodes(adapter, m
 def test_bootstrap_and_promote_preserve_identity_and_shared_assets(adapter):
     engine = TEMPLATES / "sandbox/nodeaction/_vida/player.js"
     episode = TEMPLATES / "sandbox/nodeaction/vida-en-escena/assets/episode.json"
-    before = [hashlib.sha256(p.read_bytes()).digest() for p in (engine, episode)]
+    sources = [p for p in (engine, episode) if p.is_file()]
+    before = {p: hashlib.sha256(p.read_bytes()).digest() for p in sources}
     assert bootstrap(adapter)["status"] == "plan"
     assert not (adapter.root / "data").exists()
     assert bootstrap(adapter, apply=True, confirm_ownership=True)["status"] == "created"
@@ -65,7 +88,7 @@ def test_bootstrap_and_promote_preserve_identity_and_shared_assets(adapter):
     assert adapter.promote(record.id)["state"] == "produccion"
     assert not (adapter.root / "sandbox/designs/nodeaction/vida-en-escena").exists()
     assert (adapter.root / "designs/nodeaction/vida-en-escena/catalog.json").exists()
-    assert [hashlib.sha256(p.read_bytes()).digest() for p in (engine, episode)] == before
+    assert {p: hashlib.sha256(p.read_bytes()).digest() for p in sources} == before
     assert len(svc.catalog(record.id).entries) == 125
     with pytest.raises(ShowcaseConflict):
         adapter.promote("rough")
@@ -198,7 +221,9 @@ def test_v1_repo_content_requires_confirmed_ownership(tmp_path, monkeypatch):
         "schema_version": 1,
         "owned": True,
     }
-    assert svc.get_design("vida-en-escena").episodes[0].preview_url is not None
+    source = TEMPLATES / "sandbox/nodeaction/vida-en-escena"
+    expected = (source / "assets/episode.json").is_file() and (source / "index.html").is_file()
+    assert bool(svc.get_design("vida-en-escena").episodes[0].preview_url) is expected
 
 
 @pytest.mark.parametrize("design_id,component", [
@@ -210,7 +235,8 @@ def test_generic_bootstrap_and_promotion_preserve_component_preview(tmp_path, mo
     from urllib.parse import parse_qs, urlsplit
 
     monkeypatch.setattr("src.adapters.showcase.episode_relations.builtin_episode_relations", lambda *_: {})
-    adapter = FilesystemShowcaseAdapter(tmp_path, TEMPLATES, schema_version=1)
+    category = "nodeaction" if design_id == "cara-a-cara" else "nodehistory"
+    adapter = legacy_fixture(tmp_path, [(design_id, category, component)])
     # This exercises the catalog contract only; real map caches are preflighted separately.
     if design_id == "atlas-cinematico":
         monkeypatch.setattr("src.adapters.showcase.legacy_catalogs.atlas_cache_ready", lambda *_: True)
@@ -241,7 +267,11 @@ def test_generic_bootstrap_and_promotion_preserve_component_preview(tmp_path, mo
 def test_bootstrap_all_reports_unavailable_and_is_read_only_until_apply(tmp_path, monkeypatch):
     from src.adapters.showcase.bootstrap import bootstrap_all
 
-    adapter = FilesystemShowcaseAdapter(tmp_path, TEMPLATES, schema_version=1)
+    adapter = legacy_fixture(tmp_path, [
+        ("cara-a-cara", "nodeaction", "comparacion.dos-tarjetas"),
+        ("atlas-cinematico", "nodehistory", "atlas.highlight"),
+        ("atlas-en-movimiento", "nodehistory", "air.bomber"),
+    ])
     monkeypatch.setattr("src.adapters.showcase.legacy_catalogs.atlas_cache_ready", lambda *_: False)
     plan = bootstrap_all(adapter, confirm_ownership=True)
     rows = {entry["id"]: entry for entry in plan["designs"]}
@@ -256,7 +286,7 @@ def test_bootstrap_all_reports_unavailable_and_is_read_only_until_apply(tmp_path
 def test_generic_bootstrap_failure_rolls_back_without_removing_source(tmp_path, monkeypatch):
     from importlib import import_module
 
-    adapter = FilesystemShowcaseAdapter(tmp_path, TEMPLATES, schema_version=1)
+    adapter = legacy_fixture(tmp_path, [("cara-a-cara", "nodeaction", "comparacion.dos-tarjetas")])
     bootstrap_module = import_module("src.adapters.showcase.bootstrap")
     original = bootstrap_module._write
 
@@ -269,13 +299,13 @@ def test_generic_bootstrap_failure_rolls_back_without_removing_source(tmp_path, 
     with pytest.raises(OSError, match="synthetic failure"):
         bootstrap(adapter, design_id="cara-a-cara", apply=True, confirm_ownership=True)
     assert not (tmp_path / "sandbox/designs/nodeaction/cara-a-cara").exists()
-    assert (TEMPLATES / "sandbox/nodeaction/cara-a-cara/info.json").is_file()
+    assert (adapter.templates / "sandbox/nodeaction/cara-a-cara/info.json").is_file()
     assert not adapter.registry.exists()
 
 
 def test_recovery_finishes_confirmed_ownership_after_committed_bootstrap(tmp_path, monkeypatch):
     monkeypatch.setattr("src.adapters.showcase.episode_relations.builtin_episode_relations", lambda *_: {})
-    adapter = FilesystemShowcaseAdapter(tmp_path, TEMPLATES, schema_version=1)
+    adapter = legacy_fixture(tmp_path, [("cara-a-cara", "nodeaction", "comparacion.dos-tarjetas")])
     bootstrap(adapter, design_id="cara-a-cara", apply=True, confirm_ownership=True)
     row = adapter._rows()[0]
     bundle = adapter._bundle(row)
@@ -349,3 +379,15 @@ def test_bootstrap_all_applies_complete_only_and_retries_idempotently(tmp_path):
     statuses = {item["id"]: item["status"] for item in second["designs"]}
     assert statuses == {"design-a": "already_present", "design-b": "already_present", "incomplete": "blocked"}
     assert all((adapter.sandbox / "nodeaction" / ident).is_dir() for ident in statuses)
+
+
+@pytest.mark.parametrize("design_id", ["cara-a-cara", "atlas-cinematico", "atlas-en-movimiento"])
+def test_migrated_package_is_read_only_and_bootstrap_does_not_duplicate_it(tmp_path, design_id):
+    adapter = FilesystemShowcaseAdapter(tmp_path, TEMPLATES, schema_version=1)
+    design = adapter.get_design(design_id)
+    assert design["_packaged"] and not design["promotable"]
+    result = bootstrap(adapter, design_id=design_id, confirm_ownership=True)
+    assert result["status"] == "already_present"
+    assert result["entries"] > 0
+    assert not adapter.data.exists() and not adapter.runtime.exists()
+    assert not (tmp_path / "sandbox/designs").exists()

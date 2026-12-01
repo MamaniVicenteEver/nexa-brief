@@ -60,7 +60,9 @@ def spec_for(video: pathlib.Path) -> dict | None:
     """Voz + textos del cierre de este video, o None si su canal/voz no tiene cierre grabado."""
     raw = _json(video / "assets" / "config.json")
     cfg = raw["configs"][0] if "configs" in raw else raw
-    design = _json(KIT / "designs" / cfg.get("design", "binary") / "design.json")
+    from narration_design import load_design
+
+    design = load_design(cfg.get("design", "binary"))
     voice = str(design.get("voice", {}).get("voice", "")).lower()
     channels = _json(OUTRO / "channels.json")
     design_channel = str(design.get("outro_channel") or "").lower()

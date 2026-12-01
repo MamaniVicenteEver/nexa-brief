@@ -14,7 +14,8 @@ _DEFINITIONS = Path(__file__).resolve().parents[3] / "templates/_tools/design-de
 
 def materialize(storyboard: dict, spec, *, manifest_path: Path | None = None, production: Path | None = None):
     if manifest_path is None:
-        manifest_path = _DEFINITIONS / spec.design_id / "localizable-defaults.json"
+        from src.core.agent.registry import localization_dir
+        manifest_path = localization_dir(_DEFINITIONS.parents[1], spec.design_id) / "localizable-defaults.json"
     if not manifest_path.is_file():
         raise ValueError(f"Falta auditar los textos predeterminados del diseño {spec.design_id}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))

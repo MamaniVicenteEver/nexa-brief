@@ -12,10 +12,21 @@ from .context import RequestContext
 from .gateway.backend_client import Backend
 from .security.rate_limit import RateLimiter
 from .store.jobs import Store
-from .tools import catalog, production, v2
+from .tools import catalog, production, v2, image_posts
 
 INSTRUCTIONS = (
-    "Use this MCP to request videos. It exposes two compatible workflows; keep each workflow's "
+    "Use this MCP to request videos and image posts. Call v2_get_catalog for the unified, permission-scoped catalog of designs, languages and styles. Call v2_list_content_types "
+    "to see the category and design tools for each medium. For an image post call "
+    "v2_list_image_categories, v2_list_image_designs and v2_create_image_post. "
+    "Use post_type=carousel for a five-slide carousel with licensed photographs when the design supports it. "
+    "Then get the current instructions with v2_get_image_post_instructions, perform research "
+    "and the other editorial work yourself, and submit each stage with v2_submit_image_post_stage. "
+    "After the last stage call v2_render_image_post, poll v2_get_image_post_status no more than "
+    "once every ten seconds per job and inspect "
+    "the image with v2_get_image_post_asset. For several separate stories, create one job per story. "
+    "If a tool returns ERR_RATE_LIMIT, wait 60 seconds before making another request. "
+    "Image posts remain for human review and are not automatically published. "
+    "The MCP exposes two video workflows; keep each workflow's "
     "tools and field names together. For the English v2 workflow, call `v2_list_categories`, "
     "`v2_list_designs`, and `v2_create_video`, then follow `v2_get_stage_instructions`, submit "
     "each requested stage with its `v2_submit_*` tool, check `v2_get_job_status` as needed, and "
@@ -27,6 +38,7 @@ INSTRUCTIONS = (
     "component index and retrieve each selected component contract first: use "
     "`v2_search_atlas_components` and `v2_get_atlas_component` in v2, or "
     "`buscar_componentes_atlas` and `consultar_componente_atlas` in the legacy workflow. "
+    "For a completed video, use `v2_get_language_edition` and `v2_create_language_edition` with its job ID and en-US or pt-BR. "
     "Videos remain ready for human review; this MCP does "
     "not record or publish them."
 )
@@ -37,7 +49,7 @@ def build(settings: Settings) -> FastMCP:
                          backend=Backend(settings), limiter=RateLimiter(settings.requests_per_minute))
     provider = NexaOAuthProvider(settings.data_dir / "oauth.db", ApiKeyVerifier(settings.api_keys_file),
                                  settings.public_url)
-    scopes = ["video:create", "video:read"]
+    scopes = ["video:create", "video:read", "image:create", "image:read"]
     mcp = FastMCP(
         "nexabrief-render",
         instructions=INSTRUCTIONS,
@@ -50,7 +62,8 @@ def build(settings: Settings) -> FastMCP:
             issuer_url=settings.public_url,
             resource_server_url=f"{settings.public_url}/mcp",
             validate_token_resource=True,
-            client_registration_options=ClientRegistrationOptions(enabled=True, valid_scopes=scopes, default_scopes=scopes),
+            client_registration_options=ClientRegistrationOptions(enabled=True, valid_scopes=scopes,
+                                                                  default_scopes=["video:create", "video:read"]),
             revocation_options=RevocationOptions(enabled=True),
         ),
         transport_security=TransportSecuritySettings(
@@ -66,4 +79,5 @@ def build(settings: Settings) -> FastMCP:
     catalog.register(mcp, ctx)
     production.register(mcp, ctx)
     v2.register(mcp, ctx)
+    image_posts.register(mcp, ctx)
     return mcp

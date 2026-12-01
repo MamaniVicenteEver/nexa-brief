@@ -17,7 +17,7 @@ DEFAULT_KEYS = BASE / "api_keys.json"
 DEFAULT_KEY_DIR = BASE / "keys"
 DEFAULT_AUDIT = BASE / "key_audit.jsonl"
 ALIAS_RE = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}\Z")
-ALLOWED_SCOPES = {"video:create", "video:read", "components:write"}
+ALLOWED_SCOPES = {"video:create", "video:read", "image:create", "image:read", "components:write"}
 
 
 def utc_now() -> str:
@@ -71,7 +71,7 @@ parser.add_argument("user", help="Internal per-account alias, e.g. chatgpt-accou
 parser.add_argument("--file", "--archivo", dest="file", default=str(DEFAULT_KEYS), help="JSON file containing API key hashes")
 parser.add_argument("--output", "--salida", dest="output", help="Secure path to write the secret once (mode 600)")
 parser.add_argument("--audit", "--auditoria", dest="audit", default=str(DEFAULT_AUDIT), help="JSONL audit events without secrets")
-parser.add_argument("--scopes", default="video:create,video:read")
+parser.add_argument("--scopes", default="video:create,video:read,image:create,image:read")
 args = parser.parse_args()
 
 user = validate_alias(args.user)

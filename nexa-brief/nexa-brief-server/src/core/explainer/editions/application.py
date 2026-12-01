@@ -61,7 +61,7 @@ def normalize_output(raw: dict, extracted) -> dict:
                 break
     youtube = ((raw.get("publish") or {}).get("youtube") or {})
     chapters = youtube.get("chapters")
-    wanted = source_chapters(extracted.script)
+    wanted = extracted.story.get("chapter_segment_ids") or source_chapters(extracted.script)
     if isinstance(chapters, list) and wanted and all(isinstance(c, dict) for c in chapters):
         by_id = {c.get("segment_id"): c for c in chapters}
         used, result = set(), []
@@ -117,7 +117,7 @@ def validate_output(extracted, output, edition) -> dict[str, list[str]]:
             fail(f"cues.{key}", "target_phrase must be an exact quote of its segment")
     seen, previous = set(), -1
     order = [s["id"] for s in extracted.script["segments"]]
-    expected_chapters = source_chapters(extracted.script)
+    expected_chapters = extracted.story.get("chapter_segment_ids") or source_chapters(extracted.script)
     if (edition.format.structure.chapters and expected_chapters
             and [c.segment_id for c in output.publish.youtube.chapters] != expected_chapters):
         fail("publish.youtube.chapters", "preserve source chapter segment IDs and order")

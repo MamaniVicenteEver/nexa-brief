@@ -235,6 +235,6 @@ test('check admite solo fit global o landmass y el catálogo documenta el valor 
   const entry=JSON.parse(fs.readFileSync(path.join(ATLAS,'components.json'),'utf8')).components.find(c=>c.name==='atlas.flagFill');
   assert.equal(entry.params.fit.default,'global');assert.match(entry.params.fit.doc,/landmass/);
   assert.equal(entry.demo.fit,undefined); // El ejemplo existente conserva el encuadre original.
-  const shared=JSON.parse(fs.readFileSync(new URL('../../../../_tools/design-definitions/atlas-cinematico/catalog.json',import.meta.url),'utf8'));
+  const shared=JSON.parse(fs.readFileSync(new URL('../../../../../designs/nodeatlas/atlas-cinematic/showcase/catalog.json',import.meta.url),'utf8'));
   assert.deepEqual(shared.entries.find(e=>e.id===entry.name).params.fit,entry.params.fit);
 }));

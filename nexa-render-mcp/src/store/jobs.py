@@ -44,6 +44,13 @@ class Store:
                 CREATE TABLE IF NOT EXISTS pending_creations(
                     owner TEXT NOT NULL, request_hash TEXT NOT NULL, request_key TEXT NOT NULL UNIQUE,
                     created_at REAL NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(owner, request_hash));
+                CREATE TABLE IF NOT EXISTS image_jobs(
+                    job_id TEXT PRIMARY KEY, internal_id TEXT NOT NULL, owner TEXT NOT NULL,
+                    created_at REAL NOT NULL, last_state TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS image_pending_creations(
+                    owner TEXT NOT NULL, request_hash TEXT NOT NULL, request_key TEXT NOT NULL UNIQUE,
+                    created_at REAL NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY(owner, request_hash));
                 """
             )
             # Existing pending rows have an uncertain history: never treat them
@@ -230,6 +237,15 @@ class Store:
             ).fetchone()
         return {"production_id": row[0], "last_state": row[1]} if row else None
 
+    def owned_jobs_page(self, owner: str, offset: int, limit: int) -> list[dict]:
+        """Page only the caller's opaque video jobs, newest first."""
+        with self._lock:
+            rows = self._db.execute(
+                "SELECT job_id, production_id FROM jobs WHERE owner=? ORDER BY created_at DESC, job_id DESC LIMIT ? OFFSET ?",
+                (owner, limit, offset),
+            ).fetchall()
+        return [{"job_id": row[0], "production_id": row[1]} for row in rows]
+
     def set_state(self, job_id: str, state: str) -> None:
         with self._lock:
             self._db.execute("UPDATE jobs SET last_state=? WHERE job_id=?", (state, job_id))
@@ -248,3 +264,91 @@ class Store:
                 f"SELECT job_id, production_id FROM jobs WHERE owner=? AND last_state NOT IN ({marks})",
                 (owner, *_TERMINAL),
             ).fetchall()
+
+    def image_job(self, job_id: str, owner: str) -> dict | None:
+        with self._lock:
+            row = self._db.execute(
+                "SELECT internal_id, last_state FROM image_jobs WHERE job_id=? AND owner=?",
+                (job_id, owner),
+            ).fetchone()
+        return {"internal_id": row[0], "last_state": row[1]} if row else None
+
+    def set_image_state(self, job_id: str, state: str) -> None:
+        with self._lock:
+            self._db.execute("UPDATE image_jobs SET last_state=? WHERE job_id=?", (state, job_id))
+            self._db.commit()
+
+    def active_image_jobs(self, owner: str) -> list[tuple[str, str]]:
+        with self._lock:
+            return self._db.execute(
+                "SELECT job_id, internal_id FROM image_jobs WHERE owner=? AND last_state IN "
+                "('needs_input', 'ready_to_render', 'draft', 'rendering')", (owner,),
+            ).fetchall()
+
+    def image_pending_creation(self, owner: str, request_hash: str) -> str | None:
+        with self._lock:
+            row = self._db.execute(
+                "SELECT request_key FROM image_pending_creations WHERE owner=? AND request_hash=?",
+                (owner, request_hash),
+            ).fetchone()
+        return row[0] if row else None
+
+    def images_created_since(self, owner: str, since: float) -> int:
+        with self._lock:
+            return self._db.execute(
+                "SELECT COUNT(*) FROM image_jobs WHERE owner=? AND created_at>=?", (owner, since),
+            ).fetchone()[0]
+
+    def begin_image_creation(self, owner: str, request_hash: str) -> tuple[str, int]:
+        with self._lock:
+            self._db.execute("BEGIN IMMEDIATE")
+            try:
+                row = self._db.execute(
+                    "SELECT request_key, attempts FROM image_pending_creations WHERE owner=? AND request_hash=?",
+                    (owner, request_hash),
+                ).fetchone()
+                if row is None:
+                    key, attempts = secrets.token_hex(24), 1
+                    self._db.execute("INSERT INTO image_pending_creations VALUES(?,?,?,?,?)",
+                                     (owner, request_hash, key, time.time(), attempts))
+                else:
+                    key, attempts = row[0], row[1] + 1
+                    self._db.execute("UPDATE image_pending_creations SET attempts=? WHERE owner=? AND request_hash=?",
+                                     (attempts, owner, request_hash))
+                self._db.commit()
+                return key, attempts
+            except BaseException:
+                self._db.rollback()
+                raise
+
+    def image_pending_count(self, owner: str, since: float = 0) -> int:
+        with self._lock:
+            return self._db.execute(
+                "SELECT COUNT(*) FROM image_pending_creations WHERE owner=? AND created_at>=?", (owner, since),
+            ).fetchone()[0]
+
+    def cancel_image_creation(self, owner: str, request_hash: str) -> None:
+        with self._lock:
+            self._db.execute("DELETE FROM image_pending_creations WHERE owner=? AND request_hash=?",
+                             (owner, request_hash))
+            self._db.commit()
+
+    def finish_image_creation(self, owner: str, request_hash: str, internal_id: str, state: str) -> str:
+        with self._lock:
+            self._db.execute("BEGIN IMMEDIATE")
+            try:
+                row = self._db.execute(
+                    "SELECT created_at FROM image_pending_creations WHERE owner=? AND request_hash=?",
+                    (owner, request_hash),
+                ).fetchone()
+                if row is None:
+                    raise ValueError("Pending image creation not found")
+                job_id = "ipost_" + secrets.token_hex(5)
+                self._db.execute("INSERT INTO image_jobs VALUES(?,?,?,?,?)", (job_id, internal_id, owner, row[0], state))
+                self._db.execute("DELETE FROM image_pending_creations WHERE owner=? AND request_hash=?",
+                                 (owner, request_hash))
+                self._db.commit()
+                return job_id
+            except BaseException:
+                self._db.rollback()
+                raise

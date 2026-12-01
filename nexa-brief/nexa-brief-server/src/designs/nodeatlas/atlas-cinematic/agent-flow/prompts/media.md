@@ -1,0 +1,1 @@
+Submit real images relevant to the scenes, with a public URL, what each shows, author, license and attribution. Use one photo per person or place when required by the visual plan. Do not generate flags; use the local Atlas fill for regions.

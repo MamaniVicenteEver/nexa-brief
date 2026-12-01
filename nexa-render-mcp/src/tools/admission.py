@@ -21,9 +21,13 @@ async def create_owned_job(ctx, owner: str, body: dict) -> tuple[str, dict]:
             if (ctx.settings.daily_video_limit and ctx.count_jobs_last_day(owner) +
                     ctx.store.pending_count(owner, time.time() - 86400) >= ctx.settings.daily_video_limit):
                 raise ApiError("ERR_QUOTA")
-            if (ctx.settings.concurrent_job_limit and await ctx.refresh_active_jobs(owner) +
-                    ctx.store.pending_count(owner) >= ctx.settings.concurrent_job_limit):
-                raise ApiError("ERR_QUOTA")
+            if ctx.settings.concurrent_job_limit:
+                active = await ctx.refresh_active_jobs(owner) + ctx.store.pending_count(owner)
+                if hasattr(ctx.store, "active_image_jobs"):
+                    from .image_posts import _refresh_images
+                    active += await _refresh_images(ctx, owner) + ctx.store.image_pending_count(owner)
+                if active >= ctx.settings.concurrent_job_limit:
+                    raise ApiError("ERR_QUOTA")
         request_key = ctx.store.begin_creation(owner, request_hash)
         attempt = ctx.store.mark_creation_attempt(owner, request_hash, request_key)
         try:

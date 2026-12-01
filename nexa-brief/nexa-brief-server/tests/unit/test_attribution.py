@@ -154,3 +154,12 @@ def test_original_package_errors_block_publication_not_recording(tmp_path, monke
     assert video.ready and not video.publish_ready
     monkeypatch.setattr('src.core.explainer.publishing.service.review', lambda _: SimpleNamespace(errors=[]))
     assert video.publish_ready
+
+
+def test_translated_via_keeps_author_license_and_urls():
+    from src.core.explainer.editions.attribution import represented
+    original = "Photo — Ada, vía Wikimedia Commons · CC BY 2.0 https://example.com/license · https://example.com/photo"
+    translated = "Photo — Ada, via Wikimedia Commons · CC BY 2.0 https://example.com/license · https://example.com/photo"
+    assert represented(original, translated, credit=True)
+    assert not represented(original, translated.replace("Ada", "Someone"), credit=True)
+    assert not represented(original, translated.replace("CC BY 2.0", "CC BY 4.0"), credit=True)

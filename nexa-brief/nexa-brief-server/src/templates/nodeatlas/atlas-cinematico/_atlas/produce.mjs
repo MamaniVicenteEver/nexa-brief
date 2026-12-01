@@ -6,6 +6,9 @@ import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {ATLAS,TEMPLATES,SERVER,readJSON,episodePath,catalog,checkEpisode,resolveScene} from './validate.mjs';
 
+const packagedVoice = path.join(SERVER, 'src/designs/nodeatlas/atlas-cinematic/profiles/voices.json');
+const voiceProfile = () => fs.existsSync(packagedVoice) ? packagedVoice : path.join(ATLAS, 'voice.json');
+
 const HELP=`Atlas Cinemático · ejecutar desde nexa-brief-server
   node src/templates/nodeatlas/atlas-cinematico/_atlas/produce.mjs catalog [búsqueda]
   ... example atlas.arrow                         JSON insertable + entradas
@@ -97,7 +100,7 @@ export function addComponent(root,name,input={},flags={}) {
 export function main(args=process.argv.slice(2)) {
   const {pos,flags}=parse(args),[cmd,id,name]=pos;
   if(!cmd||['help','--help','-h'].includes(cmd))return console.log(HELP);
-  if(cmd==='profile') {const vocal=readJSON(path.join(ATLAS,'voice.json'));return console.log(JSON.stringify({voice:vocal,narrative:readJSON(path.join(ATLAS,vocal.narrative_profile)),orchestration:readJSON(path.join(ATLAS,'orchestration.json'))},null,2));}
+  if(cmd==='profile') {const vocal=readJSON(voiceProfile());return console.log(JSON.stringify({voice:vocal,narrative:readJSON(path.join(ATLAS,vocal.narrative_profile)),orchestration:readJSON(path.join(ATLAS,'orchestration.json'))},null,2));}
   if(cmd==='catalog') {const data=catalog();const q=(id||'').toLowerCase();return console.log(JSON.stringify({version:data.version,components:data.components.filter(c=>!q||`${c.name} ${c.summary} ${c.group} ${c.family}`.toLowerCase().includes(q)).map(({name,target,summary})=>({name,target,summary}))},null,2));}
   if(cmd==='example') {const c=catalog().components.find(c=>c.name===id);if(!c)throw Error('Componente desconocido');return console.log(JSON.stringify(c,null,2));}
   if(cmd==='new')return console.log(newEpisode(id,flags));
@@ -109,7 +112,7 @@ export function main(args=process.argv.slice(2)) {
     const p=path.join(root,'assets/script.json');requireFile(p);const script=readJSON(p);
     if(!script.segments?.length||script.segments.some(s=>!s.id||!s.tone||!s.text)||/REEMPLAZAR|PENDIENTE|TODO/.test(JSON.stringify(script)))throw Error('Completar el guion investigado antes de generar voz');
     const out=path.join(root,'assets/song');if(!flags.force&&!flags.dry&&fs.existsSync(out+'.mp3'))throw Error('Ya existe song.mp3; --force permite reemplazarlo');
-    const extra=['--design',path.join(ATLAS,'voice.json'),'--voice',flags.voice||script.voice||readJSON(path.join(ATLAS,'voice.json')).voice.voice];
+    const extra=['--design',voiceProfile(),'--voice',flags.voice||script.voice||readJSON(voiceProfile()).voice.voice];
     for(const k of ['parts','model','only-part'])if(flags[k]!==undefined)extra.push('--'+k,String(flags[k]));
     if(flags.dry)extra.push('--dry');
     run('src/templates/_tools/explainer-kit/tools/narrate.py',[p,out,...extra]);

@@ -2577,5 +2577,63 @@
       }
     }
   },
-  "//inputs": "`inputs` declara qué pide cada plantilla (ver docs/investigaciones/estudio-creacion-interactiva-2026-09.md §3.1). media[].target: 'source' = entra por la imagen/video de fondo del job; 'media' = reemplaza, en orden y por tipo, las entradas de config.media (ver src/modules/template_inputs_applier.py). count = exacto; min/max = rango."
+  "//inputs": "`inputs` declara qué pide cada plantilla (ver docs/investigaciones/estudio-creacion-interactiva-2026-09.md §3.1). media[].target: 'source' = entra por la imagen/video de fondo del job; 'media' = reemplaza, en orden y por tipo, las entradas de config.media (ver src/modules/template_inputs_applier.py). count = exacto; min/max = rango.",
+  "agent_designs": {
+    "atlas": {
+      "title": "NODEPOLITICS",
+      "description": "Política y geopolítica contadas sobre un mapamundi 2.5D: países que se encienden en blanco, alfileres negros y una cámara que viaja país por país",
+      "category_id": "node_atlas",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodeatlas/atlas-neon/agent-flow/flow.json"
+    },
+    "atlas-cinematico": {
+      "title": "Atlas Cinemático",
+      "description": "Mapas cinematográficos y visualización geográfica.",
+      "category_id": "node_atlas",
+      "type": "atlas-v1",
+      "preview_url": "/api/v1/explainer/files/bundled/nodeatlas/atlas-cinematico/_atlas/showcase/index.html?only=atlas.highlight&bg=white&autoplay=1&loop=1&bare=1&aspect=9x16",
+      "flow": "designs/nodeatlas/atlas-cinematic/agent-flow/flow.json"
+    },
+    "atlas-en-movimiento": {
+      "title": "Atlas en Movimiento",
+      "description": "Mapas tácticos y animación de unidades.",
+      "category_id": "node_atlas",
+      "type": "atlas-motion-plan-v1",
+      "preview_url": "/api/v1/explainer/files/sandbox/nodehistory/atlas-en-movimiento/preview/tactico/demo.html?only=air.bomber&bg=dark&autoplay=1&loop=1&bare=1&aspect=9x16",
+      "flow": "designs/nodeatlas/atlas-in-motion/agent-flow/flow.json"
+    },
+    "cara-a-cara": {
+      "title": "Cara a Cara",
+      "description": "Comparaciones con personajes y escenas.",
+      "category_id": "node_actualidad",
+      "type": "cara-a-cara-plan-v1",
+      "preview_url": "/api/v1/explainer/files/bundled/nodeactualidad/cara-a-cara/showcase.html?only=comparacion.dos-tarjetas&bg=white&autoplay=1&loop=1&bare=1&aspect=9x16",
+      "flow": "designs/nodeactualidad/cara-a-cara/agent-flow/flow.json"
+    },
+    "mapas-satelitales": {
+      "title": "Mapas satelitales",
+      "description": "Mapas satelitales, rutas, flechas, banderas y medios para videos.",
+      "category_id": "node_atlas",
+      "type": "satellite-map-plan-v1",
+      "preview_url": "/api/v1/explainer/files/bundled/nodeatlas/mapas-satelitales/_mapas/showcase/index.html?only=map.layer.arrow",
+      "flow": "designs/nodeatlas/satellite-maps/agent-flow/flow.json"
+    },
+    "rough": {
+      "title": "PROTOTIPO",
+      "description": "Tecnología, innovación y creación, dibujadas a mano",
+      "category_id": "node_tech",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodetech/prototype-rough/agent-flow/flow.json"
+    },
+    "sandbox-a476d9552a6cf43f01c78eb8": {
+      "title": "Resumen geopolítico · Atlas noticiero",
+      "description": "Demo de diseño de un noticiero sobre globo y mapas animados. El guion, las cifras y los hechos heredados de una referencia no han sido verificados; requieren investigación antes de su uso como noticias.",
+      "category_id": "node_atlas",
+      "type": "atlas-news",
+      "preview_url": "/api/v1/explainer/files/bundled/nodeatlas/resumen-geopolitico-demo/index.html",
+      "flow": "designs/nodeatlas/atlas-news/agent-flow/flow.json"
+    }
+  }
 }

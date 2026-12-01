@@ -10,12 +10,15 @@ import json
 import os
 import re
 import tempfile
+import sys
 from pathlib import Path
 from urllib.parse import urlencode
 
 KIT = Path(__file__).resolve().parents[1]
 CATALOG = KIT / 'catalog.json'
-SHOWCASE = KIT.parent / 'design-definitions' / 'rough' / 'catalog.json'
+sys.path.append(str(KIT.parents[3]))
+from src.core.agent.registry import definition_file
+SHOWCASE = definition_file(KIT.parents[1], 'rough', catalog=True)
 
 # Spanish labels and categories are presentation metadata; keys are stable runtime IDs.
 _GROUPS = {

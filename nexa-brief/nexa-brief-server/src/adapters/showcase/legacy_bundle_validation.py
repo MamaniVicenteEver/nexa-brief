@@ -40,11 +40,17 @@ def assert_legacy_bundle_equivalent(root: Path, row: dict, shared_definitions_ro
     else:
         bundle = _safe(Path(root), "designs", category, ident)
     shared = _safe(Path(shared_definitions_root), ident)
-    if not bundle.is_dir() or not shared.is_dir():
+    design_file, catalog_file = _safe(shared, "design.json"), _safe(shared, "catalog.json")
+    if not design_file.is_file() and Path(shared_definitions_root).name == "design-definitions":
+        from src.core.agent.registry import definition_file
+        templates = Path(shared_definitions_root).parent.parent
+        design_file = definition_file(templates, ident)
+        catalog_file = definition_file(templates, ident, catalog=True)
+    if not bundle.is_dir() or not design_file.is_file() or not catalog_file.is_file():
         raise ShowcaseConflict(f"Diseño {ident}: falta bundle o definición compartida")
     try:
         manifest, catalog = _read(_safe(bundle, "design.json")), _read(_safe(bundle, "catalog.json"))
-        definition, canonical = _read(_safe(shared, "design.json")), _read(_safe(shared, "catalog.json"))
+        definition, canonical = _read(design_file), _read(catalog_file)
     except ShowcaseInvalid as exc:
         raise ShowcaseInvalid(f"Diseño {ident}: contrato ilegible") from exc
     if not all(isinstance(value, dict) for value in (manifest, catalog, definition, canonical)):
@@ -62,7 +68,13 @@ def assert_legacy_bundle_equivalent(root: Path, row: dict, shared_definitions_ro
         value = manifest.get(field)
         if not isinstance(value, str):
             raise ShowcaseInvalid(f"Diseño {ident}: {field} inválido")
-        if value != definition.get(field) and legacy_text_fingerprint(value) != fingerprints.get(field):
+        # Earlier Vida bundles stored this exact availability notice when an
+        # optional historical episode was absent. It is not a custom edit.
+        unavailable_notice = (
+            ident == "vida-en-escena" and field == "description"
+            and value == str(definition.get(field) or "") + " Episodios aún no disponibles en este perfil."
+        )
+        if value != definition.get(field) and not unavailable_notice and legacy_text_fingerprint(value) != fingerprints.get(field):
             raise ShowcaseConflict(f"Diseño {ident}: diferencia en {field}")
     allowed_manifest = {
         "schema_version",

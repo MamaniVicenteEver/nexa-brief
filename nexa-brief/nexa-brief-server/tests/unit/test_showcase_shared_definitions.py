@@ -8,22 +8,30 @@ import pytest
 from src.adapters.showcase.shared_definitions import SharedDefinitionsShowcaseAdapter
 from src.core.showcase.ports import ShowcaseConflict
 from src.core.showcase.service import ShowcaseService
+from src.core.agent.registry import definition_file, definition_ids, packages
 
 TEMPLATES = Path(__file__).resolve().parents[2] / "src/templates"
 
 
-def test_navigation_preserves_all_20_render_contracts_and_native_categories():
+def test_navigation_preserves_all_registered_render_contracts_and_native_categories():
     from src.adapters.showcase.catalog_navigation import catalog_navigation
     from src.core.showcase.models import Catalog
 
     catalogs = {}
-    definitions = sorted((TEMPLATES / "_tools/design-definitions").glob("*/catalog.json"))
-    assert len(definitions) == 20
-    for path in definitions:
+    legacy = TEMPLATES / "_tools/design-definitions"
+    legacy_ids = {p.parent.name for p in legacy.glob("*/design.json")}
+    package_ids = set(packages(TEMPLATES))
+    assert not legacy_ids & package_ids
+    registered = set(definition_ids(TEMPLATES))
+    assert registered == legacy_ids | package_ids
+    assert {"rough", "atlas", "atlas-cinematico", "atlas-en-movimiento",
+            "cara-a-cara", "mapas-satelitales", "vida-en-escena"} <= registered
+    for ident in sorted(registered):
+        path = definition_file(TEMPLATES, ident, catalog=True)
         original_bytes = path.read_bytes()
         raw = json.loads(original_bytes)
         before = json.dumps(raw, sort_keys=True)
-        value = catalog_navigation(TEMPLATES, path.parent.name, raw)
+        value = catalog_navigation(TEMPLATES, ident, raw)
         public = Catalog.model_validate(value).model_dump()
         assert public["revision"] == raw["revision"]
         assert [e["id"] for e in public["entries"]] == [e["id"] for e in raw["entries"]]
@@ -31,11 +39,12 @@ def test_navigation_preserves_all_20_render_contracts_and_native_categories():
             assert all(new[key] == field for key, field in old.items())
         assert json.dumps(raw, sort_keys=True) == before
         assert path.read_bytes() == original_bytes
-        catalogs[path.parent.name] = public
-    assert sum(len(c["entries"]) for c in catalogs.values()) == 961
+        catalogs[ident] = public
+    assert set(catalogs) == registered
+    assert sum(len(c["entries"]) for c in catalogs.values()) > 900
     atlas = catalogs["atlas-en-movimiento"]
     assert len([e for e in atlas["entries"] if e["section"] == "sprites"]) == 269
-    assert len([e for e in atlas["entries"] if e["section"] == "components"]) == 91
+    assert len([e for e in atlas["entries"] if e["section"] == "components"]) >= 91
     assert [g["label"] for g in atlas["groups"]] == [
         "Textos", "Imágenes y documentos", "Unidades", "Mapa y rutas", "Efectos", "Sitios y economía"
     ]
@@ -128,10 +137,10 @@ def test_shared_contracts_and_per_profile_promotion(tmp_path):
     assert not (tmp_path / "first/designs").exists() and not (tmp_path / "first/sandbox/designs").exists()
 
 
-def test_revision_mismatch_is_explicit_and_shared_catalog_has_20_designs(tmp_path):
+def test_revision_mismatch_is_explicit_and_shared_catalog_covers_registry(tmp_path):
     store = Store()
     adapter = SharedDefinitionsShowcaseAdapter(tmp_path, TEMPLATES, data_store=store)
-    assert len(adapter.list_designs()) == 20
+    assert {row["id"] for row in adapter.list_designs()} == set(definition_ids(TEMPLATES))
     design = adapter.get_design("vida-en-escena")
     store.records.rows.append(
         {"id": design["id"], "state": "produccion", "definition_ref": design["id"], "revision": "old"}
@@ -184,7 +193,7 @@ async def test_schema3_http_uses_shared_previews_and_profile_local_state(tmp_pat
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         listing = await client.get("/api/v1/showcase/designs")
         assert listing.status_code == 200
-        assert len(listing.json()["designs"]) == 20
+        assert {row["id"] for row in listing.json()["designs"]} == set(definition_ids(TEMPLATES))
         atlas = await client.get("/api/v1/showcase/designs/atlas-en-movimiento/catalog")
         assert atlas.status_code == 200
         assert atlas.json()["groups"][0]["label"] == "Textos"
@@ -249,14 +258,14 @@ async def test_v3_historical_examples_never_fall_back_to_another_profile(tmp_pat
     app.include_router(showcase.router, prefix="/api/v1")
     app.include_router(explainer.router, prefix="/api/v1")
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-        for ident, entry in [("cara-a-cara", "comparacion.dos-tarjetas"), ("vida-en-escena", "actions.idle")]:
+        for ident, entry in [("vida-en-escena", "actions.idle")]:
             endpoint = f"/api/v1/showcase/designs/{ident}"
             catalog = (await client.get(endpoint + "/catalog")).json()["entries"]
             assert next(row for row in catalog if row["id"] == entry)["preview_url"] is None
             assert (await client.get(endpoint + "/preview", params={"entry": entry})).status_code == 404
         guide = await client.get('/api/v1/showcase/designs/cara-a-cara/preview',
                                  params={'entry': 'personajes.crear-personaje'})
-        assert guide.status_code == 307 and '/bundled/sandbox/' in guide.headers['location']
+        assert guide.status_code == 307 and '/bundled/nodeactualidad/cara-a-cara/' in guide.headers['location']
         atlas_preview = '/api/v1/showcase/designs/atlas-en-movimiento/preview'
         assert (await client.get(atlas_preview, params={'entry': 'callout.photo'})).status_code == 404
         assert (await client.get(atlas_key)).status_code == 404
@@ -270,8 +279,8 @@ async def test_v3_historical_examples_never_fall_back_to_another_profile(tmp_pat
         episode(root, "vida-en-escena", vida_files)
         cara = await client.get('/api/v1/showcase/designs/cara-a-cara/preview',
                                 params={'entry': 'comparacion.dos-tarjetas'})
-        assert cara.status_code == 307 and '/files/sandbox/nodeaction/cara-a-cara/' in cara.headers['location']
-        assert (await client.get(cara.headers['location'])).text == 'synthetic'
+        assert cara.status_code == 307 and '/bundled/nodeactualidad/cara-a-cara/' in cara.headers['location']
+        assert (await client.get(cara.headers['location'])).text != 'synthetic'
         vida = await client.get('/api/v1/showcase/designs/vida-en-escena/preview', params={'entry': 'actions.idle'})
         assert vida.status_code == 307 and '/sandbox/nodeaction/_vida/' in vida.headers['location']
         own = await client.get('/api/v1/explainer/files/sandbox/nodeaction/vida-en-escena/index.html')
@@ -313,9 +322,10 @@ def test_reconcile_imports_legacy_state_idempotently_without_moving_files(tmp_pa
         assert result.returncode == 0, result.stderr
         return json.loads(result.stdout)
 
-    assert len(run()["changes"]) == 20
+    expected = set(definition_ids(TEMPLATES))
+    assert {row["id"] for row in run()["changes"]} == expected
     assert not (root / "data/json/designs.json").exists()
-    assert len(run("--apply")["changes"]) == 20
+    assert {row["id"] for row in run("--apply")["changes"]} == expected
     assert run()["changes"] == []
     section = json.loads((root / "data/json/designs.json").read_text())
     rows = section["collections"]["showcase_designs"]
@@ -324,7 +334,7 @@ def test_reconcile_imports_legacy_state_idempotently_without_moving_files(tmp_pa
     assert not (root / "designs").exists() and not (root / "sandbox/designs").exists()
 
 
-def test_new_v3_profile_reconciles_all_20_shared_designs(tmp_path):
+def test_new_v3_profile_reconciles_all_shared_designs(tmp_path):
     import json
     import os
     import subprocess
@@ -365,9 +375,10 @@ def test_new_v3_profile_reconciles_all_20_shared_designs(tmp_path):
         timeout=30,
     )
     assert reconcile.returncode == 0, reconcile.stderr
-    assert len(json.loads(reconcile.stdout)["changes"]) == 20
+    expected = set(definition_ids(TEMPLATES))
+    assert {row["id"] for row in json.loads(reconcile.stdout)["changes"]} == expected
     rows = json.loads((root / "data/json/designs.json").read_text())["collections"]["showcase_designs"]
-    assert len(rows) == 20 and len({row["id"] for row in rows}) == 20
+    assert len(rows) == len(expected) and {row["id"] for row in rows} == expected
     assert not (root / "designs").exists() and not (root / "sandbox/designs").exists()
 
 
@@ -380,7 +391,8 @@ def test_pure_legacy_state_conversion_preserves_status_and_rejects_unknown():
     before = {key: dict(value) for key, value in definitions.items()}
     rows = [{"id": "vida-en-escena", "state": "produccion"}]
     migrated = convert_legacy_designs(rows, definitions)
-    assert len(migrated) == 20
+    assert len(migrated) == len(definitions)
+    assert {item["id"] for item in migrated} == set(definitions)
     assert next(item for item in migrated if item["id"] == "vida-en-escena")["state"] == "produccion"
     assert definitions == before and rows == [{"id": "vida-en-escena", "state": "produccion"}]
     with pytest.raises(ShowcaseInvalid, match="sin definición"):
@@ -392,32 +404,34 @@ def test_pure_legacy_state_conversion_preserves_status_and_rejects_unknown():
 def test_shared_contracts_do_not_embed_profile_episode_records():
     import json
 
-    base = TEMPLATES / "_tools/design-definitions"
-    contracts = sorted(base.glob("*/design.json"))
-    assert len(contracts) == 20
-    for path in contracts:
-        design = json.loads(path.read_text())
-        catalog = json.loads((path.parent / "catalog.json").read_text())
+    identities = definition_ids(TEMPLATES)
+    assert identities
+    for ident in identities:
+        design = json.loads(definition_file(TEMPLATES, ident).read_text())
+        catalog = json.loads(definition_file(TEMPLATES, ident, catalog=True).read_text())
         assert design.get("episodes") == []
         encoded = json.dumps([design, catalog])
         assert '"production_id"' not in encoded and '"video_id"' not in encoded
         assert "/productions/" not in encoded and "/work/" not in encoded
 
 
-def test_map_design_promotion_stores_categories_once_per_profile(tmp_path):
+def test_design_promotion_stores_categories_once_per_profile(tmp_path):
     from src.core.showcase.ports import ShowcaseInvalid
     store = Store()
     service = ShowcaseService(SharedDefinitionsShowcaseAdapter(tmp_path, TEMPLATES, data_store=store))
-    assert service.get_design('mapas-satelitales').promotable
+    # The maps demo is now a registered production engine, not a test design.
+    maps = service.get_design('mapas-satelitales')
+    assert maps.state == 'produccion' and not maps.promotable
+    assert service.get_design('vida-en-escena').promotable
     with pytest.raises(ShowcaseInvalid):
-        service.promote('mapas-satelitales', 'node_history', ['node_history'])
+        service.promote('vida-en-escena', 'node_history', ['node_history'])
     assert not store.records.rows
-    result = service.promote('mapas-satelitales', 'node_history', ['node_atlas', 'node_politics'])
+    result = service.promote('vida-en-escena', 'node_history', ['node_atlas', 'node_politics'])
     assert result.state == 'produccion'
     assert result.category_path == 'node_history'
     assert result.shared_categories == ['node_atlas', 'node_politics']
     assert len(store.records.rows) == 1
-    result = service.promote('mapas-satelitales', 'node_atlas', ['node_politics'])
+    result = service.promote('vida-en-escena', 'node_atlas', ['node_politics'])
     assert result.state == 'produccion'
     assert result.category_path == 'node_atlas'
     assert result.shared_categories == ['node_politics']

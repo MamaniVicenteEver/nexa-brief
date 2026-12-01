@@ -1,6 +1,6 @@
 # Flujo MCP · Mapas Satelitales
 
-Esta plantilla produce escenas cartográficas para el motor existente. El adaptador traduce el plan del asistente a `scene.json`; no copia ni modifica el motor. La documentación de las cuatro entregas está en `mcp/investigacion.md`, `mcp/guion.md`, `mcp/medios.md` y `mcp/escenas.md`.
+Esta plantilla produce escenas cartográficas para el motor existente. El adaptador traduce el plan del asistente a `scene.json`; no copia ni modifica el motor. La documentación de las cuatro entregas está en `src/designs/nodeatlas/satellite-maps/agent-flow/prompts/`.
 
 ## Contrato y selección visual
 
@@ -35,4 +35,4 @@ Las reglas inglesas entregadas al MCP están en `src/core/agente/designs/english
 
 `tests/test_mapas_satelitales.py` comprueba el catálogo real, escenas en ambos estilos y formatos, filtrado de datos internos, límites, entrega de ventanas/satélite y el tránsito de audio a medios. La prueba de guion usa la narrativa predeterminada `narrative_cinematica_v1` y valida el resultado con `_validate_script` del productor real. Las pruebas no generan voz ni publican videos.
 
-El adaptador está registrado en la copia integrada de revisión, pero aún no está instalado ni habilitado en el servidor activo. Esta documentación no despliega la plantilla por sí sola.
+El adaptador se carga desde `src/designs/nodeatlas/satellite-maps/adapter/`. El módulo anterior permanece como alias de compatibilidad. El motor conserva su ubicación compartida.

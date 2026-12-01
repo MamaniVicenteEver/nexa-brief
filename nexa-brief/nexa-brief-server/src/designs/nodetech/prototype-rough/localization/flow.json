@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "editorial_mode": "external",
+  "locales": ["en-US", "pt-BR"],
+  "stages": [
+    {"id": "source", "description": "Retrieve the original research, script, scenes and publication context."},
+    {"id": "editorial", "description": "Submit the adapted dialogue, scene text, anchors and publication package."},
+    {"id": "voice", "description": "Generate the narration using the market profile."},
+    {"id": "transcription", "description": "Transcribe the new audio and align the adapted dialogue."},
+    {"id": "scenes", "description": "Apply localized text and synchronize the existing components."},
+    {"id": "review", "description": "Review the resulting language edition."}
+  ]
+}

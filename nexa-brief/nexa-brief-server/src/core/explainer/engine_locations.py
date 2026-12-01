@@ -6,6 +6,8 @@ Neither field grants access to a profile or to private engine files.
 """
 from __future__ import annotations
 
+from src.core.agent.registry import definition_file, definition_ids
+
 import json
 import hashlib
 import os
@@ -33,9 +35,10 @@ def safe_root(templates: Path, relative: str) -> Path:
 
 
 def contracts(templates: Path):
-    definitions_root = safe_root(templates, '_tools/design-definitions')
-    for file in sorted(definitions_root.glob('*/design.json')):
-        if file.is_symlink() or file.parent.is_symlink():
+    safe_root(templates, '_tools/design-definitions')
+    for ident in definition_ids(templates):
+        file = definition_file(templates, ident)
+        if not file.is_file():
             continue
         value = json.loads(file.read_text())
         if isinstance(value, dict):

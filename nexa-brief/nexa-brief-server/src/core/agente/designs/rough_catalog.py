@@ -23,7 +23,8 @@ _EXCLUDED = {'common.logo', 'common.capas'}
 def components(design: str = 'rough') -> dict[str, dict]:
     if design not in {'rough', 'atlas'}:
         raise ValueError('Unsupported storyboard design')
-    path = settings.templates_dir / '_tools/design-definitions' / design / 'catalog.json'
+    from src.core.agent.registry import definition_file
+    path = definition_file(settings.templates_dir, design, catalog=True)
     entries = json.loads(path.read_text(encoding='utf-8'))['entries']
     return {e['name']: e for e in entries
             if e.get('kind') == 'component' and e.get('id') == e.get('name') and e.get('name', '').startswith((design + '.', 'common.'))

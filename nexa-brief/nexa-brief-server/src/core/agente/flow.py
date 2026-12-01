@@ -57,6 +57,13 @@ def adapter(rec):
     return designs.for_design(rec["design"])
 
 
+def next_input(rec: dict, stage: str, legacy: str) -> str:
+    """Follow a packaged design's input sequence, with compatibility for the existing adapters."""
+    design = adapter(rec) if rec.get("design") else None
+    packaged_flow = getattr(design, "design_flow", None)
+    return packaged_flow().next_input(stage) if packaged_flow else legacy
+
+
 def title_guide(rec) -> dict:
     """Límite y tono de los títulos para el agente: la estrategia sale de active.json de publicación."""
     from src.core.explainer.publishing.strategies import title_strategy_for
@@ -203,7 +210,7 @@ async def _deliver_research_locked(producer, rec, markdown: str, sources: list[d
     (root / "research.md").write_text(markdown + "\n\n## Fuentes\n\n" + lines + "\n", encoding="utf-8")
     (root / "research.json").write_text(json.dumps({"sources": clean_sources}, ensure_ascii=False, indent=2) + "\n")
     (root / "PLAN.md").write_text("# Plan\n\n" + markdown + "\n\n## Fuentes\n\n" + lines + "\n", encoding="utf-8")
-    await producer._update(rec["production_id"], agente_stage="guion", agente_wait="input", agente_msg="")
+    await producer._update(rec["production_id"], agente_stage=next_input(rec, "investigacion", "guion"), agente_wait="input", agente_msg="")
     return {"etapa": "guion"}
 
 
@@ -220,7 +227,7 @@ async def deliver_script(producer, rec, segments, publication) -> dict:
 
 async def start_audio(producer, rec) -> dict:
     """El guion fue aceptado: la voz se genera con propiedad recuperable."""
-    await launch_audio(producer, rec["production_id"], agente_stage="medios", agente_wait="input",
+    await launch_audio(producer, rec["production_id"], agente_stage=next_input(rec, "guion", "medios"), agente_wait="input",
                        agente_audio="running", agente_msg="", phase="voz")
     return {"etapa": "medios", "voz": "en proceso"}
 
@@ -281,6 +288,22 @@ async def retry(producer, rec) -> dict:
             await launch_owned_post(producer, rec["production_id"], "publicacion", agente_post="running", agente_wait="running", state="incomplete",
                                     error=None, agente_msg="", phase="miniaturas")
             return {"etapa": "miniaturas", "estado": "processing"}
+        if (
+            rec.get("agente_stage") == "escenas"
+            and rec.get("agente_wait") == "failed"
+            and rec.get("agente_audio") == "ready"
+            and (rec.get("agente_msg") or "").endswith("; review the scenes")
+        ):
+            from src.core.explainer import runtime
+
+            production_id = rec["production_id"]
+            async with runtime.named_lock(f"agente-scene-{production_id}"):
+                current = producer.get(production_id)
+                if current.get("agente_post") != "failed" or current.get("agente_wait") != "failed":
+                    raise StageError([{"campo": "job", "problema": "the scene stage has already resumed"}], "ERR_WRONG_STAGE")
+                await producer._update(production_id, agente_post="done", agente_wait="input", state="incomplete",
+                                       error=None, agente_msg="", phase="escenas")
+            return {"etapa": "escenas", "estado": "needs_input", "siguiente": "entregar_escenas"}
         await launch_owned_post(producer, rec["production_id"], "revision", agente_post="running", agente_wait="running", state="incomplete",
                                 error=None, agente_msg="", phase="revision")
         return {"etapa": "revision", "estado": "processing"}

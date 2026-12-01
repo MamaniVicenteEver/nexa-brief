@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from importlib import import_module
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -10,6 +11,10 @@ from src.core.agente import flow
 from src.core.agente.designs import atlas_cinematico as adapter
 from src.core.agente.designs.docs import INTERNAL
 from src.core.explainer import native_production as native
+
+research = import_module(f"{adapter.__name__}.research")
+scenes = import_module(f"{adapter.__name__}.scenes")
+script_module = import_module(f"{adapter.__name__}.script")
 
 
 def _record(**patch):
@@ -135,7 +140,7 @@ def test_scene_brief_exposes_a_plan_without_private_paths():
 def test_server_compiles_plan_and_official_checker_accepts_native_scene(tmp_path):
     root = tmp_path / "episode"
     script, _lyrics, _research, _config = _fixture_episode(root)
-    canonical, facts = adapter._validated_research(root)
+    canonical, facts = research._validated_research(root)
     (root / "research.json").write_text(json.dumps(canonical), encoding="utf-8")
     assert facts[0]["value"] == 125.5 and facts[0]["unit"] == "millones USD"
     plan = {
@@ -150,7 +155,7 @@ def test_server_compiles_plan_and_official_checker_accepts_native_scene(tmp_path
         }],
         "datos": [{"id": "exportaciones-2025", "fact_id": "fact-01"}],
     }
-    scene = adapter._compile_plan(root, _record(), plan)
+    scene = scenes._compile_plan(root, _record(), plan)
     prepared = native.prepare_atlas_cinematic_scene(_record(), scene, _read_json(root / "assets/config.json"))
     (root / "assets/scene.json").write_text(json.dumps(prepared["scene"]), encoding="utf-8")
     (root / "assets/config.json").write_text(json.dumps(prepared["config"]), encoding="utf-8")
@@ -165,14 +170,14 @@ def test_server_compiles_plan_and_official_checker_accepts_native_scene(tmp_path
     bad_plan = json.loads(json.dumps(plan))
     bad_plan["datos"][0]["value"] = 1
     with pytest.raises(flow.StageError) as error:
-        adapter._compile_plan(root, _record(), bad_plan)
+        scenes._compile_plan(root, _record(), bad_plan)
     assert error.value.fields[0]["campo"] == "datos[0]"
     bad_animation = json.loads(json.dumps(plan))
     bad_animation["animaciones"] = [{"segmento": "s01", "pieza": 0, "entrada": "fade"}]
     with pytest.raises(flow.StageError) as error:
-        adapter._compile_plan(root, _record(), bad_animation)
+        scenes._compile_plan(root, _record(), bad_animation)
     assert error.value.fields[0]["campo"] == "animaciones[0].entrada"
-    checked = adapter._run_check(root, ready=True)
+    checked = scenes._run_check(root, ready=True)
     assert checked["ok"] is True
     assert checked["layers"] == 1
 
@@ -182,10 +187,10 @@ def test_anchor_occurrences_are_segment_local_and_resolve_to_numeric_times(tmp_p
     script, _lyrics = _fixture_repeated_anchor_episode(root)
     script_segments = script["segments"]
 
-    assert adapter._validate_voice_anchor(root, script_segments, 1, "@Texas", "local") == 2.0
-    assert adapter._validate_voice_anchor(root, script_segments, 1, "@Texas#2:end", "local-second") == 2.8
-    assert adapter._validate_voice_anchor(root, script_segments, None, "@Texas#2", "global-second") == 2.0
-    assert adapter._validate_voice_anchor(root, script_segments, None, "@Texas#3", "global-third") == 2.6
+    assert scenes._validate_voice_anchor(root, script_segments, 1, "@Texas", "local") == 2.0
+    assert scenes._validate_voice_anchor(root, script_segments, 1, "@Texas#2:end", "local-second") == 2.8
+    assert scenes._validate_voice_anchor(root, script_segments, None, "@Texas#2", "global-second") == 2.0
+    assert scenes._validate_voice_anchor(root, script_segments, None, "@Texas#3", "global-third") == 2.6
 
     plan = {
         "lugares": {"Austin": [-97.7431, 30.2672]}, "regiones": {},
@@ -199,9 +204,9 @@ def test_anchor_occurrences_are_segment_local_and_resolve_to_numeric_times(tmp_p
              "piezas": [{"componente": "atlas.title", "ancla": "@Texas", "hasta": "@Texas#2:end",
                          "parametros": {"text": "Repetición local"}}]},
         ],
-        "cambios_look": [{"ancla": "@Texas#2", "look": adapter._look_ids()[0]}],
+        "cambios_look": [{"ancla": "@Texas#2", "look": scenes._look_ids()[0]}],
     }
-    scene = adapter._compile_plan(root, _record(), plan)
+    scene = scenes._compile_plan(root, _record(), plan)
     assert scene["camera"][1]["t"] == 2.6
     assert scene["layers"][1]["t"] == 2.0
     assert scene["layers"][1]["out"] == 2.8
@@ -211,7 +216,7 @@ def test_anchor_occurrences_are_segment_local_and_resolve_to_numeric_times(tmp_p
 def test_numeric_visual_claims_require_matching_verified_data_but_qualitative_layers_work(tmp_path):
     root = tmp_path / "episode"
     _fixture_episode(root)
-    canonical, _facts = adapter._validated_research(root)
+    canonical, _facts = research._validated_research(root)
     (root / "research.json").write_text(json.dumps(canonical), encoding="utf-8")
     plan = {
         "lugares": {"Austin": [-97.7431, 30.2672]}, "regiones": {},
@@ -226,7 +231,7 @@ def test_numeric_visual_claims_require_matching_verified_data_but_qualitative_la
         }],
         "datos": [{"id": "exportaciones-2025", "fact_id": "fact-01"}],
     }
-    scene = adapter._compile_plan(root, _record(), plan)
+    scene = scenes._compile_plan(root, _record(), plan)
     assert scene["layers"][0]["value"] == 125.5
     assert scene["layers"][0]["dataRef"] == "exportaciones-2025"
     assert scene["data"]["exportaciones-2025"]["source"] == "source-01"
@@ -234,26 +239,26 @@ def test_numeric_visual_claims_require_matching_verified_data_but_qualitative_la
     missing_ref = json.loads(json.dumps(plan))
     missing_ref["segmentos"][0]["piezas"][0]["parametros"].pop("dataRef")
     with pytest.raises(flow.StageError) as error:
-        adapter._compile_plan(root, _record(), missing_ref)
+        scenes._compile_plan(root, _record(), missing_ref)
     assert error.value.fields[0]["campo"].endswith(".dataRef")
 
     mismatched_value = json.loads(json.dumps(plan))
     mismatched_value["segmentos"][0]["piezas"][0]["parametros"]["value"] = 1
     with pytest.raises(flow.StageError) as error:
-        adapter._compile_plan(root, _record(), mismatched_value)
+        scenes._compile_plan(root, _record(), mismatched_value)
     assert error.value.fields[0]["campo"].endswith(".value")
 
     mismatched_unit = json.loads(json.dumps(plan))
     mismatched_unit["segmentos"][0]["piezas"][0]["parametros"]["unit"] = "%"
     with pytest.raises(flow.StageError) as error:
-        adapter._compile_plan(root, _record(), mismatched_unit)
+        scenes._compile_plan(root, _record(), mismatched_unit)
     assert error.value.fields[0]["campo"].endswith(".unit")
 
     qualitative = json.loads(json.dumps(plan))
     qualitative["segmentos"][0]["piezas"] = [{"componente": "atlas.highlight", "ancla": "@Texas",
                                                "parametros": {"region": "US-TX", "style": "olive"}}]
     qualitative.pop("datos")
-    qualitative_scene = adapter._compile_plan(root, _record(), qualitative)
+    qualitative_scene = scenes._compile_plan(root, _record(), qualitative)
     assert qualitative_scene["layers"][0]["type"] == "highlight"
 
 
@@ -276,7 +281,7 @@ def test_research_requires_source_linked_fact_rows(tmp_path):
     (evidence_root / "research.json").write_text(json.dumps({"sources": sources}), encoding="utf-8")
     markdown = "# Evidencia\n\n" + rows[0].replace("| 10.5 |", "| — |") + "\n" + "\n".join(rows[1:])
     (evidence_root / "research.md").write_text(markdown, encoding="utf-8")
-    canonical, facts = adapter._validated_research(evidence_root)
+    canonical, facts = research._validated_research(evidence_root)
     assert canonical["facts"][0] == {
         "id": "fact-01", "claim": "Hecho verificable 1", "value": None, "unit": "USD", "year": "2025",
         "scope": "comercio de bienes", "sourceIds": ["source-02"],
@@ -320,7 +325,7 @@ async def test_audio_uses_selected_voice_and_keeps_it_in_the_record(tmp_path, mo
     monkeypatch.setattr("src.core.explainer.producer._script_hash", lambda _root: "audio-v1:test")
     monkeypatch.setattr("src.core.explainer.producer._write_phase", lambda *_args: None)
     monkeypatch.setattr("src.core.explainer.producer.host_timeout_seconds", lambda _minutes: 10)
-    monkeypatch.setattr(adapter, "_kit_dir", lambda: tmp_path / "kit")
+    monkeypatch.setattr(script_module, "_kit_dir", lambda: tmp_path / "kit")
     await adapter.audio(producer, "p1")
     voice_call = calls[0]
     assert voice_call[voice_call.index("--voice") + 1] == "Sulafat"
@@ -334,4 +339,4 @@ async def test_audio_uses_selected_voice_and_keeps_it_in_the_record(tmp_path, mo
 def test_unknown_component_types_fail_closed():
     component = {'params': {'mystery': {'type': 'unsupported_future_type'}}}
     with pytest.raises(flow.StageError):
-        adapter._validate_component_parameters(component, {'mystery': {'unexpected': 'value'}}, 'piezas[0]')
+        scenes._validate_component_parameters(component, {'mystery': {'unexpected': 'value'}}, 'piezas[0]')

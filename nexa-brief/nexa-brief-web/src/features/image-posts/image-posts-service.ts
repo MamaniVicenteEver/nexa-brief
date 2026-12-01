@@ -339,6 +339,7 @@ function mapImagePost(value: unknown): ImagePost {
 			get(raw, "source_video_id", "sourceVideoId") ??
 				get(editorial, "source_video_id"),
 		),
+		sourceKind: get(editorial, "source_kind", "sourceKind") === "topic" ? "topic" : "video",
 		sourceTitle:
 			nullableText(
 				get(raw, "source_title", "sourceTitle") ?? get(editorial, "topic"),

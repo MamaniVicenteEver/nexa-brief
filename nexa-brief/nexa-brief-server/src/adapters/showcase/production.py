@@ -173,6 +173,14 @@ def refresh_thumbnail_signatures(video, verified=None):
                 stamp.write_text(signature, encoding='utf-8')
 
 
+def _definition_directory(templates, ident):
+    from src.core.agent.registry import definition_file
+    legacy = _safe(templates, "_tools", "design-definitions", ident)
+    if (legacy / ".production-transaction.json").is_file():
+        return legacy
+    return definition_file(templates, ident).parent
+
+
 class FilesystemDesignProduction:
     def __init__(self, showcase=None, capture=None):
         if showcase is None:
@@ -191,7 +199,9 @@ class FilesystemDesignProduction:
         ident = design_id(folder, project)
         from src.config.content_paths import production_root
         from src.core.content_registry import get_video
-        registered = get_video(project)
+        # The content registry exists only in profile layouts v2 and newer.
+        # A missing v1 sandbox project must continue to the shared definitions.
+        registered = get_video(project) if self.layout.schema_version >= 2 else None
         key = ((registered or {}).get('details') or {}).get('folder_key', '')
         parts = key.split('/')
         if len(parts) == 3 and parts[0] == 'productions' and parts[2] == project:
@@ -474,7 +484,7 @@ class FilesystemDesignProduction:
             target = _safe(settings.templates_dir, new_folder, project)
             shared = self._shared_contract(folder, project, info)
             ident = shared[0] if shared else design_id(folder, project)
-            definition = _safe(settings.templates_dir, "_tools", "design-definitions", ident)
+            definition = _definition_directory(settings.templates_dir, ident)
             if target.exists() or (definition.exists() and not shared):
                 raise ProductionConflict("El destino ya existe; no se sobrescribe")
             if shared and (shared[1].get('production_template') or (definition / '.production-transaction.json').exists()):
@@ -813,7 +823,7 @@ class FilesystemDesignProduction:
                     os.rename(target, source)
                     journal['record']['fingerprint'] = fingerprint(source)
                     _write(self._record_path(source), journal['record'])
-                definition = _safe(settings.templates_dir, '_tools', 'design-definitions', ident)
+                definition = _definition_directory(settings.templates_dir, ident)
                 ownership = definition / '.production-transaction.json'
                 if ownership.is_file() and json.loads(ownership.read_text()).get('id') == journal['transaction']:
                     old_definition = journal.get('old_definition')

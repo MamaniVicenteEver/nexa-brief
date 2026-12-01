@@ -112,7 +112,8 @@ def _datos(root: Path, entrega: dict) -> dict:
 
 
 def test_showcase_documents_the_three_miniature_components():
-    path = settings.templates_dir / "_tools" / "design-definitions" / DESIGN / "catalog.json"
+    from src.core.agent.registry import definition_file
+    path = definition_file(settings.templates_dir, DESIGN, catalog=True)
     entries = {e["name"]: e for e in json.loads(path.read_text())["entries"]}
     for option, name in publicacion.COMPONENTES.items():
         assert name in entries, name

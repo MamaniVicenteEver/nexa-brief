@@ -31,7 +31,7 @@ El contrato de estilo, los colores, las fuentes, las piezas disponibles y su rev
 
 ## Mantenimiento y extensiones
 
-Las instrucciones inglesas que consume el MCP se mantienen en `src/core/agente/designs/english_guidance.py`; la fuente editorial continúa siendo la documentación española del diseño. Cada traducción registra la huella SHA-256 del texto filtrado de origen. Si cambia el origen, el MCP muestra un aviso y el texto vigente en español en lugar de servir una traducción desactualizada. Al modificar `AGENTE-MCP.md` o `GUION-MCP.md`, actualizar la traducción y la huella de las etapas afectadas y ejecutar `test_agente_atlas_en_movimiento.py`, incluida la prueba de detección de cambios.
+Los textos en inglés y las huellas de los documentos originales viven en `src/designs/nodeatlas/atlas-in-motion/agent-flow/prompts/`. El traductor compartido sigue verificando la huella antes de servir el texto. Cada traducción registra la huella SHA-256 del texto filtrado de origen. Si cambia el origen, el MCP muestra un aviso y el texto vigente en español en lugar de servir una traducción desactualizada. Al modificar `AGENTE-MCP.md` o `GUION-MCP.md`, actualizar la traducción y la huella de las etapas afectadas y ejecutar `test_agente_atlas_en_movimiento.py`, incluida la prueba de detección de cambios.
 
 Al agregar un estilo, actualizar Showcase y confirmar que ambos formatos exponen la misma revisión. Revisar la lista curada de piezas, sus parámetros seguros, sus ejemplos genéricos y la cobertura de los grupos editoriales. No copiar el catálogo ni los tokens dentro del adaptador.
 

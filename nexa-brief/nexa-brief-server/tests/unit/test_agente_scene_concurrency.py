@@ -36,3 +36,27 @@ async def test_script_submissions_cannot_replace_script_after_audio_started(monk
                                   flow.deliver_script(producer, dict(record), ['second'], {}), return_exceptions=True)
     assert sum(isinstance(item, flow.StageError) for item in result) == 1
     assert handler.await_count == 1
+
+
+
+@pytest.mark.asyncio
+async def test_invalid_review_reopens_scene_input_without_rerunning_voice():
+    record = {
+        "production_id": "scene-review-recovery",
+        "agente_stage": "escenas",
+        "agente_audio": "ready",
+        "agente_wait": "failed",
+        "agente_post": "failed",
+        "agente_post_kind": "revision",
+        "agente_msg": "the player showed an empty frame in 16x9; review the scenes",
+    }
+
+    async def update(_, **fields):
+        record.update(fields)
+
+    producer = SimpleNamespace(get=lambda _: dict(record), _update=update)
+    response = await flow.retry(producer, dict(record))
+
+    assert response == {"etapa": "escenas", "estado": "needs_input", "siguiente": "entregar_escenas"}
+    assert record["agente_wait"] == "input"
+    assert record["agente_audio"] == "ready"

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from src.core.agent.registry import definition_file
+
 import hashlib
 import json
 from copy import deepcopy
@@ -163,9 +165,7 @@ class PublicStyleDefinitions:
 
     def get_design(self, ident):
         _id(ident)
-        path = _safe(
-            self.templates, "_tools", "design-definitions", ident, "design.json"
-        )
+        path = definition_file(self.templates, ident)
         return _read(path) if path.is_file() else None
 
     def list_designs(self):
@@ -173,9 +173,7 @@ class PublicStyleDefinitions:
 
     def get_catalog(self, ident):
         _id(ident)
-        path = _safe(
-            self.templates, "_tools", "design-definitions", ident, "catalog.json"
-        )
+        path = definition_file(self.templates, ident, catalog=True)
         catalog = _read(path) if path.is_file() else None
         if catalog is not None and ident == 'atlas-en-movimiento':
             from src.adapters.showcase.atlas_catalog import atlas_engine_catalog

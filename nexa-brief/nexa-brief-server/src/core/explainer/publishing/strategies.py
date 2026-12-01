@@ -10,6 +10,8 @@ reiniciar el servidor (que corre con --reload y cortaría producciones en curso)
 
 from __future__ import annotations
 
+from src.core.agent.registry import definition_file
+
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -288,21 +290,28 @@ def resolved_from_snapshot(data: dict) -> ResolvedStrategies:
     return ResolvedStrategies(active, data['origins'], data['fingerprint'])
 
 
-def resolve_for_video(video) -> ResolvedStrategies:
-    """Design overrides > target category > defaults, shared by all callers."""
+def resolve_for_video(video, *, overrides: dict[str, str] | None = None) -> ResolvedStrategies:
+    """Resolve publication policy for an existing video or an in-progress episode."""
+    return resolve_editorial_rules(video.category_path, video.design, overrides=overrides)
+
+
+def resolve_editorial_rules(category_path: str, design_id: str, *,
+                            overrides: dict[str, str] | None = None) -> ResolvedStrategies:
+    """Design and flow overrides > target category > defaults."""
     import hashlib
     from src.core.categories import get_category, strategy_for
-    category_id = video.category_path.split('/', 1)[0]
+    category_id = category_path.split('/', 1)[0]
     active = _read_cached(explainer_skills_dir() / 'active.json', _parse_active)
     design = {}
-    definition = settings.templates_dir / '_tools/design-definitions' / video.design / 'design.json'
-    kit = settings.templates_dir / '_tools/explainer-kit/designs' / video.design / 'design.json'
+    definition = definition_file(settings.templates_dir, design_id)
+    kit = settings.templates_dir / '_tools/explainer-kit/designs' / design_id / 'design.json'
     file = definition if definition.is_file() else kit
     if file.is_file():
         design = json.loads(file.read_text())
-    overrides = design.get('editorial_strategies', {})
-    if not isinstance(overrides, dict) or set(overrides) - set(PIECES):
+    declared = design.get('editorial_strategies', {})
+    if not isinstance(declared, dict) or (set(declared) | set(overrides or {})) - set(PIECES):
         raise StrategyError('Estrategias editoriales del diseño inválidas')
+    overrides = {**declared, **(overrides or {})}
     chosen, origins = {}, {}
     for piece in PIECES:
         for origin, entries in (('design', overrides), ('category', active.get(category_id, {})),
@@ -316,7 +325,7 @@ def resolve_for_video(video) -> ResolvedStrategies:
     if profile_path.is_file():
         category = load_category(category_id)
     else:
-        node, editorial = get_category(video.category_path), strategy_for(video.category_path)
+        node, editorial = get_category(category_path), strategy_for(category_path)
         category = CategoryProfile(id=category_id, channel=node.display_name if node else category_id,
             emotion=editorial.tone, anchors=[], preferred_title_strategies=[], avoid=[], required_hashtags={})
     rules = ActiveStrategies(category=category, **{p: load_strategy(p, chosen[p]) for p in PIECES})
@@ -324,6 +333,29 @@ def resolve_for_video(video) -> ResolvedStrategies:
     data['category'] = category.model_dump(mode='json')
     digest = hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     return ResolvedStrategies(rules, origins, digest)
+
+
+def resolve_publication_rules(root: Path, category_path: str, design_id: str, *,
+                              overrides: dict[str, str] | None = None, freeze: bool = False) -> ActiveStrategies:
+    """Read the saved editorial rules, or atomically freeze the first resolved set."""
+    import os
+    from tempfile import NamedTemporaryFile
+
+    path = root / 'work/editorial/effective-strategies.json'
+    if path.is_file():
+        return resolved_from_snapshot(json.loads(path.read_text(encoding='utf-8'))).rules
+    resolved = resolve_editorial_rules(category_path, design_id, overrides=overrides)
+    if not freeze:
+        return resolved.rules
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent) as buffer:
+        json.dump(resolved.snapshot(), buffer, ensure_ascii=False)
+        buffer.flush()
+        try:
+            os.link(buffer.name, path)
+        except FileExistsError:
+            return resolved_from_snapshot(json.loads(path.read_text(encoding='utf-8'))).rules
+    return resolved.rules
 
 
 def strategies_for_review(video):

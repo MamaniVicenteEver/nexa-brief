@@ -230,6 +230,7 @@ export function ImagePostEditor({
   const [notice, setNotice] = useState("");
 
   const currentPost = localPost ?? post;
+  const isTopicSource = currentPost?.sourceKind === "topic";
   const selectedStrategyId = currentPost?.strategyId ?? strategyId;
   const selectedStrategy = strategies.find((strategy) => strategy.id === selectedStrategyId);
   const targets = useMemo(() => mapTargets(capabilities.accounts), [capabilities.accounts]);
@@ -310,8 +311,8 @@ export function ImagePostEditor({
   }, [styleId, styles]);
 
   useEffect(() => {
-    if (!sourceVideoId && sources[0]) setSourceVideoId(sources[0].videoId);
-  }, [sourceVideoId, sources]);
+    if (!isTopicSource && !sourceVideoId && sources[0]) setSourceVideoId(sources[0].videoId);
+  }, [isTopicSource, sourceVideoId, sources]);
 
   useEffect(() => {
     if (Object.keys(selectedTargets).length === 0 && publishableTargets.length > 0) {
@@ -382,7 +383,7 @@ export function ImagePostEditor({
   }
 
   function validateEditor(): string | null {
-    if (!sourceVideoId) return t("editor.validation.source");
+    if (!sourceVideoId && !isTopicSource) return t("editor.validation.source");
     if (!selectedStrategyId) return t("editor.validation.strategy");
     if (!styleId) return t("editor.validation.style");
     if (!title.trim()) return t("editor.validation.title");
@@ -643,7 +644,14 @@ export function ImagePostEditor({
 
         <section className="grid gap-4 rounded-2xl border border-nb-line bg-white p-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1.5 text-xs font-semibold text-nb-ink-soft">
-            {t("editor.source")}
+            {t(isTopicSource ? "editor.topicSource" : "editor.source")}
+            {isTopicSource ? (
+              <input
+                value={currentPost?.sourceTitle ?? ""}
+                readOnly
+                className="nb-input min-h-10 rounded-xl border border-nb-line bg-white px-3 text-sm text-nb-ink"
+              />
+            ) : (
             <select
               value={sourceVideoId}
               onChange={(event) => {
@@ -659,6 +667,7 @@ export function ImagePostEditor({
                 </option>
               ))}
             </select>
+            )}
           </label>
           <label className="flex flex-col gap-1.5 text-xs font-semibold text-nb-ink-soft">
             {t("editor.template")}
@@ -779,7 +788,7 @@ export function ImagePostEditor({
               ))}
             </select>
           </label>
-          {!sources.length && !isDemoData && (
+          {!sources.length && !isDemoData && !isTopicSource && (
             <p className="sm:col-span-2 rounded-xl bg-[#fff8e5] p-3 text-xs leading-relaxed text-[#66501c]">
               {t("editor.sourceUnavailable")}
             </p>
@@ -1320,7 +1329,7 @@ export function ImagePostEditor({
         <div className="flex flex-wrap items-center gap-2 border-t border-nb-line pt-4">
           <button
             type="button"
-            disabled={busy || !sources.length || !styles.length}
+            disabled={busy || (!sources.length && !isTopicSource) || !styles.length}
             onClick={handleSave}
             className="nb-btn-secondary inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold disabled:opacity-50"
           >

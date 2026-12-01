@@ -18,7 +18,9 @@ class SandboxProjectsAdapter:
         self.owner = owner
 
     def _shared_ids(self):
-        return {p.name for p in self.owner.definitions.iterdir() if p.is_dir() and not p.is_symlink()}
+        from src.core.agent.registry import definition_ids
+
+        return set(definition_ids(self.owner.templates))
 
     def _item(self, folder, project_id, shared):
         root = self.owner.sandbox

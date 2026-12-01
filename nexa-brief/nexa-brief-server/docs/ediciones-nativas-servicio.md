@@ -1,6 +1,6 @@
 # Servicio de ediciones nativas
 
-El servicio habilita las identidades de rough para EN y PT sin reescribir los archivos del original. La web usa el contrato de localizaciones; no necesita conocer las rutas físicas de las revisiones.
+El servicio admite las identidades de Rough para EN y PT sin reescribir los archivos del original. Los perfiles son borradores y cada revisión necesita comprobación editorial y de voz. La web usa el contrato de localizaciones; no necesita conocer las rutas físicas de las revisiones.
 
 ## Uso
 
@@ -53,7 +53,21 @@ Las pruebas del servicio usan una copia temporal del demo autorizado, un agente 
 
 La selección del perfil y los ejecutores verificados, suscripción de Codex, claves Gemini, ffmpeg/ffprobe y Whisper instalado son requisitos para una ejecución real. No se cambia el estado draft de una identidad por aprobar estas pruebas.
 
-Miniaturas por idioma: pendientes. El capturador actual usa especificaciones de componentes derivadas del paquete original y sus cachés, no la vista previa de una edición; requiere una integración separada para no alterar el original.
+El código actual contempla miniaturas y selección de edición en el estudio, pero la generación real de la edición debe verificarse antes de garantizar su resultado visual. El MCP de idiomas prepara la edición y no solicita grabación ni publicación. Esos pasos requieren una solicitud y revisión propias.
 
-Grabación por idioma: pendiente. El grabador actual toma catálogo/audio/publicación del original y comparte sus destinos de salida. El endpoint de grabación no implementa selección por locale; no debe usarse para grabar una edición. Esta tarea no graba ni publica videos.
 
+## MCP de trabajos propios
+
+`v2_get_language_edition` consulta el idioma de un trabajo público terminado;
+`v2_create_language_edition` lo crea o reanuda por sus checkpoints. Aceptan
+`en-US` y `pt-BR`; las solicitudes MCP requieren Codex aislado y no recurren a otro proveedor. El campo `codex_ready` indica si el ejecutor pasó sus verificaciones. El MCP verifica que el trabajo pertenezca al cliente y no
+expone los IDs ni rutas internas. Una generación concluida sigue pendiente de
+revisión editorial; estas herramientas no graban ni publican.
+
+Los contratos multilingües de Rough se resuelven desde
+`src/designs/nodetech/prototype-rough/localization/`; los diseños que aún no
+migraron conservan sus rutas históricas. El preflight técnico no garantiza una
+sesión válida ni cuota del proveedor. En la prueba real del piloto QR el
+trabajo `en-US` quedó reanudable en la etapa editorial: Codex aún no cuenta con
+verificación de aislamiento para el kernel actual; por instrucción del usuario
+se debe usar Codex, sin cambiar el proveedor ni desactivar esa comprobación.

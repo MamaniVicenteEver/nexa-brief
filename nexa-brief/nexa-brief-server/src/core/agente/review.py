@@ -151,6 +151,8 @@ async def _review_production(producer, production_id: str, *, prepare=None) -> N
         duration = float(manifest.get("duration_seconds") or 0)
         sampled_times = sample_times(duration)
         module = flow.adapter(record)
+        if prepare is None:
+            prepare = getattr(module, "prepare_review", None)
         if record["design"] == "rough" or getattr(module, "STRICT_REVIEW", False):
             formats = getattr(module, "REVIEW_FORMATS", ("16x9",))
             if not formats or any(fmt not in {"16x9", "9x16"} for fmt in formats):
