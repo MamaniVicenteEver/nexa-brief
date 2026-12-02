@@ -1,0 +1,1 @@
+Choose verifiable archival photographs with room for the ink-wash composition. Use a clearly identified paired view only when it adds evidence. Record the original date, location, author and license. Use the catalog's media types and accepted media IDs.

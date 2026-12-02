@@ -25,6 +25,8 @@ from src.core.agente import catalog, flow
 from src.core.agente import designs as design_adapters
 from src.core.agente.designs import atlas_en_mov_catalog as atlas_motion_catalog
 from src.core.agente.designs import docs as design_docs
+from src.core.nodemotion.promo.models import AuthoredPromoPlan
+from src.presentation.api.routers import agent_motion
 from src.presentation.api.routers.explainer import get_producer
 
 logger = structlog.get_logger(__name__)
@@ -78,6 +80,12 @@ class JobRequest(BaseModel):
     character: str | None = Field(None, alias="personaje", pattern=r"^[a-z][a-z0-9-]{1,40}$")
     style: str | None = Field(None, alias="estilo", pattern=r"^[a-z][a-z0-9-]{0,63}$")
     voice: str | None = Field(None, alias="voz", pattern=r"^[A-Za-z][A-Za-z0-9_-]{0,63}$")
+
+    music_asset_id: str | None = Field(None, pattern=r"^[A-Za-z0-9_-]{1,128}$")
+    use_template_audio: bool = False
+    image_asset_id: str | None = Field(None, pattern=r"^[A-Za-z0-9_-]{1,128}$")
+    video_asset_id: str | None = Field(None, pattern=r"^[A-Za-z0-9_-]{1,128}$")
+    promo_plan: AuthoredPromoPlan | None = None
 
     @field_validator("topic", "details")
     @classmethod
@@ -145,8 +153,25 @@ async def list_catalog() -> dict:
             item["voz_predeterminada"] = voices["default"]
             designs.append(item)
         result.append({"id": category["id"], "nombre": category["nombre"], "disenos": designs})
-    return {"categorias": result,
+    payload = {"categorias": result,
             "duraciones": {"prueba_corta_min": [2, 2], "normal_min": [5, 30]}}
+    motion = agent_motion.catalog()
+    if motion["disenos"]:
+        payload["motion_category"] = motion
+    return payload
+
+
+@router.get("/motion/context/{design}/{stage}")
+def get_motion_context(design: str, stage: Literal["audio", "brief", "research", "script", "media", "publication"],
+                             query: str = Query(default="", max_length=80)) -> dict:
+    from src.core.nodemotion.shared.agent_context import context
+
+    if _CONTROL.search(query):
+        raise _fail(422, "ERR_INVALID_INPUT")
+    result = context(design, stage, query)
+    if result is None:
+        raise _fail(422, "ERR_INVALID_INPUT")
+    return result
 
 
 @router.get("/catalog-unified", name="catalog_unified")
@@ -157,7 +182,11 @@ async def catalog_unified(content_type: Literal["all", "video", "image_post"] = 
         from src.core.agente.unified_catalog import add_video_languages
 
         templates = Path(__file__).resolve().parents[3] / "templates"
-        result["video"] = add_video_languages(await list_catalog(), templates)
+        videos = await list_catalog()
+        motion = videos.pop("motion_category", None)
+        if motion:
+            videos["categorias"].append(motion)
+        result["video"] = add_video_languages(videos, templates)
     if content_type in {"all", "image_post"}:
         from src.presentation.api.routers.agent_image_catalog import image_catalog
 
@@ -207,7 +236,8 @@ async def _run_stage(coro):
     try:
         return await coro
     except flow.StageError as exc:
-        status = 409 if exc.code == "ERR_WRONG_STAGE" else 422
+        status = {"ERR_WRONG_STAGE": 409, "ERR_NEEDS_REVIEW": 409, "ERR_NOT_FOUND": 404,
+                  "ERR_UNAVAILABLE": 503}.get(exc.code, 422)
         raise _fail(status, exc.code, exc.fields) from None
     except HTTPException:
         raise
@@ -236,6 +266,7 @@ async def agent_capabilities() -> dict:
 class CreationStatusRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     request_key: str = Field(pattern=r"^[0-9a-f]{48}$")
+    motion: bool = False
 
 
 @router.post("/creation-status", name="agent_creation_status")
@@ -243,6 +274,8 @@ async def agent_creation_status(body: CreationStatusRequest) -> dict:
     request_key = body.request_key
     from src.core.explainer import runtime
     async with runtime.named_lock(f"mcp-create-{request_key}"):
+        if body.motion:
+            return {"state": "ready" if agent_motion.creation_status(request_key) else "not_found"}
         rows = [row for row in get_producer()._col().list() if row.get("mcp_creation_key") == request_key]
         if len(rows) > 1:
             raise _fail(503, "ERR_UNAVAILABLE")
@@ -254,6 +287,10 @@ async def agent_creation_status(body: CreationStatusRequest) -> dict:
 @router.post("/jobs", status_code=202, name="crear")
 async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key")] = None) -> dict:
     if idempotency_key is not None and not re.fullmatch(r"[0-9a-f]{48}", idempotency_key):
+        raise _fail(422, "ERR_INVALID_INPUT")
+    if body.category == agent_motion.CATEGORY:
+        return await _run_stage(agent_motion.create(body, idempotency_key))
+    if any((body.music_asset_id, body.use_template_audio, body.image_asset_id, body.video_asset_id, body.promo_plan)):
         raise _fail(422, "ERR_INVALID_INPUT")
     found = catalog.find(body.category, body.design)
     if found is None:
@@ -306,10 +343,14 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
                     if record.get("mcp_request_digest") != digest:
                         raise _fail(409, "ERR_INVALID_INPUT")
                     if not record.get("mcp_creation_complete"):
-                        raise _fail(409, "ERR_NEEDS_REVIEW", [{"campo": "job", "problema":
-                                    "The previous creation was interrupted before setup completed."}])
+                        recover = getattr(module, "recover_creation", None)
+                        if recover is None:
+                            raise _fail(409, "ERR_NEEDS_REVIEW", [{"campo": "job", "problema":
+                                        "The previous creation was interrupted before setup completed."}])
+                        record = await recover(producer, record)
                 else:
                     record = await go()
+                if not record.get("mcp_creation_complete"):
                     await producer._update(record["production_id"], mcp_creation_complete=True)
                     record = producer.get(record["production_id"])
                     if record is None or record.get("mcp_creation_complete") is not True:
@@ -328,6 +369,8 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
 
 @router.get("/jobs/{production_id}", name="estado")
 async def get_job_status(production_id: str) -> dict:
+    if agent_motion.matches(production_id):
+        return await _run_stage(agent_motion.status(production_id))
     record = await flow.recover_audio(get_producer(), _own(production_id))
     record = await flow.recover_media(get_producer(), record)
     record = await flow.recover_post(get_producer(), record)
@@ -336,6 +379,8 @@ async def get_job_status(production_id: str) -> dict:
 
 @router.get("/jobs/{production_id}/instrucciones", name="instrucciones")
 async def get_job_instructions(production_id: str) -> dict:
+    if agent_motion.matches(production_id):
+        return await _run_stage(agent_motion.status(production_id))
     record = await flow.recover_audio(get_producer(), _own(production_id))
     record = await flow.recover_media(get_producer(), record)
     record = await flow.recover_post(get_producer(), record)
@@ -456,6 +501,8 @@ async def submit_publication(production_id: str, body: dict = Body(...)) -> dict
 
 @router.post("/jobs/{production_id}/reanudar", status_code=202, name="reanudar")
 async def retry_job(production_id: str) -> dict:
+    if agent_motion.matches(production_id):
+        return await _run_stage(agent_motion.retry(production_id))
     record = await flow.recover_audio(get_producer(), _own(production_id))
     record = await flow.recover_media(get_producer(), record)
     record = await flow.recover_post(get_producer(), record)
@@ -463,18 +510,50 @@ async def retry_job(production_id: str) -> dict:
     return {"job_id": production_id, "estado": "processing", **data}
 
 
+class MotionCorrection(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    message: str = Field(min_length=1, max_length=2000)
+
+
+@router.post("/jobs/{production_id}/correccion", status_code=202)
+async def correct_motion_job(production_id: str, body: MotionCorrection) -> dict:
+    return await _run_stage(agent_motion.correct(production_id, body.message))
+
+
+class MotionPublication(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    copies: dict[str, dict] = Field(min_length=5, max_length=5)
+    thumbnail_a: str = Field(min_length=1, max_length=100)
+    thumbnail_b: str = Field(min_length=1, max_length=100)
+    selected: Literal["A", "B"] = "A"
+
+
+@router.post("/jobs/{production_id}/motion-publication", status_code=202)
+async def submit_motion_publication(production_id: str, body: MotionPublication) -> dict:
+    return await _run_stage(agent_motion.submit_lyrics_publication(production_id, body))
+
+
 @router.get("/jobs/{production_id}/resultado", name="resultado")
 async def get_job_result(production_id: str) -> dict:
+    if agent_motion.matches(production_id):
+        return await _run_stage(agent_motion.result(production_id))
     record = _own(production_id)
     if record.get("agente_stage") != "listo":
         raise _fail(409, "ERR_WRONG_STAGE")
+    from src.core.explainer.catalog import get_video
+
+    video = get_video(record["video_id"])
+    if video is None or not video.ready or not video.publish_ready:
+        raise _fail(409, "ERR_NEEDS_REVIEW")
     return {"job_id": production_id, "estado": "completed", "video_id": record["video_id"],
-            "titulo": record["topic"], "ubicacion": "Biblioteca", "grabado": False,
+            "titulo": record["topic"], "ubicacion": "Biblioteca", "listo_para_grabar": True, "grabado": False,
             "_category_key": record["category_path"], "_design_key": record["design"]}
 
 
 @router.get("/jobs/{production_id}/avance", name="avance")
 async def get_job_progress(production_id: str) -> dict:
+    if agent_motion.matches(production_id):
+        return await _run_stage(agent_motion.status(production_id))
     record = _own(production_id)
     return {"job_id": production_id, "escenas": flow.adapter(record).progress(flow.root_of(get_producer(), record))}
 

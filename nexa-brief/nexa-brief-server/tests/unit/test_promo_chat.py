@@ -443,3 +443,54 @@ async def test_replace_media_rejects_stale_revision_and_preserves_shared_slot(en
         "replacement-clip", "replacement-clip"
     ]
     assert next(item for item in selected if item["slot"] == "still-01")["asset_id"] == "old-image"
+
+
+@pytest.mark.asyncio
+async def test_mcp_authored_promo_runs_host_with_evidence_and_keeps_human_approval(env):
+    import sys
+
+    from src.core.nodemotion.promo.models import AuthoredPromoPlan
+
+    rows, drafts, _ = env
+    pipeline = sys.modules["src.core.nodemotion.promo.pipeline"]
+    pipeline.validate = lambda *_: None
+    pipeline.source_domain = lambda url: url.split("/")[2]
+    pipeline.prepare_data = lambda *_: ({}, {}, {}, {"items": [{"required_terms": ["pitch"]}]})
+    sources = ["https://example.org/source", "https://example.net/source"]
+    plan = AuthoredPromoPlan(
+        reply="Campaña de fútbol de barrio", brief={}, research={}, guion={}, media_plan={}, sources=sources,
+        publication={
+            "copies": {platform: {"title": "El barrio juega", "description": "Una cancha para compartir."}
+                       for platform in ("youtube", "youtube_shorts", "facebook", "instagram", "tiktok")},
+            "thumbnail_a": "EL BARRIO JUEGA", "thumbnail_b": "AL BARRIO",
+        },
+    )
+
+    def get_agent(_):
+        pytest.fail("A validated authored plan must enter the host producer without invoking the native CLI")
+
+    async def prepare(session, project, proposal, progress):
+        assert [doc["url"] for doc in session["source_context"]] == sources
+        assert session["authored_publication"]["thumbnail_a"] == "EL BARRIO JUEGA"
+        drafts.data["draft"] = {"status": "prepared"}
+        return {"draft_id": "draft", "quality": {"passed": True, "checks": []}, "proposal": proposal}
+
+    svc = service.PromoChatService(get_agent, prepare)
+    row = await svc.create("promo-editorial", "Una cancha", agent_creation={"id": "b" * 32}, authored_plan=plan)
+    await asyncio.gather(*list(svc.tasks))
+    result = svc.get(row["session_id"])
+    assert result["state"] == "review"
+    assert result["approved_revision"] is None
+    assert len(rows.data) == 1
+
+
+def test_mcp_authored_promo_rejects_links_as_platform_copy():
+    from pydantic import ValidationError
+    from src.core.nodemotion.promo.models import PromoPublication
+
+    with pytest.raises(ValidationError, match="cinco destinos"):
+        PromoPublication(
+            copies={platform: {"title": "El barrio juega", "description": "https://example.org"}
+                    for platform in ("youtube", "youtube_shorts", "facebook", "instagram", "tiktok")},
+            thumbnail_a="EL BARRIO JUEGA", thumbnail_b="AL BARRIO",
+        )

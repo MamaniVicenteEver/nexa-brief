@@ -322,7 +322,7 @@ describe("Showcase estándar", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: "NodeAtlas" }));
     fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
     expect(await screen.findByText("Diseño Uno pasado a producción.")).toBeDefined();
-    expect(httpClient).toHaveBeenCalledWith("/api/v1/showcase/designs/one/promote", expect.objectContaining({body: {category: "node_history", shared_categories: ["node_atlas"]}}));
+    expect(httpClient).toHaveBeenCalledWith("/api/showcase/designs/one/promote", expect.objectContaining({sameOrigin: true, body: {category: "node_history", shared_categories: ["node_atlas"]}}));
     expect(screen.getByRole("button", { name: /Uno/ }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByRole("button", { name: /^Producción/ }).getAttribute("aria-pressed")).toBe(
       "true",
@@ -356,6 +356,30 @@ describe("Showcase estándar", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Pasar a producción" }));
     fireEvent.click(screen.getByRole("button", { name: "Confirmar" }));
     expect((await screen.findByRole("alert")).textContent).toContain("Revisión fallida");
+  });
+  it("comparte la demo de producción sin cambiar su categoría principal", async () => {
+    window.history.replaceState(null, "", "/showcase?section=produccion&design=rough");
+    let shared = false;
+    try {
+      setup((path, options) => {
+        if (options?.method === "POST") {
+          shared = true;
+          return { ...rough, category_path: "node_history", can_share_categories: true, shared_categories: ["node_atlas"] };
+        }
+        if (path.endsWith("/catalog")) return catalog;
+        return { schema_version: 1, designs: [{ ...rough, category_path: "node_history",
+          can_share_categories: true, shared_categories: shared ? ["node_atlas"] : [] }, design] };
+      });
+      fireEvent.click(await screen.findByRole("button", { name: "Compartir diseño" }));
+      expect((screen.getByLabelText("Categoría principal") as HTMLSelectElement).disabled).toBe(true);
+      fireEvent.click(screen.getByRole("checkbox", { name: "NodeAtlas" }));
+      fireEvent.click(screen.getByRole("button", { name: "Guardar referencias" }));
+      expect(await screen.findByText("Referencias de Rough guardadas.")).toBeDefined();
+      expect(httpClient).toHaveBeenCalledWith("/api/showcase/designs/rough/promote",
+        expect.objectContaining({ sameOrigin: true, body: { category: "node_history", shared_categories: ["node_atlas"] } }));
+    } finally {
+      window.history.replaceState(null, "", "/showcase");
+    }
   });
   it("permite reintentar un catálogo con error", async () => {
     let attempts = 0;

@@ -180,17 +180,24 @@ def find(words, anchor, frm=0):
 
 def shared_domain_components(config, beats):
     """Cuenta piezas compartidas con datos del tema y ancladas en la narración."""
-    if config.get("design") != "rough" or config.get("assistant_shared_domain_components") is not True:
+    design = config.get("design")
+    if not isinstance(design, str) or config.get("assistant_shared_domain_components") is not True:
         return set()
     server = str(KIT.parents[3])
     if server not in sys.path:
         sys.path.append(server)
     from src.core.agent.registry import definition_file
-    path = KIT.parent / "design-definitions" / "rough" / "catalog.json"
-    if not path.is_file():
-        path = definition_file(KIT.parents[1], "rough", catalog=True)
     try:
-        entries = json.loads(path.read_text(encoding="utf-8"))["entries"]
+        if design != "rough":
+            from src.core.agente.designs.rough_catalog import components, storyboard_profile
+            if storyboard_profile(design) is None:
+                return set()
+            entries = components(design).values()
+        else:
+            path = KIT.parent / "design-definitions" / "rough" / "catalog.json"
+            if not path.is_file():
+                path = definition_file(KIT.parents[1], "rough", catalog=True)
+            entries = json.loads(path.read_text(encoding="utf-8"))["entries"]
         approved = {e["name"]: (e.get("data") or {}).get("domain_requirements", {}) for e in entries
                     if e.get("id") == e.get("name") and (e.get("data") or {}).get("domain_specific") is True}
     except (OSError, KeyError, TypeError, ValueError):

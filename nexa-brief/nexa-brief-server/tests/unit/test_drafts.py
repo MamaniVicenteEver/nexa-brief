@@ -632,3 +632,24 @@ def test_render_accepts_vertical_only_on_supported_engine(fake_stages: list[str]
     asyncio.run(_mark_nodemotion_ready(created["draft_id"], tmp_path))
     response = client.post(f"/api/v1/drafts/{created['draft_id']}/render", json={"formats": ["9x16"]})
     assert response.status_code == 202
+
+
+def test_promo_preview_owned_in_another_process_is_not_recovered_as_orphan():
+    from src.core.task_ownership import TaskLease
+
+    async def scenario():
+        created = await drafts.create(
+            template_id="promo-editorial", niche_id="promo_video_editorial", inputs=DraftInputs(), job=_job()
+        )
+        lease = TaskLease("nodemotion-draft", created.draft_id)
+        assert lease.acquire()
+        try:
+            drafts._running.clear()
+            active = await drafts.get(created.draft_id)
+            assert active is not None and active.status == "previewing"
+        finally:
+            lease.release()
+        recovered = await drafts.get(created.draft_id)
+        assert recovered is not None and recovered.status == "failed"
+
+    asyncio.run(scenario())

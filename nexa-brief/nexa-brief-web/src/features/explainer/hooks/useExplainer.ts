@@ -12,6 +12,7 @@ import {
   getDesignGroups,
   getExplainerJobs,
   getExplainerOptions,
+  getExplainerVideoCounts,
   getExplainerVideos,
   getProduction,
   getProductions,
@@ -35,6 +36,7 @@ import {
 const POLL_MS = 5_000;
 const RECORDING_POLL_MS = 3_000;
 const VIDEOS_KEY = ["explainer-videos"] as const;
+const VIDEO_COUNTS_KEY = ["explainer-video-counts"] as const;
 
 export { VIDEOS_KEY as EXPLAINER_VIDEOS_QUERY_KEY };
 
@@ -52,6 +54,15 @@ export function useExplainerVideos(categoryPath?: string) {
       const busy = videos.some((v) => v.lastJob && ACTIVE_JOB_STATES.includes(v.lastJob.state));
       return busy ? RECORDING_POLL_MS : false;
     },
+    refetchOnWindowFocus: false,
+  });
+}
+
+export function useExplainerVideoCounts() {
+  return useQuery({
+    queryKey: VIDEO_COUNTS_KEY,
+    queryFn: ({ signal }) => getExplainerVideoCounts(signal),
+    staleTime: 30_000,
     refetchOnWindowFocus: false,
   });
 }
@@ -218,7 +229,13 @@ export function useCreateProduction() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: CreateProductionInput) => createProduction(input),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: PRODUCTIONS_KEY }),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: PRODUCTIONS_KEY }),
+        queryClient.invalidateQueries({ queryKey: VIDEOS_KEY }),
+        queryClient.invalidateQueries({ queryKey: VIDEO_COUNTS_KEY }),
+      ]);
+    },
   });
 }
 
@@ -252,7 +269,10 @@ export function useProductions(categoryPath?: string) {
       );
     });
     previous.current = new Map(data.map((p) => [p.productionId, p.state]));
-    if (finished) queryClient.invalidateQueries({ queryKey: VIDEOS_KEY });
+    if (finished) {
+      queryClient.invalidateQueries({ queryKey: VIDEOS_KEY });
+      queryClient.invalidateQueries({ queryKey: VIDEO_COUNTS_KEY });
+    }
   }, [query.data, queryClient]);
 
   return query;

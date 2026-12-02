@@ -54,11 +54,9 @@ def review_files(source: Path, folder: str, project: str, destination: Path, rew
     for path in source.rglob('*'):
         relative = path.relative_to(source)
         if path.is_symlink():
-            # Las carpetas de trabajo/caché (work, node_modules, ...) no se
-            # revisan ni se publican: sus enlaces (p. ej. caché de modelos
-            # Whisper) no bloquean. Un enlace con ese nombre sí cuenta.
-            if not any(p in IGNORED_DIRS for p in relative.parts[:-1]):
-                issues.append(f'Enlace simbólico no permitido: {relative}')
+            # The complete project, including work/, is transferred. Do not
+            # approve a link that the transfer itself would subsequently reject.
+            issues.append(f'Enlace simbólico no permitido: {relative}')
             continue
         if path.name in {'.env','accounts.json','users.json'} or path.name.startswith(('client_secret','credentials')) or path.suffix.lower() in {'.pem','.key','.p12','.pfx'}:
             issues.append(f'Archivo privado no permitido: {relative}'); continue

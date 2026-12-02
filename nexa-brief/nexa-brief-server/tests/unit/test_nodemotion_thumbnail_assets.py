@@ -157,3 +157,17 @@ def test_template_video_remains_available_after_using_a_custom_image(tmp_path):
     assert sources["video"] == bundled.resolve_bundled_key(key)
     assert resources.digest(sources["video"]) == key[:64]
     assert assets.background_source(job) == image
+
+
+def test_media_reference_resolves_relative_to_the_project_base(monkeypatch, tmp_path):
+    from src.core.nodemotion import service
+
+    (tmp_path / "project.json").touch()
+    movie = tmp_path / "production.mp4"
+    movie.touch()
+    path = "assets/inputs/clips-1.mp4"
+    project = {"design_id": "promo-editorial", "content_prefix": "assets", "assets": {path: {"asset_id": "own-clip"}}}
+    monkeypatch.setattr(service, "load_project", lambda _: project)
+    monkeypatch.setattr(service, "resolve_project",
+                        lambda root, key: movie if root == tmp_path and key == f"assets/{path}" else None)
+    assert assets._resolve_medium(path, [tmp_path]) == movie

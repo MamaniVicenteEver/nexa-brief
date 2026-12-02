@@ -2,7 +2,7 @@ const CHANNEL = "nexa-connect-v1";
 const NEXA_ORIGINS = new Set([
   "https://dev-nexa-brief.everdev.space",
   "https://nexa-brief.everdev.space",
-  "http://192.168.20.3:3000",
+  "http://192.168.20.17:3000",
   "http://localhost:3000",
   "http://127.0.0.1:3000",
 ]);

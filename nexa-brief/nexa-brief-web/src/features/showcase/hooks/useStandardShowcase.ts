@@ -23,6 +23,9 @@ export function useStandardShowcase(id: string, estilo?: string, format = "16x9"
         ["templates", "catalog"],
         ["categories"],
         ["explainer-videos"],
+        ["explainer-video-counts"],
+        ["explainer-designs"],
+        ["explainer-design-groups"],
         ["explainer-sandbox"],
         ["sandbox-showcase-visibility"],
       ].map((queryKey) => client.invalidateQueries({ queryKey })));

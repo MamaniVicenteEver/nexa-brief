@@ -114,14 +114,26 @@ def evaluate(target, root, read_json, write_json, call, *, full=False):
             with Image.open(out/f'draft-miniatura-{option}.jpg') as im: im.verify()
         except Exception as exc: errors.append(f'miniatura {option}: {exc}')
     result['metrics'].append({'phase':'antes','memory':memory()})
+    from src.config.settings import settings
+
+    launch = {'headless': True, 'args': ['--autoplay-policy=no-user-gesture-required']}
+    if settings.playwright_chromium_executable_path:
+        launch['executable_path'] = settings.playwright_chromium_executable_path
     with sync_playwright() as pw:
-      browser=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+      browser=pw.chromium.launch(**launch)
       try:
        for label,w,h in [('16x9',960,540),('9x16',540,960)]:
         page=browser.new_page(viewport={'width':w,'height':h},device_scale_factor=1)
         page.on('pageerror',lambda err: errors.append('pageerror: '+str(err)))
-        page.on('console',lambda m: errors.append('console: '+m.text) if m.type=='error' else None)
-        page.on('response',lambda r: errors.append(f'HTTP {r.status}: {r.url}') if r.status>=400 else None)
+        favicon = 'http://localhost:8000/favicon.ico'
+        # Chromium can request a tab icon even when the playback document has none.
+        def console_error(message):
+            location = message.location.get('url')
+            if message.type == 'error' and location != favicon:
+                errors.append(f'console: {message.text} ({location or "sin ubicación"})')
+        page.on('console', console_error)
+        page.on('response', lambda r: errors.append(f'HTTP {r.status}: {r.url}')
+                if r.status >= 400 and r.url != favicon else None)
         page.goto(f'http://localhost:8000/api/v1/drafts/{ident}/preview/index.html?t=0&headless=1',wait_until='domcontentloaded',timeout=45000)
         page.wait_for_function('window.__promo && window.__promo.scenes().length > 0',timeout=45000)
         page.wait_for_function('document.querySelector("audio") && Number.isFinite(document.querySelector("audio").duration)',timeout=30000)

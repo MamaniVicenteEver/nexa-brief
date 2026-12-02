@@ -277,19 +277,26 @@ def _render_video_url(video: ExplainerVideo, fmt: str) -> str | None:
     return f"{FILES_PREFIX}/{content_key(path)}"
 
 
-def _design_demo(design: KitDesign) -> ExplainerVideo | None:
-    """Video que muestra el diseño: <diseño>-demo o, si no hay, uno terminado con ese
-    diseño (primero los de la categoría del diseño)."""
+def _design_demo(design: KitDesign, *, catalog: list[ExplainerVideo] | None = None) -> ExplainerVideo | None:
+    """Elige la demo registrada o un video terminado para previsualizar el diseño."""
     demo = get_video(f"{design.design_id}-demo")
     if demo is not None:
         return demo
-    ready = [v for v in list_videos() if v.design == design.design_id and v.ready]
+    videos = [v for v in (list_videos() if catalog is None else catalog) if v.design == design.design_id]
+    # Una demo principal registrada puede previsualizarse incluso si su edición
+    # todavía está en preparación; eso no cambia su estado de publicación.
+    for video in videos:
+        if video.demo and video.path.is_relative_to(TEMPLATES_DIR):
+            from src.core.explainer.production_templates import shared_demo
+            if shared_demo(TEMPLATES_DIR, video.video_id) == video.path:
+                return video
+    ready = [v for v in videos if v.ready]
     ready.sort(key=lambda v: (v.category_path != design.category_path, not v.demo, v.video_id))
     return ready[0] if ready else None
 
 
-def _design_response(design: KitDesign) -> DesignResponse:
-    demo = _design_demo(design)
+def _design_response(design: KitDesign, *, catalog: list[ExplainerVideo] | None = None) -> DesignResponse:
+    demo = _design_demo(design, catalog=catalog)
     native_preview = None
     if design.design_id in {"mapas-satelitales", "atlas-en-movimiento"} and demo is None:
         from src.presentation.api.routers.showcase import get_showcase_service
@@ -482,6 +489,60 @@ async def list_explainer_videos(category: str | None = None) -> list[ExplainerVi
             if any(_in_category(path, category) for path in v.category_paths)]
 
 
+@router.get("/explainer/video-counts", response_model=dict[str, int])
+async def list_explainer_video_counts() -> dict[str, int]:
+    """Conteos por categoría leyendo solo manifiestos, sin cargar cada video completo."""
+    from src.core.categories import category_for_design
+    from src.core.explainer.catalog import UNCATEGORIZED, video_roots
+    from src.core.explainer.production_templates import definitions
+
+    counts = {category_id: 0 for category_id in list_categories()}
+    seen_video_ids: set[str] = set()
+
+    def include_manifest(video_dir: Path) -> None:
+        try:
+            manifest = json.loads((video_dir / "manifest.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return
+        if not isinstance(manifest, dict) or not manifest or video_dir.name in seen_video_ids:
+            return
+        seen_video_ids.add(video_dir.name)
+
+        override = manifest.get("category")
+        if isinstance(override, str) and get_category(override) is not None:
+            category_path = override
+        else:
+            design = manifest.get("design") or "binary"
+            category_path = (
+                explainer_folders().get(video_dir.parent.name)
+                or category_for_design(str(design))
+                or UNCATEGORIZED
+            )
+
+        paths = {category_path}
+        shared = manifest.get("shared_categories", [])
+        if isinstance(shared, list):
+            paths.update(
+                path for path in shared
+                if isinstance(path, str) and get_category(path) is not None
+            )
+        ancestors: set[str] = set()
+        for path in paths:
+            parts = path.split("/")
+            ancestors.update("/".join(parts[:depth]) for depth in range(1, len(parts) + 1))
+        for path in ancestors:
+            counts[path] = counts.get(path, 0) + 1
+
+    for root in video_roots():
+        if root.is_dir():
+            for video_dir in sorted(root.iterdir()):
+                if video_dir.is_dir():
+                    include_manifest(video_dir)
+    for _, directory in definitions(TEMPLATES_DIR):
+        include_manifest(directory)
+    return counts
+
+
 @router.post(
     "/explainer/videos/{video_id}/record",
     response_model=ExplainerJobResponse,
@@ -663,7 +724,10 @@ async def list_category_designs(category: str) -> CategoryDesignsResponse:
         designs, shared = designs_for(category)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail=f"categoría desconocida: {category}") from exc
-    return CategoryDesignsResponse(category_path=category, shared=shared, designs=[_design_response(d) for d in designs])
+    catalog = list_videos() if designs else []
+    return CategoryDesignsResponse(
+        category_path=category, shared=shared, designs=[_design_response(d, catalog=catalog) for d in designs]
+    )
 
 
 @router.get("/explainer/design-groups", response_model=list[DesignGroupResponse])
@@ -682,11 +746,15 @@ async def list_design_groups(first: str | None = None) -> list[DesignGroupRespon
     order = list(tree)
     first_top = (first or "").split("/", 1)[0]
     keys = sorted(groups, key=lambda k: (k != first_top, order.index(k) if k in order else 99))
+    # La misma definición puede aparecer en varias categorías. Se comparte el
+    # catálogo y se calcula su vista previa una sola vez por solicitud.
+    catalog = list_videos() if by_id else []
+    responses = {ident: _design_response(design, catalog=catalog) for ident, design in by_id.items()}
     return [
         DesignGroupResponse(
             category_path=k,
             category_name=tree[k].display_name if k in tree else "Otros",
-            designs=[_design_response(d) for d in groups[k]],
+            designs=[responses[d.design_id] for d in groups[k]],
         )
         for k in keys
     ]

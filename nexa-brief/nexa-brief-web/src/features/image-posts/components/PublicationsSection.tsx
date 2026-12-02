@@ -9,6 +9,7 @@ import {
 	PencilLine,
 	RefreshCw,
 	Send,
+	Trash2,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -31,6 +32,7 @@ import {
 	useImageStrategies,
 } from "../hooks/useImagePosts";
 import { ImagePostEditor, type ImageSourceOption } from "./ImagePostEditor";
+import { DeleteImagePostDialog } from "./DeleteImagePostDialog";
 import { PublishedGallery } from "./PublishedGallery";
 import { PublishedPostModal } from "./PublishedPostModal";
 
@@ -58,6 +60,7 @@ export function PublicationsSection({
 	const [editorOpen, setEditorOpen] = useState(false);
 	const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
 	const [previewPostId, setPreviewPostId] = useState<string | null>(null);
+	const [deletingPostId, setDeletingPostId] = useState<string | null>(null);
 	const [previewTab, setPreviewTab] = useState<"relevant" | "publishing">(
 		"relevant",
 	);
@@ -469,6 +472,19 @@ export function PublicationsSection({
 											<PencilLine className="size-3.5" aria-hidden />
 											{t("section.edit")}
 										</button>
+										<button
+											type="button"
+											onClick={() => setDeletingPostId(post.postId)}
+											aria-label={t("section.deletePost", {
+												title: post.title || t("editor.untitled"),
+											})}
+											title={t("section.deletePost", {
+												title: post.title || t("editor.untitled"),
+											})}
+											className="inline-flex size-10 items-center justify-center rounded-full border border-red-200 bg-white text-red-700 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+										>
+											<Trash2 className="size-4" aria-hidden />
+										</button>
 									</div>
 								</article>
 							))}
@@ -505,6 +521,15 @@ export function PublicationsSection({
 				onOpenChange={(open) => {
 					if (!open) setPreviewPostId(null);
 				}}
+			/>
+
+			<DeleteImagePostDialog
+				postId={deletingPostId}
+				open={Boolean(deletingPostId)}
+				onOpenChange={(open) => {
+					if (!open) setDeletingPostId(null);
+				}}
+				onDeleted={() => setDeletingPostId(null)}
 			/>
 
 			<Dialog

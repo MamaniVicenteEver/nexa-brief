@@ -55,7 +55,7 @@ export const productionWorkflow = {
 		httpClient<ProductionStatus>(`${productionEndpoint(folder, id)}/pass`, {
 			method: "POST",
 			sameOrigin: true,
-			timeoutMs: 30000,
+			timeoutMs: 300_000,
 			body: {
 				category: draft.category,
 				shared_categories: draft.shared_categories,

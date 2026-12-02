@@ -1006,11 +1006,29 @@
       "updated": "Updated {date}",
       "edit": "Edit",
       "editPost": "Edit {title}",
+      "deletePost": "Delete {title}",
       "emptyTitle": "No image publications yet",
       "emptyDescription": "Generate an image or carousel from a verified video. Save a draft and review both captions before scheduling.",
       "createFirst": "Create publication",
       "viewPost": "View details of {title}",
       "noCover": "Cover unavailable"
+    },
+    "delete": {
+      "title": "Delete “{title}”?",
+      "description": "All revisions, slides, files, sources, and associated production data will be permanently deleted.",
+      "summary": "This will delete {revisions, plural, one {# revision} other {# revisions}}, {slides, plural, one {# slide} other {# slides}}, and {assets, plural, one {# file} other {# files}}.",
+      "remoteNotice": "The post will also be removed from: {destinations}. If a network requires manual removal, local data will be kept until it is resolved.",
+      "loading": "Checking what will be deleted…",
+      "loadError": "This post could not be checked. Nothing was deleted.",
+      "cancel": "Cancel",
+      "confirm": "Delete permanently",
+      "working": "Deleting…",
+      "blockers": {
+        "rendering_in_progress": "An image export is in progress.",
+        "publishing_in_progress": "A post is being published.",
+        "delivery_outcome_unknown": "A delivery needs reconciliation.",
+        "delivery_retryable": "A retryable delivery must be resolved first."
+      }
     },
     "common": {
       "noData": "No data",

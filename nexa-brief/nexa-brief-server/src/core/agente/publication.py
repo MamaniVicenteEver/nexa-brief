@@ -234,14 +234,19 @@ def thumbnail_components(design_id: str) -> list[dict]:
     path = definition_file(settings.templates_dir, design_id, catalog=True)
     entries = {e["name"]: e for e in json.loads(path.read_text(encoding="utf-8")).get("entries", [])}
     result = []
-    # Los componentes de Rough son las mismas aperturas que utiliza el renderizador.
-    rough = {"A": "rough.introv1", "B": "rough.introv2", "C": "common.tabloid"}
-    names = rough if design_id == "rough" else THUMBNAIL_COMPONENTS
+    from src.core.agente.designs.rough_catalog import storyboard_profile
+
+    kit_openings = design_id in {"rough", "imperio"} or storyboard_profile(design_id) is not None
+    if design_id == "imperio":
+        from src.core.agente.designs.rough_catalog import components
+        entries = components(design_id)
+    names = ({"A": f"{design_id}.introv1", "B": f"{design_id}.introv2", "C": "common.tabloid"}
+             if kit_openings else THUMBNAIL_COMPONENTS)
     for option in THUMBNAIL_OPTIONS:
         entry = entries.get(names[option])
         if entry is None:
             continue
-        if design_id == "rough":
+        if kit_openings:
             # El catálogo contiene ejemplos editoriales y rutas internas. Solo se exponen
             # metadatos del contrato y un ejemplo genérico seguro para el cliente.
             params = {key: {k: spec[k] for k in ("type", "required", "options", "min", "max")
@@ -291,7 +296,9 @@ def publication_context(root: Path, *, design_id: str, category: str, example_pa
     """Lo que la IA necesita para escribir la publicación: reglas, componentes, medios, segmentos y ejemplo."""
     strategies = strategies or active_strategies(category)
     licenses = _read_json(root / "licencias.json", {"medios": []}).get("medios", [])
-    if design_id == "rough" or _thumbnail_family(design_id) == "atlas":
+    from src.core.agente.designs.rough_catalog import storyboard_profile
+
+    if design_id == "rough" or storyboard_profile(design_id) is not None or _thumbnail_family(design_id) == "atlas":
         licenses = [media for media in licenses if str(media.get("archivo", "")).lower().endswith(".jpg")]
     return {
         "categoria": category,
@@ -372,10 +379,13 @@ def build_package_data(payload: PublicationInput, *, category: str, segment_star
     image_thumbnail = thumbnail_data.text_image
     tabloid = thumbnail_data.tabloid
     chapters = []
+    opening_start = min(segment_starts.values(), default=0.0)
     for chapter in payload.description.chapters:
         if chapter.segment not in segment_starts:
             raise StageError([{"campo": "descripcion.capitulos", "problema": f"segment {chapter.segment} does not exist in the script"}])
-        chapters.append({"at": _format_mmss(segment_starts[chapter.segment]), "title": chapter.title})
+        start = segment_starts[chapter.segment]
+        # The opening chapter begins at playback time zero, including the lead before the first spoken word.
+        chapters.append({"at": _format_mmss(0 if start == opening_start else start), "title": chapter.title})
     chapters = sorted({chapter["at"]: chapter for chapter in chapters}.values(), key=lambda chapter: _parse_seconds(chapter["at"]))
     thumbnail = {
         "text_only": {"lines": thumbnail_data.text.lines, "highlight": thumbnail_data.text.highlight, "pair_title": thumbnail_data.text.pair},
@@ -518,7 +528,11 @@ async def _render_thumbnails(producer, production_id: str) -> None:
             if video is None:
                 raise RuntimeError("video not found in the catalog")
             files = await thumbnails.render(video, options=options, orientation="16x9")
-            missing_options = [o for o in options if o not in files]
+            specs = thumbnails.intro_specs(video)
+            missing_options = [
+                option for option in options
+                if option not in files or option not in specs or not thumbnails.capture_current(video, option, specs[option])
+            ]
             if missing_options:
                 raise RuntimeError(f"thumbnails were not rendered: {missing_options}")
             manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))

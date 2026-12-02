@@ -225,11 +225,37 @@ class SectionPublicationRepository(JsonPublicationRepository):
             raise PermissionError('Purgar publicaciones requiere política explícita')
         def tx(section):
             records = self._records(section)
-            if publication_id not in records:
+            current = records.get(publication_id)
+            if current is None:
                 return False
+            delivery_ids = {
+                str(delivery.get('delivery_id'))
+                for delivery in current.get('deliveries', [])
+                if delivery.get('delivery_id')
+            }
+            references = {publication_id, *delivery_ids}
             del records[publication_id]
+            ledger = self._ledger(section)
+            for key, value in list(ledger.items()):
+                if self._contains_reference(value, references):
+                    ledger.pop(key, None)
             return True
-        return await self._section.mutate_async(tx)
+        deleted = await self._section.mutate_async(tx)
+        if deleted:
+            self.rebuild_image_post_index()
+        return deleted
+
+    @staticmethod
+    def _contains_reference(value: Any, references: set[str]) -> bool:
+        if isinstance(value, str):
+            return value in references
+        if isinstance(value, Mapping):
+            return any(SectionPublicationRepository._contains_reference(item, references)
+                       for item in value.values())
+        if isinstance(value, (list, tuple, set)):
+            return any(SectionPublicationRepository._contains_reference(item, references)
+                       for item in value)
+        return False
 
     def repair_index(self) -> int:
         return len(self._records(self._section.read()))

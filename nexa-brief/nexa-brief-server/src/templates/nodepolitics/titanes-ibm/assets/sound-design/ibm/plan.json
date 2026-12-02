@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "narration": "assets/song-with-outro.mp3",
+  "music": {
+    "version": 1,
+    "cues": [
+      {
+        "music_asset_id": "74435fc0",
+        "start": 0,
+        "source_in": 4,
+        "duration": 190,
+        "gain_db": -14.7,
+        "fade_in": 2.5,
+        "fade_out": 3,
+        "purpose": "Golpe y origen, intriga contenida"
+      },
+      {
+        "music_asset_id": "74435fc0",
+        "start": 193.78,
+        "source_in": 38,
+        "duration": 155,
+        "gain_db": -12,
+        "fade_in": 2.5,
+        "fade_out": 3,
+        "purpose": "Ascenso y trono"
+      },
+      {
+        "music_asset_id": "74435fc0",
+        "start": 352.24,
+        "source_in": 112,
+        "duration": 80,
+        "gain_db": -12,
+        "fade_in": 2.5,
+        "fade_out": 3,
+        "purpose": "Grieta, con respiro antes de la caída"
+      },
+      {
+        "music_asset_id": "48921743",
+        "start": 436.18,
+        "source_in": 0,
+        "duration": 123,
+        "gain_db": -12,
+        "fade_in": 2.5,
+        "fade_out": 3,
+        "purpose": "Tres años en rojo y consecuencias"
+      },
+      {
+        "music_asset_id": "48921743",
+        "start": 563.06,
+        "source_in": 105,
+        "duration": 72,
+        "gain_db": -12,
+        "fade_in": 2.5,
+        "fade_out": 3,
+        "purpose": "Máquinas que ganan, gente que pierde"
+      },
+      {
+        "music_asset_id": "74435fc0",
+        "start": 644,
+        "source_in": 138,
+        "duration": 45,
+        "gain_db": -12.5,
+        "fade_in": 2.5,
+        "fade_out": 3,
+        "purpose": "Legado: cama reducida y salida al silencio"
+      },
+      {
+        "music_asset_id": "74435fc0",
+        "start": 729.78,
+        "source_in": 173,
+        "duration": 30.4,
+        "gain_db": -15,
+        "fade_in": 2.5,
+        "fade_out": 3,
+        "purpose": "Cierre y despedida"
+      }
+    ]
+  },
+  "effects": {
+    "version": 1,
+    "ducking": true,
+    "cues": [
+      {
+        "asset_id": "9ce07e5719534307aeefb5de0975891a",
+        "start": 2,
+        "source_in": 0,
+        "duration": 0.7,
+        "gain_db": -20,
+        "fade_in": 0.02,
+        "fade_out": 0.15,
+        "anchor_word": "1993.",
+        "anchor_start": 2,
+        "purpose": "Año de la caída inicial"
+      },
+      {
+        "asset_id": "cfb8fdc77a744a5e86eda8d42f90f06b",
+        "start": 2,
+        "source_in": 0,
+        "duration": 1.5,
+        "gain_db": -28,
+        "fade_in": 0.05,
+        "fade_out": 0.3,
+        "anchor_word": "1993.",
+        "anchor_start": 2,
+        "purpose": "Cambio de capítulo: Golpe"
+      },
+      {
+        "asset_id": "9ce07e5719534307aeefb5de0975891a",
+        "start": 19.3,
+        "source_in": 0,
+        "duration": 0.7,
+        "gain_db": -20,
+        "fade_in": 0.02,
+        "fade_out": 0.15,
+        "anchor_word": "8,100",
+        "anchor_start": 19.3,
+        "purpose": "Pérdida inicial"
+      },
+      {
+        "asset_id": "6091f58fc6084df992f4ff616be5c7db",
+        "start": 23.82,
+        "source_in": 0,
+        "duration": 2.6,
+        "gain_db": -25,
+        "fade_in": 0.02,
+        "fade_out": 0.15,
+        "anchor_word": "menos",
+        "anchor_start": 23.82,
+        "purpose": "Acción por debajo de una cuarta parte"
+      },
+      {
+        "asset_id": "cfb8fdc77a744a5e86eda8d42f90f06b",
+        "start": 71.82,
+        "source_in": 0,
+        "duration": 1.5,
+        "gain_db": -28,
+        "fade_in": 0.05,
+        "fade_out": 0.3,
+        "anchor_word": "Todo",
+        "anchor_start": 71.82,
+        "purpose": "Cambio de capítulo: Origen"
+      },
+      {
+        "asset_id": "ad661aece4964992b262eef15a2dbefe",
+        "start": 80.74,
+        "source_in": 0,
+        "duration": 2.4,
+        "gain_db": -25,
+        "fade_in": 0.05,
+        "fade_out": 0.25,
+        "anchor_word": "perforaciones",
+        "anchor_start": 80.74,
+        "purpose": "Tarjeta perforada"
+      },
+      {
+        "asset_id": "36ebbf2007df46beb0d025b65b84946d",
+        "start": 88.28,
+        "source_in": 0,
+        "duration": 0.22,
+        "gain_db": -25,
+        "fade_in": 0.01,
+        "fade_out": 0.04,
+        "anchor_word": "cifra",
+        "anchor_start": 88.28,
+        "purpose": "Contador mecánico"
+      },
+      {
+        "asset_id": "cfb8fdc77a744a5e86eda8d42f90f06b",
+        "start": 193.78,
+        "source_in": 0,
+        "duration": 1.5,
+        "gain_db": -28,
+        "fade_in": 0.05,
+        "fade_out": 0.3,
+        "anchor_word": "Después",
+        "anchor_start": 193.78,
+        "purpose": "Cambio de capítulo: Ascenso"
+      },
+      {
+        "asset_id": "cfb8fdc77a744a5e86eda8d42f90f06b",
+        "start": 253.3,
+        "source_in": 0,
+        "duration": 1.5,
+        "gain_db": -28,
+        "fade_in": 0.05,
+        "fade_out": 0.3,
+        "anchor_word": "Empieza",
+        "anchor_start": 253.3,
+        "purpose": "Cambio de capítulo: Trono"
+      },
+      {
+        "asset_id": "36ebbf2007df46beb0d025b65b84946d",
+        "start": 324.04,
+        "source_in": 0,
+        "duration": 0.22,
+        "gain_db": -25,
+        "fade_in": 0.01,
+        "fade_out": 0.04,
+        "anchor_word": "405,000",
+        "anchor_start": 324.04,
+        "purpose": "Contador de plantilla"
+      },
+      {
+        "asset_id": "cfb8fdc77a744a5e86eda8d42f90f06b",
+        "start": 352.24,
+        "source_in": 0,
+        "duration": 1.5,
+        "gain_db": -28,
+        "fade_in": 0.05,
+        "fade_out": 0.3,
+        "anchor_word": "12",
+        "anchor_start": 352.24,
+        "purpose": "Cambio de capítulo: Grieta"
+      },
+      {
+        "asset_id": "cfb8fdc77a744a5e86eda8d42f90f06b",
+        "start": 436.18,
+        "source_in": 0,
+        "duration": 1.5,
+        "gain_db": -28,
+        "fade_in": 0.05,
+        "fade_out": 0.3,
+        "anchor_word": "1991.",
+        "anchor_start": 436.18,
+        "purpose": "Cambio de capítulo: Caída"
+      },
+      {
+        "asset_id": "9ce07e5719534307aeefb5de0975891a",
+        "start": 448.68,
+        "source_in": 0,
+        "duration": 0.7,
+        "gain_db": -20,
+        "fade_in": 0.02,
+        "fade_out": 0.15,
+        "anchor_word": "1993.",
+        "anchor_start": 448.68,
+        "purpose": "Año de pérdida"
+      },
+      {
+        "asset_id": "9ce07e5719534307aeefb5de0975891a",
+        "start": 450.3,
+        "source_in": 0,
+        "duration": 0.7,
+        "gain_db": -20,
+        "fade_in": 0.02,
+        "fade_out": 0.15,
+        "anchor_word": "8.100",
+        "anchor_start": 450.3,
+        "purpose": "Pérdida récord"
+      },
+      {
+        "asset_id": "6091f58fc6084df992f4ff616be5c7db",
+        "start": 458.6,
+        "source_in": 0,
+        "duration": 2.6,
+        "gain_db": -25,
+        "fade_in": 0.02,
+        "fade_out": 0.15,
+        "anchor_word": "cae",
+        "anchor_start": 458.6,
+        "purpose": "Caída de la acción"
+      },
+      {
+        "asset_id": "553278559e414872a7ea1f7ac77336e8",
+        "start": 471.58,
+        "source_in": 0,
+        "duration": 1.35,
+        "gain_db": -26,
+        "fade_in": 0.02,
+        "fade_out": 0.2,
+        "anchor_word": "centavos.",
+        "anchor_start": 471.58,
+        "purpose": "Latido antes del clímax s36"
+      },
+      {
+        "asset_id": "ee9b55662cb8453eb11efaa649a93699",
+        "start": 482.26,
+        "source_in": 0,
+        "duration": 2,
+        "gain_db": -24,
+        "fade_in": 0.05,
+        "fade_out": 0.25,
+        "anchor_word": "despidos",
+        "anchor_start": 482.26,
+        "purpose": "Papel: despidos"
+      },
+      {
+        "asset_id": "36ebbf2007df46beb0d025b65b84946d",
+        "start": 499.34,
+        "source_in": 0,
+        "duration": 0.22,
+        "gain_db": -25,
+        "fade_in": 0.01,
+        "fade_out": 0.04,
+        "anchor_word": "220,000",
+        "anchor_start": 499.34,
+        "purpose": "Contador de plantilla"
+      },
+      {
+        "asset_id": "cfb8fdc77a744a5e86eda8d42f90f06b",
+        "start": 513.4,
+        "source_in": 0,
+        "duration": 1.5,
+        "gain_db": -28,
+        "fade_in": 0.05,
+        "fade_out": 0.3,
+        "anchor_word": "El",
+        "anchor_start": 513.4,
+        "purpose": "Cambio de capítulo: Gerstner"
+      },
+      {
+        "asset_id": "cfb8fdc77a744a5e86eda8d42f90f06b",
+        "start": 563.06,
+        "source_in": 0,
+        "duration": 1.5,
+        "gain_db": -28,
+        "fade_in": 0.05,
+        "fade_out": 0.3,
+        "anchor_word": "Al",
+        "anchor_start": 563.06,
+        "purpose": "Cambio de capítulo: Máquinas y personas"
+      },
+      {
+        "asset_id": "cfb8fdc77a744a5e86eda8d42f90f06b",
+        "start": 638.44,
+        "source_in": 0,
+        "duration": 1.5,
+        "gain_db": -28,
+        "fade_in": 0.05,
+        "fade_out": 0.3,
+        "anchor_word": "¿Qué",
+        "anchor_start": 638.44,
+        "purpose": "Cambio de capítulo: Legado"
+      }
+    ]
+  }
+}

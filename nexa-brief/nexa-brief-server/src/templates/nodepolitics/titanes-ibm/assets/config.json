@@ -1,0 +1,56 @@
+{
+ "activeId": "titanes-ibm",
+ "configs": [
+  {
+   "id": "titanes-ibm",
+   "design": "titanes",
+   "title": "El imperio que vendía seguridad",
+   "quality_policy_version": 5,
+   "audio": {
+    "src": "assets/sound-design/ibm/song-with-outro.mp3",
+    "narrationSrc": "assets/song-with-outro.mp3"
+   },
+   "lyricsUrl": "assets/lyrics.json",
+   "storyboardUrl": "assets/storyboard.json",
+   "seed": 2518,
+   "palette": {
+    "accent": "#1F6BFF",
+    "rim": "#66D1FF"
+   },
+   "narrative_id": "narrative_titanes_v1",
+   "outro": {
+    "enabled": true,
+    "use": "titanes.outro",
+    "start": 755.14,
+    "dur": 5.08,
+    "channel": "TITANES",
+    "thanks": "GRACIAS POR VER",
+    "cta": "SUSCRÍBETE",
+    "support": "Comparte estas historias.",
+    "handle": "",
+    "subscribeAt": 1.7,
+    "supportAt": 2.86
+   },
+   "components": [
+    "assets/components/tarjeta.js",
+    "/_tools/explainer-kit/designs/common/question.js"
+   ],
+   "captions": {
+    "enabled": false
+   },
+   "soundDesign": {
+    "version": 1,
+    "planUrl": "assets/sound-design/ibm/plan.json",
+    "effectsPlanUrl": "assets/sound-design/ibm/efectos-plan.json",
+    "effectsSrc": "assets/sound-design/ibm/voz-efectos-effects.wav",
+    "musicPlanUrl": "assets/sound-design/ibm/musica-plan.json",
+    "musicSrc": "assets/sound-design/ibm/musica.flac",
+    "masterSrc": "assets/sound-design/ibm/master.wav",
+    "creditsUrl": "assets/sound-design/ibm/SONIDO-IBM.md",
+    "voiceUnchanged": true,
+    "effectsUnchanged": true,
+    "ducking": true
+   }
+  }
+ ]
+}

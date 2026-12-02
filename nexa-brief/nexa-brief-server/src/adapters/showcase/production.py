@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import errno
 import hashlib
 import io
 import json
@@ -12,6 +13,7 @@ import re
 import shutil
 import signal
 import sys
+import tempfile
 import uuid
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
@@ -27,6 +29,7 @@ from src.core.explainer.production_templates import ID, definitions
 from src.core.task_ownership import start_owned_task, task_is_owned
 
 PREFIX = "/api/v1/explainer/files/"
+VALIDATION_VERSION = 4
 FIELDS = ("youtube_title", "youtube_description", "instagram_title", "instagram_description",
           "facebook_title", "facebook_description", "tiktok_caption")
 
@@ -181,6 +184,88 @@ def _definition_directory(templates, ident):
     return definition_file(templates, ident).parent
 
 
+def _writable_directory(path):
+    """Check the nearest existing parent without creating anything."""
+    path = Path(path)
+    while not path.exists() and path != path.parent:
+        path = path.parent
+    return path.is_dir() and os.access(path, os.W_OK | os.X_OK)
+
+
+def _permission_issues(source, target, definition, shared):
+    issues = []
+    if not _writable_directory(source.parent):
+        issues.append('La aplicación no tiene permiso para mover el proyecto de Sandbox')
+    for directory in (source, *(p for p in source.rglob('*') if not p.is_symlink() and p.is_dir())):
+        if not os.access(directory, os.R_OK | os.W_OK | os.X_OK):
+            issues.append(f'La aplicación no tiene permiso para gestionar el directorio {directory.relative_to(source)}')
+            break
+    if not _writable_directory(target.parent):
+        issues.append('La aplicación no tiene permiso para escribir en la categoría de destino')
+    if not _writable_directory(definition if shared else definition.parent):
+        issues.append('La aplicación no tiene permiso para registrar la definición del diseño')
+    return issues
+
+
+def _owner(path, fallback=None):
+    try:
+        info = path.stat()
+    except FileNotFoundError:
+        return fallback
+    return [info.st_uid, (info.st_mode >> 6) & 7]
+
+
+def _retain_owner(path, owner, *, directory=False):
+    if owner is None:
+        return
+    from src.adapters.showcase.owner_access import retain_owner
+    retain_owner(path, owner[0], owner[1], directory=directory)
+    fd = os.open(path, os.O_RDONLY | (getattr(os, 'O_DIRECTORY', 0) if directory else 0))
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _write_owned(path, value, owner, *, acl_template=None):
+    # Configure the new inode before replacing the old one, so an ACL failure
+    # cannot leave the existing file inaccessible.
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    previous = path if path.is_file() else acl_template
+    fd, name = tempfile.mkstemp(prefix='.showcase-', dir=path.parent)
+    temporary = Path(name)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as stream:
+            json.dump(value, stream, ensure_ascii=False, indent=2)
+            stream.write('\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+        if previous is not None:
+            from src.adapters.showcase.owner_access import copy_access
+            copy_access(previous, temporary)
+        _retain_owner(temporary, owner)
+        os.replace(temporary, path)
+        directory = os.open(path.parent, os.O_RDONLY | getattr(os, 'O_DIRECTORY', 0))
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+async def _run_transfer(function, *args):
+    """Do not start rollback while a cancelled filesystem worker still runs."""
+    worker = asyncio.create_task(asyncio.to_thread(function, *args))
+    try:
+        return await asyncio.shield(worker)
+    except asyncio.CancelledError:
+        try:
+            await worker
+        finally:
+            raise
+
+
 class FilesystemDesignProduction:
     def __init__(self, showcase=None, capture=None):
         if showcase is None:
@@ -299,7 +384,7 @@ class FilesystemDesignProduction:
             state = "draft"
             issues.append("Los archivos cambiaron después de validar; vuelve a validar")
         from src.adapters.showcase.technical_review import selection_signature
-        if state == 'ready' and (record.get('validation_version') != 3 or
+        if state == 'ready' and (record.get('validation_version') != VALIDATION_VERSION or
                 record.get('selection_signature') != selection_signature(draft)):
             state = 'draft'
             issues.append('Verifica la selección y las rutas con el flujo técnico actualizado')
@@ -312,7 +397,7 @@ class FilesystemDesignProduction:
                 "warnings": _review_notes(info),
                 "error": record.get("error"), "can_pass": state == "ready" and not issues,
                 "component_count": record.get("component_count", 0),
-                "report": record.get("report"), "validation_version": 3,
+                "report": record.get("report"), "validation_version": VALIDATION_VERSION,
                 "styles": [{"id": row["id"], "name": row["name"]} for row in styles["styles"]],
                 "destination": f"{'bundled' if info.get('is_new_design') else 'productions'}/{category_node.folder if category_node else folder}/{project}"}
 
@@ -414,6 +499,10 @@ class FilesystemDesignProduction:
             from src.config.content_paths import production_root
             target = (settings.templates_dir if info.get('is_new_design') else production_root()) / self._categories(draft) / project
             report = await asyncio.to_thread(review_files, source, folder, project, target, rewrite_references)
+            if info.get('is_new_design'):
+                ident = shared[0] if shared else design_id(folder, project)
+                definition = _definition_directory(settings.templates_dir, ident)
+                report['issues'].extend(_permission_issues(source, target, definition, shared))
             item = self.showcase.projects._item(folder, project, set())
             catalog = shared[2] if shared else self.showcase.projects._catalog(item)[0]
             if info.get('is_new_design') and (not catalog['entries'] or any(not e.get('summary') or not e.get('label') or
@@ -457,7 +546,7 @@ class FilesystemDesignProduction:
                 except PromoteError as exc:
                     report['issues'].append(str(exc))
             record.update(state='failed' if report['issues'] else 'ready', fingerprint=original,
-                selection_signature=selection_signature(draft), validation_version=3,
+                selection_signature=selection_signature(draft), validation_version=VALIDATION_VERSION,
                 component_count=len(catalog['entries']), report=report,
                 error='; '.join(report['issues'])[:1500] if report['issues'] else None)
         except Exception as exc:
@@ -489,6 +578,9 @@ class FilesystemDesignProduction:
                 raise ProductionConflict("El destino ya existe; no se sobrescribe")
             if shared and (shared[1].get('production_template') or (definition / '.production-transaction.json').exists()):
                 raise ProductionConflict('El diseño compartido ya tiene una demo o un traslado pendiente')
+            permission_issues = _permission_issues(source, target, definition, shared)
+            if permission_issues:
+                raise ProductionError('; '.join(permission_issues))
             if source.stat().st_dev != settings.templates_dir.stat().st_dev:
                 raise ProductionConflict("El traslado entre discos requiere una migración supervisada")
             info = {**json.loads((source / "info.json").read_text()), 'is_new_design': draft['demo']}
@@ -552,6 +644,8 @@ class FilesystemDesignProduction:
             manifest = json.loads((source / "manifest.json").read_text()) if (source / "manifest.json").exists() else {}
             protected = {name: (source / name).read_text() if (source / name).exists() else None
                          for name in ("manifest.json", "info.json", "production-template.json")}
+            source_owner = _owner(source)
+            file_owners = {name: _owner(source / name, [source_owner[0], 6]) for name in protected}
             record = self._record(source)
             record_before = json.loads(json.dumps(record))
             poster_data = _existing_card_poster(self.layout, source, folder, project)
@@ -560,6 +654,8 @@ class FilesystemDesignProduction:
             old_video = get_video(project)
             old_showcase = collection('showcase_designs').get(ident)
             old_definition = (definition / 'design.json').read_text() if shared else None
+            definition_parent_owner = _owner(definition.parent, _owner(settings.templates_dir))
+            definition_owner = _owner(definition / 'design.json', [definition_parent_owner[0], 6])
             journal_path = self.layout.runtime_dir / 'design-production' / (ident + '.json')
             transaction = uuid.uuid4().hex
             journal = {'state': 'moving', 'transaction': transaction, 'folder': folder, 'project': project,
@@ -567,16 +663,34 @@ class FilesystemDesignProduction:
                 'engine_move': engine_move,
                 'record': record, 'old_showcase': old_showcase, 'old_video': old_video,
                 'design_id': ident, 'old_definition': old_definition,
+                'file_owners': file_owners, 'definition_owner': definition_owner,
                 'added_card_poster': poster_hash,
                 'old_categories': old_config.get('categories', {})}
             _write(_safe(source, 'work', 'production', 'transaction.json'), {'id': transaction})
             _write(journal_path, journal)
             moved_here = False
+            copied = False
+            cleanup_started = False
+            held_digest = None
             engine_applied = False
             definition_created = False
             try:
                 target.parent.mkdir(parents=True, exist_ok=True)
-                os.rename(source, target)
+                try:
+                    os.rename(source, target)
+                except OSError as exc:
+                    if exc.errno != errno.EXDEV:
+                        raise
+                    # Distinct bind mounts can report the same st_dev yet still
+                    # reject rename. Only that same-filesystem case is handled
+                    # automatically; real cross-disk moves remain supervised.
+                    if source.stat().st_dev != target.parent.stat().st_dev:
+                        raise ProductionConflict('El traslado entre discos requiere una migración supervisada') from exc
+                    from src.adapters.showcase.verified_transfer import prepare_copy
+                    journal['transfer_mode'] = 'verified_copy'
+                    _write(journal_path, journal)
+                    copied = True
+                    held_digest = await _run_transfer(prepare_copy, source, target, transaction)
                 moved_here = True
                 _write_card_poster(target, poster_data)
                 for relative in originals:
@@ -586,11 +700,12 @@ class FilesystemDesignProduction:
                     shared_categories=draft["shared_categories"], status="en preparación", demo=True, editorial_status="pending",
                     engine=info.get("engine"), duration_seconds=_known_duration(target),
                     demo_summary=draft["description"], review_requirements=current["warnings"])
-                _write(target / "manifest.json", manifest)
+                _write_owned(target / "manifest.json", manifest, file_owners['manifest.json'])
                 info.update(title=draft["title"], summary=draft["description"], design=ident, status="en preparación")
-                _write(target / "info.json", info)
-                _write(target / "production-template.json", {"design_id": ident, "demo": True,
-                    "origin": f"sandbox/{folder}/{project}"})
+                _write_owned(target / "info.json", info, file_owners['info.json'])
+                _write_owned(target / "production-template.json", {"design_id": ident, "demo": True,
+                    "origin": f"sandbox/{folder}/{project}"}, file_owners['production-template.json'],
+                    acl_template=target / 'info.json')
                 old_prefix = PREFIX + f"sandbox/{folder}/{project}/"
                 new_prefix = PREFIX + f"bundled/{new_folder}/{project}/"
                 marker = {"folder": f"{new_folder}/{project}", "demo": True,
@@ -612,6 +727,7 @@ class FilesystemDesignProduction:
                         preview_url=new_prefix + "index.html", episodes=[], production_template=marker)
                     definition.mkdir(parents=True)
                     definition_created = True
+                    _retain_owner(definition, _owner(definition.parent), directory=True)
                 apply_engine_move(settings.templates_dir, engine_move, design)
                 engine_applied = engine_move is not None
                 if not engine_move and info.get('engine'):
@@ -624,8 +740,8 @@ class FilesystemDesignProduction:
                         design['legacy_engine_roots'] = list(dict.fromkeys(aliases))
                 _write(definition / '.production-transaction.json', {'id': transaction})
                 if not shared:
-                    _write(definition / "catalog.json", catalog)
-                _write(definition / "design.json", design)
+                    _write_owned(definition / "catalog.json", catalog, definition_owner)
+                _write_owned(definition / "design.json", design, definition_owner)
                 if verified_thumbnails:
                     try:
                         from src.core.explainer.catalog import load_video
@@ -654,12 +770,29 @@ class FilesystemDesignProduction:
                              "folder_key": f"bundled/{new_folder}/{project}"})
                 record.update(state="production", draft=draft)
                 _write(self._record_path(target), record)
+                if copied:
+                    from src.adapters.showcase.verified_transfer import verify_held_copy, sync_tree, finish_copy
+                    await _run_transfer(verify_held_copy, source, target, transaction, held_digest)
+                    await _run_transfer(sync_tree, target)
+                    journal['state'] = 'cleanup_started'
+                    _write(journal_path, journal)
+                    cleanup_started = True
+                    await _run_transfer(finish_copy, source, target, transaction)
                 _write(journal_path, {'state': 'complete', 'folder': folder, 'project': project,
                                      'destination': f'{new_folder}/{project}', 'design_id': ident})
-            except BaseException:
+            except BaseException as exc:
+                if cleanup_started:
+                    if isinstance(exc, asyncio.CancelledError):
+                        raise
+                    raise ProductionConflict('La demo está registrada; queda pendiente recuperar la limpieza del traslado') from exc
                 if engine_applied:
                     rollback_engine_move(settings.templates_dir, engine_move)
-                if moved_here and target.exists():
+                if copied:
+                    from src.adapters.showcase.verified_transfer import rollback_copy
+                    await _run_transfer(rollback_copy, source, target, transaction)
+                    record_before['fingerprint'] = fingerprint(source)
+                    _write(self._record_path(source), record_before)
+                elif moved_here and target.exists():
                     for relative, value in originals.items():
                         (target / relative).write_text(value)
                     for name, value in protected.items():
@@ -667,6 +800,7 @@ class FilesystemDesignProduction:
                             (target / name).unlink(missing_ok=True)
                         else:
                             (target / name).write_text(value)
+                            _retain_owner(target / name, file_owners.get(name))
                     _remove_added_card_poster(target, poster_hash)
                     os.rename(target, source)
                     record_before['fingerprint'] = fingerprint(source)
@@ -674,9 +808,12 @@ class FilesystemDesignProduction:
                 if definition_created and definition.exists():
                     shutil.rmtree(definition)
                 elif shared and definition.exists():
-                    if old_definition is not None:
-                        (definition / 'design.json').write_text(old_definition)
-                    (definition / '.production-transaction.json').unlink(missing_ok=True)
+                    ownership = definition / '.production-transaction.json'
+                    if ownership.is_file() and json.loads(ownership.read_text()).get('id') == transaction:
+                        if old_definition is not None:
+                            (definition / 'design.json').write_text(old_definition)
+                            _retain_owner(definition / 'design.json', definition_owner)
+                        ownership.unlink(missing_ok=True)
                 with _config_lock(config_path):
                     latest = json.loads(config_path.read_text())
                     for key, node in latest['categories'].items():
@@ -795,7 +932,7 @@ class FilesystemDesignProduction:
         async with coordination('showcase'), AsyncFileLock(settings.templates_dir / '.pass-to-production.lock'):
             for path in root.glob('*.json'):
                 journal = json.loads(path.read_text())
-                if journal.get('state') != 'moving':
+                if journal.get('state') not in {'moving', 'cleanup_started'}:
                     continue
                 folder, project, destination = (journal[k] for k in ('folder','project','target_folder'))
                 if not all(isinstance(value, str) and ID.fullmatch(value) for value in (folder, project, destination)):
@@ -807,10 +944,23 @@ class FilesystemDesignProduction:
                 ident = journal.get('design_id') or design_id(folder, project)
                 if not isinstance(ident, str) or not ID.fullmatch(ident):
                     raise ProductionError('Identidad de diseño inválida en el diario')
+                if journal.get('state') == 'cleanup_started':
+                    if journal.get('transfer_mode') != 'verified_copy':
+                        raise ProductionError('Diario de limpieza inválido')
+                    from src.adapters.showcase.verified_transfer import finish_copy
+                    await _run_transfer(finish_copy, source, target, journal['transaction'])
+                    _write(path, {'state': 'complete', 'folder': folder, 'project': project,
+                                  'destination': f'{destination}/{project}', 'design_id': ident})
+                    continue
                 from src.core.explainer.engine_locations import rollback_engine_move
                 rollback_engine_move(settings.templates_dir, journal.get('engine_move'))
                 marker = target / 'work/production/transaction.json'
-                if not source.exists() and target.is_dir() and marker.is_file() and json.loads(marker.read_text()).get('id') == journal['transaction']:
+                if journal.get('transfer_mode') == 'verified_copy':
+                    from src.adapters.showcase.verified_transfer import rollback_copy
+                    await _run_transfer(rollback_copy, source, target, journal['transaction'])
+                    journal['record']['fingerprint'] = fingerprint(source)
+                    _write(self._record_path(source), journal['record'])
+                elif not source.exists() and target.is_dir() and marker.is_file() and json.loads(marker.read_text()).get('id') == journal['transaction']:
                     for relative, value in journal['originals'].items():
                         _safe(target, *relative.split('/')).write_text(value)
                     for relative, value in journal['protected'].items():
@@ -819,6 +969,7 @@ class FilesystemDesignProduction:
                             file.unlink(missing_ok=True)
                         else:
                             file.write_text(value)
+                            _retain_owner(file, journal.get('file_owners', {}).get(relative))
                     _remove_added_card_poster(target, journal.get('added_card_poster'))
                     os.rename(target, source)
                     journal['record']['fingerprint'] = fingerprint(source)
@@ -831,6 +982,7 @@ class FilesystemDesignProduction:
                         shutil.rmtree(definition)
                     else:
                         (definition / 'design.json').write_text(old_definition)
+                        _retain_owner(definition / 'design.json', journal.get('definition_owner'))
                         ownership.unlink(missing_ok=True)
                 from src.core.category_creation import _config_lock, _write_config_atomically
                 from src.core.categories import reload_categories

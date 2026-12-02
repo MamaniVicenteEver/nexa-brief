@@ -13,9 +13,10 @@ from fastapi.responses import StreamingResponse
 from src.adapters.data.publication_factory import get_publication_components
 from src.adapters.data.licensed_reel_music import LicensedReelMusic
 from src.core.image_posts.models import PublicationRecord
+from src.core.image_posts.deletion import ImagePostDeletionService
 from src.core.image_posts.service import ImagePostError, ImagePostService
 from src.presentation.api.schemas.image_posts_schema import (
-    CreateDeliveriesRequest, ImagePostPatchRequest, ImageFormatExportRequest, PlanCreateRequest,
+    CreateDeliveriesRequest, ImagePostDeletionRequest, ImagePostPatchRequest, ImageFormatExportRequest, PlanCreateRequest,
     PlanUpdateRequest, ReconcileRequest, RenderRequest, ReviewRequest,
 )
 from src.presentation.api.image_post_access import (
@@ -297,6 +298,42 @@ async def list_image_posts(
                 else:
                     items.append(_post_json(record))
         return {"items": items, "next_cursor": page.next_cursor, "as_of": page.as_of}
+    except Exception as exc:
+        _raise(exc)
+
+
+@router.get("/{post_id}/deletion-preview")
+async def image_post_deletion_preview(
+    post_id: str, identity: ImageSession = Depends(require_image_session)
+) -> dict[str, Any]:
+    service = get_image_post_service()
+    try:
+        records = service.repository.records_for_post(post_id)
+        if not records:
+            raise ImagePostError("IMAGE_POST_NOT_FOUND", "Publicación de imagen no encontrada", 404)
+        for record in records:
+            _authorize_record(identity, record)
+        return ImagePostDeletionService(service).preview(post_id)
+    except Exception as exc:
+        _raise(exc)
+
+
+@router.delete("/{post_id}")
+async def delete_image_post(
+    post_id: str,
+    body: ImagePostDeletionRequest,
+    identity: ImageSession = Depends(require_image_session),
+) -> dict[str, Any]:
+    service = get_image_post_service()
+    try:
+        records = service.repository.records_for_post(post_id)
+        if not records:
+            raise ImagePostError("IMAGE_POST_NOT_FOUND", "Publicación de imagen no encontrada", 404)
+        for record in records:
+            _authorize_record(identity, record)
+        return await ImagePostDeletionService(service).delete(
+            post_id, body.confirmation_snapshot
+        )
     except Exception as exc:
         _raise(exc)
 

@@ -1,0 +1,266 @@
+{
+  "schema_version": 2,
+  "category": "node_politics",
+  "preserve_opening": true,
+  "thumbnail": {
+    "text_only": {
+      "lines": [
+        "EL GIGANTE",
+        "QUE ROMPIÓ",
+        "SU PALABRA"
+      ],
+      "highlight": "SU PALABRA",
+      "pair_title": "A"
+    },
+    "with_image": {
+      "text": "EL GIGANTE SANGRA",
+      "image": "ibm-system360-sala.jpg",
+      "composition": "Sala de computadoras System/360 de los años sesenta a la derecha, en duotono azul; titular a la izquierda.",
+      "pair_title": "B",
+      "image_side": "right",
+      "image_review": [
+        {
+          "image": "ibm-system360-sala.jpg",
+          "verdict": "elegida",
+          "reason": "Sala real de máquinas IBM de la época del apogeo; dominio público; comunica escala y poder."
+        },
+        {
+          "image": "ibm-armonk2.jpg",
+          "verdict": "alternativa",
+          "reason": "Sede de Armonk, pero menos reconocible a 320 px."
+        }
+      ]
+    },
+    "tabloid": {
+      "text": "EL PRECIO DEL PODER",
+      "image": "ibm-system360-sala.jpg",
+      "image_side": "right",
+      "image_after": null,
+      "accent": "",
+      "bullet": "1993",
+      "bullet_scale": 1.0,
+      "image_review": [
+        {
+          "image": "ibm-system360-sala.jpg",
+          "verdict": "elegida",
+          "reason": "Sala real de computadoras IBM: muestra la escala del imperio y su crédito consta en el proyecto."
+        }
+      ],
+      "before_label": "",
+      "after_label": "",
+      "mode": "impact",
+      "palette": "brand",
+      "strap": "",
+      "seal": "",
+      "tape_text": "",
+      "marker": false,
+      "target": [
+        0.72,
+        0.52
+      ],
+      "focus": null,
+      "pair_title": "C"
+    },
+    "chosen": "text_only",
+    "kicker": "IBM · TITANES"
+  },
+  "titles": {
+    "youtube": [
+      {
+        "option": "A",
+        "text": "IBM: el imperio que vendía seguridad",
+        "strategy": 1,
+        "emotion": "Asombro"
+      },
+      {
+        "option": "B",
+        "text": "Cómo IBM rompió su promesa y perdió 8.100 millones",
+        "strategy": 4,
+        "emotion": "Tensión"
+      },
+      {
+        "option": "C",
+        "text": "405.000 empleados, una promesa y la caída de IBM",
+        "strategy": 9,
+        "emotion": "Inquietud"
+      }
+    ],
+    "facebook": {
+      "title": "El imperio que vendía seguridad",
+      "first_line": "En 1993, IBM abandonó su tradición de evitar los despidos por falta de trabajo. Esta es la historia de cómo llegó ahí."
+    },
+    "tiktok": {
+      "caption": "Así cayó el gigante que prometía una carrera entera"
+    },
+    "chosen": "A"
+  },
+  "description": {
+    "hook": "En 1993, la empresa que había encabezado la bolsa de Estados Unidos perdió 8.101 millones de dólares y rompió su tradición de evitar los despidos por falta de trabajo.",
+    "context": "De las tarjetas perforadas de Hollerith al System/360, del PC de 1981 a la inteligencia artificial: cómo IBM construyó un imperio, por qué se agrietó y quién pagó el precio. Las cifras proceden de informes anuales de IBM, documentos judiciales y prensa de referencia (ver fuentes).",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "El día que el gigante sangró"
+      },
+      {
+        "at": "1:11",
+        "title": "Un agujero del tamaño de un dato"
+      },
+      {
+        "at": "3:13",
+        "title": "La apuesta de cinco mil millones"
+      },
+      {
+        "at": "4:13",
+        "title": "El imperio azul"
+      },
+      {
+        "at": "5:44",
+        "title": "La máquina que se escapó"
+      },
+      {
+        "at": "7:04",
+        "title": "Tres años en rojo"
+      },
+      {
+        "at": "8:33",
+        "title": "El hombre que no quería una visión"
+      },
+      {
+        "at": "9:23",
+        "title": "Máquinas que ganan, gente que pierde"
+      },
+      {
+        "at": "10:38",
+        "title": "Lo que queda del imperio"
+      }
+    ],
+    "reflection": "IBM sobrevivió a su propio imperio. La seguridad que vendía a sus clientes dejó de ser la que ofrecía a su gente.",
+    "question": "¿Quién te promete hoy una carrera entera?",
+    "gratitude": "G1_identidad",
+    "gratitude_topic": ""
+  },
+  "sources": [
+    "https://www.ibm.com/history/ctr-and-ibm",
+    "https://www.bitsavers.org/pdf/ibm/generalInfo/IBM_Thirty_Years_of_Mangement_Briefings_1958-1988.pdf",
+    "https://www.ibm.com/history/system-360",
+    "https://www.ibm.com/history/personal-computer",
+    "https://www.justice.gov/atr/case-document/united-states-memorandum-1969-case",
+    "https://www.justice.gov/archives/atr/technological-innovation-and-monopolization",
+    "https://www.ibm.com/investor/att/pdf/IBM_Annual_Report_1994.pdf",
+    "https://www.documentcloud.org/documents/7206573-2020-09-02-IBM-LOD-Amended-Final-1-003.html",
+    "https://cases.justia.com/federal/district-courts/new-york/nysdce/7%3A2021cv09928/570631/80/0.pdf",
+    "https://newsroom.ibm.com/2026-03-17-ibm-completes-acquisition-of-confluent%2C-making-real-time-data-the-engine-of-enterprise-ai-and-agents",
+    "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/51143/000005114326000010/ibm-20251231_d2.htm",
+    "https://www.ibm.com/responsibility/data-and-policies",
+    "https://www.ibm.com/history/deep-blue",
+    "https://encyclopedia.ushmm.org/content/en/article/locating-the-victims",
+    "https://www.ibm.com/history/sabre",
+    "https://www.ibm.com/history/apollo",
+    "https://www.nasa.gov/wp-content/uploads/static/history/computers/Ch8-2.html",
+    "https://www.ibm.com/history/watson-jeopardy",
+    "https://news.lenovo.com/pressroom/press-releases/lenovo-completes-acquisition-ibms-personal-computing-division/",
+    "https://www.ibm.com/investor/news/ibm-completes-acquisition-of-red-hat",
+    "https://www.sec.gov/Archives/edgar/data/1720671/000119312525037910/d898526dex991.htm",
+    "https://www.ibm.com/investor/att/pdf/IBM-completes-separation-of-Kyndryl-11042021.pdf",
+    "https://www.sec.gov/Archives/edgar/data/1867072/000110465921134456/tm2131654d1_ex99-1.htm"
+  ],
+  "credits": [
+    "Réplica de tabuladora Hollerith en museo — Tomwsulcer; CC0 1.0 Universal (http://creativecommons.org/publicdomain/zero/1.0/deed.en); fuente: https://commons.wikimedia.org/wiki/File:Hollerith_census_machine_at_CHM_by_Tomwsulcer.jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Cambios realizados: animado.",
+    "Retrato de Herman Hollerith — Charles Milton Bell; Dominio público (EE. UU.; vida + 100 años o menos) (https://creativecommons.org/publicdomain/mark/1.0/); fuente: https://commons.wikimedia.org/wiki/File:Herman_Hollerith,_head-and-shoulders_portrait,_facing_left_LCCN96502521.jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Cambios realizados: animado.",
+    "Almacenamiento de tarjetas perforadas — NARA; Dominio público: obra del Gobierno federal de EE. UU. (https://commons.wikimedia.org/wiki/Template:PD-USGov); fuente: https://commons.wikimedia.org/wiki/File:IBM_card_storage.NARA.jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Cambios realizados: animado.",
+    "IBM System/360 modelo 30 — ArnoldReinhold; CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0); fuente: https://commons.wikimedia.org/wiki/File:IBM_System_360_model_30_profile.agr.jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Adaptación audiovisual: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/; su uso queda condicionado a confirmar que todos los componentes del audiovisual permiten esa distribución. Cambios realizados: animado.",
+    "Sala de IBM 2030 en New Haven — Warren K. Leffler; Dominio público: donación US News & World Report (https://www.loc.gov/resource/ppmsca.89395/); fuente: https://commons.wikimedia.org/wiki/File:IBM_2030_in_New_Haven.jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Cambios realizados: animado.",
+    "Consola System/360 modelo 65 — Living Computers: Museum+Labs; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0); fuente: https://commons.wikimedia.org/wiki/File:Console,_IBM_System_360_Model_65.jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Adaptación audiovisual: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/; su uso queda condicionado a confirmar que todos los componentes del audiovisual permiten esa distribución. Cambios realizados: animado.",
+    "Sala de computación del centro Ames de NASA — NASA Ames Research Center / NASA; Dominio público: obra del Gobierno federal de EE. UU. (https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA); fuente: https://commons.wikimedia.org/wiki/File:Data_Processing_System_at_Ames_Research_Center_(A-31180).jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Cambios realizados: animado.",
+    "Computadora IBM 7090 — NASA Ames Research Center / Emerson Shaw; Dominio público: obra del Gobierno federal de EE. UU. (https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA); fuente: https://commons.wikimedia.org/wiki/File:IBM_7090_computer.jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Cambios realizados: animado.",
+    "Sede IBM Armonk — Mark Hillary; CC BY 2.0 (https://creativecommons.org/licenses/by/2.0); fuente: https://commons.wikimedia.org/wiki/File:IBM_Armonk_corporate_headquarters_unusual_view.jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Cambios realizados: animado.",
+    "IBM PC 5150 con monitor 5151 y teclado — Ruben de Rijcke; fondo eliminado por Gwolf; CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); fuente: https://commons.wikimedia.org/wiki/File:Ibm_pc_5150.jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Adaptación audiovisual: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/; su uso queda condicionado a confirmar que todos los componentes del audiovisual permiten esa distribución. Cambios realizados: animado.",
+    "IBM PC en museo — Rama & Musée Bolo; CC BY-SA 2.0 fr (https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en); fuente: https://commons.wikimedia.org/wiki/File:IBM_PC-IMG_7271.jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Adaptación audiovisual: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/; su uso queda condicionado a confirmar que todos los componentes del audiovisual permiten esa distribución. Cambios realizados: animado.",
+    "Deep Blue en museo — Erik Pitti from San Diego, CA, USA; CC BY 2.0 (https://creativecommons.org/licenses/by/2.0); fuente: https://commons.wikimedia.org/wiki/File:Say_hello_to_Deep_Blue_(2586059148).jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Cambios realizados: animado.",
+    "IBM zEnterprise EC12 — Agiorgio; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0); fuente: https://commons.wikimedia.org/wiki/File:Glowing_IBM_zEnterprise_EC12.JPG; modificaciones previstas: recorte, zoom y duotono, según montaje. Adaptación audiovisual: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/; su uso queda condicionado a confirmar que todos los componentes del audiovisual permiten esa distribución. Cambios realizados: animado.",
+    "IBM z13 y LinuxONE Rockhopper — Agiorgio; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0); fuente: https://commons.wikimedia.org/wiki/File:IBM_z13_and_LinuxONE_Rockhopper.jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Adaptación audiovisual: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/; su uso queda condicionado a confirmar que todos los componentes del audiovisual permiten esa distribución. Cambios realizados: animado.",
+    "IBM Quantum System One — OJB Quantum (Onri Jay Benally); CC BY 4.0 (https://creativecommons.org/licenses/by/4.0); fuente: https://commons.wikimedia.org/wiki/File:IBM_Quantum_System_One.jpg; modificaciones previstas: recorte, zoom y duotono, según montaje. Cambios realizados: animado.",
+    "Anton — The Anton Project Authors; SIL Open Font License 1.1 (https://scripts.sil.org/OFL); fuente: https://github.com/googlefonts/AntonFont.git",
+    "Inter — The Inter Project Authors; SIL Open Font License 1.1 (https://scripts.sil.org/OFL); fuente: https://github.com/rsms/inter",
+    "Adaptación audiovisual bajo CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/",
+    "Música: «Crypto» — Kevin MacLeod (incompetech.com) — CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/ — recortada y mezclada",
+    "Música: «Dark Times» — Kevin MacLeod (incompetech.com) — CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/ — recortada y mezclada",
+    "Efectos de sonido: síntesis propia (sfx_synth.py, Nexa Brief)",
+    "Narración: voz sintética Gemini TTS (voz Alnilam); condiciones de uso del proveedor pendientes de registrar",
+    "Ilustraciones de ejecutivos, manos y objetos: biblioteca TITANES derivada de referencias sin licencia documentada; uso pendiente de verificar antes de publicar",
+    "Este video es una adaptación audiovisual distribuida bajo CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  "tags": {
+    "youtube": [
+      "IBM",
+      "historia de IBM",
+      "Big Blue",
+      "Thomas Watson",
+      "System 360",
+      "IBM PC",
+      "Lou Gerstner",
+      "despidos IBM",
+      "historia empresarial",
+      "imperios empresariales",
+      "economía",
+      "TITANES"
+    ],
+    "youtube_hashtags": [
+      "#IBM",
+      "#NodePolitics",
+      "#NodeEconomy"
+    ],
+    "tiktok": [
+      "#IBM",
+      "#economia",
+      "#Historia"
+    ],
+    "facebook": [
+      "#IBM",
+      "#Historia"
+    ]
+  },
+  "pinned_comment": "Dato extra: en 1985 IBM tenía más de 405.000 empleados; a finales de 1994, menos de 220.000. ¿Quién te promete hoy una carrera entera? ¿Qué gigante quieres que contemos después?",
+  "strategies_used": {
+    "title": "title_alarmista_v1",
+    "thumbnail": "thumb_two_modes_v1",
+    "platforms": "platforms_v1",
+    "description": "desc_nine_blocks_v1",
+    "gratitude": "gratitude_rotation_v1",
+    "tags": "tags_minimal_v1",
+    "pinned": "pinned_fact_two_questions_v1",
+    "narrative": "narrative_titanes_v1"
+  },
+  "youtube_title": "IBM: el imperio que vendía seguridad",
+  "youtube_title_alternatives": [
+    "Cómo IBM rompió su promesa y perdió 8.100 millones",
+    "405.000 empleados, una promesa y la caída de IBM"
+  ],
+  "youtube_description": "En 1993, la empresa que había encabezado la bolsa de Estados Unidos perdió 8.101 millones de dólares y rompió su tradición de evitar los despidos por falta de trabajo.\n\n¿Quién te promete hoy una carrera entera?\n\n#IBM #NodePolitics #NodeEconomy",
+  "youtube_tags": [
+    "IBM",
+    "historia de IBM",
+    "Big Blue",
+    "Thomas Watson",
+    "System 360",
+    "IBM PC",
+    "Lou Gerstner",
+    "despidos IBM",
+    "historia empresarial",
+    "imperios empresariales",
+    "economía",
+    "TITANES"
+  ],
+  "facebook_title": "El imperio que vendía seguridad",
+  "facebook_description": "En 1993, IBM abandonó su tradición de evitar los despidos por falta de trabajo. Esta es la historia de cómo llegó ahí.\n\n¿Quién te promete hoy una carrera entera?\n\n#IBM #Historia",
+  "tiktok_caption": "Así cayó el gigante que prometía una carrera entera\n\n¿Quién te promete hoy una carrera entera?",
+  "tiktok_hashtags": [
+    "#IBM",
+    "#economia",
+    "#Historia"
+  ],
+  "thumbnail_text": "EL GIGANTE QUE ROMPIÓ SU PALABRA",
+  "gratitude_used": "G1_identidad"
+}

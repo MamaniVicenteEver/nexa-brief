@@ -40,14 +40,22 @@ def plan_request(minutes):
 
 
 async def create(producer, *, category, design, topic, description, minutes, short, character,
-                 creation_key=None, request_digest=None):
+                 creation_key=None, request_digest=None, external_editorial=False):
+    execution = ({"external_editorial": True} if external_editorial else
+                 {"agent": "claude", "not_before": flow.FAR_FUTURE})
     rec = await producer.submit(category_path=category, design=design, topic=topic, description=description,
-                                agent='claude', minutes=minutes, short_test=short, character_id=None,
-                                auto_record=False, not_before=flow.FAR_FUTURE,
-                                **flow.creation_options(creation_key, request_digest))
+                                minutes=minutes, short_test=short, character_id=None, auto_record=False,
+                                **execution, **flow.creation_options(creation_key, request_digest))
+    return await initialize(producer, rec)
+
+
+async def initialize(producer, rec, *, resume=False):
     rec = await flow.open_record(producer, rec)
     root = root_of(producer, rec)
-    args = ['new', design, rec['video_id'], '--title', topic, '--folder', producer._root(rec).name]
+    design = rec["design"]
+    args = ['new', design, rec['video_id'], '--title', rec['topic'], '--folder', producer._root(rec).name]
+    if resume and root.exists():
+        args += ['--force']
     if rec.get('target_minutes'):
         args += ['--minutes', f"{rec['target_minutes']:g}"]
     code, output = await producer._kit(args)
@@ -57,7 +65,7 @@ async def create(producer, *, category, design, topic, description, minutes, sho
     producer._prepare_video(rec, root)
     config_path = root / 'assets/config.json'
     config = json.loads(config_path.read_text(encoding='utf-8'))
-    if design == 'rough':
+    if design == 'rough' or rough_catalog.storyboard_profile(design) is not None:
         config['configs'][0]['assistant_shared_domain_components'] = True
     config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return rec
@@ -250,7 +258,7 @@ def _publication_example():
     return publication.publication_example()
 
 
-def brief_publication(rec, root):
+def brief_publication(rec, root, *, strategies=None):
     if root is None:
         raise StageError([{'campo': 'job', 'problema': 'the video is missing'}], 'ERR_WRONG_STAGE')
     from src.core.agente.designs import noticiero
@@ -261,7 +269,7 @@ def brief_publication(rec, root):
     context = publication.publication_context(
         root, design_id=rec.get('design', NAME), category=rec['category_path'].split('/')[0],
         example_payload=_publication_example(), segments=segments,
-        strategies=_publication_strategies(rec, root))
+        strategies=strategies or _publication_strategies(rec, root))
     question = next((row.get('on_screen_question') for row in rows if row.get('on_screen_question')), None)
     story = narrative.get_service().get(rec['narrative_id']) if rec.get('narrative_id') else None
     repeats = bool(story and story.checks.pinned_repeats_question and question)
@@ -270,7 +278,7 @@ def brief_publication(rec, root):
     return {'etapa': 'publicacion', 'instrucciones': 'Prepare titles, thumbnails, description, tags and a pinned comment according to the rules. The server adds credits and chapter times. The example shows only the structure: adjust counts, strategies and tags to the current rules. If pinned_comment_repeats_question (comentario_repite_pregunta in v1) is set, the first question in the pinned comment must exactly match final_question (pregunta_final in v1). If choosing a cover with an image, use an image already present and reviewed in the scenes; the chosen cover will also be the opening.', 'limites': context}
 
 
-async def deliver_publication(producer, rec, body):
+async def deliver_publication(producer, rec, body, *, strategies=None):
     from src.core.agente.designs import noticiero
     root = root_of(producer, rec)
     manifest = _load(root, 'manifest.json', {})
@@ -280,7 +288,7 @@ async def deliver_publication(producer, rec, body):
         duration=float(manifest.get('duration_seconds') or 0) or None,
         research=_load(root, 'research.json', {}).get('sources', []),
         licenses=_load(root, 'licencias.json', {}).get('medios', []),
-        strategies=_publication_strategies(rec, root))
+        strategies=strategies or _publication_strategies(rec, root))
 
 
 def assemble(root: Path, rec: dict, plan: dict, *, family='rough') -> dict:
@@ -327,7 +335,14 @@ def assemble(root: Path, rec: dict, plan: dict, *, family='rough') -> dict:
             if source in item:
                 beat[target] = clean(item[source], field + '.' + source, max_len=500)
         beats.append(beat)
-    openings = {'rough': {'rough.introv1', 'rough.introv2', 'common.tabloid'}, 'atlas': {'atlas.introv1', 'atlas.introv2', 'atlas.title', 'common.tabloid'}}
+    openings = {
+        'rough': {'rough.introv1', 'rough.introv2', 'common.tabloid'},
+        'atlas': {'atlas.introv1', 'atlas.introv2', 'atlas.title', 'common.tabloid'},
+        'imperio': {'imperio.introv1', 'imperio.introv2', 'common.tabloid'},
+    }
+    if rough_catalog.storyboard_profile(family) is not None:
+        openings[family] = {f'{family}.title', f'{family}.intro', f'{family}.introv1',
+                            f'{family}.introv2', 'common.tabloid'}
     if family not in openings or beats[0].get('t') != 0 or beats[0]['use'] not in openings[family]:
         raise StageError([{'campo': 'planos[0]', 'problema': 'the opening starts at zero with an introduction component'}])
     return {'version': 1, 'family': family, 'title': rec['topic'], 'defaults': {'offset': -0.12}, 'beats': beats}

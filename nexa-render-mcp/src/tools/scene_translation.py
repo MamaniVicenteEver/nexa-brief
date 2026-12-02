@@ -8,7 +8,7 @@ The adapters remain responsible for semantic validation of each scene.
 
 The schema definitions mirror the input readers/validators in these adapters:
 Atlas en Movimiento, Atlas Cinemático, Atlas noticiero, Mapas Satelitales,
-Rough and Cara a Cara. Unknown keys are retained as-is so the adapter can
+Rough, Imperio and Cara a Cara. Unknown keys are retained as-is so the adapter can
 reject them according to its current contract; known structural key collisions
 are rejected here to avoid lossy translation.
 """
@@ -356,6 +356,18 @@ _LIMITS_SCHEMAS: dict[str, _Object] = {
     "mapas-satelitales": _MS_LIMITS, "mapas_satelitales": _MS_LIMITS,
     "atlas": _ROUGH_LIMITS,
     "rough": _ROUGH_LIMITS,
+    "imperio": _ROUGH_LIMITS,
+    "binary": _ROUGH_LIMITS,
+    "acuarela": _ROUGH_LIMITS,
+    "carta": _ROUGH_LIMITS,
+    "collage": _ROUGH_LIMITS,
+    "memorias": _ROUGH_LIMITS,
+    "pelicula": _ROUGH_LIMITS,
+    "periodico": _ROUGH_LIMITS,
+    "pop": _ROUGH_LIMITS,
+    "cronica": _ROUGH_LIMITS,
+    "enmienda": _ROUGH_LIMITS,
+    "grunge": _ROUGH_LIMITS,
     "cara-a-cara": _CARA_LIMITS, "cara_a_cara": _CARA_LIMITS,
 }
 _CONTEXT_SCHEMAS: dict[str, _Object] = {
@@ -365,6 +377,18 @@ _CONTEXT_SCHEMAS: dict[str, _Object] = {
     "mapas-satelitales": _MS_INSTRUCTION_CONTEXT, "mapas_satelitales": _MS_INSTRUCTION_CONTEXT,
     "atlas": _ROUGH_INSTRUCTION_CONTEXT,
     "rough": _ROUGH_INSTRUCTION_CONTEXT,
+    "imperio": _ROUGH_INSTRUCTION_CONTEXT,
+    "binary": _ROUGH_INSTRUCTION_CONTEXT,
+    "acuarela": _ROUGH_INSTRUCTION_CONTEXT,
+    "carta": _ROUGH_INSTRUCTION_CONTEXT,
+    "collage": _ROUGH_INSTRUCTION_CONTEXT,
+    "memorias": _ROUGH_INSTRUCTION_CONTEXT,
+    "pelicula": _ROUGH_INSTRUCTION_CONTEXT,
+    "periodico": _ROUGH_INSTRUCTION_CONTEXT,
+    "pop": _ROUGH_INSTRUCTION_CONTEXT,
+    "cronica": _ROUGH_INSTRUCTION_CONTEXT,
+    "enmienda": _ROUGH_INSTRUCTION_CONTEXT,
+    "grunge": _ROUGH_INSTRUCTION_CONTEXT,
     "cara-a-cara": _CARA_INSTRUCTION_CONTEXT, "cara_a_cara": _CARA_INSTRUCTION_CONTEXT,
 }
 
@@ -382,6 +406,18 @@ _DESIGNS: dict[str, _Object] = {
     # Other enabled adapters whose complete scene contracts were inspected.
     "atlas": _ROUGH,
     "rough": _ROUGH,
+    "imperio": _ROUGH,
+    "binary": _ROUGH,
+    "acuarela": _ROUGH,
+    "carta": _ROUGH,
+    "collage": _ROUGH,
+    "memorias": _ROUGH,
+    "pelicula": _ROUGH,
+    "periodico": _ROUGH,
+    "pop": _ROUGH,
+    "cronica": _ROUGH,
+    "enmienda": _ROUGH,
+    "grunge": _ROUGH,
     "cara-a-cara": _CARA_A_CARA,
     "cara_a_cara": _CARA_A_CARA,
 }

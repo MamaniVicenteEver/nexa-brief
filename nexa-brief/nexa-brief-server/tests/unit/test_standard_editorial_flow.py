@@ -113,7 +113,10 @@ async def test_complete_package_saves_three_platforms_and_six_images_without_rec
         for option,spec in thumbnails.intro_specs(current).items():
             file=thumbnails.thumbnail_file(current,option,orientation)
             file.parent.mkdir(parents=True,exist_ok=True)
-            Image.new('RGB',(64,36),'green').save(file)
+            image=Image.new('RGB',(64,36),'green')
+            from PIL import ImageDraw
+            ImageDraw.Draw(image).rectangle((0,0,31,35),fill='white')
+            image.save(file)
             file.with_suffix('.sha256').write_text(thumbnails._capture_digest(current,spec))
             result[option]=file
         return result

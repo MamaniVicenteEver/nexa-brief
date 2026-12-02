@@ -81,3 +81,30 @@ def test_publication_hook_failure_returns_to_publication_without_ready(tmp_path,
     assert producer.rec['agente_stage'] == 'publicacion'
     assert producer.rec['agente_wait'] == 'input'
     assert producer.rec['state'] == 'incomplete'
+
+
+@pytest.mark.asyncio
+async def test_thumbnail_render_must_leave_current_captures_before_ready(tmp_path, monkeypatch):
+    from unittest.mock import AsyncMock
+
+    from src.core.explainer import catalog, thumbnails
+
+    record = {"production_id": "p", "video_id": "video", "design": "binary"}
+    root = tmp_path / "video"
+    root.mkdir()
+    (root / "publish.json").write_text(json.dumps({"thumbnail": {"tabloid": {"text": "OPENING"}}}))
+    producer = SimpleNamespace(get=lambda _: record, _root=lambda _: tmp_path, _update=AsyncMock())
+    video = SimpleNamespace(path=root)
+    monkeypatch.setattr(flow, "adapter", lambda _: SimpleNamespace())
+    monkeypatch.setattr(catalog, "get_video", lambda _: video)
+    monkeypatch.setattr(thumbnails, "render", AsyncMock(return_value={option: root / option for option in "ABC"}))
+    monkeypatch.setattr(thumbnails, "intro_specs", lambda _: {option: {} for option in "ABC"})
+    monkeypatch.setattr(thumbnails, "capture_current", lambda _video, option, _spec: option != "C")
+    finish = AsyncMock()
+    monkeypatch.setattr(flow, "finish", finish)
+
+    await publicacion._renderizar(producer, "p")
+
+    finish.assert_not_awaited()
+    assert producer._update.await_args.kwargs["agente_wait"] == "failed"
+    assert producer._update.await_args.kwargs["agente_post_kind"] == "publicacion"

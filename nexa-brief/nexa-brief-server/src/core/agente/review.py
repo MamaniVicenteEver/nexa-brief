@@ -86,6 +86,8 @@ async def inspect_video(root: Path, sampled_times: list[float], prepare=None, *,
     """
     from playwright.async_api import async_playwright
 
+    from src.config.settings import settings
+
     if orientation not in {"16x9", "9x16"}:
         raise ReviewError("unsupported review format")
     viewport = {"width": 1280, "height": 720} if orientation == "16x9" else {"width": 720, "height": 1280}
@@ -93,8 +95,11 @@ async def inspect_video(root: Path, sampled_times: list[float], prepare=None, *,
     video_url = f"{LOCAL_API_BASE_URL}/api/v1/explainer/files/{content_key(root / 'index.html')}"
     captured_frames: dict[float, bytes] = {}
     occluded_times: list[float] = []
+    launch_options = {"args": ["--autoplay-policy=no-user-gesture-required"]}
+    if settings.playwright_chromium_executable_path:
+        launch_options["executable_path"] = settings.playwright_chromium_executable_path
     async with async_playwright() as p:
-        browser = await p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        browser = await p.chromium.launch(**launch_options)
         try:
             for time_seconds in sampled_times:
                 page = await browser.new_page(viewport=viewport)

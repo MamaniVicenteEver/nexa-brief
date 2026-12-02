@@ -471,6 +471,9 @@ async def source_context(session, project, progress):
             for url in public_urls_from_text(item.get("content", ""))
         )
     )
+    explicit = session.get("authored_sources")
+    if explicit:
+        urls = explicit
     if not urls:
         plan = await discovery_plan(session, project, progress)
         discovery = await gather(plan["topic"], project, progress)
@@ -486,7 +489,7 @@ async def source_context(session, project, progress):
         failed = [url for url in urls if url not in succeeded]
         if failed:
             docs.extend(await gather_evidence(failed, project, progress))
-    if not enough():
+    if not enough() and not explicit:
         succeeded = {doc["url"] for doc in docs if doc.get("text")}
         plan = await discovery_plan(session, project, progress, feedback={
             "attempted_urls": urls, "successful_urls": sorted(succeeded),
@@ -673,7 +676,9 @@ async def _prepare(session, project, proposal, progress):
     await _resolve_media(target, ident, progress)
     await tool(target, "build", ["build", "--id", ident], progress)
     preview_args = ["draft", "--id", ident]
-    if previous:
+    reuse_preview = bool(resume and session.get("authored_publication") and old
+                         and old.get("status") in {"preview_ready", "prepared"})
+    if previous and not reuse_preview:
         options = ((old or {}).get("thumbnails") or {}).get("options") or {}
         a = (options.get("A") or {}).get("text") or brief["name"]
         b = (options.get("B") or {}).get("text") or a
@@ -693,6 +698,21 @@ async def _prepare(session, project, proposal, progress):
         ]
     await tool(target, "preview", preview_args, progress)
     draft_id = read(target / "draft.json")["draft_id"]
+    # The studio and the MCP may read the same draft from different API processes.
+    from src.core.task_ownership import TaskLease
+
+    lease = TaskLease("nodemotion-draft", draft_id)
+    if not lease.acquire():
+        raise ValueError("El borrador aún está ocupado; vuelve a intentar la preparación")
+    try:
+        return await _finish_preview(session, project, target, ident, draft_id, old, proposal,
+                                     brief, research, guion, resume, progress)
+    finally:
+        lease.release()
+
+
+async def _finish_preview(session, project, target, ident, draft_id, old, proposal,
+                          brief, research, guion, resume, progress):
     # Preparar publication por el mismo orquestador elegido; nunca el modelo global de letras.
     publication_key = _editorial_key(brief, research, guion)
     cache_path = target / "work/publication-inputs.json"
@@ -725,6 +745,21 @@ async def _prepare(session, project, proposal, progress):
         await _prepare_publication(session, target, draft_id, progress)
     write(cache_path, {"fingerprint": publication_key})
     await tool(target, "thumbnails", ["prepare", "--id", ident], progress)
+    if session.get("mcp_creation"):
+        from src.core import drafts
+        prepared = await drafts.get(draft_id)
+        job = drafts.load_job(draft_id)
+        if prepared is None or job is None or prepared.details is None:
+            raise ValueError("El borrador MCP no está disponible para capturar sus miniaturas")
+        started = await drafts.start_prepare(draft_id)
+        if started is None:
+            raise ValueError("El borrador no se pudo preparar")
+        await drafts.run_thumbnails(started, job)
+        prepared = await drafts.get(draft_id)
+        job = drafts.load_job(draft_id)
+        if prepared is None or job is None or prepared.thumbnail_error:
+            raise ValueError("No se pudieron registrar las miniaturas del proyecto")
+        await drafts.ensure_thumbnail_pair(prepared, job)
     code, visual = await tool(target, "quality", ["check", "--id", ident, "--full"], progress, allow_failure=True)
     quality = await inspect_existing(draft_id)
     technical = bool(visual and visual.get("ready"))
@@ -768,18 +803,29 @@ def _legacy_same_editorial(session, brief, research, guion):
 async def _prepare_publication(session, target, draft_id, progress):
     """El mismo generador/estrategias; solo se inyecta el proveedor elegido."""
     from src.core import drafts
-    from src.core.draft_details import generate
-    from src.adapters.agent.factory import get_agent
-    from .copy_ai import PromoCopyAI
+    from src.core.draft_details import DraftDetails, generate, song_of
 
     job = drafts.load_job(draft_id)
     if job is None:
         raise ValueError("El draft no tiene Job")
-    raw = collection("drafts").get(draft_id)
-    adapter = PromoCopyAI(session, target, progress, get_agent(session["provider"]))
-    details = await generate(job, raw["niche_id"], draft_id, ai_override=adapter)
-    if getattr(details, "promo_prompt_reference", None) != session["prompt_ref"]:
-        raise ValueError("La publicación no utilizó la versión del proyecto")
+    if session.get("authored_publication"):
+        from .models import PromoPublication
+
+        package = PromoPublication.model_validate(session["authored_publication"])
+        name, artist = song_of(job)
+        details = DraftDetails(song_name=name, artist=artist, copies=package.copies,
+                               promo_prompt_reference=session["prompt_ref"])
+        details._thumbnail_texts = {"A": package.thumbnail_a, "B": package.thumbnail_b}
+        details._thumbnail_selected = package.selected
+    else:
+        from src.adapters.agent.factory import get_agent
+        from .copy_ai import PromoCopyAI
+
+        raw = collection("drafts").get(draft_id)
+        adapter = PromoCopyAI(session, target, progress, get_agent(session["provider"]))
+        details = await generate(job, raw["niche_id"], draft_id, ai_override=adapter)
+        if getattr(details, "promo_prompt_reference", None) != session["prompt_ref"]:
+            raise ValueError("La publicación no utilizó la versión del proyecto")
     details.research = (target / "work/research/research.md").read_text(encoding="utf-8")
     await drafts.save_details(draft_id, details)
 

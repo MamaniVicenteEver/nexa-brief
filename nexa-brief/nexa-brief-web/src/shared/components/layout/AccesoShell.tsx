@@ -125,6 +125,13 @@ export async function AccesoShell({
               {toggleLabel}
             </Link>
           </div>
+
+          <Link
+            href="/"
+            className="mt-2 inline-flex min-h-11 w-fit items-center text-sm font-medium text-[#fafaf7]/70 no-underline transition-colors hover:text-[#fafaf7] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fafaf7]"
+          >
+            {t("backHome")}
+          </Link>
         </div>
 
         <div className="mt-6 border-t border-white/12 pt-6">
@@ -154,13 +161,6 @@ export async function AccesoShell({
             </a>
           </div>
         </div>
-
-        <Link
-          href="/"
-          className="mt-5.5 text-xs text-[#fafaf7]/40 no-underline hover:text-[#fafaf7]/70"
-        >
-          {t("backHome")}
-        </Link>
       </div>
 
       {/* RIGHT — template collage */}

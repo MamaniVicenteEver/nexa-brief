@@ -27,6 +27,21 @@ from src.adapters.showcase.filesystem import _write
 ACTIVE = {'queued', 'running'}
 logger = logging.getLogger(__name__)
 
+def _write_manifest(path, manifest):
+    # Atomic replacement must retain the owner's and profile user's ACLs.
+    from src.adapters.showcase.production import _owner, _write_owned
+    _write_owned(path, manifest, _owner(path))
+
+def _check_thumbnail(path, option, orientation):
+    from PIL import Image, ImageStat, UnidentifiedImageError
+    try:
+        with Image.open(path) as image:
+            contrast = ImageStat.Stat(image.convert('L').resize((160, 90))).stddev[0]
+    except (OSError, UnidentifiedImageError) as exc:
+        raise ValueError(f'Miniatura {option} {orientation} inválida') from exc
+    if contrast < 1.0:
+        raise ValueError(f'Miniatura {option} {orientation} sin imagen visible')
+
 class EditorialGenerator(Protocol):
     async def generate(self, context: dict, workspace: Path, schema: dict, log_path: Path, on_usage): ...
 
@@ -117,7 +132,7 @@ class EditorialPreparationService:
             await collection('editorial_preparations').insert(row)
             manifest = json.loads((video.path / 'manifest.json').read_text())
             manifest.update(status='en preparación', editorial_status='pending')
-            _write(video.path / 'manifest.json', manifest)
+            _write_manifest(video.path / 'manifest.json', manifest)
             start_owned_task('editorial-preparation', video_id, lambda: self._run(row))
         return self.status(video_id)
 
@@ -174,6 +189,8 @@ class EditorialPreparationService:
                     rendered = await self.capture(current, orientation) if self.capture else await thumbnails.render(current, orientation=orientation, only_missing=True)
                     if set(rendered) != {'A','B','C'}:
                         raise ValueError('Faltan capturas A/B/C')
+                    for option, path in rendered.items():
+                        _check_thumbnail(path, option, orientation)
                 required = ['index.html']
                 if video.design.startswith('sandbox-') or video.design == 'atlas-en-movimiento':
                     required += ['assets/scene.json','assets/script.json','assets/lyrics.json','assets/song.mp3']
@@ -183,7 +200,7 @@ class EditorialPreparationService:
                     return
                 manifest = json.loads((video.path/'manifest.json').read_text())
                 manifest.update(status='listo', editorial_status='ready', editorial_run_id=row['run_id'])
-                _write(video.path/'manifest.json', manifest)
+                _write_manifest(video.path/'manifest.json', manifest)
                 _write(video.path/'work/editorial/effective-strategies.json', row['strategy_snapshot'])
                 await self._update(row, state='ready', issues=issues, result_signature=input_signature(current, readiness=True))
             except asyncio.CancelledError:

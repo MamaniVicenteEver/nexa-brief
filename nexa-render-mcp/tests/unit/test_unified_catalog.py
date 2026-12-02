@@ -46,6 +46,7 @@ def setup(tmp_path, monkeypatch):
 async def test_unified_catalog_preserves_aliases_languages_and_default(setup):
     mcp, ctx, token, calls = setup
     data = await call(mcp, {})
+    assert data["unavailable_content_types"] == []
     video, image = data["content_types"]
     assert calls == [("GET", "/catalog-unified", {"content_type": "all"})]
     assert video["categories"][0]["category_id"] == ctx.store.alias_for("category", "node_tech", "cat")
@@ -67,9 +68,25 @@ async def test_unified_catalog_respects_partial_permissions(setup):
     token.scopes = ["image:read"]
     data = await call(mcp, {})
     assert [item["type"] for item in data["content_types"]] == ["image_post"]
+    assert data["unavailable_content_types"] == [{"type": "video", "required_scope": "video:read"}]
     assert calls[0][2] == {"content_type": "image_post"}
     with pytest.raises(ToolError, match="ERR_FORBIDDEN"):
         await call(mcp, {"content_type": "video"})
+
+
+@pytest.mark.asyncio
+async def test_content_types_reports_missing_reads_and_creation_permissions(setup):
+    mcp, _, token, _ = setup
+    token.scopes = ["video:read", "video:create"]
+    result = await mcp.call_tool("v2_list_content_types", {})
+    data = result if isinstance(result, dict) else json.loads(result[0].text)
+    assert data["content_types"][0]["can_create"] is True
+    assert data["unavailable_content_types"] == [{"type": "image_post", "required_scope": "image:read"}]
+    token.scopes = ["video:read", "image:read"]
+    result = await mcp.call_tool("v2_list_content_types", {})
+    data = result if isinstance(result, dict) else json.loads(result[0].text)
+    assert len(data["content_types"]) == 2
+    assert all(not item["can_create"] and item["create_tool"] is None for item in data["content_types"])
 
 
 def test_gateway_allows_only_safe_catalog_filter():

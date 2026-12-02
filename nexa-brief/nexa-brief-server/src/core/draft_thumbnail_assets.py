@@ -67,8 +67,15 @@ def _resolve_medium(name: Any, roots: list[Path | None]) -> Path | None:
         root = root.resolve()
         from src.core.nodemotion.service import load_project, resolve_project
         project_root = root if (root / "project.json").is_file() else root.parent
-        if (project_root / "project.json").is_file() and load_project(project_root):
-            resolved = resolve_project(project_root, name)
+        project = load_project(project_root) if (project_root / "project.json").is_file() else None
+        if project:
+            prefix = project.get("content_prefix")
+            relative = name
+            if (prefix and project["design_id"].startswith("promo-")
+                    and not project.get("data_urls") and name in project.get("assets", {})):
+                # The preview loads config-relative media beneath its HTML base.
+                relative = f"{prefix}/{name}"
+            resolved = resolve_project(project_root, relative)
             if isinstance(resolved, Path) and resolved.suffix.lower() in {".mp4", ".webm", ".mov", ".jpg", ".jpeg", ".png", ".webp"}:
                 return resolved
         for relative in (name, name.removeprefix("assets/")):

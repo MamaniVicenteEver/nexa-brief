@@ -14,6 +14,9 @@ _GET_JOB_PATH = re.compile(
     rf"^/jobs/{_JOB_ID}(?:/(?:instrucciones|resultado|avance|catalogo-piezas(?:/{_COMPONENT_TYPE})?))?$"
 )
 _POST_JOB_PATH = re.compile(rf"^/jobs/{_JOB_ID}/(?:investigacion|guion|medios|escenas|publicacion|reanudar)$")
+_MOTION_CORRECTION_PATH = re.compile(r"^/jobs/motion-p-[a-f0-9]{32}/correccion$")
+_MOTION_PUBLICATION_PATH = re.compile(r"^/jobs/motion-l-[a-f0-9]{12}/motion-publication$")
+_MOTION_CONTEXT_PATH = re.compile(r"^/motion/context/[a-z][a-z0-9-]{1,63}/(?:audio|brief|research|script|media|publication)$")
 _LOCALIZATION_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/(?:en-US|pt-BR)$")
 _LOCALIZATION_CONTEXT_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/(?:en-US|pt-BR)/contexto$")
 _LOCALIZATION_SUBMISSION_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/(?:en-US|pt-BR)/entrega$")
@@ -43,8 +46,9 @@ class Backend:
         allowed = (
             method == "GET" and path in {"/catalogo", "/catalog-unified", "/capabilities", "/images/catalog", "/images/capabilities"}
             or method == "POST" and path in {"/jobs", "/creation-status", "/images/jobs", "/images/creation-status"}
-            or method == "GET" and bool(_GET_JOB_PATH.fullmatch(path))
-            or method == "POST" and bool(_POST_JOB_PATH.fullmatch(path))
+            or method == "GET" and bool(_GET_JOB_PATH.fullmatch(path) or _MOTION_CONTEXT_PATH.fullmatch(path))
+            or method == "POST" and bool(_POST_JOB_PATH.fullmatch(path) or _MOTION_CORRECTION_PATH.fullmatch(path)
+                                         or _MOTION_PUBLICATION_PATH.fullmatch(path))
             or method in {"GET", "POST"} and bool(_LOCALIZATION_PATH.fullmatch(path))
             or method == "GET" and bool(_LOCALIZATION_CONTEXT_PATH.fullmatch(path))
             or method == "POST" and bool(_LOCALIZATION_SUBMISSION_PATH.fullmatch(path))
@@ -55,6 +59,11 @@ class Backend:
         if not allowed:
             raise ApiError("ERR_FORBIDDEN")
         if params is None:
+            return
+        if method == "GET" and _MOTION_CONTEXT_PATH.fullmatch(path):
+            query = params.get("query") if isinstance(params, dict) and set(params) == {"query"} else None
+            if not isinstance(query, str) or len(query) > 80 or _CONTROL.search(query):
+                raise ApiError("ERR_INVALID_INPUT")
             return
         if method == "GET" and path == "/catalog-unified":
             if (not isinstance(params, dict) or set(params) != {"content_type"}

@@ -2,6 +2,8 @@
 
 Rutas relativas a `nexa-brief-server/`. Cada capa se cambia sola: tocar una no rompe las otras.
 
+Visión completa de arquitectura, datos, permisos y flujo: [docs/README.md](../../../docs/README.md).
+
 | Quiero cambiar… | Archivo | Nota |
 |---|---|---|
 | Qué se dice y en qué orden (una estrategia) | `src/core/image_posts/strategies/<id>.py` | `build()` arma las láminas; `brief` guía al redactor |

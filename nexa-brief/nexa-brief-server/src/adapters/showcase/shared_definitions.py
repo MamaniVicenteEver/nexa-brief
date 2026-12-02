@@ -114,6 +114,8 @@ class SharedDefinitionsShowcaseAdapter(FilesystemShowcaseAdapter):
                 design["category"] = owner.folder
         design["category_path"] = state.get("category_path") if state else None
         design["shared_categories"] = state.get("shared_categories", []) if state else []
+        design['can_share_categories'] = bool(
+            design.get('production_template') and design['state'] == 'produccion' and design['category_path'])
         source = design.get("definition_source")
         if relations is None:
             from src.adapters.showcase.episode_relations import builtin_episode_relations

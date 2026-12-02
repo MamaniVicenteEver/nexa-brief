@@ -48,6 +48,7 @@ def _profile_paths(video_dir):
     if layout.schema_version < 2:
         return None
     video = pathlib.Path(video_dir).resolve()
+    key = None
     for root, namespace in ((layout.productions_dir, "productions"), (layout.sandbox_dir, "sandbox")):
         resolved = root.resolve()
         if video != resolved and video.is_relative_to(resolved):
@@ -55,16 +56,27 @@ def _profile_paths(video_dir):
             if len(rel.parts) != 2 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}", video.name):
                 raise ValueError("Invalid video path for usage log")
             key = f"{namespace}/{rel.as_posix()}"
-            ident = hashlib.sha256(key.encode()).hexdigest()[:24]
-            log_root = layout.logs_dir.resolve()
-            log_dir = layout.logs_dir / "videos" / video.name
-            if not log_root.is_relative_to(layout.root.resolve()) or not log_dir.resolve().is_relative_to(log_root):
-                raise ValueError("Usage log directory escapes selected profile")
-            ledger, summary = log_dir / f"usage-{ident}.jsonl", log_dir / f"usage-{ident}.summary.json"
-            if any(not path.resolve().is_relative_to(log_root) for path in (ledger, summary)):
-                raise ValueError("Usage path escapes selected profile")
-            return ledger, summary
-    raise ValueError("Video is outside selected profile")
+            break
+    if key is None and layout.schema_version >= 3:
+        templates = settings.templates_dir.resolve()
+        if video.is_relative_to(templates):
+            rel = video.relative_to(templates)
+            if len(rel.parts) == 2 and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}", video.name):
+                from src.core.explainer.production_templates import shared_demo
+                registered = shared_demo(settings.templates_dir, video.name)
+                if registered is not None and registered == video:
+                    key = f"bundled/{rel.as_posix()}"
+    if key is None:
+        raise ValueError("Video is outside selected profile or is not a registered demo")
+    ident = hashlib.sha256(key.encode()).hexdigest()[:24]
+    log_root = layout.logs_dir.resolve()
+    log_dir = layout.logs_dir / "videos" / video.name
+    if not log_root.is_relative_to(layout.root.resolve()) or not log_dir.resolve().is_relative_to(log_root):
+        raise ValueError("Usage log directory escapes selected profile")
+    ledger, summary = log_dir / f"usage-{ident}.jsonl", log_dir / f"usage-{ident}.summary.json"
+    if any(not path.resolve().is_relative_to(log_root) for path in (ledger, summary)):
+        raise ValueError("Usage path escapes selected profile")
+    return ledger, summary
 
 
 def ledger_path(video_dir):
@@ -98,8 +110,8 @@ async def register_reference(video_dir):
         if previous:
             return previous["log_id"]
         video = pathlib.Path(video_dir).resolve()
-        content_key = video.relative_to(layout.root.resolve()).as_posix()
-        ref = await register_execution_log(key, kind="usage", video_id=video.name, content_key=content_key)
+        from src.config.content_paths import content_key
+        ref = await register_execution_log(key, kind="usage", video_id=video.name, content_key=content_key(video))
         return ref.log_id
 
 

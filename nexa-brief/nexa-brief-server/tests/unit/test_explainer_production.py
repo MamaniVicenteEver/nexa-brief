@@ -307,6 +307,30 @@ async def test_submit_validations(tmp_path: Path):
         await producer.submit(category_path="node_tech", design="rough", topic="x tema", media_files=[bad])
 
 
+async def test_external_imperio_admission_does_not_require_or_start_a_local_agent(tmp_path):
+    from src.core.agente.flow import open_record
+
+    producer, _, _, _ = _producer(tmp_path)
+
+    def reject_local_agent(name):
+        raise RuntimeError(f"local agent unavailable: {name}")
+
+    producer._agent_getter = reject_local_agent
+    request = {"category_path": "node_politics", "design": "imperio", "topic": "El meridiano inicial"}
+    with pytest.raises(RuntimeError, match="local agent unavailable"):
+        await producer.submit(**request)
+    with pytest.raises(ValueError, match="asistente externo"):
+        await producer.submit(**request, external_editorial=True, auto_record=True)
+    record = await producer.submit(**request, external_editorial=True)
+    assert record["agent"] == "assistant"
+    assert record["managed_queue"] is False
+    assert record["auto_record"] is False
+    assert await producer.dispatch_due() == []
+    record = await open_record(producer, record)
+    with pytest.raises(ValueError, match="asistente"):
+        await producer.resume(record["production_id"])
+
+
 async def test_recover_interrupted_marks_failed(tmp_path: Path):
     producer, _, _, _ = _producer(tmp_path)
     await collection("explainer_productions").insert({"production_id": "old", "state": "producing", "category_path": "node_tech"})

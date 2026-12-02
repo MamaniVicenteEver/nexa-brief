@@ -32,6 +32,7 @@ services:
       # El API local de `make dev` usa APP_ENV=development; el contenedor nunca
       # debe permitir el fallback de token ausente.
       APP_ENV: production
+      NEXA_AGENTE_TOKEN_FILE: /run/secrets/agente_token
       NEXA_PROFILE_DIR: ${NEXA_PROFILE_DIR:-${HOME}/.local/share/nexa-brief/profiles/profesional}
       OUTPUT_DIR: /app/output
       DATA_DIR: /app/data
@@ -63,6 +64,8 @@ services:
       # Plantillas con sus medios (make media-pull) y grabaciones, desde el disco del host.
       - ./nexa-brief-server/src/templates:/app/src/templates
       - ${NEXA_PROJECT_ROOT:-${PWD}}/nexa-brief-server/src/templates:${NEXA_PROJECT_ROOT:-${PWD}}/nexa-brief-server/src/templates
+    secrets:
+      - agente_token
     depends_on:
       volume-init:
         condition: service_completed_successfully
@@ -75,7 +78,7 @@ services:
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).status == 200 else 1)"]
-      interval: 5s
+      interval: 30s
       timeout: 5s
       retries: 3
 
@@ -121,6 +124,10 @@ services:
       interval: 5s
       timeout: 5s
       retries: 3
+
+secrets:
+  agente_token:
+    file: ${HOME}/.config/nexabrief-render-mcp/agente.token
 
 networks:
   nexa_private:

@@ -66,3 +66,7 @@ client_secret*.json
 /nexa-brief-server/src/templates/sandbox/nodehistory/atlas-en-movimiento/identidad-opus-2/
 /nexa-brief-server/src/templates/sandbox/nodehistory/atlas-en-movimiento/identidad-opus-respaldo-v5/
 /nexa-brief-server/src/templates/sandbox/nodehistory/atlas-en-movimiento/identidad-2/
+
+# Documentation contracts under docs/data are source files, not runtime data.
+!/nexa-brief-server/docs/data/
+!/nexa-brief-server/docs/data/*.md

@@ -14,15 +14,12 @@ job_tracker, notification_tracker, queue_repository, asset_library, etc.
 from __future__ import annotations
 
 import asyncio
-import contextvars
 import json
 import os
 import re
 import tempfile
-import threading
 from collections import defaultdict
 from collections.abc import Callable, Sequence
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -91,7 +88,7 @@ class JsonRecordCollection:
 
     def _read(self) -> list[Record]:
         if is_v3():
-            data = Section(COLLECTION_SECTIONS[self.name]).read()["collections"].get(self.name, [])
+            data = Section(COLLECTION_SECTIONS[self.name]).read_collection(self.name)
             if not isinstance(data, list) or any(not isinstance(row, dict) for row in data):
                 raise RuntimeError(f"Invalid collection: {self.name}")
             return data
@@ -134,6 +131,12 @@ class JsonRecordCollection:
 
     def list(self, where: Where | None = None) -> list[Record]:
         return [r for r in self._read() if _matches(r, where)]
+
+    def list_projection(self, fields: Sequence[str]) -> list[Record]:
+        """Read selected fields when a caller needs metadata rather than full records."""
+        if is_v3():
+            return Section(COLLECTION_SECTIONS[self.name]).read_collection_projection(self.name, tuple(fields))
+        return [{field: row.get(field) for field in fields} for row in self.list()]
 
     def first(self, where: Where) -> Record | None:
         return next((r for r in self._read() if _matches(r, where)), None)
@@ -215,28 +218,6 @@ class JsonRecordCollection:
         return await self._mutate(fn) or []
 
 
-# Escrituras y lecturas de un almacén de documentos fuera del bucle de eventos.
-# Un hilo por almacén: su archivo se reescribe entero, así que las operaciones
-# de un mismo almacén se ejecutan en el orden en que se pidieron.
-_colas_de_documentos: dict[str, ThreadPoolExecutor] = {}
-_colas_lock = threading.Lock()
-
-
-def _cola_de_documentos(nombre: str) -> ThreadPoolExecutor:
-    with _colas_lock:
-        cola = _colas_de_documentos.get(nombre)
-        if cola is None:
-            cola = ThreadPoolExecutor(max_workers=1, thread_name_prefix=f"docs-{nombre}")
-            _colas_de_documentos[nombre] = cola
-        return cola
-
-
-async def _en_cola_de_documentos(nombre: str, fn: Callable[..., Any], *args: Any) -> Any:
-    # Como asyncio.to_thread: el hilo recibe una copia del contexto de la petición.
-    ctx = contextvars.copy_context()
-    return await asyncio.wrap_future(_cola_de_documentos(nombre).submit(ctx.run, fn, *args))
-
-
 class JsonDocumentStore:
     """Un archivo `{clave}.json` por documento."""
 
@@ -251,18 +232,6 @@ class JsonDocumentStore:
         assert_profile_path(path)
         return path
 
-    def all_documents(self) -> dict[str, Any]:
-        """Todos los documentos de la colección en una sola lectura del almacén."""
-        if is_v3():
-            docs = Section(DOCUMENT_SECTIONS[self.name]).read()["documents"].get(self.name, {})
-            return dict(docs) if isinstance(docs, dict) else {}
-        found: dict[str, Any] = {}
-        for path in sorted((data_directory() / self._relative_dir).glob("*.json")):
-            value = _read_json(path, None)
-            if value is not None:
-                found[path.stem] = value
-        return found
-
     def get(self, key: str) -> Any | None:
         if is_v3():
             self._validate_key(key)
@@ -271,6 +240,48 @@ class JsonDocumentStore:
                 raise RuntimeError(f"Invalid document store: {self.name}")
             return docs.get(key)
         return _read_json(self._path(key), None)
+
+    def all_documents(self) -> dict[str, Any]:
+        """Read a namespace in one snapshot for callers that need related documents."""
+        if is_v3():
+            docs = Section(DOCUMENT_SECTIONS[self.name]).read()["documents"].get(self.name, {})
+            if not isinstance(docs, dict):
+                raise RuntimeError(f"Invalid document store: {self.name}")
+            return docs
+        directory = self._path("_snapshot").parent
+        if not directory.is_dir():
+            return {}
+        result = {}
+        for path in directory.glob("*.json"):
+            if path.is_file() and not path.is_symlink() and not path.name.startswith("."):
+                result[path.stem] = _read_json(self._path(path.stem), None)
+        return result
+
+    async def aget(self, key: str) -> Any | None:
+        return await asyncio.to_thread(self.get, key)
+
+    async def aall_documents(self) -> dict[str, Any]:
+        return await asyncio.to_thread(self.all_documents)
+
+    async def _write_async(self, operation: Callable[..., Any], *args: Any) -> Any:
+        path = (
+            Section(DOCUMENT_SECTIONS[self.name]).path
+            if is_v3()
+            else self._path(args[0])
+        )
+        async with _locks[path]:
+            task = asyncio.create_task(asyncio.to_thread(operation, *args))
+            try:
+                return await asyncio.shield(task)
+            except asyncio.CancelledError:
+                await task
+                raise
+
+    async def aput(self, key: str, document: Any) -> None:
+        await self._write_async(self.put, key, document)
+
+    async def adelete(self, key: str) -> bool:
+        return await self._write_async(self.delete, key)
 
     def put(self, key: str, document: Any) -> None:
         if is_v3():
@@ -312,21 +323,6 @@ class JsonDocumentStore:
         if "/" in key or "\\" in key or key.startswith("."):
             raise ValueError(f"Invalid document key: {key!r}")
 
-    async def aall_documents(self) -> dict[str, Any]:
-        """Como all_documents, sin bloquear el bucle de eventos."""
-        return await _en_cola_de_documentos(self.name, self.all_documents)
-
-    async def aget(self, key: str) -> Any | None:
-        return await _en_cola_de_documentos(self.name, self.get, key)
-
-    async def aput(self, key: str, document: Any) -> None:
-        """Guarda sin bloquear el bucle. Las operaciones del mismo almacén se
-        ejecutan en el orden en que se piden: un guardado viejo no pisa uno nuevo."""
-        await _en_cola_de_documentos(self.name, self.put, key, document)
-
-    async def adelete(self, key: str) -> bool:
-        return await _en_cola_de_documentos(self.name, self.delete, key)
-
 
 class JsonDataStore:
     def __init__(self) -> None:
@@ -337,6 +333,10 @@ class JsonDataStore:
     def coordination(self, name: str) -> AsyncFileLock:
         if name == "queue_claim":
             path = data_directory() / "schedule/.queue-claim.lock"
+        elif name in {"render-batches", "render-batch-dispatch"}:
+            path = data_directory() / "schedule" / f".{name}.lock"
+        elif re.fullmatch(r"render-batch:[a-f0-9]{16}", name):
+            path = data_directory() / "schedule" / f".{name.replace(':', '-')}.lock"
         elif re.fullmatch(r"content-video-[A-Za-z0-9_-]{1,128}", name):
             path = data_directory() / "content" / f".{name}.lock"
         elif name == "showcase":

@@ -1,0 +1,1 @@
+Use licensed historical photographs, scans, portraits and illustrations of the named subject. Distinguish contemporary evidence from later commemorations; identify and credit every newspaper page or engraving. Use the catalog's media types and accepted media IDs.

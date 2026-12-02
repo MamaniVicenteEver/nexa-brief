@@ -173,20 +173,22 @@ class PromoChatService:
             raise ValueError("Identificador inválido")
         return _safe(sandbox_root(), "nodemotion", session_id)
 
-    async def create(self, template_id, text, provider=None):
-        availability = self.agents()
-        provider = provider or availability["default_provider"]
+    async def create(self, template_id, text, provider=None, *, agent_creation=None, authored_plan=None):
+        availability = self.agents() if authored_plan is None else None
+        if availability:
+            provider = provider or availability["default_provider"]
         if (
             template_id not in TEMPLATES
-            or provider not in agents.PROVIDERS
+            or (authored_plan is None and provider not in agents.PROVIDERS)
+            or (authored_plan is not None and (not agent_creation or template_id != "promo-editorial" or provider is not None))
             or not isinstance(text, str)
             or not text.strip()
             or len(text) > 12000
         ):
             raise ValueError("Solicitud de sesión inválida")
-        if not any(item["provider"] == provider and item["available"] for item in availability["agents"]):
+        if availability and not any(item["provider"] == provider and item["available"] for item in availability["agents"]):
             raise ValueError("El proveedor elegido no está disponible o autenticado; selecciona un ejecutor habilitado")
-        sid = uuid.uuid4().hex
+        sid = agent_creation["id"] if agent_creation else uuid.uuid4().hex
         row = {
             "session_id": sid,
             "template_id": template_id,
@@ -207,6 +209,23 @@ class PromoChatService:
             "created_at": now(),
             "updated_at": now(),
         }
+        if agent_creation:
+            row["mcp_creation"] = agent_creation
+        if authored_plan is not None:
+            from .pipeline import prepare_data, source_domain, validate
+
+            proposal = authored_plan.model_dump(exclude={"sources", "publication"})
+            proposal = agents.decode(json.dumps(proposal, ensure_ascii=False))
+            validate("media-plan", proposal["media_plan"])
+            _, _, _, media = prepare_data(row, copy.deepcopy(proposal))
+            if not all(item.get("required_terms") for item in media["items"]):
+                raise ValueError("Se necesitan términos de relevancia por cada slot")
+            if len({source_domain(url) for url in authored_plan.sources}) < 2:
+                raise ValueError("Se necesitan dos fuentes independientes")
+            row.update(proposal=proposal, authored_sources=authored_plan.sources,
+                       authored_publication=authored_plan.publication.model_dump(),
+                       resume_host=True)
+            row["messages"].append(message("assistant", proposal["reply"]))
         async with coordination("promo-chat-" + sid):
             await self._rows().insert(row)
             self._start(sid)
@@ -222,10 +241,17 @@ class PromoChatService:
                 raise ValueError("Espera a que termine la grabación antes de enviar correcciones")
             if row["state"] in ACTIVE or task_is_owned("promo-chat", session_id):
                 raise ValueError("Ya hay una revisión en curso")
-            provider = row.get("provider") or self.agents()["default_provider"]
+            availability = self.agents()
+            provider = row.get("provider") or availability["default_provider"]
+            if row.get("authored_publication") and not any(
+                item["provider"] == provider and item["available"] for item in availability["agents"]
+            ):
+                raise ValueError("Para revisar el guion en el chat se necesita un ejecutor verificado")
             patch = {
                 "provider": provider,
                 "resume_host": False,
+                "authored_publication": None,
+                "authored_sources": None,
                 "manual_media_slots": [],
                 "revision": row["revision"] + 1,
                 "messages": [*row["messages"], message("user", text.strip())],
@@ -440,7 +466,7 @@ class PromoChatService:
             proposal, context, prompt_ref = row.get("proposal"), row.get("source_context"), row.get("prompt_ref")
             try:
                 agents.decode(json.dumps(proposal, ensure_ascii=False))
-                if (
+                if not row.get("authored_sources") and (
                     not isinstance(context, list)
                     or sum(
                         isinstance(item, dict) and bool(item.get("url")) and bool(item.get("text")) for item in context
@@ -670,6 +696,12 @@ class PromoChatService:
 
             if row.get("resume_host"):
                 proposal = row["proposal"]
+                if row.get("authored_sources") and not row.get("source_context"):
+                    from .pipeline import source_context
+
+                    context = await source_context(row, project, progress)
+                    async with coordination("promo-chat-" + sid):
+                        row = await self._rows().update(sid, {"source_context": context, "updated_at": now()})
                 await progress("preparing")
             else:
                 workspace = _safe(project, "work", "chat", str(revision))

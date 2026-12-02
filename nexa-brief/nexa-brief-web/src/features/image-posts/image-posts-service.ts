@@ -7,6 +7,8 @@ import {
 	fetchImageCapabilities,
 	fetchImageDelivery,
 	fetchImagePost,
+	fetchImagePostDeletionPreview,
+	deleteImagePost as requestDeleteImagePost,
 	fetchImagePosts,
 	fetchImageStrategies,
 	fetchImageStyles,
@@ -36,6 +38,7 @@ import type {
 	ImageDelivery,
 	ImagePlan,
 	ImagePost,
+	ImagePostDeletionPreview,
 	ImagePostFormat,
 	ImagePostPatch,
 	ImagePostStatus,
@@ -816,6 +819,31 @@ export async function getImagePost(
 	signal?: AbortSignal,
 ): Promise<ImagePost> {
 	return mapImagePost(await fetchImagePost(postId, signal));
+}
+
+export async function getImagePostDeletionPreview(
+	postId: string,
+	signal?: AbortSignal,
+): Promise<ImagePostDeletionPreview> {
+	const payload = await fetchImagePostDeletionPreview(postId, signal);
+	return {
+		postId: text(get(payload, "post_id", "postId")),
+		title: text(get(payload, "title")),
+		categoryId: text(get(payload, "category_id", "categoryId")),
+		revisionCount: number(get(payload, "revision_count", "revisionCount")) ?? 0,
+		slideCount: number(get(payload, "slide_count", "slideCount")) ?? 0,
+		assetCount: number(get(payload, "asset_count", "assetCount")) ?? 0,
+		remoteDestinations: list(get(payload, "remote_destinations", "remoteDestinations")).map((row) => ({
+			platform: castPlatform(get(row, "platform")),
+			accountAlias: text(get(row, "account_alias", "accountAlias")),
+		})),
+		blockers: list(get(payload, "blockers")).filter((row): row is string => typeof row === "string"),
+		snapshot: text(get(payload, "snapshot")),
+	};
+}
+
+export async function purgeImagePost(postId: string, snapshot: string): Promise<void> {
+	await requestDeleteImagePost(postId, snapshot);
 }
 
 export async function getImagePostDetail(

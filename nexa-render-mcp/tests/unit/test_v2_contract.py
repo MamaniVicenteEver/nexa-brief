@@ -142,7 +142,7 @@ async def test_v2_catalog_stage_payloads_and_scene_contract_round_trip(tmp_path)
         if path.endswith("/resultado"):
             return {
                 "estado": "completed", "video_id": "private-video-id", "titulo": "Finished title",
-                "ubicacion": "Biblioteca", "grabado": False,
+                "ubicacion": "Biblioteca", "listo_para_grabar": True, "grabado": False,
             }
         if path.endswith("/investigacion"):
             return {
@@ -211,6 +211,7 @@ async def test_v2_catalog_stage_payloads_and_scene_contract_round_trip(tmp_path)
     result = await call(mcp, "v2_get_result", {"job_id": job_id})
     assert result["title"] == "Finished title"
     assert result["location"] == "Library"
+    assert result["ready_to_record"] is True
     assert result["recorded"] is False
     assert "private-video-id" not in json.dumps(result)
     assert "backend_extensions" not in result

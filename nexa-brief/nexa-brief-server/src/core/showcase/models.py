@@ -30,6 +30,7 @@ class Design(BaseModel):
     preview_url: str | None = None
     promotable: bool = False
     promote_blocker: str | None = None
+    can_share_categories: bool = False
     episodes: list[Episode] = Field(default_factory=list)
 
 

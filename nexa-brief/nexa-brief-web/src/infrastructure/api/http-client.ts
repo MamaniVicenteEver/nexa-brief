@@ -10,6 +10,7 @@ function getApiBaseUrl(): string {
 }
 
 const DEFAULT_TIMEOUT_MS = 5_000;
+const DEFAULT_READ_TIMEOUT_MS = 30_000;
 const MAX_IDEMPOTENT_RETRIES = 3;
 
 /** Convierte un path del backend en una URL que el navegador pueda cargar.
@@ -50,7 +51,10 @@ interface HttpClientOptions {
  * — como la generación de video — pueden tardar varios minutos).
  */
 export async function httpClient<T>(path: string, options: HttpClientOptions = {}): Promise<T> {
-  const { method = "GET", body, timeoutMs = DEFAULT_TIMEOUT_MS, signal, next, sameOrigin = false } = options;
+  const { method = "GET", body, timeoutMs: requestedTimeoutMs, signal, next, sameOrigin = false } = options;
+  const timeoutMs =
+    requestedTimeoutMs ??
+    (method.toUpperCase() === "GET" ? DEFAULT_READ_TIMEOUT_MS : DEFAULT_TIMEOUT_MS);
   const isFormData = body instanceof FormData;
   const headers: HeadersInit =
     isFormData || method.toUpperCase() === "GET" ? {} : { "Content-Type": "application/json" };
@@ -83,6 +87,9 @@ export async function httpClient<T>(path: string, options: HttpClientOptions = {
     } catch (error) {
       if (signal?.aborted) {
         throw error;
+      }
+      if (controller.signal.aborted) {
+        throw new ApiError(0, "La solicitud tardó demasiado o fue cancelada");
       }
       if (attempt === attempts) {
         throw new ApiError(0, "La solicitud tardó demasiado o fue cancelada");

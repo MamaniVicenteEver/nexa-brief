@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "title": "EL GIGANTE QUE ROMPIÓ SU PALABRA",
+  "summary": "Historia de IBM: ascenso, seguridad, crisis y transformación.",
+  "engine": "explainer-kit",
+  "based_on": null,
+  "is_new_design": true,
+  "status": "en preparación",
+  "created_at": "2026-11-14",
+  "libraries": [
+    "common.capas"
+  ],
+  "inputs": [
+    "assets/script.json",
+    "research.json",
+    "research.md"
+  ],
+  "notes": [
+    "Demo principal de TITANES; storyboard y componentes de datos corresponden a una tarea posterior."
+  ],
+  "reference": "referencias/nodeeconomy/titanes",
+  "catalog": {
+    "components": "showcase/components.json",
+    "gallery": "showcase/index.html"
+  },
+  "design": "titanes"
+}

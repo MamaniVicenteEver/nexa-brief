@@ -2,6 +2,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tansta
 import {
   cancelImagePostDelivery,
   createPlan,
+  getImagePostDeletionPreview,
   getImageCapabilities,
   getImagePost,
   getImagePostDetail,
@@ -11,6 +12,7 @@ import {
   getPublicationDetail,
   getPublications,
   publishImageNow,
+  purgeImagePost,
   reconcileImagePostDelivery,
   refreshPublicationMetrics,
   renderPlan,
@@ -53,6 +55,16 @@ export function useImagePost(postId: string | null) {
         : query.state.data?.deliveries.some((delivery) => delivery.status === "outcome_unknown")
           ? 15_000
           : false,
+    refetchOnWindowFocus: false,
+  });
+}
+
+export function useImagePostDeletionPreview(postId: string | null, enabled: boolean) {
+  return useQuery({
+    queryKey: [...IMAGE_POSTS_QUERY_KEY, "deletion-preview", postId],
+    queryFn: ({ signal }) => getImagePostDeletionPreview(postId ?? "", signal),
+    enabled: Boolean(postId && enabled),
+    staleTime: 0,
     refetchOnWindowFocus: false,
   });
 }
@@ -152,6 +164,11 @@ export function useImagePostActions() {
       saveImagePost(postId, patch),
     onSuccess: (post) => refresh(post.postId),
   });
+  const deleteMutation = useMutation({
+    mutationFn: ({ postId, snapshot }: { postId: string; snapshot: string }) =>
+      purgeImagePost(postId, snapshot),
+    onSuccess: (_, input) => refresh(input.postId),
+  });
   const reviewMutation = useMutation({
     mutationFn: ({
       postId,
@@ -209,6 +226,7 @@ export function useImagePostActions() {
     createPlanMutation,
     renderPlanMutation,
     saveMutation,
+    deleteMutation,
     reviewMutation,
     scheduleMutation,
     publishMutation,

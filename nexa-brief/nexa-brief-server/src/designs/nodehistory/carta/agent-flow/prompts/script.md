@@ -1,0 +1,1 @@
+Write sober Latin American Spanish for Carta's original mature documentary narrator. Follow a specific document or photograph through the story. Let dates and place names breathe in the spoken delivery. Spell out numbers for the narrator and keep stage directions out of spoken text.

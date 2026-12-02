@@ -11,6 +11,11 @@ import type { PageSize } from "../types";
 import { useCatalog } from "../useCatalog";
 import { CatalogControls } from "./CatalogControls";
 
+/** Cambiá este valor a 2 para volver al diseño anterior. */
+const MAX_CAROUSEL_ROWS: 2 | 3 = 3;
+const MIN_ITEMS_PER_ROW = 4;
+const ROW_SPEEDS = [24, 16, 20] as const;
+
 export function CatalogCarousel() {
   const t = useTranslations("templatesRow");
   const tc = useTranslations("catalog");
@@ -30,10 +35,13 @@ export function CatalogCarousel() {
     live: null,
     modal: playbackSource(item),
   }));
-  const rows =
-    items.length >= 8
-      ? [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)]
-      : [items];
+  const rowCount = Math.min(
+    MAX_CAROUSEL_ROWS,
+    Math.max(1, Math.floor(items.length / MIN_ITEMS_PER_ROW)),
+  );
+  const rows = Array.from({ length: rowCount }, (_, row) =>
+    items.filter((_, index) => index % rowCount === row),
+  );
   return (
     <section className="nexa-home-templates relative z-[5] pt-[70px] pb-8">
       <div className="mx-auto mb-6 max-w-[1280px] px-6 md:px-10">
@@ -71,7 +79,7 @@ export function CatalogCarousel() {
               key={`${category}:${page}:${row[0].key}`}
               items={assignShapes(row)}
               height={270}
-              speed={i === 0 ? 24 : 16}
+              speed={ROW_SPEEDS[i] ?? ROW_SPEEDS[0]}
               label={t("heading")}
               renderItem={(item, width) => <CatalogTile item={item} width={width} />}
             />

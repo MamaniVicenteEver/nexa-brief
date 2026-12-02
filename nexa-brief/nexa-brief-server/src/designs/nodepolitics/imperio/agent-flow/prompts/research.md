@@ -1,0 +1,1 @@
+Research a documented decision, the obstacles that shaped it and its consequences for people. Provide a dated, numbered table of facts with one submitted source link per row. Verify geographic and historical names, borders and flags for the period. Separate what the sources document from interpretation.

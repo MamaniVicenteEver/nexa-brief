@@ -311,4 +311,76 @@ class LocalPublicationMedia:
                 raise ValueError("El SHA-256 no coincide; no se elimina el archivo")
         for path in existing:
             path.unlink()
+        alias_key = hashlib.sha256(key.encode()).hexdigest()
+        from src.core.data import documents
+
+        documents("media_aliases").delete(alias_key)
         return bool(existing)
+
+    def delete_trace_folder(self, folder: Path) -> int:
+        """Remove trace files for one publication without traversing symlinks."""
+        self.validate_trace_folder(folder)
+        folder = Path(folder).resolve(strict=False)
+        if not folder.exists():
+            return 0
+        count = 0
+
+        def remove_contents(parent: Path) -> None:
+            nonlocal count
+            for child in parent.iterdir():
+                if child.is_symlink():
+                    raise ValueError("No se purgan enlaces simbólicos de trazas")
+                if child.is_dir():
+                    remove_contents(child)
+                    child.rmdir()
+                elif child.is_file():
+                    child.unlink()
+                    count += 1
+                else:
+                    raise ValueError("Tipo de archivo inesperado en traza")
+
+        remove_contents(folder)
+        folder.rmdir()
+        roots = {self.trace_root.resolve(), self.root.resolve()}
+        for parent in folder.parents:
+            if parent.resolve() in roots:
+                break
+            try:
+                parent.rmdir()
+            except OSError:
+                break
+        return count
+
+    def validate_trace_folder(self, folder: Path) -> None:
+        """Check the exact publication trace folder before a multi-file purge."""
+        folder = Path(folder).absolute()
+        roots = {self.trace_root.resolve(), self.root.resolve()}
+        resolved = folder.resolve(strict=False)
+        if resolved != folder:
+            raise ValueError("No se purgan rutas de traza con enlaces simbólicos")
+        if folder.name == "" or not any(resolved.is_relative_to(root) and resolved != root for root in roots):
+            raise ValueError("La traza sale del archivo de publicaciones")
+        if not folder.exists():
+            return
+        if not folder.is_dir():
+            raise ValueError("La ruta de traza no es un directorio")
+        boundary = max(
+            (root for root in roots if resolved.is_relative_to(root)),
+            key=lambda root: len(root.parts),
+        )
+        current = resolved
+        while current != boundary:
+            if current.is_symlink():
+                raise ValueError("No se purgan enlaces simbólicos de trazas")
+            current = current.parent
+
+        def validate_contents(parent: Path) -> None:
+            for child in parent.iterdir():
+                if child.is_symlink():
+                    raise ValueError("No se purgan enlaces simbólicos de trazas")
+                if child.is_dir():
+                    validate_contents(child)
+                elif not child.is_file():
+                    raise ValueError("Tipo de archivo inesperado en traza")
+
+        validate_contents(folder)

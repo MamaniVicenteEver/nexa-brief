@@ -70,6 +70,126 @@
       ]
     },
     {
+      "id": "node_history",
+      "nombre": "NodeHistory",
+      "disenos": [
+        {
+          "id": "binary",
+          "nombre": "Binary",
+          "descripcion": "Historical documentaries drawn with ones and zeros in black and white.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "binary",
+          "miniatura": true
+        },
+        {
+          "id": "acuarela",
+          "nombre": "Tinta",
+          "descripcion": "Archival photographs with ink washes, watercolor and restrained brick-red typography.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "acuarela",
+          "miniatura": true
+        },
+        {
+          "id": "carta",
+          "nombre": "Carta",
+          "descripcion": "An album of archival photographs arranged over aged handwritten paper.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "carta",
+          "miniatura": true
+        },
+        {
+          "id": "collage",
+          "nombre": "Hemeroteca",
+          "descripcion": "Archival clippings, photographs and newspaper pages arranged on a documentary desk.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "collage",
+          "miniatura": true
+        },
+        {
+          "id": "cronica",
+          "nombre": "Crónica",
+          "descripcion": "Layered black-and-white archival images, dated captions and rack focus.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "cronica",
+          "miniatura": true
+        },
+        {
+          "id": "enmienda",
+          "nombre": "Enmienda",
+          "descripcion": "Investigative history told with archival photos, redacted documents and ink typography.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "enmienda",
+          "miniatura": true
+        },
+        {
+          "id": "grunge",
+          "nombre": "Grunge",
+          "descripcion": "Rough ink headlines, duotone photos and a single accent color per visual beat.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "grunge",
+          "miniatura": true
+        },
+        {
+          "id": "pelicula",
+          "nombre": "Película",
+          "descripcion": "Archivo de 35 mm con fotogramas, perforaciones y fugas de luz.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "pelicula",
+          "miniatura": true
+        },
+        {
+          "id": "periodico",
+          "nombre": "Periódico",
+          "descripcion": "Titulares, fotografías y artículos con la composición de un diario impreso.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "periodico",
+          "miniatura": true
+        },
+        {
+          "id": "pop",
+          "nombre": "Pop",
+          "descripcion": "Fotografías en duotono, tipografía gráfica y formas geométricas.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "pop",
+          "miniatura": true
+        },
+        {
+          "id": "memorias",
+          "nombre": "Memorias",
+          "descripcion": "Fotografías de archivo que pasan de boceto a lápiz a tinta y acuarela sobre papel.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "memorias",
+          "miniatura": true
+        }
+      ]
+    },
+    {
+      "id": "node_politics",
+      "nombre": "NodePolitics",
+      "disenos": [
+        {
+          "id": "imperio",
+          "nombre": "Imperio",
+          "descripcion": "Cinematic geopolitical documentaries with historical maps, archival media and continuous narration.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "imperio",
+          "miniatura": true
+        }
+      ]
+    },
+    {
       "id": "node_tech",
       "nombre": "NodeTech",
       "disenos": [

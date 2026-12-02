@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>TITANES · galería</title></head><body><script>
+(() => {
+  const allowed = new Set(["titanes.escenario", "titanes.introv1", "titanes.introv2", "titanes.outro", "titanes.capitulo"]);
+  const input = new URLSearchParams(location.search), name = input.get("only") || "titanes.escenario";
+  if (!allowed.has(name)) { document.body.textContent = "Componente no disponible"; return; }
+  const format = input.get("aspect") === "16:9" ? "16x9" : "9x16";
+  const query = new URLSearchParams({d: "titanes", c: name, solo: "1", controls: "1", gallery: "1", clock: "synthetic", format});
+  for (const key of ["bg", "autoplay", "loop", "bare"]) if (input.has(key)) query.set(key, input.get(key));
+  location.replace("/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?" + query);
+})();
+</script></body></html>

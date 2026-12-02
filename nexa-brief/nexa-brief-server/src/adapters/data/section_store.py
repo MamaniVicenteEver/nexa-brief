@@ -5,12 +5,13 @@ keyed documents coexist without exposing physical paths to the domain ports.
 """
 from __future__ import annotations
 
-import asyncio
 import copy
 import json
 import os
 import tempfile
+from collections import OrderedDict
 from pathlib import Path
+from threading import RLock
 from typing import Any, Callable
 
 from src.adapters.data.file_locks import AsyncFileLock, file_lock
@@ -19,6 +20,10 @@ from src.adapters.data.section_names import COLLECTION_SECTIONS as COLLECTION_SE
 from src.adapters.data.section_names import DOCUMENT_SECTIONS as DOCUMENT_SECTIONS
 from src.config.profile_layout import layout_for_settings
 from src.config.settings import settings
+
+_READ_CACHE_LIMIT = 4
+_read_cache: OrderedDict[Path, tuple[tuple[int, int, int, int, int] | None, dict[str, Any]]] = OrderedDict()
+_read_cache_lock = RLock()
 
 
 
@@ -56,6 +61,39 @@ class Section:
     def read(self) -> dict[str, Any]:
         return self.read_path(self.path)
 
+    def read_collection(self, collection_name: str) -> Any:
+        """Read a fresh collection snapshot from its section."""
+        return self.read()["collections"].get(collection_name, [])
+
+    def read_collection_projection(self, collection_name: str, fields: tuple[str, ...]) -> list[dict[str, Any]]:
+        """Return small field projections, caching the parsed section while unchanged."""
+        data = self._read_cached()
+        rows = data["collections"].get(collection_name, [])
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            raise RuntimeError(f"Invalid collection: {collection_name}")
+        return [{field: row.get(field) for field in fields} for row in rows]
+
+    def _read_cached(self) -> dict[str, Any]:
+        path = self.path
+        try:
+            stat = path.stat()
+            signature = (stat.st_dev, stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size)
+        except FileNotFoundError:
+            signature = None
+
+        with _read_cache_lock:
+            cached = _read_cache.get(path)
+            if cached is not None and cached[0] == signature:
+                _read_cache.move_to_end(path)
+                data = cached[1]
+            else:
+                data = self.read_path(path)
+                _read_cache[path] = (signature, data)
+                _read_cache.move_to_end(path)
+                while len(_read_cache) > _READ_CACHE_LIMIT:
+                    _read_cache.popitem(last=False)
+        return data
+
     @staticmethod
     def write_path(path: Path, data: dict[str, Any]) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -89,15 +127,10 @@ class Section:
     async def mutate_async(self, fn: Callable[[dict[str, Any]], Any]) -> Any:
         path = self.path
         async with AsyncFileLock(lock_path(path)):
-            # Leer, copiar y escribir el archivo entero va en un hilo: el bucle de
-            # eventos sigue atendiendo peticiones mientras se guarda.
-            return await asyncio.to_thread(self._mutate_bajo_lock, path, fn)
-
-    def _mutate_bajo_lock(self, path: Path, fn: Callable[[dict[str, Any]], Any]) -> Any:
-        data = self.read_path(path)
-        before = copy.deepcopy(data)
-        result = fn(data)
-        if data != before:
-            data["revision"] += 1
-            self.write_path(path, data)
-        return result
+            data = self.read_path(path)
+            before = copy.deepcopy(data)
+            result = fn(data)
+            if data != before:
+                data["revision"] += 1
+                self.write_path(path, data)
+            return result

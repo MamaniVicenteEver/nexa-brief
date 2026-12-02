@@ -130,7 +130,8 @@ async def lifespan(app: FastAPI):
     leader_task = asyncio.create_task(scheduler_leader())
     from src.core.explainer.batches import worker_loop
     preparation_producer = explainer.get_producer()
-    preparation_worker = asyncio.create_task(worker_loop(preparation_producer))
+    # The shared videos.json section is large; slow idle polls to reduce repeated parsing.
+    preparation_worker = asyncio.create_task(worker_loop(preparation_producer, interval=10))
 
     from src.core.schedule.workflows import workflow_loop
     from src.adapters.publishing.factory import get_publisher_facade

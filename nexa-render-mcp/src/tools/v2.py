@@ -79,6 +79,7 @@ _FIELD_NAMES = {
     "motivo": "reason",
     "resultado": "result",
     "ubicacion": "location",
+    "listo_para_grabar": "ready_to_record",
     "grabado": "recorded",
     "avance": "progress",
     "progreso": "progress",
@@ -129,6 +130,10 @@ _FIELD_NAMES = {
     "piezas": "components",
     "contratos_por_formato": "contracts_by_format",
     "tipo": "type",
+    "workflow": "workflow",
+    "revision": "revision",
+    "human_approval_required": "human_approval_required",
+    "thumbnails": "thumbnails",
 }
 
 _NEXT_TOOLS = {
@@ -141,6 +146,7 @@ _NEXT_TOOLS = {
     "entregar_medios": "v2_submit_media",
     "entregar_escenas": "v2_submit_scenes",
     "entregar_publicacion": "v2_submit_publication",
+    "entregar_editorial_motion": "v2_submit_motion_publication",
     "consultar_trabajo": "v2_get_job_status",
     "reintentar_trabajo": "v2_retry_job",
     "resultado": "v2_get_result",
@@ -562,7 +568,9 @@ def _validate_job_id(job_id: str, ctx: RequestContext, owner: str) -> dict:
 
 def register(mcp, ctx: RequestContext) -> None:
     async def fetch_catalog() -> dict:
-        return await ctx.backend.json("GET", "/catalogo")
+        data = await ctx.backend.json("GET", "/catalogo")
+        motion = data.get("motion_category")
+        return {**data, "categorias": [*data["categorias"], motion]} if motion else data
 
     async def call_job_stage(
         job_id: str,
@@ -678,12 +686,30 @@ def register(mcp, ctx: RequestContext) -> None:
                 ]
             if "voz_predeterminada" in design:
                 item["voz_predeterminada"] = design["voz_predeterminada"]
-            designs.append(_catalog_design(item))
+            public = _catalog_design(item)
+            if "motion" in design:
+                public.update(design["motion"])
+            designs.append(public)
         return {
             "designs": designs,
             "duration_options": _duration_info(catalog.get("duraciones", {})),
             "next_tool": "v2_create_video",
         }
+
+    @mcp.tool(name="v2_get_nodemotion_context", annotations=_READ)
+    @masked_v2
+    async def get_nodemotion_context(
+        design_id: Annotated[str, Field(pattern=r"^tpl_[0-9a-f]{6}$")],
+        stage: Literal["audio", "brief", "research", "script", "media", "publication"],
+        query: Annotated[str, Field(max_length=80)] = "",
+    ) -> dict:
+        """Get only the NodeMotion inputs and resources for the selected stage."""
+        ctx.user("video:read")
+        design = ctx.store.real_for("design", design_id)
+        if not design or not design.startswith("node_motion/"):
+            raise ApiError("ERR_NOT_FOUND")
+        return await ctx.backend.json("GET", f"/motion/context/{design.split('/', 1)[1]}/{stage}",
+                                      params={"query": query})
 
     @mcp.tool(name="v2_create_video", annotations=_WRITE)
     @masked_v2
@@ -696,6 +722,11 @@ def register(mcp, ctx: RequestContext) -> None:
         character_id: Annotated[str | None, Field(description="From v2_list_designs, when required.", pattern=r"^per_[0-9a-f]{6}$")] = None,
         style_id: Annotated[str | None, Field(description="Optional style ID listed for this design.", pattern=r"^[a-z][a-z0-9-]{0,63}$")] = None,
         voice_id: Annotated[str | None, Field(description="Optional voice ID listed for this design.", pattern=r"^[A-Za-z][A-Za-z0-9_-]{0,63}$")] = None,
+        music_asset_id: Annotated[str | None, Field(description="Existing library audio for a Lyrics design.", pattern=r"^[A-Za-z0-9_-]{1,128}$")] = None,
+        use_template_audio: Annotated[bool, Field(description="Legacy demo flag. For a new Lyrics production choose library audio in the audio stage.")] = False,
+        image_asset_id: Annotated[str | None, Field(description="Optional selected NodeMotion image.", pattern=r"^[A-Za-z0-9_-]{1,128}$")] = None,
+        video_asset_id: Annotated[str | None, Field(description="Optional selected NodeMotion background video.", pattern=r"^[A-Za-z0-9_-]{1,128}$")] = None,
+        promo_plan: Annotated[dict | None, Field(description="Promo Editorial only. The authored brief, research, guion, media_plan, sources, publication and reply. Use the stage contracts.")] = None,
     ) -> dict:
         """Start a video in the English v2 workflow. Follow the returned design instructions; this does not record or publish."""
         owner = ctx.user("video:create")
@@ -721,6 +752,18 @@ def register(mcp, ctx: RequestContext) -> None:
             body["estilo"] = style_id
         if voice_id is not None:
             body["voz"] = voice_id
+        if music_asset_id is not None:
+            body["music_asset_id"] = music_asset_id
+        if use_template_audio:
+            body["use_template_audio"] = True
+        if image_asset_id:
+            body["image_asset_id"] = image_asset_id
+        if video_asset_id:
+            body["video_asset_id"] = video_asset_id
+        if promo_plan is not None:
+            if design != "promo-editorial" or category != "node_motion":
+                raise ApiError("ERR_INVALID_INPUT")
+            body["promo_plan"] = promo_plan
         job_id, data = await create_owned_job(ctx, owner, body)
         return _translate_job_response(data, job_id)
 
@@ -791,7 +834,7 @@ def register(mcp, ctx: RequestContext) -> None:
         job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
         publication: Annotated[FinalPublication, Field(description="Final publication package following the design instructions for this stage.")],
     ) -> dict:
-        """Final stage: submit the title, thumbnail, description, tags, and pinned comment package."""
+        """Submit the final editorial package. Poll v2_get_job_status until the thumbnails and final checks finish."""
         return await call_job_stage(job_id, "publicacion", _to_backend_final_publication(publication))
 
     @mcp.tool(name="v2_find_videos", annotations=_READ)
@@ -811,7 +854,7 @@ def register(mcp, ctx: RequestContext) -> None:
             try:
                 data = await ctx.backend.json("GET", f"/jobs/{row['production_id']}/resultado")
             except ApiError as exc:
-                if exc.code in {"ERR_WRONG_STAGE", "ERR_NOT_FOUND"}:
+                if exc.code in {"ERR_WRONG_STAGE", "ERR_NOT_FOUND", "ERR_NEEDS_REVIEW"}:
                     continue
                 raise
             title = data.get("titulo", "")
@@ -907,15 +950,40 @@ def register(mcp, ctx: RequestContext) -> None:
     async def retry_job_v2(
         job_id: Annotated[str, Field(description="From v2_create_video.", pattern=r"^job_[0-9a-f]{10}$")],
     ) -> dict:
-        """Retry the mechanical voice and transcription stage of a failed video."""
+        """Resume a recoverable stage of the same video, including voice, review, or thumbnail preparation."""
         return await call_job_stage(job_id, "reanudar", {})
+
+    @mcp.tool(name="v2_correct_promo", annotations=_WRITE)
+    @masked_v2
+    async def correct_promo_v2(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        message: Annotated[str, Field(min_length=1, max_length=2000)],
+    ) -> dict:
+        """Ask the native promo chat for a correction on the same job."""
+        if not text_ok(message):
+            raise ApiError("ERR_INVALID_INPUT")
+        return await call_job_stage(job_id, "correccion", {"message": message})
+
+    @mcp.tool(name="v2_submit_motion_publication", annotations=_WRITE)
+    @masked_v2
+    async def submit_motion_publication(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        copies: dict[str, dict],
+        thumbnail_a: Annotated[str, Field(min_length=1, max_length=100)],
+        thumbnail_b: Annotated[str, Field(min_length=1, max_length=100)],
+        selected: Literal["A", "B"] = "A",
+    ) -> dict:
+        """Submit private copy for five destinations and two thumbnail options for a Lyrics draft."""
+        return await call_job_stage(job_id, "motion-publication", {
+            "copies": copies, "thumbnail_a": thumbnail_a, "thumbnail_b": thumbnail_b, "selected": selected,
+        })
 
     @mcp.tool(name="v2_get_result", annotations=_READ)
     @masked_v2
     async def get_result_v2(
         job_id: Annotated[str, Field(description="From v2_create_video.", pattern=r"^job_[0-9a-f]{10}$")],
     ) -> dict:
-        """Get completed video data and its location."""
+        """Confirm that the completed video is ready to record and get its location in the library."""
         return await call_job_stage(job_id, "resultado", None, scope="video:read", method="GET")
 
     @mcp.tool(name="v2_get_progress", annotations=_READ)

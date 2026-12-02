@@ -1,0 +1,1 @@
+Use licensed archival photographs or footage of the named people, objects and places. Confirm date, location, subject, author and license before choosing each asset. Binary photographs are monochrome. Use frontal portraits for glyph reconstruction and an archive frame for group shots or detailed objects.

@@ -1,0 +1,1 @@
+Prepare the two original Binary thumbnail variants. A is the title made of white glyphs on black, and B uses the title with a photograph reconstructed as glyphs. If the resolved narrative requires C, use the shared tabloid component with a reviewed photo and a figure verified by the script. Review both orientations and use only evidence from this video.

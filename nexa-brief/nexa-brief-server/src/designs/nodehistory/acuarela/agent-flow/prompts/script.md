@@ -1,0 +1,1 @@
+Write sober Latin American Spanish for Tinta's original mature documentary narrator. Follow the people and objects shown in the archival photographs. Use short sentences, distinct beats and natural pauses. Spell out numbers for the narrator and keep stage directions out of spoken text.

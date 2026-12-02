@@ -54,6 +54,10 @@ class RenderRequest(StrictSchema):
     review_required: bool = True
 
 
+class ImagePostDeletionRequest(StrictSchema):
+    confirmation_snapshot: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+
 class ReconcileRequest(StrictSchema):
     remote_post_id: str | None = Field(default=None, min_length=1, max_length=100, pattern=r"^[A-Za-z0-9_]+$")
 

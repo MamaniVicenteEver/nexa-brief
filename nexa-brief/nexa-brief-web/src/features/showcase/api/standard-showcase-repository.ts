@@ -15,6 +15,7 @@ export type ShowcaseDesign = {
   preview_url: string | null;
   promotable: boolean;
   promote_blocker: string | null;
+  can_share_categories?: boolean;
   episodes: { id: string; title: string; design_id: string; preview_url: string | null }[];
 };
 export type ShowcaseEntry = {
@@ -75,8 +76,9 @@ export const standardShowcaseRepository = {
     }),
   promote: (request: string | { id: string; category: string; sharedCategories: string[] }) => {
     const id = typeof request === "string" ? request : request.id;
-    return httpClient<ShowcaseDesign>(`/api/v1/showcase/designs/${encodeURIComponent(id)}/promote`, {
+    return httpClient<ShowcaseDesign>(`/api/showcase/designs/${encodeURIComponent(id)}/promote`, {
       method: "POST",
+      sameOrigin: true,
       body: typeof request === "string" ? undefined : { category: request.category, shared_categories: request.sharedCategories },
       timeoutMs: 120000,
     });

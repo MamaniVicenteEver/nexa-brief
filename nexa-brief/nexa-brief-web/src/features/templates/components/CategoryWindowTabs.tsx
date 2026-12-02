@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { CreateCategoryDialog, type CategoryNode } from "@/features/categories";
 import { SandboxCategoryTab } from "@/features/sandbox";
-import { useExplainerVideos } from "@/features/explainer/hooks/useExplainer";
+import { useExplainerVideoCounts } from "@/features/explainer/hooks/useExplainer";
 import { cn } from "@/lib/utils";
 
 export const SANDBOX_CATEGORY_ID = "sandbox";
@@ -20,18 +20,16 @@ function CategoryTab({
   category,
   selected,
   templateCount,
+  videoCount,
   onSelect,
 }: {
   category: CategoryNode;
   selected: boolean;
   templateCount: number;
+  videoCount: number | undefined;
   onSelect: () => void;
 }) {
   const t = useTranslations("templates");
-  const { data: videos } = useExplainerVideos();
-  const count = videos?.filter((video) => (video.categoryPaths ?? [video.categoryPath]).some(
-    (path) => path === category.path || path.startsWith(`${category.path}/`),
-  )).length;
   return (
     <button
       type="button"
@@ -69,7 +67,7 @@ function CategoryTab({
         {category.engine === "pipeline" ? (
           <span>{t("windows.templatesCount", { count: templateCount })}</span>
         ) : (
-          <span>{t("windows.designsCount", { count: category.designs.length })}{count !== undefined && <> · {t("windows.videosCount", { count })}</>}</span>
+          <span>{t("windows.designsCount", { count: category.designs.length })}{videoCount !== undefined && <> · {t("windows.videosCount", { count: videoCount })}</>}</span>
         )}
       </div>
     </button>
@@ -89,6 +87,7 @@ export function CategoryWindowTabs({
   onSelect: (id: string) => void;
 }) {
   const t = useTranslations("templates");
+  const { data: videoCounts } = useExplainerVideoCounts();
   const rail = useRef<HTMLDivElement>(null);
   const railId = useId();
   const [scrollable, setScrollable] = useState({ previous: false, next: false });
@@ -181,6 +180,7 @@ export function CategoryWindowTabs({
               category={category}
               selected={category.id === selectedId}
               templateCount={templateCount}
+              videoCount={videoCounts?.[category.path]}
               onSelect={() => onSelect(category.id)}
             />
           ))}

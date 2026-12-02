@@ -29,8 +29,11 @@ INSTRUCTIONS = (
     "The MCP exposes two video workflows; keep each workflow's "
     "tools and field names together. For the English v2 workflow, call `v2_list_categories`, "
     "`v2_list_designs`, and `v2_create_video`, then follow `v2_get_stage_instructions`, submit "
-    "each requested stage with its `v2_submit_*` tool, check `v2_get_job_status` as needed, and "
-    "call `v2_get_result` when complete. Existing clients may continue using the legacy Spanish "
+    "each requested stage with its `v2_submit_*` tool, including the final editorial package when requested. "
+    "After each submission, follow `next_tool` and poll `v2_get_job_status` during background work, "
+    "including final review and thumbnail preparation. For a recoverable failure call `v2_retry_job` "
+    "on the same job. Report delivery only after `v2_get_result` confirms `ready_to_record`. "
+    "Existing clients may continue using the legacy Spanish "
     "workflow beginning with `listar_categorias`, `listar_disenos`, and `crear_video`, then its "
     "unversioned stage tools. In v2, use the English scene structure supplied by "
     "`v2_get_stage_instructions`; native component parameters and editorial text keep their "
@@ -63,7 +66,7 @@ def build(settings: Settings) -> FastMCP:
             resource_server_url=f"{settings.public_url}/mcp",
             validate_token_resource=True,
             client_registration_options=ClientRegistrationOptions(enabled=True, valid_scopes=scopes,
-                                                                  default_scopes=["video:create", "video:read"]),
+                                                                  default_scopes=scopes),
             revocation_options=RevocationOptions(enabled=True),
         ),
         transport_security=TransportSecuritySettings(

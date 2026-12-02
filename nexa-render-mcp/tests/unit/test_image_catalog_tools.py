@@ -18,7 +18,10 @@ async def call(mcp, name, arguments):
 
 
 @pytest.mark.asyncio
-async def test_image_catalog_uses_independent_opaque_aliases(tmp_path):
+async def test_image_catalog_uses_independent_opaque_aliases(tmp_path, monkeypatch):
+    monkeypatch.setattr(image_posts, "get_access_token", lambda: SimpleNamespace(scopes=[
+        "video:read", "video:create", "image:read", "image:create",
+    ]))
     catalog = {"categories": [{
         "id": "node_tech", "name": "NodeTech", "designs": [{
             "id": "image-nodetech-rough", "name": "Rough", "formats": ["4:5"],

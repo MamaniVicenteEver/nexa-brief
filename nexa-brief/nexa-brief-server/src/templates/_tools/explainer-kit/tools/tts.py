@@ -22,8 +22,9 @@ from contextvars import ContextVar
 # así funcionan en cualquier máquina; antes eran absolutas de una sola computadora y en el
 # servidor el kit se quedaba sin claves ("sin claves con cuota").
 _SERVER = pathlib.Path(__file__).resolve().parents[5]
-ENV_FILES = [_SERVER / ".env",
-             _SERVER.parents[1] / "nexa-explainer" / "nexa-explainer-server" / ".env"]
+ENV_FILES = [_SERVER / ".env"]
+if len(_SERVER.parents) > 1:
+    ENV_FILES.append(_SERVER.parents[1] / "nexa-explainer" / "nexa-explainer-server" / ".env")
 STATE = pathlib.Path(__file__).resolve().parents[1] / ".state" / "gemini-quota.json"
 
 class QuotaError(RuntimeError):

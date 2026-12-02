@@ -1,6 +1,8 @@
 Antes: [CALIDAD.md](../CALIDAD.md) (manda) y, si orquestas, [ORQUESTACION.md](../ORQUESTACION.md).
 Al delegar: [PLANTILLA-BRIEF.md](../PLANTILLA-BRIEF.md). Al entregar: [PLANTILLA-INFORME.md](../PLANTILLA-INFORME.md) como `INFORME.md`.
 
+Para entender arquitectura, datos, permisos y flujo vigente, consulta la [guía de publicaciones de imagen](../../../docs/README.md).
+
 ## Específico de esta skill
 
 # Publicaciones de imagen

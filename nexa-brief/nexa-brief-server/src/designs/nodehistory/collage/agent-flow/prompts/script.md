@@ -1,0 +1,1 @@
+Write sober Latin American Spanish for Hemeroteca's original mature documentary voice. Build the story around dated archive evidence and a clear sequence of dispatches. Spell out numbers for the narrator and keep stage directions out of spoken text.

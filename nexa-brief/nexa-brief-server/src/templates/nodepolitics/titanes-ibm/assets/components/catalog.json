@@ -1,0 +1,92 @@
+{
+ "comps": [
+  {
+   "name": "titanes.tarjeta",
+   "summary": "Tarjeta perforada esquemática: los agujeros se abren y una línea de luz los lee. La variante rejilla multiplica los registros sin presentar cantidades estadísticas.",
+   "tags": [
+    "IBM",
+    "Hollerith",
+    "tarjeta",
+    "perforación",
+    "datos"
+   ],
+   "layer": "main",
+   "params": {
+    "modo": {
+     "type": "enum",
+     "default": "perforar",
+     "doc": "Perforación seguida de lectura, lectura inmediata o multiplicación de registros.",
+     "required": false,
+     "options": [
+      "perforar",
+      "leer",
+      "rejilla"
+     ],
+     "min": null,
+     "max": null
+    },
+    "titulo": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve; vacío para usar la tarjeta como fondo de otro componente.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "etiqueta": {
+     "type": "string",
+     "default": "",
+     "doc": "Pie editorial opcional; no se añaden datos fijos.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "perforarEn": {
+     "type": "number",
+     "default": 0.25,
+     "doc": "Inicio local de la perforación; dura 0,95 segundos.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 5
+    },
+    "leerEn": {
+     "type": "number",
+     "default": 1.4,
+     "doc": "Inicio local de la lectura luminosa.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 5
+    },
+    "sobrio": {
+     "type": "bool",
+     "default": false,
+     "doc": "Quita la luz de acento para los pasajes históricos graves.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "acento": {
+     "type": "color",
+     "default": "",
+     "doc": "Color de la lectura; vacío hereda la paleta del episodio.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "modo": "perforar",
+    "titulo": "PERSONAS EN TARJETAS",
+    "etiqueta": "PERFORAR · LEER",
+    "perforarEn": 0.25,
+    "leerEn": 1.4
+   }
+  }
+ ]
+}

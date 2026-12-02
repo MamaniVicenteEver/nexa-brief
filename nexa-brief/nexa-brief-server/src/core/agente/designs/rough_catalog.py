@@ -20,15 +20,39 @@ _INTERNAL_PATH = re.compile(r'(?:assets/|work/|_tools/|/home/|\.\./)', re.I)
 _EXCLUDED = {'common.logo', 'common.capas'}
 
 
+def storyboard_profile(design: str) -> Path | None:
+    from src.core.agent.registry import packages
+
+    package = packages(settings.templates_dir).get(design)
+    if package and package.manifest.get("agent_scene_schema") == "explainer-storyboard":
+        return package.profile("storyboard")
+    return None
+
+
 def components(design: str = 'rough') -> dict[str, dict]:
-    if design not in {'rough', 'atlas'}:
-        raise ValueError('Unsupported storyboard design')
     from src.core.agent.registry import definition_file
+
+    profile = storyboard_profile(design)
+    if design not in {'rough', 'atlas', 'imperio'} and profile is None:
+        raise ValueError('Unsupported storyboard design')
     path = definition_file(settings.templates_dir, design, catalog=True)
     entries = json.loads(path.read_text(encoding='utf-8'))['entries']
-    return {e['name']: e for e in entries
-            if e.get('kind') == 'component' and e.get('id') == e.get('name') and e.get('name', '').startswith((design + '.', 'common.'))
-            and e['name'] not in _EXCLUDED}
+    result = {e['name']: e for e in entries
+              if e.get('kind') == 'component' and e.get('id') == e.get('name') and e.get('name', '').startswith((design + '.', 'common.'))
+              and e['name'] not in _EXCLUDED}
+    if design == 'imperio':
+        # These shared pieces are used by Imperio, but its public Showcase lists
+        # only the original 25 entries. Resolve their contracts from the kit.
+        kit = settings.templates_dir / '_tools/explainer-kit/catalog.json'
+        shared = {'common.clip', 'common.question', 'common.tabloid'}
+        result.update((piece['name'], piece) for piece in json.loads(kit.read_text(encoding='utf-8'))['comps']
+                      if piece['name'] in shared)
+    if profile is not None:
+        for name, requirements in json.loads(profile.read_text(encoding="utf-8")).items():
+            entry = result[name]
+            entry["data"] = {**(entry.get("data") or {}),
+                             "domain_specific": True, "domain_requirements": requirements}
+    return result
 
 
 def _generic_example(value, kind='', key=''):

@@ -108,3 +108,27 @@ async def _check_designs():
     finally:
         server.shutdown()
         server.server_close()
+
+
+@pytest.mark.parametrize("orientation", ["16x9", "9x16"])
+def test_titanes_capture_loads_common_tabloid_and_local_photo(tmp_path, monkeypatch, orientation):
+    from PIL import ImageStat
+    from src.config.settings import settings
+    profile = tmp_path / "profile"
+    profile.mkdir()
+    monkeypatch.setattr(settings, "storage_profile_dir", profile)
+    monkeypatch.setattr(settings, "storage_layout_version", 3)
+    monkeypatch.setattr(settings, "data_dir", profile / "data")
+    monkeypatch.setattr(settings, "templates_dir", thumbnail.shoot.SANDBOX)
+    monkeypatch.setattr(settings, "renders_dir", None)
+    monkeypatch.setattr(settings, "render_storage_root", None)
+    out = tmp_path / f"titanes-{orientation}.jpg"
+    errors = asyncio.run(thumbnail.capture(out, "titanes", "common.tabloid", {
+        "text": "EL PRECIO DEL PODER",
+        "src": "/_tools/explainer-kit/showcase/samples/hamilton.jpg",
+    }, 4.5, orientation))
+    assert not errors
+    with Image.open(out) as image:
+        expected = (1280, 720) if orientation == "16x9" else (1080, 1920)
+        assert image.size == expected
+        assert ImageStat.Stat(image.convert("L").resize((160, 90))).stddev[0] > 6

@@ -94,7 +94,7 @@ El piloto reutiliza el motor y los contratos actuales. Hoy el registro de Atlas 
 | Comprobación | Resultado esperado |
 |---|---|
 | MCP autenticado | Listar Cinemático, obtener instrucciones por etapa, entregar los datos, consultar estado y recuperar el resultado. |
-| Producción real | Investigación y créditos trazables, voz y transcripción, medios, escena `atlas-v1`, revisión y paquete de publicación con miniaturas. El resultado queda disponible en la biblioteca. |
+| Producción real | Investigación y créditos trazables, voz y transcripción, medios, escenas del diseño, revisión y paquete editorial con las miniaturas que exige el diseño. El piloto se acepta cuando `v2_get_result` confirma `ready_to_record: true` y Plantillas muestra el paquete completo y el estado listo para grabar. |
 | Showcase | Mismos IDs y parámetros de los componentes, selector de estilos y vista previa funcional en 16:9 y 9:16. Revisar visualmente cuadros representativos. |
 | Productor directo | Preparar el mismo diseño con el motor y la estrategia esperados, y validar la escena por su entrada normal. |
 | Publicación | Verificar el Markdown propio y el global, el perfil neutral de NodeActualidad y la persistencia de reglas si cambia la configuración durante un trabajo. |

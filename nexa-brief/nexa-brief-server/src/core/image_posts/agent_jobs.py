@@ -218,6 +218,29 @@ class ImageAgentJobs:
             return None
         return self._jobs(self.section.read()).get(job_id)
 
+    async def delete_for_publications(
+        self, publication_ids: set[str], job_ids: set[str] | None = None,
+    ) -> int:
+        """Remove image-agent stage data and its creation-key receipts for purged posts."""
+        targets = set(job_ids or ())
+        publication_ids = set(publication_ids)
+
+        def tx(section):
+            jobs = self._jobs(section)
+            removed = {
+                job_id for job_id, job in jobs.items()
+                if job_id in targets or job.get("publication_id") in publication_ids
+            }
+            for job_id in removed:
+                jobs.pop(job_id, None)
+            ledger = section["documents"].setdefault("creation_keys", {})
+            for key, entry in list(ledger.items()):
+                if isinstance(entry, dict) and entry.get("job_id") in removed:
+                    ledger.pop(key, None)
+            return len(removed)
+
+        return await self.section.mutate_async(tx)
+
     def creation_status(self, key: str) -> str:
         if not re.fullmatch(r"[0-9a-f]{48}", key):
             raise ImageJobError("ERR_INVALID_INPUT")

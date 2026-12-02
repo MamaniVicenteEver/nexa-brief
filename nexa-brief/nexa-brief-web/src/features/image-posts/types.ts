@@ -191,6 +191,18 @@ export interface ImagePost {
 	isDemo?: boolean;
 }
 
+export interface ImagePostDeletionPreview {
+	postId: string;
+	title: string;
+	categoryId: string;
+	revisionCount: number;
+	slideCount: number;
+	assetCount: number;
+	remoteDestinations: Array<{ platform: Platform; accountAlias: string }>;
+	blockers: string[];
+	snapshot: string;
+}
+
 export interface PlanSlide {
 	slide_id: string;
 	order: number;

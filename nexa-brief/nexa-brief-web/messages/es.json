@@ -1006,11 +1006,29 @@
       "updated": "Actualizado {date}",
       "edit": "Editar",
       "editPost": "Editar {title}",
+      "deletePost": "Eliminar {title}",
       "emptyTitle": "Todavía no hay publicaciones de imagen",
       "emptyDescription": "Genera una imagen o carrusel desde un video verificado. Puedes guardar el borrador y revisar sus dos captions antes de programarlo.",
       "createFirst": "Crear publicación",
       "viewPost": "Ver detalle de {title}",
       "noCover": "Portada no disponible"
+    },
+    "delete": {
+      "title": "¿Eliminar “{title}”?",
+      "description": "Se eliminarán permanentemente todas las revisiones, láminas, archivos, fuentes y datos de producción asociados.",
+      "summary": "Se eliminarán {revisions, plural, one {# revisión} other {# revisiones}}, {slides, plural, one {# lámina} other {# láminas}} y {assets, plural, one {# archivo} other {# archivos}}.",
+      "remoteNotice": "También se intentará retirar la publicación de: {destinations}. Si alguna red exige una retirada manual, se conservarán los datos locales hasta resolverla.",
+      "loading": "Revisando qué se eliminará…",
+      "loadError": "No se pudo revisar esta publicación. No se eliminó nada.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar definitivamente",
+      "working": "Eliminando…",
+      "blockers": {
+        "rendering_in_progress": "Hay una exportación de imágenes en curso.",
+        "publishing_in_progress": "Hay una publicación en curso.",
+        "delivery_outcome_unknown": "Hay una entrega pendiente de conciliación.",
+        "delivery_retryable": "Hay una entrega reintentable que debe resolverse primero."
+      }
     },
     "common": {
       "noData": "Sin dato",

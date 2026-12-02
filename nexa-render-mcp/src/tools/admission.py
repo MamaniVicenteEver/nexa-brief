@@ -35,7 +35,10 @@ async def create_owned_job(ctx, owner: str, body: dict) -> tuple[str, dict]:
         except ApiError as exc:
             if attempt == 1 and exc.code in {"ERR_INVALID_INPUT", "ERR_NOT_FOUND", "ERR_FORBIDDEN", "ERR_QUOTA"}:
                 try:
-                    result = await ctx.backend.json("POST", "/creation-status", {"request_key": request_key})
+                    lookup = {"request_key": request_key}
+                    if body.get("categoria") == "node_motion":
+                        lookup["motion"] = True
+                    result = await ctx.backend.json("POST", "/creation-status", lookup)
                     if isinstance(result, dict) and result.get("state") == "not_found":
                         ctx.store.cancel_creation(owner, request_hash, request_key)
                 except ApiError:

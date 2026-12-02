@@ -72,6 +72,28 @@ class ImagePostRepository:
         raw = self._port.get(publication_id)
         return self._record(raw)
 
+    def records_for_post(self, post_id: str) -> list[PublicationRecord]:
+        """Return every persisted revision that belongs to one image post."""
+        records: list[PublicationRecord] = []
+        cursor: str | None = None
+        seen: set[str] = set()
+        while True:
+            page = self._port.list({}, sort="asc", limit=100, cursor=cursor)
+            for summary in page.items:
+                publication_id = str(summary.get("publication_id", ""))
+                if not publication_id or publication_id in seen:
+                    continue
+                seen.add(publication_id)
+                record = self.get(publication_id)
+                if record and record.post_id == post_id:
+                    records.append(record)
+            if not page.next_cursor:
+                break
+            if page.next_cursor == cursor:
+                raise RuntimeError("El cursor del archivo de publicaciones no avanzó")
+            cursor = page.next_cursor
+        return sorted(records, key=lambda record: (record.revision, record.created_at, record.publication_id))
+
     async def update(
         self, publication_id: str, patch: Mapping[str, Any], expected_record_version: int
     ) -> PublicationRecord:

@@ -557,7 +557,53 @@ class JsonPublicationRepository:
                 (path.parent / "plan.json").unlink(missing_ok=True)
                 entries = [item for item in self._read_index() if item["publication_id"] != publication_id]
                 self._write_atomic(self.index_path, entries)
+                ledger_path = self.root / "idempotency.json"
+                ledger = self._read_json(ledger_path, {})
+                references = {publication_id, *(str(row.get("delivery_id"))
+                    for row in record.get("deliveries", []) if row.get("delivery_id"))}
+                cleaned = {key: value for key, value in ledger.items()
+                           if not self._contains_reference(value, references)}
+                if cleaned != ledger:
+                    self._write_atomic(ledger_path, cleaned)
+            self._remove_publication_directory(path.parent, publication_id)
             return True
+
+    @staticmethod
+    def _contains_reference(value: Any, references: set[str]) -> bool:
+        if isinstance(value, str):
+            return value in references
+        if isinstance(value, Mapping):
+            return any(JsonPublicationRepository._contains_reference(item, references)
+                       for item in value.values())
+        if isinstance(value, (list, tuple, set)):
+            return any(JsonPublicationRepository._contains_reference(item, references)
+                       for item in value)
+        return False
+
+    def _remove_publication_directory(self, directory: Path, publication_id: str) -> None:
+        """Remove only the validated leaf directory owned by this publication."""
+        if directory.is_symlink():
+            raise ValueError("No se purgan enlaces simbólicos de publicaciones")
+        resolved_root = self.root.resolve()
+        resolved = directory.resolve()
+        if (directory.name != publication_id or not _SAFE_ID.fullmatch(publication_id)
+                or not resolved.is_relative_to(resolved_root) or resolved == resolved_root):
+            raise ValueError("Directorio de publicación fuera de su raíz")
+
+        def remove_contents(parent: Path) -> None:
+            for child in parent.iterdir():
+                if child.is_symlink():
+                    raise ValueError("No se purgan enlaces simbólicos de publicaciones")
+                if child.is_dir():
+                    remove_contents(child)
+                    child.rmdir()
+                elif child.is_file():
+                    child.unlink()
+                else:
+                    raise ValueError("Tipo de archivo inesperado en publicación")
+
+        remove_contents(directory)
+        directory.rmdir()
 
     def repair_index(self) -> int:
         """Reconstruye la proyección; se puede llamar al arranque o por scheduler."""

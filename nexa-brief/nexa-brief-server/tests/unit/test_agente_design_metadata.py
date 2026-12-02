@@ -119,3 +119,25 @@ async def test_idempotent_creation_reuses_completed_record_and_rejects_conflicts
     with pytest.raises(HTTPException) as unresolved:
         await agente.create_job(request, "c" * 48)
     assert unresolved.value.detail["codigo"] == "ERR_NEEDS_REVIEW" and len(rows) == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("ready,publish_ready", [(True, True), (False, True), (True, False)])
+async def test_result_requires_recordable_video_with_editorial_metadata(monkeypatch, ready, publish_ready):
+    from src.core.explainer import catalog
+
+    record = {"agente_stage": "listo", "video_id": "video", "design": "binary",
+              "category_path": "node_history", "topic": "Historia"}
+    monkeypatch.setattr(agente, "_own", lambda _: record)
+    monkeypatch.setattr(catalog, "get_video", lambda _: SimpleNamespace(ready=ready, publish_ready=publish_ready))
+
+    if not (ready and publish_ready):
+        with pytest.raises(HTTPException) as failure:
+            await agente.get_job_result("production")
+        assert failure.value.status_code == 409
+        assert failure.value.detail["codigo"] == "ERR_NEEDS_REVIEW"
+        return
+
+    result = await agente.get_job_result("production")
+    assert result["listo_para_grabar"] is True
+    assert result["grabado"] is False

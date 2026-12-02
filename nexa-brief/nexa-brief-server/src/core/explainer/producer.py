@@ -586,17 +586,44 @@ class ExplainerProducer:
     async def dispatch_due(self, now: datetime | None = None) -> list[str]:
         now = now or datetime.now(timezone.utc)
         started = []
-        for rec in sorted(self._col().list(), key=lambda row: row.get("created_at", "")):
-            batch = collection("explainer_batches").get(rec["batch_id"]) if rec.get("batch_id") else None
-            if batch and batch.get("state") in {"creating", "deleting"}:
-                continue
+        candidates = []
+        production_collection = self._col()
+        projection = getattr(production_collection, "list_projection", None)
+        production_fields = (
+            "production_id", "state", "managed_queue", "not_before",
+            "created_at", "batch_id", "resume_requested",
+        )
+        production_rows = (
+            projection(production_fields)
+            if callable(projection) else production_collection.list()
+        )
+        for rec in production_rows:
             if rec.get("state") != "queued" or not rec.get("managed_queue"):
                 continue
             if rec.get("not_before") and datetime.fromisoformat(rec["not_before"]) > now:
                 continue
             if rec["production_id"] not in self._tasks:
-                self._start(rec["production_id"], resume=bool(rec.get("resume_requested")))
-                started.append(rec["production_id"])
+                candidates.append(rec)
+
+        if not candidates:
+            return started
+
+        candidates.sort(key=lambda row: row.get("created_at", ""))
+        batch_ids = {row.get("batch_id") for row in candidates if row.get("batch_id")}
+        batches = {}
+        if batch_ids:
+            batches = {
+                row.get("batch_id"): row
+                for row in collection("explainer_batches").list()
+                if row.get("batch_id") in batch_ids
+            }
+
+        for rec in candidates:
+            batch = batches.get(rec.get("batch_id"))
+            if batch and batch.get("state") in {"creating", "deleting"}:
+                continue
+            self._start(rec["production_id"], resume=bool(rec.get("resume_requested")))
+            started.append(rec["production_id"])
         return started
 
     async def shutdown(self) -> None:
@@ -672,7 +699,10 @@ class ExplainerProducer:
         character_id: str | None = None,
         mcp_creation_key: str | None = None,
         mcp_request_digest: str | None = None,
+        external_editorial: bool = False,
     ) -> dict:
+        if external_editorial and (agent or auto_record or batch_id or not_before):
+            raise ValueError("La preparación por asistente externo requiere un pedido individual por etapas")
         if (mcp_creation_key is None) != (mcp_request_digest is None):
             raise ValueError("MCP creation key and request digest must be provided together")
         if mcp_creation_key is not None:
@@ -729,7 +759,7 @@ class ExplainerProducer:
             level = story.title_level(title_level or (brief.title_level if brief else None)) if story else None
             if brief is not None:
                 brief.narrative_id, brief.title_level = (story.id if story else None), level
-            agent_name = agent or _default_agent()
+            agent_name = "assistant" if external_editorial else (agent or _default_agent())
             requested_agent = agent_name
             agent_fallback_reason = None
             if agent_name == "codex":
@@ -740,7 +770,7 @@ class ExplainerProducer:
                 except AgentIsolationUnavailableError:
                     agent_name = "claude"
                     agent_fallback_reason = "codex_isolated_executor_unavailable"
-            if not self._agent_getter(agent_name).available():
+            if not external_editorial and not self._agent_getter(agent_name).available():
                 raise ValueError(f"el agente local '{agent_name}' no está instalado en esta máquina")
 
             production_id = uuid.uuid4().hex[:12]
@@ -792,7 +822,7 @@ class ExplainerProducer:
                 "batch_id": batch_id,
                 "batch_parallel": batch_parallel,
                 "not_before": not_before,
-                "managed_queue": True,
+                "managed_queue": not external_editorial,
                 "narrative_id": story.id if story else None,
                 "title_level": level,
                 "agent": agent_name,
@@ -827,7 +857,8 @@ class ExplainerProducer:
                     "category_id": category_path, "design_id": design, "title": topic.strip(),
                     "folder_key": f"productions/{folder}/{video_id}", "status": "queued",
                 })
-            if not batch_id and (not not_before or datetime.fromisoformat(not_before) <= datetime.now(timezone.utc)):
+            due = not not_before or datetime.fromisoformat(not_before) <= datetime.now(timezone.utc)
+            if not external_editorial and not batch_id and due:
                 self._start(production_id)
             logger.info("explainer_production_submitted", production_id=production_id, video_id=video_id, agent=agent_name)
             return record
@@ -838,6 +869,8 @@ class ExplainerProducer:
             raise KeyError(production_id)
         if rec["state"] in {s.value for s in ACTIVE_STATES}:
             raise ValueError("la producción sigue en curso")
+        if rec.get("agent") == "assistant":
+            raise ValueError("Reanuda la preparación externa desde el asistente")
         if rec["state"] in (ProductionState.ready.value, ProductionState.done.value):
             raise ValueError("la producción ya terminó")
         await self._update(production_id, state=ProductionState.queued.value, error=None)

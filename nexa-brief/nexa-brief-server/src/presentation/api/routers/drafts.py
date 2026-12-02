@@ -130,7 +130,7 @@ async def upload_thumbnail_background(draft_id: str, file: UploadFile = File(...
     return {"asset": ident}
 
 
-def _spawn(coro) -> None:
+def _spawn(coro) -> asyncio.Task:
     task = asyncio.create_task(coro)
     _draft_tasks.add(task)
 
@@ -140,6 +140,7 @@ def _spawn(coro) -> None:
             logger.error("draft_task_failed", error=str(t.exception()))
 
     task.add_done_callback(_done)
+    return task
 
 
 async def _validate_render_options(niche_cfg: NicheConfig, options: RenderOptions) -> None:
@@ -238,10 +239,7 @@ async def _prepare_original(draft: Draft, job: Job) -> None:
     """El original se prepara solo: toma los textos del publish.json de la plantilla, o los del
     original anterior, o los genera con las estrategias (y quedan en el publish.json)."""
     # con información de la canción se escribe de nuevo; si no, lo guardado de la plantilla
-    saved = None if draft.song_notes else template_original.read_publish(draft.template_id)
-    if saved is not None:
-        saved._thumbnail_texts = template_original.read_thumbnail_texts(draft.template_id)
-        saved._thumbnail_selected = template_original.read_thumbnail_selection(draft.template_id)
+    saved = None if draft.song_notes else template_original.prepared_details(draft.template_id)
     previous = saved or next(
         (d.details for d in await drafts.list_drafts(draft.template_id)
          if d.original and d.details and d.draft_id != draft.draft_id),
@@ -310,10 +308,8 @@ async def original_draft(template_id: str, request: DraftPrepareRequest | None =
         job = drafts.load_job(existing.draft_id)
         # sin textos (p. ej. la preparación se cortó por un reinicio) y la plantilla ya los tiene
         # guardados en su publish.json: se recuperan de ahí, sin volver a la IA
-        saved = template_original.read_publish(template_id) if not notes and existing.details is None else None
+        saved = template_original.prepared_details(template_id) if not notes and existing.details is None else None
         if saved is not None and existing.status == "preview_ready":
-            saved._thumbnail_texts = template_original.read_thumbnail_texts(template_id)
-            saved._thumbnail_selected = template_original.read_thumbnail_selection(template_id)
             return await _save_details(existing.draft_id, saved, edited=False) or existing
         # sin textos todavía (la preparación falló) o con información nueva de la canción: se prepara
         if drafts.can_prepare(existing, job) and (notes or existing.details is None):
@@ -364,7 +360,8 @@ def _original_timed_content(template_id: str, niche) -> dict | None:
     return json.loads(timeline.read_text(encoding="utf-8"))
 
 
-async def _create_draft(request: DraftCreateRequest, *, original: bool = False, song_notes: str = "") -> DraftResponse:
+async def _create_draft(request: DraftCreateRequest, *, original: bool = False, song_notes: str = "",
+                        agent_creation: dict | None = None) -> DraftResponse:
     niche = find_niche_by_template_id(request.template_id)
     if niche is None:
         raise HTTPException(status_code=404, detail=f"Template '{request.template_id}' not found")
@@ -396,30 +393,50 @@ async def _create_draft(request: DraftCreateRequest, *, original: bool = False, 
                                                    "timed_content": request.timed_content}),
         })
 
-    draft = await drafts.create(
-        template_id=request.template_id,
-        niche_id=niche.id,
-        inputs=DraftInputs(
-            music_asset_id=request.music_asset_id,
-            image_asset_id=request.image_asset_id,
-            video_asset_id=request.video_asset_id,
-            template_inputs=request.template_inputs,
-            song_info=request.song_info,
-            user_context=request.user_context,
-        ),
-        job=job,
-        auto_render=request.auto_render,
-        name=request.name,
-        original=original,
-        song_notes=song_notes,
-    )
+    from src.core.task_ownership import TaskLease
+
+    lease = None
+    owned_id = None
+    if agent_creation is None and request.template_id.startswith("promo-"):
+        owned_id = drafts.new_draft_id()
+        lease = TaskLease("nodemotion-draft", owned_id)
+        if not lease.acquire():
+            raise HTTPException(status_code=409, detail="El prototipo ya se está preparando")
+
+    try:
+        draft = await drafts.create(
+            template_id=request.template_id,
+            niche_id=niche.id,
+            inputs=DraftInputs(
+                music_asset_id=request.music_asset_id,
+                image_asset_id=request.image_asset_id,
+                video_asset_id=request.video_asset_id,
+                template_inputs=request.template_inputs,
+                song_info=request.song_info,
+                user_context=request.user_context,
+            ),
+            job=job,
+            auto_render=request.auto_render,
+            name=request.name,
+            original=original,
+            song_notes=song_notes,
+            **({"agent_creation": agent_creation} if agent_creation else {}),
+            **({"draft_id": owned_id} if owned_id else {}),
+        )
+        if agent_creation is None:
+            task = _spawn(_preview_then_maybe_render(draft, job))
+            if lease is not None:
+                task.add_done_callback(lambda _: lease.release())
+    except BaseException:
+        if lease is not None:
+            lease.release()
+        raise
     logger.info(
         "draft_created",
         draft_id=draft.draft_id,
         template_id=request.template_id,
         auto_render=request.auto_render is not None,
     )
-    _spawn(_preview_then_maybe_render(draft, job))
     return draft
 
 

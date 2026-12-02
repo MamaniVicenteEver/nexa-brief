@@ -91,6 +91,23 @@ export function fetchImagePost(postId: string, signal?: AbortSignal) {
 	);
 }
 
+export function fetchImagePostDeletionPreview(postId: string, signal?: AbortSignal) {
+	return requestJson<unknown>(
+		`/api/image-posts/${encodeURIComponent(postId)}/deletion-preview`,
+		{ signal },
+	);
+}
+
+export function deleteImagePost(postId: string, confirmationSnapshot: string) {
+	return requestJson<unknown>(
+		`/api/image-posts/${encodeURIComponent(postId)}`,
+		{
+			method: "DELETE",
+			body: { confirmation_snapshot: confirmationSnapshot },
+		},
+	);
+}
+
 export function createImagePlan(input: CreatePlanInput) {
 	return withActionIdempotency("create-plan", input, (key) =>
 		requestJson<unknown>("/api/image-posts/plans", {

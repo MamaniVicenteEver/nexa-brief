@@ -2579,6 +2579,14 @@
   },
   "//inputs": "`inputs` declara qué pide cada plantilla (ver docs/investigaciones/estudio-creacion-interactiva-2026-09.md §3.1). media[].target: 'source' = entra por la imagen/video de fondo del job; 'media' = reemplaza, en orden y por tipo, las entradas de config.media (ver src/modules/template_inputs_applier.py). count = exacto; min/max = rango.",
   "agent_designs": {
+    "acuarela": {
+      "title": "TINTA",
+      "description": "Historia en papel: fotos de archivo reveladas por manchas de tinta y acuarela",
+      "category_id": "node_history",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodehistory/acuarela/agent-flow/flow.json"
+    },
     "atlas": {
       "title": "NODEPOLITICS",
       "description": "Política y geopolítica contadas sobre un mapamundi 2.5D: países que se encienden en blanco, alfileres negros y una cámara que viaja país por país",
@@ -2603,6 +2611,14 @@
       "preview_url": "/api/v1/explainer/files/sandbox/nodehistory/atlas-en-movimiento/preview/tactico/demo.html?only=air.bomber&bg=dark&autoplay=1&loop=1&bare=1&aspect=9x16",
       "flow": "designs/nodeatlas/atlas-in-motion/agent-flow/flow.json"
     },
+    "binary": {
+      "title": "NODEHISTORY",
+      "description": "Historias que cambiaron el mundo, dibujadas con unos y ceros",
+      "category_id": "node_history",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodehistory/binary/agent-flow/flow.json"
+    },
     "cara-a-cara": {
       "title": "Cara a Cara",
       "description": "Comparaciones con personajes y escenas.",
@@ -2611,6 +2627,54 @@
       "preview_url": "/api/v1/explainer/files/bundled/nodeactualidad/cara-a-cara/showcase.html?only=comparacion.dos-tarjetas&bg=white&autoplay=1&loop=1&bare=1&aspect=9x16",
       "flow": "designs/nodeactualidad/cara-a-cara/agent-flow/flow.json"
     },
+    "carta": {
+      "title": "CARTA",
+      "description": "Historia contada como un álbum de fotos antiguas sobre una carta de papel viejo",
+      "category_id": "node_history",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodehistory/carta/agent-flow/flow.json"
+    },
+    "collage": {
+      "title": "HEMEROTECA",
+      "description": "Historia contada con recortes de archivo: fotos, diarios y años sobre una mesa infinita",
+      "category_id": "node_history",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodehistory/collage/agent-flow/flow.json"
+    },
+    "cronica": {
+      "title": "CRÓNICA",
+      "description": "Historia en capas: archivo en blanco y negro flotando en un espacio 3D, fechas en rótulo y cámara con foco",
+      "category_id": "node_history",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodehistory/cronica/agent-flow/flow.json"
+    },
+    "enmienda": {
+      "title": "EXPEDIENTE",
+      "description": "Historia, poder y justicia contados como un documental de archivo: tinta, cinta y papel",
+      "category_id": "node_history",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodehistory/enmienda/agent-flow/flow.json"
+    },
+    "grunge": {
+      "title": "CRUDO",
+      "description": "Historias a golpe de tinta: una palabra, un color, un corte",
+      "category_id": "node_history",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodehistory/grunge/agent-flow/flow.json"
+    },
+    "imperio": {
+      "title": "NODEPOLITICS",
+      "description": "Atlas cinematográfico: decisiones, tensión y consecuencias humanas sobre mapas; paletas nacionales por país y archivo documental.",
+      "category_id": "node_politics",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodepolitics/imperio/agent-flow/flow.json"
+    },
     "mapas-satelitales": {
       "title": "Mapas satelitales",
       "description": "Mapas satelitales, rutas, flechas, banderas y medios para videos.",
@@ -2618,6 +2682,38 @@
       "type": "satellite-map-plan-v1",
       "preview_url": "/api/v1/explainer/files/bundled/nodeatlas/mapas-satelitales/_mapas/showcase/index.html?only=map.layer.arrow",
       "flow": "designs/nodeatlas/satellite-maps/agent-flow/flow.json"
+    },
+    "memorias": {
+      "title": "MEMORIAS",
+      "description": "Historia en acuarela: cada lugar nace como boceto a lápiz y se colorea con manchas de tinta y salpicaduras de acuarela",
+      "category_id": "node_history",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodehistory/memorias/agent-flow/flow.json"
+    },
+    "pelicula": {
+      "title": "ARCHIVO 35",
+      "description": "Historia contada en película de 35 mm: fotos de archivo, perforaciones y años gigantes",
+      "category_id": "node_history",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodehistory/pelicula/agent-flow/flow.json"
+    },
+    "periodico": {
+      "title": "TITULARES",
+      "description": "Historias contadas sobre papel de diario: cámara que vuela entre recortes, fotos B/N y titulares a máquina",
+      "category_id": "node_history",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodehistory/periodico/agent-flow/flow.json"
+    },
+    "pop": {
+      "title": "DUOTONO",
+      "description": "Historias y cultura en clave de póster editorial: menta, violeta y fotos en duotono",
+      "category_id": "node_history",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodehistory/pop/agent-flow/flow.json"
     },
     "rough": {
       "title": "PROTOTIPO",

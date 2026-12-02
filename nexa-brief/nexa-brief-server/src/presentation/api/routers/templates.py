@@ -408,11 +408,18 @@ async def list_template_categories_endpoint() -> list[TemplateCategoryResponse]:
 async def get_template_catalog() -> TemplateCatalogResponse:
     """Catálogo de lectura para la vista «Ver todo»: agrupa fuentes existentes por categoría."""
     from src.core.categories import list_categories as get_categories
-    from src.presentation.api.routers.explainer import list_explainer_videos
+    from src.core.explainer.catalog import TEMPLATES_DIR, load_video
+    from src.core.explainer.production_templates import definitions
+    from src.presentation.api.routers.explainer import _video_response
 
     category_tree = get_categories()
     templates = await list_templates()
-    demo_videos = [video for video in await list_explainer_videos() if video.demo]
+    registered_demos = {}
+    for _, directory in definitions(TEMPLATES_DIR):
+        video = load_video(directory)
+        if video is not None and video.demo:
+            registered_demos.setdefault(video.video_id, _video_response(video))
+    demo_videos = list(registered_demos.values())
     # Producción solo usa demos ya registradas desde su ubicación canónica.
     # Las pruebas y demos experimentales siguen en su propia sección Sandbox.
 

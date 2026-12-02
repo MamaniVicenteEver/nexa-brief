@@ -118,14 +118,14 @@ def public_status(rec: dict) -> dict:
         out.update(etapa="medios", estado="processing", siguiente="consultar_trabajo")
     elif rec.get("agente_post") == "running":
         post_stage = "miniaturas" if rec.get("agente_post_kind") == "publicacion" else "revision"
-        out.update(etapa=post_stage, progreso=max(progress, 90), estado="processing")
+        out.update(etapa=post_stage, progreso=max(progress, 90), estado="processing", siguiente="consultar_trabajo")
     elif stage == "listo":
-        out["estado"] = "completed"
+        out.update(estado="completed", siguiente="resultado")
     elif wait == "failed" or rec.get("state") == "failed":
         out.update(estado="failed", error={"codigo": "ERR_RENDER_FAILED"}, siguiente="reintentar_trabajo")
     elif audio == "running" or (stage == "escenas" and audio != "ready"):
         audio_stage = "transcripcion" if rec.get("phase") == "transcribe" else "voz"
-        out.update(estado="processing", etapa=audio_stage, progreso=max(progress, 40))
+        out.update(estado="processing", etapa=audio_stage, progreso=max(progress, 40), siguiente="consultar_trabajo")
     else:
         out.update(estado="needs_input", siguiente=TOOL_FOR[stage])
     if rec.get("agente_media_resultado"):
@@ -283,6 +283,24 @@ async def _audio(producer, production_id: str) -> None:
 
 
 async def retry(producer, rec) -> dict:
+    if (
+        rec.get("agente_stage") == "publicacion"
+        and rec.get("agente_wait") == "input"
+        and rec.get("agente_post_kind") == "revision"
+        and getattr(adapter(rec), "REOPEN_SCENES_BEFORE_PUBLICATION", False)
+    ):
+        from src.core.explainer import runtime
+
+        production_id = rec["production_id"]
+        async with runtime.named_lock(f"agente-publicacion-{production_id}"):
+            current = producer.get(production_id)
+            if (current.get("agente_stage"), current.get("agente_wait"), current.get("agente_post_kind")) != (
+                "publicacion", "input", "revision"
+            ):
+                raise StageError([{"campo": "job", "problema": "the stage has already changed"}], "ERR_WRONG_STAGE")
+            await producer._update(production_id, agente_stage="escenas", agente_wait="input",
+                                   phase="escenas", agente_msg="", error=None)
+        return {"etapa": "escenas", "estado": "needs_input", "siguiente": "entregar_escenas"}
     if rec.get("agente_post") == "failed":
         if rec.get("agente_post_kind") == "publicacion":
             await launch_owned_post(producer, rec["production_id"], "publicacion", agente_post="running", agente_wait="running", state="incomplete",
@@ -327,7 +345,8 @@ def _public_host(host: str) -> bool:
 def _download(url: str) -> bytes:
     """Descarga limitada de una imagen publica: sin redes internas, tope de peso y redirecciones."""
     current = url
-    with httpx.Client(timeout=20.0, follow_redirects=False, headers={"User-Agent": "NexaBrief-media/1.0"}) as client:
+    headers = {"User-Agent": "NexaBrief-media/1.0 (+https://nexa-brief.everdev.space)"}
+    with httpx.Client(timeout=20.0, follow_redirects=False, headers=headers) as client:
         for _hop in range(4):
             parts = urlsplit(current)
             if parts.scheme not in {"http", "https"} or not parts.hostname or parts.port not in (None, 80, 443):
@@ -434,13 +453,17 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
         credits = media_dir / "CREDITS.md"
         licenses = root / "licencias.json"
         known = json.loads(licenses.read_text()) if licenses.exists() else {"medios": []}
-        with credits.open("a", encoding="utf-8") as fh:
-            for it in saved:
-                source = urlsplit(it["url"])._replace(query="", fragment="").geturl()
-                fh.write(f"{it['id']}.jpg — {it['muestra']} — {it['credito']} — {it['licencia']} — {source}\n")
-                known["medios"] = [m for m in known["medios"] if m["id"] != it["id"]] + [
-                    {"id": it["id"], "archivo": f"assets/media/{it['id']}.jpg", "muestra": it["muestra"],
-                     "licencia": it["licencia"], "credito": it["credito"], "url": source}]
+        updates = {item["id"]: item for item in saved}
+        filenames = {f"{ident}.jpg" for ident in updates}
+        existing = credits.read_text(encoding="utf-8").splitlines() if credits.exists() else []
+        lines = [line for line in existing if line.split(" — ", 1)[0] not in filenames]
+        for it in updates.values():
+            source = urlsplit(it["url"])._replace(query="", fragment="").geturl()
+            lines.append(f"{it['id']}.jpg — {it['muestra']} — {it['credito']} — {it['licencia']} — {source}")
+            known["medios"] = [m for m in known["medios"] if m["id"] != it["id"]] + [
+                {"id": it["id"], "archivo": f"assets/media/{it['id']}.jpg", "muestra": it["muestra"],
+                 "licencia": it["licencia"], "credito": it["credito"], "url": source}]
+        credits.write_text("\n".join(lines) + "\n", encoding="utf-8")
         licenses.write_text(json.dumps(known, ensure_ascii=False, indent=2) + "\n")
     if clips and not limits.get("clips_max"):
         errors.append({"campo": "clips", "problema": "this design does not support clips"})

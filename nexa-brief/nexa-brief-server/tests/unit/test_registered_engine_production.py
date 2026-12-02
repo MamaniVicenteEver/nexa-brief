@@ -133,6 +133,89 @@ async def test_startup_recovers_interruption_after_physical_rename(migration):
     await service.recover()
 
 
+async def _registered_demo(migration, tmp_path, monkeypatch):
+    from src.config.settings import settings
+    import src.core.categories as categories
+    service, _, contract = migration
+    await service.pass_to_production('atlas-cinematico', apply=True)
+    manifest = service.templates / 'nodeatlas/atlas-economias-demo/manifest.json'
+    manifest.write_text(json.dumps({'design': 'atlas-cinematico', 'demo': True,
+                                    'category': 'node_atlas', 'shared_categories': [], 'title': 'Demo'}))
+    config = tmp_path / 'config/niches.json'
+    config.parent.mkdir()
+    config.write_text(json.dumps({'niches': {}, 'categories': {
+        'node_atlas': {'display_name': 'Atlas', 'engine': 'explainer_kit', 'folder': 'nodeatlas',
+                       'designs': ['atlas-cinematico']},
+        'node_politics': {'display_name': 'Politics', 'engine': 'explainer_kit', 'folder': 'nodepolitics',
+                          'designs': ['other']},
+    }}))
+    monkeypatch.setattr(settings, 'niches_path', config)
+    def category(path):
+        node = json.loads(config.read_text())['categories'].get(path)
+        return categories.CategoryNode.model_validate(node) if node else None
+    monkeypatch.setattr(categories, 'get_category', category)
+    monkeypatch.setattr(categories, 'reload_categories', lambda: None)
+    return service, manifest, config, contract
+
+
+@pytest.mark.asyncio
+async def test_share_registered_demo_without_copying_or_changing_other_designs(migration, tmp_path, monkeypatch):
+    service, manifest, config, contract = await _registered_demo(migration, tmp_path, monkeypatch)
+    before = {ident: contract(ident) for ident in ('atlas-cinematico', 'news')}
+    result = await service.pass_to_production('atlas-cinematico', apply=True,
+        category_path='node_atlas', shared_categories=['node_politics'])
+    assert result['state'] == 'production'
+    assert json.loads(manifest.read_text())['shared_categories'] == ['node_politics']
+    nodes = json.loads(config.read_text())['categories']
+    assert nodes['node_atlas']['designs'] == ['atlas-cinematico']
+    assert nodes['node_politics']['shared_designs'] == ['atlas-cinematico']
+    assert service.store.states.get('atlas-cinematico')['shared_categories'] == ['node_politics']
+    assert {ident: contract(ident) for ident in before} == before
+    assert not (service.templates / 'nodepolitics/atlas-economias-demo').exists()
+    await service.pass_to_production('atlas-cinematico', apply=True,
+        category_path='node_atlas', shared_categories=[])
+    assert json.loads(manifest.read_text())['shared_categories'] == []
+    assert 'atlas-cinematico' not in json.loads(config.read_text())['categories']['node_politics'].get('shared_designs', [])
+    assert service.store.states.get('atlas-cinematico')['shared_categories'] == []
+
+
+@pytest.mark.asyncio
+async def test_share_failure_rolls_back_manifest_category_and_state(migration, tmp_path, monkeypatch):
+    service, manifest, config, _ = await _registered_demo(migration, tmp_path, monkeypatch)
+    previous_row = service.store.states.get('atlas-cinematico')
+    service.store.states.fail_once = 'atlas-cinematico'
+    with pytest.raises(RuntimeError, match='injected'):
+        await service.pass_to_production('atlas-cinematico', apply=True,
+            category_path='node_atlas', shared_categories=['node_politics'])
+    assert json.loads(manifest.read_text())['shared_categories'] == []
+    assert 'atlas-cinematico' not in json.loads(config.read_text())['categories']['node_politics'].get('shared_designs', [])
+    assert service.store.states.get('atlas-cinematico') == previous_row
+
+
+@pytest.mark.asyncio
+async def test_startup_recovers_interrupted_category_share(migration, tmp_path, monkeypatch):
+    service, manifest, config, _ = await _registered_demo(migration, tmp_path, monkeypatch)
+    journal = service.journals / 'atlas-cinematico.json'
+    old_row = service.store.states.get('atlas-cinematico')
+    journal.write_text(json.dumps({'state': 'moving', 'kind': 'category-sharing',
+        'ident': 'atlas-cinematico', 'folder': ['nodeatlas', 'atlas-economias-demo'],
+        'old_row': old_row, 'had_manifest_shared': True, 'old_manifest_shared': [],
+        'old_shared': {'node_atlas': False, 'node_politics': False},
+        'old_field_present': {'node_atlas': False, 'node_politics': False}}))
+    document = json.loads(manifest.read_text())
+    document['shared_categories'] = ['node_politics']
+    manifest.write_text(json.dumps(document))
+    document = json.loads(config.read_text())
+    document['categories']['node_politics']['shared_designs'] = ['atlas-cinematico']
+    config.write_text(json.dumps(document))
+    service.store.states.rows['atlas-cinematico']['shared_categories'] = ['node_politics']
+    await service.recover()
+    assert json.loads(manifest.read_text())['shared_categories'] == []
+    assert 'shared_designs' not in json.loads(config.read_text())['categories']['node_politics']
+    assert service.store.states.get('atlas-cinematico') == old_row
+    assert json.loads(journal.read_text())['state'] == 'recovered'
+
+
 @pytest.mark.asyncio
 async def test_incomplete_component_catalog_blocks_move(migration):
     service,source,_=migration
@@ -208,6 +291,7 @@ def test_showcase_adapter_completes_registered_engine_via_same_workflow(migratio
     moved = adapter.promote('news')
     assert moved['state'] == 'produccion'
     assert moved['promotable'] is False
+    assert moved['can_share_categories'] is True
     assert not source.exists()
     assert (service.templates/'nodeatlas/news/_atlas/atlas.js').is_file()
 

@@ -132,23 +132,38 @@ def test_nodeatlas_scene_contracts_round_trip_without_translating_native_values(
     assert public == original
 
 
-def test_rough_scene_contract_translates_adapter_fields_and_keeps_catalog_params_opaque():
+@pytest.mark.parametrize(("design", "piece"), [
+    ("rough", "rough.photo"),
+    ("imperio", "imperio.archive"),
+    ("binary", "binary.frame"),
+    ("acuarela", "acuarela.photo"),
+    ("carta", "carta.nota"),
+    ("collage", "collage.headline"),
+    ("cronica", "cronica.slide"),
+    ("enmienda", "enmienda.document"),
+    ("grunge", "grunge.photo"),
+    ("pelicula", "pelicula.photo"),
+    ("periodico", "periodico.photo"),
+    ("pop", "pop.frame"),
+    ("memorias", "memorias.scene"),
+])
+def test_explainer_storyboard_translates_fields_and_keeps_catalog_params_opaque(design, piece):
     public = {
         "shots": [{
-            "type": "rough.photo", "second": 0, "duration": 5, "layer": "main",
+            "type": piece, "second": 0, "duration": 5, "layer": "main",
             "parameters": {"src": "foto-1.jpg", "text": "Keep this", "ancla": "opaque-native-param"},
             "shows": "Una imagen", "query": "tema", "media_review": "verificada", "relation": "explica el hecho",
         }],
     }
     native = {
         "planos": [{
-            "tipo": "rough.photo", "segundo": 0, "duracion": 5, "capa": "main",
+            "tipo": piece, "segundo": 0, "duracion": 5, "capa": "main",
             "parametros": {"src": "foto-1.jpg", "text": "Keep this", "ancla": "opaque-native-param"},
             "muestra": "Una imagen", "busqueda": "tema", "revision_medio": "verificada", "relacion": "explica el hecho",
         }],
     }
-    assert translate_scene_to_backend("rough", public) == native
-    assert translate_scene_from_backend("rough", native) == public
+    assert translate_scene_to_backend(design, public) == native
+    assert translate_scene_from_backend(design, native) == public
 
 
 def test_face_to_face_scene_contract_translates_spanish_structure_and_keeps_ids_enums_and_copy():

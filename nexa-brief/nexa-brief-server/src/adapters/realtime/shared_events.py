@@ -15,8 +15,16 @@ class SharedEventRelay:
         self.path = root / "runtime/events.json"
         self.bus = bus
         self.source = uuid.uuid4().hex
+        self._read_signature = self._file_signature()
         self.cursor = self._read().get("sequence", 0)
         self.task = None
+
+    def _file_signature(self):
+        try:
+            stat = self.path.stat()
+        except FileNotFoundError:
+            return None
+        return stat.st_dev, stat.st_ino, stat.st_mtime_ns, stat.st_size
 
     def _read(self):
         try:
@@ -35,7 +43,13 @@ class SharedEventRelay:
             _write_json(self.path, {"sequence": sequence, "events": events})
 
     async def poll_once(self):
+        signature = self._file_signature()
+        if signature == self._read_signature:
+            return
         value = self._read()
+        # Keep the pre-read signature: if another process replaces the file
+        # during the read, the next poll sees the newer signature and retries.
+        self._read_signature = signature
         for item in value["events"]:
             if item["sequence"] > self.cursor and item["source"] != self.source:
                 await self.bus.dispatch(RealtimeEvent.model_validate(item["event"]))

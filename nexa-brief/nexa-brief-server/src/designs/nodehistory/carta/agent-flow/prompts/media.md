@@ -1,0 +1,1 @@
+Choose photos or document scans with visible and relevant details. Caption each view with the correct place, date and author. Verify portraits before adding a name, and keep scans separate from later illustrations. Use the catalog's media types and accepted media IDs.

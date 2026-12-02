@@ -111,7 +111,11 @@ class RegisteredEngineProduction:
             for path in self.journals.glob('*.json'):
                 journal = json.loads(path.read_text())
                 if journal.get('state') == 'moving':
-                    await self._restore(path, journal)
+                    if journal.get('kind') == 'category-sharing':
+                        from src.adapters.showcase.category_sharing import restore_sharing
+                        await restore_sharing(self, path, journal)
+                    else:
+                        await self._restore(path, journal)
 
     async def pass_to_production(self, ident, *, apply=False, category_path=None, shared_categories=None):
         if not isinstance(ident, str) or not ID.fullmatch(ident):
@@ -140,6 +144,15 @@ class RegisteredEngineProduction:
             engine = design['engine_id']
             plan = plan_engine_move(self.templates, engine, folder[0], ident, design)
             target_root = plan['target'] if plan else root.relative_to(self.templates).as_posix()
+            registered = self.store.collection('showcase_designs').get(ident)
+            active_state = (registered or {}).get('state', design.get('state'))
+            if apply and category_path is not None and active_state == 'produccion':
+                if plan is not None:
+                    raise ValueError('El motor compartido necesita trasladarse antes de editar las referencias')
+                from src.adapters.showcase.category_sharing import apply_sharing
+                return await apply_sharing(self, path, design, category_path, shared_categories or [],
+                    {'state': 'reviewed', 'design': ident, 'engine_move': None,
+                     'components': len(rows), 'consumers': [ident], 'engine_root': target_root})
             affected, files, states = {}, {}, {}
             for file, consumer in contracts(self.templates):
                 if consumer.get('engine_id') != engine:

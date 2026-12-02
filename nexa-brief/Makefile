@@ -3,6 +3,9 @@ SHELL := /bin/bash
 SERVER := nexa-brief-server
 INTRO_SECONDS ?= 2.5
 WEB := nexa-brief-web
+# StatReload walks every *.py under each reload root; keep the large
+# src/templates tree out even when watchfiles is absent from the environment.
+API_RELOAD_DIRS := $(foreach dir,$(wildcard $(SERVER)/src/adapters $(SERVER)/src/config $(SERVER)/src/content_strategy $(SERVER)/src/core $(SERVER)/src/designs $(SERVER)/src/modules $(SERVER)/src/presentation $(SERVER)/src/skills),--reload-dir $(patsubst $(SERVER)/%,%,$(dir)))
 # La API en Docker corre con tu UID/GID para poder escribir en src/templates (montado).
 export APP_UID ?= $(shell id -u)
 export APP_GID ?= $(shell id -g)
@@ -86,12 +89,12 @@ connections-up: ## Inicia manualmente el servicio TikTok compartido cuando haga 
 
 dev: ## API (:8000) y web (:3000); TikTok compartido queda apagado
 	@trap 'trap - INT TERM EXIT; kill 0' INT TERM EXIT; \
-	(cd $(SERVER) && uv run uvicorn src.presentation.main:app --reload --reload-dir src --reload-exclude '$(CURDIR)/$(SERVER)/src/templates' --host 0.0.0.0 --port 8000) & \
+	(cd $(SERVER) && uv run uvicorn src.presentation.main:app --reload $(API_RELOAD_DIRS) --reload-delay 5 --host 0.0.0.0 --port 8000) & \
 	(cd $(WEB) && pnpm dev --hostname 0.0.0.0 --port 3000) & \
 	wait
 
 api: ## Solo la API, sin iniciar TikTok compartido
-	cd $(SERVER) && uv run uvicorn src.presentation.main:app --reload --reload-dir src --reload-exclude '$(CURDIR)/$(SERVER)/src/templates' --host 0.0.0.0 --port 8000
+	cd $(SERVER) && uv run uvicorn src.presentation.main:app --reload $(API_RELOAD_DIRS) --reload-delay 5 --host 0.0.0.0 --port 8000
 
 web: ## Solo la web
 	cd $(WEB) && pnpm dev --hostname 0.0.0.0 --port 3000

@@ -270,12 +270,14 @@ async def create(
     name: str = "",
     original: bool = False,
     song_notes: str = "",
+    agent_creation: dict | None = None,
+    draft_id: str | None = None,
 ) -> Draft:
     """Persiste el draft recién aceptado (status=previewing) y su Job inicial.
     Lo marca como corriendo: el caller tiene que lanzar `run_preview` enseguida."""
     now = _now_iso()
     draft = Draft(
-        draft_id=new_draft_id(),
+        draft_id=agent_creation["id"] if agent_creation else (draft_id or new_draft_id()),
         template_id=template_id,
         niche_id=niche_id,
         name=name,
@@ -288,15 +290,26 @@ async def create(
         updated_at=now,
     )
     _running.add(draft.draft_id)
-    await _save_job_async(draft.draft_id, job)
-    await _drafts().insert(draft.model_dump(mode="json"))
-    await _publish_changed(draft)
+    try:
+        await _save_job_async(draft.draft_id, job)
+        record = draft.model_dump(mode="json")
+        if agent_creation:
+            record["mcp_creation"] = agent_creation
+        await _drafts().insert(record)
+        await _publish_changed(draft)
+    except BaseException:
+        _running.discard(draft.draft_id)
+        raise
     return draft
 
 
-async def _recover_if_orphaned(draft: Draft) -> Draft:
+async def _recover_if_orphaned(draft: Draft, *, agent_creation: bool = False) -> Draft:
     if draft.status not in _IN_FLIGHT or draft.draft_id in _running:
         return draft
+    if agent_creation or draft.template_id.startswith("promo-"):
+        from src.core.task_ownership import task_is_owned
+        if task_is_owned("nodemotion-draft", draft.draft_id):
+            return draft
     job = load_job(draft.draft_id)
     logger.warning("draft_orphaned", draft_id=draft.draft_id, status=draft.status)
     if draft.status == "preparing":
@@ -494,7 +507,7 @@ async def get(draft_id: str) -> Draft | None:
     record = _drafts().get(draft_id)
     if record is None:
         return None
-    draft = await _ensure_name(_hide_missing_preview(await _recover_if_orphaned(Draft.model_validate(record))))
+    draft = await _ensure_name(_hide_missing_preview(await _recover_if_orphaned(Draft.model_validate(record), agent_creation=bool(record.get("mcp_creation")))))
     job = load_job(draft_id)
     manifest = thumbnail_manifest(draft, job)
     await _persist_refreshed(draft, manifest)
@@ -512,7 +525,7 @@ async def list_drafts(template_id: str | None = None) -> list[Draft]:
     for record in records:
         raw_job = jobs.get(record.get("draft_id"))
         job = Job.model_validate(raw_job) if raw_job is not None else None
-        draft = await _ensure_name(_hide_missing_preview(await _recover_if_orphaned(Draft.model_validate(record)), job))
+        draft = await _ensure_name(_hide_missing_preview(await _recover_if_orphaned(Draft.model_validate(record), agent_creation=bool(record.get("mcp_creation"))), job))
         manifest = thumbnail_manifest(draft, job)
         await _persist_refreshed(draft, manifest)
         items.append(draft.model_copy(update={"thumbnails": manifest}) if manifest is not None else draft)
@@ -658,6 +671,17 @@ async def run_prepare(draft: Draft, job: Job) -> None:
         _running.discard(draft.draft_id)
 
 
+async def ensure_thumbnail_pair(draft: Draft, job: Job) -> None:
+    """Capture both choices through the studio renderer without changing the selected option."""
+    from src.core import draft_thumbnails
+
+    manifest = draft.thumbnails
+    if draft.details is None or manifest is None:
+        raise ValueError("El borrador no tiene detalles y miniaturas preparados")
+    manifests = {option: manifest.model_copy(update={"selected": option}) for option in ("A", "B")}
+    await draft_thumbnails.capture_selected_batch(draft.draft_id, job, draft.details, manifests)
+
+
 async def run_thumbnails(draft: Draft, job: Job) -> None:
     """Prepara previews A/B por destino y captura una sola opción elegida por salida."""
     try:
@@ -782,6 +806,16 @@ async def run_preview(draft_id: str, job: Job) -> Job:
     finally:
         ai_preview.reset(token)
         _running.discard(draft_id)
+
+
+async def restart_preview(draft_id: str) -> None:
+    """Resume an existing preparation-only preview after it failed or was interrupted."""
+    _running.add(draft_id)
+    try:
+        await _patch(draft_id, {"status": "previewing", "errors": [], "recoverable": False})
+    except BaseException:
+        _running.discard(draft_id)
+        raise
 
 
 async def _fail(draft_id: str, job: Job) -> None:

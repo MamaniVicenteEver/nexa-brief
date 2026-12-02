@@ -176,31 +176,38 @@ function TextsTab({
   const t = useTranslations("explainer.studio");
   const templatesText = useTranslations("templates");
   const locale = useLocale();
+  const hasCompletePlatformTexts =
+    video.design === "cara-a-cara" &&
+    (!edition || edition.is_original) &&
+    video.ready &&
+    video.publishReady;
   return (
     <div className="flex min-w-0 max-w-full flex-col gap-2.5 [overflow-wrap:anywhere]">
-      <PublishPackagePanel
-        review={
-          video.publishPackage ?? {
-            package: null,
-            titleMaxChars: 100,
-            issues: [
-              {
-                level: "warning",
-                field: "package",
-                message:
-                  edition && !edition.is_original
-                    ? `Paquete pendiente de revisión en ${edition.label}.`
-                    : "Paquete editorial pendiente de revisión.",
-              },
-            ],
+      {(video.publishPackage || !hasCompletePlatformTexts) && (
+        <PublishPackagePanel
+          review={
+            video.publishPackage ?? {
+              package: null,
+              titleMaxChars: 100,
+              issues: [
+                {
+                  level: "warning",
+                  field: "package",
+                  message:
+                    edition && !edition.is_original
+                      ? `Paquete pendiente de revisión en ${edition.label}.`
+                      : "Paquete editorial pendiente de revisión.",
+                },
+              ],
+            }
           }
-        }
-        videoId={video.videoId}
-        thumbnails={video.thumbnails}
-        preview={thumbnailPreview}
-        onPreview={onThumbnailPreview}
-        edition={edition}
-      />
+          videoId={video.videoId}
+          thumbnails={video.thumbnails}
+          preview={thumbnailPreview}
+          onPreview={onThumbnailPreview}
+          edition={edition}
+        />
+      )}
       {video.demo && (video.demoSummary || (video.reviewRequirements?.length ?? 0) > 0) && (
         <section className="rounded-xl border border-nb-line p-3">
           <div className="flex items-center justify-between gap-2 text-[10px] text-nb-mute">

@@ -1,0 +1,1 @@
+Write sober Latin American Spanish for Binary's original mature documentary narrator. Start with a documented action or obstacle, explain what changed in concrete terms and give each sentence room to breathe. Spell out figures for narration and separate spoken lines from visual directions.

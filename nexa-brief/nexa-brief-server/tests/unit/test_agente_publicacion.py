@@ -177,6 +177,9 @@ def test_publication_stage_reports_needs_input_then_processing():
     rec["agente_post"], rec["agente_post_kind"] = "running", "publicacion"
     status = flow.public_status(rec)
     assert status["estado"] == "processing" and status["etapa"] == "miniaturas"
+    assert status["siguiente"] == "consultar_trabajo"
+    rec.update(agente_stage="listo", agente_wait="done", agente_post="done")
+    assert flow.public_status(rec)["siguiente"] == "resultado"
 
 
 def test_only_the_noticiero_publishes_by_stage():
@@ -204,3 +207,12 @@ def test_publication_category_follows_the_video_not_the_contract(tmp_path, monke
 
     monkeypatch.setattr("src.core.explainer.catalog.load_video", lambda path: Video())
     assert noticiero._categoria_del_video(root) == "node_atlas"
+
+
+def test_opening_chapter_includes_audio_lead_without_moving_later_chapters():
+    payload = publicacion.PublicationInput.model_validate(_entrega())
+    starts = {"opening": 1.62, "s01": 1.62, "s02": 30.9, "s03": 60.4, "s04": 90.0, "s05": 120.0}
+    package = publicacion.build_package_data(payload, category=CATEGORIA, segment_starts=starts, research=[], licenses=[])
+    assert [chapter["at"] for chapter in package["description"]["chapters"]] == [
+        "0:00", "0:30", "1:00", "1:30", "2:00",
+    ]

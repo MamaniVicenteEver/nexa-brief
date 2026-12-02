@@ -14,7 +14,7 @@ services:
     # Bind to loopback and reach the backend through localhost.
     network_mode: host
     environment:
-      BACKEND_URL: "http://127.0.0.1:8000"
+      BACKEND_URL: "http://127.0.0.1:8002"
       BIND_HOST: "127.0.0.1"
       BIND_PORT: "8780"
       PUBLIC_HOST: "${PUBLIC_HOST:-mcp-nexa-brief.everdev.space}"

@@ -10,7 +10,16 @@ import { CategoryWindowTabs } from "../components/CategoryWindowTabs";
 const videoData = vi.hoisted(() => ({ rows: [] as { categoryPath: string; categoryPaths?: string[] }[] }));
 vi.mock("@/features/explainer/hooks/useExplainer", () => ({
   useCategoryDesigns: () => ({ data: { designs: [] } }),
-  useExplainerVideos: () => ({ data: videoData.rows }),
+  useExplainerVideoCounts: () => ({
+    data: videoData.rows.reduce<Record<string, number>>((counts, video) => {
+      const categories = new Set((video.categoryPaths ?? [video.categoryPath]).flatMap((path) => {
+        const parts = path.split("/");
+        return parts.map((_, index) => parts.slice(0, index + 1).join("/"));
+      }));
+      for (const category of categories) counts[category] = (counts[category] ?? 0) + 1;
+      return counts;
+    }, {}),
+  }),
 }));
 vi.mock("../../sandbox/hooks/useSandbox", () => ({ useSandbox: () => ({ data: [] }) }));
 

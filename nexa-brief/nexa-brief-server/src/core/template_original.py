@@ -286,6 +286,23 @@ def read_thumbnail_selection(template_id: str) -> str:
         return "A"
 
 
+def prepared_details(template_id: str) -> DraftDetails | None:
+    """Return the bundled editorial copy with its existing thumbnail choices."""
+    details = read_publish(template_id)
+    if details is not None:
+        details._thumbnail_texts = read_thumbnail_texts(template_id)
+        details._thumbnail_selected = read_thumbnail_selection(template_id)
+    return details
+
+
+def prepared_details_for_music(template_id: str, music_asset_id: str | None) -> DraftDetails | None:
+    """Use existing editorial copy only for the exact music of the native demo."""
+    original = _store().get(template_id) or {}
+    if music_asset_id and music_asset_id == original.get("music_asset_id"):
+        return prepared_details(template_id)
+    return None
+
+
 def write_publish(
     template_id: str,
     details: DraftDetails,

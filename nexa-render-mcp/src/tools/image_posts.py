@@ -155,6 +155,8 @@ def register(mcp, ctx: RequestContext) -> None:
                                 "languages": {"status": "not_declared", "original": None, "editions": []},
                                 "carousel_styles": styles}
                     if kind == "video":
+                        if "motion" in row:
+                            item.update(row["motion"])
                         item["styles"] = sorted(styles, key=lambda s: (not s["default"], s["name"].casefold()))
                     else:
                         item["carousel_styles"] = sorted(styles, key=lambda s: (not s["default"], s["name"].casefold()))
@@ -165,20 +167,39 @@ def register(mcp, ctx: RequestContext) -> None:
                            "categories": sorted(categories, key=lambda row: row["name"].casefold())})
         if category_id and not any(part["categories"] for part in result):
             raise ApiError("ERR_NOT_FOUND")
-        return {"content_types": result}
+        missing = [{"type": kind, "required_scope": scope} for kind, scope in
+                   (("video", "video:read"), ("image_post", "image:read"))
+                   if kind not in available]
+        return {"content_types": result, "unavailable_content_types": missing}
 
     @mcp.tool(name="v2_list_content_types", annotations=_READ)
     @masked_v2
     async def list_content_types() -> dict:
         """Find the video and image-post workflows available to this client."""
-        ctx.user("video:read")
-        ctx.user("image:read")
-        return {"content_types": [
-            {"type": "video", "categories_tool": "v2_list_categories",
-             "designs_tool": "v2_list_designs", "create_tool": "v2_create_video"},
-            {"type": "image_post", "categories_tool": "v2_list_image_categories",
-             "designs_tool": "v2_list_image_designs", "create_tool": "v2_create_image_post"},
-        ]}
+        token = get_access_token()
+        if token is None:
+            raise ApiError("ERR_FORBIDDEN")
+        scopes = set(token.scopes)
+        definitions = [
+            ("video", "video:read", "video:create", "v2_list_categories", "v2_list_designs", "v2_create_video"),
+            ("image_post", "image:read", "image:create", "v2_list_image_categories", "v2_list_image_designs", "v2_create_image_post"),
+        ]
+        available = [item for item in definitions if item[1] in scopes]
+        if not available:
+            raise ApiError("ERR_FORBIDDEN")
+        ctx.user(available[0][1])
+        return {
+            "content_types": [
+                {"type": kind, "categories_tool": categories, "designs_tool": designs,
+                 "create_tool": create if create_scope in scopes else None,
+                 "can_create": create_scope in scopes}
+                for kind, _, create_scope, categories, designs, create in available
+            ],
+            "unavailable_content_types": [
+                {"type": kind, "required_scope": read_scope}
+                for kind, read_scope, *_ in definitions if read_scope not in scopes
+            ],
+        }
 
     @mcp.tool(name="v2_list_image_categories", annotations=_READ)
     @masked_v2

@@ -45,19 +45,47 @@ async def stable_moment(page, t: float) -> float:
     from PIL import ImageChops, ImageStat
 
     best, best_motion = t, None
+    max_contrast = 0.0
     k = 0
     while k * _STEP <= _SPAN + 1e-6 and t + k * _STEP + _PROBE < DUR:
         at = t + k * _STEP
         a, b = await _gray(page, at), await _gray(page, at + _PROBE)
         motion = ImageStat.Stat(ImageChops.difference(a, b)).mean[0]
         k += 1
-        if ImageStat.Stat(a).stddev[0] < _MIN_CONTRAST:
+        contrast = ImageStat.Stat(a).stddev[0]
+        max_contrast = max(max_contrast, contrast)
+        if contrast < _MIN_CONTRAST:
             continue
         if motion < _STILL:
             return at
         if best_motion is None or motion < best_motion:
             best, best_motion = at, motion
+    if max_contrast < 1.0:
+        raise ValueError("La miniatura no contiene imagen visible")
     return best
+
+
+def _capture_media(params: dict) -> dict:
+    """Use portable public keys for files inside registered bundled demos."""
+    from src.config.content_paths import content_key
+
+    result = dict(params)
+    for key in ("src", "srcAfter", "poster"):
+        value = result.get(key)
+        if not isinstance(value, str):
+            continue
+        parsed = urllib.parse.urlsplit(value)
+        if parsed.scheme or parsed.netloc or not parsed.path.startswith("/"):
+            continue
+        candidate = (shoot.SANDBOX / urllib.parse.unquote(parsed.path).lstrip("/")).resolve()
+        if not candidate.is_file() or not candidate.is_relative_to(shoot.SANDBOX.resolve()):
+            continue
+        try:
+            public = content_key(candidate)
+        except ValueError:
+            continue
+        result[key] = urllib.parse.urlunsplit(("", "", "/" + public, parsed.query, parsed.fragment))
+    return result
 
 
 async def capture(out: pathlib.Path, design: str, component: str, params: dict, t: float, orientation: str) -> list[str]:
@@ -76,6 +104,7 @@ async def capture(out: pathlib.Path, design: str, component: str, params: dict, 
                       "src": params.get("poster") or params.get("src") or "", "focus": focus,
                       "palette": "brand"}
             component = "common.tabloid"
+    params = _capture_media(params)
     still_video = component == "common.tabloid" and bool(params.get("video"))
     if still_video and not (params.get("poster") or params.get("src")):
         raise ValueError("common.tabloid con video necesita poster (o src) para la miniatura C")
@@ -85,11 +114,14 @@ async def capture(out: pathlib.Path, design: str, component: str, params: dict, 
         t = 0.0
     srv = shoot.serve(shoot.SANDBOX)
     q = {"d": design, "c": component, "p": json.dumps(params, ensure_ascii=False), "paused": "1", "dur": str(DUR), "solo": "1"}
+    if component == "common.tabloid":
+        # Some designs do not include this common component in their own scripts.
+        q["js"] = ["../designs/common/logo.js", "../designs/common/tabloid.js"]
     if orientation == "9x16":
         q["coverSafe"] = "1"
     if still_video:
         q["tabloidStill"] = "1"
-    url = f"http://127.0.0.1:{srv.server_port}/{KIT.relative_to(shoot.SANDBOX).as_posix()}/showcase/stage.html?" + urllib.parse.urlencode(q)
+    url = f"http://127.0.0.1:{srv.server_port}/{KIT.relative_to(shoot.SANDBOX).as_posix()}/showcase/stage.html?" + urllib.parse.urlencode(q, doseq=True)
     errors: list[str] = []
     try:
         async with async_playwright() as p:
@@ -105,6 +137,16 @@ async def capture(out: pathlib.Path, design: str, component: str, params: dict, 
                 await page.route("**/*", local_only)
             await page.goto(url, wait_until="domcontentloaded", timeout=120000)
             await page.wait_for_function("window.__promo", timeout=60000)
+            await page.wait_for_function("component => !!window.Kit?.registry?.has(component)", arg=component, timeout=5000)
+            sources = [params[k] for k in ("src", "srcAfter", "poster") if isinstance(params.get(k), str) and params[k]]
+            await page.evaluate("""async sources => {
+                await Promise.all(sources.map(src => new Promise((resolve, reject) => {
+                    const image = new Image();
+                    image.onload = () => image.naturalWidth ? resolve() : reject(new Error(`Foto vacía: ${src}`));
+                    image.onerror = () => reject(new Error(`No se pudo cargar la foto: ${src}`));
+                    image.src = src;
+                })));
+            }""", sources)
             await page.evaluate(f"window.__promo.seek({t})")
             await page.evaluate("window.__tabloidFontReady || Promise.resolve()")
             await page.evaluate("document.fonts.ready")

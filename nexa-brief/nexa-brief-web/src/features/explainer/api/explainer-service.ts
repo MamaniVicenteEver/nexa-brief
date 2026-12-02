@@ -328,6 +328,12 @@ export async function getExplainerVideos(
   return dtos.map(mapVideo);
 }
 
+export async function getExplainerVideoCounts(
+  signal?: AbortSignal,
+): Promise<Record<string, number>> {
+  return httpClient<Record<string, number>>("/api/v1/explainer/video-counts", { signal });
+}
+
 export async function recordExplainerVideo(input: RecordExplainerInput): Promise<ExplainerJob> {
   const dto = await httpClient<ExplainerJobDto>(
     `/api/v1/explainer/videos/${input.videoId}/record`,

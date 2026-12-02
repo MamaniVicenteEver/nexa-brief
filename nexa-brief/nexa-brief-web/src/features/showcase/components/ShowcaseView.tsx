@@ -301,36 +301,36 @@ export function ShowcaseView() {
                   </details>
                 )}
               </div>
-              {design.state === "prueba" && (
+              {(design.state === "prueba" || design.can_share_categories) && (
                 <div className="space-y-1">
                   <Button
                     variant="outline"
                     size="sm"
-                    disabled={!design.promotable || promote.isPending}
+                    disabled={(design.state === "prueba" && !design.promotable) || promote.isPending}
                     onClick={() => {
                       setPromotionCategory(design.category_path ?? activePromotionCategory);
                       setPromotionShared(design.shared_categories ?? []);
                       setPromotionOpen(true);
                     }}
                   >
-                    {promote.isPending ? "Pasando a producción…" : "Pasar a producción"}
+                    {promote.isPending ? "Guardando…" : design.state === "produccion" ? "Compartir diseño" : "Pasar a producción"}
                   </Button>
-                  {!design.promotable && design.promote_blocker && (
+                  {design.state === "prueba" && !design.promotable && design.promote_blocker && (
                     <p className="max-w-sm text-xs text-nb-ink-soft">{design.promote_blocker}</p>
                   )}
                   <Dialog open={promotionOpen} onOpenChange={setPromotionOpen}>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle>¿Pasar {design.name} a producción?</DialogTitle>
+                        <DialogTitle>{design.state === "produccion" ? `Compartir ${design.name}` : `¿Pasar ${design.name} a producción?`}</DialogTitle>
                         <DialogDescription>
-                          Se verificará la ubicación de la demo principal y de su motor
-                          compartido para dejarlos en producción. Los videos derivados
-                          conservan su ubicación.
+                          {design.state === "produccion"
+                            ? "La demo principal y el diseño estarán disponibles como referencia en las categorías seleccionadas."
+                            : "Se verificará la ubicación de la demo principal y de su motor compartido para dejarlos en producción. Los videos derivados conservan su ubicación."}
                         </DialogDescription>
                       </DialogHeader>
                       <div className="space-y-3">
                         <label htmlFor="showcase-promotion-category" className="block text-sm font-semibold">Categoría principal</label>
-                        <select id="showcase-promotion-category" className="w-full rounded-lg border border-nb-line bg-nb-surface p-2 text-sm" value={activePromotionCategory} onChange={(event) => {
+                        <select id="showcase-promotion-category" disabled={design.state === "produccion"} className="w-full rounded-lg border border-nb-line bg-nb-surface p-2 text-sm" value={activePromotionCategory} onChange={(event) => {
                           const value = event.target.value;
                           setPromotionCategory(value);
                           setPromotionShared((current) => current.filter((path) => path !== value));
@@ -345,7 +345,7 @@ export function ShowcaseView() {
                         </fieldset>
                       </div>
                       {promote.isError && (
-                        <p role="alert">No se pudo pasar a producción: {promote.error.message}</p>
+                        <p role="alert">{design.state === "produccion" ? "No se pudieron guardar las referencias" : "No se pudo pasar a producción"}: {promote.error.message}</p>
                       )}
                       <DialogFooter>
                         <Button
@@ -367,12 +367,12 @@ export function ShowcaseView() {
                                 params.set("design", design.id);
                                 params.set("section", "produccion");
                                 window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
-                                setPromotionMessage(`Diseño ${design.name} pasado a producción.`);
+                                setPromotionMessage(design.state === "produccion" ? `Referencias de ${design.name} guardadas.` : `Diseño ${design.name} pasado a producción.`);
                               },
                             })
                           }
                         >
-                          Confirmar
+                          {design.state === "produccion" ? "Guardar referencias" : "Confirmar"}
                         </Button>
                       </DialogFooter>
                     </DialogContent>
@@ -386,7 +386,7 @@ export function ShowcaseView() {
               </p>
             )}
             {!promotionOpen && promote.isError && (
-              <p role="alert">No se pudo pasar a producción: {promote.error.message}</p>
+              <p role="alert">{design.state === "produccion" ? "No se pudieron guardar las referencias" : "No se pudo pasar a producción"}: {promote.error.message}</p>
             )}
             <section
               aria-label="Filtros de componentes"

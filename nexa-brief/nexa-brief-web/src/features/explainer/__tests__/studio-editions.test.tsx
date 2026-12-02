@@ -148,7 +148,7 @@ afterEach(() => {
   sessionStorage.clear();
 });
 
-function setup(edition?: Localization, jobs?: unknown[]) {
+function setup(edition?: Localization, jobs?: unknown[], original = video) {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
@@ -157,7 +157,7 @@ function setup(edition?: Localization, jobs?: unknown[]) {
   const view = render(
     <QueryClientProvider client={client}>
       <ExplainerStudioSidebar
-        video={video}
+        video={original}
         edition={edition}
         thumbnailPreview={null}
         onThumbnailPreview={onPreview}
@@ -177,6 +177,17 @@ describe("estudio compartido por idioma", () => {
     expect(screen.queryByText(/Completar preparación|Capturar|Sin capturar/)).toBeNull();
     client.clear();
   });
+  it("Cara a Cara listo muestra los textos originales sin avisar que falta un paquete", () => {
+    const { client } = setup(undefined, undefined, {
+      ...video,
+      design: "cara-a-cara",
+      publishPackage: null,
+    });
+    expect(screen.queryByText("Paquete editorial pendiente de revisión.")).toBeNull();
+    expect(screen.getByText("TÍTULO ESPAÑOL")).toBeTruthy();
+    client.clear();
+  });
+
   it("EN usa las mismas secciones con sus textos y apertura, sin copiar contenido ES", () => {
     const { client, onPreview, container } = setup(english);
     expect(screen.getAllByRole("tab")).toHaveLength(3);

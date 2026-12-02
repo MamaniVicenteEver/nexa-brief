@@ -572,7 +572,7 @@ async def test_completed_shared_demo_inspection_uses_its_registered_catalog(work
     assert after['design_id'] == 'mapas-satelitales'
 
 
-def test_review_ignores_symlinks_inside_work_but_not_elsewhere(tmp_path):
+def test_review_rejects_symlinks_in_work_and_assets(tmp_path):
     from src.adapters.showcase.technical_review import review_files
     source = tmp_path / "demo"
     cache = source / "work/sonido/hf/snapshots"
@@ -580,8 +580,137 @@ def test_review_ignores_symlinks_inside_work_but_not_elsewhere(tmp_path):
     (cache / "model.bin").symlink_to("/tmp")
     (source / "index.html").write_text("<html></html>")
     report = review_files(source, "nodepolitics", "demo", tmp_path / "destino", lambda text, *a, **k: text)
-    assert not [i for i in report["issues"] if "simb" in i]
+    assert any("work/sonido/hf/snapshots/model.bin" in i for i in report["issues"])
     (source / "assets").mkdir()
     (source / "assets/unsafe").symlink_to("/tmp")
     report = review_files(source, "nodepolitics", "demo", tmp_path / "destino", lambda text, *a, **k: text)
     assert any("assets/unsafe" in i for i in report["issues"])
+
+
+def _simulate_bind_mount(monkeypatch, source, target):
+    import errno
+    import os
+    original = os.rename
+    def rename(src, dst):
+        if Path(src) == source and Path(dst) == target:
+            raise OSError(errno.EXDEV, 'different bind mounts')
+        return original(src, dst)
+    monkeypatch.setattr(os, 'rename', rename)
+
+
+@pytest.mark.asyncio
+async def test_bind_mount_demo_is_copied_verified_and_promoted(workflow, monkeypatch):
+    repository, source, templates, draft = workflow
+    target = templates / 'nodeatlas/demo'
+    await repository.save('nodepolitics', 'demo', draft)
+    await repository._validate('nodepolitics', 'demo')
+    assert repository.inspect('nodepolitics', 'demo')['can_pass']
+    _simulate_bind_mount(monkeypatch, source, target)
+    result = await repository.move('nodepolitics', 'demo', draft)
+    assert result['state'] == 'production'
+    assert not source.exists()
+    assert (target / 'assets/song.mp3').read_bytes() == b'audio'
+    assert not list(source.parent.glob('.nexa-hold-*'))
+    assert not list(target.parent.glob('.nexa-stage-*'))
+    assert not (target / '.nexa-promotion-transfer.json').exists()
+
+
+@pytest.mark.asyncio
+async def test_bind_mount_registration_failure_restores_original(workflow, monkeypatch):
+    repository, source, templates, draft = workflow
+    target = templates / 'nodeatlas/demo'
+    await repository.save('nodepolitics', 'demo', draft)
+    await repository._validate('nodepolitics', 'demo')
+    _simulate_bind_mount(monkeypatch, source, target)
+    import src.core.content_registry as registry
+    async def fail(*args, **kwargs):
+        raise RuntimeError('registry failed')
+    monkeypatch.setattr(registry, 'upsert_video', fail)
+    with pytest.raises(RuntimeError, match='registry failed'):
+        await repository.move('nodepolitics', 'demo', draft)
+    assert (source / 'assets/song.mp3').read_bytes() == b'audio'
+    assert not target.exists()
+    assert not list(source.parent.glob('.nexa-hold-*'))
+    assert not list(target.parent.glob('.nexa-stage-*'))
+
+
+@pytest.mark.asyncio
+async def test_bind_mount_sync_failure_keeps_original(workflow, monkeypatch):
+    repository, source, templates, draft = workflow
+    target = templates / 'nodeatlas/demo'
+    await repository.save('nodepolitics', 'demo', draft)
+    await repository._validate('nodepolitics', 'demo')
+    _simulate_bind_mount(monkeypatch, source, target)
+    import src.adapters.showcase.verified_transfer as transfer
+    def fail(_target):
+        raise OSError('simulated disk sync failure')
+    monkeypatch.setattr(transfer, 'sync_tree', fail)
+    with pytest.raises(OSError, match='sync failure'):
+        await repository.move('nodepolitics', 'demo', draft)
+    assert (source / 'assets/song.mp3').read_bytes() == b'audio'
+    assert not target.exists()
+    assert not list(source.parent.glob('.nexa-hold-*'))
+
+
+@pytest.mark.asyncio
+async def test_validation_reports_missing_destination_permission(workflow, monkeypatch):
+    repository, source, templates, draft = workflow
+    import src.adapters.showcase.production as production
+    original = production._writable_directory
+    monkeypatch.setattr(production, '_writable_directory',
+                        lambda path: False if Path(path) == templates / 'nodeatlas' else original(path))
+    await repository.save('nodepolitics', 'demo', draft)
+    await repository._validate('nodepolitics', 'demo')
+    status = repository.inspect('nodepolitics', 'demo')
+    assert status['state'] == 'failed'
+    assert 'permiso para escribir en la categoría de destino' in status['error']
+    assert source.exists()
+
+
+@pytest.mark.asyncio
+async def test_recovery_rolls_back_interrupted_bind_mount_copy(workflow):
+    repository, source, templates, draft = workflow
+    target = templates / 'nodeatlas/demo'
+    await repository.save('nodepolitics', 'demo', draft)
+    await repository._validate('nodepolitics', 'demo')
+    record = repository._record(source)
+    transaction = 'b' * 32
+    from src.adapters.showcase.filesystem import _write
+    from src.adapters.showcase.verified_transfer import prepare_copy
+    _write(source / 'work/production/transaction.json', {'id': transaction})
+    prepare_copy(source, target, transaction)
+    ident = design_id('nodepolitics', 'demo')
+    journal = repository.layout.runtime_dir / 'design-production' / (ident + '.json')
+    _write(journal, {'state': 'moving', 'transfer_mode': 'verified_copy',
+                     'transaction': transaction, 'folder': 'nodepolitics', 'project': 'demo',
+                     'target_folder': 'nodeatlas', 'design_id': ident, 'record': record,
+                     'old_showcase': None, 'old_video': None, 'old_categories': {},
+                     'originals': {}, 'protected': {}})
+    await repository.recover()
+    assert (source / 'assets/song.mp3').read_bytes() == b'audio'
+    assert not target.exists()
+    assert json.loads(journal.read_text())['state'] == 'recovered'
+
+
+@pytest.mark.asyncio
+async def test_recovery_finishes_committed_bind_mount_cleanup(workflow):
+    repository, source, templates, draft = workflow
+    target = templates / 'nodeatlas/demo'
+    await repository.save('nodepolitics', 'demo', draft)
+    await repository._validate('nodepolitics', 'demo')
+    transaction = 'c' * 32
+    from src.adapters.showcase.filesystem import _write
+    from src.adapters.showcase.verified_transfer import prepare_copy, verify_held_copy, _paths
+    _write(source / 'work/production/transaction.json', {'id': transaction})
+    digest = prepare_copy(source, target, transaction)
+    verify_held_copy(source, target, transaction, digest)
+    ident = design_id('nodepolitics', 'demo')
+    journal = repository.layout.runtime_dir / 'design-production' / (ident + '.json')
+    _write(journal, {'state': 'cleanup_started', 'transfer_mode': 'verified_copy',
+                     'transaction': transaction, 'folder': 'nodepolitics', 'project': 'demo',
+                     'target_folder': 'nodeatlas', 'design_id': ident})
+    await repository.recover()
+    assert not source.exists()
+    assert (target / 'assets/song.mp3').read_bytes() == b'audio'
+    assert not any(p.exists() for p in _paths(source, target, transaction))
+    assert json.loads(journal.read_text())['state'] == 'complete'
