@@ -325,7 +325,7 @@ def draft(args):
 
 def prepare(args):
     from draft_workflow import prepare as run
-    result = run(project(args.id), read_json)
+    result = run(project(args.id), read_json, capture_thumbnails=not args.defer_thumbnails)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
@@ -353,7 +353,10 @@ def main():
     p = sub.add_parser('reject-video'); p.add_argument('--asset', required=True); p.add_argument('--reason', required=True); p.set_defaults(func=reject_video)
     p = sub.add_parser('set-brand'); p.add_argument('--id', required=True); p.add_argument('--left', required=True); p.add_argument('--right', required=True); p.set_defaults(func=set_brand)
     p = sub.add_parser('draft'); p.add_argument('--id', required=True); p.add_argument('--recreate', action='store_true'); p.add_argument('--keep-previous', action='store_true'); p.add_argument('--defer-preparation', action='store_true'); p.add_argument('--thumbnail-a'); p.add_argument('--thumbnail-b'); p.add_argument('--frame-time', type=float); p.set_defaults(func=draft)
-    p = sub.add_parser('prepare'); p.add_argument('--id', required=True); p.set_defaults(func=prepare)
+    p = sub.add_parser('prepare')
+    p.add_argument('--id', required=True)
+    p.add_argument('--defer-thumbnails', action='store_true')
+    p.set_defaults(func=prepare)
     p = sub.add_parser('thumbnail-side'); p.add_argument('--id', required=True); p.add_argument('--option', choices=('A','B'), required=True); p.add_argument('--side', choices=('left','right'), required=True); p.set_defaults(func=thumbnail_side)
     p = sub.add_parser('check'); p.add_argument('--id', required=True); p.add_argument('--full',action='store_true'); p.set_defaults(func=check)
     p = sub.add_parser('usage'); p.add_argument('--id', required=True); p.add_argument('--codex-log', action='append'); p.set_defaults(func=usage)

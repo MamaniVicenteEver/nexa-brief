@@ -1,0 +1,11 @@
+{
+  "id": "promo-pulse",
+  "content_kind": "nodemotion",
+  "group": "promos",
+  "workflow": "promo",
+  "required_inputs": [
+    "topic",
+    "promo_plan"
+  ],
+  "human_approval": true
+}

@@ -30,19 +30,34 @@ def align(attack, count: int, duration: float, hop: float = 0.1):
         raise ValueError('la duración no permite segmentos de 1,4 a 2,4 segundos')
     score = np.full((count + 1, ticks + 1), -np.inf)
     previous = np.full((count + 1, ticks + 1), -1, dtype=int)
+    # Prefer cuts on an onset, then local peaks and stronger attacks. When
+    # needed, allow one sample next to an onset while preserving scene bounds.
+    peak_bonus = (count + 1) * float(max(attack, default=0))
+    onset_bonus = (count + 1) * peak_bonus
+    strengths = np.zeros(len(attack))
+    for index, strength in enumerate(attack):
+        left = attack[index - 1] if index else 0
+        right = attack[index + 1] if index + 1 < len(attack) else 0
+        if strength > 0:
+            strengths[index] = onset_bonus + strength
+            if strength >= max(left, right):
+                strengths[index] += peak_bonus
+        else:
+            strengths[index] = max(left, right) / 2
     score[0, 0] = 0
     for segment in range(1, count + 1):
         for end in range(segment * minimum, min(segment * maximum, ticks) + 1):
-            if segment < count and (end >= len(attack) or attack[end] <= 0 or
-                                    attack[end] < attack[end - 1] or
-                                    (end + 1 < len(attack) and attack[end] < attack[end + 1])):
-                continue
+            strength = 0.0
+            if segment < count:
+                if end >= len(strengths) or strengths[end] <= 0:
+                    continue
+                strength = strengths[end]
             if not (count - segment) * minimum <= ticks - end <= (count - segment) * maximum:
                 continue
             best = max(range(max(0, end - maximum), end - minimum + 1), key=lambda start: score[segment - 1, start], default=-1)
             if best < 0 or not np.isfinite(score[segment - 1, best]):
                 continue
-            score[segment, end] = score[segment - 1, best] + (float(attack[min(end, len(attack) - 1)]) if segment < count else 0)
+            score[segment, end] = score[segment - 1, best] + strength
             previous[segment, end] = best
     if previous[count, ticks] < 0:
         raise ValueError('no se encontró una secuencia de pulsos válida')

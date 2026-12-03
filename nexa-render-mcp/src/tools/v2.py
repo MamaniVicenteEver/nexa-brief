@@ -726,7 +726,7 @@ def register(mcp, ctx: RequestContext) -> None:
         use_template_audio: Annotated[bool, Field(description="Legacy demo flag. For a new Lyrics production choose library audio in the audio stage.")] = False,
         image_asset_id: Annotated[str | None, Field(description="Optional selected NodeMotion image.", pattern=r"^[A-Za-z0-9_-]{1,128}$")] = None,
         video_asset_id: Annotated[str | None, Field(description="Optional selected NodeMotion background video.", pattern=r"^[A-Za-z0-9_-]{1,128}$")] = None,
-        promo_plan: Annotated[dict | None, Field(description="Promo Editorial only. The authored brief, research, guion, media_plan, sources, publication and reply. Use the stage contracts.")] = None,
+        promo_plan: Annotated[dict | None, Field(description="For a packaged NodeMotion Promo. Provide brief, research, guion, media_plan, sources, publication and reply using its stage contracts.")] = None,
     ) -> dict:
         """Start a video in the English v2 workflow. Follow the returned design instructions; this does not record or publish."""
         owner = ctx.user("video:create")
@@ -761,7 +761,7 @@ def register(mcp, ctx: RequestContext) -> None:
         if video_asset_id:
             body["video_asset_id"] = video_asset_id
         if promo_plan is not None:
-            if design != "promo-editorial" or category != "node_motion":
+            if category != "node_motion" or not design.startswith("promo-"):
                 raise ApiError("ERR_INVALID_INPUT")
             body["promo_plan"] = promo_plan
         job_id, data = await create_owned_job(ctx, owner, body)

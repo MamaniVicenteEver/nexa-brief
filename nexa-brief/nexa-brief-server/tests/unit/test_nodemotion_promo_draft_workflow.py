@@ -46,6 +46,35 @@ def test_music_derived_reuses_audio_without_transcription_cache(tmp_path, monkey
     assert asyncio.run(workflow.derived_music(tmp_path,target,'demo',read,write))==first
 
 
+def test_prepare_saves_details_and_restores_scene_config_before_delegated_capture(tmp_path, monkeypatch):
+    target = tmp_path / "sandbox/nodemotion/pilot"
+    (target / "assets").mkdir(parents=True)
+    (target / "assets/config.json").write_text("{}")
+    music = tmp_path / "resources/music/track"
+    music.mkdir(parents=True)
+    (music / "resource.json").write_text('{"attribution": "Music CC BY"}')
+    (target / "media-plan.json").write_text('{"items": []}')
+    (target / "music.json").write_text('{"asset_id": "track"}')
+    calls = []
+
+    def call(_target, method, path, payload=None):
+        calls.append((method, path))
+        if method == "GET" and path == "/drafts/test":
+            return {"status": "prepared", "details": {"research": "Research"}}
+        if method == "PUT" and path == "/drafts/test/details":
+            assert payload["research"].startswith("Research")
+            return {"status": "prepared", "details": payload}
+        pytest.fail(f"Unexpected call: {method} {path}")
+
+    monkeypatch.setattr(workflow, "call", call)
+    monkeypatch.setattr(workflow, "bind_prompt_reference", lambda *_: None)
+    monkeypatch.setattr(workflow, "sync_scene_config", lambda *_: calls.append(("sync", "test")))
+    result = workflow.prepare(target, lambda path: json.loads(path.read_text()), "test", capture_thumbnails=False)
+
+    assert result["status"] == "prepared"
+    assert calls == [("GET", "/drafts/test"), ("PUT", "/drafts/test/details"), ("sync", "test")]
+
+
 def test_wait_for_never_treats_errors_as_ready(monkeypatch,tmp_path):
     monkeypatch.setattr(workflow,'call',lambda *a,**k:{'status':'prepared','errors':['falló']})
     with pytest.raises(RuntimeError,match='errores'):
@@ -296,3 +325,18 @@ def test_check_detects_unused_and_rejected_media(tmp_path, monkeypatch):
     assert [a['lines'] for a in result['slot_lines'][0]['appearances']]==[['PRIMERA'],['SEGUNDA']]
     assert result['slot_lines'][1]['appearances']==[]
     assert all(method=='GET' for method,_ in calls)
+
+
+def test_preview_polling_recovers_from_a_slow_read(monkeypatch, tmp_path):
+    results = iter((TimeoutError(), {"status": "preview_ready", "errors": []}))
+
+    def call(_target, method, path):
+        assert method == "GET" and path == "/drafts/one"
+        result = next(results)
+        if isinstance(result, Exception):
+            raise result
+        return result
+
+    monkeypatch.setattr(workflow, "call", call)
+    monkeypatch.setattr(workflow.time, "sleep", lambda _: None)
+    assert workflow.wait_for(tmp_path, "one", {"preview_ready"})["status"] == "preview_ready"

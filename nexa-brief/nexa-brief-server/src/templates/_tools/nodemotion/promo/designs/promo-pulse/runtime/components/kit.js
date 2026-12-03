@@ -53,6 +53,21 @@ k.fitFs = (K, text, cls, maxW, maxH) => K.fit(String(text || "A"), cls, 0, maxW,
 /* frase corta en itálica (Montserrat), aparece letra a letra */
 k.tagline = (X, K, parent, text, o) => {
   if (!text) return null;
+  if (X.W < X.H) {
+    // El texto de apoyo tiene una zona de lectura propia debajo de la acción.
+    const caption = K.div(parent, "tg pulse-mobile-caption", {
+      position: "absolute", left: "50%", bottom: "12%", transform: "translateX(-50%)",
+      width: "max-content", maxWidth: "84%", padding: "0.35em 0.65em",
+      fontSize: Math.max(18, X.W * 0.056) + "px", lineHeight: "1.2",
+      textAlign: "center", whiteSpace: "normal", overflowWrap: "anywhere",
+      color: K.P.cream, background: k.rgba(K.P.ink, 0.9),
+      borderLeft: "0.15em solid " + K.P.green,
+    });
+    caption.textContent = text;
+    const t0 = Math.min(o.t0 ?? 0.3, X.dur * 0.45);
+    X.T(caption, "opacity", "0").to(t0, 0.12, "1");
+    return caption;
+  }
   const w = K.tx(parent, text, { x: o.x, y: o.y, ax: o.ax ?? 0, ay: 0.5, fs: o.fs, cls: "tg", color: K.P.cream, split: "chars" });
   w.chars.forEach((c, i) => { X.T(c, "opacity", "0").to((o.t0 ?? 0.3) + i * 0.025, 0.12, "1"); });
   return w;

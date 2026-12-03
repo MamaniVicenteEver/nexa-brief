@@ -236,6 +236,10 @@ def resolve_project(root: Path, relative: str, *, expected_revision: str | None 
         _relative(prefix)
     if relative == "index.html":
         html = assemble(design, revision=revision)
+        if design == "promo-trendy":
+            from src.core.nodemotion.promo.fonts import embed_trendy_default_fonts
+
+            html = embed_trendy_default_fonts(html)
         appearance = root / "appearance.json"
         if appearance.is_file():
             if appearance.is_symlink() or not appearance.resolve().is_relative_to(root.resolve()):

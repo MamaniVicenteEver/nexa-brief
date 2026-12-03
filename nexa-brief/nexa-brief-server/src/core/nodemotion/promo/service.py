@@ -175,12 +175,17 @@ class PromoChatService:
 
     async def create(self, template_id, text, provider=None, *, agent_creation=None, authored_plan=None):
         availability = self.agents() if authored_plan is None else None
+        if authored_plan is not None:
+            from src.core.nodemotion.shared.agent_context import package_for
+
+            package = package_for(template_id)
+            if not agent_creation or provider is not None or package is None or package.manifest["workflow"] != "promo":
+                raise ValueError("La entrega preparada requiere un paquete Promo habilitado")
         if availability:
             provider = provider or availability["default_provider"]
         if (
             template_id not in TEMPLATES
             or (authored_plan is None and provider not in agents.PROVIDERS)
-            or (authored_plan is not None and (not agent_creation or template_id != "promo-editorial" or provider is not None))
             or not isinstance(text, str)
             or not text.strip()
             or len(text) > 12000
@@ -516,7 +521,7 @@ class PromoChatService:
             draft = collection("drafts").get(row["draft_id"])
             if not draft or draft.get("status") != "prepared":
                 raise ValueError("El borrador no está preparado")
-            if row.get("review_fingerprint") != draft_fingerprint(draft):
+            if row.get("review_fingerprint") != await asyncio.to_thread(draft_fingerprint, draft):
                 raise ValueError("El borrador cambió después de la revisión")
             from .pipeline import inspect_existing
 
@@ -529,11 +534,10 @@ class PromoChatService:
                 self._report(updated)
                 raise ValueError("La calidad del borrador no permite aprobar")
             current = collection("drafts").get(row["draft_id"])
-            if (
-                not current
-                or current.get("status") != "prepared"
-                or draft_fingerprint(current) != row.get("review_fingerprint")
-            ):
+            if not current or current.get("status") != "prepared":
+                raise ValueError("El borrador cambió después de la revisión")
+            fingerprint = await asyncio.to_thread(draft_fingerprint, current)
+            if fingerprint != row.get("review_fingerprint") or collection("drafts").get(row["draft_id"]) != current:
                 raise ValueError("El borrador cambió después de la revisión")
             result = await self._rows().update(
                 session_id,
@@ -542,7 +546,7 @@ class PromoChatService:
                     "stage": "ready",
                     "quality": quality,
                     "approved_revision": revision,
-                    "reviewed_fingerprint": draft_fingerprint(current),
+                    "reviewed_fingerprint": fingerprint,
                     "updated_at": now(),
                 },
             )
@@ -788,7 +792,7 @@ class PromoChatService:
                         "quality": result["quality"],
                         "proposal": final_proposal,
                         "messages": messages,
-                        "review_fingerprint": draft_fingerprint(draft),
+                        "review_fingerprint": await asyncio.to_thread(draft_fingerprint, draft),
                         "error": None,
                         "updated_at": now(),
                     },

@@ -47,8 +47,9 @@ def background_spec(config: dict) -> dict:
 
 
 def background_style(config: dict, template_id: str) -> dict:
-    """Medio original sin filtros de color, con una única capa negra al 20%."""
-    return {"overlay": .2, "edgeDarkening": 0, "filter": "", "overlayMode": "template"}
+    """Una capa negra al 20%. Mono conserva su tratamiento monocromático."""
+    media_filter = "grayscale(1)" if template_id == "promo-mono" else ""
+    return {"overlay": .2, "edgeDarkening": 0, "filter": media_filter, "overlayMode": "template"}
 
 
 def background_kind(job: Job) -> str:
@@ -134,7 +135,7 @@ def _resolve_background_sources(job: Job) -> dict[str, Path]:
                 add(_resolve_medium(spec.get("src"), roots))
         # Las plantillas por escenas declaran sus clips originales en `media`.
         media = config.get("media")
-        if tid in {"lyrics-mixtas", "lyrics-grunge", "lyrics-lluvia-gris", "lyrics-memoria", "lyrics-ceniza", "lyrics-vacio", "promo-editorial", "promo-dynamic", "promo-trendy", "promo-urban", "promo-sports", "promo-breaking", "promo-pulse"} and isinstance(media, list):
+        if tid in {"lyrics-mixtas", "lyrics-grunge", "lyrics-lluvia-gris", "lyrics-memoria", "lyrics-ceniza", "lyrics-vacio", "promo-editorial", "promo-dynamic", "promo-trendy", "promo-urban", "promo-sports", "promo-breaking", "promo-pulse", "promo-mono"} and isinstance(media, list):
             # El plano nocturno conserva mejor el contraste del texto fino de Lluvia Gris.
             preferred = "street-rain" if tid == "lyrics-lluvia-gris" else None
             candidates = sorted(media, key=lambda item: 0 if isinstance(item, dict) and item.get("id") == preferred else 1)

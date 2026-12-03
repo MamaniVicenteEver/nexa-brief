@@ -4,6 +4,34 @@ Editorial, Sports, Dynamic, Kinetic, Trendy, Urban, Breaking, Pulse y Mono compa
 
 ## Iniciar y revisar una sesión
 
+
+### Entrega de un plan desde Skill o MCP
+
+Para un diseño con paquete Promo habilitado, el agente que redacta entrega el
+plan completo antes de iniciar la preparación. Lee la Skill del paquete del diseño
+y consulta los prompts y contratos por etapa con `chat.py context`. El plan JSON contiene `brief`,
+`research`, `guion`, `media_plan`, enlaces HTTPS en `sources`, un `reply` breve y
+`publication` con `copies` de los cinco destinos, `thumbnail_a` y `thumbnail_b`.
+Los slots requieren `query` y `required_terms`; el campo `asset_id` permite
+reutilizar un medio pertinente. Kinetic puede pasar `{"items":[]}`.
+
+Por Skill, entrega el JSON directamente a la API local usando el cliente compartido.
+El servicio usa su credencial de admisión configurada. Repetir el mismo plan
+devuelve la misma sesión.
+
+```bash
+CHAT=src/templates/_tools/nodemotion/promo/tools/chat.py
+.venv/bin/python "$CHAT" context --template promo-dynamic --stage script
+.venv/bin/python "$CHAT" submit --template promo-dynamic --topic 'Título de la campaña' --plan /ruta/al/plan.json
+.venv/bin/python "$CHAT" status --id ID_SESION
+```
+
+Por MCP, consulta `v2_get_nodemotion_context` por etapa y pasa el mismo plan en
+`v2_create_video.promo_plan`. Las dos entradas usan el orquestador, el productor
+y la revisión del estudio. Cuando el trabajo pasa las comprobaciones, confirmar
+su revisión autoriza grabar el borrador y el paquete ya guardados.
+
+
 Desde la raíz del repositorio, carga `source scripts/profile-env.sh` en bash y verifica `NEXA_PROFILE_DIR` y su `profile.json`. Con la API del perfil activo en funcionamiento, entra a `nexa-brief-server` y ejecuta:
 
 ```bash

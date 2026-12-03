@@ -65,5 +65,5 @@ class AuthoredPromoPlan(BaseModel):
     @model_validator(mode="after")
     def bound_plan(self):
         if len(self.model_dump_json().encode()) > 80_000:
-            raise ValueError("El plan de Editorial supera el límite de 80 KB")
+            raise ValueError("El plan de Promo supera el límite de 80 KB")
         return self

@@ -744,7 +744,10 @@ async def _finish_preview(session, project, target, ident, draft_id, old, propos
     else:
         await _prepare_publication(session, target, draft_id, progress)
     write(cache_path, {"fingerprint": publication_key})
-    await tool(target, "thumbnails", ["prepare", "--id", ident], progress)
+    prepare_command = ["prepare", "--id", ident]
+    if session.get("mcp_creation"):
+        prepare_command.append("--defer-thumbnails")
+    await tool(target, "thumbnails", prepare_command, progress)
     if session.get("mcp_creation"):
         from src.core import drafts
         prepared = await drafts.get(draft_id)
@@ -834,4 +837,4 @@ async def inspect_existing(draft_id):
     draft = collection("drafts").get(draft_id)
     if not draft:
         raise ValueError("Borrador no encontrado en el perfil activo")
-    return readiness.evaluate(draft)
+    return await asyncio.to_thread(readiness.evaluate, draft)

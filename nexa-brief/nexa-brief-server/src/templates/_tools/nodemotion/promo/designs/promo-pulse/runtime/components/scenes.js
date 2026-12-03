@@ -79,7 +79,9 @@ R.scenes.badge = {
     const box = K.div(L, "patch", { left: bx + "px", top: by + "px", width: tw + fs * 0.4 + "px", height: fs * 1.05 + "px", background: K.P.green, transform: "skewX(-8deg)", transformOrigin: "0% 50%" });
     X.T(box, "transform", "skewX(-8deg) scaleX(0)").to(t0, 0.25, "skewX(-8deg) scaleX(1)", K.EASE_OUT);
     k.title(X, K, L, a, { x: bx + fs * 0.2, y: by + fs * 0.54, ax: 0, fs, color: K.P.ink, t0: t0 + 0.12, textIn: "wipe" });
-    if (b) {
+    if (b && W < H) {
+      k.tagline(X, K, L, b, { t0: ls[1]?.rt ?? t0 + 0.3 });
+    } else if (b) {
       const fs2 = Math.min(fs * 0.45, k.fitFs(K, b, "dp", r.w * 0.4, fs * 0.5));
       k.title(X, K, L, b, { x: bx + tw + fs * 0.6, y: by + fs * 0.75, ax: 0, fs: fs2, t0: ls[1]?.rt ?? t0 + 0.3, textIn: "rise" });
     }

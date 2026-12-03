@@ -86,6 +86,22 @@ def test_thumbnail_preserves_media_colors_with_only_twenty_percent_black(templat
     assert style == {"overlay":.2, "edgeDarkening":0, "filter":"", "overlayMode":"template"}
 
 
+def test_mono_uses_its_scene_video_as_a_monochrome_background(tmp_path):
+    job = job_at(tmp_path)
+    job.input.category_name = "promo_video_mono"
+    video = tmp_path / "facade.mp4"
+    video.write_bytes(b"scene media")
+    job.artifacts.config_json_path.write_text(json.dumps({"media": [{"id": "facade", "src": video.name}]}))
+
+    manifest = thumbs.preview_manifest(job, DraftDetails(song_name="Hormigón"))
+
+    assert assets.background_source(job) == video
+    for option in ("A", "B"):
+        background = manifest["options"][option]["design"]["background"]
+        assert background["sourceKind"] == "video"
+        assert background["filter"] == "grayscale(1)"
+
+
 def test_calado_video_source_is_preserved_and_style_is_template_specific(tmp_path):
     job = job_at(tmp_path)
     (tmp_path / "bg.mp4").write_bytes(b"video")

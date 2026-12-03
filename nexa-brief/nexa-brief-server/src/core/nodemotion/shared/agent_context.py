@@ -212,17 +212,37 @@ def context(design: str, stage: str, query: str = "") -> dict | None:
     if stage not in allowed or (query and stage not in {"audio", "media"}):
         return None
     result = {"workflow": workflow, "stage": stage}
+    if workflow == "promo":
+        from src.core.nodemotion.promo.prompts import compose, reference
+
+        version = reference()["version"]
+        prompt_stages = {
+            "brief": ("contexto",),
+            "research": ("investigar",),
+            "script": ("escribir", "ritmo"),
+            "media": ("medios",),
+            "publication": ("publicar", "miniaturas"),
+        }
+        result["prompt_version"] = version
+        result["instructions"] = [
+            compose(prompt_stage, version=version, include_base=stage == "brief")
+            for prompt_stage in prompt_stages[stage]
+        ]
     if stage == "audio":
         return {**result, "tracks": songs(query), "next_tool": "v2_create_video"}
     if stage == "media":
         if workflow == "promo":
             contract = _promo_contract(design)
-            used = {slot for scene in contract["default_scenes"] for slot in scene.get("media", [])}
+            kinds = {item["id"]: item["type"] for item in contract["default_media"]}
+            uses = [{"scene": number, "slot": slot, "kind": kinds[slot]}
+                    for number, scene in enumerate(contract["default_scenes"], 1) for slot in scene.get("media", [])]
+            used = {use["slot"] for use in uses}
             slots = [item for item in contract["default_media"] if item["id"] in used]
-            return {**result, "slots": slots, "schema": _promo_schema("media-plan"),
-                    "images": promo_visual_candidates("image", query),
-                    "videos": promo_visual_candidates("video", query),
-                    "selection": "Use asset_id to prefer a reusable asset. Use query and required_terms for each slot so the producer can match or search."}
+            return {**result, "slots": slots, "scene_slot_uses": uses, "schema": _promo_schema("media-plan"),
+                    "images": promo_visual_candidates("image", query) if slots else [],
+                    "videos": promo_visual_candidates("video", query) if slots else [],
+                    "selection": "Submit one item per scene_slot_uses entry with query and required_terms. "
+                                 "Reuse the same asset_id on every use of a shared slot when suitable."}
         slots = [{"slot": "background", "kind": "image|video", "min": 1, "max": 1,
                   "label": "Fondo propio", "hint": "Elige una imagen o un video nocturno con derechos documentados."}]
         return {**result, "slots": slots, "images": visual_candidates("image", query),
@@ -234,7 +254,7 @@ def context(design: str, stage: str, query: str = "") -> dict | None:
                 "rhythm": contract["rhythm"], "script": contract["script"]}
     if stage == "brief":
         return {**result, "inputs": (get_template_inputs(design) or {}).get("texts", []),
-                "schema": _promo_schema("brief"), "design_schema": _promo_schema("build-editorial"),
+                "schema": _promo_schema("brief"), "design_schema": _promo_schema(f"build-{design.removeprefix('promo-')}"),
                 "handoff": "Use promo_plan in v2_create_video after authoring all five stages."}
     if stage == "research":
         return {**result, "schema": _promo_schema("research"),
@@ -246,4 +266,5 @@ def context(design: str, stage: str, query: str = "") -> dict | None:
         from src.core.nodemotion.promo.models import PromoPublication
 
         result["schema"] = PromoPublication.model_json_schema()
+        result["thumbnail_design"] = _promo_contract(design)["thumbnail"]
     return result

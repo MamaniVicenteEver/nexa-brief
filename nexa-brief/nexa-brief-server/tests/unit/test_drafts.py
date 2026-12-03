@@ -8,6 +8,7 @@ sano y que "Grabar" retome ESE Job registrándolo como un job real.
 from __future__ import annotations
 
 import asyncio
+import json
 import time
 from pathlib import Path
 
@@ -80,6 +81,25 @@ def fake_stages(monkeypatch: pytest.MonkeyPatch) -> list[str]:
 
 def _job(stage: JobStage = JobStage.PENDING) -> Job:
     return Job(input=JobInput(category_name=NICHE_ID), stage=stage)
+
+
+@pytest.mark.parametrize(("template_id", "reference", "expected"),
+    [("promo-breaking", {"version": "v7"}, "EL CALOR"),
+     ("promo-breaking", None, "Undaunted"),
+     ("lyrics-caution", None, "Undaunted")])
+def test_intro_sync_preserves_editorial_promo_headline(tmp_path, template_id, reference, expected):
+    from src.core.draft_details import DraftDetails
+    from src.core.job import JobArtifacts
+
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"intro": {"title": "EL CALOR"}}), encoding="utf-8")
+    job = Job(input=JobInput(category_name=NICHE_ID), artifacts=JobArtifacts(output_dir=tmp_path))
+    details = DraftDetails(song_name="Undaunted", artist="Kevin MacLeod", promo_prompt_reference=reference)
+    draft = drafts.Draft(draft_id="test", template_id=template_id, niche_id=NICHE_ID, created_at="", updated_at="")
+
+    drafts._sync_intro(draft, details, job=job)
+
+    assert json.loads(config.read_text(encoding="utf-8"))["intro"]["title"] == expected
 
 
 async def _mark_nodemotion_ready(draft_id: str, tmp_path: Path) -> None:

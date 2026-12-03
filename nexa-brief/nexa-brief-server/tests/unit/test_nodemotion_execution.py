@@ -626,3 +626,19 @@ def test_native_json_rejects_symlink_escape(environment, tmp_path):
         service.create_project(root, "lyrics-test", {urls["audio"]: resources.asset_ref("music", "one")},
                                data_urls=urls, extra_data_urls=["assets/config1.json"],
                                transcription_data={"segments": []})
+
+
+def test_trendy_preview_and_export_use_the_local_montserrat_faces(environment, tmp_path, monkeypatch):
+    from src.core.nodemotion.promo.fonts import _STYLESHEET
+
+    monkeypatch.setattr(service, "registered", lambda design: design == "promo-trendy")
+    raw = b"<html><head>" + _STYLESHEET + b"</head></html>"
+    monkeypatch.setattr(service, "assemble", lambda _design, revision=None: raw)
+    root = tmp_path / "trendy"
+    project(root, {"words": [{"text": "campaign"}]}, design="promo-trendy")
+    payload = service.resolve_project(root, "index.html")
+    assert _STYLESHEET not in payload
+    assert b"font-weight:800" in payload and b"font-weight:900" in payload
+    assert payload.count(b"data:font/ttf;base64,") == 2
+    rendered_html, _, _ = service.materialize(root, tmp_path / "export")
+    assert rendered_html.read_bytes() == payload

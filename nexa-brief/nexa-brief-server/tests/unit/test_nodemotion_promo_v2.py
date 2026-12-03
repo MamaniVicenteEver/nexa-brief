@@ -41,3 +41,14 @@ def test_commons_rejects_conflicting_and_noncommercial_licenses():
     assert adapter._item_from_page(base) is None
     base['imageinfo'][0]['extmetadata']['LicenseShortName']['value'] = 'CC BY-NC 4.0'
     assert adapter._item_from_page(base) is None
+
+
+@pytest.mark.parametrize("continuous_attack", [True, False])
+def test_alignment_stays_close_to_onsets_if_peaks_cannot_cover_the_cycle(continuous_attack):
+    timing = load('timing')
+    attacks = np.zeros(61)
+    attacks[20] = attacks[34] = 1
+    attacks[35] = .7
+    if continuous_attack:
+        attacks[36] = .5
+    assert timing.align(attacks, 3, 6) == [0, 2, 3.6, 6]

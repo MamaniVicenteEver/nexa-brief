@@ -18,7 +18,7 @@ import tempfile
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 SERVER = Path(__file__).resolve().parents[6]
@@ -51,7 +51,14 @@ def call(target, method, path, payload=None):
 def wait_for(target, ident, states, timeout=900):
     end=time.monotonic()+timeout
     while time.monotonic()<end:
-        d=call(target,'GET',f'/drafts/{ident}')
+        try:
+            d=call(target,'GET',f'/drafts/{ident}')
+        except (TimeoutError, URLError) as error:
+            # A slow read does not cancel the already admitted preview.
+            if isinstance(error, URLError) and not isinstance(error.reason, TimeoutError):
+                raise
+            time.sleep(2)
+            continue
         if d.get('status') in states:
             if d.get('errors'): raise RuntimeError(f"draft con errores: {d['errors']}")
             return d
@@ -215,7 +222,7 @@ def bind_prompt_reference(target, ident):
     bind_reference(output/'promo-prompts-version.json', reference_file(path))
 
 
-def prepare(target,read_json, ident=None):
+def prepare(target, read_json, ident=None, *, capture_thumbnails=True):
     ident=ident or read_json(target/'draft.json')['draft_id']
     bind_prompt_reference(target, ident)
     d=call(target,'GET',f'/drafts/{ident}')
@@ -246,6 +253,8 @@ def prepare(target,read_json, ident=None):
     # Restaurar el build antes de comprobar o capturar las miniaturas.
     if (target/'assets/config.json').is_file():
         sync_scene_config(target, ident, read_json)
+    if not capture_thumbnails:
+        return d
     missing=[]
     for option in ('A','B'):
         try: call(target,'GET',f'/drafts/{ident}/thumbnails/{option}')

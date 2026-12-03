@@ -11,7 +11,10 @@ from src.presentation.api.routers import agente, agent_motion, drafts, promos
 def test_motion_catalog_preserves_native_groups_and_existing_catalog_contract():
     designs = agent_motion.catalog()["disenos"]
     assert {row["id"]: row["motion"]["group"] for row in designs} == {
-        "promo-editorial": "promos", "lyrics-neon": "letras",
+        "promo-editorial": "promos", "promo-kinetic": "promos", "promo-trendy": "promos",
+        "promo-dynamic": "promos", "promo-urban": "promos", "promo-sports": "promos",
+        "promo-breaking": "promos", "promo-mono": "promos", "promo-pulse": "promos",
+        "lyrics-neon": "letras",
     }
     catalog = asyncio.run(agente.list_catalog())
     assert all(row["id"] != "node_motion" for row in catalog["categorias"])
@@ -207,3 +210,39 @@ def test_promo_media_context_only_exposes_assets_resolvable_by_native_fetch(monk
     assert "team-win-2" not in {slot["id"] for slot in context["slots"]}
     assert "source.mp4" not in str(context)
     assert agent_context.context("promo-editorial", "media")["videos"] == []
+
+
+@pytest.mark.parametrize(
+    "name,scenes,slots",
+    [("kinetic", 29, 0), ("trendy", 10, 12), ("dynamic", 19, 17),
+     ("urban", 14, 6), ("sports", 18, 6), ("breaking", 44, 15),
+     ("mono", 21, 9), ("pulse", 46, 18)],
+)
+def test_promo_packages_read_native_stage_contracts(name, scenes, slots):
+    from src.core.nodemotion.shared.agent_context import context
+
+    design = f"promo-{name}"
+    brief = context(design, "brief")
+    script = context(design, "script")
+    media = context(design, "media")
+    publication = context(design, "publication")
+    assert brief["design_schema"]["properties"]["template"]["const"] == design
+    assert len(script["components"]) == scenes
+    assert len(media["slots"]) == slots and "tracks" not in media
+    assert [(row["scene"], row["slot"]) for row in media["scene_slot_uses"]] == [
+        (number, slot)
+        for number, scene in enumerate(script["components"], 1)
+        for slot in scene.get("media", [])
+    ]
+    assert publication["prompt_version"] and publication["thumbnail_design"]["A"]
+    assert "promo_plan" in next(row["motion"]["required_inputs"] for row in agent_motion.catalog()["disenos"]
+                                if row["id"] == design)
+
+
+@pytest.mark.asyncio
+async def test_promo_mcp_requires_external_copy_before_creating_a_native_session(monkeypatch):
+    monkeypatch.setattr(promos.service, "agents", lambda: pytest.fail("MCP must not invoke an internal agent"))
+    request = agente.JobRequest(categoria="node_motion", diseno="promo-dynamic", tema="La ciudad a otro ritmo")
+    with pytest.raises(StageError) as error:
+        await agent_motion.create(request, "c" * 48)
+    assert error.value.code == "ERR_INVALID_INPUT"

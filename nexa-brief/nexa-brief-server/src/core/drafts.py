@@ -550,12 +550,14 @@ async def rename(draft_id: str, name: str) -> Draft | None:
     return await _patch(draft_id, {"name": name.strip()})
 
 
-def _sync_intro(draft_id: str, details: DraftDetails | None) -> None:
-    """La intro del video (config.json del prototipo) muestra la canción de los Detalles."""
+def _sync_intro(draft: Draft, details: DraftDetails | None, *, job: Job | None = None) -> None:
+    """Sincroniza la tarjeta musical. Las promos editoriales toman la intro del guion."""
+    if details is None or (draft.template_id.startswith("promo-") and details.promo_prompt_reference is not None):
+        return
     from src.core import draft_details
 
-    job = load_job(draft_id)
-    if details is not None and job is not None:
+    job = job if job is not None else load_job(draft.draft_id)
+    if job is not None:
         draft_details.apply_to_intro(job.artifacts.content_dir, details)
 
 
@@ -570,7 +572,7 @@ async def save_details(draft_id: str, details: DraftDetails, *, edited: bool = T
     _running.add(draft_id)
     await _patch(draft_id, {"status": "preparing"})
     try:
-        _sync_intro(draft_id, details)
+        _sync_intro(draft, details)
         job = load_job(draft_id)
         draft_with_details = draft.model_copy(update={"details": details})
         generated_texts = getattr(details, "_thumbnail_texts", None)
@@ -613,7 +615,7 @@ async def run_prepare(draft: Draft, job: Job) -> None:
 
     try:
         details = await draft_details.generate(job, draft.niche_id, seed=draft.draft_id, notes=draft.song_notes)
-        _sync_intro(draft.draft_id, details)
+        _sync_intro(draft, details)
         draft_with_details = draft.model_copy(update={"details": details})
         generated_texts = getattr(details, "_thumbnail_texts", None)
         thumbnails, _shared = await asyncio.to_thread(
@@ -685,7 +687,7 @@ async def ensure_thumbnail_pair(draft: Draft, job: Job) -> None:
 async def run_thumbnails(draft: Draft, job: Job) -> None:
     """Prepara previews A/B por destino y captura una sola opción elegida por salida."""
     try:
-        _sync_intro(draft.draft_id, draft.details)
+        _sync_intro(draft, draft.details, job=job)
         details = draft.details or _fallback_thumbnail_details(job)
         _, manifests = await asyncio.to_thread(_prepare_thumbnail_manifests, draft, job)
         if not manifests:
@@ -922,7 +924,7 @@ async def _capture_selected_thumbnail(
             return job
 
     details = draft.details or _fallback_thumbnail_details(job)
-    from src.core import draft_details, draft_thumbnails
+    from src.core import draft_thumbnails
     manifest = thumbnail_manifest(draft, job)
     if manifest is None:
         if draft.details is None:
@@ -934,7 +936,7 @@ async def _capture_selected_thumbnail(
         raise ValueError(f"No se pudo obtener el texto de la opción {selected}")
     # B puede ser una frase de la letra; conserva el nombre real en la intro.
     intro_details = details if selected == "B" or draft.template_id == "lyrics-impact" else details.model_copy(update={"song_name": option.text})
-    draft_details.apply_to_intro(job.artifacts.content_dir, intro_details)
+    _sync_intro(draft, intro_details, job=job)
     try:
         image = await draft_thumbnails.capture_selected(
             draft_id, job, details, selected, options=manifest.model_dump(mode="json").get("options"),

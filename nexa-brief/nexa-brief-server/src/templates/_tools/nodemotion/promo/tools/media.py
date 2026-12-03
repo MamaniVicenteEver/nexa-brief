@@ -85,11 +85,15 @@ def matches_required_terms(item, required_terms):
                for phrase in (_normalized_words(term) for term in required_terms))
 
 
-def find(root, kind, *, query=None, url=None, digest=None, ident=None, required_terms=None):
+def find(root, kind, *, query=None, url=None, digest=None, ident=None, required_terms=None, minimum_duration=None):
     for path in metadata_paths(root,kind):
         try: d=json.loads(path.read_text(encoding='utf-8'))
         except (OSError,ValueError): continue
         if d.get('approved') is False or not matches_required_terms(d, required_terms): continue
+        if minimum_duration is not None:
+            length = d.get('duration_seconds')
+            if not isinstance(length, (int, float)) or not length >= minimum_duration:
+                continue
         if ((ident and d.get('id')==ident) or (url and url in (d.get('download_url'),d.get('source_url'))) or (digest and d.get('hash')==digest) or (query and d.get('query','').casefold()==query.casefold())):
             try: existing=lib.resolve_asset_path(kind,d['id'])
             except Exception: continue
@@ -356,8 +360,9 @@ async def still_clip(root, target, project_id, asset_id, duration, focus, write_
         return data
 
 async def music(root,target,project_id,write_json,validate):
+    duration = float(read_duration(target))
     async def reuse(existing, downloads):
-        d=use(existing,project_id,write_json); duration=float(read_duration(target)); ready=f'undaunted-{duration:g}s.mp3'
+        d=use(existing,project_id,write_json); ready=f'undaunted-{duration:g}s.mp3'
         folder=existing[0].parent
         if not d.get('duration_seconds') or d['duration_seconds'] < duration: raise ValueError('la pista es más corta que el guion')
         if not (folder/ready).is_file():
@@ -375,9 +380,18 @@ async def music(root,target,project_id,write_json,validate):
         info=probe(stored)
         d=dict(id=raw['asset_id'],type='music',category=raw.get('category') or 'stock',name='Undaunted',tags=['instrumental','epic'],description='Música instrumental cinematográfica',source='incompetech',source_url=MUSIC_SOURCE,download_url=MUSIC_URL,author='Kevin MacLeod',license='CC BY 4.0',license_url=MUSIC_LICENSE,attribution='“Undaunted”, Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; recortada y con fundido final.',hash=lib.hash_file(stored),query='Undaunted Kevin MacLeod',fetched_at=raw.get('added_at') or None,used_by=[project_id],file=stored.name,ready_file=None,**info)
         validate('resource',d);write_json(sidecar,d);return sidecar,d
-    existing=find(root,'music',url=MUSIC_SOURCE)
+    saved_path = target / 'music.json'
+    if saved_path.is_file():
+        saved = json.loads(saved_path.read_text(encoding='utf-8'))
+        if saved.get('duration_seconds') == duration and saved.get('asset_id'):
+            existing = find(root, 'music', ident=saved['asset_id'], minimum_duration=duration)
+            if existing:
+                return await reuse(existing, 0)
+    existing=find(root,'music',url=MUSIC_SOURCE,minimum_duration=duration)
     if existing: return await reuse(existing,0)
-    raw=next((x for x in collection('music_assets').list() if x.get('original_url')==MUSIC_URL),None)
+    originals = [x for x in collection('music_assets').list()
+                 if x.get('original_url') == MUSIC_URL and not x.get('derived_from')]
+    raw=max(originals, key=lambda x: x.get('duration_seconds') or 0, default=None)
     if raw: return await reuse(describe_existing(raw),0)
     with tempfile.TemporaryDirectory(prefix='nm-music-') as t:
         path=Path(t)/'Undaunted.mp3'; await download(target,'incompetech',MUSIC_URL,path); digest=lib.hash_file(path)
@@ -385,7 +399,7 @@ async def music(root,target,project_id,write_json,validate):
         if existing: return await reuse(existing,1)
         old=lib.find_music_by_hash(digest)
         if old: return await reuse(describe_existing(old.model_dump()),1)
-        info=probe(path); duration=float(read_duration(target))
+        info=probe(path)
         if not info['duration_seconds'] or info['duration_seconds']<duration: raise ValueError('la pista es más corta que el guion')
         attribution='“Undaunted”, Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/; recortada y con fundido final.'
         entry=await lib.register_music(path,category='stock',source='url',provider='incompetech',original_url=MUSIC_URL,job_id=project_id,filename='Undaunted.mp3',content_hash=digest,track_name='Undaunted',artist='Kevin MacLeod',duration_seconds=int(info['duration_seconds']),license_note=attribution,description='Música instrumental cinematográfica',tags='instrumental, epic')

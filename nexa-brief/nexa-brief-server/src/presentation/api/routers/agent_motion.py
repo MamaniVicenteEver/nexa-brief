@@ -126,7 +126,7 @@ async def status(job_id: str) -> dict:
             return {
                 **result, "estado": "needs_input", "etapa": "approval", "revision": row["revision"],
                 "human_approval_required": True, "thumbnails": options,
-                "instrucciones": "Review and approve this revision from the Editorial promo chat in the studio.",
+                "instrucciones": "Open this promo in the studio, review the prepared revision, and confirm it is ready to record.",
             }
         if row["state"] in ("queued", "running"):
             return {**result, "estado": "processing", "etapa": "preparation", "siguiente": "consultar_trabajo"}
@@ -198,8 +198,9 @@ async def create(body, request_key: str | None) -> dict:
     if not request_key or any((body.character, body.style, body.voice, body.duration_minutes)):
         raise _error("ERR_INVALID_INPUT", "diseno", "Select an enabled NodeMotion design and its required inputs.")
     workflow = package.manifest["workflow"]
-    if body.promo_plan and (workflow != "promo" or body.design != "promo-editorial"):
-        raise _error("ERR_INVALID_INPUT", "promo_plan", "Use the authored plan with Promo Editorial.")
+    if (body.promo_plan is not None and workflow != "promo"
+            or body.promo_plan is None and "promo_plan" in package.manifest["required_inputs"]):
+        raise _error("ERR_INVALID_INPUT", "promo_plan", "Supply the authored plan for this Promo design.")
     if workflow == "promo" and any((body.music_asset_id, body.use_template_audio,
                                     body.image_asset_id, body.video_asset_id)):
         raise _error("ERR_INVALID_INPUT", "music_asset_id", "Select media in the promo plan for its native slots.")
@@ -225,7 +226,7 @@ async def create(body, request_key: str | None) -> dict:
             if body.promo_plan is None:
                 agents = promos.service.agents()["agents"]
                 if not any(agent.get("available") for agent in agents):
-                    raise _error("ERR_UNAVAILABLE", "agent", "Provide the Editorial plan or use a verified promo executor.")
+                    raise _error("ERR_UNAVAILABLE", "agent", "Provide the authored promo plan or use a verified promo executor.")
             try:
                 await promos.service.create(
                     body.design, "\n\n".join(part for part in (body.topic, body.details) if part),

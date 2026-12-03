@@ -35,9 +35,14 @@ def test_every_document_is_byte_exact_to_the_migration_baseline(design_id):
 def test_runtime_aliases_preserve_original_bytes_and_remove_duplicate_sources(design_id):
     manifest = engines.design_manifest(design_id)
     runtime = engines.runtime_assets(design_id)
-    assert runtime.keys() == manifest["migration_runtime_sha256"].keys()
+    # Pulse conserva los bytes migrados en la revisión anterior a los subtítulos móviles.
+    original = (
+        engines.runtime_assets(design_id, "25dea17245f188c80b9c48652eb0cb5bfb376bd16f4110128af91ca8a8bafb9f")
+        if design_id == "promo-pulse" else runtime
+    )
+    assert runtime.keys() == original.keys() == manifest["migration_runtime_sha256"].keys()
     for relative, canonical in runtime.items():
-        assert _sha(canonical.read_bytes()) == manifest["migration_runtime_sha256"][relative]
+        assert _sha(original[relative].read_bytes()) == manifest["migration_runtime_sha256"][relative]
         assert engines.resolve_runtime_asset(design_id, "./" + relative) == canonical
         assert engines.runtime_files(design_id)[relative] == canonical
         assert not (engines.demo_folder(design_id) / relative).exists()

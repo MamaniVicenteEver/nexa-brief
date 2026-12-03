@@ -1,8 +1,22 @@
 services:
   api:
+    env_file:
+      - path: ${NEXA_PRIVATE_MEDIA_ENV_FILE:-${HOME}/.config/private-media-worker/nexa-media.env}
+        required: true
+    environment:
+      NEXA_TRANSCRIPTION_PROVIDER: vps
+      NEXA_RENDER_PROVIDER: vps
+      NEXA_PRIVATE_MEDIA_TOKEN_FILE: /run/secrets/private_media_token
+    secrets:
+      - private_media_token
+
     ports: !override
       - "127.0.0.1:8002:8000"
   web:
     ports: !override
       - "127.0.0.1:3002:3000"
       - "192.168.20.17:3002:3000"
+
+secrets:
+  private_media_token:
+    file: ${NEXA_PRIVATE_MEDIA_SECRET_FILE:-${HOME}/.config/private-media-worker/api-token}

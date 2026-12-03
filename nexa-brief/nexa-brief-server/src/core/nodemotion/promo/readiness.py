@@ -97,16 +97,19 @@ def _content_files(draft_id):
         requested = ({"index.html", data_urls["config"], data_urls["timing"],
                       *project.get("assets", {}), *project.get("extra_data_urls", [])}
                      if data_urls else {"index.html", "config.json", "lyrics.json", *project.get("assets", {})})
-        for relative in sorted(requested):
-            virtual = relative if data_urls or relative == "index.html" or not prefix else f"{prefix}/{relative}"
-            value = resolve_project(output, virtual, expected_revision=revision)
-            if isinstance(value, bytes):
-                digest = hashlib.sha256(value).hexdigest()
-            elif isinstance(value, Path):
-                digest = _file_hash(value)
-            else:
-                continue
-            files["index.html" if relative == "index.html" else virtual] = digest
+        from src.core.nodemotion.shared.resources import library_resolution_snapshot
+
+        with library_resolution_snapshot():
+            for relative in sorted(requested):
+                virtual = relative if data_urls or relative == "index.html" or not prefix else f"{prefix}/{relative}"
+                value = resolve_project(output, virtual, expected_revision=revision)
+                if isinstance(value, bytes):
+                    digest = hashlib.sha256(value).hexdigest()
+                elif isinstance(value, Path):
+                    digest = _file_hash(value)
+                else:
+                    continue
+                files["index.html" if relative == "index.html" else virtual] = digest
         return files, job
     content = Path(job.artifacts.content_dir or output).resolve(strict=True)
     return _legacy_content_files(output, content), job

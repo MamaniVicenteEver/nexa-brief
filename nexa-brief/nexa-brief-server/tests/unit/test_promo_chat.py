@@ -482,6 +482,10 @@ async def test_mcp_authored_promo_runs_host_with_evidence_and_keeps_human_approv
     assert result["state"] == "review"
     assert result["approved_revision"] is None
     assert len(rows.data) == 1
+    approved = await svc.approve(row["session_id"], result["revision"])
+    assert approved["state"] == "ready" and approved["draft_id"] == result["draft_id"]
+    assert approved["authored_publication"] == result["authored_publication"]
+    assert not svc.tasks
 
 
 def test_mcp_authored_promo_rejects_links_as_platform_copy():
@@ -494,3 +498,26 @@ def test_mcp_authored_promo_rejects_links_as_platform_copy():
                     for platform in ("youtube", "youtube_shorts", "facebook", "instagram", "tiktok")},
             thumbnail_a="EL BARRIO JUEGA", thumbnail_b="AL BARRIO",
         )
+
+
+def test_skill_submit_uses_same_admission_boundary_and_reuses_its_request_key(monkeypatch, tmp_path):
+    import importlib.util
+
+    path = Path(__file__).resolve().parents[2] / "src/templates/_tools/nodemotion/promo/tools/chat.py"
+    spec = importlib.util.spec_from_file_location("promo_skill_chat_test", path)
+    chat = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(chat)
+    calls = []
+    def agent_call(method, path, port, *, body, request_key):
+        assert method == "POST" and path == "/jobs" and port == 8000
+        calls.append(request_key)
+        payload = json.loads(body)
+        assert payload["diseno"] == "promo-dynamic" and payload["promo_plan"] == {"reply": "Own plan"}
+        return {"job_id": "motion-p-" + "a" * 32}
+
+    monkeypatch.setattr(chat, "agent_call", agent_call)
+    plan_file = tmp_path / "plan.json"
+    plan_file.write_text('{"reply": "Own plan"}')
+    for _ in range(2):
+        assert chat.submit("promo-dynamic", "Un barrio activo", "", plan_file, 8000)["session_id"] == "a" * 32
+    assert calls[0] == calls[1] and len(calls[0]) == 48

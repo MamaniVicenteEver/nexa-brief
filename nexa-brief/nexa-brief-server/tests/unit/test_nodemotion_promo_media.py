@@ -146,3 +146,31 @@ def test_music_reuses_existing_library_url_before_download(tmp_path, monkeypatch
     d=json.loads((folder/'resource.json').read_text())
     assert d['id']=='abc' and d['ready_file']=='undaunted-90s.mp3' and d['fetched_at'] is None
     assert json.loads((target/'music.json').read_text())['asset_id']=='abc'
+
+
+def test_music_skips_a_short_derivative_with_the_same_source_url(tmp_path, monkeypatch):
+    target = tmp_path / "project"
+    target.mkdir()
+    records = []
+    paths = {}
+    for asset_id, duration in (("short-render", 90), ("original", 212.53)):
+        folder = tmp_path / "resources" / "music" / asset_id
+        folder.mkdir(parents=True)
+        paths[asset_id] = folder / "track.mp3"
+        paths[asset_id].touch()
+        (folder / "CC-BY-4.0-legalcode.html").touch()
+        entry = {"id": asset_id, "duration_seconds": duration, "source_url": media.MUSIC_SOURCE,
+                 "file": "track.mp3", "used_by": [], "attribution": "Undaunted — Kevin MacLeod"}
+        sidecar = folder / "resource.json"
+        sidecar.write_text(json.dumps(entry))
+        records.append(sidecar)
+
+    monkeypatch.setattr(media, "metadata_paths", lambda *_: records)
+    monkeypatch.setattr(media.lib, "resolve_asset_path", lambda _kind, ident: paths[ident])
+    monkeypatch.setattr(media, "read_duration", lambda _: 100)
+    monkeypatch.setattr(media.subprocess, "run", lambda cmd, **_: Path(cmd[-1]).touch())
+    asyncio.run(media.music(tmp_path, target, "campaign",
+                            lambda path, payload: path.write_text(json.dumps(payload)), lambda *_: None))
+    prepared = json.loads((target / "music.json").read_text())
+    assert prepared["asset_id"] == "original" and prepared["duration_seconds"] == 100
+    assert json.loads(records[0].read_text())["used_by"] == []
