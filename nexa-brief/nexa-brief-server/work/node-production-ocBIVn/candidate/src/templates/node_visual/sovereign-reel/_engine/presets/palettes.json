@@ -1,0 +1,8 @@
+{
+  "_doc": "Paletas por tema. Las capas usan colores con nombre: \"@red\", \"@paper\"... La escena elige una con \"palette\" y puede pisar colores con \"paletteOverrides\".",
+  "soviet": {"red": "#c8201c", "redDark": "#7e110c", "paper": "#e9d3a8", "paperLight": "#efe6d2", "paperDark": "#d2ac72", "ink": "#16110e", "gold": "#e8b931", "steel": "#5b5f63", "sky": "#f2c27c", "enemy": "#2a2826"},
+  "usa": {"red": "#b22234", "redDark": "#6f1420", "blue": "#3c3b6e", "paper": "#ede0c4", "paperLight": "#f4ecda", "paperDark": "#cfb787", "ink": "#12131b", "gold": "#d9b24a", "steel": "#5b6068", "sky": "#e9c98f", "enemy": "#2b2a2e"},
+  "empire": {"red": "#8c1c13", "redDark": "#4e0d08", "paper": "#e4d6b8", "paperLight": "#efe7d4", "paperDark": "#bfa478", "ink": "#0f0d0c", "gold": "#caa24a", "steel": "#55585c", "sky": "#dcc08c", "enemy": "#2c2b29"},
+  "mono": {"red": "#c41e1e", "redDark": "#6c0f0f", "paper": "#e6e4df", "paperLight": "#f2f1ed", "paperDark": "#b9b6ae", "ink": "#0c0c0c", "gold": "#cfcfcf", "steel": "#5a5a5a", "sky": "#d9d7d2", "enemy": "#262626"},
+  "default": {"red": "#c8201c", "redDark": "#7e110c", "paper": "#e9d3a8", "paperLight": "#efe6d2", "paperDark": "#d2ac72", "ink": "#16110e", "gold": "#e8b931", "steel": "#5b5f63", "sky": "#f2c27c", "enemy": "#2a2826"}
+}

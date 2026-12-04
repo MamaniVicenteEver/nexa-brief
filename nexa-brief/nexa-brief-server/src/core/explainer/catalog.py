@@ -143,6 +143,18 @@ def load_video(video_dir: Path) -> ExplainerVideo | None:
     if not manifest:
         return None
     publish = _read_json(video_dir / "publish.json")
+    from src.core.explainer.publication_workspace import effective_demo_workspace
+
+    if (editorial := effective_demo_workspace(video_dir)) is not None:
+        from src.adapters.data.runtime_paths import assert_profile_path
+
+        assert_profile_path(editorial / "manifest.json")
+        assert_profile_path(editorial / "publish.json")
+        overlay_manifest = _read_json(editorial / "manifest.json")
+        for key in ("status", "editorial_status", "editorial_run_id"):
+            if key in overlay_manifest:
+                manifest[key] = overlay_manifest[key]
+        publish = _read_json(editorial / "publish.json") or publish
     youtube_description = publish.get("youtube_description", "") or ""
     if publish.get("schema_version") == 2:
         from types import SimpleNamespace
@@ -203,7 +215,7 @@ def load_video(video_dir: Path) -> ExplainerVideo | None:
         editorial_status=manifest.get("editorial_status"),
         duration_seconds=manifest.get("duration_seconds"),
         rendered=([] if manifest.get("render_revision_stale") else
-                  sorted({render_label(video_dir, p) for p in full_render_files(video_dir)})),
+                  sorted({render_label(video_dir, p) for p in full_render_files(video_dir, design=design)})),
         youtube_title=publish.get("youtube_title", "") or "",
         youtube_description=youtube_description,
         youtube_tags=list(publish.get("youtube_tags", []) or []),

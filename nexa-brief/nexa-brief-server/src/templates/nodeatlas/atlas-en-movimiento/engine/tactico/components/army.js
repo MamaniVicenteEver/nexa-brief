@@ -1,6 +1,6 @@
 import {Tactico} from '../core.js';
 import {rng} from '../util.js';
-import {clamp, smooth, RAD, ink, text, polygon, stateWeights, motionErrors} from './units.js';
+import {clamp, smooth, RAD, ink, text, polygon, stateWeights, motionErrors, troopAdvanceSound, TROOP_SOUNDS} from './units.js';
 import {groundArt, drawArt, groundParams, prepareGroundMotion, groundDistance, groundScreenPose, groundPoseAtDistance,
   drawGroundFlag, prepareGround, drawGroundVehicle} from './ground.js';
 import {attritionParams,attritionErrors,attrition,fadeLoss,labelCount} from './attrition.js';
@@ -280,6 +280,7 @@ for (const type of names) {
       ...(type === 'army.clash' ? {opponentFlag: {type: 'string', default: 'IR'}, fall: {type: 'number', default: .7, min: 0, max: .8, step: .05}} : {}),
       ...(type === 'army.supply' ? {supplyCount: {type: 'number', default: 5, min: 2, max: 12, step: 1}} : {})},
     states: ARMY_STATES, validate: validateArmy, prepare: prepareArmy,
+    ...(type==='army.advance'?{sfx:troopAdvanceSound,sfxChoices:TROOP_SOUNDS}:{}),
     // Estilo: tamaño de la ficha por formato (escalas.ejercito[formato]): más pequeña en móvil, más fichas por fila en escritorio.
     draw(g, st, view, env) {
       const k = env.estilo && env.estilo.id !== 'clasico' ? env.estilo.escalas?.ejercito?.[env.formato] : null;

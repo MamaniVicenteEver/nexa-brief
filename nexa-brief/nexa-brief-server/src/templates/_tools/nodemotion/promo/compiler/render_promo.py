@@ -19,6 +19,7 @@ import asyncio
 import functools
 import http.server
 import json
+import math
 import pathlib
 import threading
 import os
@@ -38,6 +39,10 @@ from http_media import MediaRequestHandler as _Quiet, ProfileContentMixin  # noq
 sys.path.insert(0, str(HERE.parent.parent))
 from src.adapters.recorder.infrastructure.render_workspace import render_workspace  # noqa: E402
 from src.config.content_paths import resolve_content_key  # noqa: E402
+from src.config.profile_layout import layout_for_settings  # noqa: E402
+from src.config.settings import settings  # noqa: E402
+from src.core.explainer.native_playback import RECORDING_FORMATS  # noqa: E402
+from src.core.explainer.production_templates import managed_recording_category, shared_demo  # noqa: E402
 
 
 class ContentHandler(ProfileContentMixin, _Quiet):
@@ -61,10 +66,52 @@ def serve(root, config_override=None):
     return httpd
 
 
+
+
+def _stencil_timeline(folder):
+    demo = shared_demo(settings.templates_dir, folder.name) == folder
+    timeline = folder / ("data/timeline.json" if demo else "assets/timeline.json")
+    if timeline.is_symlink() or not timeline.is_file():
+        raise ValueError("Falta la línea de tiempo Stencil")
+    data = json.loads(timeline.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or "audio" not in data or data["audio"] is not None or data.get("format") != "16x9":
+        raise ValueError("Solo se admite Stencil 16x9 con audio explícitamente nulo")
+    return data
+
+
+def _ffmpeg_args(args, outdir, staged, audio, duration, *, intro=0, outro=0):
+    cmd = ["ffmpeg", "-y", "-v", "error", "-framerate", str(args.fps), "-i", str(outdir / "%06d.jpg")]
+    if audio is not None and (intro or outro):
+        delay = round(intro * 1000)
+        end = args.frm + duration
+        chain = f"[1:a]adelay={delay}:all=1,apad,atrim=start={args.frm}:end={end},asetpts=PTS-STARTPTS[a]"
+        cmd += ["-i", str(audio), "-filter_complex", chain, "-map", "0:v", "-map", "[a]"]
+    elif audio is not None:
+        cmd += ["-ss", str(args.frm), "-t", str(duration), "-i", str(audio), "-map", "0:v", "-map", "1:a"]
+    else:
+        cmd += ["-map", "0:v", "-an"]
+    cmd += ["-vf", "scale=out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", args.preset,
+            "-crf", "23", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-color_range", "tv"]
+    if audio is not None:
+        cmd += ["-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-shortest"]
+    return cmd + ["-movflags", "+faststart", str(staged)]
+
+
 def render_inputs(page_key, edition_arg=None):
     """Bind the encoder and browser to one profile-owned, immutable revision."""
     page = pathlib.Path(page_key)
     folder = resolve_content_key(page_key).parent
+    manifest_path = folder / "manifest.json"
+    design = json.loads(manifest_path.read_text(encoding="utf-8")).get("design") if manifest_path.is_file() else None
+    if design in RECORDING_FORMATS:
+        layout = layout_for_settings(settings)
+        if layout.schema_version >= 3:
+            managed_recording_category(folder, settings.templates_dir, layout.productions_dir)
+    if design == "promo-silhouette":
+        if edition_arg:
+            raise ValueError("Stencil no admite ediciones en este capturador")
+        timeline = _stencil_timeline(folder)
+        return folder, {"engine": "stencil", "timeline": timeline, "recording_design": design}, None, None
     cands = [folder / "assets" / (page.stem + ".config.json"), folder / "assets" / "config.json"]
     original = next(c for c in cands if c.is_file())
     config_file, native = original, None
@@ -106,17 +153,35 @@ def render_inputs(page_key, edition_arg=None):
     value = json.loads(config_file.read_text(encoding="utf-8"))
     cfg = value["configs"][0] if "configs" in value else value
     if native is None:
-        audio = folder / cfg["audio"]["src"]
+        if design in RECORDING_FORMATS and "audio" in cfg and cfg["audio"] is None:
+            audio = None
+        else:
+            audio = folder / cfg["audio"]["src"]
+            if design in RECORDING_FORMATS and (audio != audio.resolve() or not audio.is_relative_to(folder / "assets")
+                                                  or not audio.is_file()):
+                raise ValueError("La pista del video nativo debe existir en assets/")
     elif (cfg.get("locale") != native["locale"]
           or cfg.get("audio", {}).get("src") != f"{prefix}/song-with-outro.mp3"):
         raise ValueError("El config o su audio no corresponde al idioma seleccionado")
+    if design in RECORDING_FORMATS:
+        cfg = {**cfg, "recording_design": design}
     return folder, cfg, audio, native
 
-async def worker(b, url, W, H, frames, fps, t0, outdir, tag, progress, progress_lock, total_frames):
+async def _wait_for_player(page, timeout):
+    await page.wait_for_function("""() => (typeof window.__promo?.scenes === 'function' && window.__promo.scenes().length > 0)
+                             || document.documentElement.dataset.ready === 'error'""", timeout=timeout)
+    detail = await page.evaluate("() => document.documentElement.dataset.ready === 'error' && document.querySelector('#status')?.textContent")
+    if detail:
+        raise ValueError(detail)
+
+
+async def worker(b, url, W, H, frames, fps, t0, outdir, tag, progress, progress_lock, total_frames, *, ready_timeout=60000):
     pg = await b.new_page(viewport={"width": W, "height": H})
     try:
         await pg.goto(url)
-        await pg.wait_for_function("window.__promo && window.__promo.scenes().length > 0", timeout=60000)
+        await _wait_for_player(pg, ready_timeout)
+        if not await pg.evaluate("() => !window.__promoInfo || window.__promoInfo.engine !== 'stencil' || (!!window.__promoInfo.library && window.__promoInfo.libraryFailed.length === 0)"):
+            raise RuntimeError("Biblioteca de siluetas Stencil incompleta")
         for n, i in enumerate(frames):
             t = t0 + i / fps
             await pg.evaluate(f"window.__promo.seek({t:.5f})")
@@ -138,9 +203,25 @@ async def render(args):
     output = pathlib.Path(args.out).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     _folder, _cfg, audio, native = render_inputs(args.page, getattr(args, "edition", None))
+    design = _cfg.get("recording_design")
+    ratio = "16x9" if W * 9 == H * 16 else "9x16" if W * 16 == H * 9 else None
+    if design in RECORDING_FORMATS and ratio not in RECORDING_FORMATS[design]:
+        raise ValueError(f"Formato de grabación no admitido para {design}")
+    with_intro = getattr(args, "intro", False)
+    with_outro = getattr(args, "outro", False)
+    compose_cards = with_intro or with_outro
+    ready_timeout = 150000 if compose_cards else 60000
+    if (with_intro or with_outro) and design not in RECORDING_FORMATS:
+        raise ValueError("El video no tiene tarjetas de entrada y salida")
     httpd = serve(HERE, config_override=native["config_override"] if native else None)
     try:
         query = {"t": 0, "headless": 1}
+        if _cfg.get("engine") == "stencil":
+            query["format"] = "16x9"
+        if with_intro:
+            query["intro"] = "1"
+        if with_outro:
+            query["outro"] = "1"
         if native:
             query.update(edition=native["locale"], revision=native["revision"])
         url = f"http://127.0.0.1:{httpd.server_address[1]}/{args.page}?{urlencode(query)}"
@@ -149,23 +230,33 @@ async def render(args):
                 browser = await p.chromium.launch(executable_path=CHROMIUM)
                 tasks = []
                 try:
-                    probe = await browser.new_page()
+                    probe = await browser.new_page(viewport={"width": W, "height": H})
                     try:
                         await probe.goto(url)
-                        await probe.wait_for_function("window.__promo && window.__promo.scenes().length > 0", timeout=60000)
-                        end = await probe.evaluate("(() => { const s = window.__promo.scenes(); return s[s.length - 1].t1; })()")
+                        await _wait_for_player(probe, ready_timeout)
+                        end, intro, outro = await probe.evaluate("""nativeDesign => {
+                            const player = window.__promo;
+                            return [player.scenes().at(-1).t1, nativeDesign ? (player.introDuration ?? 0) : 0,
+                                    nativeDesign ? (player.outroDuration ?? 0) : 0];
+                        }""", bool(design))
+                        if not math.isfinite(end) or end <= 0 or any(not math.isfinite(sec) or not 0 <= sec <= 30 for sec in (intro, outro)):
+                            raise ValueError("El reproductor no expuso una duración válida")
+                        if (intro > 0) != with_intro or (outro > 0) != with_outro:
+                            raise ValueError("La entrada o la salida seleccionadas no cargaron")
                     finally:
                         await probe.close()
                     t_end = args.to if args.to is not None else end
+                    if design:
+                        t_end = min(t_end, end)
                     n = int(round((t_end - args.frm) * args.fps))
                     if n <= 0:
                         raise ValueError("El render debe contener al menos un cuadro")
-                    k = max(1, args.workers)
+                    k = 1 if compose_cards else max(1, args.workers)
                     progress = {"done": 0, "last_emit": 0.0}
                     progress_lock = asyncio.Lock()
                     tasks = [asyncio.create_task(worker(
                         browser, url, W, H, range(j, n, k), args.fps, args.frm,
-                        outdir, f"w{j}", progress, progress_lock, n)) for j in range(k)]
+                        outdir, f"w{j}", progress, progress_lock, n, ready_timeout=ready_timeout)) for j in range(k)]
                     await asyncio.gather(*tasks)
                 finally:
                     for task in tasks:
@@ -176,13 +267,7 @@ async def render(args):
             print("@@phase encode", flush=True)
             staged = outdir / "complete.mp4"
             proc = await asyncio.create_subprocess_exec(
-                "ffmpeg", "-y", "-v", "error", "-framerate", str(args.fps), "-i", str(outdir / "%06d.jpg"),
-                "-ss", str(args.frm), "-t", str(t_end - args.frm), "-i", str(audio),
-                "-map", "0:v", "-map", "1:a", "-vf", "scale=out_range=tv,format=yuv420p",
-                "-c:v", "libx264", "-preset", args.preset, "-crf", "23", "-maxrate", "6M", "-bufsize", "12M",
-                "-pix_fmt", "yuv420p", "-color_range", "tv",
-                "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
-                "-shortest", "-movflags", "+faststart", str(staged))
+                *_ffmpeg_args(args, outdir, staged, audio, t_end - args.frm, intro=intro, outro=outro))
             try:
                 code = await proc.wait()
             finally:
@@ -215,6 +300,8 @@ if __name__ == "__main__":
     ap.add_argument("page")
     ap.add_argument("out")
     ap.add_argument("--edition", help="edition.json de una revisión del mismo video y perfil")
+    ap.add_argument("--intro", action="store_true")
+    ap.add_argument("--outro", action="store_true")
     # veryfast: benchmark 2026-10-11 → ~38% menos tiempo de codificación que medium,
     # misma calidad a la vista (SSIM 0,9987 vs 0,9991) y archivo algo más chico.
     ap.add_argument("--preset", default="veryfast")

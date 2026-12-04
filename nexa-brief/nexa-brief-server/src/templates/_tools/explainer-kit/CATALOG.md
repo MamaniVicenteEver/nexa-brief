@@ -14,25 +14,56 @@
 | `common.logo` | main | Obsoleto: el logo debe acompañar una foto o video con el parámetro logo del componente visual. |
 | `common.clip` | main | Video mudo a pantalla completa con texto grande y acento del diseño, o dentro de un marco. Sombra y degradado protegen la lectura; todos los ajustes van por JSON. |
 | `binary.title` | main | Título de apertura GIGANTE hecho de 0 y 1 (~80% del cuadro, estilo cartel: cada renglón ocupa todo el ancho) con antetítulo y línea; las partículas convergen desde el polvo. |
-| `binary.word` | main | Palabra o número grande hecho de glifos (momentos de alto impacto: '159 TRILLONES', '1952'), con rótulo arriba y nota abajo. |
-| `binary.portrait` | main | Retrato (o cualquier foto) reconstruido como grilla de 0 y 1: el brillo de la imagen define la opacidad de cada dígito. Pie de foto y contador de años opcionales. |
-| `binary.icon` | main | Silueta de un objeto hecha de glifos (bombilla, llave, barco, submarino, manzana, reloj…), con etiqueta tipo 'tag' y pie. |
+| `binary.word` | main | Palabra o número grande hecho de glifos. El tratamiento claro da más cuerpo al texto y permite usar cortes específicos para móvil. |
+| `binary.portrait` | main | Retrato en glifos 0 y 1. Los mosaicos redondo y cuadrado permiten encuadrar el rostro y conservar el detalle al ampliar. |
+| `binary.icon` | main | Construye un objeto con 0 y 1. En el tratamiento claro, el contorno se arma antes que el relleno y permite señalar hasta dos detalles. |
 | `binary.orbit` | main | Ciclo: forma central de glifos dentro de un anillo punteado con 2-6 etapas alrededor; un punto recorre el anillo y la etapa activa se ilumina. |
-| `binary.grid` | main | Grilla de N copias de una forma que van apareciendo una a una con un contador ('VERSIONES 08'): muestra repetición, escala o cantidad. |
+| `binary.grid` | main | Un tablero modular ensambla y enciende copias de un objeto. Un contador sigue cómo crece el conjunto. |
 | `binary.chart` | main | Curva de datos hecha de glifos que se dibuja de izquierda a derecha sobre ejes finos; etiqueta en el punto final ('DÍAS → HORAS'). |
-| `binary.tunnel` | main | Túnel de anillos concéntricos de glifos que gira y avanza hacia la cámara: pausa dramática, viaje en el tiempo, 'entrar' en una idea. |
-| `binary.rays` | main | Haz de líneas de glifos que salen de un punto: abanico de caminos posibles, 'X' de contradicción o estallido radial; se dibujan del centro hacia afuera. |
-| `binary.frame` | main | Foto real (blanco y negro) dentro de un marco de glifos punteado, con título en serif y ficha mono: documento histórico, lugar, objeto real. |
-| `binary.bubble` | main | Globo de diálogo de contorno con tres puntos que 'escriben' (esperar una respuesta, una pregunta en el aire). |
-| `binary.floor` | main | Piso infinito en perspectiva hecho de filas de glifos que se desplazan hacia la cámara (vacío, inmensidad, final reflexivo). |
+| `binary.tunnel` | main | Anillos de 0 y 1 avanzan hacia la cámara. Una onda de luz recorre la profundidad y mantiene despejado el centro. |
+| `binary.rays` | main | Un pulso viaja por circuitos de 0 y 1 hasta terminales visibles. El trazado puede ramificarse, cruzarse o abrirse alrededor del origen. |
+| `binary.frame` | main | Foto documental en blanco y negro rodeada por dígitos. Permite ver la toma completa o elegir un recorte dentro del marco. |
+| `binary.bubble` | main | Globo de diálogo trazado en dígitos blancos. Admite una frase corta o tres marcas animadas de espera. |
+| `binary.floor` | main | Un piso en perspectiva de 0 y 1 fluye desde el horizonte. Los dígitos aumentan de tamaño hacia el primer plano. |
 | `binary.introv1` | main | Miniatura de solo texto en el estilo monocromo de binary: el título hecho de partículas 0/1, en blanco puro, con la fecha en letras blancas encima. |
-| `binary.introv2` | main | Miniatura de texto e imagen: la frase (como en introv1, más chica) en una mitad y el retrato en glifos 0/1 en la otra; el lado de la foto se elige con imageSide. |
-| `binary.counter` | main | Número que se arma dígito a dígito como una tragamonedas (slot) o que cuenta hasta su valor (count), entre dos reglas de glifos: cifras enormes, años, cantidades. |
+| `binary.introv2` | main | Título y retrato construidos con 0 y 1. El mosaico puede ser circular, cuadrado u ovalado. En vertical el retrato queda encima del título. |
+| `binary.reveal` | main | Reconstruye una foto en 0 y 1. Puede mantener los glifos o revelar la misma imagen en blanco y negro. |
+| `binary.document` | main | El documento se arma con dígitos, revela el archivo original y se acerca a la línea indicada. |
+| `binary.lyric` | main | Las palabras de una frase breve se encienden en 0 y 1 al ritmo de la voz. La frase queda visible al terminar. |
+| `binary.route` | main | Traza una ruta de 0 y 1 entre paradas. Es un esquema que adapta el recorrido a horizontal y vertical. |
+| `binary.cutaway` | main | Diagrama de capas concéntricas. Cada capa se ilumina en dígitos al aparecer su nombre. |
+| `binary.signal` | main | Una señal recorre el cuadro en dígitos. El pulso llega o se apaga en el punto de fallo. |
+| `binary.compare` | main | Enfrenta dos archivos en mosaicos de 0 y 1. Un marco pasa de una ficha a la otra y ambas imágenes conservan su detalle. |
+| `binary.scan` | main | Un barrido de luz enciende los dígitos del archivo y marca un detalle con un recuadro. |
+| `binary.delta` | main | Barras de 0 y 1 comparan cantidades y terminan con sus cifras visibles. |
+| `binary.sequence` | main | Una secuencia de hasta tres figuras de 0 y 1 muestra cómo avanza un proceso. |
+| `binary.wipe` | main | Un barrido de luz transforma una silueta de 0 y 1 en otra en el centro del cuadro. |
+| `binary.share` | main | Ilumina la parte de un total en una matriz de 100 dígitos. Sirve para explicar porcentajes o cobertura. |
+| `binary.rank` | main | Reordena hasta cuatro filas según su valor. Explica un cambio de posición y muestra la cifra de cada entrada. |
+| `binary.range` | main | Abre un intervalo alrededor de una estimación. Mantiene visibles mínimo, estimación y máximo con una escala común. |
+| `binary.scatter` | main | Coloca observaciones como 0 y 1 en ejes X/Y. Revela patrones y permite destacar un punto de interés. |
+| `binary.magnitude` | main | Expande una unidad a 10 y 100 dígitos en tres paneles. Ilustra un aumento por factores de diez. |
+| `binary.network` | main | Una señal en 0 y 1 parte de un nodo y viaja a sus conexiones. Sirve para explicar redes y centros de distribución. |
+| `binary.bottleneck` | main | Muestra cómo se forma una cola cuando llegan más unidades de las que un paso puede procesar. |
+| `binary.stack` | main | Construye la jerarquía de un sistema desde la base y numera cada nivel. |
+| `binary.gears` | main | Dos ruedas dentadas de 0 y 1 giran en sentidos opuestos. Muestra cómo una relación de dientes cambia la velocidad. |
+| `binary.cascade` | main | Propaga una alerta desde su origen a las dependencias. Cada eslabón cambia de estado cuando recibe el pulso. |
+| `binary.archiveStack` | main | Pasa por tres fichas de archivo en glifos. Presenta fuentes distintas o tres perspectivas de un mismo hecho. |
+| `binary.annotation` | main | Vincula hasta tres detalles de una fotografía o documento en glifos con sus respectivas notas. |
+| `binary.locations` | main | Sitúa varios lugares en una cuadrícula de orientación. Los marca uno a uno y conserva una leyenda numerada. |
+| `binary.fragments` | main | Ensamble de fragmentos de una imagen convertida a 0 y 1. Útil para reconstrucciones y evidencias que aparecen por partes. |
+| `binary.panorama` | main | Desplaza una ventana sobre una foto en glifos. Una tira inferior indica qué zona del archivo se está viendo. |
+| `binary.threshold` | main | Una lectura recorre una escala de 0 y 1. Al cruzar el umbral, cambia el estado y la marca permanece visible. |
+| `binary.resonance` | main | Expande ondas de dígitos desde un emisor y activa un receptor al llegar la primera. Explica propagación y recepción. |
+| `binary.shutter` | main | Alterna dos imágenes en glifos por bandas escalonadas. Hace visible un cambio de estado en un mismo cuadro. |
+| `binary.splitPath` | main | Explora tres ramas de una decisión. Mantiene sus motivos a la vista y marca la opción elegida con un camino de 0 y 1. |
+| `binary.clock` | main | Un contador en 0 y 1 vacía su anillo al marcar una fecha, un plazo o una cuenta regresiva. |
+| `binary.counter` | main | Contador con cierre opcional en glifos 0 y 1. Sirve para destacar una fecha, una cantidad o un resultado. |
 | `binary.cipher` | main | Mensaje que se cifra letra por letra: texto claro arriba, columna de glifos que 'pasa por la máquina' y letra cifrada abajo en caja. Con mode='crib' muestra una frase conocida alineada bajo el cifrado (la llave). |
 | `binary.rotors` | main | Rotores/tambores de glifos que giran a distinto ritmo: con pocos (1-5) muestran el abecedario y la letra activa en una ventana (Enigma); con muchos (6-120) forman una batería de tambores girando a la vez (la Bomba). |
-| `binary.timeline` | main | Línea de tiempo de glifos (vertical en 9:16, horizontal en 16:9) con hitos que aparecen al pasar el trazo; el hito `active` queda resaltado con caja y pulso. |
+| `binary.timeline` | main | Cronología de dígitos con hitos. La variante clara ordena fechas y textos a un lado del eje en vertical. |
 | `binary.versus` | main | Dos formas enfrentadas (persona ↔ máquina, prisión ↔ tratamiento) con un símbolo en el medio ('?', 'VS', '='); lado a lado en 16:9, una sobre otra en 9:16. `pick` resalta la elegida. |
-| `binary.convoy` | main | Mar de glifos visto desde arriba con un convoy de barcos que cruza y submarinos al acecho. mode: attack (un barco se hunde), reroute (el convoy cambia de rumbo a tiempo), hunt (los submarinos quedan marcados y desaparecen). |
+| `binary.convoy` | main | Sigue un grupo de vehículos por una ruta de 0 y 1 con origen, destino y contactos opcionales. Sirve para explicar cruces, desvíos y encuentros. |
 | `binary.banknote` | main | Un billete hecho de glifos 0/1: marco doble, medallón ovalado con un retrato muestreado y el valor grande a la izquierda. Sirve para el momento en que un personaje 'termina en un billete'. |
 | `binary.wall` | main | Muro de ladrillos hechos de glifos con alambre arriba. mode=build lo levanta fila por fila; stand lo muestra quieto (división, encierro); break abre una brecha en el centro en `breakAt` y los fragmentos caen. |
 | `binary.chessboard` | main | Diagrama de ajedrez con piezas vectoriales y jugadas UCI animadas; muestra aperturas y momentos concretos de una partida. |
@@ -270,6 +301,26 @@
 | `titanes.titular` | main | Documento propio con sello y referencia, cita atribuida, cartel de una palabra o titular editorial compuesto. |
 | `titanes.foto` | main | Foto o clip mudo en duotono con grano, marco iluminado, foco configurable y movimiento lento. src acepta imagen y video. |
 | `common.capas` | main | Escena de la biblioteca compartida: personajes, poses, zonas teñidas, conexiones y cámara. Solo admite IDs aprobados; valida antes de dibujar. |
+| `titanes.decisiveVote` | main | Revela el recuento frente al umbral y señala el resultado. Para consejos, parlamentos y comités. |
+| `titanes.controlNetwork` | main | Compara participación de capital y derechos de voto en la misma entidad. |
+| `titanes.recoveryWaterfall` | main | Distribuye el efectivo disponible por prioridad de cobro y muestra los reclamos sin cubrir. |
+| `titanes.cashPressure` | main | Acumula entradas y salidas en orden para señalar el pago que lleva la caja por debajo de cero. |
+| `titanes.pressRoom` | main | Declaración institucional con atril, micrófonos y cámara en capas. Para el anuncio público de una decisión. |
+| `titanes.decisionTimeline` | main | Vincula fecha, acción y responsable en una secuencia corta de decisiones verificables. |
+| `titanes.statementOutcome` | main | Mantiene una declaración atribuida y revela después el resultado que permite contrastarla. |
+| `titanes.influenceMap` | main | Ubica activos y rutas verificadas con geometría y posiciones aportadas por el episodio. |
+| `titanes.evidenceDesk` | main | Incorpora documentos en secuencia y resalta la pieza que conecta la investigación. |
+| `titanes.impactDistribution` | main | Revela el efecto de una misma decisión sobre cada grupo con su métrica y consecuencia. |
+| `titanes.gatekeeper` | main | Muestra quién controla el acceso y qué condición impone antes de abrirlo o negarlo. |
+| `titanes.bargainingTable` | main | Enfrenta a dos partes y desliza sus condiciones hacia el centro de la negociación. |
+| `titanes.dependencyChain` | main | Revela la pieza externa de la que depende un producto o servicio y el efecto de perderla. |
+| `titanes.attentionShift` | main | Enfrenta dos plataformas con el mismo indicador y periodo; revela los valores después del gesto cotidiano. |
+| `titanes.beforeTheApplause` | main | Sostiene la pausa de un discurso y revela la reacción observada. Admite un clip de archivo mudo. |
+| `titanes.theDissentingSeat` | main | Enfoca a quien formula una objeción y sostiene el plano para revelar qué hizo la autoridad. |
+| `titanes.afterHours` | main | Apaga la oficina por sectores mientras una persona sigue bajo la luz de su escritorio. |
+| `titanes.warningOnTheTable` | main | Acerca la cámara a un informe e ilumina la advertencia entregada antes de la decisión. |
+| `titanes.pointOfNoReturn` | main | Retiene el instante anterior a la firma, el envío o el anuncio, y deja que ese gesto defina el plano. |
+| `titanes.whoPaysThePrice` | main | Sigue a una persona para mostrar la consecuencia concreta de una decisión institucional. |
 
 ## Comunes (cualquier familia)
 
@@ -498,18 +549,19 @@ Etiquetas: intro, texto, gancho · capa: main
 | `text` | string · obligatorio | `null` | Título; '\n' parte renglones (2-4 renglones cortos). |
 | `textPortrait` | string | `""` | Cortes alternativos para 9:16 (más renglones = letras más grandes). |
 | `kicker` | string | `""` | Antetítulo chico en mono (época, protagonista). |
+| `treatment` | enum (classic / clear) | `"classic"` | Claro amplía los glifos, eleva el blanco y cambia la entrada. |
 | `fit` | enum (lines / block) | `"lines"` | lines = cada renglón al ancho total (cartel); block = mismo tamaño. |
 | `font` | string | `"900 100px 'Inter', sans-serif"` | Fuente canvas del título. |
 | `fill` | number [0.4–1] | `0.9` | Fracción del ancho del cuadro que ocupa. |
 | `morph` | number | `1.6` | Segundos que tardan las partículas en armar el título. |
 
 ```json
-{"use": "binary.title", "params": {"text": "EL HOMBRE\nQUE ROMPIÓ\nENIGMA", "textPortrait": "EL HOMBRE\nQUE\nROMPIÓ\nENIGMA", "kicker": "ALAN TURING · 1940"}}
+{"use": "binary.title", "params": {"text": "LA NOCHE\nQUE CAMBIÓ\nBERLÍN", "textPortrait": "LA NOCHE\nQUE CAMBIÓ\nBERLÍN", "kicker": "BERLÍN · 1989", "fill": 0.93, "treatment": "clear"}}
 ```
 
 ### `binary.word`
 
-Palabra o número grande hecho de glifos (momentos de alto impacto: '159 TRILLONES', '1952'), con rótulo arriba y nota abajo.
+Palabra o número grande hecho de glifos. El tratamiento claro da más cuerpo al texto y permite usar cortes específicos para móvil.
 
 Etiquetas: texto, número, impacto · capa: main
 
@@ -518,17 +570,19 @@ Etiquetas: texto, número, impacto · capa: main
 | `text` | string · obligatorio | `null` | Texto; '\n' parte renglones. |
 | `kicker` | string | `""` | Etiqueta blanca arriba (mono). |
 | `note` | string | `""` | Línea chica mono debajo. |
+| `textPortrait` | string | `""` | Cortes alternativos para 9:16. |
+| `treatment` | enum (classic / clear) | `"classic"` | Claro usa glifos blancos, más grandes y con más contraste. |
 | `size` | number [0.3–1] | `0.86` | Fracción del ancho de contenido. |
 | `font` | string | `"900 100px 'Inter', sans-serif"` | Fuente canvas. |
 | `morph` | number | `1` | Segundos de armado. |
 
 ```json
-{"use": "binary.word", "params": {"text": "159\nTRILLONES", "kicker": "COMBINACIONES POSIBLES", "note": "UN NÚMERO DE 21 CIFRAS"}}
+{"use": "binary.word", "params": {"text": "LA SEÑAL\nSE APAGÓ", "kicker": "ATLÁNTICO · 1858", "note": "EL CABLE DEJÓ DE RESPONDER", "treatment": "clear"}}
 ```
 
 ### `binary.portrait`
 
-Retrato (o cualquier foto) reconstruido como grilla de 0 y 1: el brillo de la imagen define la opacidad de cada dígito. Pie de foto y contador de años opcionales.
+Retrato en glifos 0 y 1. Los mosaicos redondo y cuadrado permiten encuadrar el rostro y conservar el detalle al ampliar.
 
 Etiquetas: persona, imagen, histórico · capa: main
 
@@ -536,6 +590,10 @@ Etiquetas: persona, imagen, histórico · capa: main
 |---|---|---|---|
 | `src` | image · obligatorio | `null` | Imagen (mejor fondo oscuro/limpio y rostro centrado). |
 | `caption` | string | `""` | Nombre en serif itálica debajo. |
+| `portraitShape` | enum (classic / circle / square) | `"classic"` | Contorno del mosaico. Círculo y cuadrado usan glifos de alto contraste. |
+| `zoom` | number [1–3] | `1` | Acercamiento al rostro en los mosaicos. |
+| `focusX` | number [0–1] | `0.5` | Centro horizontal del recorte. |
+| `focusY` | number [0–1] | `0.5` | Centro vertical del recorte. |
 | `sub` | string | `""` | Línea mono debajo del nombre (rol, años). |
 | `size` | number [0.3–1] | `0.86` | Fracción del contenido. |
 | `contrast` | number | `1.3` | Contraste aplicado antes de muestrear. |
@@ -546,12 +604,12 @@ Etiquetas: persona, imagen, histórico · capa: main
 | `morph` | number | `1.4` | Segundos de armado. |
 
 ```json
-{"use": "binary.portrait", "params": {"src": "assets/media/turing.jpg", "caption": "Alan Turing", "counter": {"from": 2026, "to": 1940, "label": ""}}}
+{"use": "binary.portrait", "params": {"src": "assets/media/turing.jpg", "caption": "Alan Turing", "sub": "RETRATO DE JUVENTUD", "portraitShape": "circle", "zoom": 1.45, "focusX": 0.51, "focusY": 0.3, "cell": 1.35, "contrast": 1.18}}
 ```
 
 ### `binary.icon`
 
-Silueta de un objeto hecha de glifos (bombilla, llave, barco, submarino, manzana, reloj…), con etiqueta tipo 'tag' y pie.
+Construye un objeto con 0 y 1. En el tratamiento claro, el contorno se arma antes que el relleno y permite señalar hasta dos detalles.
 
 Etiquetas: objeto, símbolo · capa: main
 
@@ -559,14 +617,16 @@ Etiquetas: objeto, símbolo · capa: main
 |---|---|---|---|
 | `icon` | icon · obligatorio | `null` | Nombre en binary/icons.js, 'text:X' (un carácter) o 'svg:<path 100×100>'. |
 | `size` | number [0.15–1] | `0.62` | Fracción del contenido. |
-| `tag` | string | `""` | Etiqueta blanca sobre la forma. |
-| `caption` | string | `""` | Texto mono debajo. |
+| `tag` | string | `""` | Rótulo sobre la forma. |
+| `caption` | string | `""` | Pie debajo del objeto. |
+| `treatment` | enum (classic / clear) | `"classic"` | Claro arma el contorno y el relleno por etapas con dígitos blancos. |
 | `outline` | bool | `false` | Solo el contorno (más liviano y técnico). |
 | `spin` | number | `0` | Giro lento en vueltas por segundo (0 = quieto). |
 | `morph` | number | `1.1` | Segundos de armado. |
+| `callouts` | array | `[]` | Hasta dos detalles {label, x, y} entre 0 y 1 en la caja del icono. Se muestran en tratamiento claro y con el objeto quieto. |
 
 ```json
-{"use": "binary.icon", "params": {"icon": "key", "tag": "LA LLAVE", "caption": "palabras previsibles"}}
+{"use": "binary.icon", "params": {"icon": "cableShip", "tag": "BUQUE CABLERO", "caption": "ESQUEMA DE UN BARCO PARA TENDER CABLE", "size": 0.97, "treatment": "clear", "callouts": [{"label": "RODILLO", "x": 0.14, "y": 0.69}, {"label": "BRAZO DE CARGA", "x": 0.76, "y": 0.52}]}}
 ```
 
 ### `binary.orbit`
@@ -580,16 +640,17 @@ Etiquetas: proceso, ciclo, diagrama · capa: main
 | `icon` | icon | `"bulb"` | Forma central. |
 | `labels` | array | `["HACER", "OBSERVAR", "CAMBIAR", "INTENTAR"]` | Etapas alrededor (sentido horario desde arriba). |
 | `tags` | array | `[]` | Etiquetas que se alternan sobre la forma central. |
+| `treatment` | enum (classic / clear) | `"classic"` | Claro amplía los glifos, eleva el blanco y cambia la entrada. |
 | `period` | number | `3.2` | Segundos por vuelta del punto. |
 | `morph` | number | `1.1` | Segundos de armado. |
 
 ```json
-{"use": "binary.orbit", "params": {"icon": "gear", "labels": ["PROBAR", "OBSERVAR", "AJUSTAR", "REPETIR"], "tags": ["INTENTO 1", "INTENTO 2"]}}
+{"use": "binary.orbit", "params": {"icon": "gear", "labels": ["PROBAR", "MEDIR", "AJUSTAR", "REPETIR"], "tags": ["CICLO DE PRUEBAS"], "period": 4, "treatment": "clear"}}
 ```
 
 ### `binary.grid`
 
-Grilla de N copias de una forma que van apareciendo una a una con un contador ('VERSIONES 08'): muestra repetición, escala o cantidad.
+Un tablero modular ensambla y enciende copias de un objeto. Un contador sigue cómo crece el conjunto.
 
 Etiquetas: cantidad, iteración, versiones · capa: main
 
@@ -602,7 +663,7 @@ Etiquetas: cantidad, iteración, versiones · capa: main
 | `morph` | number | `0.9` | Segundos de armado de cada copia. |
 
 ```json
-{"use": "binary.grid", "params": {"icon": "bulb", "count": 16, "label": "VERSIONES"}}
+{"use": "binary.grid", "params": {"icon": "waves", "count": 12, "label": "ESTACIONES DE RELEVO", "revealSec": 3.2}}
 ```
 
 ### `binary.chart`
@@ -618,16 +679,17 @@ Etiquetas: datos, tendencia · capa: main
 | `endLabel` | string | `""` | Etiqueta del punto final. |
 | `axisX` | string | `""` | Nombre del eje X. |
 | `axisY` | string | `""` | Nombre del eje Y. |
+| `treatment` | enum (classic / clear) | `"classic"` | Claro amplía los glifos, eleva el blanco y cambia la entrada. |
 | `drawSec` | number | `2.2` | Segundos que tarda en dibujarse la curva. |
 | `morph` | number | `0.6` | Segundos de armado. |
 
 ```json
-{"use": "binary.chart", "params": {"curve": "decay", "startLabel": "DÍAS", "endLabel": "HORAS", "axisX": "TIEMPO"}}
+{"use": "binary.chart", "params": {"curve": "decay", "startLabel": "SEÑAL FUERTE", "endLabel": "SEÑAL DÉBIL", "axisX": "DISTANCIA · ESQUEMA", "treatment": "clear"}}
 ```
 
 ### `binary.tunnel`
 
-Túnel de anillos concéntricos de glifos que gira y avanza hacia la cámara: pausa dramática, viaje en el tiempo, 'entrar' en una idea.
+Anillos de 0 y 1 avanzan hacia la cámara. Una onda de luz recorre la profundidad y mantiene despejado el centro.
 
 Etiquetas: transición, profundidad, tiempo · capa: main
 
@@ -635,35 +697,35 @@ Etiquetas: transición, profundidad, tiempo · capa: main
 |---|---|---|---|
 | `rings` | number [4–30] | `14` | Cantidad de anillos. |
 | `speed` | number | `0.06` | Velocidad de avance (zoom por segundo). |
-| `text` | string | `""` | Palabra mono en el centro (opcional). |
+| `text` | string | `""` | Texto en el centro (opcional). |
 | `morph` | number | `1.2` | Segundos de armado. |
 
 ```json
-{"use": "binary.tunnel", "params": {"rings": 14, "text": ""}}
+{"use": "binary.tunnel", "params": {"rings": 14, "text": "A TRAVÉS DEL TIEMPO"}}
 ```
 
 ### `binary.rays`
 
-Haz de líneas de glifos que salen de un punto: abanico de caminos posibles, 'X' de contradicción o estallido radial; se dibujan del centro hacia afuera.
+Un pulso viaja por circuitos de 0 y 1 hasta terminales visibles. El trazado puede ramificarse, cruzarse o abrirse alrededor del origen.
 
-Etiquetas: opciones, caminos, contradicción, explosión · capa: main
+Etiquetas: opciones, caminos, contradicción, pulso · capa: main
 
 | parámetro | tipo | por defecto | qué hace |
 |---|---|---|---|
-| `mode` | enum (fan / x / burst) | `"fan"` | fan = abanico hacia abajo, x = cruz, burst = estrella. |
-| `count` | number [2–36] | `10` | Cantidad de líneas (fan/burst). |
-| `highlight` | number | `-1` | Índice de la línea resaltada (-1 = ninguna). |
-| `label` | string | `""` | Etiqueta junto a la línea resaltada o arriba. |
+| `mode` | enum (fan / x / burst) | `"fan"` | fan = ramificación, x = cruce, burst = salida radial. |
+| `count` | number [2–36] | `10` | Cantidad de rutas (fan/burst). |
+| `highlight` | number | `-1` | Índice de la ruta resaltada (-1 = ninguna). |
+| `label` | string | `""` | Rótulo de la escena. |
 | `drawSec` | number | `1.4` | Segundos en desplegarse. |
-| `morph` | number | `0.6` | Segundos de armado. |
+| `morph` | number | `0.6` | Segundos de entrada del origen. |
 
 ```json
-{"use": "binary.rays", "params": {"mode": "fan", "count": 10, "label": "10 CAMINOS"}}
+{"use": "binary.rays", "params": {"mode": "fan", "count": 7, "highlight": 4, "label": "UNA SEÑAL, SIETE RUTAS", "drawSec": 2.25}}
 ```
 
 ### `binary.frame`
 
-Foto real (blanco y negro) dentro de un marco de glifos punteado, con título en serif y ficha mono: documento histórico, lugar, objeto real.
+Foto documental en blanco y negro rodeada por dígitos. Permite ver la toma completa o elegir un recorte dentro del marco.
 
 Etiquetas: foto, documento, evidencia · capa: main
 
@@ -673,6 +735,10 @@ Etiquetas: foto, documento, evidencia · capa: main
 | `title` | string | `""` | Título en serif itálica bajo la foto. |
 | `sub` | string | `""` | Ficha mono bajo el título. |
 | `ar` | number | `0` | Proporción del marco (0 = la de la foto). |
+| `treatment` | enum (classic / archive) | `"classic"` | Archivo refuerza el borde en dígitos y conserva más luz en la foto. |
+| `fit` | enum (cover / contain) | `"cover"` | Ajuste de la imagen: encuadrada o completa. |
+| `focusX` | number [0–1] | `0.5` | Centro horizontal del recorte cuando el ajuste es cover. |
+| `focusY` | number [0–1] | `0.5` | Centro vertical del recorte cuando el ajuste es cover. |
 | `size` | number [0.3–1] | `0.82` | Fracción del contenido. |
 | `tilt` | number | `0` | Inclinación del marco en grados. |
 | `morph` | number | `1` | Segundos de armado del marco. |
@@ -683,39 +749,39 @@ Etiquetas: foto, documento, evidencia · capa: main
 | `logoInvert` | bool | `false` | Versión blanca para un logo oscuro sobre medio oscuro. |
 
 ```json
-{"use": "binary.frame", "params": {"src": "assets/media/bletchley.jpg", "title": "Bletchley Park", "sub": "INGLATERRA · 1939–1945"}}
+{"use": "binary.frame", "params": {"src": "assets/media/bletchley.jpg", "title": "Bletchley Park", "sub": "INGLATERRA · ARCHIVO", "treatment": "archive", "fit": "contain", "size": 0.88}}
 ```
 
 ### `binary.bubble`
 
-Globo de diálogo de contorno con tres puntos que 'escriben' (esperar una respuesta, una pregunta en el aire).
+Globo de diálogo trazado en dígitos blancos. Admite una frase corta o tres marcas animadas de espera.
 
 Etiquetas: diálogo, pregunta, espera · capa: main
 
 | parámetro | tipo | por defecto | qué hace |
 |---|---|---|---|
-| `text` | string | `""` | Texto dentro del globo (vacío = puntos animados). |
+| `text` | string | `""` | Texto dentro del globo. Usa un salto de línea para separar frases o déjalo vacío para mostrar espera. |
 | `size` | number [0.3–1] | `0.6` | Fracción del contenido. |
 | `morph` | number | `0.9` | Segundos de armado. |
 
 ```json
-{"use": "binary.bubble", "params": {"text": ""}}
+{"use": "binary.bubble", "params": {"text": "¿ALGUIEN\nNOS ESCUCHA?", "size": 0.9}}
 ```
 
 ### `binary.floor`
 
-Piso infinito en perspectiva hecho de filas de glifos que se desplazan hacia la cámara (vacío, inmensidad, final reflexivo).
+Un piso en perspectiva de 0 y 1 fluye desde el horizonte. Los dígitos aumentan de tamaño hacia el primer plano.
 
 Etiquetas: espacio, vacío, cierre · capa: main
 
 | parámetro | tipo | por defecto | qué hace |
 |---|---|---|---|
-| `text` | string | `""` | Texto mono flotando sobre el horizonte. |
-| `speed` | number | `0.35` | Velocidad de avance. |
+| `text` | string | `""` | Texto flotando sobre el horizonte. |
+| `speed` | number | `0.35` | Velocidad del piso hacia la cámara. Cero lo deja quieto y un valor negativo invierte el avance. |
 | `morph` | number | `1.2` | Segundos de armado. |
 
 ```json
-{"use": "binary.floor", "params": {"text": "¿Y AHORA?"}}
+{"use": "binary.floor", "params": {"text": "¿QUÉ QUEDÓ DESPUÉS?"}}
 ```
 
 ### `binary.introv1`
@@ -743,7 +809,7 @@ Etiquetas: intro, miniatura, solo texto · capa: main
 
 ### `binary.introv2`
 
-Miniatura de texto e imagen: la frase (como en introv1, más chica) en una mitad y el retrato en glifos 0/1 en la otra; el lado de la foto se elige con imageSide.
+Título y retrato construidos con 0 y 1. El mosaico puede ser circular, cuadrado u ovalado. En vertical el retrato queda encima del título.
 
 Etiquetas: intro, miniatura, texto e imagen · capa: main
 
@@ -764,7 +830,9 @@ Etiquetas: intro, miniatura, texto e imagen · capa: main
 | `zoom` | number [1–3] | `1.2` | Ampliación de la foto (1 = entera): un retrato más grande se reconoce mejor. |
 | `focusX` | number [0–1] | `0.5` | Centro del recorte en la foto, horizontal (0 = izquierda). Moverlo hacia el rostro si queda cortado. |
 | `focusY` | number [0–1] | `0.5` | Centro del recorte en la foto, vertical (0 = arriba). |
-| `imageCell` | number [0.5–1.5] | `0.65` | Escala de glifos de la fotografía (menor = más detalle). |
+| `imageCell` | number [0.5–1.5] | `0.65` | Separación de las celdas de la foto (menor conserva más detalle). |
+| `treatment` | enum (classic / clear) | `"classic"` | Claro refuerza los dígitos blancos y conserva tonos medios del retrato. |
+| `portraitShape` | enum (oval / circle / square) | `"oval"` | Forma del mosaico para fotos fijas: óvalo, círculo o cuadrado. |
 | `contrast` | number [1–2.5] | `1.9` | Contraste de la foto antes de muestrear (más = luces y sombras más separadas). |
 | `gamma` | number [1–3] | `1` | Curva de la foto: más alto = medios tonos y sombras más oscuros. |
 | `threshold` | number [0–0.8] | `0.14` | Brillo mínimo para formar la imagen (lo que queda debajo es negro). |
@@ -777,12 +845,552 @@ Etiquetas: intro, miniatura, texto e imagen · capa: main
 | `logoInvert` | bool | `false` | Versión blanca para un logo oscuro sobre medio oscuro. |
 
 ```json
-{"use": "binary.introv2", "params": {"text": "ELLA LO\nPREVIÓ", "kicker": "APOLO 11 · 1969", "src": "assets/media/hamilton.jpg", "imageSide": "right"}}
+{"use": "binary.introv2", "params": {"text": "ELLA LO\nPREVIÓ", "kicker": "APOLO 11 · 1969", "src": "assets/media/hamilton.jpg", "imageSide": "right", "treatment": "clear", "portraitShape": "circle", "zoom": 3, "focusX": 0.408, "focusY": 0.165, "imageCell": 1.36, "contrast": 1.24, "threshold": 0.1}}
+```
+
+### `binary.reveal`
+
+Reconstruye una foto en 0 y 1. Puede mantener los glifos o revelar la misma imagen en blanco y negro.
+
+Etiquetas: archivo, imagen, glifos, revelado · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `src` | image · obligatorio | `null` | Fotografía acreditada del personaje, lugar u objeto. |
+| `caption` | string | `""` | Identificación breve bajo la imagen. |
+| `ending` | enum (photo / glyphs) | `"photo"` | Termina con la foto en blanco y negro o conserva los dígitos. |
+| `cell` | number [0.6–1.3] | `0.86` | Separación entre dígitos. Un valor menor conserva más detalle. |
+| `morph` | number [0.3–2.5] | `1.1` | Segundos para formar la imagen. |
+
+```json
+{"use": "binary.reveal", "params": {"src": "assets/media/brandenburgo.jpg", "caption": "PUERTA DE BRANDEBURGO", "ending": "photo"}}
+```
+
+### `binary.document`
+
+El documento se arma con dígitos, revela el archivo original y se acerca a la línea indicada.
+
+Etiquetas: archivo, documento, glifos, detalle · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `src` | image · obligatorio | `null` | Imagen acreditada de la página. |
+| `title` | string | `""` | Identificación breve del documento. |
+| `focus` | object | `{"x": 0.5, "y": 0.5, "w": 0.74, "h": 0.12}` | Centro y dimensiones de la línea destacada, normalizados de 0 a 1. |
+| `morph` | number [0.3–2.5] | `1.1` | Segundos de armado en 0 y 1. |
+
+```json
+{"use": "binary.document", "params": {"src": "assets/media/nota.jpg", "title": "LA NOTA DE SCHABOWSKI", "focus": {"x": 0.49, "y": 0.55, "w": 0.54, "h": 0.12}}}
+```
+
+### `binary.lyric`
+
+Las palabras de una frase breve se encienden en 0 y 1 al ritmo de la voz. La frase queda visible al terminar.
+
+Etiquetas: texto, glifos, narración, énfasis · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `text` | string | `""` | Frase breve, de hasta doce palabras. Vacía usa la transcripción de la escena. |
+| `label` | string | `""` | Rótulo opcional sobre la frase. |
+
+```json
+{"use": "binary.lyric", "params": {"text": "UNA SEÑAL CAMBIÓ TODO", "label": "EL MOMENTO DEL GIRO"}}
+```
+
+### `binary.route`
+
+Traza una ruta de 0 y 1 entre paradas. Es un esquema que adapta el recorrido a horizontal y vertical.
+
+Etiquetas: ruta, glifos, viaje, mapa · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `stops` | array · obligatorio | `null` | De dos a cinco paradas ordenadas con label y coordenadas x, y de 0 a 1. |
+| `title` | string | `""` | Identificación de la ruta. |
+| `drawSec` | number [0.5–8] | `2.5` | Segundos que tarda en aparecer todo el recorrido. |
+| `morph` | number | `0.65` | Segundos para armar los glifos. |
+
+```json
+{"use": "binary.route", "params": {"title": "RUTA DEL CABLE · ESQUEMA", "stops": [{"label": "IRLANDA", "x": 0, "y": 0.22}, {"label": "ATLÁNTICO", "x": 0.52, "y": 0.68}, {"label": "TERRANOVA", "x": 1, "y": 0.4}]}}
+```
+
+### `binary.cutaway`
+
+Diagrama de capas concéntricas. Cada capa se ilumina en dígitos al aparecer su nombre.
+
+Etiquetas: mecanismo, corte, capas, glifos · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `layers` | array · obligatorio | `null` | De dos a cinco nombres de capa, del exterior al interior. |
+| `title` | string | `""` | Nombre del objeto o del esquema. |
+| `stepSec` | number [0.3–4] | `1.05` | Segundos entre capas destacadas. |
+| `morph` | number | `0.8` | Segundos de armado. |
+
+```json
+{"use": "binary.cutaway", "params": {"title": "CORTE DEL CABLE · ESQUEMA", "layers": ["BLINDAJE", "AISLAMIENTO", "CONDUCTOR"]}}
+```
+
+### `binary.signal`
+
+Una señal recorre el cuadro en dígitos. El pulso llega o se apaga en el punto de fallo.
+
+Etiquetas: pulso, glifos, comunicación, avería · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `mode` | enum (pass / drop) | `"pass"` | La señal llega o se apaga antes del receptor. |
+| `title` | string | `""` | Rótulo del esquema. |
+| `origin` | string | `"ORIGEN"` | Nombre del punto de partida. |
+| `destination` | string | `"DESTINO"` | Nombre del receptor. |
+| `drawSec` | number [0.5–8] | `2.8` | Segundos para recorrer la señal. |
+| `morph` | number | `0.7` | Segundos de armado. |
+
+```json
+{"use": "binary.signal", "params": {"title": "UN PULSO A TRAVÉS DEL OCÉANO", "mode": "drop", "origin": "EMISOR", "destination": "RECEPTOR"}}
+```
+
+### `binary.compare`
+
+Enfrenta dos archivos en mosaicos de 0 y 1. Un marco pasa de una ficha a la otra y ambas imágenes conservan su detalle.
+
+Etiquetas: archivo, comparación, glifos · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `left` | image · obligatorio | `null` | Primera imagen acreditada. |
+| `right` | image · obligatorio | `null` | Segunda imagen acreditada. |
+| `first` | string | `"ANTES"` | Identificación del primer archivo. |
+| `second` | string | `"DESPUÉS"` | Identificación del segundo archivo. |
+| `title` | string | `""` | Contexto de la comparación. |
+| `switchAt` | number [0.6–10] | `2.8` | Momento en que cambia el énfasis. |
+| `morph` | number | `1.05` | Segundos de armado del mosaico. |
+
+```json
+{"use": "binary.compare", "params": {"left": "assets/media/mauerbau.jpg", "right": "assets/media/mauerspecht.jpg", "first": "LEVANTAR EL MURO", "second": "ABRIR EL MURO", "title": "BERLÍN · EL MURO EN DOS MOMENTOS"}}
+```
+
+### `binary.scan`
+
+Un barrido de luz enciende los dígitos del archivo y marca un detalle con un recuadro.
+
+Etiquetas: exploración, glifos, detalle, archivo · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `src` | image · obligatorio | `null` | Imagen acreditada que se convierte en glifos. |
+| `title` | string | `""` | Identificación del archivo. |
+| `detail` | string | `""` | Nombre del detalle señalado. |
+| `focusX` | number [0–1] | `0.5` | Centro horizontal del detalle. |
+| `focusY` | number [0–1] | `0.5` | Centro vertical del detalle. |
+| `sweep` | number [0.6–7] | `2.3` | Duración del barrido. |
+| `morph` | number | `0.85` | Segundos de armado. |
+
+```json
+{"use": "binary.scan", "params": {"src": "assets/media/bletchley.jpg", "title": "BLETCHLEY PARK", "detail": "FACHADA PRINCIPAL", "focusX": 0.56, "focusY": 0.57}}
+```
+
+### `binary.delta`
+
+Barras de 0 y 1 comparan cantidades y terminan con sus cifras visibles.
+
+Etiquetas: datos, cantidad, comparación, barras · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `items` | array · obligatorio | `null` | Dos o tres elementos con label y value numérico no negativo. |
+| `title` | string | `""` | Contexto y unidad de las cifras. |
+| `drawSec` | number [0.4–7] | `2` | Segundos de crecimiento de las barras. |
+| `morph` | number | `0.7` | Segundos de armado. |
+
+```json
+{"use": "binary.delta", "params": {"title": "RESULTADOS · EJEMPLO", "items": [{"label": "PRIMERA PRUEBA", "value": 24}, {"label": "SEGUNDA PRUEBA", "value": 48}, {"label": "TERCERA PRUEBA", "value": 72}]}}
+```
+
+### `binary.sequence`
+
+Una secuencia de hasta tres figuras de 0 y 1 muestra cómo avanza un proceso.
+
+Etiquetas: proceso, glifos, etapas, diagrama · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `steps` | array · obligatorio | `null` | Entre dos y tres etapas con icon y label. |
+| `title` | string | `""` | Nombre del proceso. |
+| `stepSec` | number [0.4–4] | `1.25` | Tiempo entre pasos. |
+| `morph` | number | `0.8` | Segundos de armado. |
+
+```json
+{"use": "binary.sequence", "params": {"title": "DE EXTREMO A EXTREMO", "steps": [{"icon": "envelope", "label": "MENSAJE"}, {"icon": "waves", "label": "PULSO"}, {"icon": "check", "label": "RECEPCIÓN"}]}}
+```
+
+### `binary.wipe`
+
+Un barrido de luz transforma una silueta de 0 y 1 en otra en el centro del cuadro.
+
+Etiquetas: transición, glifos, barrido, silueta · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `from` | icon · obligatorio | `null` | Silueta antes del barrido. |
+| `to` | icon · obligatorio | `null` | Silueta después del barrido. |
+| `first` | string | `""` | Etiqueta inicial. |
+| `second` | string | `""` | Etiqueta final. |
+| `at` | number [0.2–10] | `1.6` | Inicio del barrido en segundos. |
+| `duration` | number [0.3–4] | `1` | Duración del cambio. |
+
+```json
+{"use": "binary.wipe", "params": {"from": "envelope", "to": "radio", "first": "CARTA", "second": "RADIO"}}
+```
+
+### `binary.share`
+
+Ilumina la parte de un total en una matriz de 100 dígitos. Sirve para explicar porcentajes o cobertura.
+
+Etiquetas: proporción, datos, glifos · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `value` | number [0–100] | `64` | Porcentaje de 0 a 100. |
+| `label` | string | `""` | Qué mide la proporción. |
+| `note` | string | `""` | Contexto o fuente breve. |
+
+```json
+{"use": "binary.share", "params": {"title": "BIBLIOTECA DIGITAL", "value": 64, "label": "DEL ARCHIVO DIGITALIZADO", "note": "EJEMPLO ILUSTRATIVO"}}
+```
+
+### `binary.rank`
+
+Reordena hasta cuatro filas según su valor. Explica un cambio de posición y muestra la cifra de cada entrada.
+
+Etiquetas: ranking, comparación, datos · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `items` | array · obligatorio | `null` | Hasta cuatro objetos {label, value}, con valores positivos y la misma unidad. |
+| `unit` | string | `""` | Unidad para los valores, si se necesita. |
+
+```json
+{"use": "binary.rank", "params": {"title": "PRÉSTAMOS POR SECCIÓN · EJEMPLO", "items": [{"label": "ARTE", "value": 29}, {"label": "HISTORIA", "value": 76}, {"label": "CIENCIA", "value": 51}, {"label": "LITERATURA", "value": 93}], "unit": ""}}
+```
+
+### `binary.range`
+
+Abre un intervalo alrededor de una estimación. Mantiene visibles mínimo, estimación y máximo con una escala común.
+
+Etiquetas: intervalo, incertidumbre, datos · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `low` | number [0–None] | `70` | Límite inferior. |
+| `estimate` | number [0–None] | `92` | Estimación central. |
+| `high` | number [0–None] | `120` | Límite superior. |
+| `scaleMax` | number [1–None] | `150` | Máximo de la escala. El mínimo es cero. |
+| `unit` | string | `""` | Unidad de los tres valores. |
+
+```json
+{"use": "binary.range", "params": {"title": "ESTIMACIÓN DE ASISTENCIA · EJEMPLO", "low": 70, "estimate": 92, "high": 120, "scaleMax": 150, "unit": "PERSONAS"}}
+```
+
+### `binary.scatter`
+
+Coloca observaciones como 0 y 1 en ejes X/Y. Revela patrones y permite destacar un punto de interés.
+
+Etiquetas: dispersión, ejes, datos · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `points` | array · obligatorio | `null` | Hasta 48 pares [x,y] en unidades de los ejes. |
+| `axisX` | string | `""` | Nombre y unidad del eje X. |
+| `axisY` | string | `""` | Nombre y unidad del eje Y. |
+| `maxX` | number [0.01–None] | `10` | Máximo del eje X. |
+| `maxY` | number [0.01–None] | `100` | Máximo del eje Y. |
+| `focus` | number [-1–47] | `-1` | Índice del punto destacado. Empieza en 0. Usa −1 para omitir. |
+
+```json
+{"use": "binary.scatter", "params": {"title": "ENSAYOS DE RADIO · EJEMPLO", "axisX": "DISTANCIA · KM", "axisY": "INTENSIDAD · %", "maxX": 10, "maxY": 100, "points": [[0.8, 96], [1.7, 82], [2.2, 78], [2.8, 72], [3.5, 72], [4.1, 62], [4.5, 68], [5, 50], [5.3, 54], [6, 31], [6.5, 40], [7, 28], [7.8, 35], [8.8, 24], [9.4, 19]], "focus": 9}}
+```
+
+### `binary.magnitude`
+
+Expande una unidad a 10 y 100 dígitos en tres paneles. Ilustra un aumento por factores de diez.
+
+Etiquetas: escala, matemática, datos · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `unit` | string | `"UNIDADES"` | Unidad contada, en plural. |
+
+```json
+{"use": "binary.magnitude", "params": {"title": "CUÁNTO CRECE UN ARCHIVO", "unit": "CAJAS"}}
+```
+
+### `binary.network`
+
+Una señal en 0 y 1 parte de un nodo y viaja a sus conexiones. Sirve para explicar redes y centros de distribución.
+
+Etiquetas: red, conexiones, sistema · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `hub` | string | `"CENTRAL"` | Nombre del nodo central. |
+| `nodes` | array · obligatorio | `null` | De dos a cinco destinos. Cada elemento es un nombre. |
+
+```json
+{"use": "binary.network", "params": {"title": "RED DE RELEVO · ESQUEMA", "hub": "CENTRAL", "nodes": ["COSTA", "NORTE", "MONTAÑA", "PUERTO", "ISLA"]}}
+```
+
+### `binary.bottleneck`
+
+Muestra cómo se forma una cola cuando llegan más unidades de las que un paso puede procesar.
+
+Etiquetas: flujo, capacidad, cuello de botella · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `input` | string | `"ENTRADA"` | Qué entra al sistema. |
+| `gate` | string | `"CONTROL"` | Nombre del paso que limita la capacidad. |
+| `output` | string | `"SALIDA"` | Qué sale del sistema. |
+| `lanes` | number [2–5] | `4` | Filas de la cola. |
+
+```json
+{"use": "binary.bottleneck", "params": {"title": "CONTROL DE EQUIPAJE · ESQUEMA", "input": "LLEGADAS", "gate": "ESCÁNER", "output": "SALIDAS", "lanes": 4}}
+```
+
+### `binary.stack`
+
+Construye la jerarquía de un sistema desde la base y numera cada nivel.
+
+Etiquetas: capas, arquitectura, dependencias · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `layers` | array · obligatorio | `null` | De dos a cinco niveles. Ordénalos desde la base hasta arriba. |
+
+```json
+{"use": "binary.stack", "params": {"title": "CÓMO SE ENTREGA UN MENSAJE", "layers": ["INFRAESTRUCTURA", "TRANSPORTE", "SERVICIO", "MENSAJE"]}}
+```
+
+### `binary.gears`
+
+Dos ruedas dentadas de 0 y 1 giran en sentidos opuestos. Muestra cómo una relación de dientes cambia la velocidad.
+
+Etiquetas: engranajes, transmisión, mecanismo · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `driver` | string | `"MOTOR"` | Nombre del engranaje de entrada. |
+| `driven` | string | `"SALIDA"` | Nombre del engranaje de salida. |
+| `teeth` | number [8–24] | `16` | Dientes del engranaje mayor. El menor tiene la mitad. |
+
+```json
+{"use": "binary.gears", "params": {"title": "TRANSMISIÓN POR ENGRANAJES", "driver": "MOTOR", "driven": "SALIDA", "teeth": 16}}
+```
+
+### `binary.cascade`
+
+Propaga una alerta desde su origen a las dependencias. Cada eslabón cambia de estado cuando recibe el pulso.
+
+Etiquetas: causalidad, dependencias, alerta · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `nodes` | array · obligatorio | `null` | De dos a cinco elementos, ordenados por dependencia. |
+| `event` | string | `""` | Consecuencia final de la cadena. |
+
+```json
+{"use": "binary.cascade", "params": {"title": "¿CÓMO SE PROPAGA UNA AVERÍA?", "nodes": ["ENERGÍA", "SERVIDOR", "RED", "USUARIOS"], "event": "SE INTERRUMPE EL SERVICIO"}}
+```
+
+### `binary.archiveStack`
+
+Pasa por tres fichas de archivo en glifos. Presenta fuentes distintas o tres perspectivas de un mismo hecho.
+
+Etiquetas: archivo, fuentes, fotografía · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `first` | image · obligatorio | `null` | Foto de la primera ficha. |
+| `second` | image · obligatorio | `null` | Foto de la segunda ficha. |
+| `third` | image · obligatorio | `null` | Foto de la tercera ficha. |
+| `labels` | array · obligatorio | `null` | Tres rótulos breves, en el mismo orden que las fotos. |
+
+```json
+{"use": "binary.archiveStack", "params": {"title": "ARCHIVO · EL MURO DE BERLÍN", "first": "assets/media/mauerbau.jpg", "second": "assets/media/nota.jpg", "third": "assets/media/brandenburgo.jpg", "labels": ["LA CONSTRUCCIÓN", "EL ANUNCIO", "LA PUERTA DE BRANDEBURGO"]}}
+```
+
+### `binary.annotation`
+
+Vincula hasta tres detalles de una fotografía o documento en glifos con sus respectivas notas.
+
+Etiquetas: archivo, anotación, evidencia · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `src` | image · obligatorio | `null` | Fotografía u objeto con detalles distinguibles. |
+| `notes` | array · obligatorio | `null` | Hasta tres objetos {x, y, label}. Las coordenadas de 0 a 1 se miden sobre la foto. |
+
+```json
+{"use": "binary.annotation", "params": {"title": "ANATOMÍA DE UNA PUERTA", "src": "assets/media/brandenburgo.jpg", "notes": [{"x": 0.54, "y": 0.16, "label": "CUADRIGA"}, {"x": 0.66, "y": 0.54, "label": "COLUMNAS"}, {"x": 0.33, "y": 0.74, "label": "PASO CENTRAL"}]}}
+```
+
+### `binary.locations`
+
+Sitúa varios lugares en una cuadrícula de orientación. Los marca uno a uno y conserva una leyenda numerada.
+
+Etiquetas: lugares, coordenadas, esquema · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `places` | array · obligatorio | `null` | Hasta cuatro objetos {label, x, y}. Usa coordenadas de 0 a 1, donde arriba es norte. |
+
+```json
+{"use": "binary.locations", "params": {"title": "PUNTOS DE OBSERVACIÓN · ESQUEMA", "places": [{"label": "OBSERVATORIO", "x": 0.22, "y": 0.23}, {"label": "ESTACIÓN", "x": 0.72, "y": 0.34}, {"label": "PUENTE", "x": 0.37, "y": 0.66}, {"label": "PUERTO", "x": 0.78, "y": 0.78}]}}
+```
+
+### `binary.fragments`
+
+Ensamble de fragmentos de una imagen convertida a 0 y 1. Útil para reconstrucciones y evidencias que aparecen por partes.
+
+Etiquetas: archivo, mosaico, reconstrucción · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `src` | image · obligatorio | `null` | Foto que se reconstruye con sus propios fragmentos. |
+| `caption` | string | `""` | Identificación bajo la imagen. |
+| `tiles` | number [4–9] | `6` | Fragmentos de la imagen, entre cuatro y nueve. |
+
+```json
+{"use": "binary.fragments", "params": {"title": "EL MURO EN CONSTRUCCIÓN", "src": "assets/media/mauerbau.jpg", "caption": "BERLÍN · 1961", "tiles": 6}}
+```
+
+### `binary.panorama`
+
+Desplaza una ventana sobre una foto en glifos. Una tira inferior indica qué zona del archivo se está viendo.
+
+Etiquetas: archivo, panorámica, detalle · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `src` | image · obligatorio | `null` | Foto, preferentemente con elementos en ambos lados. |
+| `caption` | string | `""` | Identificación del plano. |
+| `from` | number [0–1] | `0` | Posición inicial horizontal entre 0 y 1. |
+| `to` | number [0–1] | `1` | Posición final horizontal entre 0 y 1. |
+
+```json
+{"use": "binary.panorama", "params": {"title": "PANORÁMICA · BERLÍN", "src": "assets/media/brandenburgo.jpg", "caption": "PUERTA DE BRANDEBURGO", "from": 0, "to": 1}}
+```
+
+### `binary.threshold`
+
+Una lectura recorre una escala de 0 y 1. Al cruzar el umbral, cambia el estado y la marca permanece visible.
+
+Etiquetas: umbral, medición, estado · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `start` | number [0–None] | `43` | Lectura inicial. |
+| `end` | number [0–None] | `88` | Lectura final. |
+| `threshold` | number [0–None] | `75` | Lectura que activa el cambio. |
+| `max` | number [1–None] | `100` | Máximo de la escala. |
+| `unit` | string | `""` | Unidad de medida. |
+| `normal` | string | `"DENTRO DEL LÍMITE"` | Estado por debajo del límite. |
+| `alert` | string | `"UMBRAL ALCANZADO"` | Estado al alcanzar el límite. |
+
+```json
+{"use": "binary.threshold", "params": {"title": "MONITOREO DEL RÍO · EJEMPLO", "start": 43, "end": 88, "threshold": 75, "max": 100, "unit": "CM", "normal": "NIVEL ESTABLE", "alert": "SUPERA EL UMBRAL"}}
+```
+
+### `binary.resonance`
+
+Expande ondas de dígitos desde un emisor y activa un receptor al llegar la primera. Explica propagación y recepción.
+
+Etiquetas: ondas, propagación, distancia · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `source` | string | `"EMISOR"` | Nombre del emisor. |
+| `receiver` | string | `"RECEPTOR"` | Nombre del receptor. |
+| `distance` | string | `""` | Nota breve sobre lo que explica la onda. |
+| `pulses` | number [2–5] | `4` | Cantidad de ondas, de dos a cinco. |
+
+```json
+{"use": "binary.resonance", "params": {"title": "CÓMO VIAJA UNA ONDA", "source": "EMISOR", "receiver": "RECEPTOR", "distance": "MAYOR DISTANCIA · MAYOR DEMORA", "pulses": 4}}
+```
+
+### `binary.shutter`
+
+Alterna dos imágenes en glifos por bandas escalonadas. Hace visible un cambio de estado en un mismo cuadro.
+
+Etiquetas: archivo, transición, reemplazo · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `before` | image · obligatorio | `null` | Imagen inicial. |
+| `after` | image · obligatorio | `null` | Imagen que aparece al cambiar las bandas. |
+| `beforeLabel` | string | `""` | Rótulo de la primera imagen. |
+| `afterLabel` | string | `""` | Rótulo de la segunda imagen. |
+| `stripes` | number [4–10] | `7` | Número de bandas alternadas. |
+
+```json
+{"use": "binary.shutter", "params": {"title": "BERLÍN · DOS MOMENTOS", "before": "assets/media/mauerbau.jpg", "after": "assets/media/mauerspecht.jpg", "beforeLabel": "LEVANTAR EL MURO", "afterLabel": "DESMONTAR EL MURO", "stripes": 7}}
+```
+
+### `binary.splitPath`
+
+Explora tres ramas de una decisión. Mantiene sus motivos a la vista y marca la opción elegida con un camino de 0 y 1.
+
+Etiquetas: decisión, alternativas, ramas · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `origin` | string | `"DECISIÓN"` | Punto de partida de las ramas. |
+| `options` | array · obligatorio | `null` | De dos a tres objetos {label, reason}, con el motivo para cada alternativa. |
+| `selected` | number [0–2] | `0` | Índice de la opción elegida. Empieza en 0. |
+
+```json
+{"use": "binary.splitPath", "params": {"title": "CÓMO ENTREGAR EL SUMINISTRO", "origin": "PUNTO DE PARTIDA", "options": [{"label": "RUTA NORTE", "reason": "PUENTE CERRADO"}, {"label": "RUTA CENTRO", "reason": "PASO DISPONIBLE"}, {"label": "RUTA SUR", "reason": "EXCEDE EL PLAZO"}], "selected": 1}}
+```
+
+### `binary.clock`
+
+Un contador en 0 y 1 vacía su anillo al marcar una fecha, un plazo o una cuenta regresiva.
+
+Etiquetas: tiempo, cuenta regresiva, hito · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string | `""` | Título breve de la explicación. |
+| `count` | number [2–10] | `5` | Número de inicio. Los pasos se reparten dentro de la duración del beat. |
+| `ending` | string | `"TIEMPO CUMPLIDO"` | Texto que aparece al llegar a cero. |
+
+```json
+{"use": "binary.clock", "params": {"title": "INICIO DE LA TRANSMISIÓN", "count": 5, "ending": "AL AIRE"}}
 ```
 
 ### `binary.counter`
 
-Número que se arma dígito a dígito como una tragamonedas (slot) o que cuenta hasta su valor (count), entre dos reglas de glifos: cifras enormes, años, cantidades.
+Contador con cierre opcional en glifos 0 y 1. Sirve para destacar una fecha, una cantidad o un resultado.
 
 Etiquetas: número, dato, escala, impacto · capa: main
 
@@ -791,6 +1399,7 @@ Etiquetas: número, dato, escala, impacto · capa: main
 | `value` | string · obligatorio | `null` | Valor final tal como se lee ('159.000.000…', '2048', '1940'). |
 | `mode` | enum (slot / count) | `"slot"` | slot = cada dígito gira y se fija de izquierda a derecha; count = cuenta numérica desde `from`. |
 | `from` | number | `0` | Valor inicial (solo mode=count). |
+| `treatment` | enum (classic / glyphs) | `"classic"` | Glifos sustituye el número final por dígitos 0 y 1. |
 | `dur` | number | `2.2` | Segundos hasta fijar el último dígito. |
 | `label` | string | `""` | Etiqueta blanca arriba. |
 | `note` | string | `""` | Línea mono debajo (aparece al terminar). |
@@ -798,7 +1407,7 @@ Etiquetas: número, dato, escala, impacto · capa: main
 | `morph` | number | `0.8` | Segundos de armado de las reglas. |
 
 ```json
-{"use": "binary.counter", "params": {"value": "159.000.000.000.000.000.000", "label": "COMBINACIONES", "note": "21 CIFRAS", "mode": "slot"}}
+{"use": "binary.counter", "params": {"value": "1866", "label": "EL CABLE VUELVE", "note": "CONEXIÓN DURADERA", "mode": "slot", "treatment": "glyphs"}}
 ```
 
 ### `binary.cipher`
@@ -840,7 +1449,7 @@ Etiquetas: máquina, engranaje, mecanismo, combinaciones · capa: main
 
 ### `binary.timeline`
 
-Línea de tiempo de glifos (vertical en 9:16, horizontal en 16:9) con hitos que aparecen al pasar el trazo; el hito `active` queda resaltado con caja y pulso.
+Cronología de dígitos con hitos. La variante clara ordena fechas y textos a un lado del eje en vertical.
 
 Etiquetas: tiempo, fechas, historia, cronología · capa: main
 
@@ -848,12 +1457,13 @@ Etiquetas: tiempo, fechas, historia, cronología · capa: main
 |---|---|---|---|
 | `items` | array · obligatorio | `null` | [{year, label}] de 2 a 7 hitos, en orden. |
 | `active` | number | `-1` | Índice resaltado (-1 = ninguno). |
+| `treatment` | enum (classic / clear) | `"classic"` | En vertical, alinea los hitos a la derecha de un eje reforzado. |
 | `drawSec` | number | `1.8` | Segundos que tarda en recorrerse la línea. |
 | `label` | string | `""` | Etiqueta arriba. |
 | `morph` | number | `0.8` | Segundos de armado. |
 
 ```json
-{"use": "binary.timeline", "params": {"items": [{"year": "1936", "label": "MÁQUINA UNIVERSAL"}, {"year": "1940", "label": "LA BOMBA"}, {"year": "1950", "label": "¿PUEDEN PENSAR?"}, {"year": "1954", "label": "MUERE"}], "active": 2}}
+{"use": "binary.timeline", "params": {"label": "EL CABLE TRANSATLÁNTICO", "items": [{"year": "1858", "label": "PRIMER ENLACE"}, {"year": "1865", "label": "CABLE PERDIDO"}, {"year": "1866", "label": "ENLACE DURADERO"}], "active": 2, "treatment": "clear"}}
 ```
 
 ### `binary.versus`
@@ -868,30 +1478,37 @@ Etiquetas: comparación, dilema, pregunta, elección · capa: main
 | `right` | object · obligatorio | `null` | {icon, label} — segunda opción. |
 | `mid` | string | `"?"` | Símbolo central (1-3 caracteres). |
 | `pick` | enum (none / left / right) | `"none"` | Resalta una opción (la otra se apaga) a los `pickAt` s. |
+| `treatment` | enum (classic / clear) | `"classic"` | Claro amplía los glifos, eleva el blanco y cambia la entrada. |
 | `pickAt` | number | `1.8` | Segundo (local) en que se resalta la elegida. |
 | `morph` | number | `1` | Segundos de armado. |
 
 ```json
-{"use": "binary.versus", "params": {"left": {"icon": "person", "label": "PERSONA"}, "right": {"icon": "chip", "label": "MÁQUINA"}, "mid": "?"}}
+{"use": "binary.versus", "params": {"left": {"icon": "envelope", "label": "CARTA"}, "right": {"icon": "radio", "label": "SEÑAL"}, "mid": "VS", "pick": "right", "pickAt": 2.2, "treatment": "clear"}}
 ```
 
 ### `binary.convoy`
 
-Mar de glifos visto desde arriba con un convoy de barcos que cruza y submarinos al acecho. mode: attack (un barco se hunde), reroute (el convoy cambia de rumbo a tiempo), hunt (los submarinos quedan marcados y desaparecen).
+Sigue un grupo de vehículos por una ruta de 0 y 1 con origen, destino y contactos opcionales. Sirve para explicar cruces, desvíos y encuentros.
 
-Etiquetas: guerra, mar, barcos, rutas, amenaza · capa: main
+Etiquetas: mar, transporte, rutas, formación · capa: main
 
 | parámetro | tipo | por defecto | qué hace |
 |---|---|---|---|
-| `mode` | enum (attack / reroute / hunt) | `"attack"` | Qué pasa en la escena. |
-| `ships` | number [1–9] | `5` | Barcos del convoy. |
-| `subs` | number [0–6] | `3` | Submarinos. |
-| `label` | string | `""` | Etiqueta arriba (lugar). |
-| `tag` | string | `""` | Rótulo del desenlace (aparece a los 2.4 s): 'HUNDIDO', 'RUTA NUEVA', 'CAZADOS'. |
-| `morph` | number | `1` | Segundos de armado. |
+| `mode` | enum (attack / reroute / hunt / passage) | `"attack"` | passage = cruce simple, reroute = desvío, attack = una unidad se pierde, hunt = los contactos se marcan y desaparecen. |
+| `ships` | number [1–9] | `5` | Unidades del convoy. |
+| `subs` | number [0–6] | `3` | Contactos u obstáculos que aparecen cerca de la ruta. Usa 0 para omitirlos. |
+| `label` | string | `""` | Título o lugar. |
+| `tag` | string | `""` | Rótulo final que aparece durante el último tercio del beat. |
+| `morph` | number | `1` | Segundos de entrada del mapa. |
+| `from` | string | `""` | Nombre del punto de partida. |
+| `to` | string | `""` | Nombre del destino. |
+| `convoyName` | string | `""` | Nombre de las unidades del convoy en la leyenda. |
+| `contactName` | string | `""` | Nombre de los contactos en la leyenda. |
+| `shipIcon` | icon | `"ship"` | Icono de las unidades. Admite nombres de Binary, text: y svg:. |
+| `contactIcon` | icon | `"submarine"` | Icono de los contactos. Admite nombres de Binary, text: y svg:. |
 
 ```json
-{"use": "binary.convoy", "params": {"mode": "reroute", "ships": 5, "subs": 3, "label": "ATLÁNTICO NORTE"}}
+{"use": "binary.convoy", "params": {"mode": "reroute", "ships": 4, "subs": 1, "label": "CONVOY DE SUMINISTROS", "from": "PUERTO", "to": "CANAL", "contactName": "PASO CERRADO", "contactIcon": "barrier", "convoyName": "CARGUEROS", "tag": "DESVÍO COMPLETADO"}}
 ```
 
 ### `binary.banknote`
@@ -6354,6 +6971,491 @@ Etiquetas: foto, video, archivo, duotono · capa: main
 
 ```json
 {"use": "titanes.foto", "params": {"src": "http://127.0.0.1:40961/_tools/explainer-kit/designs/titanes/samples/nasa-ames.jpg", "titulo": "NASA AMES", "credito": "NASA · 1963 · dominio público", "focus": [0.65, 0.48], "bg": "foco"}}
+```
+
+### `titanes.decisiveVote`
+
+Revela el recuento frente al umbral y señala el resultado. Para consejos, parlamentos y comités.
+
+Etiquetas: editorial, titanes, votación, poder · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular de la escena; de dos a siete palabras. |
+| `kicker` | string | `""` | Contexto breve sobre el titular. |
+| `source` | string | `""` | Referencia breve visible o identificación de ejemplo ficticio. |
+| `locale` | enum (es-419 / en-US / pt-BR) | `"es-419"` | Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma. |
+| `yes` | number · obligatorio [0–300] | `null` | Votos a favor, enteros. |
+| `no` | number · obligatorio [0–300] | `null` | Votos en contra, enteros. |
+| `abstain` | number [0–300] | `0` | Abstenciones, enteras. |
+| `threshold` | number · obligatorio [1–300] | `null` | Umbral de aprobación, entero. |
+
+```json
+{"use": "titanes.decisiveVote", "params": {"title": "Una mayoría mínima", "kicker": "VOTACIÓN DECISIVA", "yes": 9, "no": 6, "abstain": 2, "threshold": 9, "source": "EJEMPLO FICTICIO"}}
+```
+
+### `titanes.controlNetwork`
+
+Compara participación de capital y derechos de voto en la misma entidad.
+
+Etiquetas: editorial, titanes, propiedad, poder · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular de la escena; de dos a siete palabras. |
+| `kicker` | string | `""` | Contexto breve sobre el titular. |
+| `source` | string | `""` | Referencia breve visible o identificación de ejemplo ficticio. |
+| `locale` | enum (es-419 / en-US / pt-BR) | `"es-419"` | Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma. |
+| `entity` | string · obligatorio | `null` | Nombre de la entidad controlada. |
+| `owners` | array · obligatorio | `null` | Entre 1 y 4 objetos {label,equity,votes}. equity y votes son porcentajes de 0 a 100. |
+
+```json
+{"use": "titanes.controlNetwork", "params": {"title": "El voto pesa más", "kicker": "RED DE CONTROL", "entity": "GRUPO VÉRTICE", "owners": [{"label": "Fondo estratégico", "equity": 25, "votes": 55}, {"label": "Familia fundadora", "equity": 35, "votes": 30}, {"label": "Capital disperso", "equity": 40, "votes": 15}], "source": "EJEMPLO FICTICIO"}}
+```
+
+### `titanes.recoveryWaterfall`
+
+Distribuye el efectivo disponible por prioridad de cobro y muestra los reclamos sin cubrir.
+
+Etiquetas: editorial, titanes, reparto, deuda · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular de la escena; de dos a siete palabras. |
+| `kicker` | string | `""` | Contexto breve sobre el titular. |
+| `source` | string | `""` | Referencia breve visible o identificación de ejemplo ficticio. |
+| `locale` | enum (es-419 / en-US / pt-BR) | `"es-419"` | Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma. |
+| `funds` | number · obligatorio [0–None] | `null` | Monto total a repartir en la unidad indicada. |
+| `claims` | array · obligatorio | `null` | Entre 1 y 5 objetos {label,amount}, en estricto orden de prioridad. amount debe ser mayor que cero. |
+| `unit` | string | `""` | Unidad de las cantidades. Ejemplos: M USD, %, millones. |
+
+```json
+{"use": "titanes.recoveryWaterfall", "params": {"title": "El dinero se agota", "kicker": "CASCADA DE COBRO", "funds": 72, "unit": "M USD", "claims": [{"label": "Deuda garantizada", "amount": 48}, {"label": "Sueldos pendientes", "amount": 12}, {"label": "Proveedores", "amount": 26}, {"label": "Accionistas", "amount": 20}], "source": "EJEMPLO FICTICIO"}}
+```
+
+### `titanes.cashPressure`
+
+Acumula entradas y salidas en orden para señalar el pago que lleva la caja por debajo de cero.
+
+Etiquetas: editorial, titanes, liquidez, dinero · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular de la escena; de dos a siete palabras. |
+| `kicker` | string | `""` | Contexto breve sobre el titular. |
+| `source` | string | `""` | Referencia breve visible o identificación de ejemplo ficticio. |
+| `locale` | enum (es-419 / en-US / pt-BR) | `"es-419"` | Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma. |
+| `opening` | number · obligatorio | `null` | Saldo de apertura. |
+| `flows` | array · obligatorio | `null` | Entre 2 y 5 objetos {label,amount}. Cobros positivos y pagos negativos, en orden cronológico. |
+| `unit` | string | `""` | Unidad de las cantidades. Ejemplos: M USD, %, millones. |
+
+```json
+{"use": "titanes.cashPressure", "params": {"title": "La caja se rompe", "kicker": "LIQUIDEZ", "opening": 35, "unit": "M USD", "flows": [{"label": "Cobranza del mes", "amount": 14}, {"label": "Nómina", "amount": -20}, {"label": "Vencimiento de deuda", "amount": -42}], "source": "EJEMPLO FICTICIO"}}
+```
+
+### `titanes.pressRoom`
+
+Declaración institucional con atril, micrófonos y cámara en capas. Para el anuncio público de una decisión.
+
+Etiquetas: editorial, titanes, poder, escenario · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular de la escena; de dos a siete palabras. |
+| `kicker` | string | `""` | Contexto breve sobre el titular. |
+| `source` | string | `""` | Referencia breve visible o identificación de ejemplo ficticio. |
+| `locale` | enum (es-419 / en-US / pt-BR) | `"es-419"` | Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma. |
+| `speaker` | enum (governor / reporter / witness) · obligatorio | `null` | Figura simbólica que ocupa el atril. |
+| `speakerName` | string | `""` | Nombre del rol o identificación visible de un personaje simbólico. |
+| `role` | string | `""` | Contexto breve de la intervención. |
+
+```json
+{"use": "titanes.pressRoom", "params": {"title": "La decisión se anuncia", "kicker": "SALA DE PRENSA", "speaker": "governor", "speakerName": "Portavoz del consejo", "role": "Comunicado extraordinario", "source": "EJEMPLO FICTICIO"}}
+```
+
+### `titanes.decisionTimeline`
+
+Vincula fecha, acción y responsable en una secuencia corta de decisiones verificables.
+
+Etiquetas: editorial, titanes, fechas, decisiones · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular de la escena; de dos a siete palabras. |
+| `kicker` | string | `""` | Contexto breve sobre el titular. |
+| `source` | string | `""` | Referencia breve visible o identificación de ejemplo ficticio. |
+| `locale` | enum (es-419 / en-US / pt-BR) | `"es-419"` | Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma. |
+| `events` | array · obligatorio | `null` | Entre 2 y 4 objetos {date,label,actor}, en orden temporal. |
+
+```json
+{"use": "titanes.decisionTimeline", "params": {"title": "Cuatro días decisivos", "kicker": "CRONOLOGÍA", "events": [{"date": "02 MAY", "label": "Llega el aviso", "actor": "Auditoría interna"}, {"date": "03 MAY", "label": "Se suspende el pago", "actor": "Tesorería"}, {"date": "05 MAY", "label": "Votación reservada", "actor": "Directorio"}, {"date": "06 MAY", "label": "Sale el comunicado", "actor": "Portavocía"}], "source": "EJEMPLO FICTICIO"}}
+```
+
+### `titanes.statementOutcome`
+
+Mantiene una declaración atribuida y revela después el resultado que permite contrastarla.
+
+Etiquetas: editorial, titanes, cita, evidencia · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular de la escena; de dos a siete palabras. |
+| `kicker` | string | `""` | Contexto breve sobre el titular. |
+| `source` | string | `""` | Referencia breve visible o identificación de ejemplo ficticio. |
+| `locale` | enum (es-419 / en-US / pt-BR) | `"es-419"` | Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma. |
+| `statement` | string · obligatorio | `null` | Cita breve o declaración resumida. |
+| `attribution` | string · obligatorio | `null` | Autor y fecha de la declaración. |
+| `outcome` | string · obligatorio | `null` | Hecho verificable presentado después. |
+| `evidence` | string · obligatorio | `null` | Referencia breve del dato o documento posterior. |
+
+```json
+{"use": "titanes.statementOutcome", "params": {"title": "La promesa y el cierre", "kicker": "DECLARACIÓN FRENTE AL RESULTADO", "statement": "«La línea seguirá abierta».", "attribution": "Dirección · 3 de mayo", "outcome": "La producción se detuvo seis semanas después.", "evidence": "Acta de operaciones · 14 de junio", "source": "EJEMPLO FICTICIO"}}
+```
+
+### `titanes.influenceMap`
+
+Ubica activos y rutas verificadas con geometría y posiciones aportadas por el episodio.
+
+Etiquetas: editorial, titanes, mapa, infraestructura · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular de la escena; de dos a siete palabras. |
+| `kicker` | string | `""` | Contexto breve sobre el titular. |
+| `source` | string | `""` | Referencia breve visible o identificación de ejemplo ficticio. |
+| `locale` | enum (es-419 / en-US / pt-BR) | `"es-419"` | Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma. |
+| `regions` | array · obligatorio | `null` | De 1 a 8 objetos con outline: lista de 3 a 48 puntos [x,y] normalizados. Geometría aportada, sin geocodificación automática. |
+| `locations` | array · obligatorio | `null` | De 1 a 8 objetos {label,x,y} con coordenadas de 0 a 1. |
+| `routes` | array · obligatorio | `null` | De 0 a 10 objetos {from,to} con índices dentro de locations, desde cero. |
+| `note` | string | `""` | Leyenda, alcance cartográfico o aclaración de un esquema. |
+
+```json
+{"use": "titanes.influenceMap", "params": {"title": "Cuatro puntos de control", "kicker": "MAPA DE INFLUENCIA", "regions": [{"outline": [[0.03, 0.2], [0.19, 0.08], [0.36, 0.18], [0.51, 0.35], [0.49, 0.57], [0.38, 0.74], [0.21, 0.81], [0.08, 0.61]]}, {"outline": [[0.54, 0.13], [0.66, 0.07], [0.92, 0.18], [0.99, 0.36], [0.91, 0.56], [0.83, 0.65], [0.62, 0.57], [0.57, 0.36]]}, {"outline": [[0.53, 0.68], [0.68, 0.61], [0.88, 0.71], [0.94, 0.85], [0.74, 0.93], [0.58, 0.87]]}], "locations": [{"label": "Puerto", "x": 0.18, "y": 0.36}, {"label": "Planta", "x": 0.42, "y": 0.56}, {"label": "Terminal", "x": 0.76, "y": 0.34}, {"label": "Centro de distribución", "x": 0.73, "y": 0.77}], "routes": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}], "note": "Esquema de una red logística ficticia", "source": "EJEMPLO FICTICIO"}}
+```
+
+### `titanes.evidenceDesk`
+
+Incorpora documentos en secuencia y resalta la pieza que conecta la investigación.
+
+Etiquetas: editorial, titanes, investigación, archivo · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular de la escena; de dos a siete palabras. |
+| `kicker` | string | `""` | Contexto breve sobre el titular. |
+| `source` | string | `""` | Referencia breve visible o identificación de ejemplo ficticio. |
+| `locale` | enum (es-419 / en-US / pt-BR) | `"es-419"` | Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma. |
+| `items` | array · obligatorio | `null` | De 2 a 4 objetos {kind,label,detail}. kind admite photo, minutes o record. |
+| `focus` | number [0–3] | `null` | Índice desde cero del documento que recibe el foco. Por defecto, el último. |
+| `photo` | image | `null` | ID opcional de una foto entregada con el episodio; se usa en los espacios photo. |
+
+```json
+{"use": "titanes.evidenceDesk", "params": {"title": "El acta cambia el caso", "kicker": "MESA DE PRUEBAS", "focus": 1, "photo": "/api/v1/explainer/files/_tools/explainer-kit/designs/titanes/samples/editorial/sample-entry.webp", "items": [{"kind": "photo", "label": "Acceso al complejo", "detail": "Imagen ilustrativa de la entrada."}, {"kind": "minutes", "label": "Acta del directorio", "detail": "La instrucción de cierre figura antes del anuncio."}, {"kind": "record", "label": "Registro de pagos", "detail": "La fecha permite cotejar ambos documentos."}], "source": "EJEMPLO FICTICIO"}}
+```
+
+### `titanes.impactDistribution`
+
+Revela el efecto de una misma decisión sobre cada grupo con su métrica y consecuencia.
+
+Etiquetas: editorial, titanes, impacto, consecuencias · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular de la escena; de dos a siete palabras. |
+| `kicker` | string | `""` | Contexto breve sobre el titular. |
+| `source` | string | `""` | Referencia breve visible o identificación de ejemplo ficticio. |
+| `locale` | enum (es-419 / en-US / pt-BR) | `"es-419"` | Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma. |
+| `groups` | array · obligatorio | `null` | De 2 a 4 objetos {label,value,detail}. value contiene una métrica breve con su unidad. |
+
+```json
+{"use": "titanes.impactDistribution", "params": {"title": "Quién absorbió el costo", "kicker": "REPARTO DEL COSTO", "groups": [{"label": "Trabajadores", "value": "120 empleos", "detail": "Puestos que desaparecen con el cierre."}, {"label": "Proveedores", "value": "26 M USD", "detail": "Reclamos comerciales pendientes."}, {"label": "Clientes", "value": "6 semanas", "detail": "Tiempo de espera por el traslado."}, {"label": "Contribuyentes", "value": "18 M USD", "detail": "Fondos públicos comprometidos."}], "source": "EJEMPLO FICTICIO"}}
+```
+
+### `titanes.gatekeeper`
+
+Muestra quién controla el acceso y qué condición impone antes de abrirlo o negarlo.
+
+Etiquetas: editorial, dramatic scenes, acceso, monopolio · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular visible. Recomendado entre dos y siete palabras. |
+| `kicker` | string | `null` | Rótulo breve que acompaña al titular. |
+| `outcome` | string | `null` | Frase que aparece al resolver el momento. Recomendado hasta seis palabras. |
+| `source` | string | `null` | Identificación de una recreación o referencia breve del material. |
+| `background` | color | `"#123D82"` | Color base de la escena en hexadecimal #RRGGBB. |
+| `light` | color | `"#333B41"` | Color de la iluminación ambiental en hexadecimal #RRGGBB. |
+| `ink` | color | `"#F8F3EA"` | Color del titular en hexadecimal #RRGGBB. |
+| `muted` | color | `"#D9E7FF"` | Color de los rótulos secundarios en hexadecimal #RRGGBB. |
+| `accent` | color | `"#D9E7FF"` | Color del elemento que se revela, en hexadecimal #RRGGBB. |
+| `set` | string | `""` | ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio. |
+| `revealAt` | number [0.15–0.82] | `0.4` | Fracción de la duración del plano en que empieza a revelarse la acción. |
+| `drift` | number [0–0.1] | `0.035` | Intensidad del acercamiento de cámara. Cero mantiene la cámara fija. |
+| `cast` | object | `null` | Sustituye figuras por ID y pose aprobados. Roles: authority, applicant. Formato {rol:{asset,pose?}}. |
+| `condition` | string · obligatorio | `null` | Condición de acceso, hasta seis palabras. |
+| `access` | enum (open / denied / pending) · obligatorio | `null` | Estado resultante. |
+
+```json
+{"use": "titanes.gatekeeper", "params": {"title": "La llave del mercado", "kicker": "CONTROL DE ACCESO", "condition": "Aceptar sus condiciones", "access": "denied", "outcome": "El paso sigue cerrado", "source": "RECREACIÓN · EJEMPLO FICTICIO", "accent": "#D9E7FF", "background": "#123D82"}}
+```
+
+### `titanes.bargainingTable`
+
+Enfrenta a dos partes y desliza sus condiciones hacia el centro de la negociación.
+
+Etiquetas: editorial, dramatic scenes, acuerdo, negociación · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular visible. Recomendado entre dos y siete palabras. |
+| `kicker` | string | `null` | Rótulo breve que acompaña al titular. |
+| `outcome` | string | `null` | Frase que aparece al resolver el momento. Recomendado hasta seis palabras. |
+| `source` | string | `null` | Identificación de una recreación o referencia breve del material. |
+| `background` | color | `"#741B2C"` | Color base de la escena en hexadecimal #RRGGBB. |
+| `light` | color | `"#333B41"` | Color de la iluminación ambiental en hexadecimal #RRGGBB. |
+| `ink` | color | `"#F8F3EA"` | Color del titular en hexadecimal #RRGGBB. |
+| `muted` | color | `"#FFE3DA"` | Color de los rótulos secundarios en hexadecimal #RRGGBB. |
+| `accent` | color | `"#FFE3DA"` | Color del elemento que se revela, en hexadecimal #RRGGBB. |
+| `set` | string | `""` | ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio. |
+| `revealAt` | number [0.15–0.82] | `0.4` | Fracción de la duración del plano en que empieza a revelarse la acción. |
+| `drift` | number [0–0.1] | `0.035` | Intensidad del acercamiento de cámara. Cero mantiene la cámara fija. |
+| `cast` | object | `null` | Sustituye figuras por ID y pose aprobados. Roles: first, second. Formato {rol:{asset,pose?}}. |
+| `firstTerm` | string · obligatorio | `null` | Primera condición pactada o puesta sobre la mesa. |
+| `secondTerm` | string · obligatorio | `null` | Segunda condición pactada o puesta sobre la mesa. |
+
+```json
+{"use": "titanes.bargainingTable", "params": {"title": "El trato entre rivales", "kicker": "NEGOCIACIÓN", "firstTerm": "Acceso al software", "secondTerm": "Inversión de respaldo", "outcome": "Los dos ceden", "source": "RECREACIÓN · EJEMPLO FICTICIO", "accent": "#FFE3DA", "background": "#741B2C"}}
+```
+
+### `titanes.dependencyChain`
+
+Revela la pieza externa de la que depende un producto o servicio y el efecto de perderla.
+
+Etiquetas: editorial, dramatic scenes, infraestructura, dependencia · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular visible. Recomendado entre dos y siete palabras. |
+| `kicker` | string | `null` | Rótulo breve que acompaña al titular. |
+| `outcome` | string | `null` | Frase que aparece al resolver el momento. Recomendado hasta seis palabras. |
+| `source` | string | `null` | Identificación de una recreación o referencia breve del material. |
+| `background` | color | `"#101316"` | Color base de la escena en hexadecimal #RRGGBB. |
+| `light` | color | `"#333B41"` | Color de la iluminación ambiental en hexadecimal #RRGGBB. |
+| `ink` | color | `"#F1ECE2"` | Color del titular en hexadecimal #RRGGBB. |
+| `muted` | color | `"#ADB4B6"` | Color de los rótulos secundarios en hexadecimal #RRGGBB. |
+| `accent` | color | `"#A4BBC1"` | Color del elemento que se revela, en hexadecimal #RRGGBB. |
+| `set` | string | `"titanes-place-data-center"` | ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio. |
+| `revealAt` | number [0.15–0.82] | `0.4` | Fracción de la duración del plano en que empieza a revelarse la acción. |
+| `drift` | number [0–0.1] | `0.035` | Intensidad del acercamiento de cámara. Cero mantiene la cámara fija. |
+| `cast` | object | `null` | Sustituye figuras por ID y pose aprobados. Roles: operator. Formato {rol:{asset,pose?}}. |
+| `product` | string · obligatorio | `null` | Producto o servicio que figura en el primer extremo. |
+| `dependency` | string · obligatorio | `null` | Pieza externa de la que depende. |
+| `status` | enum (linked / interrupted / atRisk) · obligatorio | `null` | Estado de la dependencia. |
+
+```json
+{"use": "titanes.dependencyChain", "params": {"title": "La pieza indispensable", "kicker": "DEPENDENCIA", "product": "Servicio global", "dependency": "Proveedor de nube", "status": "interrupted", "outcome": "Sin esa pieza se detiene", "source": "RECREACIÓN · EJEMPLO FICTICIO", "accent": "#A4BBC1"}}
+```
+
+### `titanes.attentionShift`
+
+Enfrenta dos plataformas con el mismo indicador y periodo; revela los valores después del gesto cotidiano.
+
+Etiquetas: editorial, dramatic scenes, plataformas, audiencia, datos · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular visible. Recomendado entre dos y siete palabras. |
+| `kicker` | string | `null` | Rótulo breve que acompaña al titular. |
+| `outcome` | string | `null` | Frase que aparece al resolver el momento. Recomendado hasta seis palabras. |
+| `source` | string | `null` | Identificación de una recreación o referencia breve del material. |
+| `background` | color | `"#101316"` | Color base de la escena en hexadecimal #RRGGBB. |
+| `light` | color | `"#333B41"` | Color de la iluminación ambiental en hexadecimal #RRGGBB. |
+| `ink` | color | `"#F1ECE2"` | Color del titular en hexadecimal #RRGGBB. |
+| `muted` | color | `"#ADB4B6"` | Color de los rótulos secundarios en hexadecimal #RRGGBB. |
+| `accent` | color | `"#ABC2BF"` | Color del elemento que se revela, en hexadecimal #RRGGBB. |
+| `set` | string | `"titanes-place-trading-floor"` | ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio. |
+| `revealAt` | number [0.15–0.82] | `0.4` | Fracción de la duración del plano en que empieza a revelarse la acción. |
+| `drift` | number [0–0.1] | `0.035` | Intensidad del acercamiento de cámara. Cero mantiene la cámara fija. |
+| `cast` | object | `null` | Sustituye figuras por ID y pose aprobados. Roles: viewer. Formato {rol:{asset,pose?}}. |
+| `firstName` | string · obligatorio | `null` | Nombre de la primera plataforma. |
+| `secondName` | string · obligatorio | `null` | Nombre de la segunda plataforma. |
+| `firstValue` | number · obligatorio [0–1000000000] | `null` | Primer valor de la métrica. |
+| `secondValue` | number · obligatorio [0–1000000000] | `null` | Segundo valor de la misma métrica. |
+| `metric` | string · obligatorio | `null` | Unidad y periodo comparables en una sola línea. |
+| `locale` | enum (es-419 / en-US / pt-BR) | `"es-419"` | Formato de los valores. Escribe los rótulos en el idioma del episodio. |
+
+```json
+{"use": "titanes.attentionShift", "params": {"title": "La pelea por minutos", "kicker": "ATENCIÓN", "firstName": "Red A", "secondName": "Red B", "firstValue": 42, "secondValue": 27, "metric": "Minutos diarios · mismo mes", "source": "RECREACIÓN · EJEMPLO FICTICIO", "accent": "#ABC2BF"}}
+```
+
+### `titanes.beforeTheApplause`
+
+Sostiene la pausa de un discurso y revela la reacción observada. Admite un clip de archivo mudo.
+
+Etiquetas: editorial, dramatic scenes, oratoria, multitud, archivo · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular visible. Recomendado entre dos y siete palabras. |
+| `kicker` | string | `null` | Rótulo breve que acompaña al titular. |
+| `outcome` | string | `null` | Frase que aparece al resolver el momento. Recomendado hasta seis palabras. |
+| `source` | string | `null` | Identificación de una recreación o referencia breve del material. |
+| `background` | color | `"#101316"` | Color base de la escena en hexadecimal #RRGGBB. |
+| `light` | color | `"#333B41"` | Color de la iluminación ambiental en hexadecimal #RRGGBB. |
+| `ink` | color | `"#F1ECE2"` | Color del titular en hexadecimal #RRGGBB. |
+| `muted` | color | `"#ADB4B6"` | Color de los rótulos secundarios en hexadecimal #RRGGBB. |
+| `accent` | color | `"#CAB798"` | Color del elemento que se revela, en hexadecimal #RRGGBB. |
+| `set` | string | `"titanes-place-legislative-chamber"` | ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio. |
+| `revealAt` | number [0.15–0.82] | `0.4` | Fracción de la duración del plano en que empieza a revelarse la acción. |
+| `drift` | number [0–0.1] | `0.035` | Intensidad del acercamiento de cámara. Cero mantiene la cámara fija. |
+| `cast` | object | `null` | Sustituye figuras por ID y pose aprobados. Roles: speaker. Formato {rol:{asset,pose?}}. |
+| `line` | string · obligatorio | `null` | Frase breve del orador o descripción de la pausa. Atribuye las citas textuales. |
+| `reaction` | enum (applause / objection / silence) · obligatorio | `null` | Reacción que se muestra. |
+| `archiveClip` | video | `null` | ID opcional del clip mudo entregado con el episodio. Su reacción debe respaldar el relato. |
+| `start` | number [0–3600] | `0` | Segundo inicial dentro del clip de archivo. |
+
+```json
+{"use": "titanes.beforeTheApplause", "params": {"title": "La sala contiene el aire", "kicker": "DISCURSO", "line": "Una pausa antes de la respuesta", "reaction": "applause", "outcome": "La sala responde", "source": "RECREACIÓN · EJEMPLO FICTICIO", "accent": "#CAB798"}}
+```
+
+### `titanes.theDissentingSeat`
+
+Enfoca a quien formula una objeción y sostiene el plano para revelar qué hizo la autoridad.
+
+Etiquetas: editorial, dramatic scenes, objeción, poder · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular visible. Recomendado entre dos y siete palabras. |
+| `kicker` | string | `null` | Rótulo breve que acompaña al titular. |
+| `outcome` | string | `null` | Frase que aparece al resolver el momento. Recomendado hasta seis palabras. |
+| `source` | string | `null` | Identificación de una recreación o referencia breve del material. |
+| `background` | color | `"#101316"` | Color base de la escena en hexadecimal #RRGGBB. |
+| `light` | color | `"#333B41"` | Color de la iluminación ambiental en hexadecimal #RRGGBB. |
+| `ink` | color | `"#F1ECE2"` | Color del titular en hexadecimal #RRGGBB. |
+| `muted` | color | `"#ADB4B6"` | Color de los rótulos secundarios en hexadecimal #RRGGBB. |
+| `accent` | color | `"#B8BFAE"` | Color del elemento que se revela, en hexadecimal #RRGGBB. |
+| `set` | string | `"titanes-place-legislative-chamber"` | ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio. |
+| `revealAt` | number [0.15–0.82] | `0.4` | Fracción de la duración del plano en que empieza a revelarse la acción. |
+| `drift` | number [0–0.1] | `0.035` | Intensidad del acercamiento de cámara. Cero mantiene la cámara fija. |
+| `cast` | object | `null` | Sustituye figuras por ID y pose aprobados. Roles: dissenter, chair. Formato {rol:{asset,pose?}}. |
+| `objection` | string · obligatorio | `null` | Objeción concreta, resumida en una línea. |
+| `response` | enum (heard / dismissed / deferred) · obligatorio | `null` | Lo que hizo quien presidía. |
+
+```json
+{"use": "titanes.theDissentingSeat", "params": {"title": "Alguien decide hablar", "kicker": "OBJECIÓN", "objection": "El cálculo no cierra", "response": "dismissed", "outcome": "La junta sigue adelante", "source": "RECREACIÓN · EJEMPLO FICTICIO", "accent": "#B8BFAE"}}
+```
+
+### `titanes.afterHours`
+
+Apaga la oficina por sectores mientras una persona sigue bajo la luz de su escritorio.
+
+Etiquetas: editorial, dramatic scenes, trabajo, presión · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular visible. Recomendado entre dos y siete palabras. |
+| `kicker` | string | `null` | Rótulo breve que acompaña al titular. |
+| `outcome` | string | `null` | Frase que aparece al resolver el momento. Recomendado hasta seis palabras. |
+| `source` | string | `null` | Identificación de una recreación o referencia breve del material. |
+| `background` | color | `"#101316"` | Color base de la escena en hexadecimal #RRGGBB. |
+| `light` | color | `"#333B41"` | Color de la iluminación ambiental en hexadecimal #RRGGBB. |
+| `ink` | color | `"#F1ECE2"` | Color del titular en hexadecimal #RRGGBB. |
+| `muted` | color | `"#ADB4B6"` | Color de los rótulos secundarios en hexadecimal #RRGGBB. |
+| `accent` | color | `"#BD9973"` | Color del elemento que se revela, en hexadecimal #RRGGBB. |
+| `set` | string | `""` | ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio. |
+| `revealAt` | number [0.15–0.82] | `0.4` | Fracción de la duración del plano en que empieza a revelarse la acción. |
+| `drift` | number [0–0.1] | `0.035` | Intensidad del acercamiento de cámara. Cero mantiene la cámara fija. |
+| `cast` | object | `null` | Sustituye figuras por ID y pose aprobados. Roles: worker. Formato {rol:{asset,pose?}}. |
+| `clock` | string · obligatorio | `null` | Hora mostrada como texto, con el formato del episodio. |
+| `pressure` | string · obligatorio | `null` | Motivo concreto por el que la persona sigue trabajando. |
+
+```json
+{"use": "titanes.afterHours", "params": {"title": "La última luz encendida", "kicker": "JORNADA EXTENDIDA", "clock": "23:48", "pressure": "El informe vence esta noche", "source": "RECREACIÓN · EJEMPLO FICTICIO", "accent": "#BD9973"}}
+```
+
+### `titanes.warningOnTheTable`
+
+Acerca la cámara a un informe e ilumina la advertencia entregada antes de la decisión.
+
+Etiquetas: editorial, dramatic scenes, advertencia, documentos · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular visible. Recomendado entre dos y siete palabras. |
+| `kicker` | string | `null` | Rótulo breve que acompaña al titular. |
+| `outcome` | string | `null` | Frase que aparece al resolver el momento. Recomendado hasta seis palabras. |
+| `source` | string | `null` | Identificación de una recreación o referencia breve del material. |
+| `background` | color | `"#101316"` | Color base de la escena en hexadecimal #RRGGBB. |
+| `light` | color | `"#333B41"` | Color de la iluminación ambiental en hexadecimal #RRGGBB. |
+| `ink` | color | `"#F1ECE2"` | Color del titular en hexadecimal #RRGGBB. |
+| `muted` | color | `"#ADB4B6"` | Color de los rótulos secundarios en hexadecimal #RRGGBB. |
+| `accent` | color | `"#D0AE7D"` | Color del elemento que se revela, en hexadecimal #RRGGBB. |
+| `set` | string | `"titanes-place-public-archive"` | ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio. |
+| `revealAt` | number [0.15–0.82] | `0.4` | Fracción de la duración del plano en que empieza a revelarse la acción. |
+| `drift` | number [0–0.1] | `0.035` | Intensidad del acercamiento de cámara. Cero mantiene la cámara fija. |
+| `cast` | object | `null` | Sustituye figuras por ID y pose aprobados. Roles: analyst, decisionMaker. Formato {rol:{asset,pose?}}. |
+| `document` | string · obligatorio | `null` | Nombre breve del informe o su fecha. |
+| `warning` | string · obligatorio | `null` | Advertencia específica, respaldada y resumida. |
+
+```json
+{"use": "titanes.warningOnTheTable", "params": {"title": "La advertencia llegó", "kicker": "AUDITORÍA", "document": "Informe de tesorería", "warning": "La caja durará once días", "outcome": "El directorio aprobó el gasto", "source": "RECREACIÓN · EJEMPLO FICTICIO", "accent": "#D0AE7D"}}
+```
+
+### `titanes.pointOfNoReturn`
+
+Retiene el instante anterior a la firma, el envío o el anuncio, y deja que ese gesto defina el plano.
+
+Etiquetas: editorial, dramatic scenes, decisión, giro · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular visible. Recomendado entre dos y siete palabras. |
+| `kicker` | string | `null` | Rótulo breve que acompaña al titular. |
+| `outcome` | string | `null` | Frase que aparece al resolver el momento. Recomendado hasta seis palabras. |
+| `source` | string | `null` | Identificación de una recreación o referencia breve del material. |
+| `background` | color | `"#101316"` | Color base de la escena en hexadecimal #RRGGBB. |
+| `light` | color | `"#333B41"` | Color de la iluminación ambiental en hexadecimal #RRGGBB. |
+| `ink` | color | `"#F1ECE2"` | Color del titular en hexadecimal #RRGGBB. |
+| `muted` | color | `"#ADB4B6"` | Color de los rótulos secundarios en hexadecimal #RRGGBB. |
+| `accent` | color | `"#C79D83"` | Color del elemento que se revela, en hexadecimal #RRGGBB. |
+| `set` | string | `"titanes-place-summit-hall"` | ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio. |
+| `revealAt` | number [0.15–0.82] | `0.4` | Fracción de la duración del plano en que empieza a revelarse la acción. |
+| `drift` | number [0–0.1] | `0.035` | Intensidad del acercamiento de cámara. Cero mantiene la cámara fija. |
+| `cast` | object | `null` | Sustituye figuras por ID y pose aprobados. Roles: signer. Formato {rol:{asset,pose?}}. |
+| `action` | enum (sign / send / announce) · obligatorio | `null` | Tipo de gesto final. |
+| `commitment` | string · obligatorio | `null` | Acción o documento que queda confirmado. |
+
+```json
+{"use": "titanes.pointOfNoReturn", "params": {"title": "La firma lo cambia todo", "kicker": "DECISIÓN FINAL", "action": "sign", "commitment": "Orden de cierre", "outcome": "La decisión entra en vigor", "source": "RECREACIÓN · EJEMPLO FICTICIO", "accent": "#C79D83"}}
+```
+
+### `titanes.whoPaysThePrice`
+
+Sigue a una persona para mostrar la consecuencia concreta de una decisión institucional.
+
+Etiquetas: editorial, dramatic scenes, consecuencias, personaje · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `null` | Titular visible. Recomendado entre dos y siete palabras. |
+| `kicker` | string | `null` | Rótulo breve que acompaña al titular. |
+| `outcome` | string | `null` | Frase que aparece al resolver el momento. Recomendado hasta seis palabras. |
+| `source` | string | `null` | Identificación de una recreación o referencia breve del material. |
+| `background` | color | `"#101316"` | Color base de la escena en hexadecimal #RRGGBB. |
+| `light` | color | `"#333B41"` | Color de la iluminación ambiental en hexadecimal #RRGGBB. |
+| `ink` | color | `"#F1ECE2"` | Color del titular en hexadecimal #RRGGBB. |
+| `muted` | color | `"#ADB4B6"` | Color de los rótulos secundarios en hexadecimal #RRGGBB. |
+| `accent` | color | `"#C7AA85"` | Color del elemento que se revela, en hexadecimal #RRGGBB. |
+| `set` | string | `"titanes-place-customs-port"` | ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio. |
+| `revealAt` | number [0.15–0.82] | `0.4` | Fracción de la duración del plano en que empieza a revelarse la acción. |
+| `drift` | number [0–0.1] | `0.035` | Intensidad del acercamiento de cámara. Cero mantiene la cámara fija. |
+| `cast` | object | `null` | Sustituye figuras por ID y pose aprobados. Roles: affected. Formato {rol:{asset,pose?}}. |
+| `role` | string · obligatorio | `null` | Quién vive la consecuencia, como rol o identificación corta. |
+| `impact` | string · obligatorio | `null` | Consecuencia individual observable. |
+
+```json
+{"use": "titanes.whoPaysThePrice", "params": {"title": "El último turno", "kicker": "EFECTO HUMANO", "role": "Trabajador de planta", "impact": "Entrega su credencial", "outcome": "La planta cierra", "source": "RECREACIÓN · EJEMPLO FICTICIO", "accent": "#C7AA85"}}
 ```
 
 ## Iconos de la familia binary (`icon`)

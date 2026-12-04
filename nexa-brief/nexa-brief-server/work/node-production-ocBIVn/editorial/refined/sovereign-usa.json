@@ -1,0 +1,138 @@
+{
+  "schema_version": 2,
+  "category": "node_visual",
+  "preserve_opening": true,
+  "thumbnail": {
+    "text_only": {
+      "lines": [
+        "UNA NACIÓN",
+        "VISTA ENTRE",
+        "TINTA Y LUZ"
+      ],
+      "highlight": "UNA NACIÓN",
+      "pair_title": "A"
+    },
+    "with_image": {
+      "text": "CARTEL Y BANDERA",
+      "image": "leader-1933.webp",
+      "composition": "Retrato de Roosevelt de 1933, Elias Goldensky; Commons según inventario, revisar derechos y contexto histórico.",
+      "pair_title": "B",
+      "image_side": "right",
+      "image_review": [
+        {
+          "image": "leader-1933.webp",
+          "verdict": "alternativa",
+          "reason": "Archivo existente en assets/media; selección y derechos pendientes de revisión humana."
+        }
+      ]
+    },
+    "tabloid": {
+      "text": "IMÁGENES EN MARCHA",
+      "image": "leader-1933.webp",
+      "pair_title": "C",
+      "palette": "brand",
+      "mode": "impact",
+      "image_side": "right",
+      "image_review": [
+        {
+          "image": "leader-1933.webp",
+          "verdict": "alternativa",
+          "reason": "Archivo existente en assets/media; selección y derechos pendientes de revisión humana."
+        }
+      ]
+    },
+    "chosen": "text_only",
+    "kicker": "SOVEREIGN"
+  },
+  "titles": {
+    "youtube": [
+      {
+        "option": "A",
+        "text": "EE. UU.: Tierra de los libres | Sovereign",
+        "strategy": 1,
+        "emotion": "curiosidad"
+      },
+      {
+        "option": "B",
+        "text": "Una recreación estadounidense en movimiento",
+        "strategy": 2,
+        "emotion": "interés visual"
+      },
+      {
+        "option": "C",
+        "text": "Cuando la historia toma forma",
+        "strategy": 3,
+        "emotion": "reflexión"
+      }
+    ],
+    "facebook": {
+      "title": "EE. UU.: Tierra de los libres | Sovereign",
+      "first_line": "Una secuencia gráfica sobre Estados Unidos en la Segunda Guerra Mundial."
+    },
+    "tiktok": {
+      "caption": "Una secuencia gráfica sobre Estados Unidos en la Segunda Guerra Mundial."
+    },
+    "chosen": "A"
+  },
+  "description": {
+    "hook": "Una secuencia gráfica sobre Estados Unidos en la Segunda Guerra Mundial.",
+    "context": "Carteles, fábrica, mar, desembarco y un cierre ante la Estatua de la Libertad componen esta interpretación visual. Las láminas son una reconstrucción artística, no imágenes documentales de los hechos.",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "Medallas y bandera"
+      },
+      {
+        "at": "0:21",
+        "title": "Carteles y figuras"
+      },
+      {
+        "at": "0:48",
+        "title": "Fábrica y desembarco"
+      }
+    ],
+    "reflection": "Una propuesta de narrativa visual creada con Sovereign.",
+    "question": "¿Qué imagen de esta interpretación te llamó más la atención?",
+    "gratitude": null,
+    "gratitude_topic": "narrativa visual"
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:FDR_in_1933.jpg"
+  ],
+  "credits": [
+    "Música: The Star-Spangled Banner, interpretación de la United States Navy Band, https://commons.wikimedia.org/wiki/File:%22The_Star-Spangled_Banner%22_performed_by_the_United_States_Navy_Band.mp3 (licencia según inventario; pendiente de comprobación independiente).",
+    "Retrato de Franklin D. Roosevelt: Elias Goldensky, https://commons.wikimedia.org/wiki/File:FDR_in_1933.jpg (licencia según inventario; pendiente de comprobación independiente).",
+    "Láminas generadas con IA; fuente Oswald, SIL OFL 1.1, según el inventario del proyecto."
+  ],
+  "tags": {
+    "youtube": [
+      "NodeVisual",
+      "Sovereign",
+      "Estados Unidos",
+      "Segunda Guerra Mundial",
+      "animación",
+      "narrativa visual",
+      "historia visual",
+      "carteles históricos",
+      "arte digital",
+      "diseño audiovisual",
+      "montaje gráfico"
+    ],
+    "youtube_hashtags": [
+      "#NodeVisual",
+      "#Animacion",
+      "#NarrativaVisual"
+    ],
+    "tiktok": [
+      "#NodeVisual",
+      "#Animacion",
+      "#DiseñoGrafico"
+    ],
+    "facebook": [
+      "#NodeVisual",
+      "#Animacion"
+    ]
+  },
+  "pinned_comment": "Dato extra: El plano final reúne la Estatua de la Libertad y un rótulo. ¿Qué escena te llamó más la atención? ¿Qué tema te gustaría ver después?",
+  "strategies_used": {}
+}

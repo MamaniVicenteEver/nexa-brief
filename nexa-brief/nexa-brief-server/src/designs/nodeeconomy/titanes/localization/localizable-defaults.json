@@ -1,0 +1,79 @@
+{
+  "schema": "nexa.localizable-defaults/1",
+  "design_id": "titanes",
+  "components": {
+    "titanes.introv1": {
+      "text": "EL PRECIO\nDEL PODER",
+      "kicker": "IBM"
+    },
+    "titanes.introv2": {
+      "text": "EL PRECIO\nDEL PODER",
+      "kicker": "IBM",
+      "pregunta": "¿QUIÉN\nMANDA?"
+    },
+    "titanes.outro": {
+      "thanks": "GRACIAS POR VER",
+      "cta": "SUSCRÍBETE",
+      "support": "Comparte estas historias.",
+      "like": "LIKE"
+    },
+    "titanes.capitulo": {
+      "titulo": "EL TRONO",
+      "kicker": "IBM"
+    },
+    "titanes.cifra": {
+      "contexto": "INVERSIÓN"
+    },
+    "titanes.bolsa": {
+      "titulo": "COTIZACIÓN",
+      "pulso": "PULSO",
+      "plano": "SIN PULSO"
+    },
+    "titanes.escala": {
+      "entidades": [
+        {
+          "nombre": "A",
+          "valor": 100
+        },
+        {
+          "nombre": "B",
+          "valor": 10
+        }
+      ]
+    },
+    "titanes.plantilla": {
+      "titulo": "PERSONAS",
+      "equivalencia": "personas / figura"
+    },
+    "titanes.duelo": {
+      "lados": [
+        {
+          "nombre": "OS/2"
+        },
+        {
+          "nombre": "WINDOWS"
+        }
+      ],
+      "veredicto": "GANA"
+    },
+    "titanes.cronologia": {
+      "eras": [
+        {
+          "ano": "1964",
+          "titulo": "SYSTEM/360"
+        },
+        {
+          "ano": "1981",
+          "titulo": "EL PC"
+        }
+      ]
+    },
+    "titanes.titular": {
+      "text": "EL IMPERIO\nDE IBM",
+      "sello": "ARCHIVO"
+    },
+    "titanes.foto": {
+      "sinMedio": "MEDIO NO DISPONIBLE"
+    }
+  }
+}

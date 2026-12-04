@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silhouette Sequence · vista previa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600&display=swap">
+<style>
+  :root { --bg: #0d0d0d; --panel: #161616; --line: #2a2a2a; --text: #e6e5dc; --muted: #8b8a83; --accent: #bd0000; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
+  header { display: flex; align-items: baseline; gap: 14px; padding: 18px 24px 10px; }
+  header h1 { margin: 0; font: 600 26px 'Barlow Condensed', sans-serif; letter-spacing: .5px; text-transform: uppercase; }
+  header span { color: var(--muted); font-size: 13px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 0 24px 14px; }
+  label { color: var(--muted); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  select, button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; font: inherit; font-size: 14px; }
+  button { cursor: pointer; }
+  button:hover, select:hover { border-color: #555; }
+  button.primary { background: var(--text); color: #0d0d0d; border-color: var(--text); font-weight: 600; min-width: 112px; }
+  a { color: var(--text); font-size: 13px; }
+  .stage { margin: 0 24px; background: #000; border: 1px solid var(--line); position: relative; }
+  .stage.wide { aspect-ratio: 16 / 9; }
+  .stage.tall { aspect-ratio: 9 / 16; max-height: 78vh; margin: 0 auto; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .transport { display: flex; gap: 14px; align-items: center; padding: 14px 24px; }
+  .transport input[type=range] { flex: 1; accent-color: var(--accent); }
+  .time { font: 500 15px ui-monospace, monospace; color: var(--muted); min-width: 130px; text-align: right; }
+  h2 { font: 600 18px 'Barlow Condensed', sans-serif; letter-spacing: .4px; text-transform: uppercase; margin: 8px 24px 8px; color: var(--muted); }
+  .scenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; padding: 0 24px 28px; }
+  .scene { text-align: left; padding: 8px 10px; border-radius: 4px; }
+  .scene b { display: block; font-weight: 600; font-size: 14px; }
+  .scene small { color: var(--muted); font-size: 12px; }
+  .credit { margin: -6px 24px 6px; color: var(--muted); font-size: 12px; }
+  .scene.on { border-color: var(--text); background: #222; }
+</style>
+</head>
+<body>
+<header><h1>Silhouette Sequence</h1><span>motor Stencil · vista previa sin grabar</span></header>
+<div class="bar">
+  <label>Video <select id="tl"></select></label>
+  <label>Tema <select id="theme"></select></label>
+  <label>Formato <select id="format"></select></label>
+  <label><input type="checkbox" id="sound" checked> Sonido</label>
+  <label><input type="checkbox" id="loop"> Repetir la escena elegida</label>
+  <a id="qa" target="_blank">Control de calidad</a>
+  <a id="solo" target="_blank">Abrir solo el video</a>
+</div>
+<div class="stage wide" id="stage"><iframe id="f" title="Silhouette Sequence" allow="autoplay"></iframe></div>
+<div class="transport">
+  <button class="primary" id="play">Reproducir</button>
+  <input type="range" id="seek" min="0" max="114" step="0.01" value="0">
+  <span class="time" id="time">0,00 / 0,00 s</span>
+</div>
+<p class="credit" id="credit"></p>
+<h2>Escenas</h2>
+<div class="scenes" id="scenes"></div>
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const cfg = await (await fetch("data/config.json", { cache: "no-store" })).json();
+  const catalog = await (await fetch("data/components.json", { cache: "no-store" })).json();
+  const labels = Object.fromEntries(catalog.components.map((c) => [c.type, c.label]));
+  const q = new URLSearchParams(location.search);
+  const opt = (sel, items, cur) => {
+    sel.innerHTML = items.map(([v, l]) => `<option value="${v}"${v === cur ? " selected" : ""}>${l}</option>`).join("");
+  };
+  opt($("tl"), cfg.previews.map((p) => [p.timeline, p.label]), q.get("timeline") || cfg.defaultTimeline);
+  opt($("theme"), [["", "El del video"]].concat(Object.entries(cfg.themes).map(([k, t]) => [k, t.label])), q.get("theme") || "");
+  opt($("format"), Object.entries(cfg.formats).map(([k, f]) => [k, f.label || k]), q.get("format") || "16x9");
+
+  let W = null, selected = null, startAt = 0;
+  const fmt = (t) => t.toFixed(2).replace(".", ",");
+  const params = () => {
+    const p = new URLSearchParams();
+    p.set("timeline", $("tl").value);
+    if ($("theme").value) p.set("theme", $("theme").value);
+    p.set("format", $("format").value);
+    const pv = cfg.previews.find((x) => x.timeline === $("tl").value);
+    if ($("sound").checked && pv && pv.audio) p.set("audio", pv.audio);
+    return p;
+  };
+  function load(keepTime) {
+    startAt = keepTime && W && W.__promo ? W.__promo.currentTime() : 0.9;
+    const p = params();
+    history.replaceState(null, "", "?" + p.toString());
+    $("qa").href = "qa.html?" + p.toString();
+    $("solo").href = "index.html?" + p.toString();
+    $("stage").className = "stage " + ($("format").value === "9x16" ? "tall" : "wide");
+    p.set("autoplay", "0");
+    W = null;
+    $("f").src = "index.html?" + p.toString();
+  }
+  $("f").onload = () => {
+    const w = $("f").contentWindow;
+    const ready = () => {
+      if (!w.__promo || !w.__promoInfo) return setTimeout(ready, 40);
+      W = w;
+      const info = w.__promoInfo;
+      $("seek").max = info.duration;
+      $("scenes").innerHTML = info.scenes.map((s, i) =>
+        `<button class="scene" data-i="${i}"><b>${String(i + 1).padStart(2, "0")} · ${labels[s.type] || s.type}</b><small>${s.type} · ${fmt(s.start)}–${fmt(s.end)} s</small></button>`).join("");
+      document.querySelectorAll(".scene").forEach((b) => (b.onclick = () => pick(+b.dataset.i)));
+      w.__promo.seek(startAt);
+      selected = null;
+      applyLoop();
+    };
+    ready();
+  };
+  function pick(i) {
+    if (!W) return;
+    selected = i;
+    document.querySelectorAll(".scene").forEach((b) => b.classList.toggle("on", +b.dataset.i === i));
+    W.__promo.seek(W.__promoInfo.scenes[i].start);
+    applyLoop();
+    W.__promo.play();
+  }
+  function applyLoop() {
+    if (!W) return;
+    const s = selected === null ? null : W.__promoInfo.scenes[selected];
+    W.__promoInfo.setRange($("loop").checked && s ? s.start : null, s ? s.end : null);
+  }
+  $("loop").onchange = applyLoop;
+  $("play").onclick = () => {
+    if (!W) return;
+    const playing = $("play").dataset.playing === "1";
+    playing ? W.__promo.pause() : W.__promo.play();
+  };
+  $("seek").oninput = () => W && W.__promo.seek(+$("seek").value);
+  ["tl", "format"].forEach((id) => ($(id).onchange = () => load(false)));
+  $("sound").onchange = () => load(true);
+  $("credit").textContent = cfg.previewsAudioCredit ? "Música: " + cfg.previewsAudioCredit : "";
+  $("theme").onchange = () => load(true);
+  document.addEventListener("keydown", (e) => {
+    if (e.code === "Space" && e.target.tagName !== "SELECT") { e.preventDefault(); $("play").click(); }
+  });
+  (function ui() {
+    if (W) {
+      const t = W.__promo.currentTime(), d = W.__promo.duration();
+      const playing = t > 0 && Math.abs(t - (ui.last || 0)) > 1e-4;
+      ui.last = t;
+      $("play").dataset.playing = playing ? "1" : "0";
+      $("play").textContent = playing ? "Pausa" : "Reproducir";
+      if (document.activeElement !== $("seek")) $("seek").value = t;
+      $("time").textContent = `${fmt(Math.min(t, d))} / ${fmt(d)} s`;
+    }
+    requestAnimationFrame(ui);
+  })();
+  load(false);
+})();
+</script>
+</body>
+</html>

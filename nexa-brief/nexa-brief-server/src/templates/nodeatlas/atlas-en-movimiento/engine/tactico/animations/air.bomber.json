@@ -157,5 +157,42 @@
   },
   "dependsOn": [
     "engine/tactico/sprites/sprites.json"
-  ]
+  ],
+  "sonido": {
+    "automaticos": [
+      "jet-pass"
+    ],
+    "referencias": [
+      {
+        "id": "jet-pass",
+        "title": "Pasada de reactor",
+        "description": "Paso breve de un avión a reacción.",
+        "recommended_uses": [
+          "Sobrevuelo rápido o despegue"
+        ],
+        "sha256": "5116c06db0927ce20f3fd4b3d13f92df1a7fabf06513185e7cd68a31d87a8acb",
+        "license": "CC0"
+      },
+      {
+        "id": "bomber-jet",
+        "title": "Motor de reactor sostenido",
+        "description": "Motor de reacción de mayor duración.",
+        "recommended_uses": [
+          "Fondo localizado de bombardero en vuelo"
+        ],
+        "sha256": "a4c003dd7fe7d5ee3340fc9eaff1b7945d45d7d75eb3733a6be05cb8c9a2fe34",
+        "license": "CC0"
+      },
+      {
+        "id": "bomber-prop",
+        "title": "Motor de hélice",
+        "description": "Motor y giro de hélices de avión.",
+        "recommended_uses": [
+          "Avión de transporte o bombardero de hélice"
+        ],
+        "sha256": "b826e2d2ee718ccfaad099c84186c9409ab99af0e2ad970ede86cbc897b2becb",
+        "license": "CC0"
+      }
+    ]
+  }
 }

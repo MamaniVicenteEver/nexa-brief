@@ -160,5 +160,32 @@
   },
   "dependsOn": [
     "engine/tactico/sprites/sprites.json"
-  ]
+  ],
+  "sonido": {
+    "automaticos": [
+      "jet-pass"
+    ],
+    "referencias": [
+      {
+        "id": "jet-pass",
+        "title": "Pasada de reactor",
+        "description": "Paso breve de un avión a reacción.",
+        "recommended_uses": [
+          "Sobrevuelo rápido o despegue"
+        ],
+        "sha256": "5116c06db0927ce20f3fd4b3d13f92df1a7fabf06513185e7cd68a31d87a8acb",
+        "license": "CC0"
+      },
+      {
+        "id": "helicopter",
+        "title": "Rotor de helicóptero",
+        "description": "Golpe rítmico de palas en vuelo.",
+        "recommended_uses": [
+          "Sobrevuelo o entrada de helicóptero"
+        ],
+        "sha256": "e5957b6bf53e731fa0b26a76d70ba7dbb8328e336afd9a25a198f86ca5bc82e0",
+        "license": "CC0"
+      }
+    ]
+  }
 }

@@ -1,0 +1,70 @@
+{
+  "name": "Cierre editorial · Silhouette",
+  "theme": "red-black",
+  "format": "16x9",
+  "duration": 4.5,
+  "audio": null,
+  "scenes": [
+    {
+      "id": "outro",
+      "type": "roundel",
+      "start": 0,
+      "end": 4.5,
+      "bg": "ink",
+      "params": {
+        "x": [
+          [
+            0,
+            0.72
+          ]
+        ],
+        "y": [
+          [
+            0,
+            0.5
+          ]
+        ],
+        "r": [
+          [
+            0,
+            0.3
+          ],
+          [
+            0.8,
+            0.24,
+            "outExpo"
+          ]
+        ],
+        "rings": [
+          1,
+          0.88,
+          0.76
+        ],
+        "glyph": "sun",
+        "fg": "paper",
+        "bg": "ink",
+        "spin": 0
+      }
+    }
+  ],
+  "credits": [
+    {
+      "start": 0.35,
+      "end": 4.3,
+      "x": 0.28,
+      "y": 0.5,
+      "align": "center",
+      "on": "ink",
+      "scale": 1.05,
+      "lines": [
+        {
+          "t": "una producción de",
+          "s": "role"
+        },
+        {
+          "t": "NOMBRE DEL PROYECTO"
+        }
+      ]
+    }
+  ]
+}

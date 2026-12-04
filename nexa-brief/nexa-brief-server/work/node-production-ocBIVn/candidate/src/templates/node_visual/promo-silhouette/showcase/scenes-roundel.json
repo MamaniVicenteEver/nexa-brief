@@ -1,0 +1,76 @@
+{
+  "name": "roundel",
+  "duration": 3.9,
+  "theme": "noir-crimson",
+  "scenes": [
+    {
+      "id": "s12-roundel",
+      "type": "roundel",
+      "start": 0,
+      "end": 3.9,
+      "bg": "ink",
+      "params": {
+        "x": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.7,
+            0.62,
+            "outExpo"
+          ]
+        ],
+        "y": [
+          [
+            0,
+            0.5
+          ],
+          [
+            0.7,
+            0.6,
+            "outExpo"
+          ]
+        ],
+        "r": [
+          [
+            0,
+            3.2
+          ],
+          [
+            0.7,
+            0.2,
+            "outExpo"
+          ]
+        ],
+        "rings": [
+          1,
+          0.88,
+          0.76
+        ],
+        "glyph": "sun",
+        "recolor": {
+          "at": 0.95,
+          "dur": 0.35,
+          "to": "accent"
+        }
+      }
+    }
+  ],
+  "credits": [
+    {
+      "start": 1.1000000000000014,
+      "end": 3.75,
+      "x": 0.43,
+      "y": 0.6,
+      "align": "right",
+      "lines": [
+        {
+          "t": "visual effects supervisor",
+          "s": "role"
+        },
+        "HÉCTOR SAAVEDRA"
+      ]
+    }
+  ]
+}

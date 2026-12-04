@@ -225,5 +225,32 @@
   },
   "dependsOn": [
     "engine/tactico/sprites/sprites.json"
-  ]
+  ],
+  "sonido": {
+    "automaticos": [
+      "naval-engine-low"
+    ],
+    "referencias": [
+      {
+        "id": "naval-engine-low",
+        "title": "Motor diésel naval",
+        "description": "Motor grave continuo de una embarcación.",
+        "recommended_uses": [
+          "Convoy, patrulla o buque en movimiento"
+        ],
+        "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+        "license": "CC0"
+      },
+      {
+        "id": "footsteps",
+        "title": "Pasos coordinados",
+        "description": "Cadencia de pisadas en grupo.",
+        "recommended_uses": [
+          "Formación terrestre y marcha pausada"
+        ],
+        "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+        "license": "CC0"
+      }
+    ]
+  }
 }

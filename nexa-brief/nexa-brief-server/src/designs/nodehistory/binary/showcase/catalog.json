@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "design_id": "binary",
-  "revision": "6df4bd7d868128631ec124cd960dc82a4f4ecd62315a67ceb49a2006953e0f2e",
+  "revision": "4a830929c1aea87c068e68e838b1ae27e9f930d8b5c7baddd17177f56656e1c5",
   "entries": [
     {
       "id": "common.punch",
@@ -3635,6 +3635,2228 @@
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=common.question",
       "data": {
         "native_name": "common.question"
+      }
+    },
+    {
+      "id": "binary.reveal",
+      "name": "binary.reveal",
+      "label": "binary.reveal",
+      "kind": "component",
+      "summary": "Reconstruye una foto en 0 y 1. Puede mantener los glifos o revelar la misma imagen en blanco y negro.",
+      "tags": [
+        "archivo",
+        "imagen",
+        "glifos",
+        "revelado"
+      ],
+      "params": {
+        "src": {
+          "type": "image",
+          "default": null,
+          "doc": "Fotografía acreditada del personaje, lugar u objeto.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "caption": {
+          "type": "string",
+          "default": "",
+          "doc": "Identificación breve bajo la imagen.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "ending": {
+          "type": "enum",
+          "default": "photo",
+          "doc": "Termina con la foto en blanco y negro o conserva los dígitos.",
+          "required": false,
+          "options": [
+            "photo",
+            "glyphs"
+          ],
+          "min": null,
+          "max": null
+        },
+        "cell": {
+          "type": "number",
+          "default": 0.86,
+          "doc": "Separación entre dígitos. Un valor menor conserva más detalle.",
+          "required": false,
+          "options": null,
+          "min": 0.6,
+          "max": 1.3
+        },
+        "morph": {
+          "type": "number",
+          "default": 1.1,
+          "doc": "Segundos para formar la imagen.",
+          "required": false,
+          "options": null,
+          "min": 0.3,
+          "max": 2.5
+        }
+      },
+      "example": {
+        "src": "assets/media/brandenburgo.jpg",
+        "caption": "PUERTA DE BRANDEBURGO",
+        "ending": "photo"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.reveal",
+      "data": {
+        "native_name": "binary.reveal"
+      }
+    },
+    {
+      "id": "binary.document",
+      "name": "binary.document",
+      "label": "binary.document",
+      "kind": "component",
+      "summary": "El documento se arma con dígitos, revela el archivo original y se acerca a la línea indicada.",
+      "tags": [
+        "archivo",
+        "documento",
+        "glifos",
+        "detalle"
+      ],
+      "params": {
+        "src": {
+          "type": "image",
+          "default": null,
+          "doc": "Imagen acreditada de la página.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Identificación breve del documento.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "focus": {
+          "type": "object",
+          "default": {
+            "x": 0.5,
+            "y": 0.5,
+            "w": 0.74,
+            "h": 0.12
+          },
+          "doc": "Centro y dimensiones de la línea destacada, normalizados de 0 a 1.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "morph": {
+          "type": "number",
+          "default": 1.1,
+          "doc": "Segundos de armado en 0 y 1.",
+          "required": false,
+          "options": null,
+          "min": 0.3,
+          "max": 2.5
+        }
+      },
+      "example": {
+        "src": "assets/media/nota.jpg",
+        "title": "LA NOTA DE SCHABOWSKI",
+        "focus": {
+          "x": 0.49,
+          "y": 0.55,
+          "w": 0.54,
+          "h": 0.12
+        }
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.document",
+      "data": {
+        "native_name": "binary.document"
+      }
+    },
+    {
+      "id": "binary.lyric",
+      "name": "binary.lyric",
+      "label": "binary.lyric",
+      "kind": "component",
+      "summary": "Las palabras de una frase breve se encienden en 0 y 1 al ritmo de la voz. La frase queda visible al terminar.",
+      "tags": [
+        "texto",
+        "glifos",
+        "narración",
+        "énfasis"
+      ],
+      "params": {
+        "text": {
+          "type": "string",
+          "default": "",
+          "doc": "Frase breve, de hasta doce palabras. Vacía usa la transcripción de la escena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "label": {
+          "type": "string",
+          "default": "",
+          "doc": "Rótulo opcional sobre la frase.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "text": "UNA SEÑAL CAMBIÓ TODO",
+        "label": "EL MOMENTO DEL GIRO"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.lyric",
+      "data": {
+        "native_name": "binary.lyric"
+      }
+    },
+    {
+      "id": "binary.route",
+      "name": "binary.route",
+      "label": "binary.route",
+      "kind": "component",
+      "summary": "Traza una ruta de 0 y 1 entre paradas. Es un esquema que adapta el recorrido a horizontal y vertical.",
+      "tags": [
+        "ruta",
+        "glifos",
+        "viaje",
+        "mapa"
+      ],
+      "params": {
+        "stops": {
+          "type": "array",
+          "default": null,
+          "doc": "De dos a cinco paradas ordenadas con label y coordenadas x, y de 0 a 1.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Identificación de la ruta.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "drawSec": {
+          "type": "number",
+          "default": 2.5,
+          "doc": "Segundos que tarda en aparecer todo el recorrido.",
+          "required": false,
+          "options": null,
+          "min": 0.5,
+          "max": 8
+        },
+        "morph": {
+          "type": "number",
+          "default": 0.65,
+          "doc": "Segundos para armar los glifos.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "RUTA DEL CABLE · ESQUEMA",
+        "stops": [
+          {
+            "label": "IRLANDA",
+            "x": 0,
+            "y": 0.22
+          },
+          {
+            "label": "ATLÁNTICO",
+            "x": 0.52,
+            "y": 0.68
+          },
+          {
+            "label": "TERRANOVA",
+            "x": 1,
+            "y": 0.4
+          }
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.route",
+      "data": {
+        "native_name": "binary.route"
+      }
+    },
+    {
+      "id": "binary.cutaway",
+      "name": "binary.cutaway",
+      "label": "binary.cutaway",
+      "kind": "component",
+      "summary": "Diagrama de capas concéntricas. Cada capa se ilumina en dígitos al aparecer su nombre.",
+      "tags": [
+        "mecanismo",
+        "corte",
+        "capas",
+        "glifos"
+      ],
+      "params": {
+        "layers": {
+          "type": "array",
+          "default": null,
+          "doc": "De dos a cinco nombres de capa, del exterior al interior.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Nombre del objeto o del esquema.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "stepSec": {
+          "type": "number",
+          "default": 1.05,
+          "doc": "Segundos entre capas destacadas.",
+          "required": false,
+          "options": null,
+          "min": 0.3,
+          "max": 4
+        },
+        "morph": {
+          "type": "number",
+          "default": 0.8,
+          "doc": "Segundos de armado.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "CORTE DEL CABLE · ESQUEMA",
+        "layers": [
+          "BLINDAJE",
+          "AISLAMIENTO",
+          "CONDUCTOR"
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.cutaway",
+      "data": {
+        "native_name": "binary.cutaway"
+      }
+    },
+    {
+      "id": "binary.signal",
+      "name": "binary.signal",
+      "label": "binary.signal",
+      "kind": "component",
+      "summary": "Una señal recorre el cuadro en dígitos. El pulso llega o se apaga en el punto de fallo.",
+      "tags": [
+        "pulso",
+        "glifos",
+        "comunicación",
+        "avería"
+      ],
+      "params": {
+        "mode": {
+          "type": "enum",
+          "default": "pass",
+          "doc": "La señal llega o se apaga antes del receptor.",
+          "required": false,
+          "options": [
+            "pass",
+            "drop"
+          ],
+          "min": null,
+          "max": null
+        },
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Rótulo del esquema.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "origin": {
+          "type": "string",
+          "default": "ORIGEN",
+          "doc": "Nombre del punto de partida.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "destination": {
+          "type": "string",
+          "default": "DESTINO",
+          "doc": "Nombre del receptor.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "drawSec": {
+          "type": "number",
+          "default": 2.8,
+          "doc": "Segundos para recorrer la señal.",
+          "required": false,
+          "options": null,
+          "min": 0.5,
+          "max": 8
+        },
+        "morph": {
+          "type": "number",
+          "default": 0.7,
+          "doc": "Segundos de armado.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "UN PULSO A TRAVÉS DEL OCÉANO",
+        "mode": "drop",
+        "origin": "EMISOR",
+        "destination": "RECEPTOR"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.signal",
+      "data": {
+        "native_name": "binary.signal"
+      }
+    },
+    {
+      "id": "binary.compare",
+      "name": "binary.compare",
+      "label": "binary.compare",
+      "kind": "component",
+      "summary": "Enfrenta dos archivos en mosaicos de 0 y 1. Un marco pasa de una ficha a la otra y ambas imágenes conservan su detalle.",
+      "tags": [
+        "archivo",
+        "comparación",
+        "glifos"
+      ],
+      "params": {
+        "left": {
+          "type": "image",
+          "default": null,
+          "doc": "Primera imagen acreditada.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "right": {
+          "type": "image",
+          "default": null,
+          "doc": "Segunda imagen acreditada.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "first": {
+          "type": "string",
+          "default": "ANTES",
+          "doc": "Identificación del primer archivo.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "second": {
+          "type": "string",
+          "default": "DESPUÉS",
+          "doc": "Identificación del segundo archivo.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Contexto de la comparación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "switchAt": {
+          "type": "number",
+          "default": 2.8,
+          "doc": "Momento en que cambia el énfasis.",
+          "required": false,
+          "options": null,
+          "min": 0.6,
+          "max": 10
+        },
+        "morph": {
+          "type": "number",
+          "default": 1.05,
+          "doc": "Segundos de armado del mosaico.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "left": "assets/media/mauerbau.jpg",
+        "right": "assets/media/mauerspecht.jpg",
+        "first": "LEVANTAR EL MURO",
+        "second": "ABRIR EL MURO",
+        "title": "BERLÍN · EL MURO EN DOS MOMENTOS"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.compare",
+      "data": {
+        "native_name": "binary.compare"
+      }
+    },
+    {
+      "id": "binary.scan",
+      "name": "binary.scan",
+      "label": "binary.scan",
+      "kind": "component",
+      "summary": "Un barrido de luz enciende los dígitos del archivo y marca un detalle con un recuadro.",
+      "tags": [
+        "exploración",
+        "glifos",
+        "detalle",
+        "archivo"
+      ],
+      "params": {
+        "src": {
+          "type": "image",
+          "default": null,
+          "doc": "Imagen acreditada que se convierte en glifos.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Identificación del archivo.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "detail": {
+          "type": "string",
+          "default": "",
+          "doc": "Nombre del detalle señalado.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "focusX": {
+          "type": "number",
+          "default": 0.5,
+          "doc": "Centro horizontal del detalle.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": 1
+        },
+        "focusY": {
+          "type": "number",
+          "default": 0.5,
+          "doc": "Centro vertical del detalle.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": 1
+        },
+        "sweep": {
+          "type": "number",
+          "default": 2.3,
+          "doc": "Duración del barrido.",
+          "required": false,
+          "options": null,
+          "min": 0.6,
+          "max": 7
+        },
+        "morph": {
+          "type": "number",
+          "default": 0.85,
+          "doc": "Segundos de armado.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "src": "assets/media/bletchley.jpg",
+        "title": "BLETCHLEY PARK",
+        "detail": "FACHADA PRINCIPAL",
+        "focusX": 0.56,
+        "focusY": 0.57
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.scan",
+      "data": {
+        "native_name": "binary.scan"
+      }
+    },
+    {
+      "id": "binary.delta",
+      "name": "binary.delta",
+      "label": "binary.delta",
+      "kind": "component",
+      "summary": "Barras de 0 y 1 comparan cantidades y terminan con sus cifras visibles.",
+      "tags": [
+        "datos",
+        "cantidad",
+        "comparación",
+        "barras"
+      ],
+      "params": {
+        "items": {
+          "type": "array",
+          "default": null,
+          "doc": "Dos o tres elementos con label y value numérico no negativo.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Contexto y unidad de las cifras.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "drawSec": {
+          "type": "number",
+          "default": 2,
+          "doc": "Segundos de crecimiento de las barras.",
+          "required": false,
+          "options": null,
+          "min": 0.4,
+          "max": 7
+        },
+        "morph": {
+          "type": "number",
+          "default": 0.7,
+          "doc": "Segundos de armado.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "RESULTADOS · EJEMPLO",
+        "items": [
+          {
+            "label": "PRIMERA PRUEBA",
+            "value": 24
+          },
+          {
+            "label": "SEGUNDA PRUEBA",
+            "value": 48
+          },
+          {
+            "label": "TERCERA PRUEBA",
+            "value": 72
+          }
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.delta",
+      "data": {
+        "native_name": "binary.delta"
+      }
+    },
+    {
+      "id": "binary.sequence",
+      "name": "binary.sequence",
+      "label": "binary.sequence",
+      "kind": "component",
+      "summary": "Una secuencia de hasta tres figuras de 0 y 1 muestra cómo avanza un proceso.",
+      "tags": [
+        "proceso",
+        "glifos",
+        "etapas",
+        "diagrama"
+      ],
+      "params": {
+        "steps": {
+          "type": "array",
+          "default": null,
+          "doc": "Entre dos y tres etapas con icon y label.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Nombre del proceso.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "stepSec": {
+          "type": "number",
+          "default": 1.25,
+          "doc": "Tiempo entre pasos.",
+          "required": false,
+          "options": null,
+          "min": 0.4,
+          "max": 4
+        },
+        "morph": {
+          "type": "number",
+          "default": 0.8,
+          "doc": "Segundos de armado.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "DE EXTREMO A EXTREMO",
+        "steps": [
+          {
+            "icon": "envelope",
+            "label": "MENSAJE"
+          },
+          {
+            "icon": "waves",
+            "label": "PULSO"
+          },
+          {
+            "icon": "check",
+            "label": "RECEPCIÓN"
+          }
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.sequence",
+      "data": {
+        "native_name": "binary.sequence"
+      }
+    },
+    {
+      "id": "binary.wipe",
+      "name": "binary.wipe",
+      "label": "binary.wipe",
+      "kind": "component",
+      "summary": "Un barrido de luz transforma una silueta de 0 y 1 en otra en el centro del cuadro.",
+      "tags": [
+        "transición",
+        "glifos",
+        "barrido",
+        "silueta"
+      ],
+      "params": {
+        "from": {
+          "type": "icon",
+          "default": null,
+          "doc": "Silueta antes del barrido.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "to": {
+          "type": "icon",
+          "default": null,
+          "doc": "Silueta después del barrido.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "first": {
+          "type": "string",
+          "default": "",
+          "doc": "Etiqueta inicial.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "second": {
+          "type": "string",
+          "default": "",
+          "doc": "Etiqueta final.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "at": {
+          "type": "number",
+          "default": 1.6,
+          "doc": "Inicio del barrido en segundos.",
+          "required": false,
+          "options": null,
+          "min": 0.2,
+          "max": 10
+        },
+        "duration": {
+          "type": "number",
+          "default": 1,
+          "doc": "Duración del cambio.",
+          "required": false,
+          "options": null,
+          "min": 0.3,
+          "max": 4
+        }
+      },
+      "example": {
+        "from": "envelope",
+        "to": "radio",
+        "first": "CARTA",
+        "second": "RADIO"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.wipe",
+      "data": {
+        "native_name": "binary.wipe"
+      }
+    },
+    {
+      "id": "binary.share",
+      "name": "binary.share",
+      "label": "binary.share",
+      "kind": "component",
+      "summary": "Ilumina la parte de un total en una matriz de 100 dígitos. Sirve para explicar porcentajes o cobertura.",
+      "tags": [
+        "proporción",
+        "datos",
+        "glifos"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "value": {
+          "type": "number",
+          "default": 64,
+          "doc": "Porcentaje de 0 a 100.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": 100
+        },
+        "label": {
+          "type": "string",
+          "default": "",
+          "doc": "Qué mide la proporción.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "note": {
+          "type": "string",
+          "default": "",
+          "doc": "Contexto o fuente breve.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "BIBLIOTECA DIGITAL",
+        "value": 64,
+        "label": "DEL ARCHIVO DIGITALIZADO",
+        "note": "EJEMPLO ILUSTRATIVO"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.share",
+      "data": {
+        "native_name": "binary.share"
+      }
+    },
+    {
+      "id": "binary.rank",
+      "name": "binary.rank",
+      "label": "binary.rank",
+      "kind": "component",
+      "summary": "Reordena hasta cuatro filas según su valor. Explica un cambio de posición y muestra la cifra de cada entrada.",
+      "tags": [
+        "ranking",
+        "comparación",
+        "datos"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "items": {
+          "type": "array",
+          "default": null,
+          "doc": "Hasta cuatro objetos {label, value}, con valores positivos y la misma unidad.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "unit": {
+          "type": "string",
+          "default": "",
+          "doc": "Unidad para los valores, si se necesita.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "PRÉSTAMOS POR SECCIÓN · EJEMPLO",
+        "items": [
+          {
+            "label": "ARTE",
+            "value": 29
+          },
+          {
+            "label": "HISTORIA",
+            "value": 76
+          },
+          {
+            "label": "CIENCIA",
+            "value": 51
+          },
+          {
+            "label": "LITERATURA",
+            "value": 93
+          }
+        ],
+        "unit": ""
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.rank",
+      "data": {
+        "native_name": "binary.rank"
+      }
+    },
+    {
+      "id": "binary.range",
+      "name": "binary.range",
+      "label": "binary.range",
+      "kind": "component",
+      "summary": "Abre un intervalo alrededor de una estimación. Mantiene visibles mínimo, estimación y máximo con una escala común.",
+      "tags": [
+        "intervalo",
+        "incertidumbre",
+        "datos"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "low": {
+          "type": "number",
+          "default": 70,
+          "doc": "Límite inferior.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": null
+        },
+        "estimate": {
+          "type": "number",
+          "default": 92,
+          "doc": "Estimación central.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": null
+        },
+        "high": {
+          "type": "number",
+          "default": 120,
+          "doc": "Límite superior.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": null
+        },
+        "scaleMax": {
+          "type": "number",
+          "default": 150,
+          "doc": "Máximo de la escala. El mínimo es cero.",
+          "required": false,
+          "options": null,
+          "min": 1,
+          "max": null
+        },
+        "unit": {
+          "type": "string",
+          "default": "",
+          "doc": "Unidad de los tres valores.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "ESTIMACIÓN DE ASISTENCIA · EJEMPLO",
+        "low": 70,
+        "estimate": 92,
+        "high": 120,
+        "scaleMax": 150,
+        "unit": "PERSONAS"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.range",
+      "data": {
+        "native_name": "binary.range"
+      }
+    },
+    {
+      "id": "binary.scatter",
+      "name": "binary.scatter",
+      "label": "binary.scatter",
+      "kind": "component",
+      "summary": "Coloca observaciones como 0 y 1 en ejes X/Y. Revela patrones y permite destacar un punto de interés.",
+      "tags": [
+        "dispersión",
+        "ejes",
+        "datos"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "points": {
+          "type": "array",
+          "default": null,
+          "doc": "Hasta 48 pares [x,y] en unidades de los ejes.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "axisX": {
+          "type": "string",
+          "default": "",
+          "doc": "Nombre y unidad del eje X.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "axisY": {
+          "type": "string",
+          "default": "",
+          "doc": "Nombre y unidad del eje Y.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "maxX": {
+          "type": "number",
+          "default": 10,
+          "doc": "Máximo del eje X.",
+          "required": false,
+          "options": null,
+          "min": 0.01,
+          "max": null
+        },
+        "maxY": {
+          "type": "number",
+          "default": 100,
+          "doc": "Máximo del eje Y.",
+          "required": false,
+          "options": null,
+          "min": 0.01,
+          "max": null
+        },
+        "focus": {
+          "type": "number",
+          "default": -1,
+          "doc": "Índice del punto destacado. Empieza en 0. Usa −1 para omitir.",
+          "required": false,
+          "options": null,
+          "min": -1,
+          "max": 47
+        }
+      },
+      "example": {
+        "title": "ENSAYOS DE RADIO · EJEMPLO",
+        "axisX": "DISTANCIA · KM",
+        "axisY": "INTENSIDAD · %",
+        "maxX": 10,
+        "maxY": 100,
+        "points": [
+          [
+            0.8,
+            96
+          ],
+          [
+            1.7,
+            82
+          ],
+          [
+            2.2,
+            78
+          ],
+          [
+            2.8,
+            72
+          ],
+          [
+            3.5,
+            72
+          ],
+          [
+            4.1,
+            62
+          ],
+          [
+            4.5,
+            68
+          ],
+          [
+            5,
+            50
+          ],
+          [
+            5.3,
+            54
+          ],
+          [
+            6,
+            31
+          ],
+          [
+            6.5,
+            40
+          ],
+          [
+            7,
+            28
+          ],
+          [
+            7.8,
+            35
+          ],
+          [
+            8.8,
+            24
+          ],
+          [
+            9.4,
+            19
+          ]
+        ],
+        "focus": 9
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.scatter",
+      "data": {
+        "native_name": "binary.scatter"
+      }
+    },
+    {
+      "id": "binary.magnitude",
+      "name": "binary.magnitude",
+      "label": "binary.magnitude",
+      "kind": "component",
+      "summary": "Expande una unidad a 10 y 100 dígitos en tres paneles. Ilustra un aumento por factores de diez.",
+      "tags": [
+        "escala",
+        "matemática",
+        "datos"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "unit": {
+          "type": "string",
+          "default": "UNIDADES",
+          "doc": "Unidad contada, en plural.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "CUÁNTO CRECE UN ARCHIVO",
+        "unit": "CAJAS"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.magnitude",
+      "data": {
+        "native_name": "binary.magnitude"
+      }
+    },
+    {
+      "id": "binary.network",
+      "name": "binary.network",
+      "label": "binary.network",
+      "kind": "component",
+      "summary": "Una señal en 0 y 1 parte de un nodo y viaja a sus conexiones. Sirve para explicar redes y centros de distribución.",
+      "tags": [
+        "red",
+        "conexiones",
+        "sistema"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "hub": {
+          "type": "string",
+          "default": "CENTRAL",
+          "doc": "Nombre del nodo central.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "nodes": {
+          "type": "array",
+          "default": null,
+          "doc": "De dos a cinco destinos. Cada elemento es un nombre.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "RED DE RELEVO · ESQUEMA",
+        "hub": "CENTRAL",
+        "nodes": [
+          "COSTA",
+          "NORTE",
+          "MONTAÑA",
+          "PUERTO",
+          "ISLA"
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.network",
+      "data": {
+        "native_name": "binary.network"
+      }
+    },
+    {
+      "id": "binary.bottleneck",
+      "name": "binary.bottleneck",
+      "label": "binary.bottleneck",
+      "kind": "component",
+      "summary": "Muestra cómo se forma una cola cuando llegan más unidades de las que un paso puede procesar.",
+      "tags": [
+        "flujo",
+        "capacidad",
+        "cuello de botella"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "input": {
+          "type": "string",
+          "default": "ENTRADA",
+          "doc": "Qué entra al sistema.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "gate": {
+          "type": "string",
+          "default": "CONTROL",
+          "doc": "Nombre del paso que limita la capacidad.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "output": {
+          "type": "string",
+          "default": "SALIDA",
+          "doc": "Qué sale del sistema.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "lanes": {
+          "type": "number",
+          "default": 4,
+          "doc": "Filas de la cola.",
+          "required": false,
+          "options": null,
+          "min": 2,
+          "max": 5
+        }
+      },
+      "example": {
+        "title": "CONTROL DE EQUIPAJE · ESQUEMA",
+        "input": "LLEGADAS",
+        "gate": "ESCÁNER",
+        "output": "SALIDAS",
+        "lanes": 4
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.bottleneck",
+      "data": {
+        "native_name": "binary.bottleneck"
+      }
+    },
+    {
+      "id": "binary.stack",
+      "name": "binary.stack",
+      "label": "binary.stack",
+      "kind": "component",
+      "summary": "Construye la jerarquía de un sistema desde la base y numera cada nivel.",
+      "tags": [
+        "capas",
+        "arquitectura",
+        "dependencias"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "layers": {
+          "type": "array",
+          "default": null,
+          "doc": "De dos a cinco niveles. Ordénalos desde la base hasta arriba.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "CÓMO SE ENTREGA UN MENSAJE",
+        "layers": [
+          "INFRAESTRUCTURA",
+          "TRANSPORTE",
+          "SERVICIO",
+          "MENSAJE"
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.stack",
+      "data": {
+        "native_name": "binary.stack"
+      }
+    },
+    {
+      "id": "binary.gears",
+      "name": "binary.gears",
+      "label": "binary.gears",
+      "kind": "component",
+      "summary": "Dos ruedas dentadas de 0 y 1 giran en sentidos opuestos. Muestra cómo una relación de dientes cambia la velocidad.",
+      "tags": [
+        "engranajes",
+        "transmisión",
+        "mecanismo"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "driver": {
+          "type": "string",
+          "default": "MOTOR",
+          "doc": "Nombre del engranaje de entrada.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "driven": {
+          "type": "string",
+          "default": "SALIDA",
+          "doc": "Nombre del engranaje de salida.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "teeth": {
+          "type": "number",
+          "default": 16,
+          "doc": "Dientes del engranaje mayor. El menor tiene la mitad.",
+          "required": false,
+          "options": null,
+          "min": 8,
+          "max": 24
+        }
+      },
+      "example": {
+        "title": "TRANSMISIÓN POR ENGRANAJES",
+        "driver": "MOTOR",
+        "driven": "SALIDA",
+        "teeth": 16
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.gears",
+      "data": {
+        "native_name": "binary.gears"
+      }
+    },
+    {
+      "id": "binary.cascade",
+      "name": "binary.cascade",
+      "label": "binary.cascade",
+      "kind": "component",
+      "summary": "Propaga una alerta desde su origen a las dependencias. Cada eslabón cambia de estado cuando recibe el pulso.",
+      "tags": [
+        "causalidad",
+        "dependencias",
+        "alerta"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "nodes": {
+          "type": "array",
+          "default": null,
+          "doc": "De dos a cinco elementos, ordenados por dependencia.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "event": {
+          "type": "string",
+          "default": "",
+          "doc": "Consecuencia final de la cadena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "¿CÓMO SE PROPAGA UNA AVERÍA?",
+        "nodes": [
+          "ENERGÍA",
+          "SERVIDOR",
+          "RED",
+          "USUARIOS"
+        ],
+        "event": "SE INTERRUMPE EL SERVICIO"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.cascade",
+      "data": {
+        "native_name": "binary.cascade"
+      }
+    },
+    {
+      "id": "binary.archiveStack",
+      "name": "binary.archiveStack",
+      "label": "binary.archiveStack",
+      "kind": "component",
+      "summary": "Pasa por tres fichas de archivo en glifos. Presenta fuentes distintas o tres perspectivas de un mismo hecho.",
+      "tags": [
+        "archivo",
+        "fuentes",
+        "fotografía"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "first": {
+          "type": "image",
+          "default": null,
+          "doc": "Foto de la primera ficha.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "second": {
+          "type": "image",
+          "default": null,
+          "doc": "Foto de la segunda ficha.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "third": {
+          "type": "image",
+          "default": null,
+          "doc": "Foto de la tercera ficha.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "labels": {
+          "type": "array",
+          "default": null,
+          "doc": "Tres rótulos breves, en el mismo orden que las fotos.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "ARCHIVO · EL MURO DE BERLÍN",
+        "first": "assets/media/mauerbau.jpg",
+        "second": "assets/media/nota.jpg",
+        "third": "assets/media/brandenburgo.jpg",
+        "labels": [
+          "LA CONSTRUCCIÓN",
+          "EL ANUNCIO",
+          "LA PUERTA DE BRANDEBURGO"
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.archiveStack",
+      "data": {
+        "native_name": "binary.archiveStack"
+      }
+    },
+    {
+      "id": "binary.annotation",
+      "name": "binary.annotation",
+      "label": "binary.annotation",
+      "kind": "component",
+      "summary": "Vincula hasta tres detalles de una fotografía o documento en glifos con sus respectivas notas.",
+      "tags": [
+        "archivo",
+        "anotación",
+        "evidencia"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "src": {
+          "type": "image",
+          "default": null,
+          "doc": "Fotografía u objeto con detalles distinguibles.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "notes": {
+          "type": "array",
+          "default": null,
+          "doc": "Hasta tres objetos {x, y, label}. Las coordenadas de 0 a 1 se miden sobre la foto.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "ANATOMÍA DE UNA PUERTA",
+        "src": "assets/media/brandenburgo.jpg",
+        "notes": [
+          {
+            "x": 0.54,
+            "y": 0.16,
+            "label": "CUADRIGA"
+          },
+          {
+            "x": 0.66,
+            "y": 0.54,
+            "label": "COLUMNAS"
+          },
+          {
+            "x": 0.33,
+            "y": 0.74,
+            "label": "PASO CENTRAL"
+          }
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.annotation",
+      "data": {
+        "native_name": "binary.annotation"
+      }
+    },
+    {
+      "id": "binary.locations",
+      "name": "binary.locations",
+      "label": "binary.locations",
+      "kind": "component",
+      "summary": "Sitúa varios lugares en una cuadrícula de orientación. Los marca uno a uno y conserva una leyenda numerada.",
+      "tags": [
+        "lugares",
+        "coordenadas",
+        "esquema"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "places": {
+          "type": "array",
+          "default": null,
+          "doc": "Hasta cuatro objetos {label, x, y}. Usa coordenadas de 0 a 1, donde arriba es norte.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "PUNTOS DE OBSERVACIÓN · ESQUEMA",
+        "places": [
+          {
+            "label": "OBSERVATORIO",
+            "x": 0.22,
+            "y": 0.23
+          },
+          {
+            "label": "ESTACIÓN",
+            "x": 0.72,
+            "y": 0.34
+          },
+          {
+            "label": "PUENTE",
+            "x": 0.37,
+            "y": 0.66
+          },
+          {
+            "label": "PUERTO",
+            "x": 0.78,
+            "y": 0.78
+          }
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.locations",
+      "data": {
+        "native_name": "binary.locations"
+      }
+    },
+    {
+      "id": "binary.fragments",
+      "name": "binary.fragments",
+      "label": "binary.fragments",
+      "kind": "component",
+      "summary": "Ensamble de fragmentos de una imagen convertida a 0 y 1. Útil para reconstrucciones y evidencias que aparecen por partes.",
+      "tags": [
+        "archivo",
+        "mosaico",
+        "reconstrucción"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "src": {
+          "type": "image",
+          "default": null,
+          "doc": "Foto que se reconstruye con sus propios fragmentos.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "caption": {
+          "type": "string",
+          "default": "",
+          "doc": "Identificación bajo la imagen.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "tiles": {
+          "type": "number",
+          "default": 6,
+          "doc": "Fragmentos de la imagen, entre cuatro y nueve.",
+          "required": false,
+          "options": null,
+          "min": 4,
+          "max": 9
+        }
+      },
+      "example": {
+        "title": "EL MURO EN CONSTRUCCIÓN",
+        "src": "assets/media/mauerbau.jpg",
+        "caption": "BERLÍN · 1961",
+        "tiles": 6
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.fragments",
+      "data": {
+        "native_name": "binary.fragments"
+      }
+    },
+    {
+      "id": "binary.panorama",
+      "name": "binary.panorama",
+      "label": "binary.panorama",
+      "kind": "component",
+      "summary": "Desplaza una ventana sobre una foto en glifos. Una tira inferior indica qué zona del archivo se está viendo.",
+      "tags": [
+        "archivo",
+        "panorámica",
+        "detalle"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "src": {
+          "type": "image",
+          "default": null,
+          "doc": "Foto, preferentemente con elementos en ambos lados.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "caption": {
+          "type": "string",
+          "default": "",
+          "doc": "Identificación del plano.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "from": {
+          "type": "number",
+          "default": 0,
+          "doc": "Posición inicial horizontal entre 0 y 1.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": 1
+        },
+        "to": {
+          "type": "number",
+          "default": 1,
+          "doc": "Posición final horizontal entre 0 y 1.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": 1
+        }
+      },
+      "example": {
+        "title": "PANORÁMICA · BERLÍN",
+        "src": "assets/media/brandenburgo.jpg",
+        "caption": "PUERTA DE BRANDEBURGO",
+        "from": 0,
+        "to": 1
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.panorama",
+      "data": {
+        "native_name": "binary.panorama"
+      }
+    },
+    {
+      "id": "binary.threshold",
+      "name": "binary.threshold",
+      "label": "binary.threshold",
+      "kind": "component",
+      "summary": "Una lectura recorre una escala de 0 y 1. Al cruzar el umbral, cambia el estado y la marca permanece visible.",
+      "tags": [
+        "umbral",
+        "medición",
+        "estado"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "start": {
+          "type": "number",
+          "default": 43,
+          "doc": "Lectura inicial.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": null
+        },
+        "end": {
+          "type": "number",
+          "default": 88,
+          "doc": "Lectura final.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": null
+        },
+        "threshold": {
+          "type": "number",
+          "default": 75,
+          "doc": "Lectura que activa el cambio.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": null
+        },
+        "max": {
+          "type": "number",
+          "default": 100,
+          "doc": "Máximo de la escala.",
+          "required": false,
+          "options": null,
+          "min": 1,
+          "max": null
+        },
+        "unit": {
+          "type": "string",
+          "default": "",
+          "doc": "Unidad de medida.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "normal": {
+          "type": "string",
+          "default": "DENTRO DEL LÍMITE",
+          "doc": "Estado por debajo del límite.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "alert": {
+          "type": "string",
+          "default": "UMBRAL ALCANZADO",
+          "doc": "Estado al alcanzar el límite.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "MONITOREO DEL RÍO · EJEMPLO",
+        "start": 43,
+        "end": 88,
+        "threshold": 75,
+        "max": 100,
+        "unit": "CM",
+        "normal": "NIVEL ESTABLE",
+        "alert": "SUPERA EL UMBRAL"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.threshold",
+      "data": {
+        "native_name": "binary.threshold"
+      }
+    },
+    {
+      "id": "binary.resonance",
+      "name": "binary.resonance",
+      "label": "binary.resonance",
+      "kind": "component",
+      "summary": "Expande ondas de dígitos desde un emisor y activa un receptor al llegar la primera. Explica propagación y recepción.",
+      "tags": [
+        "ondas",
+        "propagación",
+        "distancia"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "source": {
+          "type": "string",
+          "default": "EMISOR",
+          "doc": "Nombre del emisor.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "receiver": {
+          "type": "string",
+          "default": "RECEPTOR",
+          "doc": "Nombre del receptor.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "distance": {
+          "type": "string",
+          "default": "",
+          "doc": "Nota breve sobre lo que explica la onda.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "pulses": {
+          "type": "number",
+          "default": 4,
+          "doc": "Cantidad de ondas, de dos a cinco.",
+          "required": false,
+          "options": null,
+          "min": 2,
+          "max": 5
+        }
+      },
+      "example": {
+        "title": "CÓMO VIAJA UNA ONDA",
+        "source": "EMISOR",
+        "receiver": "RECEPTOR",
+        "distance": "MAYOR DISTANCIA · MAYOR DEMORA",
+        "pulses": 4
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.resonance",
+      "data": {
+        "native_name": "binary.resonance"
+      }
+    },
+    {
+      "id": "binary.shutter",
+      "name": "binary.shutter",
+      "label": "binary.shutter",
+      "kind": "component",
+      "summary": "Alterna dos imágenes en glifos por bandas escalonadas. Hace visible un cambio de estado en un mismo cuadro.",
+      "tags": [
+        "archivo",
+        "transición",
+        "reemplazo"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "before": {
+          "type": "image",
+          "default": null,
+          "doc": "Imagen inicial.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "after": {
+          "type": "image",
+          "default": null,
+          "doc": "Imagen que aparece al cambiar las bandas.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "beforeLabel": {
+          "type": "string",
+          "default": "",
+          "doc": "Rótulo de la primera imagen.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "afterLabel": {
+          "type": "string",
+          "default": "",
+          "doc": "Rótulo de la segunda imagen.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "stripes": {
+          "type": "number",
+          "default": 7,
+          "doc": "Número de bandas alternadas.",
+          "required": false,
+          "options": null,
+          "min": 4,
+          "max": 10
+        }
+      },
+      "example": {
+        "title": "BERLÍN · DOS MOMENTOS",
+        "before": "assets/media/mauerbau.jpg",
+        "after": "assets/media/mauerspecht.jpg",
+        "beforeLabel": "LEVANTAR EL MURO",
+        "afterLabel": "DESMONTAR EL MURO",
+        "stripes": 7
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.shutter",
+      "data": {
+        "native_name": "binary.shutter"
+      }
+    },
+    {
+      "id": "binary.splitPath",
+      "name": "binary.splitPath",
+      "label": "binary.splitPath",
+      "kind": "component",
+      "summary": "Explora tres ramas de una decisión. Mantiene sus motivos a la vista y marca la opción elegida con un camino de 0 y 1.",
+      "tags": [
+        "decisión",
+        "alternativas",
+        "ramas"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "origin": {
+          "type": "string",
+          "default": "DECISIÓN",
+          "doc": "Punto de partida de las ramas.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "options": {
+          "type": "array",
+          "default": null,
+          "doc": "De dos a tres objetos {label, reason}, con el motivo para cada alternativa.",
+          "required": true,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "selected": {
+          "type": "number",
+          "default": 0,
+          "doc": "Índice de la opción elegida. Empieza en 0.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": 2
+        }
+      },
+      "example": {
+        "title": "CÓMO ENTREGAR EL SUMINISTRO",
+        "origin": "PUNTO DE PARTIDA",
+        "options": [
+          {
+            "label": "RUTA NORTE",
+            "reason": "PUENTE CERRADO"
+          },
+          {
+            "label": "RUTA CENTRO",
+            "reason": "PASO DISPONIBLE"
+          },
+          {
+            "label": "RUTA SUR",
+            "reason": "EXCEDE EL PLAZO"
+          }
+        ],
+        "selected": 1
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.splitPath",
+      "data": {
+        "native_name": "binary.splitPath"
+      }
+    },
+    {
+      "id": "binary.clock",
+      "name": "binary.clock",
+      "label": "binary.clock",
+      "kind": "component",
+      "summary": "Un contador en 0 y 1 vacía su anillo al marcar una fecha, un plazo o una cuenta regresiva.",
+      "tags": [
+        "tiempo",
+        "cuenta regresiva",
+        "hito"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "",
+          "doc": "Título breve de la explicación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "count": {
+          "type": "number",
+          "default": 5,
+          "doc": "Número de inicio. Los pasos se reparten dentro de la duración del beat.",
+          "required": false,
+          "options": null,
+          "min": 2,
+          "max": 10
+        },
+        "ending": {
+          "type": "string",
+          "default": "TIEMPO CUMPLIDO",
+          "doc": "Texto que aparece al llegar a cero.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "INICIO DE LA TRANSMISIÓN",
+        "count": 5,
+        "ending": "AL AIRE"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=binary&c=binary.clock",
+      "data": {
+        "native_name": "binary.clock"
       }
     }
   ]

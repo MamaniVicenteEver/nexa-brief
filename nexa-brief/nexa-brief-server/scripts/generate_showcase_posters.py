@@ -59,6 +59,9 @@ def capture_target(target: str, frame: str = 'middle') -> str:
     query.update(framePosition=frame, autoplay='0', loop='0')
     if '/preview/tactico/' in parts.path:
         query['formato'] = 'escritorio'
+        if query.get('estilo') == 'v3-cine':
+            query.pop('sonido', None)
+            query['headless'] = '1'
     query.pop('t', None)
     return urlunsplit(('', '', parts.path, urlencode(query), parts.fragment))
 

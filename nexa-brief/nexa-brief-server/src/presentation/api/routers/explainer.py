@@ -32,10 +32,11 @@ import threading
 from collections import OrderedDict
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import urlsplit
+from typing import Literal
+from urllib.parse import urlencode, urlsplit
 
 import structlog
-from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field, ValidationError
 
@@ -56,7 +57,10 @@ from src.core.explainer.catalog import TEMPLATES_DIR, ExplainerVideo, get_video,
 from src.core.explainer.component_preview import ComponentPreviewError, build_component_previews
 from src.core.explainer.designs import KitDesign, designs_for, list_designs, load_design
 from src.core.explainer.producer import ExplainerProducer
+from src.core.explainer.production_templates import catalog_definition_snapshot
 from src.core.explainer.recorder import ExplainerRecorder, RecordJob
+from src.core.explainer.native_playback import OptionalCards, RECORDING_FORMATS, read_cards, save_cards
+from src.presentation.api.security import require_internal
 from src.presentation.api.schemas.component_preview_schema import (
     ComponentPreviewBatchRequest,
     ComponentPreviewBatchResponse,
@@ -73,6 +77,7 @@ from src.presentation.api.schemas.explainer_schema import (
     LengthPresetResponse,
     NarrativeActResponse,
     NarrativeOptionResponse,
+    OptionalCardsModel,
     TitleLevelResponse,
     ProductionRequest,
     ProductionResponse,
@@ -258,6 +263,10 @@ def _video_preview_url(video: ExplainerVideo) -> str:
 
 def _poster_url(video: ExplainerVideo) -> str | None:
     """Portada render/poster.jpg (kit.py poster); ?v= cambia si se regenera."""
+    if video.design in RECORDING_FORMATS:
+        chosen = _thumbnails(video)
+        if (option := next((item for item in chosen.options if item.option == chosen.chosen), None)) and option.url:
+            return option.url
     poster = preview_directory(video.path) / "poster.jpg"
     if not poster.exists():
         return None
@@ -271,7 +280,7 @@ def _poster_url(video: ExplainerVideo) -> str | None:
 def _render_video_url(video: ExplainerVideo, fmt: str) -> str | None:
     """render/<video>-<fmt>.mp4 del video, si ya se grabó."""
     from src.core.explainer.render_paths import latest_render
-    path = latest_render(video.path, fmt)
+    path = latest_render(video.path, fmt, design=video.design)
     if path is None:
         return None
     return f"{FILES_PREFIX}/{content_key(path)}"
@@ -340,14 +349,22 @@ def _valid_thumbnails(video: ExplainerVideo) -> ThumbnailsResponse:
         path = thumbnails.thumbnail_file(video, option)
         url = None
         if thumbnails.capture_current(video, option, spec):
-            file_url = (f"{FILES_PREFIX}/{content_key(path)}"
-                        if layout_for_settings(settings).schema_version >= 2 else f"{base}/{path.name}")
-            url = f"{file_url}?v={int(path.stat().st_mtime)}"
+            if spec["component"] == "native-cover":
+                url = _native_thumbnail_url(video, option)
+            else:
+                file_url = (f"{FILES_PREFIX}/{content_key(path)}"
+                            if layout_for_settings(settings).schema_version >= 2 else f"{base}/{path.name}")
+                url = f"{file_url}?v={int(path.stat().st_mtime)}"
         # la foto va con ruta desde src/templates/ ("/nodehistory/…"): para el navegador, por la API de archivos
         params = {k: (f"{FILES_PREFIX}{v}" if k in ("src", "srcAfter") and isinstance(v, str) and v.startswith("/") else v)
                   for k, v in spec["params"].items()}
         options.append(ThumbnailOptionResponse(option=option, component=spec["component"], params=params, url=url))
     return ThumbnailsResponse(chosen=thumbnails.chosen_option(video), options=options)
+
+
+def _native_thumbnail_url(video: ExplainerVideo, option: str) -> str:
+    stamp = thumbnails.thumbnail_file(video, option).stat().st_mtime_ns
+    return f"/api/explainer/videos/{video.video_id}/covers/{option}/16x9?v={stamp}"
 
 
 def _job_response(job: RecordJob) -> ExplainerJobResponse:
@@ -413,6 +430,20 @@ def _video_response(video: ExplainerVideo, *, catalog_item=None) -> ExplainerVid
     storyboard_file = video.path / "assets/storyboard.json"
     if storyboard_file.is_file():
         preview += f"?opening={storyboard_file.stat().st_mtime_ns}"
+    if catalog_item:
+        preview = catalog_item.playback.engine_url
+    cards = None
+    recording_formats = RECORDING_FORMATS.get(video.design, ("16x9", "9x16"))
+    if video.design in RECORDING_FORMATS and video.edition_path is None and layout_for_settings(settings).schema_version >= 3:
+        try:
+            selection = read_cards(video)
+        except (OSError, ValueError):
+            logger.warning("explainer_optional_cards_unavailable", video_id=video.video_id)
+        else:
+            cards = OptionalCardsModel(intro=selection.intro, outro=selection.outro)
+            if preview and (selection.intro or selection.outro):
+                delimiter = "&" if "?" in preview else "?"
+                preview += delimiter + urlencode(selection.query())
     top_id = video.category_path.split("/", 1)[0]
     top = list_categories().get(top_id)
     last = get_recorder().latest_for_video(video.video_id) if catalog_item is None else None
@@ -428,6 +459,8 @@ def _video_response(video: ExplainerVideo, *, catalog_item=None) -> ExplainerVid
         status=video.status,
         ready=video.ready,
         publish_ready=video.publish_ready,
+        optional_cards=cards,
+        recording_formats=list(recording_formats),
         rendered=video.rendered,
         duration_seconds=video.duration_seconds,
         preview_mode=video.preview_mode,
@@ -451,7 +484,7 @@ def _video_response(video: ExplainerVideo, *, catalog_item=None) -> ExplainerVid
         narrative_id=video.narrative_id,
         narrative_label=video.narrative_label,
         quality_issues=video.quality_issues,
-        preview_url=catalog_item.playback.engine_url if catalog_item else preview,
+        preview_url=preview,
         poster_url=catalog_item.poster_url if catalog_item else _poster_url(video),
         last_job=_job_response(last) if last else None,
         publish_package=_publish_package(video) if catalog_item is None else None,
@@ -485,8 +518,9 @@ def _production_response(rec: dict, with_log: bool = False) -> ProductionRespons
 
 @router.get("/explainer/videos", response_model=list[ExplainerVideoResponse])
 async def list_explainer_videos(category: str | None = None) -> list[ExplainerVideoResponse]:
-    return [_video_response(v) for v in list_videos()
-            if any(_in_category(path, category) for path in v.category_paths)]
+    with catalog_definition_snapshot():
+        return [_video_response(v) for v in list_videos()
+                if any(_in_category(path, category) for path in v.category_paths)]
 
 
 @router.get("/explainer/video-counts", response_model=dict[str, int])
@@ -577,6 +611,32 @@ def _video_or_404(video_id: str) -> ExplainerVideo:
     if video is None:
         raise HTTPException(status_code=404, detail=f"video no encontrado: {video_id}")
     return video
+
+
+@router.put("/explainer/videos/{video_id}/optional-cards", response_model=OptionalCardsModel,
+            dependencies=[Depends(require_internal)])
+async def update_optional_cards(video_id: str, body: OptionalCardsModel) -> OptionalCardsModel:
+    video = _video_or_404(video_id)
+    if (active := get_recorder().latest_for_video(video_id)) and active.state.value in {"queued", "rendering", "publishing"}:
+        raise HTTPException(409, "Espera a que termine la grabación para cambiar las tarjetas")
+    try:
+        save_cards(video, OptionalCards(intro=body.intro, outro=body.outro))
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return body
+
+
+@router.get("/explainer/videos/{video_id}/covers/{option}/{orientation}", dependencies=[Depends(require_internal)])
+def native_cover(video_id: str, option: Literal["A", "B", "C"], orientation: Literal["16x9", "9x16"]):
+    video = _video_or_404(video_id)
+    try:
+        spec = thumbnails.intro_specs(video).get(option)
+        if spec and spec["component"] == "native-cover" and thumbnails.capture_current(video, option, spec, orientation):
+            path = thumbnails.thumbnail_file(video, option, orientation)
+            return FileResponse(path, media_type="image/jpeg", headers={"Cache-Control": "private, no-cache"})
+    except (OSError, ValueError):
+        pass
+    raise HTTPException(404, "Portada no disponible")
 
 
 @router.post("/explainer/videos/{video_id}/thumbnails", response_model=ThumbnailsResponse)
@@ -734,30 +794,31 @@ async def list_category_designs(category: str) -> CategoryDesignsResponse:
 async def list_design_groups(first: str | None = None) -> list[DesignGroupResponse]:
     """Todos los diseños del kit agrupados por la categoría dueña; `first` (la categoría
     desde la que se crea) va primero. Es el selector visual de plantillas del modal."""
-    groups: dict[str, list[KitDesign]] = {}
-    for design in list_designs():
-        groups.setdefault(design.category_path or "sin_categoria", []).append(design)
-    tree = list_categories()
-    by_id = {d.design_id: d for group in groups.values() for d in group}
-    for category_id, node in tree.items():
-        for design_id in node.shared_designs:
-            if design_id in by_id:
-                groups.setdefault(category_id, []).append(by_id[design_id])
-    order = list(tree)
-    first_top = (first or "").split("/", 1)[0]
-    keys = sorted(groups, key=lambda k: (k != first_top, order.index(k) if k in order else 99))
-    # La misma definición puede aparecer en varias categorías. Se comparte el
-    # catálogo y se calcula su vista previa una sola vez por solicitud.
-    catalog = list_videos() if by_id else []
-    responses = {ident: _design_response(design, catalog=catalog) for ident, design in by_id.items()}
-    return [
-        DesignGroupResponse(
-            category_path=k,
-            category_name=tree[k].display_name if k in tree else "Otros",
-            designs=[responses[d.design_id] for d in groups[k]],
-        )
-        for k in keys
-    ]
+    with catalog_definition_snapshot():
+        groups: dict[str, list[KitDesign]] = {}
+        for design in list_designs():
+            groups.setdefault(design.category_path or "sin_categoria", []).append(design)
+        tree = list_categories()
+        by_id = {d.design_id: d for group in groups.values() for d in group}
+        for category_id, node in tree.items():
+            for design_id in node.shared_designs:
+                if design_id in by_id:
+                    groups.setdefault(category_id, []).append(by_id[design_id])
+        order = list(tree)
+        first_top = (first or "").split("/", 1)[0]
+        keys = sorted(groups, key=lambda k: (k != first_top, order.index(k) if k in order else 99))
+        # La misma definición puede aparecer en varias categorías. Se comparte el
+        # catálogo y se calcula su vista previa una sola vez por solicitud.
+        catalog = list_videos() if by_id else []
+        responses = {ident: _design_response(design, catalog=catalog) for ident, design in by_id.items()}
+        return [
+            DesignGroupResponse(
+                category_path=k,
+                category_name=tree[k].display_name if k in tree else "Otros",
+                designs=[responses[d.design_id] for d in groups[k]],
+            )
+            for k in keys
+        ]
 
 
 @router.post("/explainer/briefs")
@@ -948,6 +1009,26 @@ def _translated_preview_json(target: Path) -> bytes | None:
     if translated != original:
         return json.dumps(translated, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return None
+
+
+@router.get("/explainer/stencil-library/{asset_id}/file")
+def get_stencil_library_file(asset_id: str) -> Response:
+    import re
+    from src.core.content_registry import resolve_resource
+
+    match = re.fullmatch(r"nodevisual-sil-([a-z0-9][a-z0-9-]{0,79})", asset_id)
+    if match is None:
+        raise HTTPException(status_code=404, detail="Recurso no encontrado")
+    base = layout_for_settings(settings).resources_dir / "siluetas"
+    ident = match[1]
+    expected = base / ("catalogo-nodevisual.json" if ident == "catalog" else f"png/{ident}.png")
+    try:
+        target = resolve_resource(asset_id)
+    except (KeyError, ValueError, OSError):
+        target = None
+    if target is None or target != expected.resolve() or not target.is_file():
+        raise HTTPException(status_code=404, detail="Recurso no encontrado")
+    return FileResponse(target, headers={"Cache-Control": "private, no-cache"})
 
 
 @router.get("/explainer/files/{file_path:path}")

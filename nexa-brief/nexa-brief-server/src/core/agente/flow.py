@@ -119,6 +119,8 @@ def public_status(rec: dict) -> dict:
     elif rec.get("agente_post") == "running":
         post_stage = "miniaturas" if rec.get("agente_post_kind") == "publicacion" else "revision"
         out.update(etapa=post_stage, progreso=max(progress, 90), estado="processing", siguiente="consultar_trabajo")
+    elif wait == "human_review":
+        out.update(estado="needs_review", etapa="revision", siguiente="resultado")
     elif stage == "listo":
         out.update(estado="completed", siguiente="resultado")
     elif wait == "failed" or rec.get("state") == "failed":

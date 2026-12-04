@@ -1,0 +1,168 @@
+{
+  "status": "derived-not-approved",
+  "title": "Un día cualquiera",
+  "duration_seconds": 127.97587699999997,
+  "source_files": {
+    "assets/episode.json": "22752eccbe4eb6458e7569313d12fb8401a0a03a35746e91f338b9bae5ca6948",
+    "assets/dialogue.mix.json": "e0dda17dbf2b25477aeb901ac960f06140b32ffe5304e3c5637cd9ab47554dac"
+  },
+  "source_text_episode_sha256": "22752eccbe4eb6458e7569313d12fb8401a0a03a35746e91f338b9bae5ca6948",
+  "method": "Se incluyen solo IDs say activos en scenes y presentes en dialogue.mix.json, en su orden. Texto y hablante de script del episodio principal; tiempos absolutos de la mezcla del episodio. No es transcripción auditiva.",
+  "lines": [
+    {
+      "id": "N01",
+      "t0": 0,
+      "t1": 6.377417,
+      "clip": "audio/lines/N01.wav"
+    },
+    {
+      "id": "L01",
+      "t0": 6.677417,
+      "t1": 10.741834,
+      "clip": "audio/lines/L01.wav"
+    },
+    {
+      "id": "L02",
+      "t0": 11.091834,
+      "t1": 15.033834,
+      "clip": "audio/lines/L02.wav"
+    },
+    {
+      "id": "L03",
+      "t0": 15.383834,
+      "t1": 18.476917,
+      "clip": "audio/lines/L03.wav"
+    },
+    {
+      "id": "L04",
+      "t0": 18.976917,
+      "t1": 22.039709000000002,
+      "clip": "audio/lines/L04.wav"
+    },
+    {
+      "id": "L05",
+      "t0": 22.539709000000002,
+      "t1": 26.552501000000003,
+      "clip": "audio/lines/L05.wav"
+    },
+    {
+      "id": "L06",
+      "t0": 26.902501000000004,
+      "t1": 30.847376000000004,
+      "clip": "audio/lines/L06.wav"
+    },
+    {
+      "id": "N02",
+      "t0": 35.79737600000001,
+      "t1": 41.097376000000004,
+      "clip": "audio/lines/N02.wav"
+    },
+    {
+      "id": "L08",
+      "t0": 42.897376,
+      "t1": 45.921043000000004,
+      "clip": "audio/lines/L08.wav"
+    },
+    {
+      "id": "L09",
+      "t0": 48.221043,
+      "t1": 51.272918000000004,
+      "clip": "audio/lines/L09.wav"
+    },
+    {
+      "id": "N03",
+      "t0": 51.872918000000006,
+      "t1": 56.41366800000001,
+      "clip": "audio/lines/N03.wav"
+    },
+    {
+      "id": "L10",
+      "t0": 56.713668000000006,
+      "t1": 60.169126000000006,
+      "clip": "audio/lines/L10.wav"
+    },
+    {
+      "id": "L11",
+      "t0": 60.469126,
+      "t1": 64.69279300000001,
+      "clip": "audio/lines/L11.wav"
+    },
+    {
+      "id": "L12",
+      "t0": 65.042793,
+      "t1": 67.58133500000001,
+      "clip": "audio/lines/L12.wav"
+    },
+    {
+      "id": "L13",
+      "t0": 67.98133500000002,
+      "t1": 71.04412700000002,
+      "clip": "audio/lines/L13.wav"
+    },
+    {
+      "id": "L14",
+      "t0": 71.39412700000001,
+      "t1": 74.418794,
+      "clip": "audio/lines/L14.wav"
+    },
+    {
+      "id": "L15",
+      "t0": 75.018794,
+      "t1": 80.965002,
+      "clip": "audio/lines/L15.wav"
+    },
+    {
+      "id": "L16",
+      "t0": 81.465002,
+      "t1": 83.567419,
+      "clip": "audio/lines/L16.wav"
+    },
+    {
+      "id": "L17",
+      "t0": 84.167419,
+      "t1": 87.865252,
+      "clip": "audio/lines/L17.wav"
+    },
+    {
+      "id": "L18",
+      "t0": 88.21525199999999,
+      "t1": 90.27112699999999,
+      "clip": "audio/lines/L18.wav"
+    },
+    {
+      "id": "L19",
+      "t0": 97.971127,
+      "t1": 101.99062699999999,
+      "clip": "audio/lines/L19.wav"
+    },
+    {
+      "id": "L20",
+      "t0": 103.54062699999999,
+      "t1": 106.99875199999998,
+      "clip": "audio/lines/L20.wav"
+    },
+    {
+      "id": "L21",
+      "t0": 108.14875199999997,
+      "t1": 111.96933499999997,
+      "clip": "audio/lines/L21.wav"
+    },
+    {
+      "id": "L22",
+      "t0": 112.31933499999997,
+      "t1": 118.01212699999996,
+      "clip": "audio/lines/L22.wav"
+    },
+    {
+      "id": "L24",
+      "t0": 120.01212699999996,
+      "t1": 123.47587699999997,
+      "clip": "audio/lines/L24.wav"
+    }
+  ],
+  "excluded_unvoiced": [
+    "L07",
+    "L23",
+    "N04"
+  ]
+}

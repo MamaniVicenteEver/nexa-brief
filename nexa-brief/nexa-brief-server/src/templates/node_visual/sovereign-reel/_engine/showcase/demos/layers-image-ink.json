@@ -1,0 +1,70 @@
+{
+  "engine": "sovereign",
+  "version": 1,
+  "duration": 3,
+  "fps": 30,
+  "palette": "soviet",
+  "finish": {
+    "look": "clean"
+  },
+  "assets": {
+    "ink-soldiers-a": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/ink-soldiers-a.webp"
+  },
+  "textures": {},
+  "shots": [
+    {
+      "id": "demo",
+      "label": "demo",
+      "t0": 0,
+      "t1": 3,
+      "bg": "#e9dcc0",
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "image",
+          "asset": "ink-soldiers-a",
+          "fit": "cover",
+          "ink": {
+            "color": "@red",
+            "rough": 5,
+            "dir": [
+              1,
+              0.2
+            ]
+          },
+          "anim": [
+            {
+              "t": 0,
+              "x": -0.6,
+              "reveal": 0
+            },
+            {
+              "t": 0.8,
+              "reveal": 1
+            },
+            {
+              "t": 2.4,
+              "x": 0.4,
+              "reveal": 1
+            },
+            {
+              "t": 3,
+              "reveal": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "transitions": []
+}

@@ -43,6 +43,8 @@ from src.core.explainer.publishing.opening import (
 from src.core.explainer.publishing.package import PublishPackage
 from src.core.explainer.publishing.store import PUBLISH_FILE, load_package, read_publish, save_package
 from src.core.explainer.publishing.strategies import strategies_for_review
+from src.core.explainer.publication_workspace import is_bundled_demo, publication_workspace, load_effective_package, save_effective_package
+from src.core.explainer import native_covers
 
 TOOL = KIT_DIR / "tools" / "thumbnail.py"
 
@@ -59,14 +61,30 @@ def thumbnail_file(video: ExplainerVideo, option: Option | None = None, orientat
     if orientation not in ("16x9", "9x16"):
         raise ThumbnailError(f"orientación inválida: {orientation}")
     suffix = "-9x16" if orientation == "9x16" else ""
-    root = getattr(video, "edition_path", None) or preview_directory(video.path)
+    root = getattr(video, "edition_path", None) or (publication_workspace(video) / "assets/thumbnails" if is_bundled_demo(video) else preview_directory(video.path))
     from src.core.explainer.editions.io import safe
-    return safe(root, f"thumbnail-{option or chosen_option(video)}{suffix}.jpg")
+    path = safe(root, f"thumbnail-{option or chosen_option(video)}{suffix}.jpg")
+    if getattr(video, "edition_path", None) is None and is_bundled_demo(video):
+        from src.adapters.data.runtime_paths import assert_profile_path
+        assert_profile_path(path)
+        assert_profile_path(path.with_suffix(".webp"))
+        assert_profile_path(path.with_suffix(".sha256"))
+    return path
 
 
 def _capture_digest(video: ExplainerVideo, spec: dict) -> str:
     """Invalidate captures when their text, local media or component changes."""
     digest = hashlib.sha256(json.dumps(spec, sort_keys=True, ensure_ascii=False).encode())
+    if spec.get("component") == "native-cover":
+        p = spec["params"]
+        paths = [Path(native_covers.__file__), TEMPLATES_DIR / "nodemotion/assets/fonts" / native_covers.THEMES[p["theme"]].font, TEMPLATES_DIR / "nodemotion/assets/fonts/oswald-normal-700.ttf"]
+        if p.get("image"):
+            paths.append(video.path / "assets/media" / p["image"])
+        for path in paths:
+            if not path.is_file():
+                raise ThumbnailError(f"Falta recurso de portada: {path.name}")
+            digest.update(path.read_bytes())
+        return digest.hexdigest()
     render_design = _spec_design(video, spec)
     design_file = KIT_DIR / "designs" / render_design / "design.json"
     design = json.loads(design_file.read_text(encoding="utf-8"))
@@ -100,8 +118,8 @@ def _capture_digest(video: ExplainerVideo, spec: dict) -> str:
     return digest.hexdigest()
 
 
-def capture_current(video: ExplainerVideo, option: Option, spec: dict) -> bool:
-    path = thumbnail_file(video, option)
+def capture_current(video: ExplainerVideo, option: Option, spec: dict, orientation: str = "16x9") -> bool:
+    path = thumbnail_file(video, option, orientation)
     if not path.is_file():
         return False
     stamp = path.with_suffix(".sha256")
@@ -205,6 +223,10 @@ def intro_specs(video: ExplainerVideo) -> dict[str, dict]:
     """{opción: {component, params}} de las miniaturas que este video puede tener."""
     package = _package(video)
     if package is not None:
+        if getattr(video, "edition_path", None) is None:
+            native = native_covers.native_specs(video, package)
+            if native:
+                return native
         atlas_specs = _atlas_package_specs(video, package)
         if atlas_specs:
             return atlas_specs
@@ -260,6 +282,9 @@ def choose(video: ExplainerVideo, option: Option) -> None:
             from src.core.explainer.editions.packaging import apply_package
             apply_package(video, getattr(video, "edition_path", None), updated)
             return
+        if native_covers.theme_for(video) and updated.preserve_opening:
+            save_effective_package(video, updated, strategies_for_review(video))
+            return
         save_package(video.path, updated, strategies_for_review(video))
         service.build(video)   # la elegida abre el video: beat 0, guion, manifest, portada y renders viejos
         return
@@ -273,7 +298,12 @@ async def render(
     only_missing: bool = False,
 ) -> dict[str, Path]:
     """Captura las miniaturas pedidas (las que el video puede tener) → {opción: archivo}."""
-    async with AsyncFileLock((getattr(video, "edition_path", None) or preview_directory(video.path)) / ".thumbnails.lock"):
+    lock_dir = thumbnail_file(video, "A", orientation).parent
+    if is_bundled_demo(video) and getattr(video, "edition_path", None) is None:
+        from src.adapters.data.runtime_paths import assert_profile_path
+        assert_profile_path(lock_dir / ".thumbnails.lock")
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    async with AsyncFileLock(lock_dir / ".thumbnails.lock"):
         if "C" in options:
             _validate_c(video)
         specs = intro_specs(video)
@@ -290,27 +320,33 @@ async def render(
                 continue
             with TemporaryDirectory(prefix=".thumbnail-", dir=out.parent) as temporary:
                 pending = Path(temporary) / out.name
-                proc = await asyncio.create_subprocess_exec(
-                    sys.executable, str(TOOL), str(pending), "--design", _spec_design(video, spec), "--component", spec["component"],
-                    "--params", json.dumps(spec["params"], ensure_ascii=False),
-                    "--orientation", orientation,
-                    cwd=str(BASE_DIR), stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT, start_new_session=True,
-                )
-                try:
-                    log, _ = await asyncio.wait_for(proc.communicate(), timeout=180)
-                except BaseException:
-                    if proc.returncode is None:
-                        try:
-                            os.killpg(proc.pid, signal.SIGTERM)
-                            await asyncio.wait_for(proc.wait(), timeout=10)
-                        except asyncio.TimeoutError:
-                            os.killpg(proc.pid, signal.SIGKILL)
-                            await proc.wait()
-                        except ProcessLookupError:
-                            pass
-                    raise
-                if proc.returncode or not pending.is_file() or pending.stat().st_size == 0:
-                    raise ThumbnailError(f"no se pudo capturar la miniatura {option}: {log.decode('utf-8', 'replace')[-400:]}")
+                if spec.get("component") == "native-cover":
+                    try:
+                        await asyncio.to_thread(native_covers.render_one, video, spec, pending, orientation)
+                    except (ValueError, OSError) as exc:
+                        raise ThumbnailError(str(exc)) from exc
+                else:
+                    proc = await asyncio.create_subprocess_exec(
+                        sys.executable, str(TOOL), str(pending), "--design", _spec_design(video, spec), "--component", spec["component"],
+                        "--params", json.dumps(spec["params"], ensure_ascii=False),
+                        "--orientation", orientation,
+                        cwd=str(BASE_DIR), stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT, start_new_session=True,
+                    )
+                    try:
+                        log, _ = await asyncio.wait_for(proc.communicate(), timeout=180)
+                    except BaseException:
+                        if proc.returncode is None:
+                            try:
+                                os.killpg(proc.pid, signal.SIGTERM)
+                                await asyncio.wait_for(proc.wait(), timeout=10)
+                            except asyncio.TimeoutError:
+                                os.killpg(proc.pid, signal.SIGKILL)
+                                await proc.wait()
+                            except ProcessLookupError:
+                                pass
+                        raise
+                    if proc.returncode or not pending.is_file() or pending.stat().st_size == 0:
+                        raise ThumbnailError(f"no se pudo capturar la miniatura {option}: {log.decode('utf-8', 'replace')[-400:]}")
                 pending.replace(out)
                 if pending.with_suffix(".webp").is_file():
                     pending.with_suffix(".webp").replace(out.with_suffix(".webp"))
@@ -340,4 +376,4 @@ def _package(video):
     if getattr(video, "edition_path", None) is not None:
         from src.core.explainer.editions.packaging import load_native
         return load_native(getattr(video, "edition_path", None))
-    return load_package(video.path)
+    return load_effective_package(video)

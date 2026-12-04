@@ -232,5 +232,30 @@
   },
   "dependsOn": [
     "engine/tactico/sprites/sprites.json"
-  ]
+  ],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "footsteps",
+        "title": "Pasos coordinados",
+        "description": "Cadencia de pisadas en grupo.",
+        "recommended_uses": [
+          "Formación terrestre y marcha pausada"
+        ],
+        "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+        "license": "CC0"
+      },
+      {
+        "id": "troops-war-drums",
+        "title": "Tambores graves",
+        "description": "Percusión grave y espaciada para acumular tensión.",
+        "recommended_uses": [
+          "Avance tenso o antes de una entrada"
+        ],
+        "sha256": "ae71ef0100c79bef3d4f17f4544e8050d4e7a3578a0157abad6dc9213a371393",
+        "license": "CC0"
+      }
+    ]
+  }
 }

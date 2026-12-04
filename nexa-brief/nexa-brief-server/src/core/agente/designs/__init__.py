@@ -33,6 +33,10 @@ def optional(design_id: str):
     from src.core.agent.registry import packages
 
     package = packages(settings.templates_dir).get(design_id)
+    if package is None and design_id in {"vida-en-escena", "promo-silhouette", "sovereign-reel"}:
+        # Reuse the existing canonical Showcase definition and its adjacent agent flow.
+        from src.core.agent.design_context import _package
+        package = _package(settings.templates_dir, design_id)
     if package is not None:
         return package.load_adapter()
     return importlib.import_module(f"{__name__}.{entry['adaptador']}")

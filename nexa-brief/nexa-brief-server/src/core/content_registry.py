@@ -149,6 +149,15 @@ def resolve_resource(asset_id: str) -> Path | None:
     return _resource_path(target_path)[1]
 
 
+def get_video_details(video_id: str) -> dict | None:
+    """Read only a registered video's details, without resources or logs."""
+    _layout()
+    _id(video_id, "video_id")
+    if collection("content_videos").get(video_id) is None:
+        return None
+    return documents("content_video_details").get(video_id)
+
+
 def get_video(video_id: str) -> dict | None:
     """Reúne detalles y referencias sin leer archivos de contenido ni logs."""
     _layout()

@@ -5,7 +5,7 @@
 html,body{margin:0;height:100%;background:#081e2c;color:#eee8d0;font:14px sans-serif;overflow:hidden}#stage,#stage>canvas{position:fixed;inset:0;display:block}
 #controls{position:fixed;left:3%;right:3%;bottom:3%;background:#081e2cee;border:1px solid #748d99;border-radius:8px;padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}select{max-width:70vw}button,select{background:#163749;color:inherit;border:1px solid #748d99;border-radius:4px;padding:6px}input{flex:1;min-width:120px}#status{width:100%;font-size:12px}body[data-headless] #controls,body[data-bare] #controls{display:none}
 body[data-aspect] #stage{display:flex;align-items:center;justify-content:center}body[data-aspect] #stage>canvas{position:static;inset:auto}#error{position:fixed;inset:10% 5% auto;padding:16px;background:#081e2c;color:#eee8d0;z-index:10}
-</style></head><body><audio id="audio" preload="none"></audio><div id="stage"></div>
+.preview-sound{position:fixed;z-index:11;left:10px;bottom:10px;display:flex;gap:6px;max-width:calc(100% - 58px);padding:5px;background:#081e2c;border:1px solid #90a4ae;border-radius:7px}.preview-sound select{min-width:0;max-width:48vw}.preview-sound button{flex-shrink:0}body:not([data-bare]) .preview-sound{top:14px;bottom:auto}</style></head><body><audio id="audio" preload="none"></audio><div id="stage"></div>
 <div id="controls"><select id="catalog" aria-label="Componente"><option value="">Escena núcleo</option></select><button id="play">Reproducir</button><input id="time" type="range" min="0" max="14" step="0.01" value="0" aria-label="Tiempo"><output id="stamp">0.00 s</output><span id="status">Preparando…</span></div>
 <p id="error" role="alert" hidden></p>
 <script>function showGalleryError(event){console.error("Error en vista previa táctica", event.reason || event.error || event.message);const output=document.querySelector('#error');if(parent!==window)parent.postMessage({type:'nexa-animation-error'},'*');output.hidden=false;output.textContent='No se pudo cargar la vista previa del componente. Revisá el nombre y los recursos de la galería.';}addEventListener('error',showGalleryError);addEventListener('unhandledrejection',showGalleryError);</script>
@@ -22,7 +22,8 @@ if(['9x16','16x9'].includes(aspect))document.body.dataset.aspect=aspect;
 await loadComponents();
 const declaredResponse=await fetch(new URL('../../engine/tactico/components.json',import.meta.url));
 if(!declaredResponse.ok)throw Error(`Catálogo: ${declaredResponse.status}`);
-const declared=new Set((await declaredResponse.json()).components.map(component=>component.name));
+const components=new Map((await declaredResponse.json()).components.map(component=>[component.name,component]));
+const declared=new Set(components.keys());
 for(const def of Tactico.list().sort((a,b)=>a.name.localeCompare(b.name))){if(!def.demo||!declared.has(def.name))continue;const option=document.createElement('option');option.value=def.name;option.textContent=def.name;picker.append(option);}
 picker.value=only||query.get('component')||'';
 if(only&&(!declared.has(only)||!Tactico.get(only)?.demo))throw Error(`Componente sin demo: ${only}`);
@@ -53,7 +54,7 @@ else if(picker.value){
 }
 if(['white','dark','checker'].includes(query.get('bg'))){
   const {preview}=await import('./animation-preview.js');
-  await preview({query,alternate});
+  await preview({query,alternate,soundReferences:components.get(picker.value)?.sonido?.referencias});
   const missing=window.__animationPreview?.missing?.length||0;
   status.textContent=missing?`Vista lista · ${missing} recursos tácticos faltantes`:'Vista previa lista';
 }else{

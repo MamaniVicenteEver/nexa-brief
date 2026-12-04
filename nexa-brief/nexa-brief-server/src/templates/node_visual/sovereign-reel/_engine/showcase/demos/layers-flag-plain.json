@@ -1,0 +1,56 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 4,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {},
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 4,
+   "bg": "#f4efe4",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "flag",
+     "x": -4.0,
+     "y": -2.6,
+     "w": 8,
+     "rot": 4,
+     "cloth": {
+      "field": "@red",
+      "ratio": 1.5
+     },
+     "pole": {
+      "length": 0
+     },
+     "wind": {
+      "amp": 0.24,
+      "freq": 1.0,
+      "speed": 0.7,
+      "droop": 0.1
+     },
+     "seed": 7
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

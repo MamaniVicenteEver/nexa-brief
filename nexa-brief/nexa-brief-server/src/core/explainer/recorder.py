@@ -42,6 +42,8 @@ from src.core.notification import Notification
 from src.core.schedule import queue_repository
 from src.core.explainer import thumbnails
 from src.core.explainer.episode_runtime import validate_atlas_episode_entry
+from src.core.explainer.native_playback import OptionalCards, RECORDING_FORMATS, read_cards
+from src.core.explainer.production_templates import managed_recording_category, shared_demo
 from src.core.explainer.render_cache import render_current, render_signature, stamp_render
 from src.core.explainer.publishing.store import read_publish
 from src.core.explainer.catalog import KIT_DIR, ExplainerVideo
@@ -71,8 +73,8 @@ def render_filename(video_id: str, fmt: str, seconds: int | None) -> str:
 
 def _refresh_v3_manifest(video: ExplainerVideo, format_paths: dict[str, Path]) -> None:
     """kit.py writes the manifest before managed renders leave the workspace."""
-    if video.edition_path is not None:
-        return  # Native recordings never replace the original edition's manifest.
+    if video.edition_path is not None or shared_demo(settings.templates_dir, video.video_id) == video.path:
+        return  # Registry tracks recordings of managed editions and bundled demos.
     path = video.path / "manifest.json"
     if not path.is_file():
         return
@@ -170,6 +172,7 @@ async def run_kit_render(
     on_output: RenderOutputCallback | None = None,
     output_dir: Path | None = None,
     edition_path: Path | None = None,
+    cards: OptionalCards | None = None,
 ) -> None:
     """Llama a `kit.py render <id>` leyendo su salida en vivo línea a línea."""
     env = os.environ.copy()
@@ -186,7 +189,29 @@ async def run_kit_render(
         return None
 
     commands = []
-    if edition_path is None:
+    if cards is not None:
+        from src.config.content_paths import content_key
+        from src.core.explainer.catalog import get_video
+
+        video = get_video(video_id)
+        if video is None or video.design not in RECORDING_FORMATS or output_dir is None:
+            raise RenderError("No se pudo resolver la producción nativa registrada")
+        page = content_key(video.path / "index.html")
+        sizes = {"9x16": "1080x1920", "16x9": "1920x1080"}
+        for fmt in formats:
+            if fmt not in RECORDING_FORMATS[video.design]:
+                raise RenderError(f"Formato inválido: {fmt}")
+            cmd = [sys.executable, str(settings.templates_dir / "_tools/nodemotion/promo/compiler/render_promo.py"),
+                   page, str(output_dir / render_filename(video_id, fmt, seconds)),
+                   "--size", sizes[fmt], "--workers", "4"]
+            if seconds:
+                cmd += ["--to", str(seconds)]
+            if cards.intro:
+                cmd.append("--intro")
+            if cards.outro:
+                cmd.append("--outro")
+            commands.append((fmt, cmd))
+    elif edition_path is None:
         cmd = [sys.executable, str(KIT_CLI), "render", video_id, "--formats", ",".join(formats)]
         if seconds:
             cmd += ["--seconds", str(seconds)]
@@ -288,6 +313,7 @@ class RecordJob:
     revision: str | None = None
     title: str = ""
     publication_hold: bool = False
+    cards: OptionalCards | None = None
 
     @property
     def seconds(self) -> int | None:
@@ -392,6 +418,15 @@ class ExplainerRecorder:
                     selector: (PLATFORM_FORMAT[selector.split(":", 1)[0]],)
                     for selector in selectors
                 }
+        allowed = RECORDING_FORMATS.get(video.design)
+        if allowed and (unsupported := set(resolved_formats).difference(allowed)):
+            raise ValueError(f"{video.design} no admite: {', '.join(sorted(unsupported))}")
+        layout = layout_for_settings(settings)
+        cards = None
+        if layout.schema_version >= 3:
+            managed_recording_category(video.path, settings.templates_dir, layout.productions_dir)
+            if allowed and video.edition_path is None:
+                cards = read_cards(video)
         if video.edition_path is not None and any(
             job.video_id == video.video_id and job.locale == video.locale and job.revision == video.revision
             and job.state in (RecordState.queued, RecordState.rendering, RecordState.publishing)
@@ -417,6 +452,7 @@ class ExplainerRecorder:
             revision=video.revision,
             title=video.youtube_title or video.title,
             publication_hold=publication_hold,
+            cards=cards,
         )
         self._jobs[job.job_id] = job
         task = asyncio.create_task(self._run(job, video))
@@ -482,6 +518,10 @@ class ExplainerRecorder:
         src_dir = render_dir / "preview" if seconds else render_dir
         profile_layout = layout_for_settings(settings)
         direct = profile_layout.schema_version >= 2
+        managed_v3 = profile_layout.schema_version >= 3
+        bundled = managed_v3 and shared_demo(settings.templates_dir, video.video_id) == video.path
+        render_category = (managed_recording_category(video.path, settings.templates_dir, profile_layout.productions_dir)
+                           if managed_v3 else video.category_path)
         recording_id = uuid.uuid4().hex[:8]
         job.recording_id = recording_id
         log_path = None
@@ -509,7 +549,7 @@ class ExplainerRecorder:
             src_dir.mkdir(parents=True, exist_ok=True)
 
         job.state = RecordState.rendering
-        signature = render_signature(video)
+        signature = render_signature(video, cards=job.cards) if job.cards is not None else render_signature(video)
         missing = tuple(f for f in job.formats if not render_current(
             src_dir / render_filename(video.video_id, f, seconds), signature,
         ))
@@ -541,6 +581,10 @@ class ExplainerRecorder:
                 if not any(p.name == "edition_path" or p.kind == inspect.Parameter.VAR_KEYWORD for p in parameters):
                     raise RenderError("El grabador no admite revisiones por idioma")
                 kwargs["edition_path"] = video.edition_path
+            if job.cards is not None:
+                if not any(p.name == "cards" or p.kind == inspect.Parameter.VAR_KEYWORD for p in parameters):
+                    raise RenderError("El grabador no admite las tarjetas del video")
+                kwargs["cards"] = job.cards
             await self._render(video.video_id, seconds, missing, **kwargs)
             for fmt in missing:
                 stamp_render(src_dir / render_filename(video.video_id, fmt, seconds), signature)
@@ -551,13 +595,14 @@ class ExplainerRecorder:
 
         out_dir = ((video.edition_path or video.path) if profile_layout.schema_version >= 3 else
                    src_dir if direct else self._output_root / video.category_path / video.design / video.video_id)
+        if managed_v3 and (bundled or video.design in RECORDING_FORMATS):
+            out_dir = profile_layout.data_dir / "explainer" / "recordings" / video.video_id / recording_id
+            assert_profile_path(out_dir)
         if not direct:
             out_dir = out_dir / (f"preview-{seconds}s" if seconds else recording_id)
         out_dir.mkdir(parents=True, exist_ok=True)
         job.output_dir = str(out_dir)
         format_paths = {}
-        render_category = (video.path.resolve().relative_to(profile_layout.productions_dir.resolve()).parts[0]
-                           if profile_layout.schema_version >= 3 else video.category_path)
         for fmt in job.formats:
             src = src_dir / render_filename(video.video_id, fmt, seconds)
             if not src.exists():
@@ -603,7 +648,9 @@ class ExplainerRecorder:
                                      log_id=job.log_id, duration=job.duration, locale=video.locale,
                                      revision=video.revision, title=video.youtube_title or video.title)
 
-        if profile_layout.schema_version >= 3 and video.edition_path is not None:
+        if managed_v3 and (bundled or video.design in RECORDING_FORMATS):
+            thumbnail_dir = out_dir
+        elif profile_layout.schema_version >= 3 and video.edition_path is not None:
             # A later A/B/C choice must not replace a thumbnail already queued
             # with an older recording, even inside the same language revision.
             thumbnail_dir = next(iter(format_paths.values())).parent

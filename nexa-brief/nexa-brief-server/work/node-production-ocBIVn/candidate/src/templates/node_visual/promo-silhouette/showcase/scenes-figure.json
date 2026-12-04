@@ -1,0 +1,73 @@
+{
+  "name": "figure",
+  "duration": 2.0,
+  "theme": "noir-crimson",
+  "scenes": [
+    {
+      "id": "s20-stance",
+      "type": "figure",
+      "start": 0,
+      "end": 2.0,
+      "bg": "ink",
+      "params": {
+        "figures": [
+          {
+            "pose": "hands-hips",
+            "x": [
+              [
+                0,
+                0.74
+              ],
+              [
+                2,
+                0.72,
+                "linear"
+              ]
+            ],
+            "y": 1.22,
+            "h": 1.15,
+            "fill": "paper",
+            "build": "slim",
+            "hair": "long",
+            "props": [
+              {
+                "type": "pistol",
+                "hand": "back"
+              }
+            ],
+            "sil": "person-hands-hips-woman"
+          }
+        ],
+        "floor": {
+          "pts": [
+            [
+              0,
+              0.83
+            ],
+            [
+              0.44,
+              1.02
+            ],
+            [
+              0,
+              1.02
+            ]
+          ],
+          "color": "paper"
+        }
+      }
+    }
+  ],
+  "credits": [
+    {
+      "start": 0.15000000000000568,
+      "end": 1.9000000000000057,
+      "x": 0.4,
+      "y": 0.56,
+      "on": "ink",
+      "lines": [
+        "VALERIA DUARTE"
+      ]
+    }
+  ]
+}

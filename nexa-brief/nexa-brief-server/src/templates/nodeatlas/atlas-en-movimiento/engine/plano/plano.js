@@ -4,6 +4,9 @@ import {createTiles} from './tiles.js';
 import {createTerritories} from './territories.js';
 import {blurSettings,sampleTimes,createBlur} from './blur.js';
 import {applyComponentDefaults} from '../tactico/episode-data.js';
+import {createCineLook,drawCineLight} from './cine.js';
+import {createCineDirection} from './cine-direccion.js';
+import {createCineLabels} from '../tactico/cine-layout.js';
 
 async function readTileInventory(manifest) {
   if (!manifest) return null;
@@ -59,7 +62,7 @@ function prepareMap(c,times,W,H){
   g.fillStyle=c.look.background;g.fillRect(0,0,view.W,view.H);drawMap(g,c,view,times.at(-1));
   c.sampleMap={view,bitmap:c.mapBitmap};c.lastMode='affine';
 }
-function drawSample(g,c,t){
+function drawSample(g,c,t,cineOpacity){
   const {W,H}=c.st,view=createView(c.camera.at(t),W,H);
   g.save();g.resetTransform();g.globalAlpha=1;g.globalCompositeOperation='source-over';
   g.fillStyle=c.look.background;g.fillRect(0,0,W,H);
@@ -67,21 +70,47 @@ function drawSample(g,c,t){
     g.save();g.setTransform(...multiply(view.mercatorToScreen,c.sampleMap.view.screenToMercator));
     g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(c.sampleMap.bitmap,0,0);g.restore();
   }else drawMap(g,c,view,t);
+  const cue=c.cineDirection?.lightAt(t);
+  const target=cue?.strength>0&&view.project(...cue.center);
+  const light=target?.visible&&target.x>=0&&target.x<=W&&target.y>=0&&target.y<=H
+    ?{x:target.x,y:target.y,radius:cue.radius*Math.min(W,H),strength:cue.strength}:null;
+  if(c.cine)c.cine.drawVeil(g,W,H,cineOpacity,light);
+  else if(light)drawCineLight(g,W,H,cineOpacity,light);
+  else if(cineOpacity>0){
+    g.fillStyle=`rgba(4,6,7,${cineOpacity})`;
+    g.fillRect(0,0,W,H);
+  }
   // GANCHO tactico: items de la biblioteca (../tactico/core.js) se dibujan por muestra, asi se desenfocan con el mapa.
-  if(c.tactico)c.tactico.draw(g,view,t,{sample:true});
+  if(c.tactico){
+    const plan=c.cineDirection?.labelsAt(t);
+    const cineLabels=plan?createCineLabels(plan,c.scene.formato,W,H):undefined;
+    c.tactico.draw(g,view,t,{sample:true,cineLayer:c.cine?'imagen':undefined,cineLabels});
+    cineLabels?.draw(g);
+  }
   g.restore();
 }
-function stillKey(c,t,W,H){
+function stillKey(c,t,W,H,cineOpacity){
   const alphas=c.highlights.map(layer=>{
     const dur=Math.max(.001,layer.dur??.35);
     return Math.max(0,Math.min(1,(t-layer.t)/dur))*(layer.out==null?1:Math.max(0,Math.min(1,1-(t-layer.out)/dur)));
   });
   // Solo el bitmap del mapa se reutiliza; intro/captions/media siguen en Proto.
   // El key incluye el contenido visible y la cobertura, nunca el orden del seek.
-  return JSON.stringify([W,H,c.camera.at(t),alphas,c.look,c.tiles.stats().loaded,c.tactico?c.tactico.key(t):null]);
+  const key=[W,H,c.camera.at(t),alphas,c.look,c.tiles.stats().loaded,c.tactico?c.tactico.key(t):null];
+  if(c.cine||c.cineDirection)key.push(cineOpacity);
+  const light=c.cineDirection?.lightAt(t);
+  if(light)key.push(light);
+  const labels=c.cineDirection?.labelsAt(t);
+  if(labels)key.push(labels);
+  return JSON.stringify(key);
 }
 Proto.run({
   name:'atlas-plano',sceneOptIn:true,allowSceneQuery:true,theme:{captions:{"enabled":true,"maxWords":3,"size":45,"reductionPercent":35.6,"y":0.9,"yLandscape":0.915,"yOffsetLandscape":10,"font":"AtlasDisplay, sans-serif","color":"#ffffff","stroke":true,"strokeColor":"#000000","background":""}},fonts:[],
+  audioSource(config,scene,query){
+    const audio=config.audio;
+    const selected=query.get('estilo')||scene.estilo||config.estilo||'v4-atlas';
+    return audio?.cinematicStyle&&audio.cinematicStyle!==selected ? audio.originalSrc : audio?.src;
+  },
   missingTiles:()=>window.__atlas.missingTiles(),
   async setup(c){
     context=c;const started=performance.now(),{scene,T}=c;
@@ -105,16 +134,43 @@ Proto.run({
       if(c.C?.estiloOverrides || scene.estiloOverrides) scene.estiloOverrides=deepMerge(c.C?.estiloOverrides||{},scene.estiloOverrides||{});
       {try{ // el estilo fija el grado del mapa y la cámara; las opciones de la URL (cuadros, velos, mapa, subtítulo) los ajustan
         const E=await readJSON(new URL(`../tactico/estilos/${scene.estilo||'v4-atlas'}.json`,import.meta.url)),q=new URLSearchParams(location.search),num=(k,d)=>q.has(k)&&Number.isFinite(+q.get(k))?+q.get(k):d,lerp=(a,b,u)=>a+(b-a)*u;
-        if(E.mapa?.look){const k=num('mapa',0)/100,L=E.mapa.look,B=c.look;c.look={...B};for(const key of Object.keys(L))if(typeof L[key]==='number'&&typeof B[key]==='number')c.look[key]=lerp(B[key],L[key],k);else c.look[key]=L[key];}
+        if(scene.estilo==='v3-cine'&&scene.formato==='escritorio'){
+          c.cine=createCineLook(deepMerge(E,scene.estiloOverrides||{}));
+        }
+        const mapDarkening=num('mapa',0)/100;
+        if(E.mapa?.look){const k=c.cine?1:mapDarkening,L=E.mapa.look,B=c.look;c.look={...B};for(const key of Object.keys(L))if(typeof L[key]==='number'&&typeof B[key]==='number')c.look[key]=lerp(B[key],L[key],k);else c.look[key]=L[key];}
+        if(c.cine){
+          // El control compartido empieza en 0. En Cine añade sombra a su propia base.
+          c.look.brightness*=1-0.12*Math.max(0,Math.min(1,mapDarkening));
+          c.look.ocean={...c.look.ocean,...c.cine.ocean};
+        }
         if(c.look.vignette)c.look={...c.look,vignette:{...c.look.vignette,opacity:c.look.vignette.opacity*num('velos',0)/100}};
         const ov={},cu=num('cuadros',15);if(cu>0)ov.paneles={visible:true,opacidad:cu/100,por:{titular:{visible:false},callout:{visible:false},leyenda:{visible:false},ficha:{visible:true},documento:{visible:true}}};
-        const tr={};if(q.get('subtitulo'))tr.posicion=q.get('subtitulo');if(q.has('subAncho'))tr.ancho=num('subAncho',60);if(q.has('subPalabras'))tr.palabras=num('subPalabras',3);
+        const tr={};
+        if(q.get('subtitulo'))tr.posicion=q.get('subtitulo');
+        if(q.has('subAncho'))tr.ancho=num('subAncho',60);
+        if(q.has('subPalabras')){
+          tr.palabras=num('subPalabras',3);
+          if(scene.estilo==='v3-cine'&&tr.palabras!==3)tr.frases=false;
+        }
         if(Object.keys(tr).length)ov.estilos={transcripcion:tr};
         if(Object.keys(ov).length){const {deepMerge}=await import('../tactico/util.js');scene.estiloOverrides=deepMerge(scene.estiloOverrides||{},ov);}
         c.camZoom=(E.camara?.zoom||{})[(innerWidth>innerHeight?'escritorio':'movil')]||0;
       }catch(e){console.warn('[atlas-plano] opciones de estilo',e);}}
-      const wrapCam=cam=>{const k=c.camZoom||0;if(!k||cam.__z)return cam;const at=cam.at.bind(cam);cam.at=t=>{const p=at(t);return {...p,zoom:p.zoom+k};};cam.__z=1;return cam;};c.wrapCam=wrapCam;
       scene.items=applyComponentDefaults(scene.items,c.C?.componentDefaults,scene.componentDefaults);
+      c.cineDirection=createCineDirection(scene);
+      c.wrapCam=cam=>{
+        const zoom=c.camZoom||0;
+        if((!zoom&&!c.cineDirection)||cam.__z)return cam;
+        const at=cam.at.bind(cam);
+        cam.at=t=>{
+          const pose=at(t);
+          const scaled=zoom?{...pose,zoom:pose.zoom+zoom}:pose;
+          return c.cineDirection?.cameraAt(scaled,t,c.st.W,c.st.H)??scaled;
+        };
+        cam.__z=1;
+        return cam;
+      };
       tm.expandScene(scene,{T});c.tacticoModule=tm;
     }
     c.geo=shared.createGeo(scene,{},[collection]);c.camera=shared.createCamera(shared.cameraKeys(scene,c.geo,T,c.st.W));if(c.wrapCam)c.camera=c.wrapCam(c.camera);
@@ -154,15 +210,23 @@ Proto.run({
     // Skia raster evita la teselación WebGL de miles de costas en SwiftShader.
     // Se conserva resolución completa y se copia un único bitmap al canvas de Proto.
     if(!c.frame||c.frame.width!==W||c.frame.height!==H)c.frame=new OffscreenCanvas(W,H);
-    const key=times.length===1?stillKey(c,t,W,H):null;
+    const cineOpacity=(c.cine||c.cineDirection)
+      ?Math.max(0,Math.min(1,(c.cine?.veilAt(t)??0)+(c.cineDirection?.veilAt(t)??0))):undefined;
+    const key=times.length===1?stillKey(c,t,W,H,cineOpacity):null;
     if(key&&key===c.frameKey)c.cachedFrames=(c.cachedFrames||0)+1;
     else{
       const g=c.frame.getContext('2d',{willReadFrequently:true});g.resetTransform();g.globalAlpha=1;g.globalCompositeOperation='source-over';
-      let mark=performance.now();prepareMap(c,times,W,H);c.blur.draw(g,times,W,H,(target,time)=>drawSample(target,c,time));
+      let mark=performance.now();prepareMap(c,times,W,H);c.blur.draw(g,times,W,H,(target,time)=>drawSample(target,c,time,cineOpacity));
       c.phases.blur=performance.now()-mark-c.phases.tiles-c.phases.territories;
       mark=performance.now();finishLook(g,c);c.phases.look=performance.now()-mark;
     }
-    c.frameKey=key;const present=performance.now();c.g.drawImage(c.frame,0,0);c.phases.present=performance.now()-present;
+    c.frameKey=key;const present=performance.now();c.g.drawImage(c.frame,0,0);
+    if(c.cine){
+      const cineBandHeight=c.cine.drawBands(c.g,W,H);
+      const view=createView(c.camera.at(t),W,H);
+      c.tactico.draw(c.g,view,t,{cineLayer:'bandas',cineBandHeight});
+    }
+    c.phases.present=performance.now()-present;
     c.renderMs=performance.now()-start;timings.push(c.renderMs);if(timings.length>120)timings.shift();
   },
   resize(c){

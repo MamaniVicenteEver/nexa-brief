@@ -1,0 +1,65 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 3,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {},
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 3,
+   "bg": "#e9dcc0",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "text",
+     "text": "НИ ШАГУ НАЗАД!",
+     "h": 1.9,
+     "color": "@red",
+     "rot": -2.5,
+     "letterSpacing": 0.02,
+     "anim": [
+      {
+       "t": 0,
+       "s": 1.25,
+       "o": 0
+      },
+      {
+       "t": 0.35,
+       "s": 1.0,
+       "o": 1,
+       "ease": "outCubic"
+      },
+      {
+       "t": 2.6,
+       "s": 1.04,
+       "o": 1
+      },
+      {
+       "t": 3,
+       "o": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

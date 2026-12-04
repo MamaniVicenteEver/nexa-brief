@@ -1,0 +1,86 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 4,
+ "fps": 30,
+ "palette": "usa",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {},
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 4,
+   "bg": "#f4efe4",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "flag",
+     "x": -3.6,
+     "y": -2.2,
+     "w": 7.2,
+     "rot": -10,
+     "cloth": {
+      "ratio": 1.9,
+      "stripes": [
+       "@red",
+       "#ffffff",
+       "@red",
+       "#ffffff",
+       "@red",
+       "#ffffff",
+       "@red",
+       "#ffffff",
+       "@red",
+       "#ffffff",
+       "@red",
+       "#ffffff",
+       "@red"
+      ],
+      "canton": {
+       "color": "@blue",
+       "w": 0.4,
+       "h": 0.5384615384615384,
+       "stars": {
+        "rows": 9,
+        "cols": 6,
+        "stagger": true,
+        "size": 0.055,
+        "color": "#ffffff"
+       }
+      }
+     },
+     "pole": {
+      "width": 0.12,
+      "length": 9,
+      "color": "#1d1511"
+     },
+     "wind": {
+      "amp": 0.42,
+      "freq": 1.55,
+      "speed": 1.05,
+      "droop": 0.14,
+      "curl": 0.35
+     },
+     "light": 1.6,
+     "gloss": 0.08
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

@@ -10,46 +10,108 @@ Al delegar: [PLANTILLA-BRIEF.md](../../../../../skills/PLANTILLA-BRIEF.md). Al e
 
 ## Componentes de binary
 
-- **`binary.title`** — Título de apertura GIGANTE hecho de 0 y 1 (~80% del cuadro, estilo cartel: cada renglón ocupa todo el ancho) con antetítulo y línea; las partículas convergen desde el polvo. Parámetros: text*, textPortrait, kicker, fit(lines|block), font, fill, morph
-  `{"use": "binary.title", "params": {"text": "EL HOMBRE\nQUE ROMPIÓ\nENIGMA", "textPortrait": "EL HOMBRE\nQUE\nROMPIÓ\nENIGMA", "kicker": "ALAN TURING · 1940"}}`
-- **`binary.word`** — Palabra o número grande hecho de glifos (momentos de alto impacto: '159 TRILLONES', '1952'), con rótulo arriba y nota abajo. Parámetros: text*, kicker, note, size, font, morph
-  `{"use": "binary.word", "params": {"text": "159\nTRILLONES", "kicker": "COMBINACIONES POSIBLES", "note": "UN NÚMERO DE 21 CIFRAS"}}`
-- **`binary.portrait`** — Retrato (o cualquier foto) reconstruido como grilla de 0 y 1: el brillo de la imagen define la opacidad de cada dígito. Parámetros: src*, caption, sub, size, contrast, brightness, threshold, counter, cell, morph
-  `{"use": "binary.portrait", "params": {"src": "assets/media/turing.jpg", "caption": "Alan Turing", "counter": {"from": 2026, "to": 1940, "label": ""}}}`
-- **`binary.icon`** — Silueta de un objeto hecha de glifos (bombilla, llave, barco, submarino, manzana, reloj…), con etiqueta tipo 'tag' y pie. Parámetros: icon*, size, tag, caption, outline, spin, morph
-  `{"use": "binary.icon", "params": {"icon": "key", "tag": "LA LLAVE", "caption": "palabras previsibles"}}`
-- **`binary.orbit`** — Ciclo: forma central de glifos dentro de un anillo punteado con 2-6 etapas alrededor; un punto recorre el anillo y la etapa activa se ilumina. Parámetros: icon, labels, tags, period, morph
-  `{"use": "binary.orbit", "params": {"icon": "gear", "labels": ["PROBAR", "OBSERVAR", "AJUSTAR", "REPETIR"], "tags": ["INTENTO 1", "INTENTO 2"]}}`
-- **`binary.grid`** — Grilla de N copias de una forma que van apareciendo una a una con un contador ('VERSIONES 08'): muestra repetición, escala o cantidad. Parámetros: icon, count, label, revealSec, morph
-  `{"use": "binary.grid", "params": {"icon": "bulb", "count": 16, "label": "VERSIONES"}}`
-- **`binary.chart`** — Curva de datos hecha de glifos que se dibuja de izquierda a derecha sobre ejes finos; etiqueta en el punto final ('DÍAS → HORAS'). Parámetros: curve(decay|growth|linear|s), startLabel, endLabel, axisX, axisY, drawSec, morph
-  `{"use": "binary.chart", "params": {"curve": "decay", "startLabel": "DÍAS", "endLabel": "HORAS", "axisX": "TIEMPO"}}`
-- **`binary.tunnel`** — Túnel de anillos concéntricos de glifos que gira y avanza hacia la cámara: pausa dramática, viaje en el tiempo, 'entrar' en una idea. Parámetros: rings, speed, text, morph
-  `{"use": "binary.tunnel", "params": {"rings": 14, "text": ""}}`
-- **`binary.rays`** — Haz de líneas de glifos que salen de un punto: abanico de caminos posibles, 'X' de contradicción o estallido radial; se dibujan del centro hacia afuera. Parámetros: mode(fan|x|burst), count, highlight, label, drawSec, morph
-  `{"use": "binary.rays", "params": {"mode": "fan", "count": 10, "label": "10 CAMINOS"}}`
-- **`binary.frame`** — Foto real (blanco y negro) dentro de un marco de glifos punteado, con título en serif y ficha mono: documento histórico, lugar, objeto real. Parámetros: src*, title, sub, ar, size, tilt, morph, logo, logoName, logoPos(auto|top-left|top-right|bottom-left|bottom-right), logoSize, logoInvert
-  `{"use": "binary.frame", "params": {"src": "assets/media/bletchley.jpg", "title": "Bletchley Park", "sub": "INGLATERRA · 1939–1945"}}`
-- **`binary.bubble`** — Globo de diálogo de contorno con tres puntos que 'escriben' (esperar una respuesta, una pregunta en el aire). Parámetros: text, size, morph
-  `{"use": "binary.bubble", "params": {"text": ""}}`
-- **`binary.floor`** — Piso infinito en perspectiva hecho de filas de glifos que se desplazan hacia la cámara (vacío, inmensidad, final reflexivo). Parámetros: text, speed, morph
-  `{"use": "binary.floor", "params": {"text": "¿Y AHORA?"}}`
+- **`binary.title`** — Título de apertura GIGANTE hecho de 0 y 1 (~80% del cuadro, estilo cartel: cada renglón ocupa todo el ancho) con antetítulo y línea; las partículas convergen desde el polvo. Parámetros: text*, textPortrait, kicker, treatment(classic|clear), fit(lines|block), font, fill, morph
+  `{"use": "binary.title", "params": {"text": "LA NOCHE\nQUE CAMBIÓ\nBERLÍN", "textPortrait": "LA NOCHE\nQUE CAMBIÓ\nBERLÍN", "kicker": "BERLÍN · 1989", "fill": 0.93, "treatment": "clear"}}`
+- **`binary.word`** — Palabra o número grande hecho de glifos. Parámetros: text*, kicker, note, textPortrait, treatment(classic|clear), size, font, morph
+  `{"use": "binary.word", "params": {"text": "LA SEÑAL\nSE APAGÓ", "kicker": "ATLÁNTICO · 1858", "note": "EL CABLE DEJÓ DE RESPONDER", "treatment": "clear"}}`
+- **`binary.portrait`** — Retrato en glifos 0 y 1. Parámetros: src*, caption, portraitShape(classic|circle|square), zoom, focusX, focusY, sub, size, contrast, brightness, threshold, counter, cell, morph
+  `{"use": "binary.portrait", "params": {"src": "assets/media/turing.jpg", "caption": "Alan Turing", "sub": "RETRATO DE JUVENTUD", "portraitShape": "circle", "zoom": 1.45, "focusX": 0.51, "focusY": 0.3, "cell": 1.35, "contrast": 1.18}}`
+- **`binary.icon`** — Construye un objeto con 0 y 1. Parámetros: icon*, size, tag, caption, treatment(classic|clear), outline, spin, morph, callouts
+  `{"use": "binary.icon", "params": {"icon": "cableShip", "tag": "BUQUE CABLERO", "caption": "ESQUEMA DE UN BARCO PARA TENDER CABLE", "size": 0.97, "treatment": "clear", "callouts": [{"label": "RODILLO", "x": 0.14, "y": 0.69}, {"label": "BRAZO DE CARGA", "x": 0.76, "y": 0.52}]}}`
+- **`binary.orbit`** — Ciclo: forma central de glifos dentro de un anillo punteado con 2-6 etapas alrededor; un punto recorre el anillo y la etapa activa se ilumina. Parámetros: icon, labels, tags, treatment(classic|clear), period, morph
+  `{"use": "binary.orbit", "params": {"icon": "gear", "labels": ["PROBAR", "MEDIR", "AJUSTAR", "REPETIR"], "tags": ["CICLO DE PRUEBAS"], "period": 4, "treatment": "clear"}}`
+- **`binary.grid`** — Un tablero modular ensambla y enciende copias de un objeto. Parámetros: icon, count, label, revealSec, morph
+  `{"use": "binary.grid", "params": {"icon": "waves", "count": 12, "label": "ESTACIONES DE RELEVO", "revealSec": 3.2}}`
+- **`binary.chart`** — Curva de datos hecha de glifos que se dibuja de izquierda a derecha sobre ejes finos; etiqueta en el punto final ('DÍAS → HORAS'). Parámetros: curve(decay|growth|linear|s), startLabel, endLabel, axisX, axisY, treatment(classic|clear), drawSec, morph
+  `{"use": "binary.chart", "params": {"curve": "decay", "startLabel": "SEÑAL FUERTE", "endLabel": "SEÑAL DÉBIL", "axisX": "DISTANCIA · ESQUEMA", "treatment": "clear"}}`
+- **`binary.tunnel`** — Anillos de 0 y 1 avanzan hacia la cámara. Parámetros: rings, speed, text, morph
+  `{"use": "binary.tunnel", "params": {"rings": 14, "text": "A TRAVÉS DEL TIEMPO"}}`
+- **`binary.rays`** — Un pulso viaja por circuitos de 0 y 1 hasta terminales visibles. Parámetros: mode(fan|x|burst), count, highlight, label, drawSec, morph
+  `{"use": "binary.rays", "params": {"mode": "fan", "count": 7, "highlight": 4, "label": "UNA SEÑAL, SIETE RUTAS", "drawSec": 2.25}}`
+- **`binary.frame`** — Foto documental en blanco y negro rodeada por dígitos. Parámetros: src*, title, sub, ar, treatment(classic|archive), fit(cover|contain), focusX, focusY, size, tilt, morph, logo, logoName, logoPos(auto|top-left|top-right|bottom-left|bottom-right), logoSize, logoInvert
+  `{"use": "binary.frame", "params": {"src": "assets/media/bletchley.jpg", "title": "Bletchley Park", "sub": "INGLATERRA · ARCHIVO", "treatment": "archive", "fit": "contain", "size": 0.88}}`
+- **`binary.bubble`** — Globo de diálogo trazado en dígitos blancos. Parámetros: text, size, morph
+  `{"use": "binary.bubble", "params": {"text": "¿ALGUIEN\nNOS ESCUCHA?", "size": 0.9}}`
+- **`binary.floor`** — Un piso en perspectiva de 0 y 1 fluye desde el horizonte. Parámetros: text, speed, morph
+  `{"use": "binary.floor", "params": {"text": "¿QUÉ QUEDÓ DESPUÉS?"}}`
 - **`binary.introv1`** — Miniatura de solo texto en el estilo monocromo de binary: el título hecho de partículas 0/1, en blanco puro, con la fecha en letras blancas encima. Parámetros: text*, textPortrait, kicker, fit(lines|block), font, fill, morph, highlight, sub, glow
   `{"use": "binary.introv1", "params": {"text": "EL HOMBRE\nQUE ROMPIÓ\nENIGMA", "kicker": "ALAN TURING · 1940", "highlight": "ENIGMA"}}`
-- **`binary.introv2`** — Miniatura de texto e imagen: la frase (como en introv1, más chica) en una mitad y el retrato en glifos 0/1 en la otra; el lado de la foto se elige con imageSide. Parámetros: text*, textPortrait, kicker, highlight, sub, src, video, poster, start, rate, loop, imageSide(auto|left|right), zoom, focusX, focusY, imageCell, contrast, gamma, threshold, glow, morph, logo, logoName, logoPos(auto|top-left|top-right|bottom-left|bottom-right), logoSize, logoInvert
-  `{"use": "binary.introv2", "params": {"text": "ELLA LO\nPREVIÓ", "kicker": "APOLO 11 · 1969", "src": "assets/media/hamilton.jpg", "imageSide": "right"}}`
-- **`binary.counter`** — Número que se arma dígito a dígito como una tragamonedas (slot) o que cuenta hasta su valor (count), entre dos reglas de glifos: cifras enormes, años, cantidades. Parámetros: value*, mode(slot|count), from, dur, label, note, size, morph
-  `{"use": "binary.counter", "params": {"value": "159.000.000.000.000.000.000", "label": "COMBINACIONES", "note": "21 CIFRAS", "mode": "slot"}}`
+- **`binary.introv2`** — Título y retrato construidos con 0 y 1. Parámetros: text*, textPortrait, kicker, highlight, sub, src, video, poster, start, rate, loop, imageSide(auto|left|right), zoom, focusX, focusY, imageCell, treatment(classic|clear), portraitShape(oval|circle|square), contrast, gamma, threshold, glow, morph, logo, logoName, logoPos(auto|top-left|top-right|bottom-left|bottom-right), logoSize, logoInvert
+  `{"use": "binary.introv2", "params": {"text": "ELLA LO\nPREVIÓ", "kicker": "APOLO 11 · 1969", "src": "assets/media/hamilton.jpg", "imageSide": "right", "treatment": "clear", "portraitShape": "circle", "zoom": 3, "focusX": 0.408, "focusY": 0.165, "imageCell": 1.36, "contrast": 1.24, "threshold": 0.1}}`
+- **`binary.reveal`** — Reconstruye una foto en 0 y 1. Parámetros: src*, caption, ending(photo|glyphs), cell, morph
+  `{"use": "binary.reveal", "params": {"src": "assets/media/brandenburgo.jpg", "caption": "PUERTA DE BRANDEBURGO", "ending": "photo"}}`
+- **`binary.document`** — El documento se arma con dígitos, revela el archivo original y se acerca a la línea indicada. Parámetros: src*, title, focus, morph
+  `{"use": "binary.document", "params": {"src": "assets/media/nota.jpg", "title": "LA NOTA DE SCHABOWSKI", "focus": {"x": 0.49, "y": 0.55, "w": 0.54, "h": 0.12}}}`
+- **`binary.lyric`** — Las palabras de una frase breve se encienden en 0 y 1 al ritmo de la voz. Parámetros: text, label
+  `{"use": "binary.lyric", "params": {"text": "UNA SEÑAL CAMBIÓ TODO", "label": "EL MOMENTO DEL GIRO"}}`
+- **`binary.route`** — Traza una ruta de 0 y 1 entre paradas. Parámetros: stops*, title, drawSec, morph
+  `{"use": "binary.route", "params": {"title": "RUTA DEL CABLE · ESQUEMA", "stops": [{"label": "IRLANDA", "x": 0, "y": 0.22}, {"label": "ATLÁNTICO", "x": 0.52, "y": 0.68}, {"label": "TERRANOVA", "x": 1, "y": 0.4}]}}`
+- **`binary.cutaway`** — Diagrama de capas concéntricas. Parámetros: layers*, title, stepSec, morph
+  `{"use": "binary.cutaway", "params": {"title": "CORTE DEL CABLE · ESQUEMA", "layers": ["BLINDAJE", "AISLAMIENTO", "CONDUCTOR"]}}`
+- **`binary.signal`** — Una señal recorre el cuadro en dígitos. Parámetros: mode(pass|drop), title, origin, destination, drawSec, morph
+  `{"use": "binary.signal", "params": {"title": "UN PULSO A TRAVÉS DEL OCÉANO", "mode": "drop", "origin": "EMISOR", "destination": "RECEPTOR"}}`
+- **`binary.compare`** — Enfrenta dos archivos en mosaicos de 0 y 1. Parámetros: left*, right*, first, second, title, switchAt, morph
+  `{"use": "binary.compare", "params": {"left": "assets/media/mauerbau.jpg", "right": "assets/media/mauerspecht.jpg", "first": "LEVANTAR EL MURO", "second": "ABRIR EL MURO", "title": "BERLÍN · EL MURO EN DOS MOMENTOS"}}`
+- **`binary.scan`** — Un barrido de luz enciende los dígitos del archivo y marca un detalle con un recuadro. Parámetros: src*, title, detail, focusX, focusY, sweep, morph
+  `{"use": "binary.scan", "params": {"src": "assets/media/bletchley.jpg", "title": "BLETCHLEY PARK", "detail": "FACHADA PRINCIPAL", "focusX": 0.56, "focusY": 0.57}}`
+- **`binary.delta`** — Barras de 0 y 1 comparan cantidades y terminan con sus cifras visibles. Parámetros: items*, title, drawSec, morph
+  `{"use": "binary.delta", "params": {"title": "RESULTADOS · EJEMPLO", "items": [{"label": "PRIMERA PRUEBA", "value": 24}, {"label": "SEGUNDA PRUEBA", "value": 48}, {"label": "TERCERA PRUEBA", "value": 72}]}}`
+- **`binary.sequence`** — Una secuencia de hasta tres figuras de 0 y 1 muestra cómo avanza un proceso. Parámetros: steps*, title, stepSec, morph
+  `{"use": "binary.sequence", "params": {"title": "DE EXTREMO A EXTREMO", "steps": [{"icon": "envelope", "label": "MENSAJE"}, {"icon": "waves", "label": "PULSO"}, {"icon": "check", "label": "RECEPCIÓN"}]}}`
+- **`binary.wipe`** — Un barrido de luz transforma una silueta de 0 y 1 en otra en el centro del cuadro. Parámetros: from*, to*, first, second, at, duration
+  `{"use": "binary.wipe", "params": {"from": "envelope", "to": "radio", "first": "CARTA", "second": "RADIO"}}`
+- **`binary.share`** — Ilumina la parte de un total en una matriz de 100 dígitos. Parámetros: title, value, label, note
+  `{"use": "binary.share", "params": {"title": "BIBLIOTECA DIGITAL", "value": 64, "label": "DEL ARCHIVO DIGITALIZADO", "note": "EJEMPLO ILUSTRATIVO"}}`
+- **`binary.rank`** — Reordena hasta cuatro filas según su valor. Parámetros: title, items*, unit
+  `{"use": "binary.rank", "params": {"title": "PRÉSTAMOS POR SECCIÓN · EJEMPLO", "items": [{"label": "ARTE", "value": 29}, {"label": "HISTORIA", "value": 76}, {"label": "CIENCIA", "value": 51}, {"label": "LITERATURA", "value": 93}], "unit": ""}}`
+- **`binary.range`** — Abre un intervalo alrededor de una estimación. Parámetros: title, low, estimate, high, scaleMax, unit
+  `{"use": "binary.range", "params": {"title": "ESTIMACIÓN DE ASISTENCIA · EJEMPLO", "low": 70, "estimate": 92, "high": 120, "scaleMax": 150, "unit": "PERSONAS"}}`
+- **`binary.scatter`** — Coloca observaciones como 0 y 1 en ejes X/Y. Parámetros: title, points*, axisX, axisY, maxX, maxY, focus
+  `{"use": "binary.scatter", "params": {"title": "ENSAYOS DE RADIO · EJEMPLO", "axisX": "DISTANCIA · KM", "axisY": "INTENSIDAD · %", "maxX": 10, "maxY": 100, "points": [[0.8, 96], [1.7, 82], [2.2, 78], [2.8, 72], [3.5, 72], [4.1, 62], [4.5, 68], [5, 50], [5.3, 54], [6, 31], [6.5, 40], [7, 28], [7.8, 35], [8.8, 24], [9.4, 19]], "focus": 9}}`
+- **`binary.magnitude`** — Expande una unidad a 10 y 100 dígitos en tres paneles. Parámetros: title, unit
+  `{"use": "binary.magnitude", "params": {"title": "CUÁNTO CRECE UN ARCHIVO", "unit": "CAJAS"}}`
+- **`binary.network`** — Una señal en 0 y 1 parte de un nodo y viaja a sus conexiones. Parámetros: title, hub, nodes*
+  `{"use": "binary.network", "params": {"title": "RED DE RELEVO · ESQUEMA", "hub": "CENTRAL", "nodes": ["COSTA", "NORTE", "MONTAÑA", "PUERTO", "ISLA"]}}`
+- **`binary.bottleneck`** — Muestra cómo se forma una cola cuando llegan más unidades de las que un paso puede procesar. Parámetros: title, input, gate, output, lanes
+  `{"use": "binary.bottleneck", "params": {"title": "CONTROL DE EQUIPAJE · ESQUEMA", "input": "LLEGADAS", "gate": "ESCÁNER", "output": "SALIDAS", "lanes": 4}}`
+- **`binary.stack`** — Construye la jerarquía de un sistema desde la base y numera cada nivel. Parámetros: title, layers*
+  `{"use": "binary.stack", "params": {"title": "CÓMO SE ENTREGA UN MENSAJE", "layers": ["INFRAESTRUCTURA", "TRANSPORTE", "SERVICIO", "MENSAJE"]}}`
+- **`binary.gears`** — Dos ruedas dentadas de 0 y 1 giran en sentidos opuestos. Parámetros: title, driver, driven, teeth
+  `{"use": "binary.gears", "params": {"title": "TRANSMISIÓN POR ENGRANAJES", "driver": "MOTOR", "driven": "SALIDA", "teeth": 16}}`
+- **`binary.cascade`** — Propaga una alerta desde su origen a las dependencias. Parámetros: title, nodes*, event
+  `{"use": "binary.cascade", "params": {"title": "¿CÓMO SE PROPAGA UNA AVERÍA?", "nodes": ["ENERGÍA", "SERVIDOR", "RED", "USUARIOS"], "event": "SE INTERRUMPE EL SERVICIO"}}`
+- **`binary.archiveStack`** — Pasa por tres fichas de archivo en glifos. Parámetros: title, first*, second*, third*, labels*
+  `{"use": "binary.archiveStack", "params": {"title": "ARCHIVO · EL MURO DE BERLÍN", "first": "assets/media/mauerbau.jpg", "second": "assets/media/nota.jpg", "third": "assets/media/brandenburgo.jpg", "labels": ["LA CONSTRUCCIÓN", "EL ANUNCIO", "LA PUERTA DE BRANDEBURGO"]}}`
+- **`binary.annotation`** — Vincula hasta tres detalles de una fotografía o documento en glifos con sus respectivas notas. Parámetros: title, src*, notes*
+  `{"use": "binary.annotation", "params": {"title": "ANATOMÍA DE UNA PUERTA", "src": "assets/media/brandenburgo.jpg", "notes": [{"x": 0.54, "y": 0.16, "label": "CUADRIGA"}, {"x": 0.66, "y": 0.54, "label": "COLUMNAS"}, {"x": 0.33, "y": 0.74, "label": "PASO CENTRAL"}]}}`
+- **`binary.locations`** — Sitúa varios lugares en una cuadrícula de orientación. Parámetros: title, places*
+  `{"use": "binary.locations", "params": {"title": "PUNTOS DE OBSERVACIÓN · ESQUEMA", "places": [{"label": "OBSERVATORIO", "x": 0.22, "y": 0.23}, {"label": "ESTACIÓN", "x": 0.72, "y": 0.34}, {"label": "PUENTE", "x": 0.37, "y": 0.66}, {"label": "PUERTO", "x": 0.78, "y": 0.78}]}}`
+- **`binary.fragments`** — Ensamble de fragmentos de una imagen convertida a 0 y 1. Parámetros: title, src*, caption, tiles
+  `{"use": "binary.fragments", "params": {"title": "EL MURO EN CONSTRUCCIÓN", "src": "assets/media/mauerbau.jpg", "caption": "BERLÍN · 1961", "tiles": 6}}`
+- **`binary.panorama`** — Desplaza una ventana sobre una foto en glifos. Parámetros: title, src*, caption, from, to
+  `{"use": "binary.panorama", "params": {"title": "PANORÁMICA · BERLÍN", "src": "assets/media/brandenburgo.jpg", "caption": "PUERTA DE BRANDEBURGO", "from": 0, "to": 1}}`
+- **`binary.threshold`** — Una lectura recorre una escala de 0 y 1. Parámetros: title, start, end, threshold, max, unit, normal, alert
+  `{"use": "binary.threshold", "params": {"title": "MONITOREO DEL RÍO · EJEMPLO", "start": 43, "end": 88, "threshold": 75, "max": 100, "unit": "CM", "normal": "NIVEL ESTABLE", "alert": "SUPERA EL UMBRAL"}}`
+- **`binary.resonance`** — Expande ondas de dígitos desde un emisor y activa un receptor al llegar la primera. Parámetros: title, source, receiver, distance, pulses
+  `{"use": "binary.resonance", "params": {"title": "CÓMO VIAJA UNA ONDA", "source": "EMISOR", "receiver": "RECEPTOR", "distance": "MAYOR DISTANCIA · MAYOR DEMORA", "pulses": 4}}`
+- **`binary.shutter`** — Alterna dos imágenes en glifos por bandas escalonadas. Parámetros: title, before*, after*, beforeLabel, afterLabel, stripes
+  `{"use": "binary.shutter", "params": {"title": "BERLÍN · DOS MOMENTOS", "before": "assets/media/mauerbau.jpg", "after": "assets/media/mauerspecht.jpg", "beforeLabel": "LEVANTAR EL MURO", "afterLabel": "DESMONTAR EL MURO", "stripes": 7}}`
+- **`binary.splitPath`** — Explora tres ramas de una decisión. Parámetros: title, origin, options*, selected
+  `{"use": "binary.splitPath", "params": {"title": "CÓMO ENTREGAR EL SUMINISTRO", "origin": "PUNTO DE PARTIDA", "options": [{"label": "RUTA NORTE", "reason": "PUENTE CERRADO"}, {"label": "RUTA CENTRO", "reason": "PASO DISPONIBLE"}, {"label": "RUTA SUR", "reason": "EXCEDE EL PLAZO"}], "selected": 1}}`
+- **`binary.clock`** — Un contador en 0 y 1 vacía su anillo al marcar una fecha, un plazo o una cuenta regresiva. Parámetros: title, count, ending
+  `{"use": "binary.clock", "params": {"title": "INICIO DE LA TRANSMISIÓN", "count": 5, "ending": "AL AIRE"}}`
+- **`binary.counter`** — Contador con cierre opcional en glifos 0 y 1. Parámetros: value*, mode(slot|count), from, treatment(classic|glyphs), dur, label, note, size, morph
+  `{"use": "binary.counter", "params": {"value": "1866", "label": "EL CABLE VUELVE", "note": "CONEXIÓN DURADERA", "mode": "slot", "treatment": "glyphs"}}`
 - **`binary.cipher`** — Mensaje que se cifra letra por letra: texto claro arriba, columna de glifos que 'pasa por la máquina' y letra cifrada abajo en caja. Parámetros: plain*, cipher, mode(encrypt|crib), stepSec, label, morph
   `{"use": "binary.cipher", "params": {"plain": "NADA QUE INFORMAR", "label": "TEXTO CLARO → CIFRADO"}}`
 - **`binary.rotors`** — Rotores/tambores de glifos que giran a distinto ritmo: con pocos (1-5) muestran el abecedario y la letra activa en una ventana (Enigma); con muchos (6-120) forman una batería de tambores girando a la vez (la Bomba). Parámetros: count, speed, tags, label, morph
   `{"use": "binary.rotors", "params": {"count": 3, "tags": ["I", "II", "III"], "label": "ROTORES"}}`
-- **`binary.timeline`** — Línea de tiempo de glifos (vertical en 9:16, horizontal en 16:9) con hitos que aparecen al pasar el trazo; el hito `active` queda resaltado con caja y pulso. Parámetros: items*, active, drawSec, label, morph
-  `{"use": "binary.timeline", "params": {"items": [{"year": "1936", "label": "MÁQUINA UNIVERSAL"}, {"year": "1940", "label": "LA BOMBA"}, {"year": "1950", "label": "¿PUEDEN PENSAR?"}, {"year": "1954", "label": "MUERE"}], "active": 2}}`
-- **`binary.versus`** — Dos formas enfrentadas (persona ↔ máquina, prisión ↔ tratamiento) con un símbolo en el medio ('?', 'VS', '='); lado a lado en 16:9, una sobre otra en 9:16. Parámetros: left*, right*, mid, pick(none|left|right), pickAt, morph
-  `{"use": "binary.versus", "params": {"left": {"icon": "person", "label": "PERSONA"}, "right": {"icon": "chip", "label": "MÁQUINA"}, "mid": "?"}}`
-- **`binary.convoy`** — Mar de glifos visto desde arriba con un convoy de barcos que cruza y submarinos al acecho. Parámetros: mode(attack|reroute|hunt), ships, subs, label, tag, morph
-  `{"use": "binary.convoy", "params": {"mode": "reroute", "ships": 5, "subs": 3, "label": "ATLÁNTICO NORTE"}}`
+- **`binary.timeline`** — Cronología de dígitos con hitos. Parámetros: items*, active, treatment(classic|clear), drawSec, label, morph
+  `{"use": "binary.timeline", "params": {"label": "EL CABLE TRANSATLÁNTICO", "items": [{"year": "1858", "label": "PRIMER ENLACE"}, {"year": "1865", "label": "CABLE PERDIDO"}, {"year": "1866", "label": "ENLACE DURADERO"}], "active": 2, "treatment": "clear"}}`
+- **`binary.versus`** — Dos formas enfrentadas (persona ↔ máquina, prisión ↔ tratamiento) con un símbolo en el medio ('?', 'VS', '='); lado a lado en 16:9, una sobre otra en 9:16. Parámetros: left*, right*, mid, pick(none|left|right), treatment(classic|clear), pickAt, morph
+  `{"use": "binary.versus", "params": {"left": {"icon": "envelope", "label": "CARTA"}, "right": {"icon": "radio", "label": "SEÑAL"}, "mid": "VS", "pick": "right", "pickAt": 2.2, "treatment": "clear"}}`
+- **`binary.convoy`** — Sigue un grupo de vehículos por una ruta de 0 y 1 con origen, destino y contactos opcionales. Parámetros: mode(attack|reroute|hunt|passage), ships, subs, label, tag, morph, from, to, convoyName, contactName, shipIcon, contactIcon
+  `{"use": "binary.convoy", "params": {"mode": "reroute", "ships": 4, "subs": 1, "label": "CONVOY DE SUMINISTROS", "from": "PUERTO", "to": "CANAL", "contactName": "PASO CERRADO", "contactIcon": "barrier", "convoyName": "CARGUEROS", "tag": "DESVÍO COMPLETADO"}}`
 - **`binary.banknote`** — Un billete hecho de glifos 0/1: marco doble, medallón ovalado con un retrato muestreado y el valor grande a la izquierda. Parámetros: src, value, currency, caption, morph
   `{"use": "binary.banknote", "params": {"src": "assets/media/turing.jpg", "value": "50", "currency": "£", "caption": "BILLETE DE 50 LIBRAS · 2021", "morph": 1}}`
 - **`binary.wall`** — Muro de ladrillos hechos de glifos con alambre arriba. Parámetros: mode(build|stand|break), rows, buildSec, breakAt, label, sub, morph

@@ -22,6 +22,11 @@ que importa el motor compartido. `tools/check_episode.py <episodio>` debe aproba
 1. Usa el recorrido por API de `explainer/produce/SKILL.md` §0: consulta estilos y production-guide,
    después solo QUICK y contratos de las piezas elegidas del contexto del host. Si no hay host,
    usa la API de Showcase equivalente; no leas el catálogo completo ni el código del motor.
+   Para dirección de luz o sonido consulta `editorial_direction` en production-guide o
+   `work/agent-context/direccion-editorial.json`. Declara el foco, fondo y efectos en el
+   guion según ese contrato. El generador compartido resuelve las anclas y verifica el master.
+   En V3 Cine, una pista de fondo cubre el episodio. Usa los sonidos de cada pieza de
+   Showcase y reserva las excepciones `sfxCine` para el énfasis editorial.
 2. Para escribir y planificar lee `GUION.md` §§2–6 y `MENU-VISUAL.md` §2. Cada segmento
    lleva hechos trazables y una pieza no textual. En guerras de control territorial conserva
    las zonas de cada bando durante el video; rotula posiciones aproximadas y verifica las fuentes.

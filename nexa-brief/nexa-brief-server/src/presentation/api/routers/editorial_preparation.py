@@ -9,6 +9,7 @@ service = EditorialPreparationService()
 class EditorialRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     regenerate: bool = False
+    reuse_only: bool = False
 
 @router.get('/{video_id}/preparation')
 def status(video_id: str):
@@ -25,6 +26,6 @@ async def prepare(video_id: str, body: EditorialRequest):
         return service.status(video_id)
     if video_id in _busy_video_ids():
         raise HTTPException(409, 'Espera a que termine el trabajo activo del video')
-    try: return await service.submit(video_id, body.regenerate)
+    try: return await service.submit(video_id, body.regenerate, reuse_only=body.reuse_only)
     except FileNotFoundError as exc: raise HTTPException(404, str(exc)) from exc
     except ValueError as exc: raise HTTPException(422, str(exc)) from exc

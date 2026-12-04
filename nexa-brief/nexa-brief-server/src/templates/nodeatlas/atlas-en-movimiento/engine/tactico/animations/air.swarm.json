@@ -163,5 +163,22 @@
   },
   "dependsOn": [
     "engine/tactico/sprites/sprites.json"
-  ]
+  ],
+  "sonido": {
+    "automaticos": [
+      "drone-buzz"
+    ],
+    "referencias": [
+      {
+        "id": "drone-buzz",
+        "title": "Zumbido de dron",
+        "description": "Zumbido sostenido de un dron.",
+        "recommended_uses": [
+          "Dron o enjambre en movimiento"
+        ],
+        "sha256": "1ab5908f79cd0983c09fa06292f051dfe56b8ebee3cc93cc8c1cee03d3506c5a",
+        "license": "CC0"
+      }
+    ]
+  }
 }

@@ -190,6 +190,14 @@ def _json(path, value):
     )
 
 
+def atlas_direction_contract(estilo):
+    path = (settings.templates_dir / "nodeatlas/atlas-en-movimiento/direccion-editorial.json")
+    contract = json.loads(path.read_text(encoding="utf-8"))
+    if estilo != "v3-cine":
+        contract.pop("luz")
+    return contract
+
+
 def prepare_context(video_dir, design, estilo):
     api = service()
     atlas_cinematic = is_atlas_cinematic(design)
@@ -240,6 +248,7 @@ def prepare_context(video_dir, design, estilo):
             'No renderices ni generes voz: el host se ocupa de voz, transcripción y validación.\n'
         )
     elif design == "atlas-en-movimiento":
+        _json(context / "direccion-editorial.json", atlas_direction_contract(estilo))
         quick += (
             "Obligatorio: index.html carga el motor central; no crear engine/, components/ ni un renderizador propio. "
             "Los componentes nuevos se implementan y registran en el motor compartido, nunca en el episodio. "
@@ -247,6 +256,10 @@ def prepare_context(video_dir, design, estilo):
             "componentes:[{tipo:<id>,offset:0,dur:8,...parámetros}], medios:[...]}. "
             "El host usa el generador universal existente build_scene.py; no escribas otro generador. "
             "Cada segmento necesita plan y una pieza visual que represente el hecho, además del texto.\n"
+            "Lee direccion-editorial.json. En V3 Cine, plantea la luz en revelaciones y valora un solo fondo "
+            "adecuado a la historia. Cine usa por defecto un fondo continuo y los sonidos de los componentes; "
+            "usa sfxCine solo para excepciones. En los otros estilos, declara sonido si se solicita. "
+            "El host resuelve las anclas de voz y verifica el master cuando hay un plan de sonido.\n"
         )
     else:
         quick += (
@@ -702,6 +715,8 @@ async def run(owner, rec, resume):
             script = json.loads(script_path.read_text())
             script.setdefault("escena", {})["estilo"] = rec["estilo"]
             _json(script_path, script)
+            audio = script["escena"].get("audioCine")
+            mix = audio is not False and (rec["estilo"] == "v3-cine" or audio is not None)
             await command(
                 [
                     sys.executable,
@@ -710,7 +725,7 @@ async def run(owner, rec, resume):
                     root,
                 ],
                 log,
-                120,
+                max(120, host_timeout_seconds(rec.get("target_minutes"))) if mix else 120,
             )
         else:
             result = await owner._run_agent(

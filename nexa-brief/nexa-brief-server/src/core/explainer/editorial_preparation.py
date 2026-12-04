@@ -20,6 +20,8 @@ from src.core.explainer.catalog import get_video, load_video
 from src.core.explainer.publishing.package import PublishPackage
 from src.core.explainer.publishing.store import load_package, read_publish, save_package
 from src.core.explainer.publishing.checks import check_package
+from src.core.explainer.publication_workspace import (publication_workspace, is_bundled_demo, load_effective_package, save_effective_package, effective_manifest_path)
+from src.core.explainer.native_covers import theme_for
 from src.core.explainer.publishing.strategies import resolve_for_video, resolved_from_snapshot
 from src.core.execution_logs import register_execution_log
 from src.adapters.showcase.filesystem import _write
@@ -42,6 +44,11 @@ def _check_thumbnail(path, option, orientation):
     if contrast < 1.0:
         raise ValueError(f'Miniatura {option} {orientation} sin imagen visible')
 
+def _ensure_workspace_path(video, path):
+    if is_bundled_demo(video):
+        from src.adapters.data.runtime_paths import assert_profile_path
+        assert_profile_path(path)
+
 class EditorialGenerator(Protocol):
     async def generate(self, context: dict, workspace: Path, schema: dict, log_path: Path, on_usage): ...
 
@@ -58,11 +65,15 @@ def _video(ident):
 
 def input_signature(video, *, readiness=False):
     digest = hashlib.sha256()
-    names = ['assets/script.json','assets/lyrics.json','assets/scene.json','assets/config.json','assets/song.mp3','publish.json']
+    names = ['assets/script.json','assets/lyrics.json','assets/scene.json','assets/timeline.json','data/timeline.json','assets/config.json','assets/song.mp3','publish.json']
     media = video.path / 'assets/media'
     if media.is_dir(): names += [str(p.relative_to(video.path)) for p in media.rglob('*') if p.is_file()]
     for name in names:
         file = video.path / name
+        if name == 'publish.json':
+            candidate = publication_workspace(video) / name
+            _ensure_workspace_path(video, candidate)
+            if candidate.is_file(): file = candidate
         if file.is_symlink(): raise ValueError('No se permiten enlaces simbólicos')
         if file.is_file():
             digest.update(name.encode())
@@ -89,9 +100,10 @@ def context_for(video, snapshot):
     if not values.get('assets/script.json') and not values.get('assets/lyrics.json'):
         raise ValueError('Falta guion o transcripción para comprender el video')
     media = video.path / 'assets/media'
+    _ensure_workspace_path(video, publication_workspace(video) / 'publish.json')
     return {'video': {'id': video.video_id, 'title': video.title, 'category': video.category_path,
                 'design': video.design, 'demo': video.demo, 'narrative_id': video.narrative_id, 'review_requirements': video.review_requirements},
-            'files': values, 'existing_publication': read_publish(video.path), 'strategies': snapshot,
+            'files': values, 'existing_publication': read_publish(publication_workspace(video)) if (publication_workspace(video) / 'publish.json').exists() else read_publish(video.path), 'strategies': snapshot,
             'media': [p.name for p in sorted(media.iterdir()) if p.is_file() and not p.is_symlink()
                       and p.suffix.lower() in {'.jpg','.jpeg','.webp','.png'}] if media.is_dir() else []}
 
@@ -113,7 +125,9 @@ class EditorialPreparationService:
         return {k: v for k, v in (row or {'video_id': video_id, 'state': 'pending', 'issues': []}).items()
                 if k not in {'log_path','strategy_snapshot'}}
 
-    async def submit(self, video_id, regenerate=False):
+    async def submit(self, video_id, regenerate=False, *, reuse_only=False):
+        if regenerate and reuse_only:
+            raise ValueError("No se puede regenerar sin modelo")
         video = _video(video_id)
         async with coordination('content-video-' + hashlib.sha256(('editorial:' + video_id).encode()).hexdigest()):
             current = self.latest(video_id)
@@ -127,12 +141,16 @@ class EditorialPreparationService:
             row = {'previous_issues': (current or {}).get('issues', []), 'run_id': run_id, 'video_id': video_id, 'state': 'queued', 'issues': [], 'error': None,
                 'created_at': now(), 'updated_at': now(), 'strategy_snapshot': resolved.snapshot(),
                 'strategies': resolved.rules.ids(), 'strategy_origins': resolved.origins,
-                'strategy_fingerprint': resolved.fingerprint, 'regenerate': regenerate,
+                'strategy_fingerprint': resolved.fingerprint, 'regenerate': regenerate, 'reuse_only': reuse_only,
                 'log_path': str(log.path), 'input_signature': input_signature(video)}
             await collection('editorial_preparations').insert(row)
-            manifest = json.loads((video.path / 'manifest.json').read_text())
+            workspace = publication_workspace(video)
+            _ensure_workspace_path(video, workspace / 'manifest.json')
+            workspace.mkdir(parents=True, exist_ok=True)
+            manifest = json.loads(effective_manifest_path(video).read_text())
             manifest.update(status='en preparación', editorial_status='pending')
-            _write_manifest(video.path / 'manifest.json', manifest)
+            if is_bundled_demo(video): _write(workspace / 'manifest.json', manifest)
+            else: _write_manifest(video.path / 'manifest.json', manifest)
             start_owned_task('editorial-preparation', video_id, lambda: self._run(row))
         return self.status(video_id)
 
@@ -142,15 +160,23 @@ class EditorialPreparationService:
 
     async def _run(self, row):
         video = _video(row['video_id'])
-        async with AsyncFileLock(video.path/'work/editorial/.lock'):
+        workspace = publication_workspace(video)
+        for relative in ('work/editorial/.lock', 'work/editorial/proposal.json', 'work/editorial/effective-strategies.json', 'manifest.json'):
+            _ensure_workspace_path(video, workspace / relative)
+        (workspace / 'work/editorial').mkdir(parents=True, exist_ok=True)
+        async with AsyncFileLock(workspace/'work/editorial/.lock'):
             await self._update(row, state='running')
             try:
                 from src.core.explainer import thumbnails
                 from src.core.explainer.usage_traces import record_trace
                 rules = resolved_from_snapshot(row['strategy_snapshot']).rules
-                package = load_package(video.path)
+                package = load_effective_package(video)
                 issues = check_package(package, rules, video.path, video.duration_seconds) if package else []
                 must_generate = row['regenerate'] or package is None or any(i.level == 'error' for i in issues)
+                if must_generate and row.get('reuse_only'):
+                    details = [asdict(i) for i in issues] if package else [{'level':'error','field':'package','message':'No hay paquete editorial v2'}]
+                    await self._update(row, state='incomplete', issues=details, error='Paquete incompleto; no se invocó ningún modelo')
+                    return
                 if must_generate:
                     if self.generator is None:
                         from src.adapters.explainer.editorial_agent import IsolatedEditorialGenerator
@@ -164,12 +190,13 @@ class EditorialPreparationService:
                             'status': 'ok' if result.ok else 'failed', 'provider': provider,
                             'model': result.model or provider, 'seconds': result.duration_seconds, **(result.usage or {})},
                             content_key=content_key(video.path), design_id=video.design)
-                    proposal = await generator.generate(context, video.path/'work/editorial'/row['run_id'],
+                    _ensure_workspace_path(video, workspace/'work/editorial'/row['run_id'])
+                    proposal = await generator.generate(context, workspace/'work/editorial'/row['run_id'],
                         PublishPackage.model_json_schema(), Path(row['log_path']), usage)
                     package = PublishPackage.model_validate(proposal)
                 if package.category != rules.category.id:
                     raise ValueError('El paquete no coincide con la categoría de destino')
-                if video.design.startswith('sandbox-') or video.design in {'atlas-en-movimiento','mapas-satelitales','cara-a-cara'}:
+                if theme_for(video) or video.design.startswith('sandbox-') or video.design in {'atlas-en-movimiento','mapas-satelitales','cara-a-cara'}:
                     package = package.model_copy(update={'preserve_opening': True})
                 issues = [asdict(i) for i in check_package(package, rules, video.path, video.duration_seconds)]
                 if {t.option for t in package.titles.youtube} != {'A','B','C'}:
@@ -179,11 +206,11 @@ class EditorialPreparationService:
                 if input_signature(video) != row['input_signature']:
                     raise ValueError('El contenido cambió durante la preparación; no se sobrescribió')
                 if any(i['level'] == 'error' for i in issues):
-                    _write(video.path/'work/editorial/proposal.json', package.model_dump(mode='json'))
+                    _write(workspace/'work/editorial/proposal.json', package.model_dump(mode='json'))
                     await self._update(row, state='incomplete', issues=issues)
                     return
                 # Host validates before writing; the agent cannot write here.
-                save_package(video.path, package, rules)
+                save_effective_package(video, package, rules)
                 current = load_video(video.path)
                 for orientation in ('16x9','9x16'):
                     rendered = await self.capture(current, orientation) if self.capture else await thumbnails.render(current, orientation=orientation, only_missing=True)
@@ -198,10 +225,11 @@ class EditorialPreparationService:
                 if missing:
                     await self._update(row, state='incomplete', issues=issues + ['Falta ' + name for name in missing])
                     return
-                manifest = json.loads((video.path/'manifest.json').read_text())
+                manifest = json.loads(effective_manifest_path(video).read_text())
                 manifest.update(status='listo', editorial_status='ready', editorial_run_id=row['run_id'])
-                _write_manifest(video.path/'manifest.json', manifest)
-                _write(video.path/'work/editorial/effective-strategies.json', row['strategy_snapshot'])
+                if is_bundled_demo(video): _write(workspace/'manifest.json', manifest)
+                else: _write_manifest(video.path/'manifest.json', manifest)
+                _write(workspace/'work/editorial/effective-strategies.json', row['strategy_snapshot'])
                 await self._update(row, state='ready', issues=issues, result_signature=input_signature(current, readiness=True))
             except asyncio.CancelledError:
                 await self._update(row, state='failed', error='Preparación interrumpida; puedes volver a intentarla')

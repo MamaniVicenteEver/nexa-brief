@@ -20,7 +20,9 @@ export function ExplainerPrepSection({
   embedded?: boolean;
 } = {}) {
   const t = useTranslations("templates");
-  const { data: videos = [], isLoading } = useExplainerVideos(categoryPath);
+  const { data, isLoading, isError, refetch } = useExplainerVideos(categoryPath);
+  const videos = data ?? [];
+  const loadFailed = isError && !data;
   const sharedView = usePreparationView();
   const [localView, setLocalView] = useState<PreparationView>("preparation");
   const view = sharedView ?? localView;
@@ -64,9 +66,11 @@ export function ExplainerPrepSection({
                 {item === "preparation" ? t("prep.heading") : t("prep.tabRendered")} (
                 {isLoading
                   ? "…"
-                  : item === "preparation"
-                    ? preparationVideos.length
-                    : renderedVideos.length}
+                  : loadFailed
+                    ? "—"
+                    : item === "preparation"
+                      ? preparationVideos.length
+                      : renderedVideos.length}
                 )
               </button>
             ))}
@@ -79,7 +83,15 @@ export function ExplainerPrepSection({
         </p>
       )}
       {isLoading && <p className="py-6 text-sm text-nb-mute">{t("prep.loading")}</p>}
-      {!isLoading && visible.length === 0 && (
+      {loadFailed && (
+        <div role="alert" className="flex items-center gap-3 py-6 text-sm text-nb-mute">
+          <span>{t("prep.loadError")}</span>
+          <button type="button" className="underline" onClick={() => void refetch()}>
+            {t("prep.retry")}
+          </button>
+        </div>
+      )}
+      {!isLoading && !loadFailed && visible.length === 0 && (
         <p className="py-6 text-sm text-nb-mute">
           {view === "preparation" ? t("prep.emptyPreparation") : t("prep.emptyRendered")}
         </p>

@@ -147,6 +147,13 @@ Tactico.component('air.drop',{
   layer:50,domain:'air',summary:'Agregado: caída de bombas con sombra convergente y destello, ausente de las referencias.',
   params:{...motionParams,to:{default:null},count:{type:'number',default:3,min:1,max:20},interval:{type:'number',default:.3},fallDur:{type:'number',default:1.4},height:{type:'number',default:150}},states:[],
   validate:(item,ctx)=>[...motionErrors(item,ctx),...(!place(item.to,ctx)?['air.drop requiere to resoluble']:[]),...(item.fallDur!=null&&!(item.fallDur>0)?['fallDur debe ser positivo']:[])],
+  sfx(item,ctx) {
+    const start=time(item.t,ctx), fall=item.fallDur??1.4;
+    const count=ctx?.completeImpacts ? item.count??3 : 1, end=start+(item.dur??4);
+    const impacts=Array.from({length:count},(_,i)=>start+fall+i*(item.interval??.3))
+      .filter(at=>at<end).map(at=>({sfx:'explosion-near',at,dur:1.6,gain_db:-20,impact:true}));
+    return [{sfx:'bomb-whistle',at:start,dur:fall,gain_db:-24},...impacts];
+  },
   prepare:(item,ctx)=>({motion:prepareMotion(item,ctx),target:place(item.to,ctx)}),
   draw(g,s,view,env){
     const U=env.U||1,c=ink(env),target=s.internal.target;if(!target)return;const q=view.project(...target),count=s.item.count??3;

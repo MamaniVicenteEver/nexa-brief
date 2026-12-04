@@ -1,0 +1,24 @@
+--- a/adapters/showcase/catalog_navigation.py
++++ b/adapters/showcase/catalog_navigation.py
+@@ -17,7 +17,6 @@
+     "atlas-en-movimiento": "nodeatlas/atlas-en-movimiento/engine/tactico/components.json",
+     "atlas-cinematico": "sandbox/nodehistory/_atlas/components.json",
+     "cara-a-cara": "nodeactualidad/cara-a-cara/showcase/components.json",
+-    "vida-en-escena": "sandbox/nodeaction/_vida/showcase/components.json",
+ }
+ _DECLARATIONS = {
+     "atlas-en-movimiento": "nodeatlas/atlas-en-movimiento/info.json",
+@@ -27,9 +26,11 @@
+ 
+ def catalog_navigation(templates: Path, design_id: str, catalog: dict) -> dict:
+     source_path = _SOURCES.get(design_id)
+-    if design_id == 'atlas-cinematico':
++    if design_id in ('atlas-cinematico', 'vida-en-escena'):
+         from src.core.explainer.engine_locations import engine_root
+-        source_path = (engine_root(templates, 'nodehistory/_atlas') / 'components.json').relative_to(templates).as_posix()
++        engine, index = ('nodehistory/_atlas', 'components.json') if design_id == 'atlas-cinematico' else (
++            'nodeaction/_vida', 'showcase/components.json')
++        source_path = (engine_root(templates, engine) / index).relative_to(templates).as_posix()
+     source = _gallery_index(templates, *source_path.split("/")) if source_path else {}
+     entries = []
+     for row in catalog["entries"]:

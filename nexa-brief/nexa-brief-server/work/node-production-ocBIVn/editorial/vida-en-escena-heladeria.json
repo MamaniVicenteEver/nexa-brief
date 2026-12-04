@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "category": "node_action",
+  "preserve_opening": true,
+  "thumbnail": {
+    "text_only": {
+      "lines": [
+        "UNA FECHA",
+        "ESPECIAL"
+      ],
+      "highlight": "UNA FECHA",
+      "pair_title": "A"
+    },
+    "with_image": {
+      "text": "UNA SORPRESA DULCE",
+      "image": null,
+      "composition": "Proponer un fotograma existente de Tomás, Valeria y el helado en la heladería; comprobar derechos y preparar un archivo válido en assets/media antes de usarlo.",
+      "pair_title": "B",
+      "image_side": "auto",
+      "image_review": []
+    },
+    "tabloid": {
+      "text": "EL DETALLE QUE OLVIDÓ",
+      "image": null,
+      "pair_title": "C",
+      "palette": "brand",
+      "mode": "impact"
+    },
+    "chosen": "text_only",
+    "kicker": "VIDA EN ESCENA"
+  },
+  "titles": {
+    "youtube": [
+      {
+        "option": "A",
+        "text": "Un helado a tiempo: una sorpresa para Tomás",
+        "strategy": 1,
+        "emotion": "ternura"
+      },
+      {
+        "option": "B",
+        "text": "Valeria recuerda una fecha que Tomás olvidó",
+        "strategy": 2,
+        "emotion": "curiosidad"
+      },
+      {
+        "option": "C",
+        "text": "Un helado y una promesa de cena",
+        "strategy": 3,
+        "emotion": "alegría"
+      }
+    ],
+    "facebook": {
+      "title": "Un helado a tiempo",
+      "first_line": "Valeria llega con una sorpresa y una fecha especial."
+    },
+    "tiktok": {
+      "caption": "Un helado, seis meses y una promesa de cena. ¿Recordarías la fecha?"
+    },
+    "chosen": "A"
+  },
+  "description": {
+    "hook": "Valeria llega a la heladería con una sorpresa para Tomás.",
+    "context": "Un episodio breve de Vida en Escena sobre un helado, seis meses juntos y una promesa de cena.",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "Una sorpresa en la heladería"
+      }
+    ],
+    "reflection": "Los pequeños detalles también pueden contar una historia.",
+    "question": "¿Qué detalle te habría ayudado a recordar la fecha?",
+    "gratitude": null,
+    "gratitude_topic": "historias cotidianas"
+  },
+  "sources": [],
+  "credits": [],
+  "tags": {
+    "youtube": [
+      "vida en escena",
+      "animación",
+      "heladería",
+      "historia cotidiana",
+      "aniversario",
+      "helado"
+    ],
+    "youtube_hashtags": [
+      "#VidaEnEscena",
+      "#Animacion"
+    ],
+    "tiktok": [
+      "#VidaEnEscena",
+      "#Animacion",
+      "#Historias"
+    ],
+    "facebook": [
+      "#VidaEnEscena",
+      "#Animacion"
+    ]
+  },
+  "pinned_comment": "Valeria recuerda los seis meses y Tomás promete una cena. ¿Qué detalle te gusta recordar en una fecha especial?",
+  "strategies_used": {}
+}

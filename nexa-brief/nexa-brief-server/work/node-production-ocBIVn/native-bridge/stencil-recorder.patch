@@ -1,0 +1,144 @@
+--- a/src/templates/_tools/nodemotion/promo/compiler/render_promo.py
++++ b/src/templates/_tools/nodemotion/promo/compiler/render_promo.py
+@@ -61,10 +61,55 @@
+     return httpd
+ 
+ 
++# Only these two promoted entry points are approved for the silent Stencil path.
++_STENCIL_DEMO_KEYS = {"node_visual/promo-silhouette/index.html", "bundled/node_visual/promo-silhouette/index.html"}
++_STENCIL_CAMPAIGN_KEY = "productions/node_visual/promo-silhouette-campana/index.html"
++
++
++def _stencil_timeline(page_key, folder):
++    if page_key in _STENCIL_DEMO_KEYS:
++        config = folder / "data/config.json"
++        timeline = folder / "data/timeline.json"
++        metadata = json.loads(config.read_text(encoding="utf-8"))
++        if metadata.get("id") != "promo-silhouette" or metadata.get("engine") != "stencil":
++            raise ValueError("Configuración Stencil inválida")
++    elif page_key == _STENCIL_CAMPAIGN_KEY:
++        metadata = json.loads((folder / "info.json").read_text(encoding="utf-8"))
++        if metadata.get("id") != "promo-silhouette-campana" or metadata.get("engine") != "stencil" or metadata.get("based_on") != "promo-silhouette":
++            raise ValueError("Producción Stencil inválida")
++        timeline = folder / "assets/timeline.json"
++    else:
++        return None
++    if timeline.is_symlink() or not timeline.is_file():
++        raise ValueError("Falta la línea de tiempo Stencil")
++    data = json.loads(timeline.read_text(encoding="utf-8"))
++    if not isinstance(data, dict) or "audio" not in data or data["audio"] is not None or data.get("format") != "16x9":
++        raise ValueError("Solo se admite Stencil 16x9 con audio explícitamente nulo")
++    return data
++
++
++def _ffmpeg_args(args, outdir, staged, audio, duration):
++    cmd = ["ffmpeg", "-y", "-v", "error", "-framerate", str(args.fps), "-i", str(outdir / "%06d.jpg")]
++    if audio is not None:
++        cmd += ["-ss", str(args.frm), "-t", str(duration), "-i", str(audio), "-map", "0:v", "-map", "1:a"]
++    else:
++        cmd += ["-map", "0:v", "-an"]
++    cmd += ["-vf", "scale=out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", args.preset,
++            "-crf", "23", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-color_range", "tv"]
++    if audio is not None:
++        cmd += ["-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-shortest"]
++    return cmd + ["-movflags", "+faststart", str(staged)]
++
++
+ def render_inputs(page_key, edition_arg=None):
+     """Bind the encoder and browser to one profile-owned, immutable revision."""
+     page = pathlib.Path(page_key)
+     folder = resolve_content_key(page_key).parent
++    if page_key in _STENCIL_DEMO_KEYS or page_key == _STENCIL_CAMPAIGN_KEY:
++        if edition_arg:
++            raise ValueError("Stencil no admite ediciones en este capturador")
++        timeline = _stencil_timeline(page_key, folder)
++        return folder, {"engine": "stencil", "timeline": timeline}, None, None
+     cands = [folder / "assets" / (page.stem + ".config.json"), folder / "assets" / "config.json"]
+     original = next(c for c in cands if c.is_file())
+     config_file, native = original, None
+@@ -117,6 +162,8 @@
+     try:
+         await pg.goto(url)
+         await pg.wait_for_function("window.__promo && window.__promo.scenes().length > 0", timeout=60000)
++        if not await pg.evaluate("() => !window.__promoInfo || window.__promoInfo.engine !== 'stencil' || (!!window.__promoInfo.library && window.__promoInfo.libraryFailed.length === 0)"):
++            raise RuntimeError("Biblioteca de siluetas Stencil incompleta")
+         for n, i in enumerate(frames):
+             t = t0 + i / fps
+             await pg.evaluate(f"window.__promo.seek({t:.5f})")
+@@ -138,9 +185,13 @@
+     output = pathlib.Path(args.out).resolve()
+     output.parent.mkdir(parents=True, exist_ok=True)
+     _folder, _cfg, audio, native = render_inputs(args.page, getattr(args, "edition", None))
++    if _cfg.get("engine") == "stencil" and W * 9 != H * 16:
++        raise ValueError("Stencil solo admite captura 16x9")
+     httpd = serve(HERE, config_override=native["config_override"] if native else None)
+     try:
+         query = {"t": 0, "headless": 1}
++        if _cfg.get("engine") == "stencil":
++            query["format"] = "16x9"
+         if native:
+             query.update(edition=native["locale"], revision=native["revision"])
+         url = f"http://127.0.0.1:{httpd.server_address[1]}/{args.page}?{urlencode(query)}"
+@@ -149,7 +200,7 @@
+                 browser = await p.chromium.launch(executable_path=CHROMIUM)
+                 tasks = []
+                 try:
+-                    probe = await browser.new_page()
++                    probe = await browser.new_page(viewport={"width": W, "height": H})
+                     try:
+                         await probe.goto(url)
+                         await probe.wait_for_function("window.__promo && window.__promo.scenes().length > 0", timeout=60000)
+@@ -176,13 +227,7 @@
+             print("@@phase encode", flush=True)
+             staged = outdir / "complete.mp4"
+             proc = await asyncio.create_subprocess_exec(
+-                "ffmpeg", "-y", "-v", "error", "-framerate", str(args.fps), "-i", str(outdir / "%06d.jpg"),
+-                "-ss", str(args.frm), "-t", str(t_end - args.frm), "-i", str(audio),
+-                "-map", "0:v", "-map", "1:a", "-vf", "scale=out_range=tv,format=yuv420p",
+-                "-c:v", "libx264", "-preset", args.preset, "-crf", "23", "-maxrate", "6M", "-bufsize", "12M",
+-                "-pix_fmt", "yuv420p", "-color_range", "tv",
+-                "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+-                "-shortest", "-movflags", "+faststart", str(staged))
++                *_ffmpeg_args(args, outdir, staged, audio, t_end - args.frm))
+             try:
+                 code = await proc.wait()
+             finally:
+--- a/src/templates/_tools/http_media.py
++++ b/src/templates/_tools/http_media.py
+@@ -16,7 +16,25 @@
+         from src.config.settings import settings
+         from src.config.profile_layout import layout_for_settings
+         try:
+-            key = unquote(urlsplit(path).path).lstrip("/")
++            logical = urlsplit(path).path
++            # Same registered resource and path identity check as the preview API.
++            if logical.startswith("/api/v1/explainer/stencil-library/"):
++                import re
++                from src.core.content_registry import resolve_resource
++                match = re.fullmatch(r"/api/v1/explainer/stencil-library/(nodevisual-sil-([a-z0-9][a-z0-9-]{0,79}))/file", logical)
++                if not match:
++                    raise ValueError("Invalid Stencil resource")
++                asset_id, ident = match.groups()
++                base = layout_for_settings(settings).resources_dir / "siluetas"
++                expected = base / ("catalogo-nodevisual.json" if ident == "catalog" else f"png/{ident}.png")
++                try:
++                    target = resolve_resource(asset_id)
++                except (KeyError, ValueError, OSError):
++                    target = None
++                if target is None or target != expected.resolve() or not target.is_file():
++                    raise ValueError("Stencil resource unavailable")
++                return str(target)
++            key = unquote(logical).lstrip("/")
+             api_prefix = "api/v1/explainer/files/"
+             if key.startswith(api_prefix):
+                 key = key[len(api_prefix):]
+--- a/src/templates/node_visual/promo-silhouette/engine/core.js
++++ b/src/templates/node_visual/promo-silhouette/engine/core.js
+@@ -311,6 +311,7 @@
+   }
+   const api = {
+     duration: () => S.duration,
++    scenes: () => S.tl.scenes.map((s) => ({ id: s.id, type: s.type, t0: s.start, t1: s.end })),
+     currentTime: () => now(),
+     play() {
+       if (S.playing) return;

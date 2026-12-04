@@ -83,9 +83,24 @@ Tactico.component('route.sea',{
   prepare:routePrepare,
   draw(g,s,v,e){const i=s.item,ps=projected(s.internal.via,v);strokeRoute(g,ps,e,{...i,offset:s.lt*(i.speed??20)},{kind:'ruta'});if(i.points!==false){g.save();g.fillStyle=color(e,i.color??'text');g.strokeStyle=color(e,'dark');g.lineWidth=2*e.U;for(const p of ps){g.beginPath();g.arc(p.x,p.y,5*e.U,0,Math.PI*2);g.fill();g.stroke();}g.restore();}},demo:{...demo,type:'route.sea',via:[[50,28],[52,27],[54.5,26],[56.4,26.5],[57.4,25.3],[59,24.5]],color:'text'}
 });
+function routeName(g,s,e,point){
+  const token=e.estilo?.txt('ruta'), text=s.item.text??'ORMUZ', U=e.U;
+  if(!token)return;
+  if(!e.cineLabels){
+    drawScaled(token,g,U,text,point.x,point.y-34*U,{align:'center',maxWidth:430});
+    return;
+  }
+  const width=Math.min(430,measureToken(token,g,text))*U, height=token.size*1.32*U;
+  const choices=[[0,-34],[0,45],[-75,-58],[72,-58]].map(([dx,dy])=>{
+    const x=point.x+dx*U,y=point.y+dy*U;
+    return {x,y,box:{x:x-width*.5,y:y-height*.55,w:width,h:height}};
+  });
+  e.cineLabels.add(g,{id:s.item.id,choices,draw:choice=>
+    drawScaled(token,g,U,text,choice.x,choice.y,{align:'center',maxWidth:430})});
+}
 Tactico.component('route.lanes',{
   layer:15,summary:'Haz de carriles convergentes de pantalla con chip ajustado al punto de paso.',params:{...routeParams,lanes:{type:'number',default:5},spacing:{type:'number',default:14},text:{type:'string',default:'ORMUZ'}},states:[],validate:(i,c)=>[...routeErrors(i,c),...(i.lanes!=null&&(!Number.isInteger(i.lanes)||i.lanes<1||i.lanes>16)?['lanes debe ser entero entre 1 y 16']:[])],prepare:routePrepare,
-  draw(g,s,v,e){const i=s.item,base=projected(s.internal.via,v),count=i.lanes??5,lanes=cachedGeometry(s,v,`lanes/${e.U}`,()=>Array.from({length:count},(_,lane)=>{const shift=(lane-(count-1)/2)*(i.spacing??14)*e.U;return Array.from({length:49},(_,n)=>{const u=n/48,p=sampleAt(base,u),d=shift*Math.sin(Math.PI*u);return {x:p.x-Math.sin(p.angle)*d,y:p.y+Math.cos(p.angle)*d};});}));for(let lane=0;lane<count;lane++){const ps=lanes[lane];strokeRoute(g,ps,e,i,{kind:'ruta',alpha:.7});head(g,sampleAt(ps,(s.lt*.12+lane/count)%1),e,i,'ruta');}const mid=sampleAt(base,i.chipAt??.5);drawScaled(e.estilo?.txt('ruta'),g,e.U,i.text??'ORMUZ',mid.x,mid.y-34*e.U,{align:'center',maxWidth:430});},demo:{...demo,type:'route.lanes',text:'ESTRECHO DE ORMUZ',width:1.5}
+  draw(g,s,v,e){const i=s.item,base=projected(s.internal.via,v),count=i.lanes??5,lanes=cachedGeometry(s,v,`lanes/${e.U}`,()=>Array.from({length:count},(_,lane)=>{const shift=(lane-(count-1)/2)*(i.spacing??14)*e.U;return Array.from({length:49},(_,n)=>{const u=n/48,p=sampleAt(base,u),d=shift*Math.sin(Math.PI*u);return {x:p.x-Math.sin(p.angle)*d,y:p.y+Math.cos(p.angle)*d};});}));for(let lane=0;lane<count;lane++){const ps=lanes[lane];strokeRoute(g,ps,e,i,{kind:'ruta',alpha:.7});head(g,sampleAt(ps,(s.lt*.12+lane/count)%1),e,i,'ruta');}routeName(g,s,e,sampleAt(base,i.chipAt??.5));},demo:{...demo,type:'route.lanes',text:'ESTRECHO DE ORMUZ',width:1.5}
 });
 Tactico.component('front.line',{
   layer:15,summary:'Frente discontinuo rotulado «aproximado»; interpola posiciones fechadas de avance o retirada.',params:{...routeParams,approximate:{type:'boolean',default:true},dientes:{type:'boolean',default:null},text:{type:'string',default:'FRENTE · APROXIMADO'}},states:['advance','retreat','hold'],

@@ -126,5 +126,43 @@
     "poster": "work/tactico/thumbs/strike.shell.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [
+      "bomb-whistle",
+      "explosion-far"
+    ],
+    "referencias": [
+      {
+        "id": "bomb-whistle",
+        "title": "Silbido de caída",
+        "description": "Silbido rápido anterior a un impacto.",
+        "recommended_uses": [
+          "Caída, lanzamiento o proyectil animado"
+        ],
+        "sha256": "ec4fa7ea07f714e072345385538cb9fac57371e2e3b856e9ac4f00fe19601ddb",
+        "license": "CC0"
+      },
+      {
+        "id": "explosion-far",
+        "title": "Explosión lejana",
+        "description": "Estallido breve y más apagado.",
+        "recommended_uses": [
+          "Explosión al fondo o segundo plano"
+        ],
+        "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+        "license": "CC0"
+      },
+      {
+        "id": "explosion-near",
+        "title": "Explosión cercana",
+        "description": "Estallido con cuerpo grave y cola breve.",
+        "recommended_uses": [
+          "Impacto principal o explosión visible"
+        ],
+        "sha256": "8d3d16d9552a2596e22a7fc3223e41b71d658cd3d7e03a5f0c16d03c34c0ccf0",
+        "license": "CC0"
+      }
+    ]
+  }
 }

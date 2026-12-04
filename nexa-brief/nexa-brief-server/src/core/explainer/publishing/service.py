@@ -39,7 +39,8 @@ class PackageReview:
 
 def review(video: ExplainerVideo) -> PackageReview | None:
     """El paquete v2 del video y sus problemas; None si publish.json todavía es v1 (o no existe)."""
-    package = load_package(video.path)
+    from src.core.explainer.publication_workspace import load_effective_package
+    package = load_effective_package(video)
     if package is None:
         return None
     from src.core.explainer.publishing.strategies import strategies_for_review

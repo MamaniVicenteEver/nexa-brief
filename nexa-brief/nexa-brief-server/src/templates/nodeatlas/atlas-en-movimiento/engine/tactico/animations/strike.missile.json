@@ -126,5 +126,53 @@
     "poster": "work/tactico/thumbs/strike.missile.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [
+      "missile-pass",
+      "explosion-far"
+    ],
+    "referencias": [
+      {
+        "id": "missile-pass",
+        "title": "Pasada de misil",
+        "description": "Barrido estilizado para el vuelo de un misil.",
+        "recommended_uses": [
+          "Lanzamiento o trayectoria animada"
+        ],
+        "sha256": "5fbcce321690567171165e8d842d71be6d4862fff71a6daa1250723194d50baa",
+        "license": "CC0"
+      },
+      {
+        "id": "explosion-far",
+        "title": "Explosión lejana",
+        "description": "Estallido breve y más apagado.",
+        "recommended_uses": [
+          "Explosión al fondo o segundo plano"
+        ],
+        "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+        "license": "CC0"
+      },
+      {
+        "id": "explosion-near",
+        "title": "Explosión cercana",
+        "description": "Estallido con cuerpo grave y cola breve.",
+        "recommended_uses": [
+          "Impacto principal o explosión visible"
+        ],
+        "sha256": "8d3d16d9552a2596e22a7fc3223e41b71d658cd3d7e03a5f0c16d03c34c0ccf0",
+        "license": "CC0"
+      },
+      {
+        "id": "water-impact",
+        "title": "Impacto en el agua",
+        "description": "Caída y salpicadura de un impacto naval.",
+        "recommended_uses": [
+          "Impacto junto al barco o en un mapa naval"
+        ],
+        "sha256": "994cbe33428ae29d279c27b3a6197daa6bbab056851ee72b4491e0d58cda2e57",
+        "license": "CC0"
+      }
+    ]
+  }
 }

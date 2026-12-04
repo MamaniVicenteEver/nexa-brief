@@ -36,6 +36,412 @@
   "thresholdPx": 2,
   "mode": "affine"
  },
+ "cine": {
+  "encuadres": [
+   {
+    "inicio": 16.9,
+    "fin": 23.2,
+    "entrada": 1.75,
+    "salida": 0.8,
+    "escritorio": {
+     "zoom": -0.2,
+     "x": 0.11,
+     "y": -0.155,
+     "velo": -0.025
+    },
+    "movil": {
+     "zoom": -0.25,
+     "x": -0.035,
+     "y": -0.08,
+     "velo": 0.08
+    }
+   },
+   {
+    "inicio": 23.2,
+    "fin": 30.2,
+    "entrada": 2.2,
+    "salida": 1.45,
+    "escritorio": {
+     "zoom": -0.32,
+     "velo": 0.07
+    },
+    "movil": {
+     "zoom": -0.43,
+     "y": -0.052,
+     "velo": 0.19
+    }
+   },
+   {
+    "inicio": 66.8,
+    "fin": 75.29,
+    "entrada": 1,
+    "salida": 0.6,
+    "escritorio": {
+     "zoom": -0.12,
+     "x": 0.12,
+     "y": 0.05,
+     "velo": -0.024,
+     "rotulos": {
+      "ficha": true,
+      "maximo": 1,
+      "principales": [
+       "kharg-terminal"
+      ]
+     }
+    },
+    "movil": {
+     "zoom": -0.2,
+     "x": -0.047,
+     "y": -0.14,
+     "velo": 0.15,
+     "rotulos": {
+      "ficha": true,
+      "maximo": 1,
+      "principales": [
+       "kharg-terminal"
+      ]
+     }
+    }
+   },
+   {
+    "inicio": 75.29,
+    "fin": 81.35,
+    "entrada": 2.3,
+    "salida": 0.58,
+    "escritorio": {
+     "centro": [
+      54.15,
+      28.02
+     ],
+     "zoomFinal": 5.8,
+     "rumbo": -14,
+     "x": 0.13,
+     "y": 0.045,
+     "velo": -0.024,
+     "rotulos": {
+      "ficha": true,
+      "maximo": 2,
+      "principales": [
+       "carriles-ormuz"
+      ]
+     }
+    },
+    "movil": {
+     "centro": [
+      54.0,
+      27.55
+     ],
+     "zoomFinal": 5.3,
+     "rumbo": -50,
+     "y": -0.21,
+     "velo": 0.17,
+     "rotulos": {
+      "ficha": true,
+      "maximo": 2,
+      "principales": [
+       "carriles-ormuz"
+      ]
+     }
+    }
+   },
+   {
+    "inicio": 81.35,
+    "fin": 90.19,
+    "entrada": 1.7,
+    "salida": 0.84,
+    "escritorio": {
+     "centro": [
+      52.85,
+      27.75
+     ],
+     "zoomFinal": 5.87,
+     "rumbo": -7,
+     "x": 0.17,
+     "y": -0.045,
+     "velo": 0.035,
+     "rotulos": {
+      "ficha": true,
+      "maximo": 3,
+      "principales": [
+       "mercante-crudo",
+       "sirri-terminal"
+      ]
+     }
+    },
+    "movil": {
+     "centro": [
+      52.5,
+      27.72
+     ],
+     "zoomFinal": 5.25,
+     "rumbo": -39,
+     "x": 0.02,
+     "y": -0.195,
+     "velo": 0.22,
+     "rotulos": {
+      "ficha": true,
+      "maximo": 2,
+      "principales": [
+       "mercante-crudo",
+       "sirri-terminal"
+      ]
+     }
+    }
+   },
+   {
+    "inicio": 125.8,
+    "fin": 133.81,
+    "entrada": 0.75,
+    "salida": 0.4,
+    "escritorio": {
+     "velo": 0.045
+    },
+    "movil": {
+     "y": 0.145,
+     "velo": 0.16
+    }
+   }
+  ],
+  "elementos": {
+   "escoltas-inicio": {
+    "spacingTo": 0.34
+   },
+   "fecha-bridgeton": {
+    "out": 23.2
+   },
+   "retroceso": {
+    "cineCapitulo": {
+     "fecha": "SEPTIEMBRE DE 1980",
+     "lugar": "IRAK E IRÁN"
+    }
+   },
+   "invasion": {
+    "t": 27.45
+   },
+   "kharg-terminal": {
+    "label": "Kharg",
+    "scale": 0.82
+   },
+   "kharg-no-refineria": {
+    "cineDato": {
+     "rotulo": "EXPORTACIÓN DE CRUDO",
+     "titulo": "Kharg",
+     "detalle": "Terminal exportadora · Abadán: refinería"
+    }
+   },
+   "instalaciones-distintas": false,
+   "rutas-esquema": false,
+   "ruta-exportacion": false,
+   "flecha-exportacion": false,
+   "flujo-economico": false,
+   "carriles-ormuz": {
+    "out": 81.35,
+    "lanes": 1,
+    "chipAt": 0.735,
+    "width": 2.5,
+    "via": [
+     [
+      50.32,
+      29.2
+     ],
+     [
+      50.3,
+      28.5
+     ],
+     [
+      51.3,
+      27.6
+     ],
+     [
+      52.3,
+      26.9
+     ],
+     [
+      54.5,
+      26
+     ],
+     [
+      55.5,
+      26.35
+     ],
+     [
+      56.4,
+      26.5
+     ],
+     [
+      56.75,
+      26.25
+     ],
+     [
+      57.2,
+      25.6
+     ],
+     [
+      58.4,
+      24.9
+     ]
+    ]
+   },
+   "sirri-terminal": {
+    "t": 83.69
+   },
+   "mercante-crudo": {
+    "label": "Petrolero"
+   },
+   "traslado-1985": false,
+   "compradores": false,
+   "stark-documento": {
+    "cineArchivo": {
+     "cifra": {
+      "t": "@37",
+      "out": 131.15,
+      "valor": "37",
+      "detalle": "tripulantes murieron"
+     },
+     "retrato": {
+      "t": 131.2,
+      "fecha": "Foto: 7 feb 1981"
+     }
+    }
+   },
+   "stark-victimas": false,
+   "stark-sobrevive": false
+  },
+  "adicionales": [
+   {
+    "id": "cine-petroleo-capitulo",
+    "type": "header.date",
+    "t": 67.75,
+    "out": 89.89,
+    "fade": 0.32,
+    "sfx": false,
+    "fecha": "POR QUÉ IMPORTA EL PETRÓLEO",
+    "lugar": "GOLFO PÉRSICO",
+    "screen": [
+     0.075,
+     0.116
+    ]
+   },
+   {
+    "id": "cine-petroleo-ruta",
+    "type": "statement.title",
+    "t": 75.29,
+    "out": 81.05,
+    "fade": 0.3,
+    "sfx": false,
+    "text": "Por el Golfo",
+    "cineDato": {
+     "rotulo": "RUTA ESQUEMÁTICA",
+     "titulo": "Por el Golfo",
+     "detalle": "De Kharg al estrecho de Ormuz"
+    }
+   },
+   {
+    "id": "cine-traslado-crudo-ruta",
+    "type": "route.sea",
+    "t": 81.75,
+    "out": 89.89,
+    "fade": 0.4,
+    "sfx": false,
+    "color": "acento",
+    "width": 3.4,
+    "via": [
+     [
+      50.32,
+      29.2
+     ],
+     [
+      50.3,
+      28.5
+     ],
+     [
+      51.3,
+      27.6
+     ],
+     [
+      52.3,
+      26.9
+     ],
+     [
+      54.5,
+      26
+     ],
+     [
+      54.54,
+      25.98
+     ]
+    ]
+   },
+   {
+    "id": "cine-traslado-crudo-dato",
+    "type": "statement.title",
+    "t": 81.35,
+    "out": 89.89,
+    "fade": 0.36,
+    "sfx": false,
+    "text": "1985 · Kharg → Sirri",
+    "cineDato": {
+     "rotulo": "TRASLADO DE CRUDO",
+     "valor": "1985",
+     "titulo": "Kharg → Sirri",
+     "detalle": "Ruta esquemática"
+    }
+   }
+  ],
+  "luz": [
+   {
+    "inicio": 9.0,
+    "fin": 16.85,
+    "centro": [
+     50.03,
+     27.78
+    ],
+    "intensidad": 0.2,
+    "radio": 0.53,
+    "entrada": 1.45,
+    "salida": 1.45
+   },
+   {
+    "inicio": 17.75,
+    "fin": 23.15,
+    "centro": [
+     50.03,
+     27.78
+    ],
+    "intensidad": 0.22,
+    "radio": 0.5,
+    "entrada": 1.45,
+    "salida": 1.45
+   },
+   {
+    "inicio": 67.75,
+    "fin": 75.19,
+    "centro": "Kharg",
+    "intensidad": 0.2,
+    "radio": 0.48,
+    "entrada": 1.45,
+    "salida": 1.45
+   },
+   {
+    "inicio": 82.8,
+    "fin": 89.8,
+    "centro": "Sirri",
+    "intensidad": 0.2,
+    "radio": 0.51,
+    "entrada": 1.45,
+    "salida": 1.45
+   },
+   {
+    "inicio": 247.3,
+    "fin": 254.35,
+    "centro": "Farsi",
+    "intensidad": 0.17,
+    "radio": 0.56,
+    "entrada": 1.45,
+    "salida": 1.45
+   }
+  ]
+ },
  "defs": {
   "fonts": {
    "label": "AtlasDisplay, sans-serif",
@@ -3246,7 +3652,260 @@
     "dur": 1.7,
     "gain_db": -32
    }
-  ]
+  ],
+  "cinematic": {
+   "style": "v3-cine",
+   "bed": {
+    "sfx": "industrial-hum",
+    "gain_db": -22.5,
+    "fade_in": 0.55,
+    "fade_out": 2.2,
+    "windows": [
+     {
+      "at": 5.6,
+      "end": 12.4,
+      "gain_db": 4,
+      "fade": 0.8
+     },
+     {
+      "at": 12.45,
+      "end": 15.35,
+      "gain_db": -3,
+      "fade": 0.55
+     },
+     {
+      "at": 16.9,
+      "end": 23.4,
+      "gain_db": 3.5,
+      "fade": 0.8
+     },
+     {
+      "at": 26,
+      "end": 65,
+      "gain_db": -3,
+      "fade": 1.5
+     },
+     {
+      "at": 67.75,
+      "end": 90.2,
+      "gain_db": 3,
+      "fade": 0.8
+     },
+     {
+      "at": 120,
+      "end": 133.8,
+      "gain_db": -3,
+      "fade": 1
+     },
+     {
+      "at": 225,
+      "end": 236.3,
+      "gain_db": -3,
+      "fade": 1.8
+     },
+     {
+      "at": 242,
+      "end": 255.5,
+      "gain_db": 4,
+      "fade": 2
+     }
+    ],
+    "duck_db": -4.5
+   },
+   "cues": [
+    {
+     "sfx": "whoosh",
+     "at": 23.65,
+     "dur": 1.3,
+     "gain_db": -23,
+     "item": "retroceso"
+    },
+    {
+     "sfx": "ui-tick",
+     "at": 67.75,
+     "dur": 0.18,
+     "gain_db": -24,
+     "item": "kharg-terminal"
+    },
+    {
+     "sfx": "ui-tick",
+     "at": 83.69,
+     "dur": 0.18,
+     "gain_db": -24,
+     "item": "traslado-sirri"
+    },
+    {
+     "sfx": "naval-engine-low",
+     "at": 247.7,
+     "dur": 4.8,
+     "gain_db": -26,
+     "item": "bridgeton-final"
+    },
+    {
+     "sfx": "naval-engine-low",
+     "at": 4.9,
+     "dur": 5.1,
+     "gain_db": -24,
+     "item": "bridgeton"
+    },
+    {
+     "sfx": "naval-engine-low",
+     "at": 18.5,
+     "dur": 4.5,
+     "gain_db": -25,
+     "item": "escoltas-inicio"
+    },
+    {
+     "sfx": "troops-march",
+     "at": 30.9,
+     "dur": 5.8,
+     "gain_db": -23,
+     "item": "avance-0"
+    },
+    {
+     "sfx": "troops-battle-cries",
+     "at": 32.7,
+     "dur": 4,
+     "gain_db": -19,
+     "item": "avance-1"
+    },
+    {
+     "sfx": "troops-gunfire",
+     "at": 34.1,
+     "dur": 5.4,
+     "gain_db": -18,
+     "item": "avance-2"
+    },
+    {
+     "sfx": "battlefield-firefight",
+     "at": 42.6,
+     "dur": 6.9,
+     "gain_db": -25,
+     "item": "humo-abadan",
+     "source_in": 1.2,
+     "fade_in": 0.35,
+     "fade_out": 0.85
+    },
+    {
+     "sfx": "explosion-near",
+     "at": 44.81,
+     "dur": 2.6,
+     "gain_db": -16,
+     "item": "humo-abadan",
+     "impact": true,
+     "fade_in": 0.012,
+     "fade_out": 0.75
+    },
+    {
+     "sfx": "troops-gunfire",
+     "at": 54.4,
+     "dur": 4.5,
+     "gain_db": -20,
+     "item": "recuperacion-iran",
+     "source_in": 0.6
+    },
+    {
+     "sfx": "troops-gunfire",
+     "at": 211.0,
+     "dur": 4.2,
+     "gain_db": -20,
+     "item": "al-faw-avance",
+     "source_in": 4.2
+    }
+   ],
+   "components": true,
+   "componentOverrides": {
+    "bridgeton-julio": true,
+    "mercante-crudo": true,
+    "stark": true,
+    "convoy-julio": true,
+    "iran-ajr": true,
+    "heli-0": true,
+    "stark-exocet-0": true,
+    "stark-exocet-1": true,
+    "cohetes-ajr-0": true,
+    "cohetes-ajr-1": true,
+    "sassan-tiro": true,
+    "sirri-tiro": true,
+    "enterprise": true,
+    "sahand-ataque": true,
+    "joshan-ataque": true,
+    "bomba-sabalan": true,
+    "bridgeton": false,
+    "mina-bridgeton": [
+     {
+      "sfx": "explosion-near",
+      "dur": 2.35,
+      "gain_db": -17,
+      "fade_in": 0.015,
+      "fade_out": 0.65
+     }
+    ],
+    "mina-roberts": [
+     {
+      "sfx": "explosion-near",
+      "dur": 2.35,
+      "gain_db": -17,
+      "fade_in": 0.015,
+      "fade_out": 0.65
+     }
+    ],
+    "gas-prince": true,
+    "jarrett": true,
+    "roberts": true,
+    "sahand": true,
+    "joshan": true,
+    "sabalan": true,
+    "avance-0": [
+     {
+      "sfx": "troops-war-drums",
+      "at": "@avance",
+      "dur": 7,
+      "gain_db": -22
+     }
+    ],
+    "recuperacion-iran": [
+     {
+      "sfx": "troops-battle-cries",
+      "at": "@recupera",
+      "dur": 3.5,
+      "gain_db": -19
+     }
+    ],
+    "ofensiva-basora": [
+     {
+      "sfx": "troops-march",
+      "at": 62.27,
+      "dur": 4.9,
+      "gain_db": -20
+     }
+    ],
+    "al-faw-avance": [
+     {
+      "sfx": "troops-war-drums",
+      "at": "@recuperando",
+      "dur": 6.2,
+      "gain_db": -23
+     }
+    ],
+    "heli-1": [
+     {
+      "sfx": "helicopter",
+      "at": 154.3,
+      "dur": 4,
+      "gain_db": -30
+     }
+    ],
+    "heli-2": [
+     {
+      "sfx": "helicopter",
+      "at": 154.6,
+      "dur": 4,
+      "gain_db": -30
+     }
+    ]
+   }
+  }
  },
  "blocks": [
   {

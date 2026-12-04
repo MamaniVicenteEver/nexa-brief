@@ -1,6 +1,7 @@
 {
   "esquema": 1,
   "id": "v3-cine",
+  "direccionEditorial": 2,
   "nombre": "V3 · Cine",
   "idea": "Pantalla grande: serifa de cine muy grande y muy poco texto, blanco puro sobre velos negros degradados y un hielo mínimo como único acento. En 16:9, bandas de cine arriba y abajo, sin columnas.",
   "colores": {
@@ -820,6 +821,7 @@
       "sombra": "texto"
     },
     "transcripcion": {
+      "frases": true,
       "posicion": "izq",
       "ancho": 70,
       "palabras": 3,
@@ -1043,6 +1045,16 @@
         "opacidad": 1
       },
       "velos": {
+        "aclarado": {
+          "desde": 0,
+          "hasta": 60,
+          "opacidadInicial": 0.16,
+          "opacidadFinal": 0.07
+        },
+        "oceano": {
+          "color": "#163E45",
+          "opacidad": 0.10
+        },
         "capas": [
           {
             "tipo": "radial",

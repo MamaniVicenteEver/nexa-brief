@@ -1,0 +1,729 @@
+{
+  "schemaVersion": 1,
+  "group": {
+    "id": "dramatic-scenes",
+    "label": "Dramatic Scenes"
+  },
+  "palette": {
+    "background": "#101316",
+    "light": "#333B41",
+    "ink": "#F1ECE2",
+    "muted": "#ADB4B6",
+    "accent": "#C9AA73"
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "doc": "Titular visible. Recomendado entre dos y siete palabras."
+    },
+    "kicker": {
+      "type": "string",
+      "doc": "Rótulo breve que acompaña al titular."
+    },
+    "outcome": {
+      "type": "string",
+      "doc": "Frase que aparece al resolver el momento. Recomendado hasta seis palabras."
+    },
+    "source": {
+      "type": "string",
+      "doc": "Identificación de una recreación o referencia breve del material."
+    },
+    "background": {
+      "type": "color",
+      "doc": "Color base de la escena en hexadecimal #RRGGBB."
+    },
+    "light": {
+      "type": "color",
+      "doc": "Color de la iluminación ambiental en hexadecimal #RRGGBB."
+    },
+    "ink": {
+      "type": "color",
+      "doc": "Color del titular en hexadecimal #RRGGBB."
+    },
+    "muted": {
+      "type": "color",
+      "doc": "Color de los rótulos secundarios en hexadecimal #RRGGBB."
+    },
+    "accent": {
+      "type": "color",
+      "doc": "Color del elemento que se revela, en hexadecimal #RRGGBB."
+    },
+    "set": {
+      "type": "string",
+      "doc": "ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio."
+    },
+    "revealAt": {
+      "type": "number",
+      "default": 0.4,
+      "min": 0.15,
+      "max": 0.82,
+      "doc": "Fracción de la duración del plano en que empieza a revelarse la acción."
+    },
+    "drift": {
+      "type": "number",
+      "default": 0.035,
+      "min": 0,
+      "max": 0.1,
+      "doc": "Intensidad del acercamiento de cámara. Cero mantiene la cámara fija."
+    }
+  },
+  "scenes": [
+    {
+      "id": "gatekeeper",
+      "label": "Gatekeeper",
+      "summary": "Muestra quién controla el acceso y qué condición impone antes de abrirlo o negarlo.",
+      "tags": [
+        "acceso",
+        "monopolio"
+      ],
+      "accent": "#D9E7FF",
+      "set": null,
+      "actors": {
+        "authority": {
+          "asset": "titanes-power-sets-direction",
+          "pose": "projects-decision",
+          "wide": [
+            0.61,
+            0.779,
+            0.88
+          ],
+          "portrait": [
+            0.31,
+            0.735,
+            0.57
+          ]
+        },
+        "applicant": {
+          "asset": "titanes-rival-entrant",
+          "pose": "maps-move",
+          "wide": [
+            0.843,
+            0.779,
+            0.77
+          ],
+          "portrait": [
+            0.69,
+            0.735,
+            0.55
+          ],
+          "mirror": true
+        }
+      },
+      "params": {
+        "cast": {
+          "type": "object",
+          "doc": "Sustituye figuras por ID y pose aprobados. Roles: authority, applicant. Formato {rol:{asset,pose?}}."
+        },
+        "condition": {
+          "type": "string",
+          "required": true,
+          "doc": "Condición de acceso, hasta seis palabras."
+        },
+        "access": {
+          "type": "enum",
+          "required": true,
+          "doc": "Estado resultante.",
+          "options": [
+            "open",
+            "denied",
+            "pending"
+          ]
+        }
+      },
+      "example": {
+        "title": "La llave del mercado",
+        "kicker": "CONTROL DE ACCESO",
+        "condition": "Aceptar sus condiciones",
+        "access": "denied",
+        "outcome": "El paso sigue cerrado",
+        "source": "RECREACIÓN · EJEMPLO FICTICIO"
+      },
+      "presentation": "solid",
+      "palette": {
+        "background": "#123D82",
+        "ink": "#F8F3EA",
+        "muted": "#D9E7FF"
+      }
+    },
+    {
+      "id": "bargainingTable",
+      "label": "Bargaining Table",
+      "summary": "Enfrenta a dos partes y desliza sus condiciones hacia el centro de la negociación.",
+      "tags": [
+        "acuerdo",
+        "negociación"
+      ],
+      "accent": "#FFE3DA",
+      "set": null,
+      "actors": {
+        "first": {
+          "asset": "titanes-role-diplomatic-envoy",
+          "pose": "offers-agreement",
+          "wide": [
+            0.615,
+            0.712,
+            0.78
+          ],
+          "portrait": [
+            0.28,
+            0.664,
+            0.47
+          ]
+        },
+        "second": {
+          "asset": "titanes-contract-negotiator",
+          "pose": "signs-contract",
+          "wide": [
+            0.845,
+            0.712,
+            0.78
+          ],
+          "portrait": [
+            0.72,
+            0.664,
+            0.47
+          ],
+          "mirror": true
+        }
+      },
+      "params": {
+        "cast": {
+          "type": "object",
+          "doc": "Sustituye figuras por ID y pose aprobados. Roles: first, second. Formato {rol:{asset,pose?}}."
+        },
+        "firstTerm": {
+          "type": "string",
+          "required": true,
+          "doc": "Primera condición pactada o puesta sobre la mesa."
+        },
+        "secondTerm": {
+          "type": "string",
+          "required": true,
+          "doc": "Segunda condición pactada o puesta sobre la mesa."
+        }
+      },
+      "example": {
+        "title": "El trato entre rivales",
+        "kicker": "NEGOCIACIÓN",
+        "firstTerm": "Acceso al software",
+        "secondTerm": "Inversión de respaldo",
+        "outcome": "Los dos ceden",
+        "source": "RECREACIÓN · EJEMPLO FICTICIO"
+      },
+      "presentation": "solid",
+      "palette": {
+        "background": "#741B2C",
+        "ink": "#F8F3EA",
+        "muted": "#FFE3DA"
+      }
+    },
+    {
+      "id": "dependencyChain",
+      "label": "Dependency Chain",
+      "summary": "Revela la pieza externa de la que depende un producto o servicio y el efecto de perderla.",
+      "tags": [
+        "infraestructura",
+        "dependencia"
+      ],
+      "accent": "#A4BBC1",
+      "set": "titanes-place-data-center",
+      "actors": {
+        "operator": {
+          "asset": "titanes-field-engineer",
+          "pose": "checks-component",
+          "wide": [
+            0.76,
+            0.72,
+            0.74
+          ],
+          "portrait": [
+            0.52,
+            0.69,
+            0.68
+          ]
+        }
+      },
+      "params": {
+        "cast": {
+          "type": "object",
+          "doc": "Sustituye figuras por ID y pose aprobados. Roles: operator. Formato {rol:{asset,pose?}}."
+        },
+        "product": {
+          "type": "string",
+          "required": true,
+          "doc": "Producto o servicio que figura en el primer extremo."
+        },
+        "dependency": {
+          "type": "string",
+          "required": true,
+          "doc": "Pieza externa de la que depende."
+        },
+        "status": {
+          "type": "enum",
+          "required": true,
+          "doc": "Estado de la dependencia.",
+          "options": [
+            "linked",
+            "interrupted",
+            "atRisk"
+          ]
+        }
+      },
+      "example": {
+        "title": "La pieza indispensable",
+        "kicker": "DEPENDENCIA",
+        "product": "Servicio global",
+        "dependency": "Proveedor de nube",
+        "status": "interrupted",
+        "outcome": "Sin esa pieza se detiene",
+        "source": "RECREACIÓN · EJEMPLO FICTICIO"
+      }
+    },
+    {
+      "id": "attentionShift",
+      "label": "Attention Shift",
+      "summary": "Enfrenta dos plataformas con el mismo indicador y periodo; revela los valores después del gesto cotidiano.",
+      "tags": [
+        "plataformas",
+        "audiencia",
+        "datos"
+      ],
+      "accent": "#ABC2BF",
+      "set": "titanes-place-trading-floor",
+      "actors": {
+        "viewer": {
+          "asset": "titanes-role-market-trader",
+          "pose": "takes-urgent-call",
+          "wide": [
+            0.74,
+            0.71,
+            0.72
+          ],
+          "portrait": [
+            0.51,
+            0.72,
+            0.67
+          ]
+        }
+      },
+      "params": {
+        "cast": {
+          "type": "object",
+          "doc": "Sustituye figuras por ID y pose aprobados. Roles: viewer. Formato {rol:{asset,pose?}}."
+        },
+        "firstName": {
+          "type": "string",
+          "required": true,
+          "doc": "Nombre de la primera plataforma."
+        },
+        "secondName": {
+          "type": "string",
+          "required": true,
+          "doc": "Nombre de la segunda plataforma."
+        },
+        "firstValue": {
+          "type": "number",
+          "required": true,
+          "doc": "Primer valor de la métrica.",
+          "min": 0,
+          "max": 1000000000
+        },
+        "secondValue": {
+          "type": "number",
+          "required": true,
+          "doc": "Segundo valor de la misma métrica.",
+          "min": 0,
+          "max": 1000000000
+        },
+        "metric": {
+          "type": "string",
+          "required": true,
+          "doc": "Unidad y periodo comparables en una sola línea."
+        },
+        "locale": {
+          "type": "enum",
+          "options": [
+            "es-419",
+            "en-US",
+            "pt-BR"
+          ],
+          "default": "es-419",
+          "doc": "Formato de los valores. Escribe los rótulos en el idioma del episodio."
+        }
+      },
+      "example": {
+        "title": "La pelea por minutos",
+        "kicker": "ATENCIÓN",
+        "firstName": "Red A",
+        "secondName": "Red B",
+        "firstValue": 42,
+        "secondValue": 27,
+        "metric": "Minutos diarios · mismo mes",
+        "source": "RECREACIÓN · EJEMPLO FICTICIO"
+      }
+    },
+    {
+      "id": "beforeTheApplause",
+      "label": "Before the Applause",
+      "summary": "Sostiene la pausa de un discurso y revela la reacción observada. Admite un clip de archivo mudo.",
+      "tags": [
+        "oratoria",
+        "multitud",
+        "archivo"
+      ],
+      "accent": "#CAB798",
+      "set": "titanes-place-legislative-chamber",
+      "actors": {
+        "speaker": {
+          "asset": "titanes-role-finance-minister",
+          "pose": "addresses-budget",
+          "wide": [
+            0.75,
+            0.68,
+            0.79
+          ],
+          "portrait": [
+            0.52,
+            0.72,
+            0.84
+          ]
+        }
+      },
+      "params": {
+        "cast": {
+          "type": "object",
+          "doc": "Sustituye figuras por ID y pose aprobados. Roles: speaker. Formato {rol:{asset,pose?}}."
+        },
+        "line": {
+          "type": "string",
+          "required": true,
+          "doc": "Frase breve del orador o descripción de la pausa. Atribuye las citas textuales."
+        },
+        "reaction": {
+          "type": "enum",
+          "required": true,
+          "doc": "Reacción que se muestra.",
+          "options": [
+            "applause",
+            "objection",
+            "silence"
+          ]
+        },
+        "archiveClip": {
+          "type": "video",
+          "doc": "ID opcional del clip mudo entregado con el episodio. Su reacción debe respaldar el relato."
+        },
+        "start": {
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 3600,
+          "doc": "Segundo inicial dentro del clip de archivo."
+        }
+      },
+      "example": {
+        "title": "La sala contiene el aire",
+        "kicker": "DISCURSO",
+        "line": "Una pausa antes de la respuesta",
+        "reaction": "applause",
+        "outcome": "La sala responde",
+        "source": "RECREACIÓN · EJEMPLO FICTICIO"
+      }
+    },
+    {
+      "id": "theDissentingSeat",
+      "label": "The Dissenting Seat",
+      "summary": "Enfoca a quien formula una objeción y sostiene el plano para revelar qué hizo la autoridad.",
+      "tags": [
+        "objeción",
+        "poder"
+      ],
+      "accent": "#B8BFAE",
+      "set": "titanes-place-legislative-chamber",
+      "actors": {
+        "dissenter": {
+          "asset": "titanes-role-floor-legislator",
+          "pose": "rebuts-argument",
+          "wide": [
+            0.65,
+            0.75,
+            0.77
+          ],
+          "portrait": [
+            0.41,
+            0.77,
+            0.76
+          ]
+        },
+        "chair": {
+          "asset": "titanes-role-committee-chair",
+          "pose": "calls-to-order",
+          "wide": [
+            0.87,
+            0.64,
+            0.58
+          ],
+          "portrait": [
+            0.76,
+            0.67,
+            0.55
+          ],
+          "mirror": true
+        }
+      },
+      "params": {
+        "cast": {
+          "type": "object",
+          "doc": "Sustituye figuras por ID y pose aprobados. Roles: dissenter, chair. Formato {rol:{asset,pose?}}."
+        },
+        "objection": {
+          "type": "string",
+          "required": true,
+          "doc": "Objeción concreta, resumida en una línea."
+        },
+        "response": {
+          "type": "enum",
+          "required": true,
+          "doc": "Lo que hizo quien presidía.",
+          "options": [
+            "heard",
+            "dismissed",
+            "deferred"
+          ]
+        }
+      },
+      "example": {
+        "title": "Alguien decide hablar",
+        "kicker": "OBJECIÓN",
+        "objection": "El cálculo no cierra",
+        "response": "dismissed",
+        "outcome": "La junta sigue adelante",
+        "source": "RECREACIÓN · EJEMPLO FICTICIO"
+      }
+    },
+    {
+      "id": "afterHours",
+      "label": "After Hours",
+      "summary": "Apaga la oficina por sectores mientras una persona sigue bajo la luz de su escritorio.",
+      "tags": [
+        "trabajo",
+        "presión"
+      ],
+      "accent": "#BD9973",
+      "set": null,
+      "actors": {
+        "worker": {
+          "asset": "titanes-gesture-pressure",
+          "pose": "holds-temple",
+          "wide": [
+            0.76,
+            0.76,
+            0.72
+          ],
+          "portrait": [
+            0.53,
+            0.76,
+            0.7
+          ]
+        }
+      },
+      "params": {
+        "cast": {
+          "type": "object",
+          "doc": "Sustituye figuras por ID y pose aprobados. Roles: worker. Formato {rol:{asset,pose?}}."
+        },
+        "clock": {
+          "type": "string",
+          "required": true,
+          "doc": "Hora mostrada como texto, con el formato del episodio."
+        },
+        "pressure": {
+          "type": "string",
+          "required": true,
+          "doc": "Motivo concreto por el que la persona sigue trabajando."
+        }
+      },
+      "example": {
+        "title": "La última luz encendida",
+        "kicker": "JORNADA EXTENDIDA",
+        "clock": "23:48",
+        "pressure": "El informe vence esta noche",
+        "source": "RECREACIÓN · EJEMPLO FICTICIO"
+      }
+    },
+    {
+      "id": "warningOnTheTable",
+      "label": "Warning on the Table",
+      "summary": "Acerca la cámara a un informe e ilumina la advertencia entregada antes de la decisión.",
+      "tags": [
+        "advertencia",
+        "documentos"
+      ],
+      "accent": "#D0AE7D",
+      "set": "titanes-place-public-archive",
+      "actors": {
+        "analyst": {
+          "asset": "titanes-analyst-evidence",
+          "pose": "checks-report",
+          "wide": [
+            0.66,
+            0.74,
+            0.69
+          ],
+          "portrait": [
+            0.36,
+            0.75,
+            0.71
+          ]
+        },
+        "decisionMaker": {
+          "asset": "titanes-power-occupies-head-chair",
+          "pose": "rests-on-armrests",
+          "wide": [
+            0.89,
+            0.68,
+            0.64
+          ],
+          "portrait": [
+            0.77,
+            0.7,
+            0.61
+          ],
+          "mirror": true
+        }
+      },
+      "params": {
+        "cast": {
+          "type": "object",
+          "doc": "Sustituye figuras por ID y pose aprobados. Roles: analyst, decisionMaker. Formato {rol:{asset,pose?}}."
+        },
+        "document": {
+          "type": "string",
+          "required": true,
+          "doc": "Nombre breve del informe o su fecha."
+        },
+        "warning": {
+          "type": "string",
+          "required": true,
+          "doc": "Advertencia específica, respaldada y resumida."
+        }
+      },
+      "example": {
+        "title": "La advertencia llegó",
+        "kicker": "AUDITORÍA",
+        "document": "Informe de tesorería",
+        "warning": "La caja durará once días",
+        "outcome": "El directorio aprobó el gasto",
+        "source": "RECREACIÓN · EJEMPLO FICTICIO"
+      }
+    },
+    {
+      "id": "pointOfNoReturn",
+      "label": "Point of No Return",
+      "summary": "Retiene el instante anterior a la firma, el envío o el anuncio, y deja que ese gesto defina el plano.",
+      "tags": [
+        "decisión",
+        "giro"
+      ],
+      "accent": "#C79D83",
+      "set": "titanes-place-summit-hall",
+      "actors": {
+        "signer": {
+          "asset": "titanes-power-closes-deal",
+          "pose": "shuts-portfolio",
+          "wide": [
+            0.76,
+            0.7,
+            0.78
+          ],
+          "portrait": [
+            0.52,
+            0.71,
+            0.75
+          ]
+        }
+      },
+      "params": {
+        "cast": {
+          "type": "object",
+          "doc": "Sustituye figuras por ID y pose aprobados. Roles: signer. Formato {rol:{asset,pose?}}."
+        },
+        "action": {
+          "type": "enum",
+          "required": true,
+          "doc": "Tipo de gesto final.",
+          "options": [
+            "sign",
+            "send",
+            "announce"
+          ]
+        },
+        "commitment": {
+          "type": "string",
+          "required": true,
+          "doc": "Acción o documento que queda confirmado."
+        }
+      },
+      "example": {
+        "title": "La firma lo cambia todo",
+        "kicker": "DECISIÓN FINAL",
+        "action": "sign",
+        "commitment": "Orden de cierre",
+        "outcome": "La decisión entra en vigor",
+        "source": "RECREACIÓN · EJEMPLO FICTICIO"
+      }
+    },
+    {
+      "id": "whoPaysThePrice",
+      "label": "Who Pays the Price",
+      "summary": "Sigue a una persona para mostrar la consecuencia concreta de una decisión institucional.",
+      "tags": [
+        "consecuencias",
+        "personaje"
+      ],
+      "accent": "#C7AA85",
+      "set": "titanes-place-customs-port",
+      "actors": {
+        "affected": {
+          "asset": "titanes-worker-box",
+          "pose": "carries-box",
+          "wide": [
+            0.77,
+            0.79,
+            0.88
+          ],
+          "portrait": [
+            0.53,
+            0.8,
+            0.85
+          ]
+        }
+      },
+      "params": {
+        "cast": {
+          "type": "object",
+          "doc": "Sustituye figuras por ID y pose aprobados. Roles: affected. Formato {rol:{asset,pose?}}."
+        },
+        "role": {
+          "type": "string",
+          "required": true,
+          "doc": "Quién vive la consecuencia, como rol o identificación corta."
+        },
+        "impact": {
+          "type": "string",
+          "required": true,
+          "doc": "Consecuencia individual observable."
+        }
+      },
+      "example": {
+        "title": "El último turno",
+        "kicker": "EFECTO HUMANO",
+        "role": "Trabajador de planta",
+        "impact": "Entrega su credencial",
+        "outcome": "La planta cierra",
+        "source": "RECREACIÓN · EJEMPLO FICTICIO"
+      }
+    }
+  ]
+}

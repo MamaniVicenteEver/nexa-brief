@@ -149,5 +149,30 @@
   },
   "dependsOn": [
     "../_atlas/data/geo/admin0.geojson"
-  ]
+  ],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "whoosh",
+        "title": "Barrido de transición",
+        "description": "Barrido ligero de una sola entrada.",
+        "recommended_uses": [
+          "Cambio de escena, ruta o revelación de mapa"
+        ],
+        "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+        "license": "CC0"
+      },
+      {
+        "id": "ui-tick",
+        "title": "Clic discreto",
+        "description": "Pulso corto para acompañar un rótulo o dato.",
+        "recommended_uses": [
+          "Dato, indicador, etiqueta o subtítulo"
+        ],
+        "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+        "license": "CC0"
+      }
+    ]
+  }
 }

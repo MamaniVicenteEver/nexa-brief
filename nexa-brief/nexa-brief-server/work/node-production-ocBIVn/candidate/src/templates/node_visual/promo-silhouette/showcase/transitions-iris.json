@@ -1,0 +1,27 @@
+{
+  "name": "iris",
+  "duration": 4,
+  "theme": "noir-crimson",
+  "scenes": [
+    {
+      "id": "first",
+      "type": "plain",
+      "start": 0,
+      "end": 2,
+      "bg": "accent"
+    },
+    {
+      "id": "second",
+      "type": "plain",
+      "start": 2,
+      "end": 4,
+      "bg": "paper",
+      "in": {
+        "type": "iris",
+        "dur": 0.65,
+        "shape": "star",
+        "mode": "close"
+      }
+    }
+  ]
+}

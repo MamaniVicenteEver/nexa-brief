@@ -103,7 +103,47 @@
       "file": "components/air.js",
       "used_by": [
         "work/tactico/items-air.json"
-      ]
+      ],
+      "sfx": [
+        "air-jet-pass"
+      ],
+      "sonido": {
+        "automaticos": [
+          "jet-pass"
+        ],
+        "referencias": [
+          {
+            "id": "jet-pass",
+            "title": "Pasada de reactor",
+            "description": "Paso breve de un avión a reacción.",
+            "recommended_uses": [
+              "Sobrevuelo rápido o despegue"
+            ],
+            "sha256": "5116c06db0927ce20f3fd4b3d13f92df1a7fabf06513185e7cd68a31d87a8acb",
+            "license": "CC0"
+          },
+          {
+            "id": "bomber-jet",
+            "title": "Motor de reactor sostenido",
+            "description": "Motor de reacción de mayor duración.",
+            "recommended_uses": [
+              "Fondo localizado de bombardero en vuelo"
+            ],
+            "sha256": "a4c003dd7fe7d5ee3340fc9eaff1b7945d45d7d75eb3733a6be05cb8c9a2fe34",
+            "license": "CC0"
+          },
+          {
+            "id": "bomber-prop",
+            "title": "Motor de hélice",
+            "description": "Motor y giro de hélices de avión.",
+            "recommended_uses": [
+              "Avión de transporte o bombardero de hélice"
+            ],
+            "sha256": "b826e2d2ee718ccfaad099c84186c9409ab99af0e2ad970ede86cbc897b2becb",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "air.drop",
@@ -189,7 +229,49 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/items-air.json"
-      ]
+      ],
+      "sfx": [
+        "bomb-whistle",
+        "explosion-near"
+      ],
+      "sonido": {
+        "automaticos": [
+          "bomb-whistle",
+          "explosion-near"
+        ],
+        "referencias": [
+          {
+            "id": "bomb-whistle",
+            "title": "Silbido de caída",
+            "description": "Silbido rápido anterior a un impacto.",
+            "recommended_uses": [
+              "Caída, lanzamiento o proyectil animado"
+            ],
+            "sha256": "ec4fa7ea07f714e072345385538cb9fac57371e2e3b856e9ac4f00fe19601ddb",
+            "license": "CC0"
+          },
+          {
+            "id": "explosion-near",
+            "title": "Explosión cercana",
+            "description": "Estallido con cuerpo grave y cola breve.",
+            "recommended_uses": [
+              "Impacto principal o explosión visible"
+            ],
+            "sha256": "8d3d16d9552a2596e22a7fc3223e41b71d658cd3d7e03a5f0c16d03c34c0ccf0",
+            "license": "CC0"
+          },
+          {
+            "id": "explosion-far",
+            "title": "Explosión lejana",
+            "description": "Estallido breve y más apagado.",
+            "recommended_uses": [
+              "Explosión al fondo o segundo plano"
+            ],
+            "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "air.helicopter",
@@ -295,7 +377,27 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/items-air.json"
-      ]
+      ],
+      "sfx": [
+        "helicopter-rotor"
+      ],
+      "sonido": {
+        "automaticos": [
+          "helicopter"
+        ],
+        "referencias": [
+          {
+            "id": "helicopter",
+            "title": "Rotor de helicóptero",
+            "description": "Golpe rítmico de palas en vuelo.",
+            "recommended_uses": [
+              "Sobrevuelo o entrada de helicóptero"
+            ],
+            "sha256": "e5957b6bf53e731fa0b26a76d70ba7dbb8328e336afd9a25a198f86ca5bc82e0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "air.jet",
@@ -402,7 +504,37 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/items-air.json"
-      ]
+      ],
+      "sfx": [
+        "air-jet-pass"
+      ],
+      "sonido": {
+        "automaticos": [
+          "jet-pass"
+        ],
+        "referencias": [
+          {
+            "id": "jet-pass",
+            "title": "Pasada de reactor",
+            "description": "Paso breve de un avión a reacción.",
+            "recommended_uses": [
+              "Sobrevuelo rápido o despegue"
+            ],
+            "sha256": "5116c06db0927ce20f3fd4b3d13f92df1a7fabf06513185e7cd68a31d87a8acb",
+            "license": "CC0"
+          },
+          {
+            "id": "helicopter",
+            "title": "Rotor de helicóptero",
+            "description": "Golpe rítmico de palas en vuelo.",
+            "recommended_uses": [
+              "Sobrevuelo o entrada de helicóptero"
+            ],
+            "sha256": "e5957b6bf53e731fa0b26a76d70ba7dbb8328e336afd9a25a198f86ca5bc82e0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "air.launch",
@@ -468,7 +600,37 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/items-air.json"
-      ]
+      ],
+      "sfx": [
+        "air-jet-pass"
+      ],
+      "sonido": {
+        "automaticos": [
+          "jet-pass"
+        ],
+        "referencias": [
+          {
+            "id": "jet-pass",
+            "title": "Pasada de reactor",
+            "description": "Paso breve de un avión a reacción.",
+            "recommended_uses": [
+              "Sobrevuelo rápido o despegue"
+            ],
+            "sha256": "5116c06db0927ce20f3fd4b3d13f92df1a7fabf06513185e7cd68a31d87a8acb",
+            "license": "CC0"
+          },
+          {
+            "id": "helicopter",
+            "title": "Rotor de helicóptero",
+            "description": "Golpe rítmico de palas en vuelo.",
+            "recommended_uses": [
+              "Sobrevuelo o entrada de helicóptero"
+            ],
+            "sha256": "e5957b6bf53e731fa0b26a76d70ba7dbb8328e336afd9a25a198f86ca5bc82e0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "air.prop",
@@ -571,7 +733,27 @@
       "file": "components/air.js",
       "used_by": [
         "work/tactico/items-air.json"
-      ]
+      ],
+      "sfx": [
+        "air-prop-pass"
+      ],
+      "sonido": {
+        "automaticos": [
+          "bomber-prop"
+        ],
+        "referencias": [
+          {
+            "id": "bomber-prop",
+            "title": "Motor de hélice",
+            "description": "Motor y giro de hélices de avión.",
+            "recommended_uses": [
+              "Avión de transporte o bombardero de hélice"
+            ],
+            "sha256": "b826e2d2ee718ccfaad099c84186c9409ab99af0e2ad970ede86cbc897b2becb",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "air.recover",
@@ -638,7 +820,37 @@
       "file": "components/air.js",
       "used_by": [
         "work/tactico/items-air.json"
-      ]
+      ],
+      "sfx": [
+        "air-jet-pass"
+      ],
+      "sonido": {
+        "automaticos": [
+          "jet-pass"
+        ],
+        "referencias": [
+          {
+            "id": "jet-pass",
+            "title": "Pasada de reactor",
+            "description": "Paso breve de un avión a reacción.",
+            "recommended_uses": [
+              "Sobrevuelo rápido o despegue"
+            ],
+            "sha256": "5116c06db0927ce20f3fd4b3d13f92df1a7fabf06513185e7cd68a31d87a8acb",
+            "license": "CC0"
+          },
+          {
+            "id": "helicopter",
+            "title": "Rotor de helicóptero",
+            "description": "Golpe rítmico de palas en vuelo.",
+            "recommended_uses": [
+              "Sobrevuelo o entrada de helicóptero"
+            ],
+            "sha256": "e5957b6bf53e731fa0b26a76d70ba7dbb8328e336afd9a25a198f86ca5bc82e0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "air.swarm",
@@ -743,7 +955,27 @@
         "dur": 10
       },
       "file": "components/ucr2-air.js",
-      "used_by": []
+      "used_by": [],
+      "sfx": [
+        "drone-buzz"
+      ],
+      "sonido": {
+        "automaticos": [
+          "drone-buzz"
+        ],
+        "referencias": [
+          {
+            "id": "drone-buzz",
+            "title": "Zumbido de dron",
+            "description": "Zumbido sostenido de un dron.",
+            "recommended_uses": [
+              "Dron o enjambre en movimiento"
+            ],
+            "sha256": "1ab5908f79cd0983c09fa06292f051dfe56b8ebee3cc93cc8c1cee03d3506c5a",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "army.advance",
@@ -910,7 +1142,71 @@
         "assets/scene.json",
         "work/tactico/items-terrestre.json",
         "work/tactico/scene-terrestre.json"
-      ]
+      ],
+      "sfx": [
+        "troops-battle-cries",
+        "troops-war-drums",
+        "troops-march",
+        "troops-gunfire",
+        "battlefield-firefight"
+      ],
+      "sonido": {
+        "automaticos": [
+          "troops-march"
+        ],
+        "referencias": [
+          {
+            "id": "troops-march",
+            "title": "Marcha coordinada",
+            "description": "Cadencia rítmica de redoblante para acompañar una formación.",
+            "recommended_uses": [
+              "Marcha o desplazamiento organizado de tropas"
+            ],
+            "sha256": "64fabb65e77bc1b309f5ae6e8ba63de053161673a5122653e439f3ed4e08d14c",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-war-drums",
+            "title": "Tambores graves",
+            "description": "Percusión grave y espaciada para acumular tensión.",
+            "recommended_uses": [
+              "Avance tenso o antes de una entrada"
+            ],
+            "sha256": "ae71ef0100c79bef3d4f17f4544e8050d4e7a3578a0157abad6dc9213a371393",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-battle-cries",
+            "title": "Gritos de grupo",
+            "description": "Voces de grupo usadas como recreación de un avance.",
+            "recommended_uses": [
+              "Carga, irrupción o choque visible"
+            ],
+            "sha256": "5c36452a86121c9b493f0810937b68b81e727770c9a0a9722658bc0959b58650",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-gunfire",
+            "title": "Disparos de grupo",
+            "description": "Ráfagas de recreación sonora a varias distancias.",
+            "recommended_uses": [
+              "Contacto breve o avance bajo fuego"
+            ],
+            "sha256": "2e6982f2130a6be91affca927a0a7b1ed3e6acd97eafb62da503aea964c2364a",
+            "license": "CC0"
+          },
+          {
+            "id": "battlefield-firefight",
+            "title": "Ambiente de combate en escala",
+            "description": "Composición sonora de ráfagas e impactos a distancia.",
+            "recommended_uses": [
+              "Asedio o enfrentamiento amplio"
+            ],
+            "sha256": "eefa32f4d81d89273ed095c799ee8cab2250504cd26bb77a6502b8f6b1477ac5",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "army.banner",
@@ -993,7 +1289,32 @@
       "file": "components/army.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-war-drums",
+            "title": "Tambores graves",
+            "description": "Percusión grave y espaciada para acumular tensión.",
+            "recommended_uses": [
+              "Avance tenso o antes de una entrada"
+            ],
+            "sha256": "ae71ef0100c79bef3d4f17f4544e8050d4e7a3578a0157abad6dc9213a371393",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "army.clash",
@@ -1152,7 +1473,42 @@
       "file": "components/army.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "troops-battle-cries",
+            "title": "Gritos de grupo",
+            "description": "Voces de grupo usadas como recreación de un avance.",
+            "recommended_uses": [
+              "Carga, irrupción o choque visible"
+            ],
+            "sha256": "5c36452a86121c9b493f0810937b68b81e727770c9a0a9722658bc0959b58650",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-gunfire",
+            "title": "Disparos de grupo",
+            "description": "Ráfagas de recreación sonora a varias distancias.",
+            "recommended_uses": [
+              "Contacto breve o avance bajo fuego"
+            ],
+            "sha256": "2e6982f2130a6be91affca927a0a7b1ed3e6acd97eafb62da503aea964c2364a",
+            "license": "CC0"
+          },
+          {
+            "id": "battlefield-firefight",
+            "title": "Ambiente de combate en escala",
+            "description": "Composición sonora de ráfagas e impactos a distancia.",
+            "recommended_uses": [
+              "Asedio o enfrentamiento amplio"
+            ],
+            "sha256": "eefa32f4d81d89273ed095c799ee8cab2250504cd26bb77a6502b8f6b1477ac5",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "army.encircle",
@@ -1303,7 +1659,52 @@
       "file": "components/army.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "troops-march",
+            "title": "Marcha coordinada",
+            "description": "Cadencia rítmica de redoblante para acompañar una formación.",
+            "recommended_uses": [
+              "Marcha o desplazamiento organizado de tropas"
+            ],
+            "sha256": "64fabb65e77bc1b309f5ae6e8ba63de053161673a5122653e439f3ed4e08d14c",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-war-drums",
+            "title": "Tambores graves",
+            "description": "Percusión grave y espaciada para acumular tensión.",
+            "recommended_uses": [
+              "Avance tenso o antes de una entrada"
+            ],
+            "sha256": "ae71ef0100c79bef3d4f17f4544e8050d4e7a3578a0157abad6dc9213a371393",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-battle-cries",
+            "title": "Gritos de grupo",
+            "description": "Voces de grupo usadas como recreación de un avance.",
+            "recommended_uses": [
+              "Carga, irrupción o choque visible"
+            ],
+            "sha256": "5c36452a86121c9b493f0810937b68b81e727770c9a0a9722658bc0959b58650",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-gunfire",
+            "title": "Disparos de grupo",
+            "description": "Ráfagas de recreación sonora a varias distancias.",
+            "recommended_uses": [
+              "Contacto breve o avance bajo fuego"
+            ],
+            "sha256": "2e6982f2130a6be91affca927a0a7b1ed3e6acd97eafb62da503aea964c2364a",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "army.hold",
@@ -1446,7 +1847,32 @@
       "file": "components/army.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-war-drums",
+            "title": "Tambores graves",
+            "description": "Percusión grave y espaciada para acumular tensión.",
+            "recommended_uses": [
+              "Avance tenso o antes de una entrada"
+            ],
+            "sha256": "ae71ef0100c79bef3d4f17f4544e8050d4e7a3578a0157abad6dc9213a371393",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "army.retreat",
@@ -1609,7 +2035,32 @@
       "file": "components/army.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "troops-march",
+            "title": "Marcha coordinada",
+            "description": "Cadencia rítmica de redoblante para acompañar una formación.",
+            "recommended_uses": [
+              "Marcha o desplazamiento organizado de tropas"
+            ],
+            "sha256": "64fabb65e77bc1b309f5ae6e8ba63de053161673a5122653e439f3ed4e08d14c",
+            "license": "CC0"
+          },
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "army.supply",
@@ -1723,7 +2174,32 @@
       "file": "components/army.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "arrow.bolt",
@@ -1838,7 +2314,32 @@
       "used_by": [
         "work/tactico/items-routes.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "arrow.curve",
@@ -1950,7 +2451,32 @@
       "used_by": [
         "work/tactico/items-routes.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "arrow.flow",
@@ -2080,7 +2606,32 @@
         "assets/scene.json",
         "work/tactico/items-routes.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "arrow.route",
@@ -2194,7 +2745,32 @@
         "assets/scene.json",
         "work/tactico/items-routes.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "badge.count",
@@ -2241,7 +2817,22 @@
       "used_by": [
         "work/tactico/items-labels.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "callout.photo",
@@ -2316,7 +2907,32 @@
         "assets/scene.json",
         "work/tactico/scene-editorial.json",
         "work/tactico/scene-portraits.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "caption.transcript",
@@ -2485,7 +3101,22 @@
       "used_by": [
         "assets/scene.caption-propio.json",
         "assets/scene.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "caption.words",
@@ -2651,7 +3282,22 @@
         "lyricsUrl": "assets/lyrics.json"
       },
       "file": "components/captions.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "debug.dot",
@@ -2710,7 +3356,22 @@
       "used_by": [
         "work/tactico/scene-core.json",
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "debug.label",
@@ -2751,7 +3412,22 @@
       "file": "components/_base.js",
       "used_by": [
         "work/tactico/scene-core.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "debug.path",
@@ -2798,7 +3474,22 @@
       "file": "components/_base.js",
       "used_by": [
         "work/tactico/scene-core.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "document.clip",
@@ -2853,7 +3544,32 @@
         "out": 7
       },
       "file": "components/documento.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "hit-soft",
+            "title": "Golpe suave de transición",
+            "description": "Barrido breve para puntuar un cambio.",
+            "recommended_uses": [
+              "Entrada de documento o cambio editorial"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "document.stamp",
@@ -2908,7 +3624,32 @@
         "out": 7
       },
       "file": "components/documento.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "hit-soft",
+            "title": "Golpe suave de transición",
+            "description": "Barrido breve para puntuar un cambio.",
+            "recommended_uses": [
+              "Entrada de documento o cambio editorial"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "editorial.press",
@@ -3010,7 +3751,32 @@
         "assets/scene.json",
         "work/tactico/scene-editorial.json",
         "work/tactico/scene-portraits.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "hit-soft",
+            "title": "Golpe suave de transición",
+            "description": "Barrido breve para puntuar un cambio.",
+            "recommended_uses": [
+              "Entrada de documento o cambio editorial"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "flag.marker",
@@ -3053,7 +3819,32 @@
         "assets/scene.json",
         "work/tactico/items-territory.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "front.line",
@@ -3220,7 +4011,32 @@
         "assets/scene.json",
         "work/tactico/items-routes.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "troops-war-drums",
+            "title": "Tambores graves",
+            "description": "Percusión grave y espaciada para acumular tensión.",
+            "recommended_uses": [
+              "Avance tenso o antes de una entrada"
+            ],
+            "sha256": "ae71ef0100c79bef3d4f17f4544e8050d4e7a3578a0157abad6dc9213a371393",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "fx.clash",
@@ -3254,7 +4070,47 @@
       "file": "components/units.js",
       "used_by": [
         "work/tactico/items-units.json"
-      ]
+      ],
+      "sfx": [
+        "explosion-far"
+      ],
+      "sonido": {
+        "automaticos": [
+          "explosion-far"
+        ],
+        "referencias": [
+          {
+            "id": "explosion-far",
+            "title": "Explosión lejana",
+            "description": "Estallido breve y más apagado.",
+            "recommended_uses": [
+              "Explosión al fondo o segundo plano"
+            ],
+            "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-battle-cries",
+            "title": "Gritos de grupo",
+            "description": "Voces de grupo usadas como recreación de un avance.",
+            "recommended_uses": [
+              "Carga, irrupción o choque visible"
+            ],
+            "sha256": "5c36452a86121c9b493f0810937b68b81e727770c9a0a9722658bc0959b58650",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-gunfire",
+            "title": "Disparos de grupo",
+            "description": "Ráfagas de recreación sonora a varias distancias.",
+            "recommended_uses": [
+              "Contacto breve o avance bajo fuego"
+            ],
+            "sha256": "2e6982f2130a6be91affca927a0a7b1ed3e6acd97eafb62da503aea964c2364a",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "fx.dust",
@@ -3348,7 +4204,32 @@
       "file": "components/ground.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "fx.explosion",
@@ -3427,7 +4308,47 @@
       "file": "components/fx.js",
       "used_by": [
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sfx": [
+        "explosion-near"
+      ],
+      "sonido": {
+        "automaticos": [
+          "explosion-near"
+        ],
+        "referencias": [
+          {
+            "id": "explosion-near",
+            "title": "Explosión cercana",
+            "description": "Estallido con cuerpo grave y cola breve.",
+            "recommended_uses": [
+              "Impacto principal o explosión visible"
+            ],
+            "sha256": "8d3d16d9552a2596e22a7fc3223e41b71d658cd3d7e03a5f0c16d03c34c0ccf0",
+            "license": "CC0"
+          },
+          {
+            "id": "explosion-far",
+            "title": "Explosión lejana",
+            "description": "Estallido breve y más apagado.",
+            "recommended_uses": [
+              "Explosión al fondo o segundo plano"
+            ],
+            "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+            "license": "CC0"
+          },
+          {
+            "id": "water-impact",
+            "title": "Impacto en el agua",
+            "description": "Caída y salpicadura de un impacto naval.",
+            "recommended_uses": [
+              "Impacto junto al barco o en un mapa naval"
+            ],
+            "sha256": "994cbe33428ae29d279c27b3a6197daa6bbab056851ee72b4491e0d58cda2e57",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "fx.fire",
@@ -3494,7 +4415,32 @@
       "file": "components/fx.js",
       "used_by": [
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "hit-soft",
+            "title": "Golpe suave de transición",
+            "description": "Barrido breve para puntuar un cambio.",
+            "recommended_uses": [
+              "Entrada de documento o cambio editorial"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "explosion-far",
+            "title": "Explosión lejana",
+            "description": "Estallido breve y más apagado.",
+            "recommended_uses": [
+              "Explosión al fondo o segundo plano"
+            ],
+            "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "fx.flash",
@@ -3555,7 +4501,32 @@
       "file": "components/fx.js",
       "used_by": [
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "hit-soft",
+            "title": "Golpe suave de transición",
+            "description": "Barrido breve para puntuar un cambio.",
+            "recommended_uses": [
+              "Entrada de documento o cambio editorial"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "fx.impact",
@@ -3638,7 +4609,57 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sfx": [
+        "explosion-far"
+      ],
+      "sonido": {
+        "automaticos": [
+          "explosion-far"
+        ],
+        "referencias": [
+          {
+            "id": "explosion-far",
+            "title": "Explosión lejana",
+            "description": "Estallido breve y más apagado.",
+            "recommended_uses": [
+              "Explosión al fondo o segundo plano"
+            ],
+            "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+            "license": "CC0"
+          },
+          {
+            "id": "explosion-near",
+            "title": "Explosión cercana",
+            "description": "Estallido con cuerpo grave y cola breve.",
+            "recommended_uses": [
+              "Impacto principal o explosión visible"
+            ],
+            "sha256": "8d3d16d9552a2596e22a7fc3223e41b71d658cd3d7e03a5f0c16d03c34c0ccf0",
+            "license": "CC0"
+          },
+          {
+            "id": "water-impact",
+            "title": "Impacto en el agua",
+            "description": "Caída y salpicadura de un impacto naval.",
+            "recommended_uses": [
+              "Impacto junto al barco o en un mapa naval"
+            ],
+            "sha256": "994cbe33428ae29d279c27b3a6197daa6bbab056851ee72b4491e0d58cda2e57",
+            "license": "CC0"
+          },
+          {
+            "id": "water-impact-far",
+            "title": "Impacto acuático lejano",
+            "description": "Salpicadura con sensación de distancia.",
+            "recommended_uses": [
+              "Impacto naval secundario"
+            ],
+            "sha256": "386f850e5bc60b33bd578b5b1333c35bec93fa3e060b67c25af109b303319ff0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "fx.ring",
@@ -3721,7 +4742,22 @@
       "file": "components/fx.js",
       "used_by": [
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "sonar-ping",
+            "title": "Pulso de sonar",
+            "description": "Pulso electrónico corto y nítido.",
+            "recommended_uses": [
+              "Búsqueda submarina, alcance o detección en mapa"
+            ],
+            "sha256": "a84102ca7abdbecc9ddd0f83ffb2b15b14534d3492a15a841a3924ef3ea0e62e",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "fx.shockwave",
@@ -3794,7 +4830,32 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "water-impact",
+            "title": "Impacto en el agua",
+            "description": "Caída y salpicadura de un impacto naval.",
+            "recommended_uses": [
+              "Impacto junto al barco o en un mapa naval"
+            ],
+            "sha256": "994cbe33428ae29d279c27b3a6197daa6bbab056851ee72b4491e0d58cda2e57",
+            "license": "CC0"
+          },
+          {
+            "id": "explosion-far",
+            "title": "Explosión lejana",
+            "description": "Estallido breve y más apagado.",
+            "recommended_uses": [
+              "Explosión al fondo o segundo plano"
+            ],
+            "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "fx.smoke",
@@ -3886,7 +4947,22 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "ground.ambulance",
@@ -3996,7 +5072,32 @@
       "file": "components/ground.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "ground.apc",
@@ -4120,7 +5221,32 @@
       "file": "components/ground.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "ground.artillery",
@@ -4268,7 +5394,32 @@
       "file": "components/ground.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "ground.convoy",
@@ -4413,7 +5564,37 @@
       "used_by": [
         "work/tactico/items-terrestre.json",
         "work/tactico/scene-terrestre.json"
-      ]
+      ],
+      "sfx": [
+        "tank-rumble"
+      ],
+      "sonido": {
+        "automaticos": [
+          "naval-engine-low"
+        ],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "ground.jeep",
@@ -4515,7 +5696,32 @@
       "file": "components/ground.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "ground.launcher",
@@ -4647,7 +5853,32 @@
       "file": "components/ground.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "ground.tank",
@@ -4795,7 +6026,37 @@
       "file": "components/ground.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sfx": [
+        "tank-rumble"
+      ],
+      "sonido": {
+        "automaticos": [
+          "naval-engine-low"
+        ],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "ground.truck",
@@ -4905,7 +6166,32 @@
       "file": "components/ground.js",
       "used_by": [
         "work/tactico/items-terrestre.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "header.date",
@@ -4937,7 +6223,22 @@
       "file": "components/estilo-textos.js",
       "used_by": [
         "assets/scene.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "icon.badge",
@@ -4981,7 +6282,22 @@
       "used_by": [
         "work/tactico/items-labels.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "image.frame",
@@ -5036,7 +6352,32 @@
         "out": 7
       },
       "file": "components/documento.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "image.hex",
@@ -5118,7 +6459,37 @@
         "reveal": 0.8
       },
       "file": "components/ucr2-image.js",
-      "used_by": []
+      "used_by": [],
+      "sfx": [
+        "ui-tick"
+      ],
+      "sonido": {
+        "automaticos": [
+          "ui-tick"
+        ],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "image.panel",
@@ -5199,7 +6570,37 @@
         "reveal": 0.8
       },
       "file": "components/ucr2-image.js",
-      "used_by": []
+      "used_by": [],
+      "sfx": [
+        "ui-tick"
+      ],
+      "sonido": {
+        "automaticos": [
+          "ui-tick"
+        ],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "image.pole",
@@ -5250,7 +6651,37 @@
         "dur": 12
       },
       "file": "components/ucr2-image.js",
-      "used_by": []
+      "used_by": [],
+      "sfx": [
+        "ui-tick"
+      ],
+      "sonido": {
+        "automaticos": [
+          "ui-tick"
+        ],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "image.strip",
@@ -5319,7 +6750,32 @@
         "out": 7
       },
       "file": "components/documento.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "intro.title",
@@ -5393,7 +6849,32 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/scene-intro.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "riser",
+            "title": "Ascenso de tensión",
+            "description": "Subida gradual que prepara una entrada.",
+            "recommended_uses": [
+              "Apertura o cambio de capítulo"
+            ],
+            "sha256": "ea48ab768e7a06c05af0778e48d7e6e48ae3f8529a78f070ef06b567ae1efbde",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "inventory.units",
@@ -5477,7 +6958,32 @@
       "used_by": [
         "work/tactico/scene-editorial.json",
         "work/tactico/scene-portraits.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "label.callout",
@@ -5547,7 +7053,22 @@
         "assets/scene.json",
         "work/tactico/items-labels.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "label.chip",
@@ -5601,7 +7122,22 @@
         "assets/scene.clasico.json",
         "work/tactico/items-labels.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "label.country",
@@ -5640,7 +7176,22 @@
       "file": "components/estilo-textos.js",
       "used_by": [
         "assets/scene.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "label.figure",
@@ -5710,7 +7261,22 @@
       "used_by": [
         "work/tactico/items-labels.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "label.front",
@@ -5757,7 +7323,22 @@
         "width": 460
       },
       "file": "components/text-samples.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "label.landunit",
@@ -5804,7 +7385,22 @@
         "out": 5.5
       },
       "file": "components/estilo-textos.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "label.neon",
@@ -5864,7 +7460,22 @@
         "assets/scene.clasico.json",
         "work/tactico/items-labels.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "label.route",
@@ -5911,7 +7522,22 @@
         "width": 430
       },
       "file": "components/text-samples.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "label.site",
@@ -5967,7 +7593,22 @@
         "text": "Kharg · terminal exportador"
       },
       "file": "components/text-samples.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "label.unit",
@@ -6015,7 +7656,22 @@
         "text": "USS Samuel B. Roberts"
       },
       "file": "components/text-samples.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "legend.front",
@@ -6046,7 +7702,22 @@
       "file": "components/estilo-textos.js",
       "used_by": [
         "assets/scene.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "money.flow",
@@ -6163,7 +7834,32 @@
         "assets/scene.json",
         "work/tactico/scene-economy.json",
         "work/tactico/scene-editorial.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "money.stack",
@@ -6214,7 +7910,32 @@
       "used_by": [
         "work/tactico/scene-economy.json",
         "work/tactico/scene-editorial.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "naval.cargo",
@@ -6327,7 +8048,37 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/items-naval.json"
-      ]
+      ],
+      "sfx": [
+        "naval-engine-low"
+      ],
+      "sonido": {
+        "automaticos": [
+          "naval-engine-low"
+        ],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "ship-horn",
+            "title": "Bocina de barco",
+            "description": "Aviso de bocina grave de embarcación.",
+            "recommended_uses": [
+              "Puerto, salida o llegada de un carguero"
+            ],
+            "sha256": "a09702eefcbf67e8a2536dd2dab5102c1188c3505b8a9d4a2b6a066ccd5a0230",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "naval.carrier",
@@ -6481,7 +8232,37 @@
         "work/tactico/items-naval.json",
         "work/tactico/scene-unidades-movimiento.json",
         "work/tactico/scene-unidades.json"
-      ]
+      ],
+      "sfx": [
+        "naval-engine-low"
+      ],
+      "sonido": {
+        "automaticos": [
+          "naval-engine-low"
+        ],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "ship-horn",
+            "title": "Bocina de barco",
+            "description": "Aviso de bocina grave de embarcación.",
+            "recommended_uses": [
+              "Puerto, salida o llegada de un carguero"
+            ],
+            "sha256": "a09702eefcbf67e8a2536dd2dab5102c1188c3505b8a9d4a2b6a066ccd5a0230",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "naval.group",
@@ -6611,7 +8392,37 @@
         "work/tactico/items-naval.json",
         "work/tactico/scene-unidades-movimiento.json",
         "work/tactico/scene-unidades.json"
-      ]
+      ],
+      "sfx": [
+        "naval-engine-low"
+      ],
+      "sonido": {
+        "automaticos": [
+          "naval-engine-low"
+        ],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "ship-horn",
+            "title": "Bocina de barco",
+            "description": "Aviso de bocina grave de embarcación.",
+            "recommended_uses": [
+              "Puerto, salida o llegada de un carguero"
+            ],
+            "sha256": "a09702eefcbf67e8a2536dd2dab5102c1188c3505b8a9d4a2b6a066ccd5a0230",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "naval.submarine",
@@ -6724,7 +8535,47 @@
       "file": "components/naval.js",
       "used_by": [
         "work/tactico/items-naval.json"
-      ]
+      ],
+      "sfx": [
+        "naval-engine-low"
+      ],
+      "sonido": {
+        "automaticos": [
+          "naval-engine-low"
+        ],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "sonar-ping",
+            "title": "Pulso de sonar",
+            "description": "Pulso electrónico corto y nítido.",
+            "recommended_uses": [
+              "Búsqueda submarina, alcance o detección en mapa"
+            ],
+            "sha256": "a84102ca7abdbecc9ddd0f83ffb2b15b14534d3492a15a841a3924ef3ea0e62e",
+            "license": "CC0"
+          },
+          {
+            "id": "water-impact",
+            "title": "Impacto en el agua",
+            "description": "Caída y salpicadura de un impacto naval.",
+            "recommended_uses": [
+              "Impacto junto al barco o en un mapa naval"
+            ],
+            "sha256": "994cbe33428ae29d279c27b3a6197daa6bbab056851ee72b4491e0d58cda2e57",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "naval.warship",
@@ -6837,7 +8688,37 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/items-naval.json"
-      ]
+      ],
+      "sfx": [
+        "naval-engine-low"
+      ],
+      "sonido": {
+        "automaticos": [
+          "naval-engine-low"
+        ],
+        "referencias": [
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "ship-horn",
+            "title": "Bocina de barco",
+            "description": "Aviso de bocina grave de embarcación.",
+            "recommended_uses": [
+              "Puerto, salida o llegada de un carguero"
+            ],
+            "sha256": "a09702eefcbf67e8a2536dd2dab5102c1188c3505b8a9d4a2b6a066ccd5a0230",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "oil.barrel",
@@ -6889,7 +8770,32 @@
         "out": 7
       },
       "file": "components/oil.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "industrial-hum",
+            "title": "Ambiente industrial grave",
+            "description": "Murmullo continuo de maquinaria.",
+            "recommended_uses": [
+              "Instalación, refinería o ambiente continuo"
+            ],
+            "sha256": "1270878d1b7f1cc2536bf9cca572ecb81e90c813451796f2a5ba3b92a035ad47",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "oil.derrick",
@@ -6941,7 +8847,32 @@
         "out": 7
       },
       "file": "components/oil.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "industrial-hum",
+            "title": "Ambiente industrial grave",
+            "description": "Murmullo continuo de maquinaria.",
+            "recommended_uses": [
+              "Instalación, refinería o ambiente continuo"
+            ],
+            "sha256": "1270878d1b7f1cc2536bf9cca572ecb81e90c813451796f2a5ba3b92a035ad47",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "oil.platform",
@@ -6993,7 +8924,32 @@
         "out": 7
       },
       "file": "components/oil.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "industrial-hum",
+            "title": "Ambiente industrial grave",
+            "description": "Murmullo continuo de maquinaria.",
+            "recommended_uses": [
+              "Instalación, refinería o ambiente continuo"
+            ],
+            "sha256": "1270878d1b7f1cc2536bf9cca572ecb81e90c813451796f2a5ba3b92a035ad47",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "oil.pumpjack",
@@ -7045,7 +9001,32 @@
         "out": 7
       },
       "file": "components/oil.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "industrial-hum",
+            "title": "Ambiente industrial grave",
+            "description": "Murmullo continuo de maquinaria.",
+            "recommended_uses": [
+              "Instalación, refinería o ambiente continuo"
+            ],
+            "sha256": "1270878d1b7f1cc2536bf9cca572ecb81e90c813451796f2a5ba3b92a035ad47",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "outro.channel",
@@ -7129,7 +9110,22 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/scene-intro.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "hit-soft",
+            "title": "Golpe suave de transición",
+            "description": "Barrido breve para puntuar un cambio.",
+            "recommended_uses": [
+              "Entrada de documento o cambio editorial"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "portrait.badge",
@@ -7220,7 +9216,32 @@
         "assets/scene.clasico.json",
         "work/tactico/scene-editorial.json",
         "work/tactico/scene-portraits.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "portrait.card",
@@ -7276,7 +9297,32 @@
         "out": 7
       },
       "file": "components/ficha.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "portrait.column",
@@ -7332,7 +9378,32 @@
         "out": 7
       },
       "file": "components/ficha.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "portrait.cutout",
@@ -7495,7 +9566,32 @@
       "used_by": [
         "work/tactico/scene-editorial.json",
         "work/tactico/scene-portraits.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "portrait.pair",
@@ -7582,7 +9678,32 @@
       "file": "components/ficha.js",
       "used_by": [
         "assets/scene.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "range.ring",
@@ -7631,7 +9752,32 @@
       "used_by": [
         "work/tactico/items-routes.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "sonar-ping",
+            "title": "Pulso de sonar",
+            "description": "Pulso electrónico corto y nítido.",
+            "recommended_uses": [
+              "Búsqueda submarina, alcance o detección en mapa"
+            ],
+            "sha256": "a84102ca7abdbecc9ddd0f83ffb2b15b14534d3492a15a841a3924ef3ea0e62e",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "route.lanes",
@@ -7758,7 +9904,32 @@
         "assets/scene.json",
         "work/tactico/items-routes.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "route.sea",
@@ -7888,7 +10059,32 @@
         "assets/scene.json",
         "work/tactico/items-routes.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "site.base",
@@ -7950,7 +10146,32 @@
       "used_by": [
         "work/tactico/scene-editorial.json",
         "work/tactico/scene-sites.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "industrial-hum",
+            "title": "Ambiente industrial grave",
+            "description": "Murmullo continuo de maquinaria.",
+            "recommended_uses": [
+              "Instalación, refinería o ambiente continuo"
+            ],
+            "sha256": "1270878d1b7f1cc2536bf9cca572ecb81e90c813451796f2a5ba3b92a035ad47",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "site.oilfield",
@@ -8012,7 +10233,32 @@
       "used_by": [
         "work/tactico/scene-editorial.json",
         "work/tactico/scene-sites.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "industrial-hum",
+            "title": "Ambiente industrial grave",
+            "description": "Murmullo continuo de maquinaria.",
+            "recommended_uses": [
+              "Instalación, refinería o ambiente continuo"
+            ],
+            "sha256": "1270878d1b7f1cc2536bf9cca572ecb81e90c813451796f2a5ba3b92a035ad47",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "site.plant",
@@ -8074,7 +10320,32 @@
       "used_by": [
         "work/tactico/scene-editorial.json",
         "work/tactico/scene-sites.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "industrial-hum",
+            "title": "Ambiente industrial grave",
+            "description": "Murmullo continuo de maquinaria.",
+            "recommended_uses": [
+              "Instalación, refinería o ambiente continuo"
+            ],
+            "sha256": "1270878d1b7f1cc2536bf9cca572ecb81e90c813451796f2a5ba3b92a035ad47",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "site.platform",
@@ -8139,7 +10410,32 @@
         "assets/scene.json",
         "work/tactico/scene-editorial.json",
         "work/tactico/scene-sites.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "industrial-hum",
+            "title": "Ambiente industrial grave",
+            "description": "Murmullo continuo de maquinaria.",
+            "recommended_uses": [
+              "Instalación, refinería o ambiente continuo"
+            ],
+            "sha256": "1270878d1b7f1cc2536bf9cca572ecb81e90c813451796f2a5ba3b92a035ad47",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "site.port",
@@ -8204,7 +10500,32 @@
         "assets/scene.json",
         "work/tactico/scene-editorial.json",
         "work/tactico/scene-sites.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ship-horn",
+            "title": "Bocina de barco",
+            "description": "Aviso de bocina grave de embarcación.",
+            "recommended_uses": [
+              "Puerto, salida o llegada de un carguero"
+            ],
+            "sha256": "a09702eefcbf67e8a2536dd2dab5102c1188c3505b8a9d4a2b6a066ccd5a0230",
+            "license": "CC0"
+          },
+          {
+            "id": "naval-engine-low",
+            "title": "Motor diésel naval",
+            "description": "Motor grave continuo de una embarcación.",
+            "recommended_uses": [
+              "Convoy, patrulla o buque en movimiento"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "site.refinery",
@@ -8269,7 +10590,32 @@
         "assets/scene.json",
         "work/tactico/scene-editorial.json",
         "work/tactico/scene-sites.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "industrial-hum",
+            "title": "Ambiente industrial grave",
+            "description": "Murmullo continuo de maquinaria.",
+            "recommended_uses": [
+              "Instalación, refinería o ambiente continuo"
+            ],
+            "sha256": "1270878d1b7f1cc2536bf9cca572ecb81e90c813451796f2a5ba3b92a035ad47",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "space.satellite",
@@ -8363,7 +10709,37 @@
         "dur": 12
       },
       "file": "components/ucr2-air.js",
-      "used_by": []
+      "used_by": [],
+      "sfx": [
+        "sat-link"
+      ],
+      "sonido": {
+        "automaticos": [
+          "sonar-ping"
+        ],
+        "referencias": [
+          {
+            "id": "sonar-ping",
+            "title": "Pulso de sonar",
+            "description": "Pulso electrónico corto y nítido.",
+            "recommended_uses": [
+              "Búsqueda submarina, alcance o detección en mapa"
+            ],
+            "sha256": "a84102ca7abdbecc9ddd0f83ffb2b15b14534d3492a15a841a3924ef3ea0e62e",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "statement.jump",
@@ -8390,7 +10766,32 @@
       "file": "components/estilo-textos.js",
       "used_by": [
         "assets/scene.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "statement.title",
@@ -8421,7 +10822,32 @@
       "file": "components/estilo-textos.js",
       "used_by": [
         "assets/scene.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "strike.missile",
@@ -8505,7 +10931,59 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sfx": [
+        "missile-pass",
+        "explosion-far"
+      ],
+      "sonido": {
+        "automaticos": [
+          "missile-pass",
+          "explosion-far"
+        ],
+        "referencias": [
+          {
+            "id": "missile-pass",
+            "title": "Pasada de misil",
+            "description": "Barrido estilizado para el vuelo de un misil.",
+            "recommended_uses": [
+              "Lanzamiento o trayectoria animada"
+            ],
+            "sha256": "5fbcce321690567171165e8d842d71be6d4862fff71a6daa1250723194d50baa",
+            "license": "CC0"
+          },
+          {
+            "id": "explosion-far",
+            "title": "Explosión lejana",
+            "description": "Estallido breve y más apagado.",
+            "recommended_uses": [
+              "Explosión al fondo o segundo plano"
+            ],
+            "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+            "license": "CC0"
+          },
+          {
+            "id": "explosion-near",
+            "title": "Explosión cercana",
+            "description": "Estallido con cuerpo grave y cola breve.",
+            "recommended_uses": [
+              "Impacto principal o explosión visible"
+            ],
+            "sha256": "8d3d16d9552a2596e22a7fc3223e41b71d658cd3d7e03a5f0c16d03c34c0ccf0",
+            "license": "CC0"
+          },
+          {
+            "id": "water-impact",
+            "title": "Impacto en el agua",
+            "description": "Caída y salpicadura de un impacto naval.",
+            "recommended_uses": [
+              "Impacto junto al barco o en un mapa naval"
+            ],
+            "sha256": "994cbe33428ae29d279c27b3a6197daa6bbab056851ee72b4491e0d58cda2e57",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "strike.salvo",
@@ -8609,7 +11087,49 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sfx": [
+        "missile-pass",
+        "explosion-far"
+      ],
+      "sonido": {
+        "automaticos": [
+          "missile-pass",
+          "explosion-far"
+        ],
+        "referencias": [
+          {
+            "id": "missile-pass",
+            "title": "Pasada de misil",
+            "description": "Barrido estilizado para el vuelo de un misil.",
+            "recommended_uses": [
+              "Lanzamiento o trayectoria animada"
+            ],
+            "sha256": "5fbcce321690567171165e8d842d71be6d4862fff71a6daa1250723194d50baa",
+            "license": "CC0"
+          },
+          {
+            "id": "explosion-far",
+            "title": "Explosión lejana",
+            "description": "Estallido breve y más apagado.",
+            "recommended_uses": [
+              "Explosión al fondo o segundo plano"
+            ],
+            "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+            "license": "CC0"
+          },
+          {
+            "id": "explosion-near",
+            "title": "Explosión cercana",
+            "description": "Estallido con cuerpo grave y cola breve.",
+            "recommended_uses": [
+              "Impacto principal o explosión visible"
+            ],
+            "sha256": "8d3d16d9552a2596e22a7fc3223e41b71d658cd3d7e03a5f0c16d03c34c0ccf0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "strike.shell",
@@ -8693,7 +11213,49 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sfx": [
+        "bomb-whistle",
+        "explosion-far"
+      ],
+      "sonido": {
+        "automaticos": [
+          "bomb-whistle",
+          "explosion-far"
+        ],
+        "referencias": [
+          {
+            "id": "bomb-whistle",
+            "title": "Silbido de caída",
+            "description": "Silbido rápido anterior a un impacto.",
+            "recommended_uses": [
+              "Caída, lanzamiento o proyectil animado"
+            ],
+            "sha256": "ec4fa7ea07f714e072345385538cb9fac57371e2e3b856e9ac4f00fe19601ddb",
+            "license": "CC0"
+          },
+          {
+            "id": "explosion-far",
+            "title": "Explosión lejana",
+            "description": "Estallido breve y más apagado.",
+            "recommended_uses": [
+              "Explosión al fondo o segundo plano"
+            ],
+            "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+            "license": "CC0"
+          },
+          {
+            "id": "explosion-near",
+            "title": "Explosión cercana",
+            "description": "Estallido con cuerpo grave y cola breve.",
+            "recommended_uses": [
+              "Impacto principal o explosión visible"
+            ],
+            "sha256": "8d3d16d9552a2596e22a7fc3223e41b71d658cd3d7e03a5f0c16d03c34c0ccf0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "strike.torpedo",
@@ -8782,7 +11344,49 @@
       "file": "components/strike.js",
       "used_by": [
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sfx": [
+        "torpedo",
+        "water-impact"
+      ],
+      "sonido": {
+        "automaticos": [
+          "torpedo",
+          "water-impact"
+        ],
+        "referencias": [
+          {
+            "id": "torpedo",
+            "title": "Motor submarino estilizado",
+            "description": "Motor amortiguado usado como referencia submarina.",
+            "recommended_uses": [
+              "Trayectoria bajo el agua"
+            ],
+            "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+            "license": "CC0"
+          },
+          {
+            "id": "water-impact",
+            "title": "Impacto en el agua",
+            "description": "Caída y salpicadura de un impacto naval.",
+            "recommended_uses": [
+              "Impacto junto al barco o en un mapa naval"
+            ],
+            "sha256": "994cbe33428ae29d279c27b3a6197daa6bbab056851ee72b4491e0d58cda2e57",
+            "license": "CC0"
+          },
+          {
+            "id": "water-impact-far",
+            "title": "Impacto acuático lejano",
+            "description": "Salpicadura con sensación de distancia.",
+            "recommended_uses": [
+              "Impacto naval secundario"
+            ],
+            "sha256": "386f850e5bc60b33bd578b5b1333c35bec93fa3e060b67c25af109b303319ff0",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "territory.control",
@@ -8882,7 +11486,32 @@
       "file": "components/territory.js",
       "used_by": [
         "assets/scene.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "territory.extrude",
@@ -8937,7 +11566,32 @@
       "used_by": [
         "work/tactico/items-territory.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "territory.fill",
@@ -8984,7 +11638,32 @@
         "assets/scene.json",
         "work/tactico/items-territory.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "territory.flag",
@@ -9059,7 +11738,32 @@
         "assets/scene.json",
         "work/tactico/items-territory.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "territory.glow",
@@ -9115,7 +11819,32 @@
         "assets/scene.json",
         "work/tactico/items-territory.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "territory.hatch",
@@ -9168,7 +11897,32 @@
       "used_by": [
         "work/tactico/items-territory.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "territory.state",
@@ -9269,7 +12023,32 @@
       "used_by": [
         "work/tactico/items-territory.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "territory.wash",
@@ -9328,7 +12107,37 @@
         "settle": 0.28
       },
       "file": "components/territory.js",
-      "used_by": []
+      "used_by": [],
+      "sfx": [
+        "whoosh"
+      ],
+      "sonido": {
+        "automaticos": [
+          "whoosh"
+        ],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "territory.zone",
@@ -9471,7 +12280,32 @@
         "note": "Zona esquemática sin valor histórico."
       },
       "file": "components/territory.js",
-      "used_by": []
+      "used_by": [],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "text.year",
@@ -9531,7 +12365,22 @@
         "assets/scene.clasico.json",
         "work/tactico/items-labels.json",
         "work/tactico/scene-territorios.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "ui-tick",
+            "title": "Clic discreto",
+            "description": "Pulso corto para acompañar un rótulo o dato.",
+            "recommended_uses": [
+              "Dato, indicador, etiqueta o subtítulo"
+            ],
+            "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "trail.contrail",
@@ -9614,7 +12463,22 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/scene-fx.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "jet-pass",
+            "title": "Pasada de reactor",
+            "description": "Paso breve de un avión a reacción.",
+            "recommended_uses": [
+              "Sobrevuelo rápido o despegue"
+            ],
+            "sha256": "5116c06db0927ce20f3fd4b3d13f92df1a7fabf06513185e7cd68a31d87a8acb",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "unit.advance",
@@ -9728,7 +12592,71 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/items-units.json"
-      ]
+      ],
+      "sfx": [
+        "troops-battle-cries",
+        "troops-war-drums",
+        "troops-march",
+        "troops-gunfire",
+        "battlefield-firefight"
+      ],
+      "sonido": {
+        "automaticos": [
+          "troops-march"
+        ],
+        "referencias": [
+          {
+            "id": "troops-march",
+            "title": "Marcha coordinada",
+            "description": "Cadencia rítmica de redoblante para acompañar una formación.",
+            "recommended_uses": [
+              "Marcha o desplazamiento organizado de tropas"
+            ],
+            "sha256": "64fabb65e77bc1b309f5ae6e8ba63de053161673a5122653e439f3ed4e08d14c",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-war-drums",
+            "title": "Tambores graves",
+            "description": "Percusión grave y espaciada para acumular tensión.",
+            "recommended_uses": [
+              "Avance tenso o antes de una entrada"
+            ],
+            "sha256": "ae71ef0100c79bef3d4f17f4544e8050d4e7a3578a0157abad6dc9213a371393",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-battle-cries",
+            "title": "Gritos de grupo",
+            "description": "Voces de grupo usadas como recreación de un avance.",
+            "recommended_uses": [
+              "Carga, irrupción o choque visible"
+            ],
+            "sha256": "5c36452a86121c9b493f0810937b68b81e727770c9a0a9722658bc0959b58650",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-gunfire",
+            "title": "Disparos de grupo",
+            "description": "Ráfagas de recreación sonora a varias distancias.",
+            "recommended_uses": [
+              "Contacto breve o avance bajo fuego"
+            ],
+            "sha256": "2e6982f2130a6be91affca927a0a7b1ed3e6acd97eafb62da503aea964c2364a",
+            "license": "CC0"
+          },
+          {
+            "id": "battlefield-firefight",
+            "title": "Ambiente de combate en escala",
+            "description": "Composición sonora de ráfagas e impactos a distancia.",
+            "recommended_uses": [
+              "Asedio o enfrentamiento amplio"
+            ],
+            "sha256": "eefa32f4d81d89273ed095c799ee8cab2250504cd26bb77a6502b8f6b1477ac5",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "unit.group",
@@ -9820,7 +12748,32 @@
       "file": "components/units.js",
       "used_by": [
         "work/tactico/items-units.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-march",
+            "title": "Marcha coordinada",
+            "description": "Cadencia rítmica de redoblante para acompañar una formación.",
+            "recommended_uses": [
+              "Marcha o desplazamiento organizado de tropas"
+            ],
+            "sha256": "64fabb65e77bc1b309f5ae6e8ba63de053161673a5122653e439f3ed4e08d14c",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "unit.move",
@@ -9931,7 +12884,32 @@
       "file": "components/units.js",
       "used_by": [
         "work/tactico/items-units.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-march",
+            "title": "Marcha coordinada",
+            "description": "Cadencia rítmica de redoblante para acompañar una formación.",
+            "recommended_uses": [
+              "Marcha o desplazamiento organizado de tropas"
+            ],
+            "sha256": "64fabb65e77bc1b309f5ae6e8ba63de053161673a5122653e439f3ed4e08d14c",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "unit.retreat",
@@ -10045,7 +13023,32 @@
         "assets/scene.clasico.json",
         "assets/scene.json",
         "work/tactico/items-units.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-march",
+            "title": "Marcha coordinada",
+            "description": "Cadencia rítmica de redoblante para acompañar una formación.",
+            "recommended_uses": [
+              "Marcha o desplazamiento organizado de tropas"
+            ],
+            "sha256": "64fabb65e77bc1b309f5ae6e8ba63de053161673a5122653e439f3ed4e08d14c",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "unit.token",
@@ -10137,7 +13140,32 @@
       "file": "components/units.js",
       "used_by": [
         "work/tactico/items-units.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "footsteps",
+            "title": "Pasos coordinados",
+            "description": "Cadencia de pisadas en grupo.",
+            "recommended_uses": [
+              "Formación terrestre y marcha pausada"
+            ],
+            "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+            "license": "CC0"
+          },
+          {
+            "id": "troops-march",
+            "title": "Marcha coordinada",
+            "description": "Cadencia rítmica de redoblante para acompañar una formación.",
+            "recommended_uses": [
+              "Marcha o desplazamiento organizado de tropas"
+            ],
+            "sha256": "64fabb65e77bc1b309f5ae6e8ba63de053161673a5122653e439f3ed4e08d14c",
+            "license": "CC0"
+          }
+        ]
+      }
     },
     {
       "name": "year.big",
@@ -10164,7 +13192,32 @@
       "file": "components/estilo-textos.js",
       "used_by": [
         "assets/scene.json"
-      ]
+      ],
+      "sonido": {
+        "automaticos": [],
+        "referencias": [
+          {
+            "id": "hit-soft",
+            "title": "Golpe suave de transición",
+            "description": "Barrido breve para puntuar un cambio.",
+            "recommended_uses": [
+              "Entrada de documento o cambio editorial"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          },
+          {
+            "id": "whoosh",
+            "title": "Barrido de transición",
+            "description": "Barrido ligero de una sola entrada.",
+            "recommended_uses": [
+              "Cambio de escena, ruta o revelación de mapa"
+            ],
+            "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+            "license": "CC0"
+          }
+        ]
+      }
     }
   ]
 }

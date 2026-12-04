@@ -82,6 +82,8 @@ def submit(template: str, topic: str, details: str, plan_path: Path, api_port: i
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
+    listing = sub.add_parser('catalog', help='Lista categorías y diseños de video habilitados')
+    listing.add_argument('--api-port', type=int, default=8000)
     create = sub.add_parser('create')
     create.add_argument('--template', required=True)
     create.add_argument('--message', required=True)
@@ -104,7 +106,29 @@ def main(argv=None):
         if name == 'approve': command.add_argument('--revision', required=True, type=int)
     args = parser.parse_args(argv)
     try:
-        if args.command == 'create':
+        if args.command == 'catalog':
+            video = agent_call("GET", "/catalogo", args.api_port)
+            categories = list(video["categorias"])
+            if motion := video.get("motion_category"):
+                categories.append(motion)
+            result = {
+                "categorias": [
+                    {
+                        "id": category["id"],
+                        "nombre": category["nombre"],
+                        "disenos": [
+                            {
+                                "id": design["id"],
+                                "nombre": design["nombre"],
+                                **({"grupo": design["motion"]["group"]} if "motion" in design else {}),
+                            }
+                            for design in category["disenos"]
+                        ],
+                    }
+                    for category in categories
+                ],
+            }
+        elif args.command == 'create':
             provider = call('GET', '/agents')['default_provider'] if args.provider == 'auto' else args.provider
             result = call('POST', '/sessions', {'template_id': args.template, 'message': args.message, 'provider': provider})
         elif args.command == 'submit':

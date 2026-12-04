@@ -1,0 +1,138 @@
+{
+  "schema_version": 2,
+  "category": "node_visual",
+  "preserve_opening": true,
+  "thumbnail": {
+    "text_only": {
+      "lines": [
+        "UNA ÉPOCA",
+        "EN TINTA",
+        "Y SOMBRAS"
+      ],
+      "highlight": "UNA ÉPOCA",
+      "pair_title": "A"
+    },
+    "with_image": {
+      "text": "CARTEL Y MEMORIA",
+      "image": "leader-1942.webp",
+      "composition": "Retrato de Stalin de 1942; Commons según inventario, revisar derechos y contexto histórico.",
+      "pair_title": "B",
+      "image_side": "right",
+      "image_review": [
+        {
+          "image": "leader-1942.webp",
+          "verdict": "alternativa",
+          "reason": "Archivo existente en assets/media; selección y derechos pendientes de revisión humana."
+        }
+      ]
+    },
+    "tabloid": {
+      "text": "EL PODER DEL SÍMBOLO",
+      "image": "leader-1942.webp",
+      "pair_title": "C",
+      "palette": "brand",
+      "mode": "impact",
+      "image_side": "right",
+      "image_review": [
+        {
+          "image": "leader-1942.webp",
+          "verdict": "alternativa",
+          "reason": "Archivo existente en assets/media; selección y derechos pendientes de revisión humana."
+        }
+      ]
+    },
+    "chosen": "text_only",
+    "kicker": "SOVEREIGN"
+  },
+  "titles": {
+    "youtube": [
+      {
+        "option": "A",
+        "text": "URSS: Ni un paso atrás | Sovereign",
+        "strategy": 1,
+        "emotion": "curiosidad"
+      },
+      {
+        "option": "B",
+        "text": "Una recreación soviética en movimiento",
+        "strategy": 2,
+        "emotion": "interés visual"
+      },
+      {
+        "option": "C",
+        "text": "Cuando la imagen cuenta una guerra",
+        "strategy": 3,
+        "emotion": "reflexión"
+      }
+    ],
+    "facebook": {
+      "title": "URSS: Ni un paso atrás | Sovereign",
+      "first_line": "Una secuencia visual inspirada en carteles soviéticos."
+    },
+    "tiktok": {
+      "caption": "Una secuencia visual inspirada en carteles soviéticos."
+    },
+    "chosen": "A"
+  },
+  "description": {
+    "hook": "Una secuencia visual inspirada en carteles soviéticos.",
+    "context": "Una interpretación gráfica de la URSS en la Segunda Guerra Mundial, realizada con láminas, paralaje, mapas y música. Las imágenes son una reconstrucción artística, no imágenes documentales del conflicto.",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "Medallas y bandera"
+      },
+      {
+        "at": "0:20",
+        "title": "Carteles y figuras"
+      },
+      {
+        "at": "0:38",
+        "title": "Cañón y escuadrillas"
+      }
+    ],
+    "reflection": "Una propuesta de narrativa visual creada con Sovereign.",
+    "question": "¿Qué aporta el lenguaje del cartel a esta reconstrucción?",
+    "gratitude": null,
+    "gratitude_topic": "narrativa visual"
+  },
+  "sources": [
+    "https://commons.wikimedia.org/wiki/File:National_anthem_of_Russia,_performed_by_the_United_States_Navy_Band.wav"
+  ],
+  "credits": [
+    "Música: interpretación de la United States Navy Band, https://commons.wikimedia.org/wiki/File:National_anthem_of_Russia,_performed_by_the_United_States_Navy_Band.wav (licencia según inventario del proyecto; pendiente de comprobación independiente).",
+    "Retrato de Stalin: https://commons.wikimedia.org/wiki/File:JStalin_Secretary_general_CCCP_1942.jpg (licencia según inventario; pendiente de comprobación independiente).",
+    "Láminas generadas con IA; fuente Oswald, SIL OFL 1.1, según el inventario del proyecto."
+  ],
+  "tags": {
+    "youtube": [
+      "NodeVisual",
+      "Sovereign",
+      "URSS",
+      "arte soviético",
+      "animación",
+      "carteles históricos",
+      "narrativa visual",
+      "historia visual",
+      "propaganda gráfica",
+      "arte digital",
+      "diseño audiovisual"
+    ],
+    "youtube_hashtags": [
+      "#NodeVisual",
+      "#Animacion",
+      "#NarrativaVisual"
+    ],
+    "tiktok": [
+      "#NodeVisual",
+      "#Animacion",
+      "#DiseñoGrafico"
+    ],
+    "facebook": [
+      "#NodeVisual",
+      "#Animacion"
+    ]
+  },
+  "pinned_comment": "Dato extra: La secuencia combina láminas en capas con un tablero de mapa. ¿Qué escena te llamó más la atención? ¿Qué tema te gustaría ver después?",
+  "strategies_used": {}
+}

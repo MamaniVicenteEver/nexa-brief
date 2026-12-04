@@ -203,6 +203,60 @@
           "adaptador": "rough"
         }
       ]
+    },
+    {
+      "id": "node_economy",
+      "nombre": "NodeEconomy",
+      "disenos": [
+        {
+          "id": "titanes",
+          "nombre": "TITANES",
+          "descripcion": "Documentary stories of money and power using archival images, data and illustrated layers.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "titanes",
+          "miniatura": true
+        }
+      ]
+    },
+    {
+      "id": "node_action",
+      "nombre": "NodeAction",
+      "disenos": [
+        {
+          "id": "vida-en-escena",
+          "nombre": "Vida en Escena",
+          "descripcion": "Animación de personajes sin diálogo con revisión humana.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "vida_external",
+          "miniatura": true
+        }
+      ]
+    },
+    {
+      "id": "node_visual",
+      "nombre": "NodeVisual",
+      "disenos": [
+        {
+          "id": "promo-silhouette",
+          "nombre": "Silhouette Sequence",
+          "descripcion": "Secuencia de siluetas y créditos 16:9, sin audio y con revisión humana.",
+          "requiere_personaje": false,
+          "formato": "16:9",
+          "adaptador": "stencil_external",
+          "miniatura": true
+        },
+        {
+          "id": "sovereign-reel",
+          "nombre": "Sovereign",
+          "descripcion": "Tráiler ilustrado sin audio, con revisión humana.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "sovereign_external",
+          "miniatura": true
+        }
+      ]
     }
   ]
 }

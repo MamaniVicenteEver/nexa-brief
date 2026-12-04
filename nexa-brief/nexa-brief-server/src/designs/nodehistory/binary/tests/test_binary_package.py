@@ -22,7 +22,7 @@ def test_binary_package_keeps_catalog_voice_and_stage_contract():
     assert {"creation_key", "request_digest"} <= signature(adapter.create).parameters.keys()
     path = definition_file(settings.templates_dir, "binary", catalog=True)
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
-        "cffe71a0ed612d29e3387fa485cac428c70c15a0e74ede1071669e51bc1c78ca"
+        "f44e18d1c918e8793140b19cc2b9f10c18be2cef3c98c534eeb0ed1405c59f0e"
     )
     engine = settings.templates_dir / "_tools/explainer-kit/designs/binary/design.json"
     assert adapter.voice_profile() == json.loads(engine.read_text())["voice"]

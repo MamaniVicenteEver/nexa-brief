@@ -225,5 +225,30 @@
     "poster": "work/tactico/thumbs/front.line.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "troops-war-drums",
+        "title": "Tambores graves",
+        "description": "Percusión grave y espaciada para acumular tensión.",
+        "recommended_uses": [
+          "Avance tenso o antes de una entrada"
+        ],
+        "sha256": "ae71ef0100c79bef3d4f17f4544e8050d4e7a3578a0157abad6dc9213a371393",
+        "license": "CC0"
+      },
+      {
+        "id": "whoosh",
+        "title": "Barrido de transición",
+        "description": "Barrido ligero de una sola entrada.",
+        "recommended_uses": [
+          "Cambio de escena, ruta o revelación de mapa"
+        ],
+        "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+        "license": "CC0"
+      }
+    ]
+  }
 }

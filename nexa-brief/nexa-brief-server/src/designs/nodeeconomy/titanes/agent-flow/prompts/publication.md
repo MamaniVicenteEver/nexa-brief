@@ -1,0 +1,1 @@
+Prepara las opciones de título, fuentes, créditos, capítulos y comentario según las reglas efectivas. A usa titanes.introv1 con texto. B usa titanes.introv2 con texto y una fotografía ya revisada en las escenas. C usa common.tabloid con una fotografía, cuando el paquete la incluya. Revisa la legibilidad y el foco en ambos formatos.

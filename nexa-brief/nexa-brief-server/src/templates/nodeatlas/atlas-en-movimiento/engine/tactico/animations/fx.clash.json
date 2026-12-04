@@ -49,5 +49,42 @@
     "poster": "work/tactico/thumbs/fx.clash.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [
+      "explosion-far"
+    ],
+    "referencias": [
+      {
+        "id": "explosion-far",
+        "title": "Explosión lejana",
+        "description": "Estallido breve y más apagado.",
+        "recommended_uses": [
+          "Explosión al fondo o segundo plano"
+        ],
+        "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+        "license": "CC0"
+      },
+      {
+        "id": "troops-battle-cries",
+        "title": "Gritos de grupo",
+        "description": "Voces de grupo usadas como recreación de un avance.",
+        "recommended_uses": [
+          "Carga, irrupción o choque visible"
+        ],
+        "sha256": "5c36452a86121c9b493f0810937b68b81e727770c9a0a9722658bc0959b58650",
+        "license": "CC0"
+      },
+      {
+        "id": "troops-gunfire",
+        "title": "Disparos de grupo",
+        "description": "Ráfagas de recreación sonora a varias distancias.",
+        "recommended_uses": [
+          "Contacto breve o avance bajo fuego"
+        ],
+        "sha256": "2e6982f2130a6be91affca927a0a7b1ed3e6acd97eafb62da503aea964c2364a",
+        "license": "CC0"
+      }
+    ]
+  }
 }

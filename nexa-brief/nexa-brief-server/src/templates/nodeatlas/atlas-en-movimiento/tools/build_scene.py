@@ -11,13 +11,18 @@ No sabe nada del tema: todo lo visual sale del `plan` de cada segmento. Si un se
 el generador se detiene (no inventa ni omite en silencio). Cada componente del plan se emite con su tipo
 real, de modo que `tools/cobertura-audit.mjs` pueda comprobar que el guion se cumplió.
 """
-import difflib, json, os, re, subprocess, sys, unicodedata
+import argparse, difflib, json, os, re, subprocess, sys, unicodedata
 from pathlib import Path
+from cinematic_direction import collect_direction, finalize_sound
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[5]))
 from src.core.explainer.episode_runtime import validate_atlas_episode_entry
 
-E = sys.argv[1].rstrip('/')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("episode", type=Path)
+parser.add_argument("--sound-library", type=Path, help="Raíz de solo lectura con assets/sfx del catálogo compartido")
+args = parser.parse_args()
+E = str(args.episode.resolve())
 if Path(E).resolve() != Path(__file__).resolve().parent.parent:
     validate_atlas_episode_entry(E)
 script = json.load(open(E + '/assets/script.json'))
@@ -57,12 +62,14 @@ mp3 = E + '/assets/song.mp3'
 dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3]).decode())
 END = round(dur + 2.0, 2)
 
-def anchor_time(sid, ancla):
+def anchor_time(sid, ancla, *, strict=False):
     """Tiempo de una palabra dicha dentro del segmento. 'palabra', 'palabra#2' (segunda vez), 'palabra+1.5' (desplazada)."""
     m_ = re.fullmatch(r'(.+?)(?:#(\d+))?(?:([+-]\d+(?:\.\d+)?))?', ancla.strip())
     word, nth, shift = nz(m_.group(1)), int(m_.group(2) or 1), float(m_.group(3) or 0)
     lo, hi = S[sid] - .05, EN[sid] + .05
     hits = [w['start'] for w in words if lo <= w['start'] <= hi and nz(w['word']) == word]
+    if strict and (nth < 1 or len(hits) < nth):
+        raise ValueError(f'Ancla de cine «{ancla}» ausente en {sid}')
     if len(hits) < nth:  # Whisper escribe las cifras con dígitos: «mil», «veinticuatro» -> primer número del segmento
         hits = [w['start'] for w in words if lo <= w['start'] <= hi and nz(w['word']).isdigit()]
     if len(hits) >= nth:
@@ -156,6 +163,8 @@ for seg in script['segments']:
         else:
             t1 = min(t0 + dd, END - 1) if dd else b
         t1 = max(t1, t0 + .8)
+        if cfg.get('audioCine') is False or (cfg.get('audioCine') is None and cfg.get('estilo') != 'v3-cine'):
+            c.pop('sfxCine', None)
         add(typ, t0, t1, segment=sid, **c)
         used.append(typ)
 
@@ -195,7 +204,9 @@ scene = {'format': 'atlas-v1', 'title': script.get('title', ''), 'duration': END
          'defs': {'fonts': {'label': 'AtlasDisplay, sans-serif', 'display': 'AtlasDisplay, sans-serif'}},
          'places': cfg.get('places', {}), 'camera': camera, 'layers': [], 'items': items,
          'sound': {'mix': 'assets/mix.mp3' if os.path.exists(E + '/assets/mix.mp3') else 'assets/song.mp3', 'cues': cfg.get('sonidos', [])}}
-if (Path(E) / "assets/cache-inventory.json").is_file():
-    scene["tiles"]["manifest"] = "assets/cache-inventory.json"
+if Path(E, 'assets/cache-inventory.json').is_file():
+    scene['tiles']['manifest'] = 'assets/cache-inventory.json'
+collect_direction(script, S, EN, anchor_time, scene)
+finalize_sound(E, scene, args.sound_library)
 json.dump(scene, open(E + '/assets/scene.json', 'w'), ensure_ascii=False, indent=1)
 print(f'escena {END} s · {len(items)} ítems · {len(set(i["type"] for i in items))} tipos · {len(camera)} cámaras')

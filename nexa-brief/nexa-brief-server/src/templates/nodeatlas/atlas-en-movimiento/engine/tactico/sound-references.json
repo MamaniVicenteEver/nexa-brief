@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "familias": {
+    "air": [
+      "jet-pass",
+      "helicopter"
+    ],
+    "army": [
+      "troops-march",
+      "troops-war-drums",
+      "troops-battle-cries",
+      "troops-gunfire"
+    ],
+    "arrow": [
+      "whoosh",
+      "ui-tick"
+    ],
+    "badge": [
+      "ui-tick"
+    ],
+    "callout": [
+      "ui-tick",
+      "whoosh"
+    ],
+    "caption": [
+      "ui-tick"
+    ],
+    "debug": [
+      "ui-tick"
+    ],
+    "document": [
+      "ui-tick",
+      "hit-soft"
+    ],
+    "editorial": [
+      "hit-soft",
+      "ui-tick"
+    ],
+    "flag": [
+      "whoosh",
+      "ui-tick"
+    ],
+    "front": [
+      "troops-war-drums",
+      "whoosh"
+    ],
+    "fx": [
+      "hit-soft",
+      "whoosh"
+    ],
+    "ground": [
+      "naval-engine-low",
+      "footsteps"
+    ],
+    "header": [
+      "ui-tick"
+    ],
+    "icon": [
+      "ui-tick"
+    ],
+    "image": [
+      "ui-tick",
+      "whoosh"
+    ],
+    "intro": [
+      "riser",
+      "whoosh"
+    ],
+    "inventory": [
+      "ui-tick",
+      "whoosh"
+    ],
+    "label": [
+      "ui-tick"
+    ],
+    "legend": [
+      "ui-tick"
+    ],
+    "money": [
+      "ui-tick",
+      "whoosh"
+    ],
+    "naval": [
+      "naval-engine-low",
+      "ship-horn"
+    ],
+    "oil": [
+      "industrial-hum",
+      "ui-tick"
+    ],
+    "outro": [
+      "hit-soft"
+    ],
+    "portrait": [
+      "ui-tick",
+      "whoosh"
+    ],
+    "range": [
+      "sonar-ping",
+      "ui-tick"
+    ],
+    "route": [
+      "whoosh",
+      "ui-tick"
+    ],
+    "site": [
+      "ui-tick",
+      "industrial-hum"
+    ],
+    "space": [
+      "sonar-ping",
+      "ui-tick"
+    ],
+    "statement": [
+      "ui-tick",
+      "whoosh"
+    ],
+    "strike": [
+      "missile-pass",
+      "explosion-near"
+    ],
+    "territory": [
+      "whoosh",
+      "ui-tick"
+    ],
+    "text": [
+      "ui-tick"
+    ],
+    "trail": [
+      "jet-pass"
+    ],
+    "unit": [
+      "footsteps",
+      "troops-march"
+    ],
+    "year": [
+      "hit-soft",
+      "whoosh"
+    ]
+  },
+  "componentes": {
+    "strike.torpedo": [
+      "water-impact",
+      "water-impact-far"
+    ],
+    "strike.shell": [
+      "bomb-whistle",
+      "explosion-near",
+      "explosion-far"
+    ],
+    "strike.missile": [
+      "missile-pass",
+      "explosion-near",
+      "explosion-far",
+      "water-impact"
+    ],
+    "strike.salvo": [
+      "missile-pass",
+      "explosion-near",
+      "explosion-far"
+    ],
+    "fx.explosion": [
+      "explosion-near",
+      "explosion-far",
+      "water-impact"
+    ],
+    "fx.impact": [
+      "explosion-near",
+      "explosion-far",
+      "water-impact",
+      "water-impact-far"
+    ],
+    "fx.clash": [
+      "explosion-far",
+      "troops-battle-cries",
+      "troops-gunfire"
+    ],
+    "fx.shockwave": [
+      "water-impact",
+      "explosion-far"
+    ],
+    "fx.flash": [
+      "hit-soft",
+      "ui-tick"
+    ],
+    "fx.smoke": [
+      "whoosh"
+    ],
+    "fx.fire": [
+      "hit-soft",
+      "explosion-far"
+    ],
+    "fx.ring": [
+      "sonar-ping"
+    ],
+    "fx.dust": [
+      "footsteps",
+      "whoosh"
+    ],
+    "air.helicopter": [
+      "helicopter"
+    ],
+    "air.prop": [
+      "bomber-prop"
+    ],
+    "air.bomber": [
+      "bomber-jet",
+      "bomber-prop"
+    ],
+    "air.drop": [
+      "bomb-whistle",
+      "explosion-near",
+      "explosion-far"
+    ],
+    "air.swarm": [
+      "drone-buzz"
+    ],
+    "army.retreat": [
+      "troops-march",
+      "footsteps"
+    ],
+    "army.banner": [
+      "whoosh",
+      "troops-war-drums"
+    ],
+    "army.hold": [
+      "footsteps",
+      "troops-war-drums"
+    ],
+    "army.supply": [
+      "naval-engine-low",
+      "footsteps"
+    ],
+    "army.clash": [
+      "troops-battle-cries",
+      "troops-gunfire",
+      "battlefield-firefight"
+    ],
+    "naval.submarine": [
+      "sonar-ping",
+      "naval-engine-low",
+      "water-impact"
+    ],
+    "site.port": [
+      "ship-horn",
+      "naval-engine-low"
+    ],
+    "unit.advance": [
+      "troops-march",
+      "troops-war-drums",
+      "troops-battle-cries",
+      "troops-gunfire",
+      "battlefield-firefight"
+    ],
+    "army.advance": [
+      "troops-march",
+      "troops-war-drums",
+      "troops-battle-cries",
+      "troops-gunfire",
+      "battlefield-firefight"
+    ]
+  }
+}

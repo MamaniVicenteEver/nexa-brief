@@ -1,0 +1,31 @@
+{
+  "id": "sovereign-reel",
+  "name": "Sovereign",
+  "category": "node_visual",
+  "category_path": "node_visual",
+  "state": "produccion",
+  "engine_id": "nodepolitics/_engine",
+  "engine_root": "node_visual/sovereign-reel/_engine",
+  "legacy_engine_roots": [
+    "sandbox/nodepolitics/_engine"
+  ],
+  "episodes": [],
+  "description": "Tráiler histórico ilustrado con paralaje, cámaras, mapas y música.",
+  "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html",
+  "family": "sovereign-reel",
+  "revision": "c489243a1df27c80e375e70156b2c01ab2abdb65a7d48bf9d3f4b019d039dd87",
+  "schema_version": 1,
+  "package_version": 1,
+  "agent_scene_schema": "sovereign-scene-v1",
+  "production_template": {
+    "folder": "node_visual/sovereign-reel",
+    "demo": true,
+    "origin_folder": "nodepolitics",
+    "project_id": "sovereign-reel",
+    "title": "Ni un paso atrás · URSS",
+    "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/index.html"
+  },
+  "legacy_revisions": [
+    "c489243a1df27c80e375e70156b2c01ab2abdb65a7d48bf9d3f4b019d039dd87"
+  ]
+}

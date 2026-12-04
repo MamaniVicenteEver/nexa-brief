@@ -1,0 +1,52 @@
+--- a/src/tools/scene_translation.py
++++ b/src/tools/scene_translation.py
+@@ -359,6 +359,7 @@
+ 
+ 
+ _LIMITS_SCHEMAS: dict[str, _Object] = {
++    "promo-silhouette": _obj(), "sovereign-reel": _obj(), "vida-en-escena": _obj(),
+     "atlas-en-movimiento": _AEM_LIMITS, "atlas_en_movimiento": _AEM_LIMITS,
+     "atlas-cinematico": _AC_LIMITS, "atlas_cinematico": _AC_LIMITS,
+     "noticiero": _NEWS_LIMITS, "sandbox-a476d9552a6cf43f01c78eb8": _NEWS_LIMITS,
+@@ -381,6 +382,7 @@
+     "cara-a-cara": _CARA_LIMITS, "cara_a_cara": _CARA_LIMITS,
+ }
+ _CONTEXT_SCHEMAS: dict[str, _Object] = {
++    "promo-silhouette": _obj(), "sovereign-reel": _obj(), "vida-en-escena": _obj(),
+     "atlas-en-movimiento": _AEM_INSTRUCTION_CONTEXT, "atlas_en_movimiento": _AEM_INSTRUCTION_CONTEXT,
+     "atlas-cinematico": _AC_INSTRUCTION_CONTEXT, "atlas_cinematico": _AC_INSTRUCTION_CONTEXT,
+     "noticiero": _NEWS_INSTRUCTION_CONTEXT, "sandbox-a476d9552a6cf43f01c78eb8": _NEWS_INSTRUCTION_CONTEXT,
+@@ -405,6 +407,7 @@
+ 
+ 
+ _DESIGNS: dict[str, _Object] = {
++    "promo-silhouette": _obj(), "sovereign-reel": _obj(), "vida-en-escena": _obj(),
+     # NodeAtlas designs
+     "noticiero": _ATLAS_NOTICIERO,
+     "sandbox-a476d9552a6cf43f01c78eb8": _ATLAS_NOTICIERO,
+--- a/src/tools/v2.py
++++ b/src/tools/v2.py
+@@ -843,7 +843,11 @@
+     ) -> dict:
+         """Submit images or clips with direct URLs, licenses, and credits. Some designs prepare media in the background."""
+         if not images and not clips:
+-            raise ApiError("ERR_INVALID_INPUT", [{"field": "media", "issue": "submit at least one image or clip"}])
++            owner = ctx.user("video:create")
++            row = _validate_job_id(job_id, ctx, owner)
++            instructions = await ctx.backend.json("GET", f"/jobs/{row['production_id']}/instrucciones")
++            if instructions.get("_design_key") not in {"promo-silhouette", "sovereign-reel", "vida-en-escena"} or instructions.get("etapa") != "medios":
++                raise ApiError("ERR_INVALID_INPUT", [{"field": "media", "issue": "submit at least one image or clip"}])
+         return await call_job_stage(job_id, "medios", {
+             "imagenes": [_to_backend_image(image) for image in (images or [])],
+             "clips": [_to_backend_clip(clip) for clip in (clips or [])],
+--- a/src/tools/v2.py
++++ b/src/tools/v2.py
+@@ -889,6 +889,8 @@
+                 if exc.code in {"ERR_WRONG_STAGE", "ERR_NOT_FOUND", "ERR_NEEDS_REVIEW"}:
+                     continue
+                 raise
++            if data.get("estado") != "completed" or not data.get("listo_para_grabar"):
++                continue  # Human-review drafts are not completed videos.
+             title = data.get("titulo", "")
+             if query and query.casefold() not in title.casefold() and query.casefold() != row["job_id"].casefold():
+                 continue

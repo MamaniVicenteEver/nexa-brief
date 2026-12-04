@@ -767,6 +767,38 @@ def register(mcp, ctx: RequestContext) -> None:
         job_id, data = await create_owned_job(ctx, owner, body)
         return _translate_job_response(data, job_id)
 
+    @mcp.tool(name="v2_get_design_context", annotations=_READ)
+    @masked_v2
+    async def design_context_v2(
+        design_id: Literal["vida-en-escena", "promo-silhouette", "sovereign-reel"],
+        stage: Literal["research", "script", "media", "scenes", "publication"],
+    ) -> dict:
+        """Read a packaged stage prompt. Does not establish creation support."""
+        ctx.user("video:read")
+        return await ctx.backend.json("GET", f"/design-context/{design_id}/stages/{stage}")
+
+    @mcp.tool(name="v2_search_design_components", annotations=_READ)
+    @masked_v2
+    async def search_design_components_v2(
+        design_id: Literal["vida-en-escena", "promo-silhouette", "sovereign-reel"],
+        query: Annotated[str, Field(max_length=100)] = "",
+        offset: Annotated[int, Field(ge=0)] = 0,
+        limit: Annotated[int, Field(ge=1, le=50)] = 24,
+    ) -> dict:
+        """List public packaged components; resource IDs are not certified available."""
+        ctx.user("video:read")
+        return await ctx.backend.json("GET", f"/design-context/{design_id}/components", params={"query": query, "offset": offset, "limit": limit})
+
+    @mcp.tool(name="v2_get_design_component", annotations=_READ)
+    @masked_v2
+    async def get_design_component_v2(
+        design_id: Literal["vida-en-escena", "promo-silhouette", "sovereign-reel"],
+        component_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")],
+    ) -> dict:
+        """Get public parameters for one component returned by search."""
+        ctx.user("video:read")
+        return await ctx.backend.json("GET", f"/design-context/{design_id}/components/{component_id}")
+
     @mcp.tool(name="v2_get_stage_instructions", annotations=_READ)
     @masked_v2
     async def get_stage_instructions_v2(
@@ -811,7 +843,11 @@ def register(mcp, ctx: RequestContext) -> None:
     ) -> dict:
         """Submit images or clips with direct URLs, licenses, and credits. Some designs prepare media in the background."""
         if not images and not clips:
-            raise ApiError("ERR_INVALID_INPUT", [{"field": "media", "issue": "submit at least one image or clip"}])
+            owner = ctx.user("video:create")
+            row = _validate_job_id(job_id, ctx, owner)
+            instructions = await ctx.backend.json("GET", f"/jobs/{row['production_id']}/instrucciones")
+            if instructions.get("_design_key") not in {"promo-silhouette", "sovereign-reel", "vida-en-escena"} or instructions.get("etapa") != "medios":
+                raise ApiError("ERR_INVALID_INPUT", [{"field": "media", "issue": "submit at least one image or clip"}])
         return await call_job_stage(job_id, "medios", {
             "imagenes": [_to_backend_image(image) for image in (images or [])],
             "clips": [_to_backend_clip(clip) for clip in (clips or [])],
@@ -857,6 +893,8 @@ def register(mcp, ctx: RequestContext) -> None:
                 if exc.code in {"ERR_WRONG_STAGE", "ERR_NOT_FOUND", "ERR_NEEDS_REVIEW"}:
                     continue
                 raise
+            if data.get("estado") != "completed" or not data.get("listo_para_grabar"):
+                continue  # Human-review drafts are not completed videos.
             title = data.get("titulo", "")
             if query and query.casefold() not in title.casefold() and query.casefold() != row["job_id"].casefold():
                 continue

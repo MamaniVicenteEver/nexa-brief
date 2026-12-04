@@ -324,6 +324,15 @@ _ROUGH_LIMITS = _obj({
     "duration_or_until": "duracion_o_hasta", "second_or_anchor": "segundo_o_ancla",
     "minimum_relation_characters": "relacion_min_caracteres",
 }))
+_TITANES_LAYER = _obj({
+    "id": "id", "type": "tipo", "poses": "poses", "anchors": "anclas",
+    "color_zones": "zonas", "animations": "animaciones", "usage": "uso",
+    "license": "licencia",
+}, poses=_OPAQUE_ARRAY, anchors=_OPAQUE_ARRAY, color_zones=_OPAQUE_ARRAY, animations=_OPAQUE_ARRAY)
+_TITANES_LIMITS = _obj(
+    {**_ROUGH_LIMITS.fields, "approved_layers": "capas_aprobadas"},
+    **{**_ROUGH_LIMITS.children, "approved_layers": _Array(_TITANES_LAYER)},
+)
 _ROUGH_CONTEXT_SEGMENT = _obj({
     "segment_id": "segmento", "script_text": "texto_guion", "transcript": "transcripcion",
     "start_seconds": "inicio_s", "end_seconds": "fin_s",
@@ -350,6 +359,7 @@ _CARA_INSTRUCTION_CONTEXT = _obj({
 
 
 _LIMITS_SCHEMAS: dict[str, _Object] = {
+    "promo-silhouette": _obj(), "sovereign-reel": _obj(), "vida-en-escena": _obj(),
     "atlas-en-movimiento": _AEM_LIMITS, "atlas_en_movimiento": _AEM_LIMITS,
     "atlas-cinematico": _AC_LIMITS, "atlas_cinematico": _AC_LIMITS,
     "noticiero": _NEWS_LIMITS, "sandbox-a476d9552a6cf43f01c78eb8": _NEWS_LIMITS,
@@ -357,6 +367,7 @@ _LIMITS_SCHEMAS: dict[str, _Object] = {
     "atlas": _ROUGH_LIMITS,
     "rough": _ROUGH_LIMITS,
     "imperio": _ROUGH_LIMITS,
+    "titanes": _TITANES_LIMITS,
     "binary": _ROUGH_LIMITS,
     "acuarela": _ROUGH_LIMITS,
     "carta": _ROUGH_LIMITS,
@@ -371,6 +382,7 @@ _LIMITS_SCHEMAS: dict[str, _Object] = {
     "cara-a-cara": _CARA_LIMITS, "cara_a_cara": _CARA_LIMITS,
 }
 _CONTEXT_SCHEMAS: dict[str, _Object] = {
+    "promo-silhouette": _obj(), "sovereign-reel": _obj(), "vida-en-escena": _obj(),
     "atlas-en-movimiento": _AEM_INSTRUCTION_CONTEXT, "atlas_en_movimiento": _AEM_INSTRUCTION_CONTEXT,
     "atlas-cinematico": _AC_INSTRUCTION_CONTEXT, "atlas_cinematico": _AC_INSTRUCTION_CONTEXT,
     "noticiero": _NEWS_INSTRUCTION_CONTEXT, "sandbox-a476d9552a6cf43f01c78eb8": _NEWS_INSTRUCTION_CONTEXT,
@@ -378,6 +390,7 @@ _CONTEXT_SCHEMAS: dict[str, _Object] = {
     "atlas": _ROUGH_INSTRUCTION_CONTEXT,
     "rough": _ROUGH_INSTRUCTION_CONTEXT,
     "imperio": _ROUGH_INSTRUCTION_CONTEXT,
+    "titanes": _ROUGH_INSTRUCTION_CONTEXT,
     "binary": _ROUGH_INSTRUCTION_CONTEXT,
     "acuarela": _ROUGH_INSTRUCTION_CONTEXT,
     "carta": _ROUGH_INSTRUCTION_CONTEXT,
@@ -394,6 +407,7 @@ _CONTEXT_SCHEMAS: dict[str, _Object] = {
 
 
 _DESIGNS: dict[str, _Object] = {
+    "promo-silhouette": _obj(), "sovereign-reel": _obj(), "vida-en-escena": _obj(),
     # NodeAtlas designs
     "noticiero": _ATLAS_NOTICIERO,
     "sandbox-a476d9552a6cf43f01c78eb8": _ATLAS_NOTICIERO,
@@ -407,6 +421,7 @@ _DESIGNS: dict[str, _Object] = {
     "atlas": _ROUGH,
     "rough": _ROUGH,
     "imperio": _ROUGH,
+    "titanes": _ROUGH,
     "binary": _ROUGH,
     "acuarela": _ROUGH,
     "carta": _ROUGH,

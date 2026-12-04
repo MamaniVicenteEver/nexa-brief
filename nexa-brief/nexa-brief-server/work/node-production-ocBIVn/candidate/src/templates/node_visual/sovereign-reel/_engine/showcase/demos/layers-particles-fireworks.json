@@ -1,0 +1,72 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 4,
+ "fps": 30,
+ "palette": "usa",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {},
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 4,
+   "bg": "#0d0b0a",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "solid",
+     "top": "#0b1230",
+     "bottom": "#02030a"
+    },
+    {
+     "type": "particles",
+     "preset": "fireworks",
+     "seed": 7,
+     "speed": 4.2,
+     "size": 0.07,
+     "count": 170,
+     "life": 2.4,
+     "bursts": [
+      {
+       "at": 0.9,
+       "x": -3.2,
+       "y": -1.6,
+       "color": "#ff5a5a",
+       "color2": "#fff2d0"
+      },
+      {
+       "at": 1.4,
+       "x": 3.4,
+       "y": -2.2,
+       "color": "#f4efe4",
+       "color2": "#9fb4ff"
+      },
+      {
+       "at": 2.0,
+       "x": 0.2,
+       "y": -2.8,
+       "color": "#7f95ff",
+       "color2": "#ffffff"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

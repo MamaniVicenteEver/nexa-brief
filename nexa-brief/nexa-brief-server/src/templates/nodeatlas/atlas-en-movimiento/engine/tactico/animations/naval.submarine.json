@@ -163,5 +163,42 @@
   },
   "dependsOn": [
     "engine/tactico/sprites/sprites.json"
-  ]
+  ],
+  "sonido": {
+    "automaticos": [
+      "naval-engine-low"
+    ],
+    "referencias": [
+      {
+        "id": "naval-engine-low",
+        "title": "Motor diésel naval",
+        "description": "Motor grave continuo de una embarcación.",
+        "recommended_uses": [
+          "Convoy, patrulla o buque en movimiento"
+        ],
+        "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+        "license": "CC0"
+      },
+      {
+        "id": "sonar-ping",
+        "title": "Pulso de sonar",
+        "description": "Pulso electrónico corto y nítido.",
+        "recommended_uses": [
+          "Búsqueda submarina, alcance o detección en mapa"
+        ],
+        "sha256": "a84102ca7abdbecc9ddd0f83ffb2b15b14534d3492a15a841a3924ef3ea0e62e",
+        "license": "CC0"
+      },
+      {
+        "id": "water-impact",
+        "title": "Impacto en el agua",
+        "description": "Caída y salpicadura de un impacto naval.",
+        "recommended_uses": [
+          "Impacto junto al barco o en un mapa naval"
+        ],
+        "sha256": "994cbe33428ae29d279c27b3a6197daa6bbab056851ee72b4491e0d58cda2e57",
+        "license": "CC0"
+      }
+    ]
+  }
 }

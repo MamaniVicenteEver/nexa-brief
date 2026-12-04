@@ -1,0 +1,15 @@
+{
+ "extends": "../data/timeline.json",
+ "name": "Ejemplo: presentación institucional (blanco y negro)",
+ "theme": "white-black",
+ "about": "Mismas escenas, tema blanco y negro, solo cambia el título.",
+ "sceneOverrides": {
+  "s34-title": {
+   "params": {
+    "title": "CONSEJO",
+    "subtitle": "INFORME DE GESTIÓN",
+    "glyph": "star"
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "status": "proposal",
+  "defaultEnabled": false,
+  "engine": "nodeaction/_vida",
+  "description": "Piezas independientes sin audio ni cambios en episodios; requieren integración y aprobación.",
+  "pieces": [
+    {"id": "vida.intro", "file": "intro.html", "duration": 3, "label": "VIDA EN ESCENA", "subtitle": "HISTORIAS COTIDIANAS"},
+    {"id": "vida.outro", "file": "outro.html", "duration": 3, "label": "FIN", "subtitle": "VIDA EN ESCENA"}
+  ]
+}

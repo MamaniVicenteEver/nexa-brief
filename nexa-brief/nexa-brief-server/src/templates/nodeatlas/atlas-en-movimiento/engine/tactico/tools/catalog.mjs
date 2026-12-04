@@ -20,8 +20,8 @@ export async function catalog(){
   for(const dir of ['assets/','variantes/','work/tactico/'])await scan(new URL(dir,project));
   const components=Tactico.list().filter(d=>!d.retired).sort((a,b)=>a.name.localeCompare(b.name)).map(d=>({name:d.name,summary:d.summary||'',layer:d.layer,params:d.params,states:d.states,demo:d.demo||null,file:d.file||sources.get(d.name),used_by:[...(usage.get(d.name)||[])].sort()}));
   const result={version:1,components};
-  await writeFile(new URL('../components.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
   await generateAnimations(result);
+  await writeFile(new URL('../components.json',import.meta.url),JSON.stringify(result,null,2)+'\n');
   return result;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

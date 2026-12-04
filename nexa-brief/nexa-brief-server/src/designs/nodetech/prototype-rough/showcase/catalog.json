@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "design_id": "rough",
-  "revision": "c22a5d16f2083b7e4d43f81d7f90ea1e155e84ee675191bd3fb3a927491baf32",
+  "revision": "1659c5bbc2d5ae90dfb43e031d70b923ebacd93e83bf20083bc0f308823e3607",
   "entries": [
     {
       "id": "common.punch",
@@ -3192,6 +3192,1527 @@
           "title": "text",
           "marks": "items"
         }
+      }
+    },
+    {
+      "id": "rough.trendChart",
+      "name": "rough.trendChart",
+      "label": "rough.trendChart",
+      "kind": "component",
+      "summary": "Dibuja una tendencia entre fechas y destaca el último dato, con el inicio y el final a la vista.",
+      "tags": [
+        "datos",
+        "economía",
+        "crecimiento",
+        "cronología"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "Adopción en cinco años",
+          "doc": "Título corto de la escena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "unit": {
+          "type": "string",
+          "default": "Millones de usuarios",
+          "doc": "Unidad de la serie, visible sobre el gráfico.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "points": {
+          "type": "array",
+          "default": [
+            {
+              "label": "2019",
+              "value": 12
+            },
+            {
+              "label": "2020",
+              "value": 19
+            },
+            {
+              "label": "2021",
+              "value": 24
+            },
+            {
+              "label": "2022",
+              "value": 41
+            },
+            {
+              "label": "2023",
+              "value": 54
+            }
+          ],
+          "doc": "De 2 a 8 puntos {label, value}, en orden y con intervalos iguales. Admite valores negativos.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "Adopción en cinco años",
+        "unit": "Millones de usuarios",
+        "points": [
+          {
+            "label": "2019",
+            "value": 12
+          },
+          {
+            "label": "2020",
+            "value": 19
+          },
+          {
+            "label": "2021",
+            "value": 24
+          },
+          {
+            "label": "2022",
+            "value": 41
+          },
+          {
+            "label": "2023",
+            "value": 54
+          }
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.trendChart",
+      "data": {
+        "native_name": "rough.trendChart"
+      }
+    },
+    {
+      "id": "rough.marketShare",
+      "name": "rough.marketShare",
+      "label": "rough.marketShare",
+      "kind": "component",
+      "summary": "Compara dos repartos del mismo mercado y resalta cuánto cambia la cuota de una empresa.",
+      "tags": [
+        "datos",
+        "economía",
+        "mercado",
+        "competencia"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "Así cambió el mercado",
+          "doc": "Título corto de la escena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "before": {
+          "type": "string",
+          "default": "2018",
+          "doc": "Rótulo del primer período.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "after": {
+          "type": "string",
+          "default": "2025",
+          "doc": "Rótulo del segundo período.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "shares": {
+          "type": "array",
+          "default": [
+            {
+              "label": "Empresa A",
+              "before": 25,
+              "after": 58
+            },
+            {
+              "label": "Empresa B",
+              "before": 46,
+              "after": 26
+            },
+            {
+              "label": "Otros",
+              "before": 29,
+              "after": 16
+            }
+          ],
+          "doc": "De 2 a 4 filas {label, before, after}. Los porcentajes deben sumar 100 en cada período.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "focus": {
+          "type": "number",
+          "default": 0,
+          "doc": "Índice de la empresa resaltada, desde 0.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": 3
+        }
+      },
+      "example": {
+        "title": "Así cambió el mercado",
+        "before": "2018",
+        "after": "2025",
+        "shares": [
+          {
+            "label": "Empresa A",
+            "before": 25,
+            "after": 58
+          },
+          {
+            "label": "Empresa B",
+            "before": 46,
+            "after": 26
+          },
+          {
+            "label": "Otros",
+            "before": 29,
+            "after": 16
+          }
+        ],
+        "focus": 0
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.marketShare",
+      "data": {
+        "native_name": "rough.marketShare"
+      }
+    },
+    {
+      "id": "rough.unitEconomics",
+      "name": "rough.unitEconomics",
+      "label": "rough.unitEconomics",
+      "kind": "component",
+      "summary": "Separa los costos de una venta y calcula cuánto queda o se pierde por unidad.",
+      "tags": [
+        "economía",
+        "ventas",
+        "costos",
+        "margen"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Qué deja una venta?",
+          "doc": "Título corto de la escena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "price": {
+          "type": "number",
+          "default": 100,
+          "doc": "Importe cobrado por unidad.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": 1000000000000
+        },
+        "currency": {
+          "type": "string",
+          "default": "$",
+          "doc": "Símbolo o prefijo monetario. Usa la misma moneda en todos los importes.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "costs": {
+          "type": "array",
+          "default": [
+            {
+              "label": "Producto",
+              "value": 45
+            },
+            {
+              "label": "Envío",
+              "value": 10
+            },
+            {
+              "label": "Comisión",
+              "value": 15
+            }
+          ],
+          "doc": "Hasta 4 costos {label, value} por unidad. Los importes deben ser positivos o cero.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "¿Qué deja una venta?",
+        "currency": "$",
+        "price": 100,
+        "costs": [
+          {
+            "label": "Producto",
+            "value": 45
+          },
+          {
+            "label": "Envío",
+            "value": 10
+          },
+          {
+            "label": "Comisión",
+            "value": 15
+          }
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.unitEconomics",
+      "data": {
+        "native_name": "rough.unitEconomics"
+      }
+    },
+    {
+      "id": "rough.fundingRunway",
+      "name": "rough.fundingRunway",
+      "label": "rough.fundingRunway",
+      "kind": "component",
+      "summary": "Descuenta el gasto mes a mes y muestra cuántos meses completos puede financiar una startup.",
+      "tags": [
+        "economía",
+        "startup",
+        "efectivo",
+        "tiempo"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Para cuántos meses alcanza?",
+          "doc": "Título corto de la escena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "reserve": {
+          "type": "number",
+          "default": 420000,
+          "doc": "Efectivo disponible al comienzo.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": 1000000000000
+        },
+        "monthlyBurn": {
+          "type": "number",
+          "default": 75000,
+          "doc": "Consumo neto mensual de efectivo. Cero indica que la reserva no baja.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": 1000000000000
+        },
+        "currency": {
+          "type": "string",
+          "default": "$",
+          "doc": "Símbolo o prefijo monetario.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "¿Para cuántos meses alcanza?",
+        "reserve": 420000,
+        "monthlyBurn": 75000,
+        "currency": "$"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.fundingRunway",
+      "data": {
+        "native_name": "rough.fundingRunway"
+      }
+    },
+    {
+      "id": "rough.platformLoop",
+      "name": "rough.platformLoop",
+      "label": "rough.platformLoop",
+      "kind": "component",
+      "summary": "Dibuja un ciclo de tres pasos y vuelve al comienzo para mostrar qué alimenta su crecimiento.",
+      "tags": [
+        "economía",
+        "plataforma",
+        "mercado",
+        "proceso"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "El ciclo de una plataforma",
+          "doc": "Título corto de la escena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "steps": {
+          "type": "array",
+          "default": [
+            {
+              "label": "Compradores",
+              "icon": "person",
+              "link": "Atraen vendedores"
+            },
+            {
+              "label": "Vendedores",
+              "icon": "bag",
+              "link": "Amplían la oferta"
+            },
+            {
+              "label": "Más oferta",
+              "icon": "gift",
+              "link": "Atrae más compradores"
+            }
+          ],
+          "doc": "Tres pasos {label, icon, link}. icon es un boceto rough y link explica cómo este paso lleva al siguiente.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "El ciclo de una plataforma",
+        "steps": [
+          {
+            "label": "Compradores",
+            "icon": "person",
+            "link": "Atraen vendedores"
+          },
+          {
+            "label": "Vendedores",
+            "icon": "bag",
+            "link": "Amplían la oferta"
+          },
+          {
+            "label": "Más oferta",
+            "icon": "gift",
+            "link": "Atrae más compradores"
+          }
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.platformLoop",
+      "data": {
+        "native_name": "rough.platformLoop"
+      }
+    },
+    {
+      "id": "rough.beforeAfter",
+      "name": "rough.beforeAfter",
+      "label": "rough.beforeAfter",
+      "kind": "component",
+      "summary": "Repite la misma tarea en dos épocas. El recorrido y el tiempo muestran qué cambió para la persona.",
+      "tags": [
+        "comparación",
+        "innovación",
+        "tiempo",
+        "personas"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "Enviar dinero a otra ciudad",
+          "doc": "Título corto de la escena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "subtitle": {
+          "type": "string",
+          "default": "La misma tarea en dos épocas",
+          "doc": "Contexto breve de la comparación.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "before": {
+          "type": "object",
+          "default": {
+            "label": "Antes",
+            "duration": "3 días",
+            "icon": "papers",
+            "action": "Orden en papel"
+          },
+          "doc": "Escena anterior {label, duration, icon, action}. Usa un boceto de rough.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "after": {
+          "type": "object",
+          "default": {
+            "label": "Ahora",
+            "duration": "2 minutos",
+            "icon": "phone",
+            "action": "Desde el celular"
+          },
+          "doc": "Escena posterior {label, duration, icon, action}. Usa un boceto de rough.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "movingIcon": {
+          "type": "string",
+          "default": "coin",
+          "doc": "Boceto del objeto que recorre ambos caminos.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "result": {
+          "type": "string",
+          "default": "Dinero recibido",
+          "doc": "Qué obtiene la persona que recibe el envío.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "Enviar dinero a otra ciudad",
+        "subtitle": "Dos tiempos ilustrativos para un mismo envío",
+        "before": {
+          "label": "Antes",
+          "duration": "3 días",
+          "icon": "papers",
+          "action": "Orden en papel"
+        },
+        "after": {
+          "label": "Ahora",
+          "duration": "2 minutos",
+          "icon": "phone",
+          "action": "Desde el celular"
+        },
+        "movingIcon": "coin",
+        "result": "Dinero recibido"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.beforeAfter",
+      "data": {
+        "native_name": "rough.beforeAfter"
+      }
+    },
+    {
+      "id": "rough.valueChain",
+      "name": "rough.valueChain",
+      "label": "rough.valueChain",
+      "kind": "component",
+      "summary": "Un producto pasa de mano en mano por la cadena. Una parada resalta el eslabón que explica el relato.",
+      "tags": [
+        "economía",
+        "industria",
+        "procesos",
+        "empresas"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "Del diseño a la tienda",
+          "doc": "Título corto de la escena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "product": {
+          "type": "string",
+          "default": "Teléfono",
+          "doc": "Nombre que acompaña al producto durante el recorrido.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "productIcon": {
+          "type": "string",
+          "default": "phone",
+          "doc": "Boceto del producto que pasa de etapa en etapa.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "stages": {
+          "type": "array",
+          "default": [
+            {
+              "label": "Diseño",
+              "icon": "design"
+            },
+            {
+              "label": "Fabricación",
+              "icon": "gear"
+            },
+            {
+              "label": "Distribución",
+              "icon": "car"
+            },
+            {
+              "label": "Venta",
+              "icon": "bag"
+            }
+          ],
+          "doc": "De 2 a 4 etapas {label, icon}, en el orden de la cadena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "focus": {
+          "type": "number",
+          "default": 1,
+          "doc": "Índice del paso resaltado, desde 0.",
+          "required": false,
+          "options": null,
+          "min": 0,
+          "max": 3
+        },
+        "note": {
+          "type": "string",
+          "default": "Aquí se fabrican los chips",
+          "doc": "Dato corto sobre la etapa resaltada.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "Del diseño a la tienda",
+        "product": "Teléfono",
+        "productIcon": "phone",
+        "stages": [
+          {
+            "label": "Diseño",
+            "icon": "design"
+          },
+          {
+            "label": "Fabricación",
+            "icon": "gear"
+          },
+          {
+            "label": "Distribución",
+            "icon": "car"
+          },
+          {
+            "label": "Venta",
+            "icon": "bag"
+          }
+        ],
+        "focus": 1,
+        "note": "Aquí se fabrican los chips"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.valueChain",
+      "data": {
+        "native_name": "rough.valueChain"
+      }
+    },
+    {
+      "id": "rough.marketGate",
+      "name": "rough.marketGate",
+      "label": "rough.marketGate",
+      "kind": "component",
+      "summary": "Una tienda controla el acceso a sus usuarios. Cada app cruza, paga una condición o queda fuera.",
+      "tags": [
+        "plataforma",
+        "competencia",
+        "mercado",
+        "reglas"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Quién decide qué apps llegan?",
+          "doc": "Título corto de la escena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "gate": {
+          "type": "string",
+          "default": "Tienda de apps",
+          "doc": "Nombre de la plataforma o canal que decide el acceso.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "entries": {
+          "type": "array",
+          "default": [
+            {
+              "label": "App A",
+              "icon": "browser",
+              "decision": "allowed",
+              "outcome": "Publicada"
+            },
+            {
+              "label": "App B",
+              "icon": "code",
+              "decision": "conditional",
+              "outcome": "Comisión del 15 %"
+            },
+            {
+              "label": "App C",
+              "icon": "camera",
+              "decision": "blocked",
+              "outcome": "Fuera de la tienda"
+            }
+          ],
+          "doc": "De 2 a 3 entradas {label, icon, decision, outcome}. decision admite allowed, conditional o blocked.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "¿Quién decide qué apps llegan?",
+        "gate": "Tienda de apps",
+        "entries": [
+          {
+            "label": "App A",
+            "icon": "browser",
+            "decision": "allowed",
+            "outcome": "Publicada"
+          },
+          {
+            "label": "App B",
+            "icon": "code",
+            "decision": "conditional",
+            "outcome": "Comisión del 15 %"
+          },
+          {
+            "label": "App C",
+            "icon": "camera",
+            "decision": "blocked",
+            "outcome": "Fuera de la tienda"
+          }
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.marketGate",
+      "data": {
+        "native_name": "rough.marketGate"
+      }
+    },
+    {
+      "id": "rough.acquisitionTree",
+      "name": "rough.acquisitionTree",
+      "label": "rough.acquisitionTree",
+      "kind": "component",
+      "summary": "Las compras se incorporan por fecha y conectan al grupo con lo que ganó en cada operación.",
+      "tags": [
+        "empresas",
+        "adquisiciones",
+        "cronología",
+        "industria"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "Una empresa crece comprando",
+          "doc": "Título corto de la escena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "subtitle": {
+          "type": "string",
+          "default": "Ejemplo ficticio",
+          "doc": "Contexto común para las operaciones.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "buyer": {
+          "type": "string",
+          "default": "Grupo Boreal",
+          "doc": "Empresa compradora.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "deals": {
+          "type": "array",
+          "default": [
+            {
+              "year": 2018,
+              "name": "Brújula",
+              "capability": "Mapas y rutas",
+              "icon": "pin"
+            },
+            {
+              "year": 2021,
+              "name": "Pulso",
+              "capability": "Mensajería",
+              "icon": "phone"
+            },
+            {
+              "year": 2024,
+              "name": "Núcleo",
+              "capability": "Diseño de chips",
+              "icon": "chip"
+            }
+          ],
+          "doc": "De 1 a 4 compras {year, name, capability, icon}. Se ordenan por año.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "Una empresa crece comprando",
+        "subtitle": "Ejemplo ficticio",
+        "buyer": "Grupo Boreal",
+        "deals": [
+          {
+            "year": 2018,
+            "name": "Brújula",
+            "capability": "Mapas y rutas",
+            "icon": "pin"
+          },
+          {
+            "year": 2021,
+            "name": "Pulso",
+            "capability": "Mensajería",
+            "icon": "phone"
+          },
+          {
+            "year": 2024,
+            "name": "Núcleo",
+            "capability": "Diseño de chips",
+            "icon": "chip"
+          }
+        ]
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.acquisitionTree",
+      "data": {
+        "native_name": "rough.acquisitionTree"
+      }
+    },
+    {
+      "id": "rough.dataArchitecture",
+      "name": "rough.dataArchitecture",
+      "label": "rough.dataArchitecture",
+      "kind": "component",
+      "summary": "La consulta sale de una app, llega al servicio y vuelve con el dato. Una segunda consulta puede usar la copia rápida.",
+      "tags": [
+        "tecnología",
+        "base de datos",
+        "infraestructura",
+        "caché"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿De dónde viene el precio?",
+          "doc": "Título corto de la escena.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "query": {
+          "type": "string",
+          "default": "Pedir el precio del viaje",
+          "doc": "Descripción corta de la consulta.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "result": {
+          "type": "string",
+          "default": "Precio: $18",
+          "doc": "Dato que recibe la app.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "client": {
+          "type": "string",
+          "default": "App",
+          "doc": "Quién envía la consulta.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "service": {
+          "type": "string",
+          "default": "Servicio",
+          "doc": "Quién atiende la consulta.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "storage": {
+          "type": "string",
+          "default": "Base de datos",
+          "doc": "Dónde se guarda el dato original.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        },
+        "useCache": {
+          "type": "bool",
+          "default": true,
+          "doc": "Muestra la copia en caché y luego una consulta repetida que la aprovecha.",
+          "required": false,
+          "options": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "example": {
+        "title": "¿De dónde viene el precio?",
+        "query": "Pedir el precio del viaje",
+        "result": "Precio: $18",
+        "client": "App",
+        "service": "Servicio",
+        "storage": "Base de datos",
+        "useCache": true
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.dataArchitecture",
+      "data": {
+        "native_name": "rough.dataArchitecture"
+      }
+    },
+    {
+      "id": "rough.aiLifecycle",
+      "name": "rough.aiLifecycle",
+      "label": "rough.aiLifecycle",
+      "kind": "component",
+      "summary": "Los ejemplos etiquetados entran al modelo. Se ve cómo se prueba con otro ejemplo y cómo responde al usarse.",
+      "tags": [
+        "inteligencia artificial",
+        "tecnología",
+        "entrenamiento",
+        "procesos"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Cómo aprende una IA?",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "subtitle": {
+          "type": "string",
+          "default": "Ejemplo ilustrativo · Clasificar fotos",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "training": {
+          "type": "array",
+          "default": [
+            {
+              "label": "Celular",
+              "icon": "phone"
+            },
+            {
+              "label": "Computadora",
+              "icon": "laptop"
+            }
+          ],
+          "doc": "Dos clases de ejemplo {label, icon}, con un boceto rough por clase.",
+          "required": false
+        },
+        "test": {
+          "type": "object",
+          "default": {
+            "label": "Celular",
+            "icon": "phone"
+          },
+          "doc": "Foto aparte para evaluar {label, icon}. label es la clasificación esperada en la demostración.",
+          "required": false
+        },
+        "live": {
+          "type": "object",
+          "default": {
+            "label": "Computadora",
+            "icon": "laptop"
+          },
+          "doc": "Entrada de uso {label, icon}. label es la salida que muestra esta demostración.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Cómo aprende una IA?",
+        "subtitle": "Ejemplo ilustrativo · Clasificar fotos",
+        "training": [
+          {
+            "label": "Celular",
+            "icon": "phone"
+          },
+          {
+            "label": "Computadora",
+            "icon": "laptop"
+          }
+        ],
+        "test": {
+          "label": "Celular",
+          "icon": "phone"
+        },
+        "live": {
+          "label": "Computadora",
+          "icon": "laptop"
+        }
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.aiLifecycle",
+      "data": {
+        "native_name": "rough.aiLifecycle"
+      }
+    },
+    {
+      "id": "rough.tradeoff",
+      "name": "rough.tradeoff",
+      "label": "rough.tradeoff",
+      "kind": "component",
+      "summary": "Una decisión cambia dos indicadores: muestra la ventaja, el costo y cómo se ven antes y después.",
+      "tags": [
+        "decisiones",
+        "tecnología",
+        "comparación",
+        "datos"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Qué se gana y qué se cede?",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "subtitle": {
+          "type": "string",
+          "default": "Ejemplo ilustrativo · Comprimir un video",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "visual": {
+          "type": "enum",
+          "default": "compression",
+          "doc": "compression compara dos fotogramas; metrics usa solo los indicadores para otras decisiones.",
+          "required": false,
+          "options": [
+            "compression",
+            "metrics"
+          ]
+        },
+        "gain": {
+          "type": "object",
+          "default": {
+            "label": "Tamaño del archivo",
+            "from": 120,
+            "to": 36,
+            "unit": "MB"
+          },
+          "doc": "Ventaja {label, from, to, unit}. Usa valores positivos en la misma unidad.",
+          "required": false
+        },
+        "cost": {
+          "type": "object",
+          "default": {
+            "label": "Resolución",
+            "from": 1080,
+            "to": 480,
+            "unit": "p"
+          },
+          "doc": "Costo {label, from, to, unit}. Usa valores positivos en la misma unidad.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Qué se gana y qué se cede?",
+        "subtitle": "Ejemplo ilustrativo · Comprimir un video",
+        "visual": "compression",
+        "gain": {
+          "label": "Tamaño del archivo",
+          "from": 120,
+          "to": 36,
+          "unit": "MB"
+        },
+        "cost": {
+          "label": "Resolución",
+          "from": 1080,
+          "to": 480,
+          "unit": "p"
+        }
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.tradeoff",
+      "data": {
+        "native_name": "rough.tradeoff"
+      }
+    },
+    {
+      "id": "rough.codeExecution",
+      "name": "rough.codeExecution",
+      "label": "rough.codeExecution",
+      "kind": "component",
+      "summary": "El código avanza línea por línea. Los valores salen de las instrucciones, se combinan y aparece el resultado.",
+      "tags": [
+        "software",
+        "programación",
+        "código",
+        "tecnología"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "El código, línea por línea",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "a": {
+          "type": "number",
+          "default": 10,
+          "doc": "Primer valor.",
+          "required": false,
+          "min": -1000000,
+          "max": 1000000
+        },
+        "b": {
+          "type": "number",
+          "default": 2,
+          "doc": "Segundo valor.",
+          "required": false,
+          "min": -1000000,
+          "max": 1000000
+        },
+        "operation": {
+          "type": "enum",
+          "default": "sum",
+          "doc": "Operación que se muestra y se calcula.",
+          "required": false,
+          "options": [
+            "sum",
+            "subtract",
+            "multiply",
+            "divide"
+          ]
+        }
+      },
+      "example": {
+        "title": "El código, línea por línea",
+        "a": 10,
+        "b": 2,
+        "operation": "sum"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.codeExecution",
+      "data": {
+        "native_name": "rough.codeExecution"
+      }
+    },
+    {
+      "id": "rough.debugTrace",
+      "name": "rough.debugTrace",
+      "label": "rough.debugTrace",
+      "kind": "component",
+      "summary": "Una prueba falla. El componente señala la operación equivocada y repite la prueba con los mismos datos.",
+      "tags": [
+        "software",
+        "programación",
+        "pruebas",
+        "depuración"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "El total de la compra está mal",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "price": {
+          "type": "number",
+          "default": 8,
+          "doc": "Precio usado en las dos pruebas.",
+          "required": false,
+          "min": 0,
+          "max": 1000000
+        },
+        "shipping": {
+          "type": "number",
+          "default": 4,
+          "doc": "Costo de envío positivo usado en las dos pruebas.",
+          "required": false,
+          "min": 0.01,
+          "max": 1000000
+        },
+        "currency": {
+          "type": "string",
+          "default": "$",
+          "doc": "Símbolo monetario de los importes.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "El total de la compra está mal",
+        "price": 8,
+        "shipping": 4,
+        "currency": "$"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.debugTrace",
+      "data": {
+        "native_name": "rough.debugTrace"
+      }
+    },
+    {
+      "id": "rough.apiRequest",
+      "name": "rough.apiRequest",
+      "label": "rough.apiRequest",
+      "kind": "component",
+      "summary": "Una app manda una solicitud a otro servicio, recibe la respuesta y la muestra en su pantalla.",
+      "tags": [
+        "tecnología",
+        "api",
+        "software",
+        "solicitud",
+        "respuesta"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Qué hace una API?",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "app": {
+          "type": "string",
+          "default": "App del clima",
+          "doc": "Aplicación que envía la solicitud.",
+          "required": false
+        },
+        "service": {
+          "type": "string",
+          "default": "Servicio del clima",
+          "doc": "Servicio que sabe responder la pregunta.",
+          "required": false
+        },
+        "request": {
+          "type": "string",
+          "default": "Clima en La Paz",
+          "doc": "Pregunta corta que viaja al servicio.",
+          "required": false
+        },
+        "response": {
+          "type": "string",
+          "default": "18 °C",
+          "doc": "Dato que devuelve el servicio y termina en la pantalla.",
+          "required": false
+        },
+        "icon": {
+          "type": "string",
+          "default": "cloud",
+          "doc": "Boceto rough que identifica al servicio.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Qué hace una API?",
+        "app": "App del clima",
+        "service": "Servicio del clima",
+        "request": "Clima en La Paz",
+        "response": "18 °C",
+        "icon": "cloud"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.apiRequest",
+      "data": {
+        "native_name": "rough.apiRequest"
+      }
+    },
+    {
+      "id": "rough.circuitSignal",
+      "name": "rough.circuitSignal",
+      "label": "rough.circuitSignal",
+      "kind": "component",
+      "summary": "Un interruptor abre o cierra el recorrido de un circuito. La lámpara muestra la consecuencia.",
+      "tags": [
+        "electrónica",
+        "circuito",
+        "energía",
+        "tecnología"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Por qué se enciende la lámpara?",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "closed": {
+          "type": "bool",
+          "default": true,
+          "doc": "Cierra el interruptor durante la demostración. false lo deja abierto.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Por qué se enciende la lámpara?",
+        "closed": true
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.circuitSignal",
+      "data": {
+        "native_name": "rough.circuitSignal"
+      }
+    },
+    {
+      "id": "rough.chipCompute",
+      "name": "rough.chipCompute",
+      "label": "rough.chipCompute",
+      "kind": "component",
+      "summary": "Cuatro tareas independientes pasan por el chip. Cada núcleo procesa una tarea y la devuelve terminada.",
+      "tags": [
+        "chip",
+        "hardware",
+        "procesador",
+        "paralelismo"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Qué hacen los núcleos de un chip?",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "parallel": {
+          "type": "bool",
+          "default": true,
+          "doc": "Usa cuatro núcleos a la vez. false procesa las cuatro tareas en un solo núcleo.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Qué hacen los núcleos de un chip?",
+        "parallel": true
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.chipCompute",
+      "data": {
+        "native_name": "rough.chipCompute"
+      }
+    },
+    {
+      "id": "rough.packetRoute",
+      "name": "rough.packetRoute",
+      "label": "rough.packetRoute",
+      "kind": "component",
+      "summary": "Un mensaje se divide en paquetes, toma una ruta disponible y se vuelve a ordenar en el destino.",
+      "tags": [
+        "internet",
+        "redes",
+        "paquetes",
+        "tecnología"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Cómo viaja un mensaje por Internet?",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "reroute": {
+          "type": "bool",
+          "default": true,
+          "doc": "Bloquea un tramo después del primer paquete y desvía los siguientes.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Cómo viaja un mensaje por Internet?",
+        "reroute": true
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.packetRoute",
+      "data": {
+        "native_name": "rough.packetRoute"
+      }
+    },
+    {
+      "id": "rough.distributedNodes",
+      "name": "rough.distributedNodes",
+      "label": "rough.distributedNodes",
+      "kind": "component",
+      "summary": "Una solicitud intenta llegar al servidor principal y, si deja de responder, usa una réplica disponible.",
+      "tags": [
+        "infraestructura",
+        "nodos",
+        "réplica",
+        "servidor"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Qué pasa si falla un servidor?",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "fail": {
+          "type": "bool",
+          "default": true,
+          "doc": "El principal deja de responder. false muestra el recorrido normal.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Qué pasa si falla un servidor?",
+        "fail": true
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.distributedNodes",
+      "data": {
+        "native_name": "rough.distributedNodes"
+      }
+    },
+    {
+      "id": "rough.cloudScale",
+      "name": "rough.cloudScale",
+      "label": "rough.cloudScale",
+      "kind": "component",
+      "summary": "Entran nueve solicitudes. La cola baja cuando se agregan servidores y se reparte el trabajo.",
+      "tags": [
+        "nube",
+        "servidor",
+        "demanda",
+        "escalado"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Qué pasa cuando llegan muchas solicitudes?",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "scale": {
+          "type": "bool",
+          "default": true,
+          "doc": "Agrega dos servidores para atender la cola en el mismo intervalo.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Qué pasa cuando llegan muchas solicitudes?",
+        "scale": true
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.cloudScale",
+      "data": {
+        "native_name": "rough.cloudScale"
+      }
+    },
+    {
+      "id": "rough.softwareDelivery",
+      "name": "rough.softwareDelivery",
+      "label": "rough.softwareDelivery",
+      "kind": "component",
+      "summary": "La nueva versión pasa por pruebas, llega a un grupo piloto y se amplía o vuelve a la versión anterior.",
+      "tags": [
+        "software",
+        "actualización",
+        "pruebas",
+        "despliegue"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Cómo llega una actualización a tu app?",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "rollback": {
+          "type": "bool",
+          "default": true,
+          "doc": "Simula una falla en el piloto y recupera la versión anterior. false amplía la actualización.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Cómo llega una actualización a tu app?",
+        "rollback": true
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.softwareDelivery",
+      "data": {
+        "native_name": "rough.softwareDelivery"
+      }
+    },
+    {
+      "id": "rough.aiInference",
+      "name": "rough.aiInference",
+      "label": "rough.aiInference",
+      "kind": "component",
+      "summary": "La IA agrega fragmentos a una respuesta. Al elegir otra continuación, cambian las siguientes opciones.",
+      "tags": [
+        "inteligencia artificial",
+        "texto",
+        "predicción",
+        "tecnología"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "default": "¿Cómo escribe una respuesta una IA?",
+          "doc": "Título corto de la escena.",
+          "required": false
+        },
+        "alternate": {
+          "type": "bool",
+          "default": false,
+          "doc": "Demuestra otra continuación posible desde el mismo comienzo.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Cómo escribe una respuesta una IA?",
+        "alternate": false
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.aiInference",
+      "data": {
+        "native_name": "rough.aiInference"
       }
     },
     {

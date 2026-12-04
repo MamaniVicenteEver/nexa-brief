@@ -729,7 +729,10 @@ class ExplainerProducer:
                 raise ValueError(f"{category.display_name} usa el pipeline de plantillas, no el motor explainer")
             # Cualquier diseño del kit sirve en cualquier categoría explainer (p. ej. una plantilla
             # de History en un video de Tech): el video pertenece a la categoría desde la que se crea.
-            if design not in available_design_ids():
+            staged_native = external_editorial and (category_path, design) in {
+                ("node_action", "vida-en-escena"), ("node_visual", "promo-silhouette"),
+                ("node_visual", "sovereign-reel")}
+            if design not in available_design_ids() and not staged_native:
                 raise ValueError(f"diseño desconocido: '{design}'")
             from src.core.explainer.native_production import NATIVE_DESIGNS, selected_style
             from src.core.explainer.native_production import refresh_native_designs

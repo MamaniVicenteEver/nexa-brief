@@ -1,0 +1,559 @@
+{
+ "extends": "../data/timeline.json",
+ "name": "Ejemplo: cierre de campaña (rojo y negro)",
+ "theme": "red-black",
+ "about": "Reutiliza todas las escenas de data/timeline.json; solo cambia tema, textos y algunos parámetros. Contenido ficticio de demostración.",
+ "sceneOverrides": {
+  "s12-roundel": {
+   "params": {
+    "glyph": "laurel"
+   }
+  },
+  "s05-panel": {
+   "params": {
+    "emblem": {
+     "glyph": "laurel"
+    }
+   }
+  },
+  "s31-crest": {
+   "params": {
+    "crest": {
+     "glyph": "laurel"
+    }
+   }
+  },
+  "s34-title": {
+   "params": {
+    "title": "FRENTE CÍVICO",
+    "subtitle": "VOTA EL 12 DE ABRIL"
+   }
+  }
+ },
+ "credits": [
+  {
+   "start": 0.12,
+   "end": 1.45,
+   "x": 0.5,
+   "y": 0.47,
+   "lines": [
+    {
+     "t": "una producción de",
+     "s": "role"
+    },
+    {
+     "t": "FRENTE CÍVICO {por} LA REPÚBLICA"
+    }
+   ]
+  },
+  {
+   "start": 2.15,
+   "end": 4.75,
+   "x": 0.5,
+   "y": 0.3,
+   "lines": [
+    {
+     "t": "plan de gobierno",
+     "s": "role"
+    },
+    {
+     "t": "TRABAJO"
+    },
+    {
+     "t": "&",
+     "s": "amp"
+    },
+    {
+     "t": "SEGURIDAD"
+    }
+   ]
+  },
+  {
+   "start": 5.3,
+   "end": 7.75,
+   "x": 0.48,
+   "y": 0.52,
+   "lines": [
+    {
+     "t": "candidata a la presidencia",
+     "s": "role"
+    },
+    {
+     "t": "ELENA VARGAS{, 2027}"
+    }
+   ]
+  },
+  {
+   "start": 9.6,
+   "end": 12.25,
+   "x": 0.17,
+   "y": 0.42,
+   "align": "center",
+   "lines": [
+    {
+     "t": "vicepresidencia",
+     "s": "role"
+    },
+    {
+     "t": "TOMÁS REYES"
+    }
+   ]
+  },
+  {
+   "start": 13.0,
+   "end": 14.95,
+   "x": 0.27,
+   "y": 0.44,
+   "on": "paper",
+   "lines": [
+    {
+     "t": "eje uno",
+     "s": "role"
+    },
+    {
+     "t": "EMPLEO DIGNO"
+    }
+   ]
+  },
+  {
+   "start": 16.0,
+   "end": 18.4,
+   "x": 0.16,
+   "y": 0.535,
+   "align": "left",
+   "lines": [
+    {
+     "t": "eje dos",
+     "s": "role",
+     "on": "paper"
+    },
+    {
+     "t": "SALUD PÚBLICA",
+     "on": "ink"
+    }
+   ]
+  },
+  {
+   "start": 18.7,
+   "end": 20.9,
+   "x": 0.16,
+   "y": 0.535,
+   "align": "left",
+   "lines": [
+    {
+     "t": "eje tres",
+     "s": "role",
+     "on": "paper"
+    },
+    {
+     "t": "EDUCACIÓN",
+     "on": "ink"
+    }
+   ]
+  },
+  {
+   "start": 21.1,
+   "end": 23.3,
+   "x": 0.16,
+   "y": 0.535,
+   "align": "left",
+   "lines": [
+    {
+     "t": "eje cuatro",
+     "s": "role",
+     "on": "paper"
+    },
+    {
+     "t": "SEGURIDAD",
+     "on": "ink"
+    }
+   ]
+  },
+  {
+   "start": 23.7,
+   "end": 25.4,
+   "x": 0.39,
+   "y": 0.52,
+   "on": "ink",
+   "lines": [
+    {
+     "t": "bancada",
+     "s": "role"
+    },
+    {
+     "t": "36 CANDIDATURAS"
+    }
+   ]
+  },
+  {
+   "start": 26.8,
+   "end": 28.85,
+   "x": 0.52,
+   "y": 0.55,
+   "on": "ink",
+   "lines": [
+    {
+     "t": "territorio",
+     "s": "role"
+    },
+    {
+     "t": "9 DEPARTAMENTOS"
+    }
+   ]
+  },
+  {
+   "start": 29.6,
+   "end": 32.0,
+   "x": 0.72,
+   "y": 0.64,
+   "lines": [
+    {
+     "t": "propuesta",
+     "s": "role"
+    },
+    {
+     "t": "TRENES DE CARGA"
+    }
+   ]
+  },
+  {
+   "start": 32.8,
+   "end": 35.4,
+   "x": 0.68,
+   "y": 0.5,
+   "align": "right",
+   "lines": [
+    {
+     "t": "compromiso",
+     "s": "role"
+    },
+    {
+     "t": "CERO IMPUNIDAD"
+    },
+    {
+     "t": "CUENTAS ABIERTAS"
+    }
+   ]
+  },
+  {
+   "start": 36.1,
+   "end": 39.3,
+   "x": 0.62,
+   "y": 0.3,
+   "on": "ink",
+   "lines": [
+    {
+     "t": "equipo técnico",
+     "s": "role"
+    },
+    {
+     "t": "120 ESPECIALISTAS"
+    }
+   ]
+  },
+  {
+   "start": 41.2,
+   "end": 43.85,
+   "x": 0.43,
+   "y": 0.6,
+   "align": "right",
+   "lines": [
+    {
+     "t": "auditoría",
+     "s": "role"
+    },
+    {
+     "t": "PRESUPUESTO PÚBLICO"
+    }
+   ]
+  },
+  {
+   "start": 45.4,
+   "end": 47.9,
+   "x": 0.07,
+   "y": 0.34,
+   "align": "left",
+   "lines": [
+    {
+     "t": "movilización",
+     "s": "role"
+    },
+    {
+     "t": "500 BRIGADAS"
+    }
+   ]
+  },
+  {
+   "start": 48.9,
+   "end": 50.9,
+   "x": 0.1,
+   "y": 0.4,
+   "align": "left",
+   "lines": [
+    {
+     "t": "voluntariado",
+     "s": "role"
+    },
+    {
+     "t": "12 000 PERSONAS"
+    }
+   ]
+  },
+  {
+   "start": 51.2,
+   "end": 53.8,
+   "x": 0.83,
+   "y": 0.62,
+   "lines": [
+    {
+     "t": "debate",
+     "s": "role"
+    },
+    {
+     "t": "28 DE MARZO"
+    }
+   ]
+  },
+  {
+   "start": 54.3,
+   "end": 57.15,
+   "x": 0.635,
+   "y": 0.6,
+   "align": "left",
+   "lines": [
+    {
+     "t": "asambleas",
+     "s": "role"
+    },
+    {
+     "t": "EL ALTO"
+    },
+    {
+     "t": "SANTA CRUZ"
+    }
+   ]
+  },
+  {
+   "start": 57.4,
+   "end": 59.85,
+   "x": 0.6,
+   "y": 0.52,
+   "align": "left",
+   "on": "ink",
+   "lines": [
+    {
+     "t": "cierre de campaña",
+     "s": "role"
+    },
+    {
+     "t": "PLAZA MAYOR{, 19:00}"
+    }
+   ]
+  },
+  {
+   "start": 63.6,
+   "end": 65.9,
+   "x": 0.29,
+   "y": 0.5,
+   "lines": [
+    {
+     "t": "ELENA VARGAS"
+    }
+   ]
+  },
+  {
+   "start": 66.15,
+   "end": 67.9,
+   "x": 0.4,
+   "y": 0.56,
+   "on": "ink",
+   "lines": [
+    {
+     "t": "JUVENTUDES"
+    }
+   ]
+  },
+  {
+   "start": 68.15,
+   "end": 70.3,
+   "x": 0.73,
+   "y": 0.86,
+   "lines": [
+    {
+     "t": "MUJERES LÍDERES"
+    }
+   ]
+  },
+  {
+   "start": 72.6,
+   "end": 75.4,
+   "x": 0.7,
+   "y": 0.5,
+   "lines": [
+    {
+     "t": "TRABAJADORES"
+    }
+   ]
+  },
+  {
+   "start": 76.0,
+   "end": 78.8,
+   "x": 0.22,
+   "y": 0.4,
+   "lines": [
+    {
+     "t": "PRODUCTORES"
+    }
+   ]
+  },
+  {
+   "start": 79.4,
+   "end": 81.2,
+   "x": 0.29,
+   "y": 0.3,
+   "lines": [
+    {
+     "t": "MAESTRAS"
+    }
+   ]
+  },
+  {
+   "start": 82.3,
+   "end": 84.25,
+   "x": 0.29,
+   "y": 0.67,
+   "lines": [
+    {
+     "t": "SALUD"
+    }
+   ]
+  },
+  {
+   "start": 84.8,
+   "end": 86.95,
+   "x": 0.75,
+   "y": 0.5,
+   "lines": [
+    {
+     "t": "SEGURIDAD"
+    }
+   ]
+  },
+  {
+   "start": 89.3,
+   "end": 91.4,
+   "x": 0.5,
+   "y": 0.45,
+   "lines": [
+    {
+     "t": "TRANSPORTE"
+    }
+   ]
+  },
+  {
+   "start": 93.4,
+   "end": 95.9,
+   "x": 0.16,
+   "y": 0.48,
+   "on": "ink",
+   "lines": [
+    {
+     "t": "VECINOS"
+    }
+   ]
+  },
+  {
+   "start": 96.6,
+   "end": 99.15,
+   "x": 0.53,
+   "y": 0.7,
+   "align": "left",
+   "on": "ink",
+   "lines": [
+    {
+     "t": "CONCEJO NACIONAL"
+    },
+    {
+     "t": "COMITÉ DE ÉTICA"
+    }
+   ]
+  },
+  {
+   "start": 99.5,
+   "end": 102.85,
+   "x": 0.52,
+   "y": 0.33,
+   "on": "paper",
+   "lines": [
+    {
+     "t": "TRANSPARENCIA"
+    },
+    {
+     "t": "PARTICIPACIÓN"
+    },
+    {
+     "t": "JUSTICIA"
+    },
+    {
+     "t": "FUTURO"
+    }
+   ]
+  },
+  {
+   "start": 105.4,
+   "end": 107.95,
+   "x": 0.235,
+   "y": 0.78,
+   "align": "left",
+   "lines": [
+    {
+     "t": "con",
+     "s": "role"
+    },
+    {
+     "t": "TOMÁS REYES"
+    },
+    {
+     "t": "vicepresidencia",
+     "s": "note"
+    }
+   ]
+  },
+  {
+   "start": 108.2,
+   "end": 110.15,
+   "x": 0.69,
+   "y": 0.78,
+   "lines": [
+    {
+     "t": "y",
+     "s": "role"
+    },
+    {
+     "t": "ELENA VARGAS"
+    },
+    {
+     "t": "presidencia",
+     "s": "note"
+    }
+   ]
+  },
+  {
+   "start": 110.55,
+   "end": 111.95,
+   "x": 0.5,
+   "y": 0.5,
+   "on": "ink",
+   "lines": [
+    {
+     "t": "FRENTE CÍVICO",
+     "s": "studio"
+    },
+    {
+     "t": "presenta",
+     "s": "note"
+    }
+   ]
+  }
+ ]
+}

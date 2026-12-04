@@ -13,12 +13,14 @@ import type {
   ExplainerVideo,
   NarrativeAct,
   NarrativeTitleLevel,
+  OptionalVideoCards,
   Production,
   PublishIssue,
   PublishPackage,
   PublishPackageReview,
   PublishTextsResult,
   RecordExplainerInput,
+  RecordFormat,
   TextProvider,
   ThumbnailOptionId,
   TitleLevel,
@@ -126,6 +128,8 @@ export interface ExplainerVideoDto {
   status: string;
   ready: boolean;
   publish_ready: boolean;
+  optional_cards?: OptionalVideoCards | null;
+  recording_formats?: RecordFormat[];
   rendered: string[];
   duration_seconds: number | null;
   preview_mode?: "desktop" | "mobile";
@@ -173,9 +177,13 @@ export function mapThumbnails(dto: ThumbnailsDto | undefined): VideoThumbnails {
       option: o.option,
       component: o.component,
       params: o.params ?? {},
-      url: o.url ? resolveApiUrl(o.url) : null,
+      url: o.url ? explainerAssetUrl(o.url) : null,
     })),
   };
+}
+
+function explainerAssetUrl(path: string) {
+  return path.startsWith("/api/explainer/") ? path : resolveApiUrl(path);
 }
 
 export function mapPublishPackage(dto: PublishPackageReviewDto): PublishPackageReview {
@@ -282,6 +290,8 @@ export function mapVideo(dto: ExplainerVideoDto): ExplainerVideo {
     status: dto.status,
     ready: dto.ready,
     publishReady: dto.publish_ready,
+    optionalCards: dto.optional_cards ?? null,
+    recordingFormats: dto.recording_formats,
     rendered: dto.rendered,
     durationSeconds: dto.duration_seconds,
     previewMode: dto.preview_mode === "mobile" ? "mobile" : "desktop",
@@ -306,11 +316,19 @@ export function mapVideo(dto: ExplainerVideoDto): ExplainerVideo {
     narrativeLabel: dto.narrative_label ?? null,
     qualityIssues: dto.quality_issues ?? [],
     previewUrl: resolveApiUrl(dto.preview_url),
-    posterUrl: dto.poster_url ? resolveApiUrl(dto.poster_url) : null,
+    posterUrl: dto.poster_url ? explainerAssetUrl(dto.poster_url) : null,
     lastJob: dto.last_job ? mapJob(dto.last_job) : null,
     publishPackage: dto.publish_package ? mapPublishPackage(dto.publish_package) : null,
     thumbnails: mapThumbnails(dto.thumbnails),
   };
+}
+
+export function saveOptionalVideoCards(videoId: string, selection: OptionalVideoCards) {
+  return httpClient<OptionalVideoCards>(`/api/explainer/videos/${encodeURIComponent(videoId)}/optional-cards`, {
+    method: "PUT",
+    body: selection,
+    sameOrigin: true,
+  });
 }
 
 function categoryQuery(category?: string): string {

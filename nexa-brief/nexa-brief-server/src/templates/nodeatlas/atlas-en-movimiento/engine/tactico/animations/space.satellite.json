@@ -138,5 +138,32 @@
     "poster": "work/tactico/thumbs/space.satellite.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [
+      "sonar-ping"
+    ],
+    "referencias": [
+      {
+        "id": "sonar-ping",
+        "title": "Pulso de sonar",
+        "description": "Pulso electrónico corto y nítido.",
+        "recommended_uses": [
+          "Búsqueda submarina, alcance o detección en mapa"
+        ],
+        "sha256": "a84102ca7abdbecc9ddd0f83ffb2b15b14534d3492a15a841a3924ef3ea0e62e",
+        "license": "CC0"
+      },
+      {
+        "id": "ui-tick",
+        "title": "Clic discreto",
+        "description": "Pulso corto para acompañar un rótulo o dato.",
+        "recommended_uses": [
+          "Dato, indicador, etiqueta o subtítulo"
+        ],
+        "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+        "license": "CC0"
+      }
+    ]
+  }
 }

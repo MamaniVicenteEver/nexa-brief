@@ -1,0 +1,127 @@
+{
+  "engine": "sovereign",
+  "version": 1,
+  "id": "title-outro",
+  "title": "Cierre editorial",
+  "duration": 4.5,
+  "fps": 30,
+  "palette": "mono",
+  "finish": {
+    "look": "trailer",
+    "grain": 0.035,
+    "dust": 0.15,
+    "scratches": 0.03,
+    "flicker": 0,
+    "weave": 0
+  },
+  "assets": {},
+  "textures": {},
+  "shots": [
+    {
+      "id": "title-outro",
+      "label": "Cierre editorial",
+      "t0": 0,
+      "t1": 4.5,
+      "bg": "#111419",
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1.0,
+            "rot": 0
+          },
+          {
+            "t": 4.5,
+            "x": 0,
+            "y": 0,
+            "zoom": 1.035,
+            "rot": 0,
+            "ease": "linear"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "solid",
+          "top": "#263039",
+          "bottom": "#101419"
+        },
+        {
+          "type": "sunburst",
+          "x": 0,
+          "y": 0.15,
+          "size": 25,
+          "count": 24,
+          "colorA": "#344047",
+          "colorB": "#222c32",
+          "core": "#657378",
+          "coreAlpha": 0.2,
+          "glow": 0.08,
+          "spin": 0.008
+        },
+        {
+          "type": "particles",
+          "preset": "dust",
+          "seed": 7,
+          "count": 30,
+          "size": 0.035,
+          "alpha": 0.22,
+          "color": "#e6dbc7",
+          "region": [
+            -8,
+            -4.5,
+            16,
+            9
+          ]
+        },
+        {
+          "type": "text",
+          "text": "FIN",
+          "x": 0,
+          "y": -0.32,
+          "h": 1.25,
+          "color": "#f2e9d7",
+          "letterSpacing": 0.08,
+          "t0": 0.35,
+          "fadeIn": 0.65,
+          "anim": [
+            {
+              "t": 0.35,
+              "y": 0.18
+            },
+            {
+              "t": 1.0499999999999998,
+              "y": 0,
+              "ease": "outCubic"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "UNA PRODUCCIÓN ORIGINAL",
+          "x": 0,
+          "y": 1.12,
+          "h": 0.34,
+          "color": "#d1b88f",
+          "letterSpacing": 0.08,
+          "t0": 0.85,
+          "fadeIn": 0.65,
+          "anim": [
+            {
+              "t": 0.85,
+              "y": 0.18
+            },
+            {
+              "t": 1.5499999999999998,
+              "y": 0,
+              "ease": "outCubic"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "transitions": []
+}

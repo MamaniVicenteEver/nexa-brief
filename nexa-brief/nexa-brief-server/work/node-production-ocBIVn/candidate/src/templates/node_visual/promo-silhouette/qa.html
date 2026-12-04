@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>QA · Silhouette Sequence</title>
+<style>
+  body { margin: 0; padding: 24px; background: #111; color: #ddd; font: 14px/1.5 ui-monospace, monospace; }
+  h1 { font: 600 18px system-ui, sans-serif; margin: 0 0 12px; }
+  .ok { color: #8fd18f; } .bad { color: #ff7b7b; }
+  table { border-collapse: collapse; margin-top: 12px; }
+  td { padding: 2px 12px 2px 0; vertical-align: top; }
+  iframe { position: absolute; left: -10000px; width: 960px; height: 540px; }
+</style>
+</head>
+<body>
+<!--
+  Control de calidad del motor Stencil. Recorre la línea de tiempo completa a 30 cuadros por segundo y comprueba:
+    1. errores de los componentes y valores NaN;
+    2. determinismo: el mismo instante debe dar el mismo SVG;
+    3. colores: todo color usado debe ser del tema activo (roles), nunca un color literal;
+    4. tipografía: una sola familia (la primera de config.json → typography.family);
+    5. efectos prohibidos: filtros (brillo, desenfoque, sombras) y degradados que no sean la viñeta del fondo.
+  Acepta los mismos parámetros que index.html (timeline, theme, format). El resultado queda en #out como JSON.
+-->
+<h1>QA · Silhouette Sequence</h1>
+<div id="summary">Revisando...</div>
+<table id="detail"></table>
+<pre id="out" hidden>running</pre>
+<iframe id="f"></iframe>
+<script>
+const f = document.getElementById("f");
+f.src = "index.html?t=0&autoplay=0" + (location.search ? "&" + location.search.slice(1) : "");
+f.onload = () => {
+  const w = f.contentWindow;
+  const errs = [];
+  w.console.error = (...a) => errs.push(a.map(String).join(" "));
+  const wait = () => {
+    if (!w.__promo || !w.__promoInfo) return setTimeout(wait, 50);
+    const info = w.__promoInfo, pal = info.palette;
+    const allowed = new Set(["none", "#fff", "#ffffff", info.letterbox.toLowerCase()]);
+    ["paper", "paperEdge", "ink", "accent", "accentEdge", "detail"].forEach((k) => pal[k] && allowed.add(pal[k].toLowerCase()));
+    Object.values(pal.textOn || {}).forEach((c) => allowed.add(c.toLowerCase()));
+    const mainFont = info.font.split(",")[0].replace(/['"]/g, "").trim();
+    const sceneAt = (t) => { let s = info.scenes[0]; info.scenes.forEach((x) => { if (t >= x.start) s = x; }); return s.id; };
+    const d = w.__promo.duration();
+    let n = 0, nondet = 0, maxLen = 0;
+    const colors = {}, fonts = {}, effects = {}, nan = [], sils = new Set();
+    const note = (bag, key, sc) => { bag[key] = bag[key] || new Set(); bag[key].add(sc); };
+    for (let i = 0; i < d * 30; i++) {
+      const t = i / 30, sc = sceneAt(t);
+      const svg = w.__promo.render(t);
+      maxLen = Math.max(maxLen, svg.length);
+      if (i % 10 === 0 && w.__promo.render(t) !== svg) nondet++;
+      if (svg.indexOf("NaN") >= 0 && nan.length < 10) nan.push(t.toFixed(2) + " (" + sc + ")");
+      if (i % 3 === 0) {
+        for (const m of svg.matchAll(/(?:fill|stroke|stop-color)="([^"]+)"/g)) {
+          const c = m[1].toLowerCase();
+          if (c.startsWith("url(") || allowed.has(c)) continue;
+          note(colors, c, sc);
+        }
+        for (const m of svg.matchAll(/font-family="([^"]+)"/g)) if (m[1].indexOf(mainFont) < 0) note(fonts, m[1], sc);
+        if (/<filter|feGaussianBlur|feDropShadow|filter=/.test(svg)) note(effects, "filtro (brillo, desenfoque o sombra)", sc);
+        // siluetas PNG: solo de la biblioteca del perfil, pintadas por máscara (nunca la imagen a la vista)
+        for (const m of svg.matchAll(/<image href="([^"]+)"/g)) {
+          if (info.library && m[1].startsWith(info.library)) sils.add(m[1].slice(info.library.length));
+          else note(effects, "imagen fuera de la biblioteca " + m[1], sc);
+        }
+        for (const m of svg.matchAll(/<(linearGradient|radialGradient) id="([^"]+)"/g)) if (!/^bg-(paper|accent)$/.test(m[2])) note(effects, "degradado " + m[2], sc);
+      }
+      n++;
+    }
+    const list = (bag) => Object.keys(bag).map((k) => k + " en " + [...bag[k]].join(", "));
+    const result = {
+      timeline: info.name, theme: info.theme, format: info.format, frames: n,
+      errors: errs.slice(0, 10), errorCount: errs.length, nan, nondeterministic: nondet,
+      foreignColors: list(colors), foreignFonts: list(fonts), forbiddenEffects: list(effects),
+      maxKB: Math.round(maxLen / 1024),
+      silhouettes: [...sils].sort(), libraryFailed: info.libraryFailed || [],
+    };
+    result.pass = !result.errorCount && !nan.length && !nondet && !result.foreignColors.length && !result.foreignFonts.length && !result.forbiddenEffects.length && !result.libraryFailed.length;
+    document.getElementById("out").textContent = JSON.stringify(result);
+    document.getElementById("summary").innerHTML = result.pass
+      ? `<span class="ok">APROBADO</span> · ${n} cuadros · ${info.name} · tema ${info.theme}`
+      : `<span class="bad">NO APROBADO</span> · ${n} cuadros · ${info.name} · tema ${info.theme}`;
+    const rows = [
+      ["Errores", result.errorCount ? result.errors.join("<br>") : "0"],
+      ["Valores NaN", nan.length ? nan.join(", ") : "0"],
+      ["Cuadros no deterministas", String(nondet)],
+      ["Colores fuera del tema", result.foreignColors.join("<br>") || "0"],
+      ["Otras tipografías", result.foreignFonts.join("<br>") || "0"],
+      ["Efectos prohibidos", result.forbiddenEffects.join("<br>") || "0"],
+      ["Siluetas PNG que no cargaron", result.libraryFailed.join("<br>") || "0"],
+      ["Siluetas PNG usadas", String(result.silhouettes.length)],
+      ["Tamaño máximo de cuadro", result.maxKB + " KB"],
+    ];
+    document.getElementById("detail").innerHTML = rows.map((r) => `<tr><td>${r[0]}</td><td class="${r[1] === "0" || r[0].startsWith("Tamaño") || r[0].endsWith("usadas") ? "ok" : "bad"}">${r[1]}</td></tr>`).join("");
+  };
+  wait();
+};
+</script>
+</body>
+</html>

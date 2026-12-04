@@ -245,5 +245,50 @@
   },
   "dependsOn": [
     "engine/tactico/sprites/sprites.json"
-  ]
+  ],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "troops-march",
+        "title": "Marcha coordinada",
+        "description": "Cadencia rítmica de redoblante para acompañar una formación.",
+        "recommended_uses": [
+          "Marcha o desplazamiento organizado de tropas"
+        ],
+        "sha256": "64fabb65e77bc1b309f5ae6e8ba63de053161673a5122653e439f3ed4e08d14c",
+        "license": "CC0"
+      },
+      {
+        "id": "troops-war-drums",
+        "title": "Tambores graves",
+        "description": "Percusión grave y espaciada para acumular tensión.",
+        "recommended_uses": [
+          "Avance tenso o antes de una entrada"
+        ],
+        "sha256": "ae71ef0100c79bef3d4f17f4544e8050d4e7a3578a0157abad6dc9213a371393",
+        "license": "CC0"
+      },
+      {
+        "id": "troops-battle-cries",
+        "title": "Gritos de grupo",
+        "description": "Voces de grupo usadas como recreación de un avance.",
+        "recommended_uses": [
+          "Carga, irrupción o choque visible"
+        ],
+        "sha256": "5c36452a86121c9b493f0810937b68b81e727770c9a0a9722658bc0959b58650",
+        "license": "CC0"
+      },
+      {
+        "id": "troops-gunfire",
+        "title": "Disparos de grupo",
+        "description": "Ráfagas de recreación sonora a varias distancias.",
+        "recommended_uses": [
+          "Contacto breve o avance bajo fuego"
+        ],
+        "sha256": "2e6982f2130a6be91affca927a0a7b1ed3e6acd97eafb62da503aea964c2364a",
+        "license": "CC0"
+      }
+    ]
+  }
 }

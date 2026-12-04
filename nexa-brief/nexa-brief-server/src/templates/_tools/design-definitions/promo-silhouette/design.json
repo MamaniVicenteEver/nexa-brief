@@ -1,0 +1,27 @@
+{
+  "name": "Silhouette Sequence",
+  "category": "node_visual",
+  "category_path": "node_visual",
+  "state": "produccion",
+  "engine_id": "stencil",
+  "engine_root": "node_visual/promo-silhouette",
+  "episodes": [],
+  "description": "Secuencias de siluetas, créditos y rótulos animados en SVG.",
+  "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html",
+  "id": "promo-silhouette",
+  "family": "promo-silhouette",
+  "revision": "5497c4ce9ee70673a3fb2abaa1ba74adf4e9bf6b7480d41f5c99241f0f5b0a4c",
+  "schema_version": 1,
+  "package_version": 1,
+  "agent_scene_schema": "stencil-timeline-v1",
+  "production_template": {
+    "folder": "node_visual/promo-silhouette",
+    "demo": true,
+    "project_id": "promo-silhouette",
+    "title": "Silhouette Sequence",
+    "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html"
+  },
+  "legacy_engine_roots": [
+    "nodemotion/commercial/promo-silhouette"
+  ]
+}

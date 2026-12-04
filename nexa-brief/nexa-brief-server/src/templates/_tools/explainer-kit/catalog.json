@@ -586,6 +586,18 @@
      "min": null,
      "max": null
     },
+    "treatment": {
+     "type": "enum",
+     "default": "classic",
+     "doc": "Claro amplía los glifos, eleva el blanco y cambia la entrada.",
+     "required": false,
+     "options": [
+      "classic",
+      "clear"
+     ],
+     "min": null,
+     "max": null
+    },
     "fit": {
      "type": "enum",
      "default": "lines",
@@ -627,14 +639,16 @@
     }
    },
    "example": {
-    "text": "EL HOMBRE\nQUE ROMPIÓ\nENIGMA",
-    "textPortrait": "EL HOMBRE\nQUE\nROMPIÓ\nENIGMA",
-    "kicker": "ALAN TURING · 1940"
+    "text": "LA NOCHE\nQUE CAMBIÓ\nBERLÍN",
+    "textPortrait": "LA NOCHE\nQUE CAMBIÓ\nBERLÍN",
+    "kicker": "BERLÍN · 1989",
+    "fill": 0.93,
+    "treatment": "clear"
    }
   },
   {
    "name": "binary.word",
-   "summary": "Palabra o número grande hecho de glifos (momentos de alto impacto: '159 TRILLONES', '1952'), con rótulo arriba y nota abajo.",
+   "summary": "Palabra o número grande hecho de glifos. El tratamiento claro da más cuerpo al texto y permite usar cortes específicos para móvil.",
    "tags": [
     "texto",
     "número",
@@ -669,6 +683,27 @@
      "min": null,
      "max": null
     },
+    "textPortrait": {
+     "type": "string",
+     "default": "",
+     "doc": "Cortes alternativos para 9:16.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "treatment": {
+     "type": "enum",
+     "default": "classic",
+     "doc": "Claro usa glifos blancos, más grandes y con más contraste.",
+     "required": false,
+     "options": [
+      "classic",
+      "clear"
+     ],
+     "min": null,
+     "max": null
+    },
     "size": {
      "type": "number",
      "default": 0.86,
@@ -698,14 +733,15 @@
     }
    },
    "example": {
-    "text": "159\nTRILLONES",
-    "kicker": "COMBINACIONES POSIBLES",
-    "note": "UN NÚMERO DE 21 CIFRAS"
+    "text": "LA SEÑAL\nSE APAGÓ",
+    "kicker": "ATLÁNTICO · 1858",
+    "note": "EL CABLE DEJÓ DE RESPONDER",
+    "treatment": "clear"
    }
   },
   {
    "name": "binary.portrait",
-   "summary": "Retrato (o cualquier foto) reconstruido como grilla de 0 y 1: el brillo de la imagen define la opacidad de cada dígito. Pie de foto y contador de años opcionales.",
+   "summary": "Retrato en glifos 0 y 1. Los mosaicos redondo y cuadrado permiten encuadrar el rostro y conservar el detalle al ampliar.",
    "tags": [
     "persona",
     "imagen",
@@ -730,6 +766,46 @@
      "options": null,
      "min": null,
      "max": null
+    },
+    "portraitShape": {
+     "type": "enum",
+     "default": "classic",
+     "doc": "Contorno del mosaico. Círculo y cuadrado usan glifos de alto contraste.",
+     "required": false,
+     "options": [
+      "classic",
+      "circle",
+      "square"
+     ],
+     "min": null,
+     "max": null
+    },
+    "zoom": {
+     "type": "number",
+     "default": 1,
+     "doc": "Acercamiento al rostro en los mosaicos.",
+     "required": false,
+     "options": null,
+     "min": 1,
+     "max": 3
+    },
+    "focusX": {
+     "type": "number",
+     "default": 0.5,
+     "doc": "Centro horizontal del recorte.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 1
+    },
+    "focusY": {
+     "type": "number",
+     "default": 0.5,
+     "doc": "Centro vertical del recorte.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 1
     },
     "sub": {
      "type": "string",
@@ -807,16 +883,18 @@
    "example": {
     "src": "assets/media/turing.jpg",
     "caption": "Alan Turing",
-    "counter": {
-     "from": 2026,
-     "to": 1940,
-     "label": ""
-    }
+    "sub": "RETRATO DE JUVENTUD",
+    "portraitShape": "circle",
+    "zoom": 1.45,
+    "focusX": 0.51,
+    "focusY": 0.3,
+    "cell": 1.35,
+    "contrast": 1.18
    }
   },
   {
    "name": "binary.icon",
-   "summary": "Silueta de un objeto hecha de glifos (bombilla, llave, barco, submarino, manzana, reloj…), con etiqueta tipo 'tag' y pie.",
+   "summary": "Construye un objeto con 0 y 1. En el tratamiento claro, el contorno se arma antes que el relleno y permite señalar hasta dos detalles.",
    "tags": [
     "objeto",
     "símbolo"
@@ -844,7 +922,7 @@
     "tag": {
      "type": "string",
      "default": "",
-     "doc": "Etiqueta blanca sobre la forma.",
+     "doc": "Rótulo sobre la forma.",
      "required": false,
      "options": null,
      "min": null,
@@ -853,9 +931,21 @@
     "caption": {
      "type": "string",
      "default": "",
-     "doc": "Texto mono debajo.",
+     "doc": "Pie debajo del objeto.",
      "required": false,
      "options": null,
+     "min": null,
+     "max": null
+    },
+    "treatment": {
+     "type": "enum",
+     "default": "classic",
+     "doc": "Claro arma el contorno y el relleno por etapas con dígitos blancos.",
+     "required": false,
+     "options": [
+      "classic",
+      "clear"
+     ],
      "min": null,
      "max": null
     },
@@ -885,12 +975,35 @@
      "options": null,
      "min": null,
      "max": null
+    },
+    "callouts": {
+     "type": "array",
+     "default": [],
+     "doc": "Hasta dos detalles {label, x, y} entre 0 y 1 en la caja del icono. Se muestran en tratamiento claro y con el objeto quieto.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
     }
    },
    "example": {
-    "icon": "key",
-    "tag": "LA LLAVE",
-    "caption": "palabras previsibles"
+    "icon": "cableShip",
+    "tag": "BUQUE CABLERO",
+    "caption": "ESQUEMA DE UN BARCO PARA TENDER CABLE",
+    "size": 0.97,
+    "treatment": "clear",
+    "callouts": [
+     {
+      "label": "RODILLO",
+      "x": 0.14,
+      "y": 0.69
+     },
+     {
+      "label": "BRAZO DE CARGA",
+      "x": 0.76,
+      "y": 0.52
+     }
+    ]
    }
   },
   {
@@ -935,6 +1048,18 @@
      "min": null,
      "max": null
     },
+    "treatment": {
+     "type": "enum",
+     "default": "classic",
+     "doc": "Claro amplía los glifos, eleva el blanco y cambia la entrada.",
+     "required": false,
+     "options": [
+      "classic",
+      "clear"
+     ],
+     "min": null,
+     "max": null
+    },
     "period": {
      "type": "number",
      "default": 3.2,
@@ -958,19 +1083,20 @@
     "icon": "gear",
     "labels": [
      "PROBAR",
-     "OBSERVAR",
+     "MEDIR",
      "AJUSTAR",
      "REPETIR"
     ],
     "tags": [
-     "INTENTO 1",
-     "INTENTO 2"
-    ]
+     "CICLO DE PRUEBAS"
+    ],
+    "period": 4,
+    "treatment": "clear"
    }
   },
   {
    "name": "binary.grid",
-   "summary": "Grilla de N copias de una forma que van apareciendo una a una con un contador ('VERSIONES 08'): muestra repetición, escala o cantidad.",
+   "summary": "Un tablero modular ensambla y enciende copias de un objeto. Un contador sigue cómo crece el conjunto.",
    "tags": [
     "cantidad",
     "iteración",
@@ -1025,9 +1151,10 @@
     }
    },
    "example": {
-    "icon": "bulb",
-    "count": 16,
-    "label": "VERSIONES"
+    "icon": "waves",
+    "count": 12,
+    "label": "ESTACIONES DE RELEVO",
+    "revealSec": 3.2
    }
   },
   {
@@ -1089,6 +1216,18 @@
      "min": null,
      "max": null
     },
+    "treatment": {
+     "type": "enum",
+     "default": "classic",
+     "doc": "Claro amplía los glifos, eleva el blanco y cambia la entrada.",
+     "required": false,
+     "options": [
+      "classic",
+      "clear"
+     ],
+     "min": null,
+     "max": null
+    },
     "drawSec": {
      "type": "number",
      "default": 2.2,
@@ -1110,14 +1249,15 @@
    },
    "example": {
     "curve": "decay",
-    "startLabel": "DÍAS",
-    "endLabel": "HORAS",
-    "axisX": "TIEMPO"
+    "startLabel": "SEÑAL FUERTE",
+    "endLabel": "SEÑAL DÉBIL",
+    "axisX": "DISTANCIA · ESQUEMA",
+    "treatment": "clear"
    }
   },
   {
    "name": "binary.tunnel",
-   "summary": "Túnel de anillos concéntricos de glifos que gira y avanza hacia la cámara: pausa dramática, viaje en el tiempo, 'entrar' en una idea.",
+   "summary": "Anillos de 0 y 1 avanzan hacia la cámara. Una onda de luz recorre la profundidad y mantiene despejado el centro.",
    "tags": [
     "transición",
     "profundidad",
@@ -1146,7 +1286,7 @@
     "text": {
      "type": "string",
      "default": "",
-     "doc": "Palabra mono en el centro (opcional).",
+     "doc": "Texto en el centro (opcional).",
      "required": false,
      "options": null,
      "min": null,
@@ -1164,24 +1304,24 @@
    },
    "example": {
     "rings": 14,
-    "text": ""
+    "text": "A TRAVÉS DEL TIEMPO"
    }
   },
   {
    "name": "binary.rays",
-   "summary": "Haz de líneas de glifos que salen de un punto: abanico de caminos posibles, 'X' de contradicción o estallido radial; se dibujan del centro hacia afuera.",
+   "summary": "Un pulso viaja por circuitos de 0 y 1 hasta terminales visibles. El trazado puede ramificarse, cruzarse o abrirse alrededor del origen.",
    "tags": [
     "opciones",
     "caminos",
     "contradicción",
-    "explosión"
+    "pulso"
    ],
    "layer": "main",
    "params": {
     "mode": {
      "type": "enum",
      "default": "fan",
-     "doc": "fan = abanico hacia abajo, x = cruz, burst = estrella.",
+     "doc": "fan = ramificación, x = cruce, burst = salida radial.",
      "required": false,
      "options": [
       "fan",
@@ -1194,7 +1334,7 @@
     "count": {
      "type": "number",
      "default": 10,
-     "doc": "Cantidad de líneas (fan/burst).",
+     "doc": "Cantidad de rutas (fan/burst).",
      "required": false,
      "options": null,
      "min": 2,
@@ -1203,7 +1343,7 @@
     "highlight": {
      "type": "number",
      "default": -1,
-     "doc": "Índice de la línea resaltada (-1 = ninguna).",
+     "doc": "Índice de la ruta resaltada (-1 = ninguna).",
      "required": false,
      "options": null,
      "min": null,
@@ -1212,7 +1352,7 @@
     "label": {
      "type": "string",
      "default": "",
-     "doc": "Etiqueta junto a la línea resaltada o arriba.",
+     "doc": "Rótulo de la escena.",
      "required": false,
      "options": null,
      "min": null,
@@ -1230,7 +1370,7 @@
     "morph": {
      "type": "number",
      "default": 0.6,
-     "doc": "Segundos de armado.",
+     "doc": "Segundos de entrada del origen.",
      "required": false,
      "options": null,
      "min": null,
@@ -1239,13 +1379,15 @@
    },
    "example": {
     "mode": "fan",
-    "count": 10,
-    "label": "10 CAMINOS"
+    "count": 7,
+    "highlight": 4,
+    "label": "UNA SEÑAL, SIETE RUTAS",
+    "drawSec": 2.25
    }
   },
   {
    "name": "binary.frame",
-   "summary": "Foto real (blanco y negro) dentro de un marco de glifos punteado, con título en serif y ficha mono: documento histórico, lugar, objeto real.",
+   "summary": "Foto documental en blanco y negro rodeada por dígitos. Permite ver la toma completa o elegir un recorte dentro del marco.",
    "tags": [
     "foto",
     "documento",
@@ -1288,6 +1430,48 @@
      "options": null,
      "min": null,
      "max": null
+    },
+    "treatment": {
+     "type": "enum",
+     "default": "classic",
+     "doc": "Archivo refuerza el borde en dígitos y conserva más luz en la foto.",
+     "required": false,
+     "options": [
+      "classic",
+      "archive"
+     ],
+     "min": null,
+     "max": null
+    },
+    "fit": {
+     "type": "enum",
+     "default": "cover",
+     "doc": "Ajuste de la imagen: encuadrada o completa.",
+     "required": false,
+     "options": [
+      "cover",
+      "contain"
+     ],
+     "min": null,
+     "max": null
+    },
+    "focusX": {
+     "type": "number",
+     "default": 0.5,
+     "doc": "Centro horizontal del recorte cuando el ajuste es cover.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 1
+    },
+    "focusY": {
+     "type": "number",
+     "default": 0.5,
+     "doc": "Centro vertical del recorte cuando el ajuste es cover.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 1
     },
     "size": {
      "type": "number",
@@ -1371,12 +1555,15 @@
    "example": {
     "src": "assets/media/bletchley.jpg",
     "title": "Bletchley Park",
-    "sub": "INGLATERRA · 1939–1945"
+    "sub": "INGLATERRA · ARCHIVO",
+    "treatment": "archive",
+    "fit": "contain",
+    "size": 0.88
    }
   },
   {
    "name": "binary.bubble",
-   "summary": "Globo de diálogo de contorno con tres puntos que 'escriben' (esperar una respuesta, una pregunta en el aire).",
+   "summary": "Globo de diálogo trazado en dígitos blancos. Admite una frase corta o tres marcas animadas de espera.",
    "tags": [
     "diálogo",
     "pregunta",
@@ -1387,7 +1574,7 @@
     "text": {
      "type": "string",
      "default": "",
-     "doc": "Texto dentro del globo (vacío = puntos animados).",
+     "doc": "Texto dentro del globo. Usa un salto de línea para separar frases o déjalo vacío para mostrar espera.",
      "required": false,
      "options": null,
      "min": null,
@@ -1413,12 +1600,13 @@
     }
    },
    "example": {
-    "text": ""
+    "text": "¿ALGUIEN\nNOS ESCUCHA?",
+    "size": 0.9
    }
   },
   {
    "name": "binary.floor",
-   "summary": "Piso infinito en perspectiva hecho de filas de glifos que se desplazan hacia la cámara (vacío, inmensidad, final reflexivo).",
+   "summary": "Un piso en perspectiva de 0 y 1 fluye desde el horizonte. Los dígitos aumentan de tamaño hacia el primer plano.",
    "tags": [
     "espacio",
     "vacío",
@@ -1429,7 +1617,7 @@
     "text": {
      "type": "string",
      "default": "",
-     "doc": "Texto mono flotando sobre el horizonte.",
+     "doc": "Texto flotando sobre el horizonte.",
      "required": false,
      "options": null,
      "min": null,
@@ -1438,7 +1626,7 @@
     "speed": {
      "type": "number",
      "default": 0.35,
-     "doc": "Velocidad de avance.",
+     "doc": "Velocidad del piso hacia la cámara. Cero lo deja quieto y un valor negativo invierte el avance.",
      "required": false,
      "options": null,
      "min": null,
@@ -1455,7 +1643,7 @@
     }
    },
    "example": {
-    "text": "¿Y AHORA?"
+    "text": "¿QUÉ QUEDÓ DESPUÉS?"
    }
   },
   {
@@ -1570,7 +1758,7 @@
   },
   {
    "name": "binary.introv2",
-   "summary": "Miniatura de texto e imagen: la frase (como en introv1, más chica) en una mitad y el retrato en glifos 0/1 en la otra; el lado de la foto se elige con imageSide.",
+   "summary": "Título y retrato construidos con 0 y 1. El mosaico puede ser circular, cuadrado u ovalado. En vertical el retrato queda encima del título.",
    "tags": [
     "intro",
     "miniatura",
@@ -1720,11 +1908,36 @@
     "imageCell": {
      "type": "number",
      "default": 0.65,
-     "doc": "Escala de glifos de la fotografía (menor = más detalle).",
+     "doc": "Separación de las celdas de la foto (menor conserva más detalle).",
      "required": false,
      "options": null,
      "min": 0.5,
      "max": 1.5
+    },
+    "treatment": {
+     "type": "enum",
+     "default": "classic",
+     "doc": "Claro refuerza los dígitos blancos y conserva tonos medios del retrato.",
+     "required": false,
+     "options": [
+      "classic",
+      "clear"
+     ],
+     "min": null,
+     "max": null
+    },
+    "portraitShape": {
+     "type": "enum",
+     "default": "oval",
+     "doc": "Forma del mosaico para fotos fijas: óvalo, círculo o cuadrado.",
+     "required": false,
+     "options": [
+      "oval",
+      "circle",
+      "square"
+     ],
+     "min": null,
+     "max": null
     },
     "contrast": {
      "type": "number",
@@ -1827,12 +2040,2025 @@
     "text": "ELLA LO\nPREVIÓ",
     "kicker": "APOLO 11 · 1969",
     "src": "assets/media/hamilton.jpg",
-    "imageSide": "right"
+    "imageSide": "right",
+    "treatment": "clear",
+    "portraitShape": "circle",
+    "zoom": 3,
+    "focusX": 0.408,
+    "focusY": 0.165,
+    "imageCell": 1.36,
+    "contrast": 1.24,
+    "threshold": 0.1
+   }
+  },
+  {
+   "name": "binary.reveal",
+   "summary": "Reconstruye una foto en 0 y 1. Puede mantener los glifos o revelar la misma imagen en blanco y negro.",
+   "tags": [
+    "archivo",
+    "imagen",
+    "glifos",
+    "revelado"
+   ],
+   "layer": "main",
+   "params": {
+    "src": {
+     "type": "image",
+     "default": null,
+     "doc": "Fotografía acreditada del personaje, lugar u objeto.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "caption": {
+     "type": "string",
+     "default": "",
+     "doc": "Identificación breve bajo la imagen.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "ending": {
+     "type": "enum",
+     "default": "photo",
+     "doc": "Termina con la foto en blanco y negro o conserva los dígitos.",
+     "required": false,
+     "options": [
+      "photo",
+      "glyphs"
+     ],
+     "min": null,
+     "max": null
+    },
+    "cell": {
+     "type": "number",
+     "default": 0.86,
+     "doc": "Separación entre dígitos. Un valor menor conserva más detalle.",
+     "required": false,
+     "options": null,
+     "min": 0.6,
+     "max": 1.3
+    },
+    "morph": {
+     "type": "number",
+     "default": 1.1,
+     "doc": "Segundos para formar la imagen.",
+     "required": false,
+     "options": null,
+     "min": 0.3,
+     "max": 2.5
+    }
+   },
+   "example": {
+    "src": "assets/media/brandenburgo.jpg",
+    "caption": "PUERTA DE BRANDEBURGO",
+    "ending": "photo"
+   }
+  },
+  {
+   "name": "binary.document",
+   "summary": "El documento se arma con dígitos, revela el archivo original y se acerca a la línea indicada.",
+   "tags": [
+    "archivo",
+    "documento",
+    "glifos",
+    "detalle"
+   ],
+   "layer": "main",
+   "params": {
+    "src": {
+     "type": "image",
+     "default": null,
+     "doc": "Imagen acreditada de la página.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Identificación breve del documento.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "focus": {
+     "type": "object",
+     "default": {
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.74,
+      "h": 0.12
+     },
+     "doc": "Centro y dimensiones de la línea destacada, normalizados de 0 a 1.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "morph": {
+     "type": "number",
+     "default": 1.1,
+     "doc": "Segundos de armado en 0 y 1.",
+     "required": false,
+     "options": null,
+     "min": 0.3,
+     "max": 2.5
+    }
+   },
+   "example": {
+    "src": "assets/media/nota.jpg",
+    "title": "LA NOTA DE SCHABOWSKI",
+    "focus": {
+     "x": 0.49,
+     "y": 0.55,
+     "w": 0.54,
+     "h": 0.12
+    }
+   }
+  },
+  {
+   "name": "binary.lyric",
+   "summary": "Las palabras de una frase breve se encienden en 0 y 1 al ritmo de la voz. La frase queda visible al terminar.",
+   "tags": [
+    "texto",
+    "glifos",
+    "narración",
+    "énfasis"
+   ],
+   "layer": "main",
+   "params": {
+    "text": {
+     "type": "string",
+     "default": "",
+     "doc": "Frase breve, de hasta doce palabras. Vacía usa la transcripción de la escena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "label": {
+     "type": "string",
+     "default": "",
+     "doc": "Rótulo opcional sobre la frase.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "text": "UNA SEÑAL CAMBIÓ TODO",
+    "label": "EL MOMENTO DEL GIRO"
+   }
+  },
+  {
+   "name": "binary.route",
+   "summary": "Traza una ruta de 0 y 1 entre paradas. Es un esquema que adapta el recorrido a horizontal y vertical.",
+   "tags": [
+    "ruta",
+    "glifos",
+    "viaje",
+    "mapa"
+   ],
+   "layer": "main",
+   "params": {
+    "stops": {
+     "type": "array",
+     "default": null,
+     "doc": "De dos a cinco paradas ordenadas con label y coordenadas x, y de 0 a 1.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Identificación de la ruta.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "drawSec": {
+     "type": "number",
+     "default": 2.5,
+     "doc": "Segundos que tarda en aparecer todo el recorrido.",
+     "required": false,
+     "options": null,
+     "min": 0.5,
+     "max": 8
+    },
+    "morph": {
+     "type": "number",
+     "default": 0.65,
+     "doc": "Segundos para armar los glifos.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "RUTA DEL CABLE · ESQUEMA",
+    "stops": [
+     {
+      "label": "IRLANDA",
+      "x": 0,
+      "y": 0.22
+     },
+     {
+      "label": "ATLÁNTICO",
+      "x": 0.52,
+      "y": 0.68
+     },
+     {
+      "label": "TERRANOVA",
+      "x": 1,
+      "y": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "name": "binary.cutaway",
+   "summary": "Diagrama de capas concéntricas. Cada capa se ilumina en dígitos al aparecer su nombre.",
+   "tags": [
+    "mecanismo",
+    "corte",
+    "capas",
+    "glifos"
+   ],
+   "layer": "main",
+   "params": {
+    "layers": {
+     "type": "array",
+     "default": null,
+     "doc": "De dos a cinco nombres de capa, del exterior al interior.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Nombre del objeto o del esquema.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "stepSec": {
+     "type": "number",
+     "default": 1.05,
+     "doc": "Segundos entre capas destacadas.",
+     "required": false,
+     "options": null,
+     "min": 0.3,
+     "max": 4
+    },
+    "morph": {
+     "type": "number",
+     "default": 0.8,
+     "doc": "Segundos de armado.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "CORTE DEL CABLE · ESQUEMA",
+    "layers": [
+     "BLINDAJE",
+     "AISLAMIENTO",
+     "CONDUCTOR"
+    ]
+   }
+  },
+  {
+   "name": "binary.signal",
+   "summary": "Una señal recorre el cuadro en dígitos. El pulso llega o se apaga en el punto de fallo.",
+   "tags": [
+    "pulso",
+    "glifos",
+    "comunicación",
+    "avería"
+   ],
+   "layer": "main",
+   "params": {
+    "mode": {
+     "type": "enum",
+     "default": "pass",
+     "doc": "La señal llega o se apaga antes del receptor.",
+     "required": false,
+     "options": [
+      "pass",
+      "drop"
+     ],
+     "min": null,
+     "max": null
+    },
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Rótulo del esquema.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "origin": {
+     "type": "string",
+     "default": "ORIGEN",
+     "doc": "Nombre del punto de partida.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "destination": {
+     "type": "string",
+     "default": "DESTINO",
+     "doc": "Nombre del receptor.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "drawSec": {
+     "type": "number",
+     "default": 2.8,
+     "doc": "Segundos para recorrer la señal.",
+     "required": false,
+     "options": null,
+     "min": 0.5,
+     "max": 8
+    },
+    "morph": {
+     "type": "number",
+     "default": 0.7,
+     "doc": "Segundos de armado.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "UN PULSO A TRAVÉS DEL OCÉANO",
+    "mode": "drop",
+    "origin": "EMISOR",
+    "destination": "RECEPTOR"
+   }
+  },
+  {
+   "name": "binary.compare",
+   "summary": "Enfrenta dos archivos en mosaicos de 0 y 1. Un marco pasa de una ficha a la otra y ambas imágenes conservan su detalle.",
+   "tags": [
+    "archivo",
+    "comparación",
+    "glifos"
+   ],
+   "layer": "main",
+   "params": {
+    "left": {
+     "type": "image",
+     "default": null,
+     "doc": "Primera imagen acreditada.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "right": {
+     "type": "image",
+     "default": null,
+     "doc": "Segunda imagen acreditada.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "first": {
+     "type": "string",
+     "default": "ANTES",
+     "doc": "Identificación del primer archivo.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "second": {
+     "type": "string",
+     "default": "DESPUÉS",
+     "doc": "Identificación del segundo archivo.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto de la comparación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "switchAt": {
+     "type": "number",
+     "default": 2.8,
+     "doc": "Momento en que cambia el énfasis.",
+     "required": false,
+     "options": null,
+     "min": 0.6,
+     "max": 10
+    },
+    "morph": {
+     "type": "number",
+     "default": 1.05,
+     "doc": "Segundos de armado del mosaico.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "left": "assets/media/mauerbau.jpg",
+    "right": "assets/media/mauerspecht.jpg",
+    "first": "LEVANTAR EL MURO",
+    "second": "ABRIR EL MURO",
+    "title": "BERLÍN · EL MURO EN DOS MOMENTOS"
+   }
+  },
+  {
+   "name": "binary.scan",
+   "summary": "Un barrido de luz enciende los dígitos del archivo y marca un detalle con un recuadro.",
+   "tags": [
+    "exploración",
+    "glifos",
+    "detalle",
+    "archivo"
+   ],
+   "layer": "main",
+   "params": {
+    "src": {
+     "type": "image",
+     "default": null,
+     "doc": "Imagen acreditada que se convierte en glifos.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Identificación del archivo.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "detail": {
+     "type": "string",
+     "default": "",
+     "doc": "Nombre del detalle señalado.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "focusX": {
+     "type": "number",
+     "default": 0.5,
+     "doc": "Centro horizontal del detalle.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 1
+    },
+    "focusY": {
+     "type": "number",
+     "default": 0.5,
+     "doc": "Centro vertical del detalle.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 1
+    },
+    "sweep": {
+     "type": "number",
+     "default": 2.3,
+     "doc": "Duración del barrido.",
+     "required": false,
+     "options": null,
+     "min": 0.6,
+     "max": 7
+    },
+    "morph": {
+     "type": "number",
+     "default": 0.85,
+     "doc": "Segundos de armado.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "src": "assets/media/bletchley.jpg",
+    "title": "BLETCHLEY PARK",
+    "detail": "FACHADA PRINCIPAL",
+    "focusX": 0.56,
+    "focusY": 0.57
+   }
+  },
+  {
+   "name": "binary.delta",
+   "summary": "Barras de 0 y 1 comparan cantidades y terminan con sus cifras visibles.",
+   "tags": [
+    "datos",
+    "cantidad",
+    "comparación",
+    "barras"
+   ],
+   "layer": "main",
+   "params": {
+    "items": {
+     "type": "array",
+     "default": null,
+     "doc": "Dos o tres elementos con label y value numérico no negativo.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto y unidad de las cifras.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "drawSec": {
+     "type": "number",
+     "default": 2,
+     "doc": "Segundos de crecimiento de las barras.",
+     "required": false,
+     "options": null,
+     "min": 0.4,
+     "max": 7
+    },
+    "morph": {
+     "type": "number",
+     "default": 0.7,
+     "doc": "Segundos de armado.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "RESULTADOS · EJEMPLO",
+    "items": [
+     {
+      "label": "PRIMERA PRUEBA",
+      "value": 24
+     },
+     {
+      "label": "SEGUNDA PRUEBA",
+      "value": 48
+     },
+     {
+      "label": "TERCERA PRUEBA",
+      "value": 72
+     }
+    ]
+   }
+  },
+  {
+   "name": "binary.sequence",
+   "summary": "Una secuencia de hasta tres figuras de 0 y 1 muestra cómo avanza un proceso.",
+   "tags": [
+    "proceso",
+    "glifos",
+    "etapas",
+    "diagrama"
+   ],
+   "layer": "main",
+   "params": {
+    "steps": {
+     "type": "array",
+     "default": null,
+     "doc": "Entre dos y tres etapas con icon y label.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Nombre del proceso.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "stepSec": {
+     "type": "number",
+     "default": 1.25,
+     "doc": "Tiempo entre pasos.",
+     "required": false,
+     "options": null,
+     "min": 0.4,
+     "max": 4
+    },
+    "morph": {
+     "type": "number",
+     "default": 0.8,
+     "doc": "Segundos de armado.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "DE EXTREMO A EXTREMO",
+    "steps": [
+     {
+      "icon": "envelope",
+      "label": "MENSAJE"
+     },
+     {
+      "icon": "waves",
+      "label": "PULSO"
+     },
+     {
+      "icon": "check",
+      "label": "RECEPCIÓN"
+     }
+    ]
+   }
+  },
+  {
+   "name": "binary.wipe",
+   "summary": "Un barrido de luz transforma una silueta de 0 y 1 en otra en el centro del cuadro.",
+   "tags": [
+    "transición",
+    "glifos",
+    "barrido",
+    "silueta"
+   ],
+   "layer": "main",
+   "params": {
+    "from": {
+     "type": "icon",
+     "default": null,
+     "doc": "Silueta antes del barrido.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "to": {
+     "type": "icon",
+     "default": null,
+     "doc": "Silueta después del barrido.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "first": {
+     "type": "string",
+     "default": "",
+     "doc": "Etiqueta inicial.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "second": {
+     "type": "string",
+     "default": "",
+     "doc": "Etiqueta final.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "at": {
+     "type": "number",
+     "default": 1.6,
+     "doc": "Inicio del barrido en segundos.",
+     "required": false,
+     "options": null,
+     "min": 0.2,
+     "max": 10
+    },
+    "duration": {
+     "type": "number",
+     "default": 1,
+     "doc": "Duración del cambio.",
+     "required": false,
+     "options": null,
+     "min": 0.3,
+     "max": 4
+    }
+   },
+   "example": {
+    "from": "envelope",
+    "to": "radio",
+    "first": "CARTA",
+    "second": "RADIO"
+   }
+  },
+  {
+   "name": "binary.share",
+   "summary": "Ilumina la parte de un total en una matriz de 100 dígitos. Sirve para explicar porcentajes o cobertura.",
+   "tags": [
+    "proporción",
+    "datos",
+    "glifos"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "value": {
+     "type": "number",
+     "default": 64,
+     "doc": "Porcentaje de 0 a 100.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 100
+    },
+    "label": {
+     "type": "string",
+     "default": "",
+     "doc": "Qué mide la proporción.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "note": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto o fuente breve.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "BIBLIOTECA DIGITAL",
+    "value": 64,
+    "label": "DEL ARCHIVO DIGITALIZADO",
+    "note": "EJEMPLO ILUSTRATIVO"
+   }
+  },
+  {
+   "name": "binary.rank",
+   "summary": "Reordena hasta cuatro filas según su valor. Explica un cambio de posición y muestra la cifra de cada entrada.",
+   "tags": [
+    "ranking",
+    "comparación",
+    "datos"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "items": {
+     "type": "array",
+     "default": null,
+     "doc": "Hasta cuatro objetos {label, value}, con valores positivos y la misma unidad.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "unit": {
+     "type": "string",
+     "default": "",
+     "doc": "Unidad para los valores, si se necesita.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "PRÉSTAMOS POR SECCIÓN · EJEMPLO",
+    "items": [
+     {
+      "label": "ARTE",
+      "value": 29
+     },
+     {
+      "label": "HISTORIA",
+      "value": 76
+     },
+     {
+      "label": "CIENCIA",
+      "value": 51
+     },
+     {
+      "label": "LITERATURA",
+      "value": 93
+     }
+    ],
+    "unit": ""
+   }
+  },
+  {
+   "name": "binary.range",
+   "summary": "Abre un intervalo alrededor de una estimación. Mantiene visibles mínimo, estimación y máximo con una escala común.",
+   "tags": [
+    "intervalo",
+    "incertidumbre",
+    "datos"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "low": {
+     "type": "number",
+     "default": 70,
+     "doc": "Límite inferior.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": null
+    },
+    "estimate": {
+     "type": "number",
+     "default": 92,
+     "doc": "Estimación central.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": null
+    },
+    "high": {
+     "type": "number",
+     "default": 120,
+     "doc": "Límite superior.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": null
+    },
+    "scaleMax": {
+     "type": "number",
+     "default": 150,
+     "doc": "Máximo de la escala. El mínimo es cero.",
+     "required": false,
+     "options": null,
+     "min": 1,
+     "max": null
+    },
+    "unit": {
+     "type": "string",
+     "default": "",
+     "doc": "Unidad de los tres valores.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "ESTIMACIÓN DE ASISTENCIA · EJEMPLO",
+    "low": 70,
+    "estimate": 92,
+    "high": 120,
+    "scaleMax": 150,
+    "unit": "PERSONAS"
+   }
+  },
+  {
+   "name": "binary.scatter",
+   "summary": "Coloca observaciones como 0 y 1 en ejes X/Y. Revela patrones y permite destacar un punto de interés.",
+   "tags": [
+    "dispersión",
+    "ejes",
+    "datos"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "points": {
+     "type": "array",
+     "default": null,
+     "doc": "Hasta 48 pares [x,y] en unidades de los ejes.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "axisX": {
+     "type": "string",
+     "default": "",
+     "doc": "Nombre y unidad del eje X.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "axisY": {
+     "type": "string",
+     "default": "",
+     "doc": "Nombre y unidad del eje Y.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "maxX": {
+     "type": "number",
+     "default": 10,
+     "doc": "Máximo del eje X.",
+     "required": false,
+     "options": null,
+     "min": 0.01,
+     "max": null
+    },
+    "maxY": {
+     "type": "number",
+     "default": 100,
+     "doc": "Máximo del eje Y.",
+     "required": false,
+     "options": null,
+     "min": 0.01,
+     "max": null
+    },
+    "focus": {
+     "type": "number",
+     "default": -1,
+     "doc": "Índice del punto destacado. Empieza en 0. Usa −1 para omitir.",
+     "required": false,
+     "options": null,
+     "min": -1,
+     "max": 47
+    }
+   },
+   "example": {
+    "title": "ENSAYOS DE RADIO · EJEMPLO",
+    "axisX": "DISTANCIA · KM",
+    "axisY": "INTENSIDAD · %",
+    "maxX": 10,
+    "maxY": 100,
+    "points": [
+     [
+      0.8,
+      96
+     ],
+     [
+      1.7,
+      82
+     ],
+     [
+      2.2,
+      78
+     ],
+     [
+      2.8,
+      72
+     ],
+     [
+      3.5,
+      72
+     ],
+     [
+      4.1,
+      62
+     ],
+     [
+      4.5,
+      68
+     ],
+     [
+      5,
+      50
+     ],
+     [
+      5.3,
+      54
+     ],
+     [
+      6,
+      31
+     ],
+     [
+      6.5,
+      40
+     ],
+     [
+      7,
+      28
+     ],
+     [
+      7.8,
+      35
+     ],
+     [
+      8.8,
+      24
+     ],
+     [
+      9.4,
+      19
+     ]
+    ],
+    "focus": 9
+   }
+  },
+  {
+   "name": "binary.magnitude",
+   "summary": "Expande una unidad a 10 y 100 dígitos en tres paneles. Ilustra un aumento por factores de diez.",
+   "tags": [
+    "escala",
+    "matemática",
+    "datos"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "unit": {
+     "type": "string",
+     "default": "UNIDADES",
+     "doc": "Unidad contada, en plural.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "CUÁNTO CRECE UN ARCHIVO",
+    "unit": "CAJAS"
+   }
+  },
+  {
+   "name": "binary.network",
+   "summary": "Una señal en 0 y 1 parte de un nodo y viaja a sus conexiones. Sirve para explicar redes y centros de distribución.",
+   "tags": [
+    "red",
+    "conexiones",
+    "sistema"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "hub": {
+     "type": "string",
+     "default": "CENTRAL",
+     "doc": "Nombre del nodo central.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "nodes": {
+     "type": "array",
+     "default": null,
+     "doc": "De dos a cinco destinos. Cada elemento es un nombre.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "RED DE RELEVO · ESQUEMA",
+    "hub": "CENTRAL",
+    "nodes": [
+     "COSTA",
+     "NORTE",
+     "MONTAÑA",
+     "PUERTO",
+     "ISLA"
+    ]
+   }
+  },
+  {
+   "name": "binary.bottleneck",
+   "summary": "Muestra cómo se forma una cola cuando llegan más unidades de las que un paso puede procesar.",
+   "tags": [
+    "flujo",
+    "capacidad",
+    "cuello de botella"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "input": {
+     "type": "string",
+     "default": "ENTRADA",
+     "doc": "Qué entra al sistema.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "gate": {
+     "type": "string",
+     "default": "CONTROL",
+     "doc": "Nombre del paso que limita la capacidad.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "output": {
+     "type": "string",
+     "default": "SALIDA",
+     "doc": "Qué sale del sistema.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "lanes": {
+     "type": "number",
+     "default": 4,
+     "doc": "Filas de la cola.",
+     "required": false,
+     "options": null,
+     "min": 2,
+     "max": 5
+    }
+   },
+   "example": {
+    "title": "CONTROL DE EQUIPAJE · ESQUEMA",
+    "input": "LLEGADAS",
+    "gate": "ESCÁNER",
+    "output": "SALIDAS",
+    "lanes": 4
+   }
+  },
+  {
+   "name": "binary.stack",
+   "summary": "Construye la jerarquía de un sistema desde la base y numera cada nivel.",
+   "tags": [
+    "capas",
+    "arquitectura",
+    "dependencias"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "layers": {
+     "type": "array",
+     "default": null,
+     "doc": "De dos a cinco niveles. Ordénalos desde la base hasta arriba.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "CÓMO SE ENTREGA UN MENSAJE",
+    "layers": [
+     "INFRAESTRUCTURA",
+     "TRANSPORTE",
+     "SERVICIO",
+     "MENSAJE"
+    ]
+   }
+  },
+  {
+   "name": "binary.gears",
+   "summary": "Dos ruedas dentadas de 0 y 1 giran en sentidos opuestos. Muestra cómo una relación de dientes cambia la velocidad.",
+   "tags": [
+    "engranajes",
+    "transmisión",
+    "mecanismo"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "driver": {
+     "type": "string",
+     "default": "MOTOR",
+     "doc": "Nombre del engranaje de entrada.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "driven": {
+     "type": "string",
+     "default": "SALIDA",
+     "doc": "Nombre del engranaje de salida.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "teeth": {
+     "type": "number",
+     "default": 16,
+     "doc": "Dientes del engranaje mayor. El menor tiene la mitad.",
+     "required": false,
+     "options": null,
+     "min": 8,
+     "max": 24
+    }
+   },
+   "example": {
+    "title": "TRANSMISIÓN POR ENGRANAJES",
+    "driver": "MOTOR",
+    "driven": "SALIDA",
+    "teeth": 16
+   }
+  },
+  {
+   "name": "binary.cascade",
+   "summary": "Propaga una alerta desde su origen a las dependencias. Cada eslabón cambia de estado cuando recibe el pulso.",
+   "tags": [
+    "causalidad",
+    "dependencias",
+    "alerta"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "nodes": {
+     "type": "array",
+     "default": null,
+     "doc": "De dos a cinco elementos, ordenados por dependencia.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "event": {
+     "type": "string",
+     "default": "",
+     "doc": "Consecuencia final de la cadena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "¿CÓMO SE PROPAGA UNA AVERÍA?",
+    "nodes": [
+     "ENERGÍA",
+     "SERVIDOR",
+     "RED",
+     "USUARIOS"
+    ],
+    "event": "SE INTERRUMPE EL SERVICIO"
+   }
+  },
+  {
+   "name": "binary.archiveStack",
+   "summary": "Pasa por tres fichas de archivo en glifos. Presenta fuentes distintas o tres perspectivas de un mismo hecho.",
+   "tags": [
+    "archivo",
+    "fuentes",
+    "fotografía"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "first": {
+     "type": "image",
+     "default": null,
+     "doc": "Foto de la primera ficha.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "second": {
+     "type": "image",
+     "default": null,
+     "doc": "Foto de la segunda ficha.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "third": {
+     "type": "image",
+     "default": null,
+     "doc": "Foto de la tercera ficha.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "labels": {
+     "type": "array",
+     "default": null,
+     "doc": "Tres rótulos breves, en el mismo orden que las fotos.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "ARCHIVO · EL MURO DE BERLÍN",
+    "first": "assets/media/mauerbau.jpg",
+    "second": "assets/media/nota.jpg",
+    "third": "assets/media/brandenburgo.jpg",
+    "labels": [
+     "LA CONSTRUCCIÓN",
+     "EL ANUNCIO",
+     "LA PUERTA DE BRANDEBURGO"
+    ]
+   }
+  },
+  {
+   "name": "binary.annotation",
+   "summary": "Vincula hasta tres detalles de una fotografía o documento en glifos con sus respectivas notas.",
+   "tags": [
+    "archivo",
+    "anotación",
+    "evidencia"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "src": {
+     "type": "image",
+     "default": null,
+     "doc": "Fotografía u objeto con detalles distinguibles.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "notes": {
+     "type": "array",
+     "default": null,
+     "doc": "Hasta tres objetos {x, y, label}. Las coordenadas de 0 a 1 se miden sobre la foto.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "ANATOMÍA DE UNA PUERTA",
+    "src": "assets/media/brandenburgo.jpg",
+    "notes": [
+     {
+      "x": 0.54,
+      "y": 0.16,
+      "label": "CUADRIGA"
+     },
+     {
+      "x": 0.66,
+      "y": 0.54,
+      "label": "COLUMNAS"
+     },
+     {
+      "x": 0.33,
+      "y": 0.74,
+      "label": "PASO CENTRAL"
+     }
+    ]
+   }
+  },
+  {
+   "name": "binary.locations",
+   "summary": "Sitúa varios lugares en una cuadrícula de orientación. Los marca uno a uno y conserva una leyenda numerada.",
+   "tags": [
+    "lugares",
+    "coordenadas",
+    "esquema"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "places": {
+     "type": "array",
+     "default": null,
+     "doc": "Hasta cuatro objetos {label, x, y}. Usa coordenadas de 0 a 1, donde arriba es norte.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "PUNTOS DE OBSERVACIÓN · ESQUEMA",
+    "places": [
+     {
+      "label": "OBSERVATORIO",
+      "x": 0.22,
+      "y": 0.23
+     },
+     {
+      "label": "ESTACIÓN",
+      "x": 0.72,
+      "y": 0.34
+     },
+     {
+      "label": "PUENTE",
+      "x": 0.37,
+      "y": 0.66
+     },
+     {
+      "label": "PUERTO",
+      "x": 0.78,
+      "y": 0.78
+     }
+    ]
+   }
+  },
+  {
+   "name": "binary.fragments",
+   "summary": "Ensamble de fragmentos de una imagen convertida a 0 y 1. Útil para reconstrucciones y evidencias que aparecen por partes.",
+   "tags": [
+    "archivo",
+    "mosaico",
+    "reconstrucción"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "src": {
+     "type": "image",
+     "default": null,
+     "doc": "Foto que se reconstruye con sus propios fragmentos.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "caption": {
+     "type": "string",
+     "default": "",
+     "doc": "Identificación bajo la imagen.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "tiles": {
+     "type": "number",
+     "default": 6,
+     "doc": "Fragmentos de la imagen, entre cuatro y nueve.",
+     "required": false,
+     "options": null,
+     "min": 4,
+     "max": 9
+    }
+   },
+   "example": {
+    "title": "EL MURO EN CONSTRUCCIÓN",
+    "src": "assets/media/mauerbau.jpg",
+    "caption": "BERLÍN · 1961",
+    "tiles": 6
+   }
+  },
+  {
+   "name": "binary.panorama",
+   "summary": "Desplaza una ventana sobre una foto en glifos. Una tira inferior indica qué zona del archivo se está viendo.",
+   "tags": [
+    "archivo",
+    "panorámica",
+    "detalle"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "src": {
+     "type": "image",
+     "default": null,
+     "doc": "Foto, preferentemente con elementos en ambos lados.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "caption": {
+     "type": "string",
+     "default": "",
+     "doc": "Identificación del plano.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "from": {
+     "type": "number",
+     "default": 0,
+     "doc": "Posición inicial horizontal entre 0 y 1.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 1
+    },
+    "to": {
+     "type": "number",
+     "default": 1,
+     "doc": "Posición final horizontal entre 0 y 1.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 1
+    }
+   },
+   "example": {
+    "title": "PANORÁMICA · BERLÍN",
+    "src": "assets/media/brandenburgo.jpg",
+    "caption": "PUERTA DE BRANDEBURGO",
+    "from": 0,
+    "to": 1
+   }
+  },
+  {
+   "name": "binary.threshold",
+   "summary": "Una lectura recorre una escala de 0 y 1. Al cruzar el umbral, cambia el estado y la marca permanece visible.",
+   "tags": [
+    "umbral",
+    "medición",
+    "estado"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "start": {
+     "type": "number",
+     "default": 43,
+     "doc": "Lectura inicial.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": null
+    },
+    "end": {
+     "type": "number",
+     "default": 88,
+     "doc": "Lectura final.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": null
+    },
+    "threshold": {
+     "type": "number",
+     "default": 75,
+     "doc": "Lectura que activa el cambio.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": null
+    },
+    "max": {
+     "type": "number",
+     "default": 100,
+     "doc": "Máximo de la escala.",
+     "required": false,
+     "options": null,
+     "min": 1,
+     "max": null
+    },
+    "unit": {
+     "type": "string",
+     "default": "",
+     "doc": "Unidad de medida.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "normal": {
+     "type": "string",
+     "default": "DENTRO DEL LÍMITE",
+     "doc": "Estado por debajo del límite.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "alert": {
+     "type": "string",
+     "default": "UMBRAL ALCANZADO",
+     "doc": "Estado al alcanzar el límite.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "MONITOREO DEL RÍO · EJEMPLO",
+    "start": 43,
+    "end": 88,
+    "threshold": 75,
+    "max": 100,
+    "unit": "CM",
+    "normal": "NIVEL ESTABLE",
+    "alert": "SUPERA EL UMBRAL"
+   }
+  },
+  {
+   "name": "binary.resonance",
+   "summary": "Expande ondas de dígitos desde un emisor y activa un receptor al llegar la primera. Explica propagación y recepción.",
+   "tags": [
+    "ondas",
+    "propagación",
+    "distancia"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "source": {
+     "type": "string",
+     "default": "EMISOR",
+     "doc": "Nombre del emisor.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "receiver": {
+     "type": "string",
+     "default": "RECEPTOR",
+     "doc": "Nombre del receptor.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "distance": {
+     "type": "string",
+     "default": "",
+     "doc": "Nota breve sobre lo que explica la onda.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "pulses": {
+     "type": "number",
+     "default": 4,
+     "doc": "Cantidad de ondas, de dos a cinco.",
+     "required": false,
+     "options": null,
+     "min": 2,
+     "max": 5
+    }
+   },
+   "example": {
+    "title": "CÓMO VIAJA UNA ONDA",
+    "source": "EMISOR",
+    "receiver": "RECEPTOR",
+    "distance": "MAYOR DISTANCIA · MAYOR DEMORA",
+    "pulses": 4
+   }
+  },
+  {
+   "name": "binary.shutter",
+   "summary": "Alterna dos imágenes en glifos por bandas escalonadas. Hace visible un cambio de estado en un mismo cuadro.",
+   "tags": [
+    "archivo",
+    "transición",
+    "reemplazo"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "before": {
+     "type": "image",
+     "default": null,
+     "doc": "Imagen inicial.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "after": {
+     "type": "image",
+     "default": null,
+     "doc": "Imagen que aparece al cambiar las bandas.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "beforeLabel": {
+     "type": "string",
+     "default": "",
+     "doc": "Rótulo de la primera imagen.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "afterLabel": {
+     "type": "string",
+     "default": "",
+     "doc": "Rótulo de la segunda imagen.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "stripes": {
+     "type": "number",
+     "default": 7,
+     "doc": "Número de bandas alternadas.",
+     "required": false,
+     "options": null,
+     "min": 4,
+     "max": 10
+    }
+   },
+   "example": {
+    "title": "BERLÍN · DOS MOMENTOS",
+    "before": "assets/media/mauerbau.jpg",
+    "after": "assets/media/mauerspecht.jpg",
+    "beforeLabel": "LEVANTAR EL MURO",
+    "afterLabel": "DESMONTAR EL MURO",
+    "stripes": 7
+   }
+  },
+  {
+   "name": "binary.splitPath",
+   "summary": "Explora tres ramas de una decisión. Mantiene sus motivos a la vista y marca la opción elegida con un camino de 0 y 1.",
+   "tags": [
+    "decisión",
+    "alternativas",
+    "ramas"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "origin": {
+     "type": "string",
+     "default": "DECISIÓN",
+     "doc": "Punto de partida de las ramas.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "options": {
+     "type": "array",
+     "default": null,
+     "doc": "De dos a tres objetos {label, reason}, con el motivo para cada alternativa.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "selected": {
+     "type": "number",
+     "default": 0,
+     "doc": "Índice de la opción elegida. Empieza en 0.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 2
+    }
+   },
+   "example": {
+    "title": "CÓMO ENTREGAR EL SUMINISTRO",
+    "origin": "PUNTO DE PARTIDA",
+    "options": [
+     {
+      "label": "RUTA NORTE",
+      "reason": "PUENTE CERRADO"
+     },
+     {
+      "label": "RUTA CENTRO",
+      "reason": "PASO DISPONIBLE"
+     },
+     {
+      "label": "RUTA SUR",
+      "reason": "EXCEDE EL PLAZO"
+     }
+    ],
+    "selected": 1
+   }
+  },
+  {
+   "name": "binary.clock",
+   "summary": "Un contador en 0 y 1 vacía su anillo al marcar una fecha, un plazo o una cuenta regresiva.",
+   "tags": [
+    "tiempo",
+    "cuenta regresiva",
+    "hito"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "",
+     "doc": "Título breve de la explicación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "count": {
+     "type": "number",
+     "default": 5,
+     "doc": "Número de inicio. Los pasos se reparten dentro de la duración del beat.",
+     "required": false,
+     "options": null,
+     "min": 2,
+     "max": 10
+    },
+    "ending": {
+     "type": "string",
+     "default": "TIEMPO CUMPLIDO",
+     "doc": "Texto que aparece al llegar a cero.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "INICIO DE LA TRANSMISIÓN",
+    "count": 5,
+    "ending": "AL AIRE"
    }
   },
   {
    "name": "binary.counter",
-   "summary": "Número que se arma dígito a dígito como una tragamonedas (slot) o que cuenta hasta su valor (count), entre dos reglas de glifos: cifras enormes, años, cantidades.",
+   "summary": "Contador con cierre opcional en glifos 0 y 1. Sirve para destacar una fecha, una cantidad o un resultado.",
    "tags": [
     "número",
     "dato",
@@ -1868,6 +4094,18 @@
      "doc": "Valor inicial (solo mode=count).",
      "required": false,
      "options": null,
+     "min": null,
+     "max": null
+    },
+    "treatment": {
+     "type": "enum",
+     "default": "classic",
+     "doc": "Glifos sustituye el número final por dígitos 0 y 1.",
+     "required": false,
+     "options": [
+      "classic",
+      "glyphs"
+     ],
      "min": null,
      "max": null
     },
@@ -1918,10 +4156,11 @@
     }
    },
    "example": {
-    "value": "159.000.000.000.000.000.000",
-    "label": "COMBINACIONES",
-    "note": "21 CIFRAS",
-    "mode": "slot"
+    "value": "1866",
+    "label": "EL CABLE VUELVE",
+    "note": "CONEXIÓN DURADERA",
+    "mode": "slot",
+    "treatment": "glyphs"
    }
   },
   {
@@ -2067,7 +4306,7 @@
   },
   {
    "name": "binary.timeline",
-   "summary": "Línea de tiempo de glifos (vertical en 9:16, horizontal en 16:9) con hitos que aparecen al pasar el trazo; el hito `active` queda resaltado con caja y pulso.",
+   "summary": "Cronología de dígitos con hitos. La variante clara ordena fechas y textos a un lado del eje en vertical.",
    "tags": [
     "tiempo",
     "fechas",
@@ -2091,6 +4330,18 @@
      "doc": "Índice resaltado (-1 = ninguno).",
      "required": false,
      "options": null,
+     "min": null,
+     "max": null
+    },
+    "treatment": {
+     "type": "enum",
+     "default": "classic",
+     "doc": "En vertical, alinea los hitos a la derecha de un eje reforzado.",
+     "required": false,
+     "options": [
+      "classic",
+      "clear"
+     ],
      "min": null,
      "max": null
     },
@@ -2123,25 +4374,23 @@
     }
    },
    "example": {
+    "label": "EL CABLE TRANSATLÁNTICO",
     "items": [
      {
-      "year": "1936",
-      "label": "MÁQUINA UNIVERSAL"
+      "year": "1858",
+      "label": "PRIMER ENLACE"
      },
      {
-      "year": "1940",
-      "label": "LA BOMBA"
+      "year": "1865",
+      "label": "CABLE PERDIDO"
      },
      {
-      "year": "1950",
-      "label": "¿PUEDEN PENSAR?"
-     },
-     {
-      "year": "1954",
-      "label": "MUERE"
+      "year": "1866",
+      "label": "ENLACE DURADERO"
      }
     ],
-    "active": 2
+    "active": 2,
+    "treatment": "clear"
    }
   },
   {
@@ -2195,6 +4444,18 @@
      "min": null,
      "max": null
     },
+    "treatment": {
+     "type": "enum",
+     "default": "classic",
+     "doc": "Claro amplía los glifos, eleva el blanco y cambia la entrada.",
+     "required": false,
+     "options": [
+      "classic",
+      "clear"
+     ],
+     "min": null,
+     "max": null
+    },
     "pickAt": {
      "type": "number",
      "default": 1.8,
@@ -2216,37 +4477,40 @@
    },
    "example": {
     "left": {
-     "icon": "person",
-     "label": "PERSONA"
+     "icon": "envelope",
+     "label": "CARTA"
     },
     "right": {
-     "icon": "chip",
-     "label": "MÁQUINA"
+     "icon": "radio",
+     "label": "SEÑAL"
     },
-    "mid": "?"
+    "mid": "VS",
+    "pick": "right",
+    "pickAt": 2.2,
+    "treatment": "clear"
    }
   },
   {
    "name": "binary.convoy",
-   "summary": "Mar de glifos visto desde arriba con un convoy de barcos que cruza y submarinos al acecho. mode: attack (un barco se hunde), reroute (el convoy cambia de rumbo a tiempo), hunt (los submarinos quedan marcados y desaparecen).",
+   "summary": "Sigue un grupo de vehículos por una ruta de 0 y 1 con origen, destino y contactos opcionales. Sirve para explicar cruces, desvíos y encuentros.",
    "tags": [
-    "guerra",
     "mar",
-    "barcos",
+    "transporte",
     "rutas",
-    "amenaza"
+    "formación"
    ],
    "layer": "main",
    "params": {
     "mode": {
      "type": "enum",
      "default": "attack",
-     "doc": "Qué pasa en la escena.",
+     "doc": "passage = cruce simple, reroute = desvío, attack = una unidad se pierde, hunt = los contactos se marcan y desaparecen.",
      "required": false,
      "options": [
       "attack",
       "reroute",
-      "hunt"
+      "hunt",
+      "passage"
      ],
      "min": null,
      "max": null
@@ -2254,7 +4518,7 @@
     "ships": {
      "type": "number",
      "default": 5,
-     "doc": "Barcos del convoy.",
+     "doc": "Unidades del convoy.",
      "required": false,
      "options": null,
      "min": 1,
@@ -2263,7 +4527,7 @@
     "subs": {
      "type": "number",
      "default": 3,
-     "doc": "Submarinos.",
+     "doc": "Contactos u obstáculos que aparecen cerca de la ruta. Usa 0 para omitirlos.",
      "required": false,
      "options": null,
      "min": 0,
@@ -2272,7 +4536,7 @@
     "label": {
      "type": "string",
      "default": "",
-     "doc": "Etiqueta arriba (lugar).",
+     "doc": "Título o lugar.",
      "required": false,
      "options": null,
      "min": null,
@@ -2281,7 +4545,7 @@
     "tag": {
      "type": "string",
      "default": "",
-     "doc": "Rótulo del desenlace (aparece a los 2.4 s): 'HUNDIDO', 'RUTA NUEVA', 'CAZADOS'.",
+     "doc": "Rótulo final que aparece durante el último tercio del beat.",
      "required": false,
      "options": null,
      "min": null,
@@ -2290,7 +4554,61 @@
     "morph": {
      "type": "number",
      "default": 1,
-     "doc": "Segundos de armado.",
+     "doc": "Segundos de entrada del mapa.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "from": {
+     "type": "string",
+     "default": "",
+     "doc": "Nombre del punto de partida.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "to": {
+     "type": "string",
+     "default": "",
+     "doc": "Nombre del destino.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "convoyName": {
+     "type": "string",
+     "default": "",
+     "doc": "Nombre de las unidades del convoy en la leyenda.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "contactName": {
+     "type": "string",
+     "default": "",
+     "doc": "Nombre de los contactos en la leyenda.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "shipIcon": {
+     "type": "icon",
+     "default": "ship",
+     "doc": "Icono de las unidades. Admite nombres de Binary, text: y svg:.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "contactIcon": {
+     "type": "icon",
+     "default": "submarine",
+     "doc": "Icono de los contactos. Admite nombres de Binary, text: y svg:.",
      "required": false,
      "options": null,
      "min": null,
@@ -2299,9 +4617,15 @@
    },
    "example": {
     "mode": "reroute",
-    "ships": 5,
-    "subs": 3,
-    "label": "ATLÁNTICO NORTE"
+    "ships": 4,
+    "subs": 1,
+    "label": "CONVOY DE SUMINISTROS",
+    "from": "PUERTO",
+    "to": "CANAL",
+    "contactName": "PASO CERRADO",
+    "contactIcon": "barrier",
+    "convoyName": "CARGUEROS",
+    "tag": "DESVÍO COMPLETADO"
    }
   },
   {
@@ -5531,6 +7855,1373 @@
    },
    "example": {
     "title": "TIEMPO DE RETENCIÓN"
+   }
+  },
+  {
+   "name": "rough.trendChart",
+   "summary": "Dibuja una tendencia entre fechas y destaca el último dato, con el inicio y el final a la vista.",
+   "tags": [
+    "datos",
+    "economía",
+    "crecimiento",
+    "cronología"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "Adopción en cinco años",
+     "doc": "Título corto de la escena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "unit": {
+     "type": "string",
+     "default": "Millones de usuarios",
+     "doc": "Unidad de la serie, visible sobre el gráfico.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "points": {
+     "type": "array",
+     "default": [
+      {
+       "label": "2019",
+       "value": 12
+      },
+      {
+       "label": "2020",
+       "value": 19
+      },
+      {
+       "label": "2021",
+       "value": 24
+      },
+      {
+       "label": "2022",
+       "value": 41
+      },
+      {
+       "label": "2023",
+       "value": 54
+      }
+     ],
+     "doc": "De 2 a 8 puntos {label, value}, en orden y con intervalos iguales. Admite valores negativos.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "Adopción en cinco años",
+    "unit": "Millones de usuarios",
+    "points": [
+     {
+      "label": "2019",
+      "value": 12
+     },
+     {
+      "label": "2020",
+      "value": 19
+     },
+     {
+      "label": "2021",
+      "value": 24
+     },
+     {
+      "label": "2022",
+      "value": 41
+     },
+     {
+      "label": "2023",
+      "value": 54
+     }
+    ]
+   }
+  },
+  {
+   "name": "rough.marketShare",
+   "summary": "Compara dos repartos del mismo mercado y resalta cuánto cambia la cuota de una empresa.",
+   "tags": [
+    "datos",
+    "economía",
+    "mercado",
+    "competencia"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "Así cambió el mercado",
+     "doc": "Título corto de la escena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "before": {
+     "type": "string",
+     "default": "2018",
+     "doc": "Rótulo del primer período.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "after": {
+     "type": "string",
+     "default": "2025",
+     "doc": "Rótulo del segundo período.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "shares": {
+     "type": "array",
+     "default": [
+      {
+       "label": "Empresa A",
+       "before": 25,
+       "after": 58
+      },
+      {
+       "label": "Empresa B",
+       "before": 46,
+       "after": 26
+      },
+      {
+       "label": "Otros",
+       "before": 29,
+       "after": 16
+      }
+     ],
+     "doc": "De 2 a 4 filas {label, before, after}. Los porcentajes deben sumar 100 en cada período.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "focus": {
+     "type": "number",
+     "default": 0,
+     "doc": "Índice de la empresa resaltada, desde 0.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 3
+    }
+   },
+   "example": {
+    "title": "Así cambió el mercado",
+    "before": "2018",
+    "after": "2025",
+    "shares": [
+     {
+      "label": "Empresa A",
+      "before": 25,
+      "after": 58
+     },
+     {
+      "label": "Empresa B",
+      "before": 46,
+      "after": 26
+     },
+     {
+      "label": "Otros",
+      "before": 29,
+      "after": 16
+     }
+    ],
+    "focus": 0
+   }
+  },
+  {
+   "name": "rough.unitEconomics",
+   "summary": "Separa los costos de una venta y calcula cuánto queda o se pierde por unidad.",
+   "tags": [
+    "economía",
+    "ventas",
+    "costos",
+    "margen"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Qué deja una venta?",
+     "doc": "Título corto de la escena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "price": {
+     "type": "number",
+     "default": 100,
+     "doc": "Importe cobrado por unidad.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 1000000000000
+    },
+    "currency": {
+     "type": "string",
+     "default": "$",
+     "doc": "Símbolo o prefijo monetario. Usa la misma moneda en todos los importes.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "costs": {
+     "type": "array",
+     "default": [
+      {
+       "label": "Producto",
+       "value": 45
+      },
+      {
+       "label": "Envío",
+       "value": 10
+      },
+      {
+       "label": "Comisión",
+       "value": 15
+      }
+     ],
+     "doc": "Hasta 4 costos {label, value} por unidad. Los importes deben ser positivos o cero.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "¿Qué deja una venta?",
+    "currency": "$",
+    "price": 100,
+    "costs": [
+     {
+      "label": "Producto",
+      "value": 45
+     },
+     {
+      "label": "Envío",
+      "value": 10
+     },
+     {
+      "label": "Comisión",
+      "value": 15
+     }
+    ]
+   }
+  },
+  {
+   "name": "rough.fundingRunway",
+   "summary": "Descuenta el gasto mes a mes y muestra cuántos meses completos puede financiar una startup.",
+   "tags": [
+    "economía",
+    "startup",
+    "efectivo",
+    "tiempo"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Para cuántos meses alcanza?",
+     "doc": "Título corto de la escena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "reserve": {
+     "type": "number",
+     "default": 420000,
+     "doc": "Efectivo disponible al comienzo.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 1000000000000
+    },
+    "monthlyBurn": {
+     "type": "number",
+     "default": 75000,
+     "doc": "Consumo neto mensual de efectivo. Cero indica que la reserva no baja.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 1000000000000
+    },
+    "currency": {
+     "type": "string",
+     "default": "$",
+     "doc": "Símbolo o prefijo monetario.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "¿Para cuántos meses alcanza?",
+    "reserve": 420000,
+    "monthlyBurn": 75000,
+    "currency": "$"
+   }
+  },
+  {
+   "name": "rough.platformLoop",
+   "summary": "Dibuja un ciclo de tres pasos y vuelve al comienzo para mostrar qué alimenta su crecimiento.",
+   "tags": [
+    "economía",
+    "plataforma",
+    "mercado",
+    "proceso"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "El ciclo de una plataforma",
+     "doc": "Título corto de la escena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "steps": {
+     "type": "array",
+     "default": [
+      {
+       "label": "Compradores",
+       "icon": "person",
+       "link": "Atraen vendedores"
+      },
+      {
+       "label": "Vendedores",
+       "icon": "bag",
+       "link": "Amplían la oferta"
+      },
+      {
+       "label": "Más oferta",
+       "icon": "gift",
+       "link": "Atrae más compradores"
+      }
+     ],
+     "doc": "Tres pasos {label, icon, link}. icon es un boceto rough y link explica cómo este paso lleva al siguiente.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "El ciclo de una plataforma",
+    "steps": [
+     {
+      "label": "Compradores",
+      "icon": "person",
+      "link": "Atraen vendedores"
+     },
+     {
+      "label": "Vendedores",
+      "icon": "bag",
+      "link": "Amplían la oferta"
+     },
+     {
+      "label": "Más oferta",
+      "icon": "gift",
+      "link": "Atrae más compradores"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rough.beforeAfter",
+   "summary": "Repite la misma tarea en dos épocas. El recorrido y el tiempo muestran qué cambió para la persona.",
+   "tags": [
+    "comparación",
+    "innovación",
+    "tiempo",
+    "personas"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "Enviar dinero a otra ciudad",
+     "doc": "Título corto de la escena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "subtitle": {
+     "type": "string",
+     "default": "La misma tarea en dos épocas",
+     "doc": "Contexto breve de la comparación.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "before": {
+     "type": "object",
+     "default": {
+      "label": "Antes",
+      "duration": "3 días",
+      "icon": "papers",
+      "action": "Orden en papel"
+     },
+     "doc": "Escena anterior {label, duration, icon, action}. Usa un boceto de rough.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "after": {
+     "type": "object",
+     "default": {
+      "label": "Ahora",
+      "duration": "2 minutos",
+      "icon": "phone",
+      "action": "Desde el celular"
+     },
+     "doc": "Escena posterior {label, duration, icon, action}. Usa un boceto de rough.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "movingIcon": {
+     "type": "string",
+     "default": "coin",
+     "doc": "Boceto del objeto que recorre ambos caminos.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "result": {
+     "type": "string",
+     "default": "Dinero recibido",
+     "doc": "Qué obtiene la persona que recibe el envío.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "Enviar dinero a otra ciudad",
+    "subtitle": "Dos tiempos ilustrativos para un mismo envío",
+    "before": {
+     "label": "Antes",
+     "duration": "3 días",
+     "icon": "papers",
+     "action": "Orden en papel"
+    },
+    "after": {
+     "label": "Ahora",
+     "duration": "2 minutos",
+     "icon": "phone",
+     "action": "Desde el celular"
+    },
+    "movingIcon": "coin",
+    "result": "Dinero recibido"
+   }
+  },
+  {
+   "name": "rough.valueChain",
+   "summary": "Un producto pasa de mano en mano por la cadena. Una parada resalta el eslabón que explica el relato.",
+   "tags": [
+    "economía",
+    "industria",
+    "procesos",
+    "empresas"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "Del diseño a la tienda",
+     "doc": "Título corto de la escena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "product": {
+     "type": "string",
+     "default": "Teléfono",
+     "doc": "Nombre que acompaña al producto durante el recorrido.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "productIcon": {
+     "type": "string",
+     "default": "phone",
+     "doc": "Boceto del producto que pasa de etapa en etapa.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "stages": {
+     "type": "array",
+     "default": [
+      {
+       "label": "Diseño",
+       "icon": "design"
+      },
+      {
+       "label": "Fabricación",
+       "icon": "gear"
+      },
+      {
+       "label": "Distribución",
+       "icon": "car"
+      },
+      {
+       "label": "Venta",
+       "icon": "bag"
+      }
+     ],
+     "doc": "De 2 a 4 etapas {label, icon}, en el orden de la cadena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "focus": {
+     "type": "number",
+     "default": 1,
+     "doc": "Índice del paso resaltado, desde 0.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 3
+    },
+    "note": {
+     "type": "string",
+     "default": "Aquí se fabrican los chips",
+     "doc": "Dato corto sobre la etapa resaltada.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "Del diseño a la tienda",
+    "product": "Teléfono",
+    "productIcon": "phone",
+    "stages": [
+     {
+      "label": "Diseño",
+      "icon": "design"
+     },
+     {
+      "label": "Fabricación",
+      "icon": "gear"
+     },
+     {
+      "label": "Distribución",
+      "icon": "car"
+     },
+     {
+      "label": "Venta",
+      "icon": "bag"
+     }
+    ],
+    "focus": 1,
+    "note": "Aquí se fabrican los chips"
+   }
+  },
+  {
+   "name": "rough.marketGate",
+   "summary": "Una tienda controla el acceso a sus usuarios. Cada app cruza, paga una condición o queda fuera.",
+   "tags": [
+    "plataforma",
+    "competencia",
+    "mercado",
+    "reglas"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Quién decide qué apps llegan?",
+     "doc": "Título corto de la escena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "gate": {
+     "type": "string",
+     "default": "Tienda de apps",
+     "doc": "Nombre de la plataforma o canal que decide el acceso.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "entries": {
+     "type": "array",
+     "default": [
+      {
+       "label": "App A",
+       "icon": "browser",
+       "decision": "allowed",
+       "outcome": "Publicada"
+      },
+      {
+       "label": "App B",
+       "icon": "code",
+       "decision": "conditional",
+       "outcome": "Comisión del 15 %"
+      },
+      {
+       "label": "App C",
+       "icon": "camera",
+       "decision": "blocked",
+       "outcome": "Fuera de la tienda"
+      }
+     ],
+     "doc": "De 2 a 3 entradas {label, icon, decision, outcome}. decision admite allowed, conditional o blocked.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "¿Quién decide qué apps llegan?",
+    "gate": "Tienda de apps",
+    "entries": [
+     {
+      "label": "App A",
+      "icon": "browser",
+      "decision": "allowed",
+      "outcome": "Publicada"
+     },
+     {
+      "label": "App B",
+      "icon": "code",
+      "decision": "conditional",
+      "outcome": "Comisión del 15 %"
+     },
+     {
+      "label": "App C",
+      "icon": "camera",
+      "decision": "blocked",
+      "outcome": "Fuera de la tienda"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rough.acquisitionTree",
+   "summary": "Las compras se incorporan por fecha y conectan al grupo con lo que ganó en cada operación.",
+   "tags": [
+    "empresas",
+    "adquisiciones",
+    "cronología",
+    "industria"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "Una empresa crece comprando",
+     "doc": "Título corto de la escena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "subtitle": {
+     "type": "string",
+     "default": "Ejemplo ficticio",
+     "doc": "Contexto común para las operaciones.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "buyer": {
+     "type": "string",
+     "default": "Grupo Boreal",
+     "doc": "Empresa compradora.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "deals": {
+     "type": "array",
+     "default": [
+      {
+       "year": 2018,
+       "name": "Brújula",
+       "capability": "Mapas y rutas",
+       "icon": "pin"
+      },
+      {
+       "year": 2021,
+       "name": "Pulso",
+       "capability": "Mensajería",
+       "icon": "phone"
+      },
+      {
+       "year": 2024,
+       "name": "Núcleo",
+       "capability": "Diseño de chips",
+       "icon": "chip"
+      }
+     ],
+     "doc": "De 1 a 4 compras {year, name, capability, icon}. Se ordenan por año.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "Una empresa crece comprando",
+    "subtitle": "Ejemplo ficticio",
+    "buyer": "Grupo Boreal",
+    "deals": [
+     {
+      "year": 2018,
+      "name": "Brújula",
+      "capability": "Mapas y rutas",
+      "icon": "pin"
+     },
+     {
+      "year": 2021,
+      "name": "Pulso",
+      "capability": "Mensajería",
+      "icon": "phone"
+     },
+     {
+      "year": 2024,
+      "name": "Núcleo",
+      "capability": "Diseño de chips",
+      "icon": "chip"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rough.dataArchitecture",
+   "summary": "La consulta sale de una app, llega al servicio y vuelve con el dato. Una segunda consulta puede usar la copia rápida.",
+   "tags": [
+    "tecnología",
+    "base de datos",
+    "infraestructura",
+    "caché"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿De dónde viene el precio?",
+     "doc": "Título corto de la escena.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "query": {
+     "type": "string",
+     "default": "Pedir el precio del viaje",
+     "doc": "Descripción corta de la consulta.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "result": {
+     "type": "string",
+     "default": "Precio: $18",
+     "doc": "Dato que recibe la app.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "client": {
+     "type": "string",
+     "default": "App",
+     "doc": "Quién envía la consulta.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "service": {
+     "type": "string",
+     "default": "Servicio",
+     "doc": "Quién atiende la consulta.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "storage": {
+     "type": "string",
+     "default": "Base de datos",
+     "doc": "Dónde se guarda el dato original.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "useCache": {
+     "type": "bool",
+     "default": true,
+     "doc": "Muestra la copia en caché y luego una consulta repetida que la aprovecha.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "¿De dónde viene el precio?",
+    "query": "Pedir el precio del viaje",
+    "result": "Precio: $18",
+    "client": "App",
+    "service": "Servicio",
+    "storage": "Base de datos",
+    "useCache": true
+   }
+  },
+  {
+   "name": "rough.aiLifecycle",
+   "summary": "Los ejemplos etiquetados entran al modelo. Se ve cómo se prueba con otro ejemplo y cómo responde al usarse.",
+   "tags": [
+    "inteligencia artificial",
+    "tecnología",
+    "entrenamiento",
+    "procesos"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Cómo aprende una IA?",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "subtitle": {
+     "type": "string",
+     "default": "Ejemplo ilustrativo · Clasificar fotos",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "training": {
+     "type": "array",
+     "default": [
+      {
+       "label": "Celular",
+       "icon": "phone"
+      },
+      {
+       "label": "Computadora",
+       "icon": "laptop"
+      }
+     ],
+     "doc": "Dos clases de ejemplo {label, icon}, con un boceto rough por clase.",
+     "required": false
+    },
+    "test": {
+     "type": "object",
+     "default": {
+      "label": "Celular",
+      "icon": "phone"
+     },
+     "doc": "Foto aparte para evaluar {label, icon}. label es la clasificación esperada en la demostración.",
+     "required": false
+    },
+    "live": {
+     "type": "object",
+     "default": {
+      "label": "Computadora",
+      "icon": "laptop"
+     },
+     "doc": "Entrada de uso {label, icon}. label es la salida que muestra esta demostración.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Cómo aprende una IA?",
+    "subtitle": "Ejemplo ilustrativo · Clasificar fotos",
+    "training": [
+     {
+      "label": "Celular",
+      "icon": "phone"
+     },
+     {
+      "label": "Computadora",
+      "icon": "laptop"
+     }
+    ],
+    "test": {
+     "label": "Celular",
+     "icon": "phone"
+    },
+    "live": {
+     "label": "Computadora",
+     "icon": "laptop"
+    }
+   }
+  },
+  {
+   "name": "rough.tradeoff",
+   "summary": "Una decisión cambia dos indicadores: muestra la ventaja, el costo y cómo se ven antes y después.",
+   "tags": [
+    "decisiones",
+    "tecnología",
+    "comparación",
+    "datos"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Qué se gana y qué se cede?",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "subtitle": {
+     "type": "string",
+     "default": "Ejemplo ilustrativo · Comprimir un video",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "visual": {
+     "type": "enum",
+     "default": "compression",
+     "doc": "compression compara dos fotogramas; metrics usa solo los indicadores para otras decisiones.",
+     "required": false,
+     "options": [
+      "compression",
+      "metrics"
+     ]
+    },
+    "gain": {
+     "type": "object",
+     "default": {
+      "label": "Tamaño del archivo",
+      "from": 120,
+      "to": 36,
+      "unit": "MB"
+     },
+     "doc": "Ventaja {label, from, to, unit}. Usa valores positivos en la misma unidad.",
+     "required": false
+    },
+    "cost": {
+     "type": "object",
+     "default": {
+      "label": "Resolución",
+      "from": 1080,
+      "to": 480,
+      "unit": "p"
+     },
+     "doc": "Costo {label, from, to, unit}. Usa valores positivos en la misma unidad.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Qué se gana y qué se cede?",
+    "subtitle": "Ejemplo ilustrativo · Comprimir un video",
+    "visual": "compression",
+    "gain": {
+     "label": "Tamaño del archivo",
+     "from": 120,
+     "to": 36,
+     "unit": "MB"
+    },
+    "cost": {
+     "label": "Resolución",
+     "from": 1080,
+     "to": 480,
+     "unit": "p"
+    }
+   }
+  },
+  {
+   "name": "rough.codeExecution",
+   "summary": "El código avanza línea por línea. Los valores salen de las instrucciones, se combinan y aparece el resultado.",
+   "tags": [
+    "software",
+    "programación",
+    "código",
+    "tecnología"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "El código, línea por línea",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "a": {
+     "type": "number",
+     "default": 10,
+     "doc": "Primer valor.",
+     "required": false,
+     "min": -1000000,
+     "max": 1000000
+    },
+    "b": {
+     "type": "number",
+     "default": 2,
+     "doc": "Segundo valor.",
+     "required": false,
+     "min": -1000000,
+     "max": 1000000
+    },
+    "operation": {
+     "type": "enum",
+     "default": "sum",
+     "doc": "Operación que se muestra y se calcula.",
+     "required": false,
+     "options": [
+      "sum",
+      "subtract",
+      "multiply",
+      "divide"
+     ]
+    }
+   },
+   "example": {
+    "title": "El código, línea por línea",
+    "a": 10,
+    "b": 2,
+    "operation": "sum"
+   }
+  },
+  {
+   "name": "rough.debugTrace",
+   "summary": "Una prueba falla. El componente señala la operación equivocada y repite la prueba con los mismos datos.",
+   "tags": [
+    "software",
+    "programación",
+    "pruebas",
+    "depuración"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "El total de la compra está mal",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "price": {
+     "type": "number",
+     "default": 8,
+     "doc": "Precio usado en las dos pruebas.",
+     "required": false,
+     "min": 0,
+     "max": 1000000
+    },
+    "shipping": {
+     "type": "number",
+     "default": 4,
+     "doc": "Costo de envío positivo usado en las dos pruebas.",
+     "required": false,
+     "min": 0.01,
+     "max": 1000000
+    },
+    "currency": {
+     "type": "string",
+     "default": "$",
+     "doc": "Símbolo monetario de los importes.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "El total de la compra está mal",
+    "price": 8,
+    "shipping": 4,
+    "currency": "$"
+   }
+  },
+  {
+   "name": "rough.apiRequest",
+   "summary": "Una app manda una solicitud a otro servicio, recibe la respuesta y la muestra en su pantalla.",
+   "tags": [
+    "tecnología",
+    "api",
+    "software",
+    "solicitud",
+    "respuesta"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Qué hace una API?",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "app": {
+     "type": "string",
+     "default": "App del clima",
+     "doc": "Aplicación que envía la solicitud.",
+     "required": false
+    },
+    "service": {
+     "type": "string",
+     "default": "Servicio del clima",
+     "doc": "Servicio que sabe responder la pregunta.",
+     "required": false
+    },
+    "request": {
+     "type": "string",
+     "default": "Clima en La Paz",
+     "doc": "Pregunta corta que viaja al servicio.",
+     "required": false
+    },
+    "response": {
+     "type": "string",
+     "default": "18 °C",
+     "doc": "Dato que devuelve el servicio y termina en la pantalla.",
+     "required": false
+    },
+    "icon": {
+     "type": "string",
+     "default": "cloud",
+     "doc": "Boceto rough que identifica al servicio.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Qué hace una API?",
+    "app": "App del clima",
+    "service": "Servicio del clima",
+    "request": "Clima en La Paz",
+    "response": "18 °C",
+    "icon": "cloud"
+   }
+  },
+  {
+   "name": "rough.circuitSignal",
+   "summary": "Un interruptor abre o cierra el recorrido de un circuito. La lámpara muestra la consecuencia.",
+   "tags": [
+    "electrónica",
+    "circuito",
+    "energía",
+    "tecnología"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Por qué se enciende la lámpara?",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "closed": {
+     "type": "bool",
+     "default": true,
+     "doc": "Cierra el interruptor durante la demostración. false lo deja abierto.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Por qué se enciende la lámpara?",
+    "closed": true
+   }
+  },
+  {
+   "name": "rough.chipCompute",
+   "summary": "Cuatro tareas independientes pasan por el chip. Cada núcleo procesa una tarea y la devuelve terminada.",
+   "tags": [
+    "chip",
+    "hardware",
+    "procesador",
+    "paralelismo"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Qué hacen los núcleos de un chip?",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "parallel": {
+     "type": "bool",
+     "default": true,
+     "doc": "Usa cuatro núcleos a la vez. false procesa las cuatro tareas en un solo núcleo.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Qué hacen los núcleos de un chip?",
+    "parallel": true
+   }
+  },
+  {
+   "name": "rough.packetRoute",
+   "summary": "Un mensaje se divide en paquetes, toma una ruta disponible y se vuelve a ordenar en el destino.",
+   "tags": [
+    "internet",
+    "redes",
+    "paquetes",
+    "tecnología"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Cómo viaja un mensaje por Internet?",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "reroute": {
+     "type": "bool",
+     "default": true,
+     "doc": "Bloquea un tramo después del primer paquete y desvía los siguientes.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Cómo viaja un mensaje por Internet?",
+    "reroute": true
+   }
+  },
+  {
+   "name": "rough.distributedNodes",
+   "summary": "Una solicitud intenta llegar al servidor principal y, si deja de responder, usa una réplica disponible.",
+   "tags": [
+    "infraestructura",
+    "nodos",
+    "réplica",
+    "servidor"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Qué pasa si falla un servidor?",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "fail": {
+     "type": "bool",
+     "default": true,
+     "doc": "El principal deja de responder. false muestra el recorrido normal.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Qué pasa si falla un servidor?",
+    "fail": true
+   }
+  },
+  {
+   "name": "rough.cloudScale",
+   "summary": "Entran nueve solicitudes. La cola baja cuando se agregan servidores y se reparte el trabajo.",
+   "tags": [
+    "nube",
+    "servidor",
+    "demanda",
+    "escalado"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Qué pasa cuando llegan muchas solicitudes?",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "scale": {
+     "type": "bool",
+     "default": true,
+     "doc": "Agrega dos servidores para atender la cola en el mismo intervalo.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Qué pasa cuando llegan muchas solicitudes?",
+    "scale": true
+   }
+  },
+  {
+   "name": "rough.softwareDelivery",
+   "summary": "La nueva versión pasa por pruebas, llega a un grupo piloto y se amplía o vuelve a la versión anterior.",
+   "tags": [
+    "software",
+    "actualización",
+    "pruebas",
+    "despliegue"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Cómo llega una actualización a tu app?",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "rollback": {
+     "type": "bool",
+     "default": true,
+     "doc": "Simula una falla en el piloto y recupera la versión anterior. false amplía la actualización.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Cómo llega una actualización a tu app?",
+    "rollback": true
+   }
+  },
+  {
+   "name": "rough.aiInference",
+   "summary": "La IA agrega fragmentos a una respuesta. Al elegir otra continuación, cambian las siguientes opciones.",
+   "tags": [
+    "inteligencia artificial",
+    "texto",
+    "predicción",
+    "tecnología"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "¿Cómo escribe una respuesta una IA?",
+     "doc": "Título corto de la escena.",
+     "required": false
+    },
+    "alternate": {
+     "type": "bool",
+     "default": false,
+     "doc": "Demuestra otra continuación posible desde el mismo comienzo.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Cómo escribe una respuesta una IA?",
+    "alternate": false
    }
   },
   {
@@ -32093,6 +35784,2558 @@
       "estilo": "titulo"
      }
     ]
+   }
+  },
+  {
+   "name": "titanes.decisiveVote",
+   "summary": "Revela el recuento frente al umbral y señala el resultado. Para consejos, parlamentos y comités.",
+   "tags": [
+    "editorial",
+    "titanes",
+    "votación",
+    "poder"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "doc": "Titular de la escena; de dos a siete palabras.",
+     "required": true
+    },
+    "kicker": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto breve sobre el titular.",
+     "required": false
+    },
+    "source": {
+     "type": "string",
+     "default": "",
+     "doc": "Referencia breve visible o identificación de ejemplo ficticio.",
+     "required": false
+    },
+    "locale": {
+     "type": "enum",
+     "default": "es-419",
+     "doc": "Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma.",
+     "required": false,
+     "options": [
+      "es-419",
+      "en-US",
+      "pt-BR"
+     ]
+    },
+    "yes": {
+     "type": "number",
+     "doc": "Votos a favor, enteros.",
+     "required": true,
+     "min": 0,
+     "max": 300
+    },
+    "no": {
+     "type": "number",
+     "doc": "Votos en contra, enteros.",
+     "required": true,
+     "min": 0,
+     "max": 300
+    },
+    "abstain": {
+     "type": "number",
+     "default": 0,
+     "doc": "Abstenciones, enteras.",
+     "required": false,
+     "min": 0,
+     "max": 300
+    },
+    "threshold": {
+     "type": "number",
+     "doc": "Umbral de aprobación, entero.",
+     "required": true,
+     "min": 1,
+     "max": 300
+    }
+   },
+   "example": {
+    "title": "Una mayoría mínima",
+    "kicker": "VOTACIÓN DECISIVA",
+    "yes": 9,
+    "no": 6,
+    "abstain": 2,
+    "threshold": 9,
+    "source": "EJEMPLO FICTICIO"
+   }
+  },
+  {
+   "name": "titanes.controlNetwork",
+   "summary": "Compara participación de capital y derechos de voto en la misma entidad.",
+   "tags": [
+    "editorial",
+    "titanes",
+    "propiedad",
+    "poder"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "doc": "Titular de la escena; de dos a siete palabras.",
+     "required": true
+    },
+    "kicker": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto breve sobre el titular.",
+     "required": false
+    },
+    "source": {
+     "type": "string",
+     "default": "",
+     "doc": "Referencia breve visible o identificación de ejemplo ficticio.",
+     "required": false
+    },
+    "locale": {
+     "type": "enum",
+     "default": "es-419",
+     "doc": "Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma.",
+     "required": false,
+     "options": [
+      "es-419",
+      "en-US",
+      "pt-BR"
+     ]
+    },
+    "entity": {
+     "type": "string",
+     "doc": "Nombre de la entidad controlada.",
+     "required": true
+    },
+    "owners": {
+     "type": "array",
+     "doc": "Entre 1 y 4 objetos {label,equity,votes}. equity y votes son porcentajes de 0 a 100.",
+     "required": true
+    }
+   },
+   "example": {
+    "title": "El voto pesa más",
+    "kicker": "RED DE CONTROL",
+    "entity": "GRUPO VÉRTICE",
+    "owners": [
+     {
+      "label": "Fondo estratégico",
+      "equity": 25,
+      "votes": 55
+     },
+     {
+      "label": "Familia fundadora",
+      "equity": 35,
+      "votes": 30
+     },
+     {
+      "label": "Capital disperso",
+      "equity": 40,
+      "votes": 15
+     }
+    ],
+    "source": "EJEMPLO FICTICIO"
+   }
+  },
+  {
+   "name": "titanes.recoveryWaterfall",
+   "summary": "Distribuye el efectivo disponible por prioridad de cobro y muestra los reclamos sin cubrir.",
+   "tags": [
+    "editorial",
+    "titanes",
+    "reparto",
+    "deuda"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "doc": "Titular de la escena; de dos a siete palabras.",
+     "required": true
+    },
+    "kicker": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto breve sobre el titular.",
+     "required": false
+    },
+    "source": {
+     "type": "string",
+     "default": "",
+     "doc": "Referencia breve visible o identificación de ejemplo ficticio.",
+     "required": false
+    },
+    "locale": {
+     "type": "enum",
+     "default": "es-419",
+     "doc": "Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma.",
+     "required": false,
+     "options": [
+      "es-419",
+      "en-US",
+      "pt-BR"
+     ]
+    },
+    "funds": {
+     "type": "number",
+     "doc": "Monto total a repartir en la unidad indicada.",
+     "required": true,
+     "min": 0
+    },
+    "claims": {
+     "type": "array",
+     "doc": "Entre 1 y 5 objetos {label,amount}, en estricto orden de prioridad. amount debe ser mayor que cero.",
+     "required": true
+    },
+    "unit": {
+     "type": "string",
+     "default": "",
+     "doc": "Unidad de las cantidades. Ejemplos: M USD, %, millones.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "El dinero se agota",
+    "kicker": "CASCADA DE COBRO",
+    "funds": 72,
+    "unit": "M USD",
+    "claims": [
+     {
+      "label": "Deuda garantizada",
+      "amount": 48
+     },
+     {
+      "label": "Sueldos pendientes",
+      "amount": 12
+     },
+     {
+      "label": "Proveedores",
+      "amount": 26
+     },
+     {
+      "label": "Accionistas",
+      "amount": 20
+     }
+    ],
+    "source": "EJEMPLO FICTICIO"
+   }
+  },
+  {
+   "name": "titanes.cashPressure",
+   "summary": "Acumula entradas y salidas en orden para señalar el pago que lleva la caja por debajo de cero.",
+   "tags": [
+    "editorial",
+    "titanes",
+    "liquidez",
+    "dinero"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "doc": "Titular de la escena; de dos a siete palabras.",
+     "required": true
+    },
+    "kicker": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto breve sobre el titular.",
+     "required": false
+    },
+    "source": {
+     "type": "string",
+     "default": "",
+     "doc": "Referencia breve visible o identificación de ejemplo ficticio.",
+     "required": false
+    },
+    "locale": {
+     "type": "enum",
+     "default": "es-419",
+     "doc": "Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma.",
+     "required": false,
+     "options": [
+      "es-419",
+      "en-US",
+      "pt-BR"
+     ]
+    },
+    "opening": {
+     "type": "number",
+     "doc": "Saldo de apertura.",
+     "required": true
+    },
+    "flows": {
+     "type": "array",
+     "doc": "Entre 2 y 5 objetos {label,amount}. Cobros positivos y pagos negativos, en orden cronológico.",
+     "required": true
+    },
+    "unit": {
+     "type": "string",
+     "default": "",
+     "doc": "Unidad de las cantidades. Ejemplos: M USD, %, millones.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "La caja se rompe",
+    "kicker": "LIQUIDEZ",
+    "opening": 35,
+    "unit": "M USD",
+    "flows": [
+     {
+      "label": "Cobranza del mes",
+      "amount": 14
+     },
+     {
+      "label": "Nómina",
+      "amount": -20
+     },
+     {
+      "label": "Vencimiento de deuda",
+      "amount": -42
+     }
+    ],
+    "source": "EJEMPLO FICTICIO"
+   }
+  },
+  {
+   "name": "titanes.pressRoom",
+   "summary": "Declaración institucional con atril, micrófonos y cámara en capas. Para el anuncio público de una decisión.",
+   "tags": [
+    "editorial",
+    "titanes",
+    "poder",
+    "escenario"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "doc": "Titular de la escena; de dos a siete palabras.",
+     "required": true
+    },
+    "kicker": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto breve sobre el titular.",
+     "required": false
+    },
+    "source": {
+     "type": "string",
+     "default": "",
+     "doc": "Referencia breve visible o identificación de ejemplo ficticio.",
+     "required": false
+    },
+    "locale": {
+     "type": "enum",
+     "default": "es-419",
+     "doc": "Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma.",
+     "required": false,
+     "options": [
+      "es-419",
+      "en-US",
+      "pt-BR"
+     ]
+    },
+    "speaker": {
+     "type": "enum",
+     "doc": "Figura simbólica que ocupa el atril.",
+     "required": true,
+     "options": [
+      "governor",
+      "reporter",
+      "witness"
+     ]
+    },
+    "speakerName": {
+     "type": "string",
+     "default": "",
+     "doc": "Nombre del rol o identificación visible de un personaje simbólico.",
+     "required": false
+    },
+    "role": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto breve de la intervención.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "La decisión se anuncia",
+    "kicker": "SALA DE PRENSA",
+    "speaker": "governor",
+    "speakerName": "Portavoz del consejo",
+    "role": "Comunicado extraordinario",
+    "source": "EJEMPLO FICTICIO"
+   }
+  },
+  {
+   "name": "titanes.decisionTimeline",
+   "summary": "Vincula fecha, acción y responsable en una secuencia corta de decisiones verificables.",
+   "tags": [
+    "editorial",
+    "titanes",
+    "fechas",
+    "decisiones"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "doc": "Titular de la escena; de dos a siete palabras.",
+     "required": true
+    },
+    "kicker": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto breve sobre el titular.",
+     "required": false
+    },
+    "source": {
+     "type": "string",
+     "default": "",
+     "doc": "Referencia breve visible o identificación de ejemplo ficticio.",
+     "required": false
+    },
+    "locale": {
+     "type": "enum",
+     "default": "es-419",
+     "doc": "Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma.",
+     "required": false,
+     "options": [
+      "es-419",
+      "en-US",
+      "pt-BR"
+     ]
+    },
+    "events": {
+     "type": "array",
+     "doc": "Entre 2 y 4 objetos {date,label,actor}, en orden temporal.",
+     "required": true
+    }
+   },
+   "example": {
+    "title": "Cuatro días decisivos",
+    "kicker": "CRONOLOGÍA",
+    "events": [
+     {
+      "date": "02 MAY",
+      "label": "Llega el aviso",
+      "actor": "Auditoría interna"
+     },
+     {
+      "date": "03 MAY",
+      "label": "Se suspende el pago",
+      "actor": "Tesorería"
+     },
+     {
+      "date": "05 MAY",
+      "label": "Votación reservada",
+      "actor": "Directorio"
+     },
+     {
+      "date": "06 MAY",
+      "label": "Sale el comunicado",
+      "actor": "Portavocía"
+     }
+    ],
+    "source": "EJEMPLO FICTICIO"
+   }
+  },
+  {
+   "name": "titanes.statementOutcome",
+   "summary": "Mantiene una declaración atribuida y revela después el resultado que permite contrastarla.",
+   "tags": [
+    "editorial",
+    "titanes",
+    "cita",
+    "evidencia"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "doc": "Titular de la escena; de dos a siete palabras.",
+     "required": true
+    },
+    "kicker": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto breve sobre el titular.",
+     "required": false
+    },
+    "source": {
+     "type": "string",
+     "default": "",
+     "doc": "Referencia breve visible o identificación de ejemplo ficticio.",
+     "required": false
+    },
+    "locale": {
+     "type": "enum",
+     "default": "es-419",
+     "doc": "Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma.",
+     "required": false,
+     "options": [
+      "es-419",
+      "en-US",
+      "pt-BR"
+     ]
+    },
+    "statement": {
+     "type": "string",
+     "doc": "Cita breve o declaración resumida.",
+     "required": true
+    },
+    "attribution": {
+     "type": "string",
+     "doc": "Autor y fecha de la declaración.",
+     "required": true
+    },
+    "outcome": {
+     "type": "string",
+     "doc": "Hecho verificable presentado después.",
+     "required": true
+    },
+    "evidence": {
+     "type": "string",
+     "doc": "Referencia breve del dato o documento posterior.",
+     "required": true
+    }
+   },
+   "example": {
+    "title": "La promesa y el cierre",
+    "kicker": "DECLARACIÓN FRENTE AL RESULTADO",
+    "statement": "«La línea seguirá abierta».",
+    "attribution": "Dirección · 3 de mayo",
+    "outcome": "La producción se detuvo seis semanas después.",
+    "evidence": "Acta de operaciones · 14 de junio",
+    "source": "EJEMPLO FICTICIO"
+   }
+  },
+  {
+   "name": "titanes.influenceMap",
+   "summary": "Ubica activos y rutas verificadas con geometría y posiciones aportadas por el episodio.",
+   "tags": [
+    "editorial",
+    "titanes",
+    "mapa",
+    "infraestructura"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "doc": "Titular de la escena; de dos a siete palabras.",
+     "required": true
+    },
+    "kicker": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto breve sobre el titular.",
+     "required": false
+    },
+    "source": {
+     "type": "string",
+     "default": "",
+     "doc": "Referencia breve visible o identificación de ejemplo ficticio.",
+     "required": false
+    },
+    "locale": {
+     "type": "enum",
+     "default": "es-419",
+     "doc": "Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma.",
+     "required": false,
+     "options": [
+      "es-419",
+      "en-US",
+      "pt-BR"
+     ]
+    },
+    "regions": {
+     "type": "array",
+     "doc": "De 1 a 8 objetos con outline: lista de 3 a 48 puntos [x,y] normalizados. Geometría aportada, sin geocodificación automática.",
+     "required": true
+    },
+    "locations": {
+     "type": "array",
+     "doc": "De 1 a 8 objetos {label,x,y} con coordenadas de 0 a 1.",
+     "required": true
+    },
+    "routes": {
+     "type": "array",
+     "doc": "De 0 a 10 objetos {from,to} con índices dentro de locations, desde cero.",
+     "required": true
+    },
+    "note": {
+     "type": "string",
+     "default": "",
+     "doc": "Leyenda, alcance cartográfico o aclaración de un esquema.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "Cuatro puntos de control",
+    "kicker": "MAPA DE INFLUENCIA",
+    "regions": [
+     {
+      "outline": [
+       [
+        0.03,
+        0.2
+       ],
+       [
+        0.19,
+        0.08
+       ],
+       [
+        0.36,
+        0.18
+       ],
+       [
+        0.51,
+        0.35
+       ],
+       [
+        0.49,
+        0.57
+       ],
+       [
+        0.38,
+        0.74
+       ],
+       [
+        0.21,
+        0.81
+       ],
+       [
+        0.08,
+        0.61
+       ]
+      ]
+     },
+     {
+      "outline": [
+       [
+        0.54,
+        0.13
+       ],
+       [
+        0.66,
+        0.07
+       ],
+       [
+        0.92,
+        0.18
+       ],
+       [
+        0.99,
+        0.36
+       ],
+       [
+        0.91,
+        0.56
+       ],
+       [
+        0.83,
+        0.65
+       ],
+       [
+        0.62,
+        0.57
+       ],
+       [
+        0.57,
+        0.36
+       ]
+      ]
+     },
+     {
+      "outline": [
+       [
+        0.53,
+        0.68
+       ],
+       [
+        0.68,
+        0.61
+       ],
+       [
+        0.88,
+        0.71
+       ],
+       [
+        0.94,
+        0.85
+       ],
+       [
+        0.74,
+        0.93
+       ],
+       [
+        0.58,
+        0.87
+       ]
+      ]
+     }
+    ],
+    "locations": [
+     {
+      "label": "Puerto",
+      "x": 0.18,
+      "y": 0.36
+     },
+     {
+      "label": "Planta",
+      "x": 0.42,
+      "y": 0.56
+     },
+     {
+      "label": "Terminal",
+      "x": 0.76,
+      "y": 0.34
+     },
+     {
+      "label": "Centro de distribución",
+      "x": 0.73,
+      "y": 0.77
+     }
+    ],
+    "routes": [
+     {
+      "from": 0,
+      "to": 1
+     },
+     {
+      "from": 1,
+      "to": 2
+     },
+     {
+      "from": 2,
+      "to": 3
+     }
+    ],
+    "note": "Esquema de una red logística ficticia",
+    "source": "EJEMPLO FICTICIO"
+   }
+  },
+  {
+   "name": "titanes.evidenceDesk",
+   "summary": "Incorpora documentos en secuencia y resalta la pieza que conecta la investigación.",
+   "tags": [
+    "editorial",
+    "titanes",
+    "investigación",
+    "archivo"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "doc": "Titular de la escena; de dos a siete palabras.",
+     "required": true
+    },
+    "kicker": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto breve sobre el titular.",
+     "required": false
+    },
+    "source": {
+     "type": "string",
+     "default": "",
+     "doc": "Referencia breve visible o identificación de ejemplo ficticio.",
+     "required": false
+    },
+    "locale": {
+     "type": "enum",
+     "default": "es-419",
+     "doc": "Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma.",
+     "required": false,
+     "options": [
+      "es-419",
+      "en-US",
+      "pt-BR"
+     ]
+    },
+    "items": {
+     "type": "array",
+     "doc": "De 2 a 4 objetos {kind,label,detail}. kind admite photo, minutes o record.",
+     "required": true
+    },
+    "focus": {
+     "type": "number",
+     "doc": "Índice desde cero del documento que recibe el foco. Por defecto, el último.",
+     "required": false,
+     "min": 0,
+     "max": 3
+    },
+    "photo": {
+     "type": "image",
+     "doc": "ID opcional de una foto entregada con el episodio; se usa en los espacios photo.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "El acta cambia el caso",
+    "kicker": "MESA DE PRUEBAS",
+    "focus": 1,
+    "photo": "/api/v1/explainer/files/_tools/explainer-kit/designs/titanes/samples/editorial/sample-entry.webp",
+    "items": [
+     {
+      "kind": "photo",
+      "label": "Acceso al complejo",
+      "detail": "Imagen ilustrativa de la entrada."
+     },
+     {
+      "kind": "minutes",
+      "label": "Acta del directorio",
+      "detail": "La instrucción de cierre figura antes del anuncio."
+     },
+     {
+      "kind": "record",
+      "label": "Registro de pagos",
+      "detail": "La fecha permite cotejar ambos documentos."
+     }
+    ],
+    "source": "EJEMPLO FICTICIO"
+   }
+  },
+  {
+   "name": "titanes.impactDistribution",
+   "summary": "Revela el efecto de una misma decisión sobre cada grupo con su métrica y consecuencia.",
+   "tags": [
+    "editorial",
+    "titanes",
+    "impacto",
+    "consecuencias"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "doc": "Titular de la escena; de dos a siete palabras.",
+     "required": true
+    },
+    "kicker": {
+     "type": "string",
+     "default": "",
+     "doc": "Contexto breve sobre el titular.",
+     "required": false
+    },
+    "source": {
+     "type": "string",
+     "default": "",
+     "doc": "Referencia breve visible o identificación de ejemplo ficticio.",
+     "required": false
+    },
+    "locale": {
+     "type": "enum",
+     "default": "es-419",
+     "doc": "Idioma de etiquetas internas y formato numérico. Escribe los textos en este mismo idioma.",
+     "required": false,
+     "options": [
+      "es-419",
+      "en-US",
+      "pt-BR"
+     ]
+    },
+    "groups": {
+     "type": "array",
+     "doc": "De 2 a 4 objetos {label,value,detail}. value contiene una métrica breve con su unidad.",
+     "required": true
+    }
+   },
+   "example": {
+    "title": "Quién absorbió el costo",
+    "kicker": "REPARTO DEL COSTO",
+    "groups": [
+     {
+      "label": "Trabajadores",
+      "value": "120 empleos",
+      "detail": "Puestos que desaparecen con el cierre."
+     },
+     {
+      "label": "Proveedores",
+      "value": "26 M USD",
+      "detail": "Reclamos comerciales pendientes."
+     },
+     {
+      "label": "Clientes",
+      "value": "6 semanas",
+      "detail": "Tiempo de espera por el traslado."
+     },
+     {
+      "label": "Contribuyentes",
+      "value": "18 M USD",
+      "detail": "Fondos públicos comprometidos."
+     }
+    ],
+    "source": "EJEMPLO FICTICIO"
+   }
+  },
+  {
+   "name": "titanes.gatekeeper",
+   "summary": "Muestra quién controla el acceso y qué condición impone antes de abrirlo o negarlo.",
+   "tags": [
+    "editorial",
+    "dramatic scenes",
+    "acceso",
+    "monopolio"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": null,
+     "doc": "Titular visible. Recomendado entre dos y siete palabras.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "kicker": {
+     "type": "string",
+     "default": null,
+     "doc": "Rótulo breve que acompaña al titular.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "outcome": {
+     "type": "string",
+     "default": null,
+     "doc": "Frase que aparece al resolver el momento. Recomendado hasta seis palabras.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "source": {
+     "type": "string",
+     "default": null,
+     "doc": "Identificación de una recreación o referencia breve del material.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "background": {
+     "type": "color",
+     "default": "#123D82",
+     "doc": "Color base de la escena en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "light": {
+     "type": "color",
+     "default": "#333B41",
+     "doc": "Color de la iluminación ambiental en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "ink": {
+     "type": "color",
+     "default": "#F8F3EA",
+     "doc": "Color del titular en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "muted": {
+     "type": "color",
+     "default": "#D9E7FF",
+     "doc": "Color de los rótulos secundarios en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "accent": {
+     "type": "color",
+     "default": "#D9E7FF",
+     "doc": "Color del elemento que se revela, en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "set": {
+     "type": "string",
+     "default": "",
+     "doc": "ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "revealAt": {
+     "type": "number",
+     "default": 0.4,
+     "doc": "Fracción de la duración del plano en que empieza a revelarse la acción.",
+     "required": false,
+     "options": null,
+     "min": 0.15,
+     "max": 0.82
+    },
+    "drift": {
+     "type": "number",
+     "default": 0.035,
+     "doc": "Intensidad del acercamiento de cámara. Cero mantiene la cámara fija.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 0.1
+    },
+    "cast": {
+     "type": "object",
+     "default": null,
+     "doc": "Sustituye figuras por ID y pose aprobados. Roles: authority, applicant. Formato {rol:{asset,pose?}}.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "condition": {
+     "type": "string",
+     "default": null,
+     "doc": "Condición de acceso, hasta seis palabras.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "access": {
+     "type": "enum",
+     "default": null,
+     "doc": "Estado resultante.",
+     "required": true,
+     "options": [
+      "open",
+      "denied",
+      "pending"
+     ],
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "La llave del mercado",
+    "kicker": "CONTROL DE ACCESO",
+    "condition": "Aceptar sus condiciones",
+    "access": "denied",
+    "outcome": "El paso sigue cerrado",
+    "source": "RECREACIÓN · EJEMPLO FICTICIO",
+    "accent": "#D9E7FF",
+    "background": "#123D82"
+   }
+  },
+  {
+   "name": "titanes.bargainingTable",
+   "summary": "Enfrenta a dos partes y desliza sus condiciones hacia el centro de la negociación.",
+   "tags": [
+    "editorial",
+    "dramatic scenes",
+    "acuerdo",
+    "negociación"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": null,
+     "doc": "Titular visible. Recomendado entre dos y siete palabras.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "kicker": {
+     "type": "string",
+     "default": null,
+     "doc": "Rótulo breve que acompaña al titular.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "outcome": {
+     "type": "string",
+     "default": null,
+     "doc": "Frase que aparece al resolver el momento. Recomendado hasta seis palabras.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "source": {
+     "type": "string",
+     "default": null,
+     "doc": "Identificación de una recreación o referencia breve del material.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "background": {
+     "type": "color",
+     "default": "#741B2C",
+     "doc": "Color base de la escena en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "light": {
+     "type": "color",
+     "default": "#333B41",
+     "doc": "Color de la iluminación ambiental en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "ink": {
+     "type": "color",
+     "default": "#F8F3EA",
+     "doc": "Color del titular en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "muted": {
+     "type": "color",
+     "default": "#FFE3DA",
+     "doc": "Color de los rótulos secundarios en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "accent": {
+     "type": "color",
+     "default": "#FFE3DA",
+     "doc": "Color del elemento que se revela, en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "set": {
+     "type": "string",
+     "default": "",
+     "doc": "ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "revealAt": {
+     "type": "number",
+     "default": 0.4,
+     "doc": "Fracción de la duración del plano en que empieza a revelarse la acción.",
+     "required": false,
+     "options": null,
+     "min": 0.15,
+     "max": 0.82
+    },
+    "drift": {
+     "type": "number",
+     "default": 0.035,
+     "doc": "Intensidad del acercamiento de cámara. Cero mantiene la cámara fija.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 0.1
+    },
+    "cast": {
+     "type": "object",
+     "default": null,
+     "doc": "Sustituye figuras por ID y pose aprobados. Roles: first, second. Formato {rol:{asset,pose?}}.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "firstTerm": {
+     "type": "string",
+     "default": null,
+     "doc": "Primera condición pactada o puesta sobre la mesa.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "secondTerm": {
+     "type": "string",
+     "default": null,
+     "doc": "Segunda condición pactada o puesta sobre la mesa.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "El trato entre rivales",
+    "kicker": "NEGOCIACIÓN",
+    "firstTerm": "Acceso al software",
+    "secondTerm": "Inversión de respaldo",
+    "outcome": "Los dos ceden",
+    "source": "RECREACIÓN · EJEMPLO FICTICIO",
+    "accent": "#FFE3DA",
+    "background": "#741B2C"
+   }
+  },
+  {
+   "name": "titanes.dependencyChain",
+   "summary": "Revela la pieza externa de la que depende un producto o servicio y el efecto de perderla.",
+   "tags": [
+    "editorial",
+    "dramatic scenes",
+    "infraestructura",
+    "dependencia"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": null,
+     "doc": "Titular visible. Recomendado entre dos y siete palabras.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "kicker": {
+     "type": "string",
+     "default": null,
+     "doc": "Rótulo breve que acompaña al titular.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "outcome": {
+     "type": "string",
+     "default": null,
+     "doc": "Frase que aparece al resolver el momento. Recomendado hasta seis palabras.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "source": {
+     "type": "string",
+     "default": null,
+     "doc": "Identificación de una recreación o referencia breve del material.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "background": {
+     "type": "color",
+     "default": "#101316",
+     "doc": "Color base de la escena en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "light": {
+     "type": "color",
+     "default": "#333B41",
+     "doc": "Color de la iluminación ambiental en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "ink": {
+     "type": "color",
+     "default": "#F1ECE2",
+     "doc": "Color del titular en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "muted": {
+     "type": "color",
+     "default": "#ADB4B6",
+     "doc": "Color de los rótulos secundarios en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "accent": {
+     "type": "color",
+     "default": "#A4BBC1",
+     "doc": "Color del elemento que se revela, en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "set": {
+     "type": "string",
+     "default": "titanes-place-data-center",
+     "doc": "ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "revealAt": {
+     "type": "number",
+     "default": 0.4,
+     "doc": "Fracción de la duración del plano en que empieza a revelarse la acción.",
+     "required": false,
+     "options": null,
+     "min": 0.15,
+     "max": 0.82
+    },
+    "drift": {
+     "type": "number",
+     "default": 0.035,
+     "doc": "Intensidad del acercamiento de cámara. Cero mantiene la cámara fija.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 0.1
+    },
+    "cast": {
+     "type": "object",
+     "default": null,
+     "doc": "Sustituye figuras por ID y pose aprobados. Roles: operator. Formato {rol:{asset,pose?}}.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "product": {
+     "type": "string",
+     "default": null,
+     "doc": "Producto o servicio que figura en el primer extremo.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "dependency": {
+     "type": "string",
+     "default": null,
+     "doc": "Pieza externa de la que depende.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "status": {
+     "type": "enum",
+     "default": null,
+     "doc": "Estado de la dependencia.",
+     "required": true,
+     "options": [
+      "linked",
+      "interrupted",
+      "atRisk"
+     ],
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "La pieza indispensable",
+    "kicker": "DEPENDENCIA",
+    "product": "Servicio global",
+    "dependency": "Proveedor de nube",
+    "status": "interrupted",
+    "outcome": "Sin esa pieza se detiene",
+    "source": "RECREACIÓN · EJEMPLO FICTICIO",
+    "accent": "#A4BBC1"
+   }
+  },
+  {
+   "name": "titanes.attentionShift",
+   "summary": "Enfrenta dos plataformas con el mismo indicador y periodo; revela los valores después del gesto cotidiano.",
+   "tags": [
+    "editorial",
+    "dramatic scenes",
+    "plataformas",
+    "audiencia",
+    "datos"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": null,
+     "doc": "Titular visible. Recomendado entre dos y siete palabras.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "kicker": {
+     "type": "string",
+     "default": null,
+     "doc": "Rótulo breve que acompaña al titular.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "outcome": {
+     "type": "string",
+     "default": null,
+     "doc": "Frase que aparece al resolver el momento. Recomendado hasta seis palabras.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "source": {
+     "type": "string",
+     "default": null,
+     "doc": "Identificación de una recreación o referencia breve del material.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "background": {
+     "type": "color",
+     "default": "#101316",
+     "doc": "Color base de la escena en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "light": {
+     "type": "color",
+     "default": "#333B41",
+     "doc": "Color de la iluminación ambiental en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "ink": {
+     "type": "color",
+     "default": "#F1ECE2",
+     "doc": "Color del titular en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "muted": {
+     "type": "color",
+     "default": "#ADB4B6",
+     "doc": "Color de los rótulos secundarios en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "accent": {
+     "type": "color",
+     "default": "#ABC2BF",
+     "doc": "Color del elemento que se revela, en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "set": {
+     "type": "string",
+     "default": "titanes-place-trading-floor",
+     "doc": "ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "revealAt": {
+     "type": "number",
+     "default": 0.4,
+     "doc": "Fracción de la duración del plano en que empieza a revelarse la acción.",
+     "required": false,
+     "options": null,
+     "min": 0.15,
+     "max": 0.82
+    },
+    "drift": {
+     "type": "number",
+     "default": 0.035,
+     "doc": "Intensidad del acercamiento de cámara. Cero mantiene la cámara fija.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 0.1
+    },
+    "cast": {
+     "type": "object",
+     "default": null,
+     "doc": "Sustituye figuras por ID y pose aprobados. Roles: viewer. Formato {rol:{asset,pose?}}.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "firstName": {
+     "type": "string",
+     "default": null,
+     "doc": "Nombre de la primera plataforma.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "secondName": {
+     "type": "string",
+     "default": null,
+     "doc": "Nombre de la segunda plataforma.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "firstValue": {
+     "type": "number",
+     "default": null,
+     "doc": "Primer valor de la métrica.",
+     "required": true,
+     "options": null,
+     "min": 0,
+     "max": 1000000000
+    },
+    "secondValue": {
+     "type": "number",
+     "default": null,
+     "doc": "Segundo valor de la misma métrica.",
+     "required": true,
+     "options": null,
+     "min": 0,
+     "max": 1000000000
+    },
+    "metric": {
+     "type": "string",
+     "default": null,
+     "doc": "Unidad y periodo comparables en una sola línea.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "locale": {
+     "type": "enum",
+     "default": "es-419",
+     "doc": "Formato de los valores. Escribe los rótulos en el idioma del episodio.",
+     "required": false,
+     "options": [
+      "es-419",
+      "en-US",
+      "pt-BR"
+     ],
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "La pelea por minutos",
+    "kicker": "ATENCIÓN",
+    "firstName": "Red A",
+    "secondName": "Red B",
+    "firstValue": 42,
+    "secondValue": 27,
+    "metric": "Minutos diarios · mismo mes",
+    "source": "RECREACIÓN · EJEMPLO FICTICIO",
+    "accent": "#ABC2BF"
+   }
+  },
+  {
+   "name": "titanes.beforeTheApplause",
+   "summary": "Sostiene la pausa de un discurso y revela la reacción observada. Admite un clip de archivo mudo.",
+   "tags": [
+    "editorial",
+    "dramatic scenes",
+    "oratoria",
+    "multitud",
+    "archivo"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": null,
+     "doc": "Titular visible. Recomendado entre dos y siete palabras.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "kicker": {
+     "type": "string",
+     "default": null,
+     "doc": "Rótulo breve que acompaña al titular.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "outcome": {
+     "type": "string",
+     "default": null,
+     "doc": "Frase que aparece al resolver el momento. Recomendado hasta seis palabras.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "source": {
+     "type": "string",
+     "default": null,
+     "doc": "Identificación de una recreación o referencia breve del material.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "background": {
+     "type": "color",
+     "default": "#101316",
+     "doc": "Color base de la escena en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "light": {
+     "type": "color",
+     "default": "#333B41",
+     "doc": "Color de la iluminación ambiental en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "ink": {
+     "type": "color",
+     "default": "#F1ECE2",
+     "doc": "Color del titular en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "muted": {
+     "type": "color",
+     "default": "#ADB4B6",
+     "doc": "Color de los rótulos secundarios en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "accent": {
+     "type": "color",
+     "default": "#CAB798",
+     "doc": "Color del elemento que se revela, en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "set": {
+     "type": "string",
+     "default": "titanes-place-legislative-chamber",
+     "doc": "ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "revealAt": {
+     "type": "number",
+     "default": 0.4,
+     "doc": "Fracción de la duración del plano en que empieza a revelarse la acción.",
+     "required": false,
+     "options": null,
+     "min": 0.15,
+     "max": 0.82
+    },
+    "drift": {
+     "type": "number",
+     "default": 0.035,
+     "doc": "Intensidad del acercamiento de cámara. Cero mantiene la cámara fija.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 0.1
+    },
+    "cast": {
+     "type": "object",
+     "default": null,
+     "doc": "Sustituye figuras por ID y pose aprobados. Roles: speaker. Formato {rol:{asset,pose?}}.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "line": {
+     "type": "string",
+     "default": null,
+     "doc": "Frase breve del orador o descripción de la pausa. Atribuye las citas textuales.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "reaction": {
+     "type": "enum",
+     "default": null,
+     "doc": "Reacción que se muestra.",
+     "required": true,
+     "options": [
+      "applause",
+      "objection",
+      "silence"
+     ],
+     "min": null,
+     "max": null
+    },
+    "archiveClip": {
+     "type": "video",
+     "default": null,
+     "doc": "ID opcional del clip mudo entregado con el episodio. Su reacción debe respaldar el relato.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "start": {
+     "type": "number",
+     "default": 0,
+     "doc": "Segundo inicial dentro del clip de archivo.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 3600
+    }
+   },
+   "example": {
+    "title": "La sala contiene el aire",
+    "kicker": "DISCURSO",
+    "line": "Una pausa antes de la respuesta",
+    "reaction": "applause",
+    "outcome": "La sala responde",
+    "source": "RECREACIÓN · EJEMPLO FICTICIO",
+    "accent": "#CAB798"
+   }
+  },
+  {
+   "name": "titanes.theDissentingSeat",
+   "summary": "Enfoca a quien formula una objeción y sostiene el plano para revelar qué hizo la autoridad.",
+   "tags": [
+    "editorial",
+    "dramatic scenes",
+    "objeción",
+    "poder"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": null,
+     "doc": "Titular visible. Recomendado entre dos y siete palabras.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "kicker": {
+     "type": "string",
+     "default": null,
+     "doc": "Rótulo breve que acompaña al titular.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "outcome": {
+     "type": "string",
+     "default": null,
+     "doc": "Frase que aparece al resolver el momento. Recomendado hasta seis palabras.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "source": {
+     "type": "string",
+     "default": null,
+     "doc": "Identificación de una recreación o referencia breve del material.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "background": {
+     "type": "color",
+     "default": "#101316",
+     "doc": "Color base de la escena en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "light": {
+     "type": "color",
+     "default": "#333B41",
+     "doc": "Color de la iluminación ambiental en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "ink": {
+     "type": "color",
+     "default": "#F1ECE2",
+     "doc": "Color del titular en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "muted": {
+     "type": "color",
+     "default": "#ADB4B6",
+     "doc": "Color de los rótulos secundarios en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "accent": {
+     "type": "color",
+     "default": "#B8BFAE",
+     "doc": "Color del elemento que se revela, en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "set": {
+     "type": "string",
+     "default": "titanes-place-legislative-chamber",
+     "doc": "ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "revealAt": {
+     "type": "number",
+     "default": 0.4,
+     "doc": "Fracción de la duración del plano en que empieza a revelarse la acción.",
+     "required": false,
+     "options": null,
+     "min": 0.15,
+     "max": 0.82
+    },
+    "drift": {
+     "type": "number",
+     "default": 0.035,
+     "doc": "Intensidad del acercamiento de cámara. Cero mantiene la cámara fija.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 0.1
+    },
+    "cast": {
+     "type": "object",
+     "default": null,
+     "doc": "Sustituye figuras por ID y pose aprobados. Roles: dissenter, chair. Formato {rol:{asset,pose?}}.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "objection": {
+     "type": "string",
+     "default": null,
+     "doc": "Objeción concreta, resumida en una línea.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "response": {
+     "type": "enum",
+     "default": null,
+     "doc": "Lo que hizo quien presidía.",
+     "required": true,
+     "options": [
+      "heard",
+      "dismissed",
+      "deferred"
+     ],
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "Alguien decide hablar",
+    "kicker": "OBJECIÓN",
+    "objection": "El cálculo no cierra",
+    "response": "dismissed",
+    "outcome": "La junta sigue adelante",
+    "source": "RECREACIÓN · EJEMPLO FICTICIO",
+    "accent": "#B8BFAE"
+   }
+  },
+  {
+   "name": "titanes.afterHours",
+   "summary": "Apaga la oficina por sectores mientras una persona sigue bajo la luz de su escritorio.",
+   "tags": [
+    "editorial",
+    "dramatic scenes",
+    "trabajo",
+    "presión"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": null,
+     "doc": "Titular visible. Recomendado entre dos y siete palabras.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "kicker": {
+     "type": "string",
+     "default": null,
+     "doc": "Rótulo breve que acompaña al titular.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "outcome": {
+     "type": "string",
+     "default": null,
+     "doc": "Frase que aparece al resolver el momento. Recomendado hasta seis palabras.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "source": {
+     "type": "string",
+     "default": null,
+     "doc": "Identificación de una recreación o referencia breve del material.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "background": {
+     "type": "color",
+     "default": "#101316",
+     "doc": "Color base de la escena en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "light": {
+     "type": "color",
+     "default": "#333B41",
+     "doc": "Color de la iluminación ambiental en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "ink": {
+     "type": "color",
+     "default": "#F1ECE2",
+     "doc": "Color del titular en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "muted": {
+     "type": "color",
+     "default": "#ADB4B6",
+     "doc": "Color de los rótulos secundarios en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "accent": {
+     "type": "color",
+     "default": "#BD9973",
+     "doc": "Color del elemento que se revela, en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "set": {
+     "type": "string",
+     "default": "",
+     "doc": "ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "revealAt": {
+     "type": "number",
+     "default": 0.4,
+     "doc": "Fracción de la duración del plano en que empieza a revelarse la acción.",
+     "required": false,
+     "options": null,
+     "min": 0.15,
+     "max": 0.82
+    },
+    "drift": {
+     "type": "number",
+     "default": 0.035,
+     "doc": "Intensidad del acercamiento de cámara. Cero mantiene la cámara fija.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 0.1
+    },
+    "cast": {
+     "type": "object",
+     "default": null,
+     "doc": "Sustituye figuras por ID y pose aprobados. Roles: worker. Formato {rol:{asset,pose?}}.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "clock": {
+     "type": "string",
+     "default": null,
+     "doc": "Hora mostrada como texto, con el formato del episodio.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "pressure": {
+     "type": "string",
+     "default": null,
+     "doc": "Motivo concreto por el que la persona sigue trabajando.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "La última luz encendida",
+    "kicker": "JORNADA EXTENDIDA",
+    "clock": "23:48",
+    "pressure": "El informe vence esta noche",
+    "source": "RECREACIÓN · EJEMPLO FICTICIO",
+    "accent": "#BD9973"
+   }
+  },
+  {
+   "name": "titanes.warningOnTheTable",
+   "summary": "Acerca la cámara a un informe e ilumina la advertencia entregada antes de la decisión.",
+   "tags": [
+    "editorial",
+    "dramatic scenes",
+    "advertencia",
+    "documentos"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": null,
+     "doc": "Titular visible. Recomendado entre dos y siete palabras.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "kicker": {
+     "type": "string",
+     "default": null,
+     "doc": "Rótulo breve que acompaña al titular.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "outcome": {
+     "type": "string",
+     "default": null,
+     "doc": "Frase que aparece al resolver el momento. Recomendado hasta seis palabras.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "source": {
+     "type": "string",
+     "default": null,
+     "doc": "Identificación de una recreación o referencia breve del material.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "background": {
+     "type": "color",
+     "default": "#101316",
+     "doc": "Color base de la escena en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "light": {
+     "type": "color",
+     "default": "#333B41",
+     "doc": "Color de la iluminación ambiental en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "ink": {
+     "type": "color",
+     "default": "#F1ECE2",
+     "doc": "Color del titular en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "muted": {
+     "type": "color",
+     "default": "#ADB4B6",
+     "doc": "Color de los rótulos secundarios en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "accent": {
+     "type": "color",
+     "default": "#D0AE7D",
+     "doc": "Color del elemento que se revela, en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "set": {
+     "type": "string",
+     "default": "titanes-place-public-archive",
+     "doc": "ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "revealAt": {
+     "type": "number",
+     "default": 0.4,
+     "doc": "Fracción de la duración del plano en que empieza a revelarse la acción.",
+     "required": false,
+     "options": null,
+     "min": 0.15,
+     "max": 0.82
+    },
+    "drift": {
+     "type": "number",
+     "default": 0.035,
+     "doc": "Intensidad del acercamiento de cámara. Cero mantiene la cámara fija.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 0.1
+    },
+    "cast": {
+     "type": "object",
+     "default": null,
+     "doc": "Sustituye figuras por ID y pose aprobados. Roles: analyst, decisionMaker. Formato {rol:{asset,pose?}}.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "document": {
+     "type": "string",
+     "default": null,
+     "doc": "Nombre breve del informe o su fecha.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "warning": {
+     "type": "string",
+     "default": null,
+     "doc": "Advertencia específica, respaldada y resumida.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "La advertencia llegó",
+    "kicker": "AUDITORÍA",
+    "document": "Informe de tesorería",
+    "warning": "La caja durará once días",
+    "outcome": "El directorio aprobó el gasto",
+    "source": "RECREACIÓN · EJEMPLO FICTICIO",
+    "accent": "#D0AE7D"
+   }
+  },
+  {
+   "name": "titanes.pointOfNoReturn",
+   "summary": "Retiene el instante anterior a la firma, el envío o el anuncio, y deja que ese gesto defina el plano.",
+   "tags": [
+    "editorial",
+    "dramatic scenes",
+    "decisión",
+    "giro"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": null,
+     "doc": "Titular visible. Recomendado entre dos y siete palabras.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "kicker": {
+     "type": "string",
+     "default": null,
+     "doc": "Rótulo breve que acompaña al titular.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "outcome": {
+     "type": "string",
+     "default": null,
+     "doc": "Frase que aparece al resolver el momento. Recomendado hasta seis palabras.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "source": {
+     "type": "string",
+     "default": null,
+     "doc": "Identificación de una recreación o referencia breve del material.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "background": {
+     "type": "color",
+     "default": "#101316",
+     "doc": "Color base de la escena en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "light": {
+     "type": "color",
+     "default": "#333B41",
+     "doc": "Color de la iluminación ambiental en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "ink": {
+     "type": "color",
+     "default": "#F1ECE2",
+     "doc": "Color del titular en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "muted": {
+     "type": "color",
+     "default": "#ADB4B6",
+     "doc": "Color de los rótulos secundarios en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "accent": {
+     "type": "color",
+     "default": "#C79D83",
+     "doc": "Color del elemento que se revela, en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "set": {
+     "type": "string",
+     "default": "titanes-place-summit-hall",
+     "doc": "ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "revealAt": {
+     "type": "number",
+     "default": 0.4,
+     "doc": "Fracción de la duración del plano en que empieza a revelarse la acción.",
+     "required": false,
+     "options": null,
+     "min": 0.15,
+     "max": 0.82
+    },
+    "drift": {
+     "type": "number",
+     "default": 0.035,
+     "doc": "Intensidad del acercamiento de cámara. Cero mantiene la cámara fija.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 0.1
+    },
+    "cast": {
+     "type": "object",
+     "default": null,
+     "doc": "Sustituye figuras por ID y pose aprobados. Roles: signer. Formato {rol:{asset,pose?}}.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "action": {
+     "type": "enum",
+     "default": null,
+     "doc": "Tipo de gesto final.",
+     "required": true,
+     "options": [
+      "sign",
+      "send",
+      "announce"
+     ],
+     "min": null,
+     "max": null
+    },
+    "commitment": {
+     "type": "string",
+     "default": null,
+     "doc": "Acción o documento que queda confirmado.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "La firma lo cambia todo",
+    "kicker": "DECISIÓN FINAL",
+    "action": "sign",
+    "commitment": "Orden de cierre",
+    "outcome": "La decisión entra en vigor",
+    "source": "RECREACIÓN · EJEMPLO FICTICIO",
+    "accent": "#C79D83"
+   }
+  },
+  {
+   "name": "titanes.whoPaysThePrice",
+   "summary": "Sigue a una persona para mostrar la consecuencia concreta de una decisión institucional.",
+   "tags": [
+    "editorial",
+    "dramatic scenes",
+    "consecuencias",
+    "personaje"
+   ],
+   "layer": "main",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": null,
+     "doc": "Titular visible. Recomendado entre dos y siete palabras.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "kicker": {
+     "type": "string",
+     "default": null,
+     "doc": "Rótulo breve que acompaña al titular.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "outcome": {
+     "type": "string",
+     "default": null,
+     "doc": "Frase que aparece al resolver el momento. Recomendado hasta seis palabras.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "source": {
+     "type": "string",
+     "default": null,
+     "doc": "Identificación de una recreación o referencia breve del material.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "background": {
+     "type": "color",
+     "default": "#101316",
+     "doc": "Color base de la escena en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "light": {
+     "type": "color",
+     "default": "#333B41",
+     "doc": "Color de la iluminación ambiental en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "ink": {
+     "type": "color",
+     "default": "#F1ECE2",
+     "doc": "Color del titular en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "muted": {
+     "type": "color",
+     "default": "#ADB4B6",
+     "doc": "Color de los rótulos secundarios en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "accent": {
+     "type": "color",
+     "default": "#C7AA85",
+     "doc": "Color del elemento que se revela, en hexadecimal #RRGGBB.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "set": {
+     "type": "string",
+     "default": "titanes-place-customs-port",
+     "doc": "ID aprobado de capa de tipo fondo. Envía una cadena vacía para usar el fondo de estudio.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "revealAt": {
+     "type": "number",
+     "default": 0.4,
+     "doc": "Fracción de la duración del plano en que empieza a revelarse la acción.",
+     "required": false,
+     "options": null,
+     "min": 0.15,
+     "max": 0.82
+    },
+    "drift": {
+     "type": "number",
+     "default": 0.035,
+     "doc": "Intensidad del acercamiento de cámara. Cero mantiene la cámara fija.",
+     "required": false,
+     "options": null,
+     "min": 0,
+     "max": 0.1
+    },
+    "cast": {
+     "type": "object",
+     "default": null,
+     "doc": "Sustituye figuras por ID y pose aprobados. Roles: affected. Formato {rol:{asset,pose?}}.",
+     "required": false,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "role": {
+     "type": "string",
+     "default": null,
+     "doc": "Quién vive la consecuencia, como rol o identificación corta.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    },
+    "impact": {
+     "type": "string",
+     "default": null,
+     "doc": "Consecuencia individual observable.",
+     "required": true,
+     "options": null,
+     "min": null,
+     "max": null
+    }
+   },
+   "example": {
+    "title": "El último turno",
+    "kicker": "EFECTO HUMANO",
+    "role": "Trabajador de planta",
+    "impact": "Entrega su credencial",
+    "outcome": "La planta cierra",
+    "source": "RECREACIÓN · EJEMPLO FICTICIO",
+    "accent": "#C7AA85"
    }
   }
  ],

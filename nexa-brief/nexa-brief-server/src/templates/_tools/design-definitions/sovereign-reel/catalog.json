@@ -1,0 +1,4396 @@
+{
+  "design_id": "sovereign-reel",
+  "schema_version": 1,
+  "revision": "c489243a1df27c80e375e70156b2c01ab2abdb65a7d48bf9d3f4b019d039dd87",
+  "entries": [
+    {
+      "id": "layers.image",
+      "name": "layers.image",
+      "label": "Imagen recortada",
+      "kind": "component",
+      "summary": "Figura con alfa sobre fondo liso, con empuje lento de cámara (paralaje por profundidad).",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "base",
+        "imagen"
+      ],
+      "params": {
+        "asset": {
+          "type": "string",
+          "default": "clave en scene.assets",
+          "summary": "clave en scene.assets"
+        },
+        "fit": {
+          "type": "string",
+          "default": "cover | contain | rect",
+          "summary": "cover | contain | rect"
+        },
+        "overscan": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "margen extra para mover cámara"
+        },
+        "x": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "w": {
+          "type": "string",
+          "default": "ancho (rect)",
+          "summary": "ancho (rect)"
+        },
+        "h": {
+          "type": "string",
+          "default": "alto (rect)",
+          "summary": "alto (rect)"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "grados"
+        },
+        "flipX": {
+          "type": "string",
+          "default": "false",
+          "summary": "espejo horizontal"
+        },
+        "anchor": {
+          "type": "string",
+          "default": "[0.5, 0.5]",
+          "summary": "punto de anclaje en la imagen"
+        },
+        "bias": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "desenfoque (sesgo de mipmap, 0 nítido .. 4 muy borroso); animable con anim.bias"
+        },
+        "sat": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "saturación"
+        },
+        "contrast": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "1"
+        },
+        "bright": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "brillo sumado (-1..1); animable con anim.bright"
+        },
+        "tint": {
+          "type": "string",
+          "default": "#ffffff",
+          "summary": "multiplicador de color (admite @paleta)"
+        },
+        "crop": {
+          "type": "string",
+          "default": "[x0, y0, x1, y1] en 0..1",
+          "summary": "[x0, y0, x1, y1] en 0..1"
+        },
+        "ink": {
+          "type": "string",
+          "default": "{color, rough, dir, keep}",
+          "summary": "modo tinta: la figura se vuelve color plano y se revela por ruido (anim.reveal 0..1)"
+        },
+        "mask": {
+          "type": "string",
+          "default": "{cx, cy, rx, ry, soft}",
+          "summary": "máscara ovalada (retratos)"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-image.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.image&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.image-ink",
+      "name": "layers.image-ink",
+      "label": "Imagen en tinta roja",
+      "kind": "component",
+      "summary": "Siluetas que se revelan como tinta roja plana (modo ink + anim.reveal), como el combate en ruinas.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "imagen",
+        "tinta",
+        "rojo"
+      ],
+      "params": {
+        "asset": {
+          "type": "string",
+          "default": "clave en scene.assets",
+          "summary": "clave en scene.assets"
+        },
+        "fit": {
+          "type": "string",
+          "default": "cover | contain | rect",
+          "summary": "cover | contain | rect"
+        },
+        "overscan": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "margen extra para mover cámara"
+        },
+        "x": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "w": {
+          "type": "string",
+          "default": "ancho (rect)",
+          "summary": "ancho (rect)"
+        },
+        "h": {
+          "type": "string",
+          "default": "alto (rect)",
+          "summary": "alto (rect)"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "grados"
+        },
+        "flipX": {
+          "type": "string",
+          "default": "false",
+          "summary": "espejo horizontal"
+        },
+        "anchor": {
+          "type": "string",
+          "default": "[0.5, 0.5]",
+          "summary": "punto de anclaje en la imagen"
+        },
+        "bias": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "desenfoque (sesgo de mipmap, 0 nítido .. 4 muy borroso); animable con anim.bias"
+        },
+        "sat": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "saturación"
+        },
+        "contrast": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "1"
+        },
+        "bright": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "brillo sumado (-1..1); animable con anim.bright"
+        },
+        "tint": {
+          "type": "string",
+          "default": "#ffffff",
+          "summary": "multiplicador de color (admite @paleta)"
+        },
+        "crop": {
+          "type": "string",
+          "default": "[x0, y0, x1, y1] en 0..1",
+          "summary": "[x0, y0, x1, y1] en 0..1"
+        },
+        "ink": {
+          "type": "string",
+          "default": "{color, rough, dir, keep}",
+          "summary": "modo tinta: la figura se vuelve color plano y se revela por ruido (anim.reveal 0..1)"
+        },
+        "mask": {
+          "type": "string",
+          "default": "{cx, cy, rx, ry, soft}",
+          "summary": "máscara ovalada (retratos)"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-image-ink.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.image-ink&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.image-portrait",
+      "name": "layers.image-portrait",
+      "label": "Retrato con máscara oval",
+      "kind": "component",
+      "summary": "Foto de archivo en blanco y negro con máscara ovalada suave y virado a papel.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "imagen",
+        "retrato"
+      ],
+      "params": {
+        "asset": {
+          "type": "string",
+          "default": "clave en scene.assets",
+          "summary": "clave en scene.assets"
+        },
+        "fit": {
+          "type": "string",
+          "default": "cover | contain | rect",
+          "summary": "cover | contain | rect"
+        },
+        "overscan": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "margen extra para mover cámara"
+        },
+        "x": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "w": {
+          "type": "string",
+          "default": "ancho (rect)",
+          "summary": "ancho (rect)"
+        },
+        "h": {
+          "type": "string",
+          "default": "alto (rect)",
+          "summary": "alto (rect)"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "grados"
+        },
+        "flipX": {
+          "type": "string",
+          "default": "false",
+          "summary": "espejo horizontal"
+        },
+        "anchor": {
+          "type": "string",
+          "default": "[0.5, 0.5]",
+          "summary": "punto de anclaje en la imagen"
+        },
+        "bias": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "desenfoque (sesgo de mipmap, 0 nítido .. 4 muy borroso); animable con anim.bias"
+        },
+        "sat": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "saturación"
+        },
+        "contrast": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "1"
+        },
+        "bright": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "brillo sumado (-1..1); animable con anim.bright"
+        },
+        "tint": {
+          "type": "string",
+          "default": "#ffffff",
+          "summary": "multiplicador de color (admite @paleta)"
+        },
+        "crop": {
+          "type": "string",
+          "default": "[x0, y0, x1, y1] en 0..1",
+          "summary": "[x0, y0, x1, y1] en 0..1"
+        },
+        "ink": {
+          "type": "string",
+          "default": "{color, rough, dir, keep}",
+          "summary": "modo tinta: la figura se vuelve color plano y se revela por ruido (anim.reveal 0..1)"
+        },
+        "mask": {
+          "type": "string",
+          "default": "{cx, cy, rx, ry, soft}",
+          "summary": "máscara ovalada (retratos)"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-image-portrait.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.image-portrait&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.solid",
+      "name": "layers.solid",
+      "label": "Fondo liso o degradado",
+      "kind": "component",
+      "summary": "Color plano o degradado vertical a pantalla completa.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "base"
+      ],
+      "params": {
+        "color": {
+          "type": "string",
+          "default": "#000",
+          "summary": "#000"
+        },
+        "top": {
+          "type": "string",
+          "default": "color arriba (degradado)",
+          "summary": "color arriba (degradado)"
+        },
+        "bottom": {
+          "type": "string",
+          "default": "color abajo (degradado)",
+          "summary": "color abajo (degradado)"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-solid.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.solid&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.quad",
+      "name": "layers.quad",
+      "label": "Cartel en perspectiva",
+      "kind": "component",
+      "summary": "Textura de cartel (generada desde JSON) que se levanta de la mesa con perspectiva real y sombra.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "perspectiva",
+        "cartel"
+      ],
+      "params": {
+        "asset": {
+          "type": "string",
+          "default": "medio",
+          "summary": "medio"
+        },
+        "texture": {
+          "type": "string",
+          "default": "textura con nombre (scene.textures)",
+          "summary": "textura con nombre (scene.textures)"
+        },
+        "shot": {
+          "type": "string",
+          "default": "plano renderizado como textura",
+          "summary": "plano renderizado como textura"
+        },
+        "corners": {
+          "type": "string",
+          "default": "[[x,y] TL, TR, BR, BL] en escenario",
+          "summary": "[[x,y] TL, TR, BR, BL] en escenario"
+        },
+        "cornerKeys": {
+          "type": "string",
+          "default": "[{t, c:[4 esquinas], ease}]",
+          "summary": "esquinas animadas"
+        },
+        "parent": {
+          "type": "string",
+          "default": "id de una capa image; las esquinas se calculan con rel",
+          "summary": "id de una capa image; las esquinas se calculan con rel"
+        },
+        "rel": {
+          "type": "string",
+          "default": "[[u,v] x4] dentro de la imagen padre (hueco del marco)",
+          "summary": "[[u,v] x4] dentro de la imagen padre (hueco del marco)"
+        },
+        "shadow": {
+          "type": "string",
+          "default": "{opacity, offset:[x,y], soft, grow}",
+          "summary": "sombra proyectada"
+        },
+        "bias": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "desenfoque (sesgo de mipmap, 0 nítido .. 4 muy borroso); animable con anim.bias"
+        },
+        "sat": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "saturación"
+        },
+        "contrast": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "1"
+        },
+        "bright": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "brillo sumado (-1..1); animable con anim.bright"
+        },
+        "tint": {
+          "type": "string",
+          "default": "#ffffff",
+          "summary": "multiplicador de color (admite @paleta)"
+        },
+        "crop": {
+          "type": "string",
+          "default": "[x0, y0, x1, y1] en 0..1",
+          "summary": "[x0, y0, x1, y1] en 0..1"
+        },
+        "ink": {
+          "type": "string",
+          "default": "{color, rough, dir, keep}",
+          "summary": "modo tinta: la figura se vuelve color plano y se revela por ruido (anim.reveal 0..1)"
+        },
+        "mask": {
+          "type": "string",
+          "default": "{cx, cy, rx, ry, soft}",
+          "summary": "máscara ovalada (retratos)"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-quad.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.quad&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.quad-frame",
+      "name": "layers.quad-frame",
+      "label": "Foto dentro de un marco",
+      "kind": "component",
+      "summary": "Quad con parent + rel: la foto se ajusta al hueco del marco aunque el marco se mueva.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "perspectiva",
+        "utilería"
+      ],
+      "params": {
+        "asset": {
+          "type": "string",
+          "default": "medio",
+          "summary": "medio"
+        },
+        "texture": {
+          "type": "string",
+          "default": "textura con nombre (scene.textures)",
+          "summary": "textura con nombre (scene.textures)"
+        },
+        "shot": {
+          "type": "string",
+          "default": "plano renderizado como textura",
+          "summary": "plano renderizado como textura"
+        },
+        "corners": {
+          "type": "string",
+          "default": "[[x,y] TL, TR, BR, BL] en escenario",
+          "summary": "[[x,y] TL, TR, BR, BL] en escenario"
+        },
+        "cornerKeys": {
+          "type": "string",
+          "default": "[{t, c:[4 esquinas], ease}]",
+          "summary": "esquinas animadas"
+        },
+        "parent": {
+          "type": "string",
+          "default": "id de una capa image; las esquinas se calculan con rel",
+          "summary": "id de una capa image; las esquinas se calculan con rel"
+        },
+        "rel": {
+          "type": "string",
+          "default": "[[u,v] x4] dentro de la imagen padre (hueco del marco)",
+          "summary": "[[u,v] x4] dentro de la imagen padre (hueco del marco)"
+        },
+        "shadow": {
+          "type": "string",
+          "default": "{opacity, offset:[x,y], soft, grow}",
+          "summary": "sombra proyectada"
+        },
+        "bias": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "desenfoque (sesgo de mipmap, 0 nítido .. 4 muy borroso); animable con anim.bias"
+        },
+        "sat": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "saturación"
+        },
+        "contrast": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "1"
+        },
+        "bright": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "brillo sumado (-1..1); animable con anim.bright"
+        },
+        "tint": {
+          "type": "string",
+          "default": "#ffffff",
+          "summary": "multiplicador de color (admite @paleta)"
+        },
+        "crop": {
+          "type": "string",
+          "default": "[x0, y0, x1, y1] en 0..1",
+          "summary": "[x0, y0, x1, y1] en 0..1"
+        },
+        "ink": {
+          "type": "string",
+          "default": "{color, rough, dir, keep}",
+          "summary": "modo tinta: la figura se vuelve color plano y se revela por ruido (anim.reveal 0..1)"
+        },
+        "mask": {
+          "type": "string",
+          "default": "{cx, cy, rx, ry, soft}",
+          "summary": "máscara ovalada (retratos)"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-quad-frame.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.quad-frame&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.portal",
+      "name": "layers.portal",
+      "label": "Portal: un plano dentro de otro",
+      "kind": "component",
+      "summary": "La vista exterior (otro plano completo) se ve a través de un rectángulo con perspectiva y su propio reloj.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "composición",
+        "ventana"
+      ],
+      "params": {
+        "shot": {
+          "type": "string",
+          "default": "id del plano fuente",
+          "summary": "id del plano fuente"
+        },
+        "x": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "w": {
+          "type": "number",
+          "default": 16.0,
+          "summary": "16"
+        },
+        "h": {
+          "type": "string",
+          "default": "w*9/16",
+          "summary": "w*9/16"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "size": {
+          "type": "string",
+          "default": "[1280, 720]",
+          "summary": "resolución interna"
+        },
+        "zoom": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "zoom extra del plano fuente"
+        },
+        "fill": {
+          "type": "string",
+          "default": "screen",
+          "summary": "cubre la vista con el plano fuente en la proporción de salida (usar con fixed)"
+        },
+        "time": {
+          "type": "string",
+          "default": "global | local",
+          "summary": "reloj del plano fuente"
+        },
+        "offset": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "s de desfase"
+        },
+        "bias": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "desenfoque (sesgo de mipmap, 0 nítido .. 4 muy borroso); animable con anim.bias"
+        },
+        "sat": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "saturación"
+        },
+        "contrast": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "1"
+        },
+        "bright": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "brillo sumado (-1..1); animable con anim.bright"
+        },
+        "tint": {
+          "type": "string",
+          "default": "#ffffff",
+          "summary": "multiplicador de color (admite @paleta)"
+        },
+        "crop": {
+          "type": "string",
+          "default": "[x0, y0, x1, y1] en 0..1",
+          "summary": "[x0, y0, x1, y1] en 0..1"
+        },
+        "ink": {
+          "type": "string",
+          "default": "{color, rough, dir, keep}",
+          "summary": "modo tinta: la figura se vuelve color plano y se revela por ruido (anim.reveal 0..1)"
+        },
+        "mask": {
+          "type": "string",
+          "default": "{cx, cy, rx, ry, soft}",
+          "summary": "máscara ovalada (retratos)"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-portal.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.portal&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.text",
+      "name": "layers.text",
+      "label": "Titular",
+      "kind": "component",
+      "summary": "Titular con la fuente del motor (cirílico incluido), entrada con escala.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "texto"
+      ],
+      "params": {
+        "text": {
+          "type": "string",
+          "default": "texto",
+          "summary": "texto"
+        },
+        "x": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "h": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "alto de letra en escenario"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "color": {
+          "type": "string",
+          "default": "#fff",
+          "summary": "#fff"
+        },
+        "stroke": {
+          "type": "string",
+          "default": "#000",
+          "summary": "#000"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "shadow": {
+          "type": "string",
+          "default": "color de sombra o null",
+          "summary": "color de sombra o null"
+        },
+        "letterSpacing": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "anchor": {
+          "type": "string",
+          "default": "[0.5, 0.5]",
+          "summary": "[0.5, 0.5]"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-text.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.text&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.pillar",
+      "name": "layers.pillar",
+      "label": "Pilar / telón oscuro",
+      "kind": "component",
+      "summary": "Losa oscura de primer plano; cruzando la pantalla sirve de telón entre planos.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "base",
+        "telón"
+      ],
+      "params": {
+        "x": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "w": {
+          "type": "number",
+          "default": 3.0,
+          "summary": "3"
+        },
+        "h": {
+          "type": "number",
+          "default": 14.0,
+          "summary": "14"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "color": {
+          "type": "string",
+          "default": "#0b0a09",
+          "summary": "#0b0a09"
+        },
+        "edge": {
+          "type": "string",
+          "default": "#3a2a1c",
+          "summary": "luz del canto"
+        },
+        "soft": {
+          "type": "number",
+          "default": 0.06,
+          "summary": "0.06"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-pillar.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.pillar&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.flag",
+      "name": "layers.flag",
+      "label": "Bandera con mástil",
+      "kind": "component",
+      "summary": "Bandera de tela con onda real, pliegues sombreados y emblemas desde JSON (hoz y martillo, estrella).",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "tela",
+        "bandera"
+      ],
+      "params": {
+        "x": {
+          "type": "string",
+          "default": "punta del mástil",
+          "summary": "punta del mástil"
+        },
+        "y": {
+          "type": "string",
+          "default": "punta del mástil",
+          "summary": "punta del mástil"
+        },
+        "w": {
+          "type": "number",
+          "default": 6.0,
+          "summary": "6"
+        },
+        "h": {
+          "type": "string",
+          "default": "w / proporción",
+          "summary": "w / proporción"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "flipX": {
+          "type": "string",
+          "default": "false",
+          "summary": "false"
+        },
+        "cloth": {
+          "type": "string",
+          "default": "{field, ratio, stripes:[colores], stripesDir: horizontal | vertical, canton:{color, w, h, stars:{rows, cols, stagger, size, color, id}}, emblems:[{id, x, y, size, color}], image}",
+          "summary": "{field, ratio, stripes:[colores], stripesDir: horizontal | vertical, canton:{color, w, h, stars:{rows, cols, stagger, size, color, id}}, emblems:[{id, x, y, size, color}], image}"
+        },
+        "pole": {
+          "type": "string",
+          "default": "{width, length, color}",
+          "summary": "length 0 sin mástil"
+        },
+        "wind": {
+          "type": "string",
+          "default": "{amp .18, freq 1.3, speed .9, skew .8, droop .04, curl .6}",
+          "summary": "{amp .18, freq 1.3, speed .9, skew .8, droop .04, curl .6}"
+        },
+        "phase": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "light": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "fuerza del sombreado"
+        },
+        "gloss": {
+          "type": "number",
+          "default": 0.12,
+          "summary": "brillo de la seda"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-flag.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.flag&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.flag-plain",
+      "name": "layers.flag-plain",
+      "label": "Bandera lisa sin mástil",
+      "kind": "component",
+      "summary": "Paño rojo liso ondeando: banderas de fondo o el telón de tela roja.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "tela",
+        "bandera"
+      ],
+      "params": {
+        "x": {
+          "type": "string",
+          "default": "punta del mástil",
+          "summary": "punta del mástil"
+        },
+        "y": {
+          "type": "string",
+          "default": "punta del mástil",
+          "summary": "punta del mástil"
+        },
+        "w": {
+          "type": "number",
+          "default": 6.0,
+          "summary": "6"
+        },
+        "h": {
+          "type": "string",
+          "default": "w / proporción",
+          "summary": "w / proporción"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "flipX": {
+          "type": "string",
+          "default": "false",
+          "summary": "false"
+        },
+        "cloth": {
+          "type": "string",
+          "default": "{field, ratio, stripes:[colores], stripesDir: horizontal | vertical, canton:{color, w, h, stars:{rows, cols, stagger, size, color, id}}, emblems:[{id, x, y, size, color}], image}",
+          "summary": "{field, ratio, stripes:[colores], stripesDir: horizontal | vertical, canton:{color, w, h, stars:{rows, cols, stagger, size, color, id}}, emblems:[{id, x, y, size, color}], image}"
+        },
+        "pole": {
+          "type": "string",
+          "default": "{width, length, color}",
+          "summary": "length 0 sin mástil"
+        },
+        "wind": {
+          "type": "string",
+          "default": "{amp .18, freq 1.3, speed .9, skew .8, droop .04, curl .6}",
+          "summary": "{amp .18, freq 1.3, speed .9, skew .8, droop .04, curl .6}"
+        },
+        "phase": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "light": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "fuerza del sombreado"
+        },
+        "gloss": {
+          "type": "number",
+          "default": 0.12,
+          "summary": "brillo de la seda"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-flag-plain.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.flag-plain&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.flag-canton",
+      "name": "layers.flag-canton",
+      "label": "Bandera con cantón y estrellas",
+      "kind": "component",
+      "summary": "Extensión para otras naciones: franjas + cantón con grilla de estrellas (ejemplo con la paleta usa).",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "tela",
+        "bandera",
+        "extensión"
+      ],
+      "params": {
+        "x": {
+          "type": "string",
+          "default": "punta del mástil",
+          "summary": "punta del mástil"
+        },
+        "y": {
+          "type": "string",
+          "default": "punta del mástil",
+          "summary": "punta del mástil"
+        },
+        "w": {
+          "type": "number",
+          "default": 6.0,
+          "summary": "6"
+        },
+        "h": {
+          "type": "string",
+          "default": "w / proporción",
+          "summary": "w / proporción"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "flipX": {
+          "type": "string",
+          "default": "false",
+          "summary": "false"
+        },
+        "cloth": {
+          "type": "string",
+          "default": "{field, ratio, stripes:[colores], stripesDir: horizontal | vertical, canton:{color, w, h, stars:{rows, cols, stagger, size, color, id}}, emblems:[{id, x, y, size, color}], image}",
+          "summary": "{field, ratio, stripes:[colores], stripesDir: horizontal | vertical, canton:{color, w, h, stars:{rows, cols, stagger, size, color, id}}, emblems:[{id, x, y, size, color}], image}"
+        },
+        "pole": {
+          "type": "string",
+          "default": "{width, length, color}",
+          "summary": "length 0 sin mástil"
+        },
+        "wind": {
+          "type": "string",
+          "default": "{amp .18, freq 1.3, speed .9, skew .8, droop .04, curl .6}",
+          "summary": "{amp .18, freq 1.3, speed .9, skew .8, droop .04, curl .6}"
+        },
+        "phase": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "light": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "fuerza del sombreado"
+        },
+        "gloss": {
+          "type": "number",
+          "default": 0.12,
+          "summary": "brillo de la seda"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-flag-canton.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.flag-canton&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.sunburst",
+      "name": "layers.sunburst",
+      "label": "Rayos de cartel",
+      "kind": "component",
+      "summary": "Fondo de rayos alternos con núcleo luminoso y giro lento.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "cartel",
+        "fondo"
+      ],
+      "params": {
+        "x": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "size": {
+          "type": "number",
+          "default": 40.0,
+          "summary": "40"
+        },
+        "count": {
+          "type": "number",
+          "default": 36.0,
+          "summary": "36"
+        },
+        "colorA": {
+          "type": "string",
+          "default": "@paper",
+          "summary": "@paper"
+        },
+        "colorB": {
+          "type": "string",
+          "default": "@paperDark",
+          "summary": "@paperDark"
+        },
+        "core": {
+          "type": "string",
+          "default": "#fff8e8",
+          "summary": "#fff8e8"
+        },
+        "coreAlpha": {
+          "type": "number",
+          "default": 0.8,
+          "summary": "0.8"
+        },
+        "glow": {
+          "type": "number",
+          "default": 0.35,
+          "summary": "0.35"
+        },
+        "spin": {
+          "type": "number",
+          "default": 0.004,
+          "summary": "vueltas por s"
+        },
+        "duty": {
+          "type": "number",
+          "default": 0.5,
+          "summary": "ancho de rayo"
+        },
+        "soft": {
+          "type": "number",
+          "default": 0.06,
+          "summary": "0.06"
+        },
+        "grain": {
+          "type": "number",
+          "default": 0.25,
+          "summary": "0.25"
+        },
+        "rotation": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-sunburst.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.sunburst&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.rays",
+      "name": "layers.rays",
+      "label": "Haces de luz",
+      "kind": "component",
+      "summary": "Haces volumétricos aditivos (ventana, fábrica, bajo el agua).",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "luz"
+      ],
+      "params": {
+        "x": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "y": {
+          "type": "number",
+          "default": -4.5,
+          "summary": "-4.5"
+        },
+        "w": {
+          "type": "number",
+          "default": 24.0,
+          "summary": "24"
+        },
+        "h": {
+          "type": "number",
+          "default": 14.0,
+          "summary": "14"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "color": {
+          "type": "string",
+          "default": "#fff4dc",
+          "summary": "#fff4dc"
+        },
+        "intensity": {
+          "type": "number",
+          "default": 0.45,
+          "summary": "0.45"
+        },
+        "count": {
+          "type": "number",
+          "default": 9.0,
+          "summary": "9"
+        },
+        "speed": {
+          "type": "number",
+          "default": 0.25,
+          "summary": "0.25"
+        },
+        "spread": {
+          "type": "number",
+          "default": 0.9,
+          "summary": "0.9"
+        },
+        "sharp": {
+          "type": "number",
+          "default": 1.5,
+          "summary": "1.5"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-rays.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.rays&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.smoke",
+      "name": "layers.smoke",
+      "label": "Humo de chimeneas",
+      "kind": "component",
+      "summary": "Columnas de humo con viento, deterministas por tiempo.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "atmósfera"
+      ],
+      "params": {
+        "sources": {
+          "type": "string",
+          "default": "[[x, y], ...]",
+          "summary": "[[x, y], ...]"
+        },
+        "color": {
+          "type": "string",
+          "default": "#3b332c",
+          "summary": "#3b332c"
+        },
+        "alpha": {
+          "type": "number",
+          "default": 0.7,
+          "summary": "0.7"
+        },
+        "height": {
+          "type": "number",
+          "default": 3.0,
+          "summary": "3"
+        },
+        "width": {
+          "type": "number",
+          "default": 0.35,
+          "summary": "0.35"
+        },
+        "drift": {
+          "type": "number",
+          "default": 0.3,
+          "summary": "viento lateral"
+        },
+        "rise": {
+          "type": "number",
+          "default": 0.6,
+          "summary": "0.6"
+        },
+        "density": {
+          "type": "number",
+          "default": 1.2,
+          "summary": "1.2"
+        },
+        "scale": {
+          "type": "number",
+          "default": 1.4,
+          "summary": "1.4"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-smoke.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.smoke&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.particles-dust",
+      "name": "layers.particles-dust",
+      "label": "Polvo en suspensión",
+      "kind": "component",
+      "summary": "Partículas, preset dust: calculadas por tiempo, sin azar entre cuadros.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "partículas"
+      ],
+      "params": {
+        "preset": {
+          "type": "string",
+          "default": "dust | embers | sparks | bubbles | debris | fireworks",
+          "summary": "dust | embers | sparks | bubbles | debris | fireworks"
+        },
+        "count": {
+          "type": "number",
+          "default": 120.0,
+          "summary": "120"
+        },
+        "size": {
+          "type": "number",
+          "default": 0.05,
+          "summary": "0.05"
+        },
+        "alpha": {
+          "type": "number",
+          "default": 0.8,
+          "summary": "0.8"
+        },
+        "color": {
+          "type": "string",
+          "default": "#ffd08a",
+          "summary": "#ffd08a"
+        },
+        "color2": {
+          "type": "string",
+          "default": "color de mezcla",
+          "summary": "color de mezcla"
+        },
+        "region": {
+          "type": "string",
+          "default": "[x, y, w, h]",
+          "summary": "[x, y, w, h]"
+        },
+        "speed": {
+          "type": "string",
+          "default": "según preset",
+          "summary": "según preset"
+        },
+        "drift": {
+          "type": "number",
+          "default": 0.06,
+          "summary": "0.06"
+        },
+        "fall": {
+          "type": "number",
+          "default": 0.04,
+          "summary": "0.04"
+        },
+        "wobble": {
+          "type": "number",
+          "default": 0.15,
+          "summary": "0.15"
+        },
+        "at": {
+          "type": "string",
+          "default": "s",
+          "summary": "instante del estallido (debris)"
+        },
+        "origin": {
+          "type": "string",
+          "default": "[x, y] (debris)",
+          "summary": "[x, y] (debris)"
+        },
+        "angle": {
+          "type": "string",
+          "default": "-90 (debris)",
+          "summary": "-90 (debris)"
+        },
+        "cone": {
+          "type": "string",
+          "default": "3.2 (debris)",
+          "summary": "3.2 (debris)"
+        },
+        "gravity": {
+          "type": "string",
+          "default": "6 (debris)",
+          "summary": "6 (debris)"
+        },
+        "life": {
+          "type": "string",
+          "default": "1.6 (debris)",
+          "summary": "1.6 (debris)"
+        },
+        "bursts": {
+          "type": "string",
+          "default": "[{at, x, y, color, color2, count 140, speed 3.2, life 2.2, rise .7, from 4.8, size}]",
+          "summary": "fireworks: cohete que sube y estalla"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-particles-dust.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.particles-dust&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.particles-embers",
+      "name": "layers.particles-embers",
+      "label": "Brasas",
+      "kind": "component",
+      "summary": "Partículas, preset embers: calculadas por tiempo, sin azar entre cuadros.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "partículas"
+      ],
+      "params": {
+        "preset": {
+          "type": "string",
+          "default": "dust | embers | sparks | bubbles | debris | fireworks",
+          "summary": "dust | embers | sparks | bubbles | debris | fireworks"
+        },
+        "count": {
+          "type": "number",
+          "default": 120.0,
+          "summary": "120"
+        },
+        "size": {
+          "type": "number",
+          "default": 0.05,
+          "summary": "0.05"
+        },
+        "alpha": {
+          "type": "number",
+          "default": 0.8,
+          "summary": "0.8"
+        },
+        "color": {
+          "type": "string",
+          "default": "#ffd08a",
+          "summary": "#ffd08a"
+        },
+        "color2": {
+          "type": "string",
+          "default": "color de mezcla",
+          "summary": "color de mezcla"
+        },
+        "region": {
+          "type": "string",
+          "default": "[x, y, w, h]",
+          "summary": "[x, y, w, h]"
+        },
+        "speed": {
+          "type": "string",
+          "default": "según preset",
+          "summary": "según preset"
+        },
+        "drift": {
+          "type": "number",
+          "default": 0.06,
+          "summary": "0.06"
+        },
+        "fall": {
+          "type": "number",
+          "default": 0.04,
+          "summary": "0.04"
+        },
+        "wobble": {
+          "type": "number",
+          "default": 0.15,
+          "summary": "0.15"
+        },
+        "at": {
+          "type": "string",
+          "default": "s",
+          "summary": "instante del estallido (debris)"
+        },
+        "origin": {
+          "type": "string",
+          "default": "[x, y] (debris)",
+          "summary": "[x, y] (debris)"
+        },
+        "angle": {
+          "type": "string",
+          "default": "-90 (debris)",
+          "summary": "-90 (debris)"
+        },
+        "cone": {
+          "type": "string",
+          "default": "3.2 (debris)",
+          "summary": "3.2 (debris)"
+        },
+        "gravity": {
+          "type": "string",
+          "default": "6 (debris)",
+          "summary": "6 (debris)"
+        },
+        "life": {
+          "type": "string",
+          "default": "1.6 (debris)",
+          "summary": "1.6 (debris)"
+        },
+        "bursts": {
+          "type": "string",
+          "default": "[{at, x, y, color, color2, count 140, speed 3.2, life 2.2, rise .7, from 4.8, size}]",
+          "summary": "fireworks: cohete que sube y estalla"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-particles-embers.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.particles-embers&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.particles-bubbles",
+      "name": "layers.particles-bubbles",
+      "label": "Burbujas",
+      "kind": "component",
+      "summary": "Partículas, preset bubbles: calculadas por tiempo, sin azar entre cuadros.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "partículas"
+      ],
+      "params": {
+        "preset": {
+          "type": "string",
+          "default": "dust | embers | sparks | bubbles | debris | fireworks",
+          "summary": "dust | embers | sparks | bubbles | debris | fireworks"
+        },
+        "count": {
+          "type": "number",
+          "default": 120.0,
+          "summary": "120"
+        },
+        "size": {
+          "type": "number",
+          "default": 0.05,
+          "summary": "0.05"
+        },
+        "alpha": {
+          "type": "number",
+          "default": 0.8,
+          "summary": "0.8"
+        },
+        "color": {
+          "type": "string",
+          "default": "#ffd08a",
+          "summary": "#ffd08a"
+        },
+        "color2": {
+          "type": "string",
+          "default": "color de mezcla",
+          "summary": "color de mezcla"
+        },
+        "region": {
+          "type": "string",
+          "default": "[x, y, w, h]",
+          "summary": "[x, y, w, h]"
+        },
+        "speed": {
+          "type": "string",
+          "default": "según preset",
+          "summary": "según preset"
+        },
+        "drift": {
+          "type": "number",
+          "default": 0.06,
+          "summary": "0.06"
+        },
+        "fall": {
+          "type": "number",
+          "default": 0.04,
+          "summary": "0.04"
+        },
+        "wobble": {
+          "type": "number",
+          "default": 0.15,
+          "summary": "0.15"
+        },
+        "at": {
+          "type": "string",
+          "default": "s",
+          "summary": "instante del estallido (debris)"
+        },
+        "origin": {
+          "type": "string",
+          "default": "[x, y] (debris)",
+          "summary": "[x, y] (debris)"
+        },
+        "angle": {
+          "type": "string",
+          "default": "-90 (debris)",
+          "summary": "-90 (debris)"
+        },
+        "cone": {
+          "type": "string",
+          "default": "3.2 (debris)",
+          "summary": "3.2 (debris)"
+        },
+        "gravity": {
+          "type": "string",
+          "default": "6 (debris)",
+          "summary": "6 (debris)"
+        },
+        "life": {
+          "type": "string",
+          "default": "1.6 (debris)",
+          "summary": "1.6 (debris)"
+        },
+        "bursts": {
+          "type": "string",
+          "default": "[{at, x, y, color, color2, count 140, speed 3.2, life 2.2, rise .7, from 4.8, size}]",
+          "summary": "fireworks: cohete que sube y estalla"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-particles-bubbles.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.particles-bubbles&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.particles-debris",
+      "name": "layers.particles-debris",
+      "label": "Esquirlas de estallido",
+      "kind": "component",
+      "summary": "Partículas, preset debris: calculadas por tiempo, sin azar entre cuadros.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "partículas"
+      ],
+      "params": {
+        "preset": {
+          "type": "string",
+          "default": "dust | embers | sparks | bubbles | debris | fireworks",
+          "summary": "dust | embers | sparks | bubbles | debris | fireworks"
+        },
+        "count": {
+          "type": "number",
+          "default": 120.0,
+          "summary": "120"
+        },
+        "size": {
+          "type": "number",
+          "default": 0.05,
+          "summary": "0.05"
+        },
+        "alpha": {
+          "type": "number",
+          "default": 0.8,
+          "summary": "0.8"
+        },
+        "color": {
+          "type": "string",
+          "default": "#ffd08a",
+          "summary": "#ffd08a"
+        },
+        "color2": {
+          "type": "string",
+          "default": "color de mezcla",
+          "summary": "color de mezcla"
+        },
+        "region": {
+          "type": "string",
+          "default": "[x, y, w, h]",
+          "summary": "[x, y, w, h]"
+        },
+        "speed": {
+          "type": "string",
+          "default": "según preset",
+          "summary": "según preset"
+        },
+        "drift": {
+          "type": "number",
+          "default": 0.06,
+          "summary": "0.06"
+        },
+        "fall": {
+          "type": "number",
+          "default": 0.04,
+          "summary": "0.04"
+        },
+        "wobble": {
+          "type": "number",
+          "default": 0.15,
+          "summary": "0.15"
+        },
+        "at": {
+          "type": "string",
+          "default": "s",
+          "summary": "instante del estallido (debris)"
+        },
+        "origin": {
+          "type": "string",
+          "default": "[x, y] (debris)",
+          "summary": "[x, y] (debris)"
+        },
+        "angle": {
+          "type": "string",
+          "default": "-90 (debris)",
+          "summary": "-90 (debris)"
+        },
+        "cone": {
+          "type": "string",
+          "default": "3.2 (debris)",
+          "summary": "3.2 (debris)"
+        },
+        "gravity": {
+          "type": "string",
+          "default": "6 (debris)",
+          "summary": "6 (debris)"
+        },
+        "life": {
+          "type": "string",
+          "default": "1.6 (debris)",
+          "summary": "1.6 (debris)"
+        },
+        "bursts": {
+          "type": "string",
+          "default": "[{at, x, y, color, color2, count 140, speed 3.2, life 2.2, rise .7, from 4.8, size}]",
+          "summary": "fireworks: cohete que sube y estalla"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-particles-debris.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.particles-debris&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.flash",
+      "name": "layers.flash",
+      "label": "Fogonazo",
+      "kind": "component",
+      "summary": "Destello de disparo en estrella, aditivo, en instantes dados.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "disparo",
+        "luz"
+      ],
+      "params": {
+        "x": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "at": {
+          "type": "string",
+          "default": "[s, ...]",
+          "summary": "[s, ...]"
+        },
+        "size": {
+          "type": "number",
+          "default": 2.0,
+          "summary": "2"
+        },
+        "dur": {
+          "type": "number",
+          "default": 0.35,
+          "summary": "0.35"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "stretch": {
+          "type": "number",
+          "default": 1.4,
+          "summary": "1.4"
+        },
+        "color": {
+          "type": "string",
+          "default": "#fff4dc",
+          "summary": "#fff4dc"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-flash.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.flash&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.star",
+      "name": "layers.star",
+      "label": "Estrella biselada",
+      "kind": "component",
+      "summary": "Estrella roja de cinco puntas con facetas de luz y sombra.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "emblema"
+      ],
+      "params": {
+        "x": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "size": {
+          "type": "number",
+          "default": 6.0,
+          "summary": "6"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "light": {
+          "type": "string",
+          "default": "@red",
+          "summary": "@red"
+        },
+        "dark": {
+          "type": "string",
+          "default": "@redDark",
+          "summary": "@redDark"
+        },
+        "stroke": {
+          "type": "string",
+          "default": "contorno opcional",
+          "summary": "contorno opcional"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-star.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.star&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.squadron",
+      "name": "layers.squadron",
+      "label": "Escuadrillas",
+      "kind": "component",
+      "summary": "Formaciones en V de siluetas procedurales y bombarderos (sprite) cruzando el cielo.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "aviones"
+      ],
+      "params": {
+        "asset": {
+          "type": "string",
+          "default": "sprite (opcional; sin él, silueta procedural)",
+          "summary": "sprite (opcional; sin él, silueta procedural)"
+        },
+        "color": {
+          "type": "string",
+          "default": "#1a1512",
+          "summary": "#1a1512"
+        },
+        "tint": {
+          "type": "string",
+          "default": "#ffffff",
+          "summary": "#ffffff"
+        },
+        "bias": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "size": {
+          "type": "number",
+          "default": 0.5,
+          "summary": "0.5"
+        },
+        "bob": {
+          "type": "number",
+          "default": 0.05,
+          "summary": "0.05"
+        },
+        "dur": {
+          "type": "number",
+          "default": 6.0,
+          "summary": "6"
+        },
+        "groups": {
+          "type": "string",
+          "default": "[{shape: v | rows | planes, count, cols, spacing, from:[x,y], to:[x,y], dur, size, rot, flipX, delay, planes:[[x,y]]}]",
+          "summary": "[{shape: v | rows | planes, count, cols, spacing, from:[x,y], to:[x,y], dur, size, rot, flipX, delay, planes:[[x,y]]}]"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-squadron.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.squadron&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.mapboard",
+      "name": "layers.mapboard",
+      "label": "Tablero de mapa",
+      "kind": "component",
+      "summary": "Mapa de estrategia en mesa inclinada: territorios con relieve, cuadrícula enemiga, flechas que avanzan y fichas que se rompen.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "mapa",
+        "estrategia"
+      ],
+      "params": {
+        "bbox": {
+          "type": "string",
+          "default": "[[lon0, lat0], [lon1, lat1]]",
+          "summary": "[[lon0, lat0], [lon1, lat1]]"
+        },
+        "projection": {
+          "type": "string",
+          "default": "conic | mercator",
+          "summary": "conic | mercator"
+        },
+        "angle": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "giro del mapa (grados)"
+        },
+        "sea": {
+          "type": "string",
+          "default": "#0c0d10",
+          "summary": "#0c0d10"
+        },
+        "land": {
+          "type": "string",
+          "default": "#3a3733",
+          "summary": "#3a3733"
+        },
+        "landShadow": {
+          "type": "string",
+          "default": "#1b1a18",
+          "summary": "#1b1a18"
+        },
+        "border": {
+          "type": "string",
+          "default": "#0a0908",
+          "summary": "#0a0908"
+        },
+        "borderWidth": {
+          "type": "number",
+          "default": 2.0,
+          "summary": "2"
+        },
+        "extrude": {
+          "type": "number",
+          "default": 0.012,
+          "summary": "0.012"
+        },
+        "groups": {
+          "type": "string",
+          "default": "[{id, countries:[nombres Natural Earth], color, side, highlight, grid:{color, alpha, size, width}}]",
+          "summary": "[{id, countries:[nombres Natural Earth], color, side, highlight, grid:{color, alpha, size, width}}]"
+        },
+        "arrows": {
+          "type": "string",
+          "default": "[{path:[[lon,lat]...], t0, t1, width .022, head 2.4, color @red, side, ease}]",
+          "summary": "[{path:[[lon,lat]...], t0, t1, width .022, head 2.4, color @red, side, ease}]"
+        },
+        "tokens": {
+          "type": "string",
+          "default": "[{asset, at:[lon,lat], height 2, anchorY .92, rise:{at, dur}, break:{at, dur, color}}]",
+          "summary": "[{asset, at:[lon,lat], height 2, anchorY .92, rise:{at, dur}, break:{at, dur, color}}]"
+        },
+        "corners": {
+          "type": "string",
+          "default": "[4 esquinas del tablero]",
+          "summary": "[4 esquinas del tablero]"
+        },
+        "cornerKeys": {
+          "type": "string",
+          "default": "esquinas animadas",
+          "summary": "esquinas animadas"
+        },
+        "bias": {
+          "type": "number",
+          "default": 0.3,
+          "summary": "0.3"
+        },
+        "texW": {
+          "type": "number",
+          "default": 2048.0,
+          "summary": "2048"
+        },
+        "texH": {
+          "type": "number",
+          "default": 1024.0,
+          "summary": "1024"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-mapboard.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.mapboard&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.roundel",
+      "name": "layers.roundel",
+      "label": "Escarapela / insignia",
+      "kind": "component",
+      "summary": "Insignia redonda desde JSON: anillo, estrella, barras laterales con contorno y desgaste (aviación de EE. UU. 1943). Sirve para fichas, sellos y emblemas de cualquier nación.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "emblema",
+        "insignia",
+        "extensión"
+      ],
+      "params": {
+        "x": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "size": {
+          "type": "number",
+          "default": 4.0,
+          "summary": "alto en escenario (el ancho crece con las barras)"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "rings": {
+          "type": "string",
+          "default": "[{r, color}] de afuera hacia adentro (r 0..1)",
+          "summary": "[{r, color}] de afuera hacia adentro (r 0..1)"
+        },
+        "star": {
+          "type": "string",
+          "default": "{r .95, inner .382, points 5, rot -90, color}",
+          "summary": "{r .95, inner .382, points 5, rot -90, color}"
+        },
+        "bars": {
+          "type": "string",
+          "default": "{w 1, h .42, color, outline, outlineWidth}",
+          "summary": "barras laterales"
+        },
+        "outline": {
+          "type": "string",
+          "default": "{color, width}",
+          "summary": "aro exterior"
+        },
+        "wear": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "desgaste 0..1"
+        },
+        "bias": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "desenfoque (sesgo de mipmap, 0 nítido .. 4 muy borroso); animable con anim.bias"
+        },
+        "sat": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "saturación"
+        },
+        "contrast": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "1"
+        },
+        "bright": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "brillo sumado (-1..1); animable con anim.bright"
+        },
+        "tint": {
+          "type": "string",
+          "default": "#ffffff",
+          "summary": "multiplicador de color (admite @paleta)"
+        },
+        "crop": {
+          "type": "string",
+          "default": "[x0, y0, x1, y1] en 0..1",
+          "summary": "[x0, y0, x1, y1] en 0..1"
+        },
+        "ink": {
+          "type": "string",
+          "default": "{color, rough, dir, keep}",
+          "summary": "modo tinta: la figura se vuelve color plano y se revela por ruido (anim.reveal 0..1)"
+        },
+        "mask": {
+          "type": "string",
+          "default": "{cx, cy, rx, ry, soft}",
+          "summary": "máscara ovalada (retratos)"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-roundel.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.roundel&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.searchlight",
+      "name": "layers.searchlight",
+      "label": "Reflectores",
+      "kind": "component",
+      "summary": "Haces de reflectores que barren el cielo nocturno (celebración de victoria, defensa antiaérea).",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "luz",
+        "noche"
+      ],
+      "params": {
+        "beams": {
+          "type": "string",
+          "default": "[{x, y, angle (0 = vertical), sweep:{amp 12, freq .35, phase}, length 14, width 3.2}]",
+          "summary": "[{x, y, angle (0 = vertical), sweep:{amp 12, freq .35, phase}, length 14, width 3.2}]"
+        },
+        "color": {
+          "type": "string",
+          "default": "#fff6dc",
+          "summary": "#fff6dc"
+        },
+        "intensity": {
+          "type": "number",
+          "default": 0.55,
+          "summary": "0.55"
+        },
+        "soft": {
+          "type": "number",
+          "default": 0.7,
+          "summary": "borde del haz"
+        },
+        "falloff": {
+          "type": "number",
+          "default": 0.9,
+          "summary": "0.9"
+        },
+        "core": {
+          "type": "number",
+          "default": 0.6,
+          "summary": "brillo del eje"
+        },
+        "haze": {
+          "type": "number",
+          "default": 0.12,
+          "summary": "bruma granulada"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-searchlight.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.searchlight&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.particles-fireworks",
+      "name": "layers.particles-fireworks",
+      "label": "Fuegos artificiales",
+      "kind": "component",
+      "summary": "Preset fireworks de particles: cohete que sube, destello y esfera de chispas con estela y gravedad; lista de estallidos con hora, lugar y colores.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "partículas",
+        "noche",
+        "celebración"
+      ],
+      "params": {
+        "preset": {
+          "type": "string",
+          "default": "dust | embers | sparks | bubbles | debris | fireworks",
+          "summary": "dust | embers | sparks | bubbles | debris | fireworks"
+        },
+        "count": {
+          "type": "number",
+          "default": 120.0,
+          "summary": "120"
+        },
+        "size": {
+          "type": "number",
+          "default": 0.05,
+          "summary": "0.05"
+        },
+        "alpha": {
+          "type": "number",
+          "default": 0.8,
+          "summary": "0.8"
+        },
+        "color": {
+          "type": "string",
+          "default": "#ffd08a",
+          "summary": "#ffd08a"
+        },
+        "color2": {
+          "type": "string",
+          "default": "color de mezcla",
+          "summary": "color de mezcla"
+        },
+        "region": {
+          "type": "string",
+          "default": "[x, y, w, h]",
+          "summary": "[x, y, w, h]"
+        },
+        "speed": {
+          "type": "string",
+          "default": "según preset",
+          "summary": "según preset"
+        },
+        "drift": {
+          "type": "number",
+          "default": 0.06,
+          "summary": "0.06"
+        },
+        "fall": {
+          "type": "number",
+          "default": 0.04,
+          "summary": "0.04"
+        },
+        "wobble": {
+          "type": "number",
+          "default": 0.15,
+          "summary": "0.15"
+        },
+        "at": {
+          "type": "string",
+          "default": "s",
+          "summary": "instante del estallido (debris)"
+        },
+        "origin": {
+          "type": "string",
+          "default": "[x, y] (debris)",
+          "summary": "[x, y] (debris)"
+        },
+        "angle": {
+          "type": "string",
+          "default": "-90 (debris)",
+          "summary": "-90 (debris)"
+        },
+        "cone": {
+          "type": "string",
+          "default": "3.2 (debris)",
+          "summary": "3.2 (debris)"
+        },
+        "gravity": {
+          "type": "string",
+          "default": "6 (debris)",
+          "summary": "6 (debris)"
+        },
+        "life": {
+          "type": "string",
+          "default": "1.6 (debris)",
+          "summary": "1.6 (debris)"
+        },
+        "bursts": {
+          "type": "string",
+          "default": "[{at, x, y, color, color2, count 140, speed 3.2, life 2.2, rise .7, from 4.8, size}]",
+          "summary": "fireworks: cohete que sube y estalla"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-particles-fireworks.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.particles-fireworks&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.flag-raise",
+      "name": "layers.flag-raise",
+      "label": "Izado de bandera",
+      "kind": "component",
+      "summary": "Bandera con mástil que gira desde su base (anim.r + pivot en el pie del mástil) hasta quedar vertical: el momento del izado en la cima.",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "tela",
+        "bandera",
+        "clímax"
+      ],
+      "params": {
+        "x": {
+          "type": "string",
+          "default": "punta del mástil",
+          "summary": "punta del mástil"
+        },
+        "y": {
+          "type": "string",
+          "default": "punta del mástil",
+          "summary": "punta del mástil"
+        },
+        "w": {
+          "type": "number",
+          "default": 6.0,
+          "summary": "6"
+        },
+        "h": {
+          "type": "string",
+          "default": "w / proporción",
+          "summary": "w / proporción"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "flipX": {
+          "type": "string",
+          "default": "false",
+          "summary": "false"
+        },
+        "cloth": {
+          "type": "string",
+          "default": "{field, ratio, stripes:[colores], stripesDir: horizontal | vertical, canton:{color, w, h, stars:{rows, cols, stagger, size, color, id}}, emblems:[{id, x, y, size, color}], image}",
+          "summary": "{field, ratio, stripes:[colores], stripesDir: horizontal | vertical, canton:{color, w, h, stars:{rows, cols, stagger, size, color, id}}, emblems:[{id, x, y, size, color}], image}"
+        },
+        "pole": {
+          "type": "string",
+          "default": "{width, length, color}",
+          "summary": "length 0 sin mástil"
+        },
+        "wind": {
+          "type": "string",
+          "default": "{amp .18, freq 1.3, speed .9, skew .8, droop .04, curl .6}",
+          "summary": "{amp .18, freq 1.3, speed .9, skew .8, droop .04, curl .6}"
+        },
+        "phase": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "light": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "fuerza del sombreado"
+        },
+        "gloss": {
+          "type": "number",
+          "default": 0.12,
+          "summary": "brillo de la seda"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-flag-raise.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.flag-raise&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.text-title",
+      "name": "layers.text-title",
+      "label": "Rótulo final de varias líneas",
+      "kind": "component",
+      "summary": "Título de cierre en tres capas text que suben y aparecen escalonadas (nombre de la nación, subtítulo en color, años).",
+      "family": "layers",
+      "section": "components",
+      "tags": [
+        "texto",
+        "cierre"
+      ],
+      "params": {
+        "text": {
+          "type": "string",
+          "default": "texto",
+          "summary": "texto"
+        },
+        "x": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "h": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "alto de letra en escenario"
+        },
+        "rot": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "color": {
+          "type": "string",
+          "default": "#fff",
+          "summary": "#fff"
+        },
+        "stroke": {
+          "type": "string",
+          "default": "#000",
+          "summary": "#000"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "shadow": {
+          "type": "string",
+          "default": "color de sombra o null",
+          "summary": "color de sombra o null"
+        },
+        "letterSpacing": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "0"
+        },
+        "anchor": {
+          "type": "string",
+          "default": "[0.5, 0.5]",
+          "summary": "[0.5, 0.5]"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/layers-text-title.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.text-title&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "camera.parallax",
+      "name": "camera.parallax",
+      "label": "Cámara con paralaje",
+      "kind": "component",
+      "summary": "Láminas en capas (fondo, figuras, primer plano) con profundidades distintas: la cámara crea volumen 2.5D.",
+      "family": "camera",
+      "section": "components",
+      "tags": [
+        "cámara"
+      ],
+      "params": {
+        "camera.keys": {
+          "type": "string",
+          "default": "[]",
+          "summary": "[{t, x, y, zoom, rot, ease}]"
+        },
+        "depth": {
+          "type": "number",
+          "default": 0,
+          "summary": "paralaje por capa"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/camera-parallax.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=camera.parallax&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "camera.shake",
+      "name": "camera.shake",
+      "label": "Sacudida de disparo",
+      "kind": "component",
+      "summary": "Cámara con sacudida determinista en el instante del disparo, con fogonazo.",
+      "family": "camera",
+      "section": "components",
+      "tags": [
+        "cámara",
+        "disparo"
+      ],
+      "params": {
+        "camera.shake": {
+          "type": "string",
+          "default": "[]",
+          "summary": "[{at, amp, dur}]"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/camera-shake.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=camera.shake&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.crossfade",
+      "name": "transitions.crossfade",
+      "label": "Fundido",
+      "kind": "component",
+      "summary": "Mezcla A→B; con from/to null funde desde/hacia color.",
+      "family": "transitions",
+      "section": "components",
+      "tags": [
+        "transición"
+      ],
+      "params": {
+        "color": {
+          "type": "string",
+          "default": "#000000",
+          "summary": "#000000"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/transitions-crossfade.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=transitions.crossfade&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.fade",
+      "name": "transitions.fade",
+      "label": "Fundido a negro",
+      "kind": "component",
+      "summary": "A→color→B con un respiro.",
+      "family": "transitions",
+      "section": "components",
+      "tags": [
+        "transición"
+      ],
+      "params": {
+        "color": {
+          "type": "string",
+          "default": "#000000",
+          "summary": "#000000"
+        },
+        "hold": {
+          "type": "number",
+          "default": 0.1,
+          "summary": "0.1"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/transitions-fade.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=transitions.fade&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.ink",
+      "name": "transitions.ink",
+      "label": "Mancha de tinta roja",
+      "kind": "component",
+      "summary": "Una mancha de tinta (roja por defecto) invade A y revela B.",
+      "family": "transitions",
+      "section": "components",
+      "tags": [
+        "transición"
+      ],
+      "params": {
+        "ink": {
+          "type": "string",
+          "default": "@red",
+          "summary": "@red"
+        },
+        "inkAlpha": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "1"
+        },
+        "scale": {
+          "type": "number",
+          "default": 3.2,
+          "summary": "3.2"
+        },
+        "edge": {
+          "type": "number",
+          "default": 0.045,
+          "summary": "0.045"
+        },
+        "dir": {
+          "type": "string",
+          "default": "[0.8, 0.2]",
+          "summary": "[0.8, 0.2]"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/transitions-ink.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=transitions.ink&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.whip",
+      "name": "transitions.whip",
+      "label": "Barrido",
+      "kind": "component",
+      "summary": "Paneo rápido con desenfoque de movimiento en un ángulo.",
+      "family": "transitions",
+      "section": "components",
+      "tags": [
+        "transición"
+      ],
+      "params": {
+        "angle": {
+          "type": "number",
+          "default": 0.0,
+          "summary": "grados"
+        },
+        "length": {
+          "type": "number",
+          "default": 0.35,
+          "summary": "0.35"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/transitions-whip.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=transitions.whip&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.zoomflash",
+      "name": "transitions.zoomflash",
+      "label": "Zoom con destello",
+      "kind": "component",
+      "summary": "Zoom radial con destello blanco en el corte.",
+      "family": "transitions",
+      "section": "components",
+      "tags": [
+        "transición"
+      ],
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 0.5,
+          "summary": "0.5"
+        },
+        "flash": {
+          "type": "number",
+          "default": 1.0,
+          "summary": "1"
+        },
+        "center": {
+          "type": "string",
+          "default": "[0.5, 0.5]",
+          "summary": "[0.5, 0.5]"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/transitions-zoomflash.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=transitions.zoomflash&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.startear",
+      "name": "transitions.startear",
+      "label": "Desgarro en estrella",
+      "kind": "component",
+      "summary": "El papel de A se rasga en estrella y deja ver B.",
+      "family": "transitions",
+      "section": "components",
+      "tags": [
+        "transición"
+      ],
+      "params": {
+        "center": {
+          "type": "string",
+          "default": "[0.5, 0.5]",
+          "summary": "[0.5, 0.5]"
+        },
+        "points": {
+          "type": "number",
+          "default": 5.0,
+          "summary": "5"
+        },
+        "rotation": {
+          "type": "number",
+          "default": 0.25,
+          "summary": "0.25"
+        },
+        "rough": {
+          "type": "number",
+          "default": 0.18,
+          "summary": "0.18"
+        },
+        "rim": {
+          "type": "number",
+          "default": 0.035,
+          "summary": "0.035"
+        },
+        "paper": {
+          "type": "string",
+          "default": "@paper",
+          "summary": "@paper"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/transitions-startear.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=transitions.startear&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.blinds",
+      "name": "transitions.blinds",
+      "label": "Franjas de bandera",
+      "kind": "component",
+      "summary": "Bandas alternas (rojo y blanco por defecto) tapan A banda por banda y se retiran sobre B.",
+      "family": "transitions",
+      "section": "components",
+      "tags": [
+        "transición"
+      ],
+      "params": {
+        "count": {
+          "type": "number",
+          "default": 13.0,
+          "summary": "13"
+        },
+        "stagger": {
+          "type": "number",
+          "default": 0.6,
+          "summary": "0.6"
+        },
+        "vertical": {
+          "type": "string",
+          "default": "false",
+          "summary": "false"
+        },
+        "color1": {
+          "type": "string",
+          "default": "@red",
+          "summary": "@red"
+        },
+        "color2": {
+          "type": "string",
+          "default": "@paperLight",
+          "summary": "@paperLight"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/transitions-blinds.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=transitions.blinds&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.iris",
+      "name": "transitions.iris",
+      "label": "Iris de noticiero",
+      "kind": "component",
+      "summary": "Círculo que se cierra sobre A hasta el color y se abre sobre B (noticiero de época).",
+      "family": "transitions",
+      "section": "components",
+      "tags": [
+        "transición"
+      ],
+      "params": {
+        "center": {
+          "type": "string",
+          "default": "[0.5, 0.5]",
+          "summary": "[0.5, 0.5]"
+        },
+        "color": {
+          "type": "string",
+          "default": "#000000",
+          "summary": "#000000"
+        },
+        "rim": {
+          "type": "number",
+          "default": 0.012,
+          "summary": "0.012"
+        },
+        "rimColor": {
+          "type": "string",
+          "default": "@paper",
+          "summary": "@paper"
+        },
+        "rimAlpha": {
+          "type": "number",
+          "default": 0.9,
+          "summary": "0.9"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/transitions-iris.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=transitions.iris&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.cover-cloth",
+      "name": "transitions.cover-cloth",
+      "label": "Telón de tela roja",
+      "kind": "component",
+      "summary": "Capas que cruzan la pantalla (tela roja, pilar, olas); el corte ocurre en switch, tapado.",
+      "family": "transitions",
+      "section": "components",
+      "tags": [
+        "transición"
+      ],
+      "params": {
+        "switch": {
+          "type": "number",
+          "default": 0.5,
+          "summary": "fracción del corte"
+        },
+        "layers": {
+          "type": "string",
+          "default": "[capas con fixed:true y anim]",
+          "summary": "[capas con fixed:true y anim]"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/transitions-cover-cloth.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=transitions.cover-cloth&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.cover-flag",
+      "name": "transitions.cover-flag",
+      "label": "Telón de bandera nacional",
+      "kind": "component",
+      "summary": "Capas que cruzan la pantalla (tela roja, pilar, olas); el corte ocurre en switch, tapado.",
+      "family": "transitions",
+      "section": "components",
+      "tags": [
+        "transición"
+      ],
+      "params": {
+        "switch": {
+          "type": "number",
+          "default": 0.5,
+          "summary": "fracción del corte"
+        },
+        "layers": {
+          "type": "string",
+          "default": "[capas con fixed:true y anim]",
+          "summary": "[capas con fixed:true y anim]"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/transitions-cover-flag.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=transitions.cover-flag&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.cover-pillar",
+      "name": "transitions.cover-pillar",
+      "label": "Telón de pilar",
+      "kind": "component",
+      "summary": "Capas que cruzan la pantalla (tela roja, pilar, olas); el corte ocurre en switch, tapado.",
+      "family": "transitions",
+      "section": "components",
+      "tags": [
+        "transición"
+      ],
+      "params": {
+        "switch": {
+          "type": "number",
+          "default": 0.5,
+          "summary": "fracción del corte"
+        },
+        "layers": {
+          "type": "string",
+          "default": "[capas con fixed:true y anim]",
+          "summary": "[capas con fixed:true y anim]"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/transitions-cover-pillar.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=transitions.cover-pillar&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.cover-waves",
+      "name": "transitions.cover-waves",
+      "label": "Telón de olas",
+      "kind": "component",
+      "summary": "Capas que cruzan la pantalla (tela roja, pilar, olas); el corte ocurre en switch, tapado.",
+      "family": "transitions",
+      "section": "components",
+      "tags": [
+        "transición"
+      ],
+      "params": {
+        "switch": {
+          "type": "number",
+          "default": 0.5,
+          "summary": "fracción del corte"
+        },
+        "layers": {
+          "type": "string",
+          "default": "[capas con fixed:true y anim]",
+          "summary": "[capas con fixed:true y anim]"
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/transitions-cover-waves.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=transitions.cover-waves&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "finish.trailer",
+      "name": "finish.trailer",
+      "label": "Acabado trailer",
+      "kind": "component",
+      "summary": "Gradación y película «trailer» (presets/looks.json) sobre la misma lámina.",
+      "family": "finish",
+      "section": "components",
+      "tags": [
+        "acabado",
+        "color"
+      ],
+      "params": {
+        "grade": {
+          "type": "string",
+          "default": "none",
+          "summary": ""
+        },
+        "saturation": {
+          "type": "string",
+          "default": "1.0",
+          "summary": ""
+        },
+        "contrast": {
+          "type": "string",
+          "default": "1.06",
+          "summary": ""
+        },
+        "warmth": {
+          "type": "string",
+          "default": "0.35",
+          "summary": ""
+        },
+        "vignette": {
+          "type": "string",
+          "default": "0.55",
+          "summary": ""
+        },
+        "vignetteSoft": {
+          "type": "string",
+          "default": "0.6",
+          "summary": ""
+        },
+        "grain": {
+          "type": "string",
+          "default": "0.07",
+          "summary": ""
+        },
+        "grainSize": {
+          "type": "string",
+          "default": "1.5",
+          "summary": ""
+        },
+        "flicker": {
+          "type": "string",
+          "default": "0.035",
+          "summary": ""
+        },
+        "dust": {
+          "type": "string",
+          "default": "0.45",
+          "summary": ""
+        },
+        "scratches": {
+          "type": "string",
+          "default": "0.12",
+          "summary": ""
+        },
+        "weave": {
+          "type": "string",
+          "default": "1.0",
+          "summary": ""
+        },
+        "aberration": {
+          "type": "string",
+          "default": "0.0012",
+          "summary": ""
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/finish-trailer.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=finish.trailer&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "finish.red-black",
+      "name": "finish.red-black",
+      "label": "Acabado red-black",
+      "kind": "component",
+      "summary": "Gradación y película «red-black» (presets/looks.json) sobre la misma lámina.",
+      "family": "finish",
+      "section": "components",
+      "tags": [
+        "acabado",
+        "color"
+      ],
+      "params": {
+        "grade": {
+          "type": "string",
+          "default": "redblack",
+          "summary": ""
+        },
+        "redKeep": {
+          "type": "string",
+          "default": "1.0",
+          "summary": ""
+        },
+        "saturation": {
+          "type": "string",
+          "default": "1.0",
+          "summary": ""
+        },
+        "contrast": {
+          "type": "string",
+          "default": "1.18",
+          "summary": ""
+        },
+        "warmth": {
+          "type": "string",
+          "default": "0.1",
+          "summary": ""
+        },
+        "vignette": {
+          "type": "string",
+          "default": "0.7",
+          "summary": ""
+        },
+        "vignetteSoft": {
+          "type": "string",
+          "default": "0.55",
+          "summary": ""
+        },
+        "grain": {
+          "type": "string",
+          "default": "0.09",
+          "summary": ""
+        },
+        "flicker": {
+          "type": "string",
+          "default": "0.05",
+          "summary": ""
+        },
+        "dust": {
+          "type": "string",
+          "default": "0.6",
+          "summary": ""
+        },
+        "scratches": {
+          "type": "string",
+          "default": "0.2",
+          "summary": ""
+        },
+        "weave": {
+          "type": "string",
+          "default": "1.2",
+          "summary": ""
+        },
+        "paper": {
+          "type": "string",
+          "default": "@paper",
+          "summary": ""
+        },
+        "ink": {
+          "type": "string",
+          "default": "@ink",
+          "summary": ""
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/finish-red-black.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=finish.red-black&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "finish.noir",
+      "name": "finish.noir",
+      "label": "Acabado noir",
+      "kind": "component",
+      "summary": "Gradación y película «noir» (presets/looks.json) sobre la misma lámina.",
+      "family": "finish",
+      "section": "components",
+      "tags": [
+        "acabado",
+        "color"
+      ],
+      "params": {
+        "grade": {
+          "type": "string",
+          "default": "bw",
+          "summary": ""
+        },
+        "redKeep": {
+          "type": "string",
+          "default": "0.0",
+          "summary": ""
+        },
+        "contrast": {
+          "type": "string",
+          "default": "1.22",
+          "summary": ""
+        },
+        "vignette": {
+          "type": "string",
+          "default": "0.75",
+          "summary": ""
+        },
+        "grain": {
+          "type": "string",
+          "default": "0.11",
+          "summary": ""
+        },
+        "flicker": {
+          "type": "string",
+          "default": "0.06",
+          "summary": ""
+        },
+        "dust": {
+          "type": "string",
+          "default": "0.7",
+          "summary": ""
+        },
+        "scratches": {
+          "type": "string",
+          "default": "0.25",
+          "summary": ""
+        },
+        "weave": {
+          "type": "string",
+          "default": "1.4",
+          "summary": ""
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/finish-noir.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=finish.noir&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "finish.sepia",
+      "name": "finish.sepia",
+      "label": "Acabado sepia",
+      "kind": "component",
+      "summary": "Gradación y película «sepia» (presets/looks.json) sobre la misma lámina.",
+      "family": "finish",
+      "section": "components",
+      "tags": [
+        "acabado",
+        "color"
+      ],
+      "params": {
+        "grade": {
+          "type": "string",
+          "default": "sepia",
+          "summary": ""
+        },
+        "saturation": {
+          "type": "string",
+          "default": "0.35",
+          "summary": ""
+        },
+        "contrast": {
+          "type": "string",
+          "default": "1.1",
+          "summary": ""
+        },
+        "warmth": {
+          "type": "string",
+          "default": "0.2",
+          "summary": ""
+        },
+        "vignette": {
+          "type": "string",
+          "default": "0.6",
+          "summary": ""
+        },
+        "grain": {
+          "type": "string",
+          "default": "0.08",
+          "summary": ""
+        },
+        "flicker": {
+          "type": "string",
+          "default": "0.04",
+          "summary": ""
+        },
+        "dust": {
+          "type": "string",
+          "default": "0.5",
+          "summary": ""
+        },
+        "scratches": {
+          "type": "string",
+          "default": "0.15",
+          "summary": ""
+        },
+        "weave": {
+          "type": "string",
+          "default": "1.1",
+          "summary": ""
+        },
+        "paper": {
+          "type": "string",
+          "default": "@paper",
+          "summary": ""
+        },
+        "ink": {
+          "type": "string",
+          "default": "@ink",
+          "summary": ""
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/finish-sepia.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=finish.sepia&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "finish.clean",
+      "name": "finish.clean",
+      "label": "Acabado clean",
+      "kind": "component",
+      "summary": "Gradación y película «clean» (presets/looks.json) sobre la misma lámina.",
+      "family": "finish",
+      "section": "components",
+      "tags": [
+        "acabado",
+        "color"
+      ],
+      "params": {
+        "grade": {
+          "type": "string",
+          "default": "none",
+          "summary": ""
+        },
+        "contrast": {
+          "type": "string",
+          "default": "1.0",
+          "summary": ""
+        },
+        "warmth": {
+          "type": "string",
+          "default": "0.0",
+          "summary": ""
+        },
+        "vignette": {
+          "type": "string",
+          "default": "0.0",
+          "summary": ""
+        },
+        "grain": {
+          "type": "string",
+          "default": "0.0",
+          "summary": ""
+        },
+        "flicker": {
+          "type": "string",
+          "default": "0.0",
+          "summary": ""
+        },
+        "dust": {
+          "type": "string",
+          "default": "0.0",
+          "summary": ""
+        },
+        "scratches": {
+          "type": "string",
+          "default": "0.0",
+          "summary": ""
+        },
+        "weave": {
+          "type": "string",
+          "default": "0.0",
+          "summary": ""
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/finish-clean.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=finish.clean&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "finish.poster",
+      "name": "finish.poster",
+      "label": "Acabado poster",
+      "kind": "component",
+      "summary": "Gradación y película «poster» (presets/looks.json) sobre la misma lámina.",
+      "family": "finish",
+      "section": "components",
+      "tags": [
+        "acabado",
+        "color"
+      ],
+      "params": {
+        "grade": {
+          "type": "string",
+          "default": "poster",
+          "summary": ""
+        },
+        "saturation": {
+          "type": "string",
+          "default": "0.32",
+          "summary": ""
+        },
+        "redKeep": {
+          "type": "string",
+          "default": "1.0",
+          "summary": ""
+        },
+        "contrast": {
+          "type": "string",
+          "default": "1.08",
+          "summary": ""
+        },
+        "warmth": {
+          "type": "string",
+          "default": "0.12",
+          "summary": ""
+        },
+        "vignette": {
+          "type": "string",
+          "default": "0.55",
+          "summary": ""
+        },
+        "vignetteSoft": {
+          "type": "string",
+          "default": "0.6",
+          "summary": ""
+        },
+        "grain": {
+          "type": "string",
+          "default": "0.07",
+          "summary": ""
+        },
+        "grainSize": {
+          "type": "string",
+          "default": "1.5",
+          "summary": ""
+        },
+        "flicker": {
+          "type": "string",
+          "default": "0.035",
+          "summary": ""
+        },
+        "dust": {
+          "type": "string",
+          "default": "0.45",
+          "summary": ""
+        },
+        "scratches": {
+          "type": "string",
+          "default": "0.12",
+          "summary": ""
+        },
+        "weave": {
+          "type": "string",
+          "default": "1.0",
+          "summary": ""
+        },
+        "aberration": {
+          "type": "string",
+          "default": "0.0012",
+          "summary": ""
+        },
+        "paper": {
+          "type": "string",
+          "default": "@paperLight",
+          "summary": ""
+        },
+        "ink": {
+          "type": "string",
+          "default": "@ink",
+          "summary": ""
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/finish-poster.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=finish.poster&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "finish.poster-rwb",
+      "name": "finish.poster-rwb",
+      "label": "Acabado poster-rwb",
+      "kind": "component",
+      "summary": "Gradación y película «poster-rwb» (presets/looks.json) sobre la misma lámina.",
+      "family": "finish",
+      "section": "components",
+      "tags": [
+        "acabado",
+        "color"
+      ],
+      "params": {
+        "grade": {
+          "type": "string",
+          "default": "poster",
+          "summary": ""
+        },
+        "saturation": {
+          "type": "string",
+          "default": "0.36",
+          "summary": ""
+        },
+        "redKeep": {
+          "type": "string",
+          "default": "1.0",
+          "summary": ""
+        },
+        "contrast": {
+          "type": "string",
+          "default": "1.08",
+          "summary": ""
+        },
+        "warmth": {
+          "type": "string",
+          "default": "0.08",
+          "summary": ""
+        },
+        "vignette": {
+          "type": "string",
+          "default": "0.55",
+          "summary": ""
+        },
+        "vignetteSoft": {
+          "type": "string",
+          "default": "0.6",
+          "summary": ""
+        },
+        "grain": {
+          "type": "string",
+          "default": "0.07",
+          "summary": ""
+        },
+        "grainSize": {
+          "type": "string",
+          "default": "1.5",
+          "summary": ""
+        },
+        "flicker": {
+          "type": "string",
+          "default": "0.035",
+          "summary": ""
+        },
+        "dust": {
+          "type": "string",
+          "default": "0.45",
+          "summary": ""
+        },
+        "scratches": {
+          "type": "string",
+          "default": "0.12",
+          "summary": ""
+        },
+        "weave": {
+          "type": "string",
+          "default": "1.0",
+          "summary": ""
+        },
+        "aberration": {
+          "type": "string",
+          "default": "0.0012",
+          "summary": ""
+        },
+        "paper": {
+          "type": "string",
+          "default": "@paperLight",
+          "summary": ""
+        },
+        "ink": {
+          "type": "string",
+          "default": "@ink",
+          "summary": ""
+        },
+        "blueKeep": {
+          "type": "string",
+          "default": "1.0",
+          "summary": ""
+        },
+        "_doc": {
+          "type": "string",
+          "default": "Papel y tinta conservando rojo y azul (banderas de tres colores: EE. UU., Francia, Reino Unido).",
+          "summary": ""
+        }
+      },
+      "example": {
+        "scene": "showcase/demos/finish-poster-rwb.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=finish.poster-rwb&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s01-medals",
+      "name": "sets.s01-medals",
+      "label": "Medallas sobre tela roja",
+      "kind": "set",
+      "summary": "Plano del video de referencia (3.45 s): image, particles.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s01-medals"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s01-medals&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s02-flag-skyline",
+      "name": "sets.s02-flag-skyline",
+      "label": "Bandera sobre la ciudad",
+      "kind": "set",
+      "summary": "Plano del video de referencia (4.55 s): flag, image, particles, smoke, squadron.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s02-flag-skyline"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s02-flag-skyline&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s03-room",
+      "name": "sets.s03-room",
+      "label": "Habitación: ventana, radio, foto y cartel",
+      "kind": "set",
+      "summary": "Plano del video de referencia (12.40 s): image, particles, portal, quad, rays, solid.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s03-room"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s03-room&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s04-workers",
+      "name": "sets.s04-workers",
+      "label": "Cartel: obreros y catedral",
+      "kind": "set",
+      "summary": "Plano del video de referencia (4.18 s): image, particles.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s04-workers"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s04-workers&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s05-soldier-eagle",
+      "name": "sets.s05-soldier-eagle",
+      "label": "Cartel: soldado contra el águila",
+      "kind": "set",
+      "summary": "Plano del video de referencia (2.10 s): flash, image, smoke.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s05-soldier-eagle"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s05-soldier-eagle&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s06-worker-serpent",
+      "name": "sets.s06-worker-serpent",
+      "label": "Cartel: obrero y serpiente",
+      "kind": "set",
+      "summary": "Plano del video de referencia (2.15 s): image, smoke.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s06-worker-serpent"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s06-worker-serpent&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s07-ink-battle",
+      "name": "sets.s07-ink-battle",
+      "label": "Tinta roja: combate en ruinas",
+      "kind": "set",
+      "summary": "Plano del video de referencia (2.60 s): flash, image, particles.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s07-ink-battle"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s07-ink-battle&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s08-leader",
+      "name": "sets.s08-leader",
+      "label": "Retrato del líder con banderas",
+      "kind": "set",
+      "summary": "Plano del video de referencia (4.75 s): flag, image.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s08-leader"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s08-leader&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s09-factory",
+      "name": "sets.s09-factory",
+      "label": "Fábrica de proyectiles",
+      "kind": "set",
+      "summary": "Plano del video de referencia (3.85 s): image, particles, pillar, rays.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s09-factory"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s09-factory&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s10-railway-gun",
+      "name": "sets.s10-railway-gun",
+      "label": "Cañón ferroviario",
+      "kind": "set",
+      "summary": "Plano del video de referencia (3.00 s): image, particles, smoke.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s10-railway-gun"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s10-railway-gun&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s11-aircraft-crane",
+      "name": "sets.s11-aircraft-crane",
+      "label": "Escuadrillas y grúa",
+      "kind": "set",
+      "summary": "Plano del video de referencia (2.23 s): image, squadron.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s11-aircraft-crane"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s11-aircraft-crane&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s12-star-tanks",
+      "name": "sets.s12-star-tanks",
+      "label": "Estrella roja y tanques",
+      "kind": "set",
+      "summary": "Plano del video de referencia (1.82 s): image, particles, star, sunburst.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s12-star-tanks"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s12-star-tanks&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s13-submarine",
+      "name": "sets.s13-submarine",
+      "label": "Submarino bajo el agua",
+      "kind": "set",
+      "summary": "Plano del video de referencia (2.10 s): image, particles, rays, solid.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s13-submarine"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s13-submarine&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s14-hands-book",
+      "name": "sets.s14-hands-book",
+      "label": "Manos con martillo y libro",
+      "kind": "set",
+      "summary": "Plano del video de referencia (4.20 s): image, particles, sunburst.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s14-hands-book"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s14-hands-book&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s15-artillery",
+      "name": "sets.s15-artillery",
+      "label": "Dotación de artillería",
+      "kind": "set",
+      "summary": "Plano del video de referencia (1.60 s): image, particles.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s15-artillery"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s15-artillery&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s16-artillery-fire",
+      "name": "sets.s16-artillery-fire",
+      "label": "Disparo del cañón",
+      "kind": "set",
+      "summary": "Plano del video de referencia (1.80 s): flash, image, particles.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s16-artillery-fire"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s16-artillery-fire&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s17-map-board",
+      "name": "sets.s17-map-board",
+      "label": "Tablero: contraofensiva",
+      "kind": "set",
+      "summary": "Plano del video de referencia (3.55 s): mapboard, particles, solid.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s17-map-board"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s17-map-board&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.s18-finale",
+      "name": "sets.s18-finale",
+      "label": "Obrero con el martillo en alto",
+      "kind": "set",
+      "summary": "Plano del video de referencia (2.09 s): image, particles, squadron.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-reel"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/scene.json",
+        "shot": "s18-finale"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.s18-finale&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s01-medals",
+      "name": "sets.sovereign-usa.s01-medals",
+      "label": "Medallas sobre seda azul",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (4.06 s): image, particles.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s01-medals"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s01-medals&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s02-flag-skyline",
+      "name": "sets.sovereign-usa.s02-flag-skyline",
+      "label": "Bandera sobre la ciudad al atardecer",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (5.20 s): flag, image, particles, smoke, squadron.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s02-flag-skyline"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s02-flag-skyline&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s03-room",
+      "name": "sets.sovereign-usa.s03-room",
+      "label": "Habitación: ventana, radio, foto, retrato y cartel",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (12.40 s): image, particles, portal, quad, rays, solid.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s03-room"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s03-room&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s04-rally",
+      "name": "sets.sovereign-usa.s04-rally",
+      "label": "Cartel: el pueblo ante el Capitolio",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (4.50 s): image, particles.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s04-rally"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s04-rally&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s05-gi-eagle",
+      "name": "sets.sovereign-usa.s05-gi-eagle",
+      "label": "Cartel: soldado contra el águila",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (2.47 s): flash, image, smoke.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s05-gi-eagle"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s05-gi-eagle&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s06-riveter-serpent",
+      "name": "sets.sovereign-usa.s06-riveter-serpent",
+      "label": "Cartel: obrera del astillero contra la serpiente",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (2.58 s): image, smoke.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s06-riveter-serpent"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s06-riveter-serpent&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s07-ink-beach",
+      "name": "sets.sovereign-usa.s07-ink-beach",
+      "label": "Tinta roja y azul: asalto en la playa",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (3.00 s): flash, image, particles.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s07-ink-beach"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s07-ink-beach&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s08-leader",
+      "name": "sets.sovereign-usa.s08-leader",
+      "label": "Retrato del presidente con banderas",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (5.98 s): flag, image, particles, sunburst.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s08-leader"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s08-leader&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s09-carrier",
+      "name": "sets.sovereign-usa.s09-carrier",
+      "label": "Portaaviones al atardecer",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (3.99 s): image, particles, squadron.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s09-carrier"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s09-carrier&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s10-submarine",
+      "name": "sets.sovereign-usa.s10-submarine",
+      "label": "Submarino bajo el agua",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (3.45 s): image, particles, rays, solid.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s10-submarine"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s10-submarine&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s11-hands-torch",
+      "name": "sets.sovereign-usa.s11-hands-torch",
+      "label": "Manos con la antorcha y el pergamino",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (4.85 s): image, particles, sunburst.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s11-hands-torch"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s11-hands-torch&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s12-assembly",
+      "name": "sets.sovereign-usa.s12-assembly",
+      "label": "Línea de montaje de bombarderos",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (4.15 s): image, particles, pillar, rays.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s12-assembly"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s12-assembly&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s13-battleship",
+      "name": "sets.sovereign-usa.s13-battleship",
+      "label": "Acorazado: andanada",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (2.77 s): flash, image, particles, smoke.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s13-battleship"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s13-battleship&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s14-airfield",
+      "name": "sets.sovereign-usa.s14-airfield",
+      "label": "Aeródromo y formaciones de bombarderos",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (2.65 s): image, squadron.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s14-airfield"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s14-airfield&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s15-roundel-tanks",
+      "name": "sets.sovereign-usa.s15-roundel-tanks",
+      "label": "Insignia de la estrella y tanques",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (2.70 s): image, particles, roundel, sunburst.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s15-roundel-tanks"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s15-roundel-tanks&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s16-landing",
+      "name": "sets.sovereign-usa.s16-landing",
+      "label": "Lancha de desembarco: la rampa",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (2.69 s): flash, image, particles.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s16-landing"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s16-landing&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s17-artillery",
+      "name": "sets.sovereign-usa.s17-artillery",
+      "label": "Dotación de artillería",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (1.90 s): image, particles.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s17-artillery"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s17-artillery&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s18-artillery-fire",
+      "name": "sets.sovereign-usa.s18-artillery-fire",
+      "label": "Disparo del obús",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (1.75 s): flash, image, particles.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s18-artillery-fire"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s18-artillery-fire&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s19-flag-raise",
+      "name": "sets.sovereign-usa.s19-flag-raise",
+      "label": "Izado de la bandera en la cima",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (3.08 s): flag, image, particles, smoke.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s19-flag-raise"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s19-flag-raise&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s20-map-board",
+      "name": "sets.sovereign-usa.s20-map-board",
+      "label": "Tablero: del desembarco al Rin",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (3.67 s): mapboard, particles, solid.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s20-map-board"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s20-map-board&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s21-victory-night",
+      "name": "sets.sovereign-usa.s21-victory-night",
+      "label": "Noche de la victoria: reflectores y fuegos",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (3.75 s): image, particles, searchlight.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s21-victory-night"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s21-victory-night&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s22-finale",
+      "name": "sets.sovereign-usa.s22-finale",
+      "label": "Obrero y soldado señalan el horizonte",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (3.40 s): image, particles, squadron.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s22-finale"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s22-finale&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "sets.sovereign-usa.s23-liberty-title",
+      "name": "sets.sovereign-usa.s23-liberty-title",
+      "label": "Estatua de la Libertad y título",
+      "kind": "set",
+      "summary": "Plano de sovereign-usa (4.75 s): image, particles, rays, text.",
+      "family": "sets",
+      "section": "components",
+      "tags": [
+        "plano",
+        "sovereign-usa"
+      ],
+      "params": {},
+      "example": {
+        "scene": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/scene.json",
+        "shot": "s23-liberty-title"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=sets.sovereign-usa.s23-liberty-title&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "titles.editorial-intro",
+      "name": "titles.editorial-intro",
+      "label": "Apertura editorial",
+      "kind": "component",
+      "summary": "Placa de apertura opcional: rayos de cartel, polvo fino y título editable.",
+      "family": "titles",
+      "section": "components",
+      "tags": [
+        "título",
+        "apertura"
+      ],
+      "params": {},
+      "example": {
+        "scene": "showcase/demos/title-intro.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=titles.editorial-intro&aspect=16x9",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "titles.editorial-outro",
+      "name": "titles.editorial-outro",
+      "label": "Cierre editorial",
+      "kind": "component",
+      "summary": "Placa final opcional a juego, con título y crédito editables.",
+      "family": "titles",
+      "section": "components",
+      "tags": [
+        "título",
+        "cierre"
+      ],
+      "params": {},
+      "example": {
+        "scene": "showcase/demos/title-outro.json"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=titles.editorial-outro&aspect=16x9",
+      "preview_kind": "iframe"
+    }
+  ],
+  "groups": [
+    {
+      "id": "layers",
+      "label": "Capas y variantes",
+      "families": [
+        "layers"
+      ]
+    },
+    {
+      "id": "camera",
+      "label": "Cámara",
+      "families": [
+        "camera"
+      ]
+    },
+    {
+      "id": "transitions",
+      "label": "Transiciones",
+      "families": [
+        "transitions"
+      ]
+    },
+    {
+      "id": "finish",
+      "label": "Acabados",
+      "families": [
+        "finish"
+      ]
+    },
+    {
+      "id": "sets",
+      "label": "Planos de las dos producciones",
+      "families": [
+        "sets"
+      ]
+    },
+    {
+      "id": "titles",
+      "label": "Entrada y salida",
+      "families": [
+        "titles"
+      ]
+    }
+  ]
+}

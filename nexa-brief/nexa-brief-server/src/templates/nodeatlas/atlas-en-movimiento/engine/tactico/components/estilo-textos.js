@@ -1,4 +1,5 @@
 import {Tactico} from '../core.js';
+import {cineDatumBox} from '../cine-layout.js';
 
 // Piezas de texto del estilo (V4 Atlas y compatibles). Todo se dibuja en px del lienzo de diseño
 // (1080x1920 o 1920x1080) escalado por min(W,H)/1080; los valores salen de env.estilo (ver estilos/ESTILO.md).
@@ -31,6 +32,26 @@ export function drawHeader(g, s, v, e) {
   const st = e.estilo, E = st.estilos.encabezado, sl = st.slot('encabezado') || {izq: 72, arriba: 200}, i = s.item, {u} = {u: 1};
   const f = frame(g, e), p = i.screen ? pt(s, v, e, [sl.izq, sl.arriba]) : {x: sl.izq, y: sl.arriba};
   const a = st.txt('encabezado.fecha'), b = st.txt('encabezado.lugar'), m = E.marca;
+  if (e.cineBandHeight) {
+    const date = String(i.fecha ?? ''), place = String(i.lugar ?? '');
+    const gap = place ? 16 : 0, dot = place ? E.separador?.tam ?? 6 : 0;
+    const dateWidth = width(g, a, date), placeWidth = width(g, b, place);
+    const maxWidth = f.W * .84;
+    const lineWidth = dateWidth + placeWidth + 2 * gap + dot;
+    const scale = Math.min(1, maxWidth / (lineWidth || 1));
+    g.translate((f.W - lineWidth * scale) / 2, e.cineBandHeight / (2 * f.u));
+    g.scale(scale, 1);
+    a.draw(g, date, 0, 0, {baseline: 'middle'});
+    if (place) {
+      g.fillStyle = st.col(E.separador?.color ?? 'acento');
+      g.beginPath();
+      g.arc(dateWidth + gap + dot / 2, 0, dot / 2, 0, Math.PI * 2);
+      g.fill();
+      b.draw(g, place, dateWidth + 2 * gap + dot, 0, {baseline: 'middle'});
+    }
+    g.restore();
+    return;
+  }
   let x = p.x;
   if (m?.visible) { const q = m.tam; g.fillStyle = st.col(m.color); g.fillRect(x, p.y + (a.size - q) / 2 + 1, q, q); x += q + m.margen; }
   a.draw(g, i.fecha ?? '', x, p.y, {baseline: 'top'});
@@ -38,6 +59,14 @@ export function drawHeader(g, s, v, e) {
   g.restore();
 }
 export function drawStatement(g, s, v, e, jump) {
+  if (e.estilo.id === 'v3-cine' && s.item.cineDato) {
+    drawCineDatum(g,s.item.cineDato,e);
+    return;
+  }
+  if (jump && e.estilo.id === 'v3-cine' && s.item.cineCapitulo) {
+    drawCineChapter(g,s.item,e);
+    return;
+  }
   const st = e.estilo, T = st.estilos.titular, sl = st.slot(jump ? 'salto' : (s.item.slot || 'titular')) || st.slot('titular') || {izq: 72, arriba: 300}, i = s.item, note = !jump && i.slot === 'nota';
   const f = frame(g, e), p = i.screen ? pt(s, v, e, [sl.izq, sl.arriba]) : {x: sl.izq, y: sl.arriba};
   const [a, b] = split(i.text ?? ''), tok = st.txt('titular.principal'), sec = st.txt('titular.secundario'), pad = T.relleno || [0, 0, 0, 24], bar = T.barra || {};
@@ -49,6 +78,61 @@ export function drawStatement(g, s, v, e, jump) {
   let y = para(g, tk, text, x, y0, maxW);
   if (b) y = para(g, sec, b, x, y + (sec.margenArriba ?? 8), maxW);
   if (bar.visible && !note) { g.fillStyle = st.col(bar.color); g.fillRect(p.x, p.y, bar.grosor, y - p.y + pad[2]); }
+  g.restore();
+}
+
+function drawCineDatum(g, datum, env) {
+  const style = env.estilo;
+  const bounds = cineDatumBox(env.formato,env.W,env.H);
+  const {u} = frame(g,env);
+  const x=bounds.x/u,y=bounds.y/u,w=bounds.w/u,h=bounds.h/u;
+  const mobile=env.formato==='movil';
+  const pad=mobile?35:37;
+  const left=x+pad, max=w-pad*2;
+  const background=g.createLinearGradient(x,y,x+w,y);
+  background.addColorStop(0,'rgba(5,9,12,.94)');
+  background.addColorStop(.77,'rgba(5,9,12,.88)');
+  background.addColorStop(1,'rgba(5,9,12,.69)');
+  g.fillStyle=background;
+  g.fillRect(x,y,w,h);
+  g.fillStyle=style.col('acento@.85');
+  g.fillRect(left,y+33,62,2);
+  const label=style.txt('encabezado.fecha');
+  label.draw(g,datum.rotulo,left,y+64,{baseline:'middle',color:style.col('acento'),maxWidth:max});
+  const title=style.txt(datum.valor?'anio.texto':'titular.principal');
+  const titleFont=datum.valor&&mobile?title.font.replace(`${title.size}px`,'142px'):title.font;
+  title.draw(g,datum.valor??datum.titulo,left,y+h*(datum.valor&&mobile ? .51 : .47),
+    {baseline:'middle',maxWidth:max,font:titleFont});
+  if(datum.valor&&datum.titulo) {
+    style.txt('documento.titulo').draw(g,datum.titulo,left,y+h*.755,{baseline:'middle',maxWidth:max});
+  }
+  if(datum.detalle){
+    const detail=style.txt('ficha.pie');
+    const detailFont=detail.font.replace(`${detail.size}px`,mobile?'31px':'26px');
+    detail.draw(g,datum.detalle,left,y+h*.896,{baseline:'middle',maxWidth:max,font:detailFont});
+  }
+  g.restore();
+}
+
+function drawCineChapter(g,item,env) {
+  const st = env.estilo, f = frame(g,env);
+  const {fecha,lugar} = item.cineCapitulo;
+  const center = f.W/2, y = f.H * .415;
+  const shade = g.createLinearGradient(0,y-133,0,y+227);
+  shade.addColorStop(0,'rgba(3,4,5,0)');
+  shade.addColorStop(.35,'rgba(3,4,5,.75)');
+  shade.addColorStop(.75,'rgba(3,4,5,.65)');
+  shade.addColorStop(1,'rgba(3,4,5,0)');
+  g.fillStyle=shade;
+  g.fillRect(0,y-133,f.W,360);
+  st.txt('encabezado.fecha').draw(g,fecha,center,y-57,
+    {align:'center',baseline:'middle',color:st.col('acento'),maxWidth:f.W*.82});
+  const title=st.txt('titular.principal');
+  title.draw(g,item.text,center,y+10,{align:'center',baseline:'middle',maxWidth:f.W*.85});
+  g.fillStyle=st.col('acento@.72');
+  g.fillRect(center-29,y+87,58,2);
+  st.txt('encabezado.lugar').draw(g,lugar,center,y+127,
+    {align:'center',baseline:'middle',maxWidth:f.W*.82});
   g.restore();
 }
 export function drawYear(g, s, v, e) {

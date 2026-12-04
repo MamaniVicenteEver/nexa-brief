@@ -604,7 +604,8 @@ if (typeof window !== "undefined") (() => {
     const words = (lyr.segments || []).flatMap(s => s.words || []).filter(w => w && isFinite(w.start));
     const T = makeTimer(words, E.name);
     await Promise.all((E.fonts || []).map(f => document.fonts.load(f).catch(() => 0)));
-    if (audio && C.audio?.src) audio.src = C.audio.src;
+    const audioSource = E.audioSource ? E.audioSource(C, scene, QS) : C.audio?.src;
+    if (audio && audioSource) audio.src = audioSource;
 
     const cv = document.createElement("canvas"); stage.appendChild(cv);
     const g = cv.getContext("2d");
@@ -642,7 +643,7 @@ if (typeof window !== "undefined") (() => {
     /* reproductor (el tiempo SIEMPRE sale del audio) */
     const FROZEN = QS.has("t") && !QS.has("headless") ? parseFloat(QS.get("t")) : null;
     let forced = FROZEN, t0wall = null, controlledTime = FROZEN == null ? 0 : FROZEN;
-    const hasAudio = !!(audio && C.audio?.src);
+    const hasAudio = !!(audio && audioSource);
     const clock = now => forced != null ? forced : hasAudio ? audio.currentTime : CONTROLLED ? controlledTime : (t0wall == null ? ((t0wall = now), 0) : ((now - t0wall) / 1000) % END);
     function frame(now) { if (forced == null) render(clock(now)); requestAnimationFrame(frame); }
     addEventListener("resize", () => { size(); media.cornerCache.clear(); E.resize && E.resize(ctx); render(forced ?? clock(performance.now())); });

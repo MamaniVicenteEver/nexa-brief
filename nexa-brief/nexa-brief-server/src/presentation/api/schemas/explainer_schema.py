@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 from src.core.explainer.publishing import PublishPackage
 
@@ -78,6 +78,12 @@ class ThumbnailChoiceRequest(BaseModel):
     option: Literal["A", "B", "C"]
 
 
+class OptionalCardsModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    intro: StrictBool
+    outro: StrictBool
+
+
 class ExplainerVideoResponse(BaseModel):
     video_id: str
     design: str
@@ -90,6 +96,8 @@ class ExplainerVideoResponse(BaseModel):
     status: str
     ready: bool
     publish_ready: bool
+    optional_cards: OptionalCardsModel | None = None
+    recording_formats: list[Literal["16x9", "9x16"]] = Field(default_factory=lambda: ["16x9", "9x16"])
     rendered: list[str] = Field(default_factory=list)
     duration_seconds: float | None = None
     preview_mode: Literal["desktop", "mobile"] = "desktop"

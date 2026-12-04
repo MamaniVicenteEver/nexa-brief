@@ -1,0 +1,399 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "sovereign/scene.schema.json",
+ "title": "Sovereign · scene.json",
+ "description": "Escena completa de un video Sovereign. Tiempos en segundos; escenario 16x9 con origen al centro e y hacia abajo. Detalle de cada parámetro en catalog.json.",
+ "type": "object",
+ "required": [
+  "engine",
+  "duration",
+  "shots"
+ ],
+ "properties": {
+  "engine": {
+   "const": "sovereign"
+  },
+  "version": {
+   "type": "integer"
+  },
+  "id": {
+   "type": "string"
+  },
+  "title": {
+   "type": "string"
+  },
+  "reference": {
+   "type": "string"
+  },
+  "duration": {
+   "type": "number",
+   "exclusiveMinimum": 0
+  },
+  "fps": {
+   "type": "integer",
+   "default": 30
+  },
+  "palette": {
+   "type": "string",
+   "description": "presets/palettes.json"
+  },
+  "paletteOverrides": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "finish": {
+   "$ref": "#/$defs/finish"
+  },
+  "assets": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   },
+   "description": "clave → ruta relativa a scene.json"
+  },
+  "textures": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "type"
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "poster",
+       "flag",
+       "star",
+       "text"
+      ]
+     }
+    }
+   }
+  },
+  "shots": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/shot"
+   }
+  },
+  "transitions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/transition"
+   }
+  },
+  "audio": {
+   "$ref": "#/$defs/audio"
+  }
+ },
+ "$defs": {
+  "finish": {
+   "type": "object",
+   "properties": {
+    "look": {
+     "type": "string"
+    },
+    "grade": {
+     "enum": [
+      "none",
+      "sepia",
+      "redblack",
+      "bw",
+      "poster"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "key": {
+   "type": "object",
+   "required": [
+    "t"
+   ],
+   "properties": {
+    "t": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": true
+  },
+  "camera": {
+   "type": "object",
+   "properties": {
+    "keys": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/key"
+     }
+    },
+    "shake": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "at"
+      ],
+      "properties": {
+       "at": {
+        "type": "number"
+       },
+       "amp": {
+        "type": "number"
+       },
+       "dur": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "drift": {
+     "type": [
+      "object",
+      "null"
+     ]
+    }
+   }
+  },
+  "layer": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "flag",
+      "flash",
+      "image",
+      "mapboard",
+      "particles",
+      "pillar",
+      "portal",
+      "quad",
+      "rays",
+      "roundel",
+      "searchlight",
+      "smoke",
+      "solid",
+      "squadron",
+      "star",
+      "sunburst",
+      "text"
+     ]
+    },
+    "id": {
+     "type": "string"
+    },
+    "t0": {
+     "type": "number"
+    },
+    "t1": {
+     "type": "number"
+    },
+    "depth": {
+     "type": "number"
+    },
+    "fixed": {
+     "type": "boolean"
+    },
+    "anim": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/key"
+     }
+    },
+    "enabled": {
+     "type": "boolean"
+    }
+   },
+   "additionalProperties": true
+  },
+  "shot": {
+   "type": "object",
+   "required": [
+    "id",
+    "t0",
+    "t1",
+    "layers"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "t0": {
+     "type": "number"
+    },
+    "t1": {
+     "type": "number"
+    },
+    "bg": {
+     "type": "string"
+    },
+    "camera": {
+     "$ref": "#/$defs/camera"
+    },
+    "portrait": {
+     "type": "object",
+     "properties": {
+      "x": {
+       "type": "number"
+      },
+      "y": {
+       "type": "number"
+      },
+      "zoom": {
+       "type": "number"
+      }
+     }
+    },
+    "finish": {
+     "$ref": "#/$defs/finish"
+    },
+    "layers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/layer"
+     }
+    }
+   },
+   "additionalProperties": true
+  },
+  "transition": {
+   "type": "object",
+   "required": [
+    "type",
+    "t0",
+    "t1"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "blinds",
+      "cover",
+      "crossfade",
+      "cut",
+      "fade",
+      "ink",
+      "iris",
+      "startear",
+      "whip",
+      "zoomflash"
+     ]
+    },
+    "t0": {
+     "type": "number"
+    },
+    "t1": {
+     "type": "number"
+    },
+    "from": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "to": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ease": {
+     "type": "string"
+    },
+    "layers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/layer"
+     }
+    }
+   },
+   "additionalProperties": true
+  },
+  "audio": {
+   "type": "object",
+   "properties": {
+    "out": {
+     "type": "string"
+    },
+    "music": {
+     "type": "object",
+     "required": [
+      "src"
+     ],
+     "properties": {
+      "src": {
+       "type": "string"
+      },
+      "offset": {
+       "type": "number"
+      },
+      "gain_db": {
+       "type": "number"
+      },
+      "fade_in": {
+       "type": "number"
+      },
+      "fade_out": {
+       "type": "number"
+      }
+     }
+    },
+    "sfx": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "at"
+      ],
+      "properties": {
+       "id": {
+        "enum": [
+         "riser",
+         "whoosh",
+         "cloth",
+         "shot",
+         "impact",
+         "drone",
+         "splash",
+         "tear",
+         "boom",
+         "shatter",
+         "snare",
+         "timpani",
+         "cymbal",
+         "bell",
+         "firework"
+        ]
+       },
+       "src": {
+        "type": "string"
+       },
+       "at": {
+        "type": "number"
+       },
+       "gain_db": {
+        "type": "number"
+       },
+       "pan": {
+        "type": "number"
+       },
+       "seed": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

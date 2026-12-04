@@ -30,12 +30,13 @@
   /* ------------------------------------------------------------------ contador */
   K.register({
     name: "binary.counter", tags: ["número", "dato", "escala", "impacto"], layer: "main",
-    summary: "Número que se arma dígito a dígito como una tragamonedas (slot) o que cuenta hasta su valor (count), entre dos reglas de glifos: cifras enormes, años, cantidades.",
-    example: { value: "159.000.000.000.000.000.000", label: "COMBINACIONES", note: "21 CIFRAS", mode: "slot" },
+    summary: "Contador con cierre opcional en glifos 0 y 1. Sirve para destacar una fecha, una cantidad o un resultado.",
+    example: { value: "1866", label: "EL CABLE VUELVE", note: "CONEXIÓN DURADERA", mode: "slot", treatment: "glyphs" },
     params: {
       value: { type: "string", required: true, doc: "Valor final tal como se lee ('159.000.000…', '2048', '1940')." },
       mode: { type: "enum", options: ["slot", "count"], default: "slot", doc: "slot = cada dígito gira y se fija de izquierda a derecha; count = cuenta numérica desde `from`." },
       from: { type: "number", default: 0, doc: "Valor inicial (solo mode=count)." },
+      treatment: { type: "enum", options: ["classic", "glyphs"], default: "classic", doc: "Glifos sustituye el número final por dígitos 0 y 1." },
       dur: { type: "number", default: 2.2, doc: "Segundos hasta fijar el último dígito." },
       label: { type: "string", default: "", doc: "Etiqueta blanca arriba." },
       note: { type: "string", default: "", doc: "Línea mono debajo (aparece al terminar)." },
@@ -54,11 +55,18 @@
       const nd = digits.filter(x => x.d).length, target = +str.replace(/[^\d.-]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "") || 0;
       const sep = (str.match(/\d([.,\s])\d{3}/) || [])[1] || "";
       const fmt = v => { const s = String(Math.round(v)); return sep ? s.replace(/\B(?=(\d{3})+(?!\d))/g, sep) : s; };
+      const { content } = ctx.stage;
+      const h = numH(ctx, p), lines = numLines(ctx, p);
+      const points = p.treatment === "glyphs" ? B.clearText(B.sampleText(lines.join("\n"), {
+        x: -content.w * p.size * 0.5, y: -h * lines.length * 0.84, w: content.w * p.size, h: h * lines.length * 1.68,
+      }, { font: `800 100px ${MONO}`, cell: cellOf(ctx, 1.04), jitter: 0.05, edge: true }), 2) : null;
       return { render(lt, b) {
         const { u, cx, cy } = ctx.stage, G = ctx.g.top, a = fadeIO(lt, b.dur, 0.4, 0.45, p.morph * 0.5), h = numH(ctx, p);
+        const glyphMix = points ? prog(lt, 0.25 + p.dur, 0.45) : 0;
+        const numberAlpha = a * (1 - glyphMix);
         G.save(); G.font = `700 ${h}px ${MONO}`; G.textAlign = "center"; G.textBaseline = "middle";
         if (p.mode === "count") {
-          const q = prog(lt, 0.2, p.dur, "out"); G.globalAlpha = a; G.fillStyle = q < 1 ? C.muted : C.ink;
+          const q = prog(lt, 0.2, p.dur, "out"); G.globalAlpha = numberAlpha; G.fillStyle = q < 1 ? C.muted : C.ink;
           G.fillText(fmt(lerp(p.from, target, q)), cx, cy); if (q >= 1) { G.fillStyle = C.ink; G.fillText(fmt(target), cx, cy); }
         } else {
           /* slot: cada carácter con su propio x para que no "baile" al cambiar */
@@ -70,13 +78,14 @@
               const ch = digits[gi++];
               const lockAt = 0.25 + (ch.d ? (k++ / Math.max(1, nd - 1)) * p.dur : 0), locked = lt >= lockAt || !ch.d;
               const txt = locked ? c : spinChar("0123456789", ch.i, Math.floor(lt / 0.055));
-              G.globalAlpha = a * (locked ? 1 : 0.42); G.fillStyle = locked ? C.ink : C.muted;
+              G.globalAlpha = numberAlpha * (locked ? 1 : 0.42); G.fillStyle = locked ? C.ink : C.muted;
               const pop = locked && ch.d ? 1 + 0.18 * (1 - prog(lt, lockAt, 0.25)) : 1;
               G.save(); G.translate(x0 + j * cw, y); G.scale(pop, pop); G.fillText(txt, 0, 0); G.restore();
             });
           });
         }
         G.restore();
+        if (points && glyphMix > 0) B.drawPts(G, points, cx, cy, { alpha: a * glyphMix }, ctx);
         const done = prog(lt, 0.25 + p.dur, 0.5), hb = h * (0.6 + 0.575 * numLines(ctx, p).length) / 1.175;
         if (p.label) B.tag(G, p.label, cx, cy - hb * 0.95 - u * 3.4, { u, size: 1.6, alpha: a, bg: C.ink, color: C.bg });
         if (p.note) B.mono(G, p.note, cx, cy + hb * 0.95 + u * 3.6, { u, size: 1.6, weight: 700, color: C.ink, alpha: a * done, spacing: u * 0.3 });
@@ -189,11 +198,11 @@
       const L = rotorLayout(ctx, p), out = [], r = K.rng(81), u = ctx.stage.u;
       const per = Math.max(10, Math.floor((ctx.family.binary.N * 0.85) / L.items.length));
       L.items.forEach(({ x, y }, k) => {
-        const rings = L.big ? [[1, 0.9], [0.78, 0.35], [0.3, 0.7]] : [[1, 0.85], [0.45, 0.5]];
+        const rings = L.big ? [[1, 0.96], [0.78, 0.41], [0.3, 0.76]] : [[1, 0.91], [0.45, 0.56]];
         const circ = rings.reduce((s, [f]) => s + f, 0);
         for (const [f, al] of rings) {
           const n = Math.max(8, Math.min(Math.floor(per * f / circ), Math.floor(2 * Math.PI * L.R * f / (u * 0.55))));
-          for (let i = 0; i < n; i++) { const th = i / n * Math.PI * 2; out.push({ x: x + Math.cos(th) * L.R * f, y: y + Math.sin(th) * L.R * f, a: al * (0.7 + 0.3 * r()), s: f === 1 ? 1 : 0, g: r() < .5 ? 0 : 1, o: k / L.items.length }); }
+          for (let i = 0; i < n; i++) { const th = i / n * Math.PI * 2; out.push({ x: x + Math.cos(th) * L.R * f, y: y + Math.sin(th) * L.R * f, a: al * (0.77 + 0.23 * r()), c: 1, s: f === 1 ? 1 : 0, g: r() < .5 ? 0 : 1, o: k / L.items.length }); }
         }
       });
       return B.pack(out, ctx.family.binary.N);
@@ -214,7 +223,7 @@
             G.font = `600 ${L.R * 0.13}px ${MONO}`;
             for (let i = 0; i < 26; i++) {
               const th = -Math.PI / 2 + i * Math.PI * 2 / 26 + rot, near = Math.cos(th + Math.PI / 2);
-              G.fillStyle = C.ink; G.globalAlpha = a * rev * (0.25 + 0.75 * Math.max(0, near) ** 3);
+              G.fillStyle = C.ink; G.globalAlpha = a * rev * (0.32 + 0.68 * Math.max(0, near) ** 3);
               G.fillText(ABC[i], x + Math.cos(th) * L.R * 0.89, y + Math.sin(th) * L.R * 0.89);
             }
             /* ventana: la letra que está arriba */
@@ -248,11 +257,12 @@
   /* ------------------------------------------------------------------ línea de tiempo */
   K.register({
     name: "binary.timeline", tags: ["tiempo", "fechas", "historia", "cronología"], layer: "main",
-    summary: "Línea de tiempo de glifos (vertical en 9:16, horizontal en 16:9) con hitos que aparecen al pasar el trazo; el hito `active` queda resaltado con caja y pulso.",
-    example: { items: [{ year: "1936", label: "MÁQUINA UNIVERSAL" }, { year: "1940", label: "LA BOMBA" }, { year: "1950", label: "¿PUEDEN PENSAR?" }, { year: "1954", label: "MUERE" }], active: 2 },
+    summary: "Cronología de dígitos con hitos. La variante clara ordena fechas y textos a un lado del eje en vertical.",
+    example: { label: "EL CABLE TRANSATLÁNTICO", items: [{ year: "1858", label: "PRIMER ENLACE" }, { year: "1865", label: "CABLE PERDIDO" }, { year: "1866", label: "ENLACE DURADERO" }], active: 2, treatment: "clear" },
     params: {
       items: { type: "array", required: true, doc: "[{year, label}] de 2 a 7 hitos, en orden." },
       active: { type: "number", default: -1, doc: "Índice resaltado (-1 = ninguno)." },
+      treatment: { type: "enum", options: ["classic", "clear"], default: "classic", doc: "En vertical, alinea los hitos a la derecha de un eje reforzado." },
       drawSec: { type: "number", default: 1.8, doc: "Segundos que tarda en recorrerse la línea." },
       label: { type: "string", default: "", doc: "Etiqueta arriba." },
       morph: { type: "number", default: 0.8, doc: "Segundos de armado." },
@@ -265,7 +275,7 @@
         for (let i = 0; i < 70; i++) { const rr = Math.sqrt(r()) * R, th = r() * 7; out.push({ x: x + Math.cos(th) * rr, y: y + Math.sin(th) * rr, a: 0.6 + 0.4 * r(), s: k === p.active ? 1 : 0, g: r() < .5 ? 0 : 1, o: f, grp: k === p.active ? 1 : 0 }); }
       });
       out.sort((a, b) => a.o - b.o);
-      return B.pack(out, ctx.family.binary.N);
+      return B.pack(p.treatment === "clear" ? B.clearText(out) : out, ctx.family.binary.N);
     },
     reveal: (lt, b, p) => clamp((lt - 0.2) / (p.drawSec || 1.8)) + 1e-6,
     groupAlpha: (lt, b, p) => (p && p.active >= 0 ? [1 - 0.45 * prog(lt, 0.2 + (p.drawSec || 1.8), 0.6), 1] : null),
@@ -297,9 +307,11 @@
   const item = (p, k) => (typeof p.items[k] === "string" ? { year: p.items[k], label: "" } : p.items[k]);
   function tlLayout(ctx, p) {
     const c = ctx.stage.content, n = p.items.length, vertical = ctx.stage.portrait;
-    const x0 = vertical ? ctx.stage.cx : c.x + c.w * 0.04, x1 = vertical ? x0 : c.x + c.w * 0.96;
+    const aligned = vertical && p.treatment === "clear";
+    const x0 = vertical ? (aligned ? c.x + c.w * 0.16 : ctx.stage.cx) : c.x + c.w * 0.04;
+    const x1 = vertical ? x0 : c.x + c.w * 0.96;
     const y0 = vertical ? c.y + c.h * 0.06 : ctx.stage.cy, y1 = vertical ? c.y + c.h * 0.94 : y0;
-    const pts = p.items.map((_, k) => { const f = n === 1 ? 0.5 : 0.06 + k / (n - 1) * 0.88; return { x: lerp(x0, x1, f), y: lerp(y0, y1, f), f, side: k % 2 ? 1 : -1 }; });
+    const pts = p.items.map((_, k) => { const f = n === 1 ? 0.5 : 0.06 + k / (n - 1) * 0.88; return { x: lerp(x0, x1, f), y: lerp(y0, y1, f), f, side: aligned || k % 2 ? 1 : -1 }; });
     return { x0, y0, x1, y1, pts, vertical, top: vertical ? y0 : y0 - ctx.stage.u * 10 };
   }
 
@@ -307,107 +319,56 @@
   K.register({
     name: "binary.versus", tags: ["comparación", "dilema", "pregunta", "elección"], layer: "main",
     summary: "Dos formas enfrentadas (persona ↔ máquina, prisión ↔ tratamiento) con un símbolo en el medio ('?', 'VS', '='); lado a lado en 16:9, una sobre otra en 9:16. `pick` resalta la elegida.",
-    example: { left: { icon: "person", label: "PERSONA" }, right: { icon: "chip", label: "MÁQUINA" }, mid: "?" },
+    example: { left: { icon: "envelope", label: "CARTA" }, right: { icon: "radio", label: "SEÑAL" }, mid: "VS", pick: "right", pickAt: 2.2, treatment: "clear" },
     params: {
       left: { type: "object", required: true, doc: "{icon, label} — primera opción." },
       right: { type: "object", required: true, doc: "{icon, label} — segunda opción." },
       mid: { type: "string", default: "?", doc: "Símbolo central (1-3 caracteres)." },
       pick: { type: "enum", options: ["none", "left", "right"], default: "none", doc: "Resalta una opción (la otra se apaga) a los `pickAt` s." },
+      treatment: { type: "enum", options: ["classic", "clear"], default: "classic", doc: "Claro amplía los glifos, eleva el blanco y cambia la entrada." },
       pickAt: { type: "number", default: 1.8, doc: "Segundo (local) en que se resalta la elegida." },
       morph: { type: "number", default: 1.0, doc: "Segundos de armado." },
     },
     points(ctx, p) {
-      const L = vsLayout(ctx), out = [];
+      const L = vsLayout(ctx, p), out = [];
       [p.left, p.right].forEach((side, k) => {
         for (const q of B.sampleShape((g, w, h) => B.drawIcon(g, side.icon, w, h), L.boxes[k], { cell: cellOf(ctx, 0.9), edge: true, seed: k + 1 })) { q.grp = k; out.push(q); }
       });
-      return B.pack(out, ctx.family.binary.N);
+      return B.pack(p.treatment === "clear" ? B.clearText(out, 2) : out, ctx.family.binary.N);
     },
     /* la opción no elegida se apaga dentro del propio campo (sin velos encima) */
     groupAlpha(lt, b, p) {
       if (!p || p.pick === "none") return null;
-      const k = 1 - 0.8 * prog(lt, p.pickAt, 0.6);
+      const k = 1 - (p.treatment === "clear" ? 0.32 : 0.8) * prog(lt, p.pickAt, 0.6);
       return p.pick === "left" ? [1, k] : [k, 1];
     },
     create(ctx, p) {
-      const C = pal(ctx), L = vsLayout(ctx);
+      const C = pal(ctx), L = vsLayout(ctx, p);
       return { render(lt, b) {
         const { u } = ctx.stage, G = ctx.g.top, a = fadeIO(lt, b.dur, 0.6, 0.45, p.morph * 0.5);
         const pk = p.pick === "none" ? 0 : prog(lt, p.pickAt, 0.5);
         [p.left, p.right].forEach((side, k) => {
           const bx = L.boxes[k], chosen = (p.pick === "left" && k === 0) || (p.pick === "right" && k === 1);
-          const dim = p.pick === "none" || chosen ? 1 : 1 - pk * 0.75;
+          const dim = p.pick === "none" || chosen ? 1 : 1 - pk * (p.treatment === "clear" ? 0.35 : 0.75);
           const lx = bx.x + bx.w / 2, ly = bx.y + bx.h + u * 3.2;
+          if (p.treatment === "clear" && chosen && pk > 0) {
+            G.save(); G.globalAlpha = a * pk * 0.7; G.strokeStyle = C.ink;
+            G.lineWidth = Math.max(1, u * 0.19);
+            G.strokeRect(bx.x - u, bx.y - u, bx.w + 2 * u, bx.h + 2 * u);
+            G.restore();
+          }
           if (!side.label) return;
           if (chosen && pk > 0) B.tag(G, side.label, lx, ly, { u, size: 1.6, alpha: a, bg: C.ink, color: C.bg });
           else B.mono(G, side.label, lx, ly, { u, size: 1.6, weight: 700, color: C.ink, alpha: a * dim, spacing: u * 0.3 });
         });
-        G.save(); G.globalAlpha = a * (1 - pk * 0.6); G.fillStyle = C.ink; G.textAlign = "center"; G.textBaseline = "middle";
+        G.save(); G.globalAlpha = a * (1 - pk * (p.treatment === "clear" ? 0.25 : 0.6)); G.fillStyle = C.ink; G.textAlign = "center"; G.textBaseline = "middle";
         G.font = `400 ${u * (p.mid.length > 1 ? 6 : 10)}px ${SERIF}`; G.fillText(p.mid, L.mx, L.my); G.restore();
       } };
     },
   });
-  function vsLayout(ctx) {
+  function vsLayout(ctx, p) {
     const c = ctx.stage.content, port = ctx.stage.portrait, u = ctx.stage.u;
-    if (port) { const s = Math.min(c.w * 0.6, c.h * 0.36); return { boxes: [{ x: ctx.stage.cx - s / 2, y: c.y + u * 1, w: s, h: s }, { x: ctx.stage.cx - s / 2, y: c.y + c.h - s - u * 4, w: s, h: s }], mx: ctx.stage.cx, my: c.y + c.h / 2 - u * 1 }; }
-    const s = Math.min(c.w * 0.34, c.h * 0.7); return { boxes: [{ x: c.x + c.w * 0.04, y: ctx.stage.cy - s / 2 - u * 2, w: s, h: s }, { x: c.x + c.w * 0.96 - s, y: ctx.stage.cy - s / 2 - u * 2, w: s, h: s }], mx: ctx.stage.cx, my: ctx.stage.cy - u * 2 };
+    if (port) { const s = Math.min(c.w * (p.treatment === "clear" ? 0.72 : 0.6), c.h * (p.treatment === "clear" ? 0.34 : 0.36)); return { boxes: [{ x: ctx.stage.cx - s / 2, y: c.y + u * 1, w: s, h: s }, { x: ctx.stage.cx - s / 2, y: c.y + c.h - s - u * 4, w: s, h: s }], mx: ctx.stage.cx, my: c.y + c.h / 2 - u * 1 }; }
+    const s = Math.min(c.w * (p.treatment === "clear" ? 0.39 : 0.34), c.h * (p.treatment === "clear" ? 0.76 : 0.7)); return { boxes: [{ x: c.x + c.w * 0.04, y: ctx.stage.cy - s / 2 - u * 2, w: s, h: s }, { x: c.x + c.w * 0.96 - s, y: ctx.stage.cy - s / 2 - u * 2, w: s, h: s }], mx: ctx.stage.cx, my: ctx.stage.cy - u * 2 };
   }
-
-  /* ------------------------------------------------------------------ convoy */
-  K.register({
-    name: "binary.convoy", tags: ["guerra", "mar", "barcos", "rutas", "amenaza"], layer: "main",
-    summary: "Mar de glifos visto desde arriba con un convoy de barcos que cruza y submarinos al acecho. mode: attack (un barco se hunde), reroute (el convoy cambia de rumbo a tiempo), hunt (los submarinos quedan marcados y desaparecen).",
-    example: { mode: "reroute", ships: 5, subs: 3, label: "ATLÁNTICO NORTE" },
-    params: {
-      mode: { type: "enum", options: ["attack", "reroute", "hunt"], default: "attack", doc: "Qué pasa en la escena." },
-      ships: { type: "number", default: 5, min: 1, max: 9, doc: "Barcos del convoy." },
-      subs: { type: "number", default: 3, min: 0, max: 6, doc: "Submarinos." },
-      label: { type: "string", default: "", doc: "Etiqueta arriba (lugar)." },
-      tag: { type: "string", default: "", doc: "Rótulo del desenlace (aparece a los 2.4 s): 'HUNDIDO', 'RUTA NUEVA', 'CAZADOS'." },
-      morph: { type: "number", default: 1.0, doc: "Segundos de armado." },
-    },
-    points(ctx, p) {
-      const c = ctx.stage.content, u = ctx.stage.u, out = [], r = K.rng(101), rowH = u * 2.6, step = u * 1.35;
-      for (let y = c.y; y <= c.y + c.h; y += rowH) for (let x = c.x; x <= c.x + c.w; x += step) {
-        const w = Math.sin(x * 0.012 + y * 0.03) * 0.5 + 0.5; if (r() < 0.3) continue;
-        const edge = Math.min(1, (x - c.x) / (c.w * 0.12), (c.x + c.w - x) / (c.w * 0.12), (y - c.y) / (c.h * 0.1), (c.y + c.h - y) / (c.h * 0.1));
-        out.push({ x: x + (r() - 0.5) * u * 0.4, y: y + Math.sin(x * 0.02) * u * 0.6, a: (0.12 + 0.3 * w) * clamp(edge), s: 0, g: w > 0.82 ? (r() < .5 ? 0 : 1) : 2 });
-      }
-      return B.pack(out, ctx.family.binary.N);
-    },
-    motion: lt => ({ x: 0, y: 0, s: 1 + lt * 0.004 }),
-    create(ctx, p) {
-      const C = pal(ctx), u = ctx.stage.u, c = ctx.stage.content, port = ctx.stage.portrait;
-      const S = Math.min(c.w, c.h) * (port ? 0.15 : 0.11), sample = icon => B.sampleShape((g, w, h) => B.drawIcon(g, icon, w, h), { x: -S / 2, y: -S / 2, w: S, h: S }, { cell: u * 0.62, edge: true, jitter: 0.3, res: 140 });
-      const shipPts = sample("ship"), subPts = sample("submarine").map(q => ({ ...q, a: q.a * 0.8 }));
-      const laneY = c.y + c.h * (port ? 0.42 : 0.45), r = K.rng(hash(p.mode) + 3);
-      const ships = Array.from({ length: p.ships }, (_, k) => ({ dx: -k * S * 1.15 - (k % 2) * S * 0.3, dy: ((k % 3) - 1) * S * 0.75 }));
-      const subs = Array.from({ length: p.subs }, (_, k) => ({ x: c.x + c.w * (0.45 + 0.4 * r()), y: laneY + (k % 2 ? 1 : -1) * c.h * (0.2 + 0.15 * r()) }));
-      return { render(lt, b) {
-        const G = ctx.g.top, a = fadeIO(lt, b.dur, 0.8), head = c.x + c.w * 0.1 + lt * c.w * 0.1;
-        const bend = p.mode === "reroute" ? ease.inOut(clamp((lt - 1.4) / 1.6)) : 0;
-        if (p.label) B.tag(G, p.label, ctx.stage.cx, c.y + u * 2, { u, size: 1.4, alpha: a, bg: C.ink, color: C.bg });
-        /* ruta: la original punteada; en reroute, la nueva se curva lejos de los submarinos */
-        G.save(); G.globalAlpha = a * 0.35; G.strokeStyle = C.ink; G.lineWidth = Math.max(1, u * 0.12); G.setLineDash([u * 0.5, u * 0.8]);
-        G.beginPath(); G.moveTo(c.x, laneY); G.lineTo(c.x + c.w, laneY); G.stroke();
-        if (bend > 0) { G.globalAlpha = a * 0.9 * bend; G.setLineDash([]); G.beginPath(); G.moveTo(head, laneY); G.bezierCurveTo(head + c.w * 0.2, laneY, head + c.w * 0.25, laneY - c.h * 0.32, c.x + c.w, laneY - c.h * 0.36); G.stroke(); }
-        G.restore();
-        subs.forEach((s, k) => {
-          const hunted = p.mode === "hunt" ? prog(lt, 1.2 + k * 0.5, 0.6) : 0;
-          const approach = p.mode === "attack" ? clamp(lt / 2.2) : 0, sx = lerp(s.x, head + S, approach * 0.6), sy = lerp(s.y, laneY, approach * 0.5);
-          B.drawPts(G, subPts, sx, sy, { alpha: a * (1 - hunted * 0.9) }, ctx);
-          if (p.mode === "hunt" && hunted > 0) { B.ring(G, sx, sy, S * (0.9 - 0.3 * hunted), { color: C.ink, width: Math.max(1, u * 0.18), alpha: a }); G.save(); G.globalAlpha = a; G.strokeStyle = C.ink; G.lineWidth = Math.max(1, u * 0.15); G.beginPath(); G.moveTo(sx - S, sy); G.lineTo(sx + S, sy); G.moveTo(sx, sy - S); G.lineTo(sx, sy + S); G.stroke(); G.restore(); }
-        });
-        ships.forEach((sh, k) => {
-          let x = head + sh.dx, y = laneY + sh.dy;
-          if (bend > 0 && x > head - S * 6) { const f = clamp((x - head + S * 6) / (c.w * 0.6)); y -= bend * c.h * 0.32 * ease.inOut(f); }
-          let al = a;
-          if (p.mode === "attack" && k === 1) { const hit = prog(lt, 2.4, 1.2); al *= 1 - hit; y += hit * S * 0.4; if (hit > 0) B.ring(G, x, y, S * (0.3 + hit * 1.2), { color: C.ink, width: Math.max(1, u * 0.2), alpha: a * (1 - hit) }); }
-          if (x < c.x - S || x > c.x + c.w + S) return;
-          B.drawPts(G, shipPts, x, y, { alpha: al, scale: 0.8 }, ctx);
-        });
-        if (p.tag) { const q = prog(lt, 2.4, 0.4); if (q > 0) B.tag(G, p.tag, ctx.stage.cx, c.y + c.h + u * 1.5, { u, size: 1.6, alpha: a * q, bg: C.ink, color: C.bg }); }
-      } };
-    },
-  });
 })();

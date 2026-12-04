@@ -1,0 +1,26 @@
+{
+  "status": "propuestas-pendientes-de-revisión",
+  "basis": "Hojas de revisión históricas existentes; comprobar los fotogramas contra la revisión vigente tras el traslado antes de extraer o publicar.",
+  "rights": "Los escenarios declaran generación con image_gen y las fichas registran procedencia parcial; no se ha verificado una licencia suficiente para publicar. No hay imágenes finales ni créditos certificados en este paquete.",
+  "template_blocker": "opening_specs necesita <design>.introv1 y <design>.introv2 en kit_catalog; no se ha verificado una implementación Vida. common.tabloid es la opción C compartida, pero el flujo actual exige primero introv1. Las piezas propuestas no están registradas en el catálogo.",
+  "videos": [
+    {
+      "id": "vida-en-escena",
+      "evidence": "sandbox/nodeaction/vida-en-escena/review/vista/vida-portrait-sheet.jpg",
+      "options": [
+        {"option":"A","template":"introv1: texto","text":["UN DÍA","CON SORPRESAS"],"reference_second":24.61,"reference_description":"Nico con los apuntes; referencia editorial, A es solo texto."},
+        {"option":"B","template":"introv2: texto e imagen","text":"UN AMIGO A TIEMPO","reference_second":24.61,"reference_description":"Nico ofrece sus apuntes en la entrada de la escuela."},
+        {"option":"C","template":"common.tabloid","text":"ENTRE APUNTES Y HELADO","reference_second":57.26,"reference_description":"Valeria con el helado en el parque."}
+      ]
+    },
+    {
+      "id": "vida-en-escena-heladeria",
+      "evidence": "sandbox/nodeaction/vida-en-escena-heladeria/review-final-cada-1s.jpg",
+      "options": [
+        {"option":"A","template":"introv1: texto","text":["UNA FECHA","ESPECIAL"],"reference_second":8,"reference_description":"Helado en la heladería; referencia editorial, A es solo texto."},
+        {"option":"B","template":"introv2: texto e imagen","text":"UNA SORPRESA DULCE","reference_second":8,"reference_description":"Valeria con el helado, según hoja histórica por segundos."},
+        {"option":"C","template":"common.tabloid","text":"EL DETALLE QUE OLVIDÓ","reference_second":13,"reference_description":"Tomás con el helado, según hoja histórica por segundos."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "engine": "sovereign",
+  "version": 1,
+  "duration": 4,
+  "fps": 30,
+  "palette": "soviet",
+  "finish": {
+    "look": "clean"
+  },
+  "assets": {
+    "eagle-soldier": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/eagle-soldier.webp"
+  },
+  "textures": {},
+  "shots": [
+    {
+      "id": "demo",
+      "label": "demo",
+      "t0": 0,
+      "t1": 4,
+      "bg": "#f4efe4",
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "x": 0.3,
+            "y": 0.1,
+            "zoom": 1.0
+          },
+          {
+            "t": 4,
+            "x": -0.3,
+            "y": 0,
+            "zoom": 1.08
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "image",
+          "asset": "eagle-soldier",
+          "fit": "cover",
+          "overscan": 1.1,
+          "depth": 0.15
+        }
+      ]
+    }
+  ],
+  "transitions": []
+}

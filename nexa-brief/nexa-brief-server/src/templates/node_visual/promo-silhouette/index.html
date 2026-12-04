@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script src="/api/v1/explainer/files/_tools/player/finish-cards/bootstrap.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silhouette Sequence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&display=block">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage > svg { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<audio id="audio" preload="auto"></audio>
+<script src="engine/kit.js"></script>
+<script src="engine/core.js"></script>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get("controls") !== "1") return Stencil.boot();
+    // Nexa player bridge (only with ?controls=1). Path relative to src/templates/nodemotion/commercial/<id>/.
+    var s = document.createElement("script");
+    s.src = q.get("bridge") || "/api/v1/explainer/files/_tools/player/bridge.js";
+    s.onload = s.onerror = function () { Stencil.boot(); };
+    document.head.appendChild(s);
+  })();
+</script>
+</body>
+</html>

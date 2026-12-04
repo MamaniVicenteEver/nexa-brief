@@ -12,7 +12,10 @@ export async function generateAnimations(input){
   await discover();
   const catalog=input??JSON.parse(await readFile(new URL('../components.json',import.meta.url),'utf8'));
   const soundCatalog=JSON.parse(await readFile(new URL('../sfx.json',import.meta.url),'utf8')),sounds=soundCatalog.sounds;
-  const ids=new Set([...sounds.map(s=>s.id),...Object.keys(soundCatalog.aliases||{})]);
+  const bySoundId=new Map(sounds.map(sound=>[sound.id,sound]));
+  const aliases=soundCatalog.aliases??{};
+  const soundId=id=>aliases[id]??id;
+  const soundReferences=JSON.parse(await readFile(new URL('../sound-references.json',import.meta.url),'utf8'));
   const dir=new URL('../animations/',import.meta.url);await mkdir(dir,{recursive:true});
   // No conservar fichas antiguas que podrían volver a ofrecer componentes retirados.
   for(const def of Tactico.list().filter(d=>d.retired)) {
@@ -26,8 +29,20 @@ export async function generateAnimations(input){
     const {name}=component,family=name.split('.')[0],def=Tactico.get(name),example={id:`demo-${name.replaceAll('.','-')}`,t:0,...structuredClone(component.demo)};
     const defaults=Object.fromEntries(Object.entries(component.params||{}).filter(([,p])=>p.default!==undefined).map(([k,p])=>[k,p.default]));
     const item={...defaults,...example},T=(v,f=0)=>typeof v==='number'?v:f;
-    const sfx=[...new Set((def.sfx?.(item,{T,scene:{items:[item]},place:v=>Array.isArray(v)?v:null})||[]).map(c=>typeof c==='string'?c:c.sfx))];
-    for(const id of sfx)if(!ids.has(id))throw Error(`${name}: SFX no registrado ${id}`);
+    const cues=def.sfx?.(item,{T,scene:{items:[item]},place:v=>Array.isArray(v)?v:null})||[];
+    const cueIds=cues.map(cue=>typeof cue==='string'?cue:cue.sfx);
+    const sfx=[...new Set([...cueIds,...(def.sfxChoices||[])])];
+    const automaticos=[...new Set(cueIds.map(soundId))];
+    const suggested=soundReferences.componentes[name]??soundReferences.familias[family]??[];
+    const referenceIds=[...new Set([...automaticos,...suggested,...sfx].map(soundId))];
+    if(!referenceIds.length)throw Error(`${name}: faltan referencias de sonido`);
+    const referencias=referenceIds.map(id=>{
+      const sound=bySoundId.get(id);
+      if(!sound)throw Error(`${name}: SFX no registrado ${id}`);
+      const {title,description,recommended_uses,sha256,license}=sound;
+      return {id,title,description,recommended_uses,sha256,license};
+    });
+    const sonido={automaticos,referencias};
     const dependencies=new Set();
     function visit(value,key=''){if(typeof value==='string'&&(/^(src|docSrc|sprite|icon)$/.test(key)||value.startsWith('assets/')))dependencies.add(value);else if(Array.isArray(value))value.forEach(v=>visit(v,key));else if(value&&typeof value==='object')Object.entries(value).forEach(([k,v])=>visit(v,k));}
     visit(example);
@@ -42,8 +57,10 @@ export async function generateAnimations(input){
     if(/^(intro|outro)\./.test(name)){dependencies.add('assets/fonts/AtlasIntroTitle.ttf');dependencies.add('assets/fonts/AtlasIntroUI.ttf');}
     const params=Object.fromEntries(Object.entries(component.params||{}).map(([key,param])=>[key,{...param,type:param.type??(['at','from','to'].includes(key)?'place':key==='carrier'?'place|object':key==='seed'?'number|string':key==='heading'?'number|auto':param.default===null?'object':Array.isArray(param.default)?'array':typeof param.default),default:param.default??null,range:param.values??(param.min!=null||param.max!=null?{min:param.min??null,max:param.max??null}:null),description:param.doc||param.description||docs[key]||`Valor de ${key} para la composición de ${name}.`}]));
     const duration=Math.max(.5,(example.out??((example.t??0)+(example.dur??8)))+(example.fade??.35)-(example.t??0));
-    const spec={name,family,estilo:{usa:estilos.componentes?.[name]?.usa||[]},description:`${component.summary} ${usage[family]||'Úsala como recurso visual en una escena.'}`,duration,loop:true,layer:component.layer,states:component.states||[],params,sfx,example,usedBy:component.used_by||[],preview:{bg:previewBackground(name),poster:`work/tactico/thumbs/${name}.${/^(portrait\.|document\.|image\.)/.test(name)||['editorial.press','callout.photo','inventory.units'].includes(name)?'png':'jpg'}`,autoplay:true},dependsOn:[...dependencies].sort()};
+    const spec={name,family,estilo:{usa:estilos.componentes?.[name]?.usa||[]},description:`${component.summary} ${usage[family]||'Úsala como recurso visual en una escena.'}`,duration,loop:true,layer:component.layer,states:component.states||[],params,sfx,sonido,example,usedBy:component.used_by||[],preview:{bg:previewBackground(name),poster:`work/tactico/thumbs/${name}.${/^(portrait\.|document\.|image\.)/.test(name)||['editorial.press','callout.photo','inventory.units'].includes(name)?'png':'jpg'}`,autoplay:true},dependsOn:[...dependencies].sort()};
     await writeFile(new URL(`${name}.json`,dir),JSON.stringify(spec,null,2)+'\n');
+    if(sfx.length)component.sfx=sfx;
+    component.sonido=sonido;
     index.push({name,family,description:spec.description.replace(/\s+/g,' '),file:`${name}.json`,preview:spec.preview});
   }
   await writeFile(new URL('index.json',dir),JSON.stringify({version:1,animations:index},null,2)+'\n');

@@ -1,7 +1,7 @@
 {
   "contract": "nexa.capas.catalog/1",
-  "version": "1.0.0",
-  "updated": "2026-11-14",
+  "version": "1.4.0",
+  "updated": "2026-12-03",
   "animations": [
     "entrar-sube",
     "entrar-cae",
@@ -2559,6 +2559,6324 @@
       "limitations": [
         "Propuesta pendiente de revisión y aprobación humana; las anclas y tintes deben confirmarse en escena.",
         "Derivada de referencia de licencia desconocida; no lista para publicación."
+      ]
+    },
+    {
+      "id": "titanes-contract-negotiator",
+      "version": 1,
+      "type": "personaje",
+      "name": "Negociadora · Firma el acuerdo",
+      "description": "Negociadora · Firma el acuerdo. Sellar un acuerdo decisivo, una fusión o una concesión. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "acuerdo",
+        "firma",
+        "fusión",
+        "concesión",
+        "deal",
+        "signing",
+        "merger",
+        "concession"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-contract-negotiator.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose completa, transparencia, anclas de contacto, máscara y montaje verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-32ff7696d59a",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 32ff7696d59a9d73104169a0f2acd68791956bce0a5d9957c3886933ed784ce3."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-32ff7696d59a",
+        "file": "masters/titanes-contract-negotiator.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 818,
+      "poses": {
+        "signs-contract": {
+          "file": "assets/titanes-contract-negotiator/signs-contract.webp",
+          "sha256": "909a88f7a00eceebeaa9fedbf59a3102dff63f126adfda73575475e28d6cb840",
+          "anchors": {
+            "cabeza": [
+              466,
+              177
+            ],
+            "centro": [
+              417,
+              341
+            ],
+            "pies": [
+              384,
+              919
+            ],
+            "objeto": [
+              566,
+              358
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-contract-negotiator/signs-contract.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "signs-contract",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-internal-whistleblower",
+      "version": 1,
+      "type": "personaje",
+      "name": "Denunciante · Revela el sobre",
+      "description": "Denunciante · Revela el sobre. Revelar una filtración interna, un encubrimiento o una alerta ignorada. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "filtración",
+        "denuncia interna",
+        "revelación",
+        "leak",
+        "whistleblower",
+        "internal warning"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-internal-whistleblower.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose completa, transparencia, anclas de contacto, máscara y montaje verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-1b8ce8fd1313",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 1b8ce8fd13131ea1279fd3f5d4a6b8706ba38a1af5abbf31b640c59ed375d648."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-1b8ce8fd1313",
+        "file": "masters/titanes-internal-whistleblower.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 818,
+      "poses": {
+        "reveals-envelope": {
+          "file": "assets/titanes-internal-whistleblower/reveals-envelope.webp",
+          "sha256": "4e0abcba3f3fb5a11049b9a62530bf878f2e1c0424a1d5b6f148127724904059",
+          "anchors": {
+            "cabeza": [
+              391,
+              174
+            ],
+            "centro": [
+              411,
+              301
+            ],
+            "pies": [
+              400,
+              911
+            ],
+            "objeto": [
+              426,
+              393
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-internal-whistleblower/reveals-envelope.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "reveals-envelope",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-investigative-reporter",
+      "version": 1,
+      "type": "personaje",
+      "name": "Periodista · Pregunta en público",
+      "description": "Periodista · Pregunta en público. Visualizar una rueda de prensa, una pregunta incómoda o el escrutinio público. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "prensa",
+        "entrevista",
+        "pregunta",
+        "escrutinio",
+        "press",
+        "interview",
+        "question",
+        "scrutiny"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-investigative-reporter.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose completa, transparencia, anclas de contacto, máscara y montaje verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-ec94433c5b52",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: ec94433c5b52ef668b2243cb5eb31759b8f88d5b26596edfb0d8b65f0095a721."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-ec94433c5b52",
+        "file": "masters/titanes-investigative-reporter.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 816,
+      "poses": {
+        "raises-microphone": {
+          "file": "assets/titanes-investigative-reporter/raises-microphone.webp",
+          "sha256": "4b73eb9dc1014acb2976bd304efa643dde8e1aa4fbeb0c9553e74f73ead5f26e",
+          "anchors": {
+            "cabeza": [
+              423,
+              186
+            ],
+            "centro": [
+              417,
+              367
+            ],
+            "pies": [
+              433,
+              924
+            ],
+            "objeto": [
+              641,
+              243
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-investigative-reporter/raises-microphone.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "raises-microphone",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-bankruptcy-judge",
+      "version": 1,
+      "type": "personaje",
+      "name": "Jueza · Presenta la resolución",
+      "description": "Jueza · Presenta la resolución. Marcar una sentencia, una quiebra o una decisión judicial que cambia el rumbo. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "sentencia",
+        "juzgado",
+        "quiebra",
+        "resolución",
+        "ruling",
+        "court",
+        "bankruptcy",
+        "judgment"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-bankruptcy-judge.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose completa, transparencia, anclas de contacto, máscara y montaje verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-193b499dcd7e",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 193b499dcd7eed294b99bcad43fbe4c57cfb37cdcf08b1c7afb6ed3e0f26f085."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-193b499dcd7e",
+        "file": "masters/titanes-bankruptcy-judge.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 818,
+      "poses": {
+        "holds-ruling": {
+          "file": "assets/titanes-bankruptcy-judge/holds-ruling.webp",
+          "sha256": "9da3e920a82ea4a0cc2adbf3d61a9003d631251c59e62a4ba291c80b81d7b393",
+          "anchors": {
+            "cabeza": [
+              380,
+              180
+            ],
+            "centro": [
+              374,
+              358
+            ],
+            "pies": [
+              390,
+              917
+            ],
+            "objeto": [
+              492,
+              252
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-bankruptcy-judge/holds-ruling.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "holds-ruling",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-compliance-auditor",
+      "version": 1,
+      "type": "personaje",
+      "name": "Auditor · Detecta el descuadre",
+      "description": "Auditor · Detecta el descuadre. Mostrar que una inspección detecta fraude, pérdidas ocultas o cuentas que no cuadran. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "auditoría",
+        "cuentas",
+        "fraude",
+        "control interno",
+        "audit",
+        "accounts",
+        "fraud",
+        "internal controls"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-compliance-auditor.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose completa, transparencia, anclas de contacto, máscara y montaje verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-08626271c5e2",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 08626271c5e2e33dc25a9b561c189602ff7691f187242aa9fba2da73f7dfcd87."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-08626271c5e2",
+        "file": "masters/titanes-compliance-auditor.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 818,
+      "poses": {
+        "inspects-ledger": {
+          "file": "assets/titanes-compliance-auditor/inspects-ledger.webp",
+          "sha256": "edd3caded372861630b913c9b56f388503c12e2481872a6a758875c7b3a4f5dd",
+          "anchors": {
+            "cabeza": [
+              394,
+              168
+            ],
+            "centro": [
+              391,
+              321
+            ],
+            "pies": [
+              402,
+              918
+            ],
+            "objeto": [
+              561,
+              335
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-compliance-auditor/inspects-ledger.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "inspects-ledger",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-central-bank-governor",
+      "version": 1,
+      "type": "personaje",
+      "name": "Gobernador · Anuncia la medida",
+      "description": "Gobernador · Anuncia la medida. Representar una decisión de tipos, un rescate o una intervención de política monetaria. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "banco central",
+        "tipos",
+        "rescate",
+        "política monetaria",
+        "central bank",
+        "interest rates",
+        "bailout",
+        "monetary policy"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-central-bank-governor.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose completa, transparencia, anclas de contacto, máscara y montaje verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-a0d4afa07004",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: a0d4afa070044f5c24ac82970957afe1b3f41cc77e6fa165445f56c43b6f5ab7."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-a0d4afa07004",
+        "file": "masters/titanes-central-bank-governor.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 818,
+      "poses": {
+        "announces-rates": {
+          "file": "assets/titanes-central-bank-governor/announces-rates.webp",
+          "sha256": "4b2ea54cf29ad091c11764acbcc0d99f71d98169b7953ab8585081cb28495f23",
+          "anchors": {
+            "cabeza": [
+              380,
+              174
+            ],
+            "centro": [
+              374,
+              335
+            ],
+            "pies": [
+              391,
+              916
+            ],
+            "objeto": [
+              417,
+              404
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-central-bank-governor/announces-rates.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "announces-rates",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-rival-entrant",
+      "version": 1,
+      "type": "personaje",
+      "name": "Rival · Prepara su jugada",
+      "description": "Rival · Prepara su jugada. Introducir a un competidor, una entrada agresiva al mercado o una maniobra estratégica. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "competencia",
+        "estrategia",
+        "expansión",
+        "mercado",
+        "competition",
+        "strategy",
+        "expansion",
+        "market entry"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-rival-entrant.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose completa, transparencia, anclas de contacto, máscara y montaje verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-1b2e91524ab5",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 1b2e91524ab5d096c2c497405e8c2d07ef1bef4cafacfe98b04293bd422eca2f."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-1b2e91524ab5",
+        "file": "masters/titanes-rival-entrant.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 818,
+      "poses": {
+        "maps-move": {
+          "file": "assets/titanes-rival-entrant/maps-move.webp",
+          "sha256": "5cbded3306f32485c71bee51d66e59d216a9770c5b4d020f43759397248eb163",
+          "anchors": {
+            "cabeza": [
+              377,
+              166
+            ],
+            "centro": [
+              380,
+              338
+            ],
+            "pies": [
+              405,
+              922
+            ],
+            "objeto": [
+              489,
+              272
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-rival-entrant/maps-move.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "maps-move",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-field-engineer",
+      "version": 1,
+      "type": "personaje",
+      "name": "Ingeniera · Inspecciona la pieza",
+      "description": "Ingeniera · Inspecciona la pieza. Narrar una avería, el control de calidad o el origen técnico de una crisis. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "ingeniería",
+        "avería",
+        "calidad",
+        "inspección",
+        "engineering",
+        "breakdown",
+        "quality control",
+        "inspection"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-field-engineer.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose completa, transparencia, anclas de contacto, máscara y montaje verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-d8be8c6e3a1b",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: d8be8c6e3a1b17ab06518b1bac9b69a4f744a8493fd6722ea34469dd2e725e62."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-d8be8c6e3a1b",
+        "file": "masters/titanes-field-engineer.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 818,
+      "poses": {
+        "checks-component": {
+          "file": "assets/titanes-field-engineer/checks-component.webp",
+          "sha256": "b488a5404bd018e16816329aa6f26f7152658169dd73f9962d044a18940db9e9",
+          "anchors": {
+            "cabeza": [
+              357,
+              174
+            ],
+            "centro": [
+              351,
+              341
+            ],
+            "pies": [
+              430,
+              921
+            ],
+            "objeto": [
+              472,
+              370
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-field-engineer/checks-component.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "checks-component",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-small-supplier",
+      "version": 1,
+      "type": "personaje",
+      "name": "Proveedor · Reclama el pago",
+      "description": "Proveedor · Reclama el pago. Mostrar un impago, la ruptura de la cadena de suministro o la falta de liquidez. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "proveedor",
+        "factura",
+        "impago",
+        "liquidez",
+        "supplier",
+        "invoice",
+        "missed payment",
+        "liquidity"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-small-supplier.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose completa, transparencia, anclas de contacto, máscara y montaje verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-d05c8461c9c5",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: d05c8461c9c5048f51ce079507290ba3dc9278bc68a3aea8689ee97f1e551324."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-d05c8461c9c5",
+        "file": "masters/titanes-small-supplier.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 818,
+      "poses": {
+        "waits-payment": {
+          "file": "assets/titanes-small-supplier/waits-payment.webp",
+          "sha256": "decc60d6d5a92743e7cccf2c32321dc6a7bb8d46d681a2d4151be1d295070578",
+          "anchors": {
+            "cabeza": [
+              446,
+              166
+            ],
+            "centro": [
+              403,
+              352
+            ],
+            "pies": [
+              384,
+              913
+            ],
+            "objeto": [
+              702,
+              306
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-small-supplier/waits-payment.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "waits-payment",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-public-demonstrator",
+      "version": 1,
+      "type": "personaje",
+      "name": "Manifestante · Alza el cartel",
+      "description": "Manifestante · Alza el cartel. Representar protestas ciudadanas, presión pública o el rechazo de una comunidad. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "protesta",
+        "comunidad",
+        "presión pública",
+        "impacto social",
+        "protest",
+        "community",
+        "public pressure",
+        "social impact"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-public-demonstrator.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose completa, transparencia, anclas de contacto, máscara y montaje verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-b6ba117b4d9d",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: b6ba117b4d9d802f22b6c7751360db4476ad26cbf1cdb15bc14907e9315d52e5."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-b6ba117b4d9d",
+        "file": "masters/titanes-public-demonstrator.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 818,
+      "poses": {
+        "raises-placard": {
+          "file": "assets/titanes-public-demonstrator/raises-placard.webp",
+          "sha256": "8c1ce774a1e242bdcab4c709c2fafb5dfd94bb883d70924b6cd58dfee41ba1ff",
+          "anchors": {
+            "cabeza": [
+              397,
+              280
+            ],
+            "centro": [
+              357,
+              484
+            ],
+            "pies": [
+              412,
+              919
+            ],
+            "objeto": [
+              294,
+              189
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-public-demonstrator/raises-placard.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "raises-placard",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-role-finance-minister",
+      "version": 1,
+      "type": "personaje",
+      "name": "Ministra de Hacienda · Presenta el presupuesto",
+      "description": "Ministra de Hacienda · Presenta el presupuesto. Presentar un ajuste fiscal, un presupuesto o un anuncio económico ante el país. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "budget",
+        "speech",
+        "fiscal policy"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-role-finance-minister.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-97278beda331",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 97278beda331b96d04bc748d7745ed20f4643bd4361b21478c02813749c6b9b6."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-97278beda331",
+        "file": "masters/titanes-role-finance-minister.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 816,
+      "poses": {
+        "addresses-budget": {
+          "file": "assets/titanes-role-finance-minister/addresses-budget.webp",
+          "sha256": "1d065b2158c1c76e362fadc648c9010b2888b5705f2ad66838da52640424bb67",
+          "anchors": {
+            "cabeza": [
+              390,
+              175
+            ],
+            "centro": [
+              375,
+              368
+            ],
+            "pies": [
+              418,
+              920
+            ],
+            "gesto": [
+              234,
+              434
+            ],
+            "objeto": [
+              543,
+              281
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-role-finance-minister/addresses-budget.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "addresses-budget",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-place-legislative-chamber",
+      "version": 1,
+      "type": "fondo",
+      "name": "Hemiciclo legislativo",
+      "description": "Hemiciclo legislativo. Ambientar una votación, una intervención en el pleno o un cambio de mayoría. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "escenario",
+        "legislature",
+        "plenary chamber",
+        "votes"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-place-legislative-chamber.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-153645cd6ff9",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 153645cd6ff9e46d961a3cdc02ed643ec2c795acd1604b7bb426a5f0e1abde0b."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-153645cd6ff9",
+        "file": "masters/titanes-place-legislative-chamber.xcf"
+      },
+      "canvas": {
+        "w": 1600,
+        "h": 900
+      },
+      "pivot": [
+        800,
+        450
+      ],
+      "height_ref": 892,
+      "poses": {
+        "original": {
+          "file": "assets/titanes-place-legislative-chamber/original.webp",
+          "sha256": "244e4d038e239ce7ac00969521ed0e31549375d77d5f7f53ee72592634109734",
+          "anchors": {
+            "centro": [
+              800,
+              450
+            ],
+            "horizonte": [
+              800,
+              472
+            ],
+            "suelo": [
+              800,
+              690
+            ]
+          },
+          "masks": {},
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "original",
+      "anchors": [
+        "centro",
+        "horizonte",
+        "suelo"
+      ],
+      "color_zones": {},
+      "animations": [],
+      "defaults": {
+        "scale": 1.78,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          5.0
+        ]
+      },
+      "limitations": [
+        "Lugar ficticio. Reencuadrar el centro para una composición vertical."
+      ]
+    },
+    {
+      "id": "titanes-role-floor-legislator",
+      "version": 1,
+      "type": "personaje",
+      "name": "Legislador · Interviene en el debate",
+      "description": "Legislador · Interviene en el debate. Mostrar una réplica, la defensa de una enmienda o un discurso en el pleno. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "debate",
+        "legislative floor",
+        "amendment"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-role-floor-legislator.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-5079c30d8976",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 5079c30d8976640f6dc6698a0486783704e133d8d661121c828ca30f4bf7a8b8."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-5079c30d8976",
+        "file": "masters/titanes-role-floor-legislator.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "rebuts-argument": {
+          "file": "assets/titanes-role-floor-legislator/rebuts-argument.webp",
+          "sha256": "b3ce42b0c38663252e730bca67bd9dd0cf0e1f5a532e3d991a16a7a0b9acf8cd",
+          "anchors": {
+            "cabeza": [
+              418,
+              178
+            ],
+            "centro": [
+              390,
+              340
+            ],
+            "pies": [
+              396,
+              923
+            ],
+            "gesto": [
+              468,
+              318
+            ],
+            "objeto": [
+              481,
+              512
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-role-floor-legislator/rebuts-argument.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "rebuts-argument",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-place-summit-hall",
+      "version": 1,
+      "type": "fondo",
+      "name": "Salón de cumbre diplomática",
+      "description": "Salón de cumbre diplomática. Ambientar una cumbre, una firma conjunta o la negociación entre delegaciones. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "escenario",
+        "summit",
+        "diplomatic hall",
+        "negotiating room"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-place-summit-hall.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-d3de450a3bf4",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original d3de450a3bf4d766a39c84d95edc933752670b84e3a3c6b0aaf55432773df945."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-d3de450a3bf4",
+        "file": "masters/titanes-place-summit-hall.xcf"
+      },
+      "canvas": {
+        "w": 1600,
+        "h": 900
+      },
+      "pivot": [
+        800,
+        450
+      ],
+      "height_ref": 892,
+      "poses": {
+        "original": {
+          "file": "assets/titanes-place-summit-hall/original.webp",
+          "sha256": "d2f30289452e937d3acc0cfef8f7ff2b0887d653ebc65cb543fc8730d58d6b98",
+          "anchors": {
+            "centro": [
+              800,
+              450
+            ],
+            "horizonte": [
+              800,
+              472
+            ],
+            "suelo": [
+              800,
+              690
+            ]
+          },
+          "masks": {},
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "original",
+      "anchors": [
+        "centro",
+        "horizonte",
+        "suelo"
+      ],
+      "color_zones": {},
+      "animations": [],
+      "defaults": {
+        "scale": 1.78,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          5.0
+        ]
+      },
+      "limitations": [
+        "Lugar ficticio. Reencuadrar el centro para una composición vertical."
+      ]
+    },
+    {
+      "id": "titanes-role-sworn-witness",
+      "version": 1,
+      "type": "personaje",
+      "name": "Testigo · Presta juramento",
+      "description": "Testigo · Presta juramento. Abrir una declaración formal o dar paso a una prueba bajo juramento. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "testimony",
+        "oath",
+        "hearing"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-role-sworn-witness.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-77292b2cb555",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 77292b2cb5553c910594e65fe20abc854eb16e031d47b089c8724b68b995c663."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-77292b2cb555",
+        "file": "masters/titanes-role-sworn-witness.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "takes-oath": {
+          "file": "assets/titanes-role-sworn-witness/takes-oath.webp",
+          "sha256": "70c3ca0d69363cdcdb23493105da3121b1ce1aa927673cf75e84a12c114d0371",
+          "anchors": {
+            "cabeza": [
+              390,
+              178
+            ],
+            "centro": [
+              365,
+              384
+            ],
+            "pies": [
+              404,
+              921
+            ],
+            "gesto": [
+              268,
+              206
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-role-sworn-witness/takes-oath.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "takes-oath",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-place-trading-floor",
+      "version": 1,
+      "type": "fondo",
+      "name": "Sala de operaciones financieras",
+      "description": "Sala de operaciones financieras. Ambientar una caída, un cierre de mercado o una decisión urgente de cartera. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "escenario",
+        "trading floor",
+        "exchange",
+        "market panic"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-place-trading-floor.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-4d2dddd6dfb9",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 4d2dddd6dfb9b32f78082329b3716f2f373303387bd49a8110b2fd01f35644b2."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-4d2dddd6dfb9",
+        "file": "masters/titanes-place-trading-floor.xcf"
+      },
+      "canvas": {
+        "w": 1600,
+        "h": 900
+      },
+      "pivot": [
+        800,
+        450
+      ],
+      "height_ref": 892,
+      "poses": {
+        "original": {
+          "file": "assets/titanes-place-trading-floor/original.webp",
+          "sha256": "abccea17cbefdefb5dd6234b137f4e8fb917dd1ba1a997c0150065acd03a53b7",
+          "anchors": {
+            "centro": [
+              800,
+              450
+            ],
+            "horizonte": [
+              800,
+              472
+            ],
+            "suelo": [
+              800,
+              690
+            ]
+          },
+          "masks": {},
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "original",
+      "anchors": [
+        "centro",
+        "horizonte",
+        "suelo"
+      ],
+      "color_zones": {},
+      "animations": [],
+      "defaults": {
+        "scale": 1.78,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          5.0
+        ]
+      },
+      "limitations": [
+        "Lugar ficticio. Reencuadrar el centro para una composición vertical."
+      ]
+    },
+    {
+      "id": "titanes-role-diplomatic-envoy",
+      "version": 1,
+      "type": "personaje",
+      "name": "Enviada diplomática · Presenta un acuerdo",
+      "description": "Enviada diplomática · Presenta un acuerdo. Representar la entrega de un borrador, una negociación internacional o un acuerdo por firmar. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "diplomacy",
+        "draft",
+        "summit"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-role-diplomatic-envoy.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-15b9887032ff",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 15b9887032ff7cd44dd6b3a899a1e862118d8b05ddca98a6a0b9968bc3477217."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-15b9887032ff",
+        "file": "masters/titanes-role-diplomatic-envoy.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "offers-agreement": {
+          "file": "assets/titanes-role-diplomatic-envoy/offers-agreement.webp",
+          "sha256": "7d2ff91adf7bb1e2e505c6ae1cc840fe7343ffb1654938037d1247c889468238",
+          "anchors": {
+            "cabeza": [
+              403,
+              181
+            ],
+            "centro": [
+              356,
+              362
+            ],
+            "pies": [
+              394,
+              920
+            ],
+            "gesto": [
+              428,
+              384
+            ],
+            "objeto": [
+              509,
+              362
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-role-diplomatic-envoy/offers-agreement.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "offers-agreement",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-place-bank-vault",
+      "version": 1,
+      "type": "fondo",
+      "name": "Vestíbulo de bóveda bancaria",
+      "description": "Vestíbulo de bóveda bancaria. Ambientar una discusión sobre reservas, custodia de fondos o acceso restringido. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "escenario",
+        "bank vault",
+        "cash reserves",
+        "custody"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-place-bank-vault.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-af15fdc7f5f1",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original af15fdc7f5f1dad464471bb91d60da1cdc03006d6bd5c2e1e87b67703bd6301a."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-af15fdc7f5f1",
+        "file": "masters/titanes-place-bank-vault.xcf"
+      },
+      "canvas": {
+        "w": 1600,
+        "h": 900
+      },
+      "pivot": [
+        800,
+        450
+      ],
+      "height_ref": 892,
+      "poses": {
+        "original": {
+          "file": "assets/titanes-place-bank-vault/original.webp",
+          "sha256": "431644d8b7405a2cd3f8760096154623842f3eff0176f0b1d7d72686590f6d86",
+          "anchors": {
+            "centro": [
+              800,
+              450
+            ],
+            "horizonte": [
+              800,
+              472
+            ],
+            "suelo": [
+              800,
+              690
+            ]
+          },
+          "masks": {},
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "original",
+      "anchors": [
+        "centro",
+        "horizonte",
+        "suelo"
+      ],
+      "color_zones": {},
+      "animations": [],
+      "defaults": {
+        "scale": 1.78,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          5.0
+        ]
+      },
+      "limitations": [
+        "Lugar ficticio. Reencuadrar el centro para una composición vertical."
+      ]
+    },
+    {
+      "id": "titanes-role-chief-of-staff",
+      "version": 1,
+      "type": "personaje",
+      "name": "Jefa de gabinete · Advierte en voz baja",
+      "description": "Jefa de gabinete · Advierte en voz baja. Mostrar una advertencia reservada, una instrucción de último minuto o coordinación fuera de cámara. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "chief of staff",
+        "confidential advice",
+        "briefing"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-role-chief-of-staff.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-51dfc6e93494",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 51dfc6e93494f741e13aa4272f1ba04e25d3ef293cc749ce67a7b4176d3f5b05."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-51dfc6e93494",
+        "file": "masters/titanes-role-chief-of-staff.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 816,
+      "poses": {
+        "confers-quietly": {
+          "file": "assets/titanes-role-chief-of-staff/confers-quietly.webp",
+          "sha256": "bfe0852549491108e7043a1e1f1999deaa8be84c4d577046e8a363440e3cfb42",
+          "anchors": {
+            "cabeza": [
+              434,
+              172
+            ],
+            "centro": [
+              387,
+              381
+            ],
+            "pies": [
+              426,
+              925
+            ],
+            "gesto": [
+              490,
+              240
+            ],
+            "objeto": [
+              322,
+              518
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-role-chief-of-staff/confers-quietly.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "confers-quietly",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-place-customs-port",
+      "version": 1,
+      "type": "fondo",
+      "name": "Muelle aduanero",
+      "description": "Muelle aduanero. Ambientar una disputa comercial, una inspección documental o un retraso logístico. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "escenario",
+        "customs",
+        "containers",
+        "logistics"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-place-customs-port.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-283218c44d78",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 283218c44d7890dba07fd88a7bf73ef432a04ef13177d0f54e0583b846bd290a."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-283218c44d78",
+        "file": "masters/titanes-place-customs-port.xcf"
+      },
+      "canvas": {
+        "w": 1600,
+        "h": 900
+      },
+      "pivot": [
+        800,
+        450
+      ],
+      "height_ref": 892,
+      "poses": {
+        "original": {
+          "file": "assets/titanes-place-customs-port/original.webp",
+          "sha256": "2676da68f4f8245e45260b905d9ed4ef42657909e827d67312c0956236bd1b8e",
+          "anchors": {
+            "centro": [
+              800,
+              450
+            ],
+            "horizonte": [
+              800,
+              472
+            ],
+            "suelo": [
+              800,
+              690
+            ]
+          },
+          "masks": {},
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "original",
+      "anchors": [
+        "centro",
+        "horizonte",
+        "suelo"
+      ],
+      "color_zones": {},
+      "animations": [],
+      "defaults": {
+        "scale": 1.78,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          5.0
+        ]
+      },
+      "limitations": [
+        "Lugar ficticio. Reencuadrar el centro para una composición vertical."
+      ]
+    },
+    {
+      "id": "titanes-role-market-trader",
+      "version": 1,
+      "type": "personaje",
+      "name": "Operador de mercado · Atiende la llamada",
+      "description": "Operador de mercado · Atiende la llamada. Mostrar una alerta de mercado, una decisión de cartera o una orden urgente durante una caída. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "market reaction",
+        "trading floor",
+        "phone"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-role-market-trader.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-dc2ae345ad6e",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original dc2ae345ad6ebafa392783c11eab92a391cb41d642980e6ea7135040f1566783."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-dc2ae345ad6e",
+        "file": "masters/titanes-role-market-trader.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "takes-urgent-call": {
+          "file": "assets/titanes-role-market-trader/takes-urgent-call.webp",
+          "sha256": "1dcc1132a090311cb3de926b7ce27b2324cab64dfdc4137c57301734982da0bc",
+          "anchors": {
+            "cabeza": [
+              418,
+              165
+            ],
+            "centro": [
+              365,
+              372
+            ],
+            "pies": [
+              422,
+              908
+            ],
+            "gesto": [
+              490,
+              237
+            ],
+            "objeto": [
+              490,
+              212
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-role-market-trader/takes-urgent-call.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "takes-urgent-call",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-place-counting-center",
+      "version": 1,
+      "type": "fondo",
+      "name": "Centro de escrutinio",
+      "description": "Centro de escrutinio. Ambientar el cierre de urnas, la revisión de actas o el recuento oficial. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "escenario",
+        "counting room",
+        "election",
+        "recount"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-place-counting-center.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-f546957c7df8",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original f546957c7df87e609ceaf131874b3c29ec17967585ff685ee8c1d0b7e4c6f9b9."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-f546957c7df8",
+        "file": "masters/titanes-place-counting-center.xcf"
+      },
+      "canvas": {
+        "w": 1600,
+        "h": 900
+      },
+      "pivot": [
+        800,
+        450
+      ],
+      "height_ref": 892,
+      "poses": {
+        "original": {
+          "file": "assets/titanes-place-counting-center/original.webp",
+          "sha256": "67fce23b21d4abbb4741fa5946c9eabe12af51ca6120a3f3dbadba936536b2b1",
+          "anchors": {
+            "centro": [
+              800,
+              450
+            ],
+            "horizonte": [
+              800,
+              472
+            ],
+            "suelo": [
+              800,
+              690
+            ]
+          },
+          "masks": {},
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "original",
+      "anchors": [
+        "centro",
+        "horizonte",
+        "suelo"
+      ],
+      "color_zones": {},
+      "animations": [],
+      "defaults": {
+        "scale": 1.78,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          5.0
+        ]
+      },
+      "limitations": [
+        "Lugar ficticio. Reencuadrar el centro para una composición vertical."
+      ]
+    },
+    {
+      "id": "titanes-role-election-official",
+      "version": 1,
+      "type": "personaje",
+      "name": "Responsable electoral · Comunica el escrutinio",
+      "description": "Responsable electoral · Comunica el escrutinio. Mostrar un recuento oficial, la confirmación provisional o una rectificación de resultados. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "election count",
+        "poll workers",
+        "public announcement"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-role-election-official.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-3b2bcbf5263c",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 3b2bcbf5263cd91041f8b16e06637f48581b4034049452f0c15be228136701b6."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-3b2bcbf5263c",
+        "file": "masters/titanes-role-election-official.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "announces-count": {
+          "file": "assets/titanes-role-election-official/announces-count.webp",
+          "sha256": "6d8a2e922bd8fa7554f6845edd1d7c989414f1a90d966c341abc30e68fe867af",
+          "anchors": {
+            "cabeza": [
+              384,
+              190
+            ],
+            "centro": [
+              368,
+              378
+            ],
+            "pies": [
+              393,
+              919
+            ],
+            "gesto": [
+              393,
+              356
+            ],
+            "objeto": [
+              446,
+              337
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-role-election-official/announces-count.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "announces-count",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-place-public-archive",
+      "version": 1,
+      "type": "fondo",
+      "name": "Archivo público",
+      "description": "Archivo público. Ambientar una búsqueda de antecedentes, consulta de actas o apertura de un expediente. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "escenario",
+        "archive",
+        "records",
+        "investigation"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-place-public-archive.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-f9ad608f88b1",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original f9ad608f88b1b8ef4c9740811362b9b702f411f08a6b7a07b9a8258fdea1ce0a."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-f9ad608f88b1",
+        "file": "masters/titanes-place-public-archive.xcf"
+      },
+      "canvas": {
+        "w": 1600,
+        "h": 900
+      },
+      "pivot": [
+        800,
+        450
+      ],
+      "height_ref": 892,
+      "poses": {
+        "original": {
+          "file": "assets/titanes-place-public-archive/original.webp",
+          "sha256": "97109b4c244868a9b5e12a0e4a8ad41c64912b6f864a756d2fa61e2e73a4be99",
+          "anchors": {
+            "centro": [
+              800,
+              450
+            ],
+            "horizonte": [
+              800,
+              472
+            ],
+            "suelo": [
+              800,
+              690
+            ]
+          },
+          "masks": {},
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "original",
+      "anchors": [
+        "centro",
+        "horizonte",
+        "suelo"
+      ],
+      "color_zones": {},
+      "animations": [],
+      "defaults": {
+        "scale": 1.78,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          5.0
+        ]
+      },
+      "limitations": [
+        "Lugar ficticio. Reencuadrar el centro para una composición vertical."
+      ]
+    },
+    {
+      "id": "titanes-role-committee-chair",
+      "version": 1,
+      "type": "personaje",
+      "name": "Presidenta de comisión · Llama al orden",
+      "description": "Presidenta de comisión · Llama al orden. Marcar la apertura, suspensión o reanudación de una comisión de investigación. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "committee",
+        "order",
+        "oversight"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-role-committee-chair.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-6162d6ed1634",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 6162d6ed1634c207eeb1689e6653f8bfa686dffd2e0a75fd8129e3ccb2507bf0."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-6162d6ed1634",
+        "file": "masters/titanes-role-committee-chair.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "calls-to-order": {
+          "file": "assets/titanes-role-committee-chair/calls-to-order.webp",
+          "sha256": "f104f6029602cae0675cc6cba26651e051603c1d68b0eca950659354819271fb",
+          "anchors": {
+            "cabeza": [
+              372,
+              165
+            ],
+            "centro": [
+              359,
+              375
+            ],
+            "pies": [
+              390,
+              917
+            ],
+            "gesto": [
+              565,
+              278
+            ],
+            "objeto": [
+              403,
+              490
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-role-committee-chair/calls-to-order.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "calls-to-order",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-place-government-corridor",
+      "version": 1,
+      "type": "fondo",
+      "name": "Pasillo ministerial",
+      "description": "Pasillo ministerial. Ambientar una conversación reservada, un anuncio inminente o la salida de una reunión. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "escenario",
+        "government corridor",
+        "closed-door discussion",
+        "ministry"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-place-government-corridor.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-9185f2892f2b",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 9185f2892f2b80cc1eebbc0c7bc1b8d30c1ca4c2809f8208272a64ad6bcfb367."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-9185f2892f2b",
+        "file": "masters/titanes-place-government-corridor.xcf"
+      },
+      "canvas": {
+        "w": 1600,
+        "h": 900
+      },
+      "pivot": [
+        800,
+        450
+      ],
+      "height_ref": 892,
+      "poses": {
+        "original": {
+          "file": "assets/titanes-place-government-corridor/original.webp",
+          "sha256": "2d8e741b5469f5c68f317b66e6beaa580c31852a90f8d5289bf9c2a106307116",
+          "anchors": {
+            "centro": [
+              800,
+              450
+            ],
+            "horizonte": [
+              800,
+              472
+            ],
+            "suelo": [
+              800,
+              690
+            ]
+          },
+          "masks": {},
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "original",
+      "anchors": [
+        "centro",
+        "horizonte",
+        "suelo"
+      ],
+      "color_zones": {},
+      "animations": [],
+      "defaults": {
+        "scale": 1.78,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          5.0
+        ]
+      },
+      "limitations": [
+        "Lugar ficticio. Reencuadrar el centro para una composición vertical."
+      ]
+    },
+    {
+      "id": "titanes-role-community-delegate",
+      "version": 1,
+      "type": "personaje",
+      "name": "Delegada vecinal · Entrega una petición",
+      "description": "Delegada vecinal · Entrega una petición. Mostrar presión ciudadana, una petición formal o la defensa de servicios públicos. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "citizens",
+        "petition",
+        "civic advocacy"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-role-community-delegate.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-270978941479",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 270978941479f2eacf2aa7b62e6f97500fa2fcf7e1f89ce59390d2b8d81a5811."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-270978941479",
+        "file": "masters/titanes-role-community-delegate.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "submits-petition": {
+          "file": "assets/titanes-role-community-delegate/submits-petition.webp",
+          "sha256": "67aad17f075082197ac79485e8a361bdcff41442eafec12c557bf1ad122c7a5c",
+          "anchors": {
+            "cabeza": [
+              384,
+              178
+            ],
+            "centro": [
+              375,
+              396
+            ],
+            "pies": [
+              438,
+              918
+            ],
+            "gesto": [
+              584,
+              306
+            ],
+            "objeto": [
+              656,
+              265
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-role-community-delegate/submits-petition.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "submits-petition",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-place-data-center",
+      "version": 1,
+      "type": "fondo",
+      "name": "Centro de datos",
+      "description": "Centro de datos. Ambientar una interrupción operativa, un cambio de infraestructura o un costo tecnológico. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "escenario",
+        "data center",
+        "technology infrastructure",
+        "downtime"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-place-data-center.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-74aa401b12da",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 74aa401b12dae4a6d406b4aee088e4fb41194f10e6036f61e10bbe1ccb28f8cb."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-74aa401b12da",
+        "file": "masters/titanes-place-data-center.xcf"
+      },
+      "canvas": {
+        "w": 1600,
+        "h": 900
+      },
+      "pivot": [
+        800,
+        450
+      ],
+      "height_ref": 892,
+      "poses": {
+        "original": {
+          "file": "assets/titanes-place-data-center/original.webp",
+          "sha256": "e82f3874a0ab76c191e91d2b6705e4d6763ce16de114003de1fc55da3329d0f7",
+          "anchors": {
+            "centro": [
+              800,
+              450
+            ],
+            "horizonte": [
+              800,
+              472
+            ],
+            "suelo": [
+              800,
+              690
+            ]
+          },
+          "masks": {},
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "original",
+      "anchors": [
+        "centro",
+        "horizonte",
+        "suelo"
+      ],
+      "color_zones": {},
+      "animations": [],
+      "defaults": {
+        "scale": 1.78,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          5.0
+        ]
+      },
+      "limitations": [
+        "Lugar ficticio. Reencuadrar el centro para una composición vertical."
+      ]
+    },
+    {
+      "id": "titanes-role-receiver",
+      "version": 1,
+      "type": "personaje",
+      "name": "Administradora concursal · Registra activos",
+      "description": "Administradora concursal · Registra activos. Mostrar un inventario de quiebra, bienes bajo custodia o el inicio de una liquidación. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "insolvency",
+        "asset inventory",
+        "custody"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-role-receiver.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-b69d0519f36b",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original b69d0519f36b71bcfb7f3ee8cfc6a57ce651060ba3bda7adc8928603ef55171e."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-b69d0519f36b",
+        "file": "masters/titanes-role-receiver.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "marks-inventory": {
+          "file": "assets/titanes-role-receiver/marks-inventory.webp",
+          "sha256": "055243a8c136913df1f3e7034a1dadad87c32270e6b433e0b9318418e1e6a4f4",
+          "anchors": {
+            "cabeza": [
+              437,
+              175
+            ],
+            "centro": [
+              403,
+              393
+            ],
+            "pies": [
+              390,
+              919
+            ],
+            "gesto": [
+              509,
+              384
+            ],
+            "objeto": [
+              540,
+              347
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-role-receiver/marks-inventory.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "marks-inventory",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-place-civic-square",
+      "version": 1,
+      "type": "fondo",
+      "name": "Plaza cívica",
+      "description": "Plaza cívica. Ambientar una declaración pública, entrega de peticiones o reacción ciudadana. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "escenario",
+        "civic square",
+        "public statement",
+        "local politics"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-place-civic-square.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-b928eb7b5c8d",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original b928eb7b5c8d6fa93d64e5282562db085484d33c9f0ef57a5732122e1a458775."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-b928eb7b5c8d",
+        "file": "masters/titanes-place-civic-square.xcf"
+      },
+      "canvas": {
+        "w": 1600,
+        "h": 900
+      },
+      "pivot": [
+        800,
+        450
+      ],
+      "height_ref": 892,
+      "poses": {
+        "original": {
+          "file": "assets/titanes-place-civic-square/original.webp",
+          "sha256": "8ab87ddda6d134cfa9b7cb2d0a126bc7cc87657d0f2b353700ed3438761ef049",
+          "anchors": {
+            "centro": [
+              800,
+              450
+            ],
+            "horizonte": [
+              800,
+              472
+            ],
+            "suelo": [
+              800,
+              690
+            ]
+          },
+          "masks": {},
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "original",
+      "anchors": [
+        "centro",
+        "horizonte",
+        "suelo"
+      ],
+      "color_zones": {},
+      "animations": [],
+      "defaults": {
+        "scale": 1.78,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          5.0
+        ]
+      },
+      "limitations": [
+        "Lugar ficticio. Reencuadrar el centro para una composición vertical."
+      ]
+    },
+    {
+      "id": "titanes-founder-prototype",
+      "version": 1,
+      "type": "personaje",
+      "name": "Fundadora · La apuesta inicial",
+      "description": "Creación, origen o la primera apuesta por un producto.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "origen"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-founder-prototype.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose, apoyo, anclas y máscaras verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-59f7bf5b7425",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 59f7bf5b7425044f847127514c69affadec72e8dbbc070e0d080a7b76d7b236a."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-59f7bf5b7425",
+        "file": "masters/titanes-founder-prototype.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 820,
+      "poses": {
+        "prototype": {
+          "file": "assets/titanes-founder-prototype/prototype.webp",
+          "sha256": "9c814207729df9c33cc8c0f863d7b616d376dddbaedbd245b9cc118a95da65e9",
+          "anchors": {
+            "cabeza": [
+              381,
+              179
+            ],
+            "centro": [
+              381,
+              457
+            ],
+            "pies": [
+              360,
+              929
+            ],
+            "objeto": [
+              463,
+              375
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-founder-prototype/prototype.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "prototype",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-investor-withdraws",
+      "version": 1,
+      "type": "personaje",
+      "name": "Inversora · Retira el apoyo",
+      "description": "Retirada de financiación o ruptura de una alianza comercial.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "capital"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-investor-withdraws.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose, apoyo, anclas y máscaras verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-4db2fa51fc3b",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 4db2fa51fc3bb7e7bd11517302c7545d92f484de8108b8a9c70207b96b2187a3."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-4db2fa51fc3b",
+        "file": "masters/titanes-investor-withdraws.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 818,
+      "poses": {
+        "walks-away": {
+          "file": "assets/titanes-investor-withdraws/walks-away.webp",
+          "sha256": "b7a9203760afdd8a79fdf6606486c7a6f7e3b377c072dd5808832d1f8a1c78ec",
+          "anchors": {
+            "cabeza": [
+              445,
+              180
+            ],
+            "centro": [
+              445,
+              459
+            ],
+            "pies": [
+              384,
+              928
+            ],
+            "objeto": [
+              354,
+              476
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-investor-withdraws/walks-away.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "walks-away",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-analyst-evidence",
+      "version": 1,
+      "type": "personaje",
+      "name": "Analista · Detecta la anomalía",
+      "description": "Una cifra contradice el relato y obliga a investigar.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "investigacion"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-analyst-evidence.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose, apoyo, anclas y máscaras verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-51d8997209c3",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 51d8997209c39683974fd1a3296eb37f6c36364f7f00193cb1f550ca66d2ed26."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-51d8997209c3",
+        "file": "masters/titanes-analyst-evidence.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 820,
+      "poses": {
+        "checks-report": {
+          "file": "assets/titanes-analyst-evidence/checks-report.webp",
+          "sha256": "f54e8259a6702fbc142f39d427f1a7581d09c58b2ecb35fc8a6e5155470c9f2e",
+          "anchors": {
+            "cabeza": [
+              400,
+              179
+            ],
+            "centro": [
+              400,
+              457
+            ],
+            "pies": [
+              406,
+              917
+            ],
+            "objeto": [
+              489,
+              272
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-analyst-evidence/checks-report.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "checks-report",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-regulator-hearing",
+      "version": 1,
+      "type": "personaje",
+      "name": "Reguladora · Pide cuentas",
+      "description": "Audiencia pública, investigación o consecuencias regulatorias.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "regulacion"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-regulator-hearing.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose, apoyo, anclas y máscaras verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-218ede0351b4",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 218ede0351b400daa1e5c1bf5d34abb8e9c828bc6c270b21159fa95478be06d7."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-218ede0351b4",
+        "file": "masters/titanes-regulator-hearing.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 820,
+      "poses": {
+        "halts": {
+          "file": "assets/titanes-regulator-hearing/halts.webp",
+          "sha256": "8fc441a6966a38d1408716c7a6b9d88a63c4cfb898bdeebdb009ecddd3322788",
+          "anchors": {
+            "cabeza": [
+              392,
+              179
+            ],
+            "centro": [
+              392,
+              457
+            ],
+            "pies": [
+              397,
+              913
+            ],
+            "objeto": [
+              337,
+              398
+            ],
+            "mano": [
+              518,
+              249
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-regulator-hearing/halts.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "halts",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto",
+        "mano"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-executive-resigns",
+      "version": 1,
+      "type": "personaje",
+      "name": "Directivo · Entrega el cargo",
+      "description": "Renuncia, destitución o pérdida de poder.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "relevo"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-executive-resigns.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose, apoyo, anclas y máscaras verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-d35c7b742a33",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: d35c7b742a33cb88d5d28e06398455073c44b757417e9728e5a402d2b72e9213."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-d35c7b742a33",
+        "file": "masters/titanes-executive-resigns.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 820,
+      "poses": {
+        "returns-badge": {
+          "file": "assets/titanes-executive-resigns/returns-badge.webp",
+          "sha256": "c706b4c2ac62f66b052f8adf0733eb36d8908dcc0274343091aba5a3de69d89b",
+          "anchors": {
+            "cabeza": [
+              392,
+              179
+            ],
+            "centro": [
+              392,
+              457
+            ],
+            "pies": [
+              395,
+              896
+            ],
+            "objeto": [
+              509,
+              392
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-executive-resigns/returns-badge.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "returns-badge",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-worker-box",
+      "version": 1,
+      "type": "personaje",
+      "name": "Empleado · Último día",
+      "description": "Despido, cierre de oficina o consecuencias personales.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "empleo"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-worker-box.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose, apoyo, anclas y máscaras verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-c58e5f5f9708",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: c58e5f5f97082c9c6b790fc9925496b63df2836bad1e90bb469134e3e9120659."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-c58e5f5f9708",
+        "file": "masters/titanes-worker-box.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 820,
+      "poses": {
+        "carries-box": {
+          "file": "assets/titanes-worker-box/carries-box.webp",
+          "sha256": "37b5d38e557c01d99766a3398239f04d677d15292692b5fa76a50cb0fc0efec2",
+          "anchors": {
+            "cabeza": [
+              296,
+              179
+            ],
+            "centro": [
+              296,
+              457
+            ],
+            "pies": [
+              384,
+              932
+            ],
+            "objeto": [
+              342,
+              453
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-worker-box/carries-box.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "carries-box",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-plant-worker",
+      "version": 1,
+      "type": "personaje",
+      "name": "Operaria · La planta se detiene",
+      "description": "Paralización de fábrica, choque industrial o riesgo laboral.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "industria"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-plant-worker.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose, apoyo, anclas y máscaras verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-37d9df7ff8d0",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 37d9df7ff8d0e2e6ba682a5fcd970ec873b379cda3112a2879267f5c501ce342."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-37d9df7ff8d0",
+        "file": "masters/titanes-plant-worker.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 820,
+      "poses": {
+        "holds-helmet": {
+          "file": "assets/titanes-plant-worker/holds-helmet.webp",
+          "sha256": "ab26b6dba20d0fb370e30eacc7700dd79adb19cc9aa0cb58db266649a6532f69",
+          "anchors": {
+            "cabeza": [
+              368,
+              179
+            ],
+            "centro": [
+              368,
+              457
+            ],
+            "pies": [
+              399,
+              904
+            ],
+            "objeto": [
+              262,
+              585
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-plant-worker/holds-helmet.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "holds-helmet",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-union-spokesperson",
+      "version": 1,
+      "type": "personaje",
+      "name": "Delegada · Toma la palabra",
+      "description": "Respuesta colectiva, negociación laboral o protesta.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "conflicto"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-union-spokesperson.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose, apoyo, anclas y máscaras verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-319e4711d049",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 319e4711d0498a8f6e07c5c6ac9b0f0e161e6669352e57c3c0073f090bdb9367."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-319e4711d049",
+        "file": "masters/titanes-union-spokesperson.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 820,
+      "poses": {
+        "speaks": {
+          "file": "assets/titanes-union-spokesperson/speaks.webp",
+          "sha256": "35fdb877776561810ffd5fb34b714547e928ade58ff917b52a74103e5f758336",
+          "anchors": {
+            "cabeza": [
+              401,
+              179
+            ],
+            "centro": [
+              401,
+              457
+            ],
+            "pies": [
+              440,
+              911
+            ],
+            "objeto": [
+              337,
+              387
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-union-spokesperson/speaks.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "speaks",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-shopkeeper-closes",
+      "version": 1,
+      "type": "personaje",
+      "name": "Comerciante · Cierra el negocio",
+      "description": "Quiebra, salida del barrio o pérdida del sustento.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "comercio"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-shopkeeper-closes.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose, apoyo, anclas y máscaras verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-8b7be3217b9b",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 8b7be3217b9b0152c713d1f2b947d56851f2a6d4fe2fb93c229ec65763b07dd0."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-8b7be3217b9b",
+        "file": "masters/titanes-shopkeeper-closes.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 820,
+      "poses": {
+        "holds-keys": {
+          "file": "assets/titanes-shopkeeper-closes/holds-keys.webp",
+          "sha256": "62ce721d72218dd937a8b672b1d5d922f21a00ac62632c39aae537020c943ec0",
+          "anchors": {
+            "cabeza": [
+              463,
+              179
+            ],
+            "centro": [
+              463,
+              457
+            ],
+            "pies": [
+              384,
+              931
+            ],
+            "objeto": [
+              610,
+              367
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-shopkeeper-closes/holds-keys.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "holds-keys",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-saver-passbook",
+      "version": 1,
+      "type": "personaje",
+      "name": "Ahorrista · La pérdida llega a casa",
+      "description": "Quiebra bancaria, deudas o consecuencias del colapso para una familia.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "ahorro"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-saver-passbook.jpg",
+        "notes": "Revisión técnica sobre fondo claro y oscuro. Pose, apoyo, anclas y máscaras verificados. Licencia de distribución sin verificar."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-71dec8e31ca7",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración sintética. SHA-256 de la fuente: 71dec8e31ca7e17445e0789bf1d8a78d3c6aef5411325b899289a3b65082be06."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-71dec8e31ca7",
+        "file": "masters/titanes-saver-passbook.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 820,
+      "poses": {
+        "reads-passbook": {
+          "file": "assets/titanes-saver-passbook/reads-passbook.webp",
+          "sha256": "8bac87d2d95b9ba3e9c48b06c00ab3f0eb7754215e0feb7b7651e18eee50c25d",
+          "anchors": {
+            "cabeza": [
+              375,
+              179
+            ],
+            "centro": [
+              375,
+              457
+            ],
+            "pies": [
+              399,
+              915
+            ],
+            "objeto": [
+              437,
+              298
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-saver-passbook/reads-passbook.brillo.png"
+          },
+          "notes": "Exportación sin pérdida en lienzo común; utilería sostenida incluida en la pose."
+        }
+      },
+      "default_pose": "reads-passbook",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A9C4DE",
+          "doc": "Tinte de borde de la silueta recortado por su transparencia."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-cae",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A9C4DE",
+        "shadow": false,
+        "glow": 0.1
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.15
+        ]
+      },
+      "limitations": [
+        "Una pose de cuerpo entero. La utilería dibujada no se separa del personaje.",
+        "Personaje simbólico sin identidad real."
+      ]
+    },
+    {
+      "id": "titanes-gesture-frustration",
+      "version": 1,
+      "type": "personaje",
+      "name": "Frustración · Arruga el informe",
+      "description": "Frustración · Arruga el informe. Mostrar que una decisión se atasca o que llega una cifra que invalida el plan. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "tensión y presión",
+        "frustración",
+        "bloqueo",
+        "frustración laboral"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-gesture-frustration.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-7fa073006628",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 7fa07300662832bf554017c5d4b5318db9731170b1cd112b2d82a78a5a5bd90e."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-7fa073006628",
+        "file": "masters/titanes-gesture-frustration.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "crumples-report": {
+          "file": "assets/titanes-gesture-frustration/crumples-report.webp",
+          "sha256": "2c837f49392623885d570693624f1a0f29896c0f8698c9399f6fd71d42aabb29",
+          "anchors": {
+            "cabeza": [
+              400,
+              169
+            ],
+            "centro": [
+              381,
+              275
+            ],
+            "pies": [
+              250,
+              928
+            ],
+            "gesto": [
+              387,
+              365
+            ],
+            "objeto": [
+              387,
+              378
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-gesture-frustration/crumples-report.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "crumples-report",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-gesture-helplessness",
+      "version": 1,
+      "type": "personaje",
+      "name": "Impotencia · Se queda sin respuesta",
+      "description": "Impotencia · Se queda sin respuesta. Mostrar que alguien ha perdido margen de maniobra ante una deuda, orden o plazo. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "tensión y presión",
+        "impotencia",
+        "deuda",
+        "sin salida"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-gesture-helplessness.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-a20dd580a678",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original a20dd580a678936fe0705055f31808d7d00964a43576ec0b8bf5497cc4fe6d47."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-a20dd580a678",
+        "file": "masters/titanes-gesture-helplessness.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "opens-empty-hands": {
+          "file": "assets/titanes-gesture-helplessness/opens-empty-hands.webp",
+          "sha256": "01dd9dd528b59560fc99fe2d4fd68fbf03c8528e8c1bca7df7e5c3b459abf626",
+          "anchors": {
+            "cabeza": [
+              421,
+              165
+            ],
+            "centro": [
+              359,
+              290
+            ],
+            "pies": [
+              380,
+              928
+            ],
+            "gesto": [
+              484,
+              521
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-gesture-helplessness/opens-empty-hands.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "opens-empty-hands",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-gesture-overload",
+      "version": 1,
+      "type": "personaje",
+      "name": "Agobio · Carga con los expedientes",
+      "description": "Agobio · Carga con los expedientes. Representar una acumulación de tareas, expedientes o plazos que desborda al personaje. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "tensión y presión",
+        "agobio",
+        "carga de trabajo",
+        "burocracia"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-gesture-overload.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-68e26566d317",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 68e26566d3178b5618d5661727d2b5fd7d45776b8514ecd238232a6177eb266c."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-68e26566d317",
+        "file": "masters/titanes-gesture-overload.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "bears-files": {
+          "file": "assets/titanes-gesture-overload/bears-files.webp",
+          "sha256": "537c81cb8889f266aad4e0934d3eee016201814434c2db270e0142f49fcb0d3a",
+          "anchors": {
+            "cabeza": [
+              490,
+              165
+            ],
+            "centro": [
+              381,
+              353
+            ],
+            "pies": [
+              260,
+              930
+            ],
+            "gesto": [
+              571,
+              378
+            ],
+            "objeto": [
+              521,
+              325
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-gesture-overload/bears-files.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "bears-files",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-gesture-pressure",
+      "version": 1,
+      "type": "personaje",
+      "name": "Presión · Se lleva la mano a la sien",
+      "description": "Presión · Se lleva la mano a la sien. Mostrar el momento en que una exigencia externa supera la capacidad de decisión. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "tensión y presión",
+        "presión",
+        "tensión",
+        "exigencia"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-gesture-pressure.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-97d9086aafb2",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 97d9086aafb2b927bb00dd92b494c460d36c00370a75632da4b7c8ffe55fe73d."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-97d9086aafb2",
+        "file": "masters/titanes-gesture-pressure.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 815,
+      "poses": {
+        "holds-temple": {
+          "file": "assets/titanes-gesture-pressure/holds-temple.webp",
+          "sha256": "4c1c36b98acb8a04ef775c5dc032aae0d82ea63ad68ff4800d0f5cb91123f5e5",
+          "anchors": {
+            "cabeza": [
+              421,
+              194
+            ],
+            "centro": [
+              500,
+              368
+            ],
+            "pies": [
+              514,
+              928
+            ],
+            "gesto": [
+              328,
+              293
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-gesture-pressure/holds-temple.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "holds-temple",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-gesture-shame",
+      "version": 1,
+      "type": "personaje",
+      "name": "Vergüenza · Aparta la mirada",
+      "description": "Vergüenza · Aparta la mirada. Representar la pérdida de autoridad, una rectificación pública o la salida tras admitir un error. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "tensión y presión",
+        "vergüenza",
+        "rectificación",
+        "retirada"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-gesture-shame.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-2145859cdcac",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 2145859cdcac3837fe3977e6962308410b4f531823fef171535235f57b373fd3."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-2145859cdcac",
+        "file": "masters/titanes-gesture-shame.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 815,
+      "poses": {
+        "avoids-eye-contact": {
+          "file": "assets/titanes-gesture-shame/avoids-eye-contact.webp",
+          "sha256": "0b69001d845798a262a0eccaeda8c729b3b57a8cd1b0b8c9839acbdc536ebeaf",
+          "anchors": {
+            "cabeza": [
+              493,
+              172
+            ],
+            "centro": [
+              421,
+              312
+            ],
+            "pies": [
+              437,
+              928
+            ],
+            "gesto": [
+              546,
+              206
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-gesture-shame/avoids-eye-contact.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "avoids-eye-contact",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-gesture-fear",
+      "version": 1,
+      "type": "personaje",
+      "name": "Temor · Se protege con la carpeta",
+      "description": "Temor · Se protege con la carpeta. Mostrar que una notificación provoca temor por el empleo, el patrimonio o el futuro inmediato. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "tensión y presión",
+        "temor",
+        "incertidumbre",
+        "notificación"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-gesture-fear.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-5b028f0e340f",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 5b028f0e340fb094d7b5233bf1f4e1774eaf7fc4c355776e1d5fc5b33a7e9145."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-5b028f0e340f",
+        "file": "masters/titanes-gesture-fear.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "recoils-with-folder": {
+          "file": "assets/titanes-gesture-fear/recoils-with-folder.webp",
+          "sha256": "cf5ccc56717b4bf86d01926b2e0beda6674d03a3200c6aec7ba910377f07b0f7",
+          "anchors": {
+            "cabeza": [
+              259,
+              169
+            ],
+            "centro": [
+              284,
+              318
+            ],
+            "pies": [
+              384,
+              927
+            ],
+            "gesto": [
+              375,
+              343
+            ],
+            "objeto": [
+              322,
+              318
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-gesture-fear/recoils-with-folder.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "recoils-with-folder",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-gesture-contained-anger",
+      "version": 1,
+      "type": "personaje",
+      "name": "Ira contenida · Aprieta el puño",
+      "description": "Ira contenida · Aprieta el puño. Mostrar desacuerdo, resentimiento o enojo que el personaje intenta contener. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "tensión y presión",
+        "ira contenida",
+        "desacuerdo",
+        "enojo"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-gesture-contained-anger.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-a6a93015515b",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original a6a93015515bd0434b756454e1b295bd5a1ae1cfadcfa68adfe896048b4c27e2."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-a6a93015515b",
+        "file": "masters/titanes-gesture-contained-anger.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "clenches-fist": {
+          "file": "assets/titanes-gesture-contained-anger/clenches-fist.webp",
+          "sha256": "3c15e4437b0b70a1345cf77e612f9e0480c96918de2fa31edbdad756df0e740d",
+          "anchors": {
+            "cabeza": [
+              378,
+              175
+            ],
+            "centro": [
+              390,
+              403
+            ],
+            "pies": [
+              310,
+              928
+            ],
+            "gesto": [
+              518,
+              559
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-gesture-contained-anger/clenches-fist.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "clenches-fist",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-gesture-silenced-speaker",
+      "version": 1,
+      "type": "personaje",
+      "name": "Silenciamiento · Baja el micrófono",
+      "description": "Silenciamiento · Baja el micrófono. Mostrar que se retira la palabra, se impide responder o se cierra una declaración. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "tensión y presión",
+        "silenciamiento",
+        "opresión",
+        "censura"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-gesture-silenced-speaker.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-312d760f7e1c",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 312d760f7e1cd3b12d20fe9e2d1277d95d6bd6aef2e9c291e21eab631af8eaf9."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-312d760f7e1c",
+        "file": "masters/titanes-gesture-silenced-speaker.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 815,
+      "poses": {
+        "lowers-microphone": {
+          "file": "assets/titanes-gesture-silenced-speaker/lowers-microphone.webp",
+          "sha256": "5ba14116980d05fe2ab415dddbebb8a3fcff13e901a64f16c2ee5125f51d7348",
+          "anchors": {
+            "cabeza": [
+              418,
+              172
+            ],
+            "centro": [
+              393,
+              393
+            ],
+            "pies": [
+              453,
+              928
+            ],
+            "gesto": [
+              537,
+              328
+            ],
+            "objeto": [
+              290,
+              628
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-gesture-silenced-speaker/lowers-microphone.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "lowers-microphone",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-gesture-resistance",
+      "version": 1,
+      "type": "personaje",
+      "name": "Resistencia · Sostiene su objeción",
+      "description": "Resistencia · Sostiene su objeción. Representar una negativa firme o la insistencia en defender una posición bajo presión. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "tensión y presión",
+        "resistencia",
+        "objeción",
+        "firmeza"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-gesture-resistance.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-a1e3572cb65b",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original a1e3572cb65bcbbdf6431dd2ff08264f6262b703b5f7ee2b29094ae4c62c7c2c."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-a1e3572cb65b",
+        "file": "masters/titanes-gesture-resistance.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "stands-firm": {
+          "file": "assets/titanes-gesture-resistance/stands-firm.webp",
+          "sha256": "a4fdfe1375804d7d142903e5c3060db06780d6977cbcc086cd227d0b75dfffc4",
+          "anchors": {
+            "cabeza": [
+              375,
+              169
+            ],
+            "centro": [
+              375,
+              393
+            ],
+            "pies": [
+              295,
+              928
+            ],
+            "gesto": [
+              275,
+              284
+            ],
+            "objeto": [
+              484,
+              493
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-gesture-resistance/stands-firm.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "stands-firm",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-gesture-defeat",
+      "version": 1,
+      "type": "personaje",
+      "name": "Derrota · Se hunde en la silla",
+      "description": "Derrota · Se hunde en la silla. Mostrar las consecuencias de perder una votación, un cargo o una negociación. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "tensión y presión",
+        "derrota",
+        "pérdida de poder",
+        "desgaste"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-gesture-defeat.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-8e8697d3c966",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 8e8697d3c9668a0e7f6ec3d42376ddc61a49910ba0b746ca7a0f31d9032cdae4."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-8e8697d3c966",
+        "file": "masters/titanes-gesture-defeat.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 665,
+      "poses": {
+        "slumps-on-chair": {
+          "file": "assets/titanes-gesture-defeat/slumps-on-chair.webp",
+          "sha256": "00b5cf2c26686fa8081d6af187b0bcc48fb20819e21fb8a45b22668883e868da",
+          "anchors": {
+            "cabeza": [
+              231,
+              337
+            ],
+            "centro": [
+              200,
+              528
+            ],
+            "pies": [
+              396,
+              928
+            ],
+            "gesto": [
+              203,
+              743
+            ],
+            "objeto": [
+              215,
+              827
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-gesture-defeat/slumps-on-chair.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "slumps-on-chair",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-power-takes-command",
+      "version": 1,
+      "type": "personaje",
+      "name": "Toma el mando · Se ajusta el puño",
+      "description": "Toma el mando · Se ajusta el puño. Visualizar el instante en que un nuevo líder asume el control. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "poder y triunfo",
+        "mando",
+        "ascenso"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-power-takes-command.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-e95946e5c746",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original e95946e5c746949650774754aad4bc1e5ab47d5f41bc67e4f772bdcc3a6d67df."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-e95946e5c746",
+        "file": "masters/titanes-power-takes-command.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 818,
+      "poses": {
+        "fastens-cuff": {
+          "file": "assets/titanes-power-takes-command/fastens-cuff.webp",
+          "sha256": "a34af65380436587108f3786c86932894ad70c8c2c4911d14ac527c32a4c7b0f",
+          "anchors": {
+            "cabeza": [
+              378,
+              159
+            ],
+            "centro": [
+              372,
+              322
+            ],
+            "pies": [
+              301,
+              927
+            ],
+            "gesto": [
+              415,
+              343
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-power-takes-command/fastens-cuff.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "fastens-cuff",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-power-wins-majority",
+      "version": 1,
+      "type": "personaje",
+      "name": "Gana la mayoría · Alza el acta",
+      "description": "Gana la mayoría · Alza el acta. Marcar la victoria en una votación o el respaldo que le permite gobernar. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "poder y triunfo",
+        "victoria",
+        "votación"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-power-wins-majority.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-74bbdcdf75ab",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 74bbdcdf75abe3cbdd394167deca42122fbb50bca64474d1d6c804d0303814e4."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-74bbdcdf75ab",
+        "file": "masters/titanes-power-wins-majority.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "raises-vote-record": {
+          "file": "assets/titanes-power-wins-majority/raises-vote-record.webp",
+          "sha256": "c5616e74b4642205cd4bad00ef6be4b78e19bc948ba792aa416c692db53de813",
+          "anchors": {
+            "cabeza": [
+              372,
+              281
+            ],
+            "centro": [
+              384,
+              406
+            ],
+            "pies": [
+              451,
+              927
+            ],
+            "gesto": [
+              568,
+              206
+            ],
+            "objeto": [
+              546,
+              159
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-power-wins-majority/raises-vote-record.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "raises-vote-record",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-power-celebrates-win",
+      "version": 1,
+      "type": "personaje",
+      "name": "Victoria contenida · Cierra el puño",
+      "description": "Victoria contenida · Cierra el puño. Mostrar una reacción de triunfo cuando se confirma una decisión decisiva. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "poder y triunfo",
+        "triunfo",
+        "celebración"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-power-celebrates-win.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-fb1e3a2994c2",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original fb1e3a2994c281dd6a19e4e776edfc7984c56e5b5b78bfa12e9c573a80651a25."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-fb1e3a2994c2",
+        "file": "masters/titanes-power-celebrates-win.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "pumps-fist": {
+          "file": "assets/titanes-power-celebrates-win/pumps-fist.webp",
+          "sha256": "200829133e2fcc76455743cf03ad77aba480de02c889dd9b581fb403d99df77a",
+          "anchors": {
+            "cabeza": [
+              381,
+              169
+            ],
+            "centro": [
+              365,
+              334
+            ],
+            "pies": [
+              471,
+              927
+            ],
+            "gesto": [
+              393,
+              293
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-power-celebrates-win/pumps-fist.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "pumps-fist",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-power-closes-deal",
+      "version": 1,
+      "type": "personaje",
+      "name": "Cierra el trato · Cierra la carpeta",
+      "description": "Cierra el trato · Cierra la carpeta. Mostrar que una adquisición, una negociación o una firma ya quedaron cerradas. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "poder y triunfo",
+        "acuerdo",
+        "adquisición"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-power-closes-deal.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-63b0115fd37b",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 63b0115fd37b84df7aca50ad4d4ee7515e6022f0ad21e07e76714a9b9ca1163d."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-63b0115fd37b",
+        "file": "masters/titanes-power-closes-deal.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 816,
+      "poses": {
+        "shuts-portfolio": {
+          "file": "assets/titanes-power-closes-deal/shuts-portfolio.webp",
+          "sha256": "52e892e9aad541ebe8491aee1145f633f352afc85f0f542fac1be93f7af0fbc3",
+          "anchors": {
+            "cabeza": [
+              375,
+              165
+            ],
+            "centro": [
+              372,
+              312
+            ],
+            "pies": [
+              323,
+              930
+            ],
+            "gesto": [
+              412,
+              368
+            ],
+            "objeto": [
+              421,
+              428
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-power-closes-deal/shuts-portfolio.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "shuts-portfolio",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-power-receives-ovation",
+      "version": 1,
+      "type": "personaje",
+      "name": "Recibe la ovación · Abre los brazos",
+      "description": "Recibe la ovación · Abre los brazos. Mostrar al protagonista recibiendo el respaldo de una sala o un público. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "poder y triunfo",
+        "ovación",
+        "respaldo"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-power-receives-ovation.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-0ea8cd5606c9",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 0ea8cd5606c98b7e4ea37ef7f1a9a7316529a0950e053ae6909d4cbf25e00cd3."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-0ea8cd5606c9",
+        "file": "masters/titanes-power-receives-ovation.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "opens-arms": {
+          "file": "assets/titanes-power-receives-ovation/opens-arms.webp",
+          "sha256": "3cba1d6df5e5ebdf3e2a68f2eeb7df65ed7b68cc0c49108465b84be3b8d62121",
+          "anchors": {
+            "cabeza": [
+              453,
+              169
+            ],
+            "centro": [
+              456,
+              331
+            ],
+            "pies": [
+              384,
+              927
+            ],
+            "gesto": [
+              684,
+              443
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-power-receives-ovation/opens-arms.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "opens-arms",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-power-sets-direction",
+      "version": 1,
+      "type": "personaje",
+      "name": "Marca el rumbo · Extiende la palma",
+      "description": "Marca el rumbo · Extiende la palma. Representar a un dirigente que fija el siguiente paso de un plan ejecutivo. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "poder y triunfo",
+        "dirección",
+        "estrategia"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-power-sets-direction.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-f03f1e8f882f",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original f03f1e8f882fbcff98157ffba67664d8e21e011f0086bce4fc7a4090ef318186."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-f03f1e8f882f",
+        "file": "masters/titanes-power-sets-direction.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 816,
+      "poses": {
+        "projects-decision": {
+          "file": "assets/titanes-power-sets-direction/projects-decision.webp",
+          "sha256": "902cc1924d7fc6c755b832f08cb615103dd8721c0d1e88321b24353b377f3548",
+          "anchors": {
+            "cabeza": [
+              353,
+              172
+            ],
+            "centro": [
+              340,
+              359
+            ],
+            "pies": [
+              398,
+              928
+            ],
+            "gesto": [
+              640,
+              265
+            ],
+            "objeto": [
+              303,
+              412
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-power-sets-direction/projects-decision.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "projects-decision",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-power-occupies-head-chair",
+      "version": 1,
+      "type": "personaje",
+      "name": "Ocupa la cabecera · Domina con calma",
+      "description": "Ocupa la cabecera · Domina con calma. Dar peso a una decisión de quien concentra la autoridad en una junta. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "poder y triunfo",
+        "autoridad",
+        "directorio"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-power-occupies-head-chair.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-1b2db931fdb0",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 1b2db931fdb00eb40244648a5ee6a47ac80462134364f1282facd3d0adb4154e."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-1b2db931fdb0",
+        "file": "masters/titanes-power-occupies-head-chair.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 768,
+      "poses": {
+        "rests-on-armrests": {
+          "file": "assets/titanes-power-occupies-head-chair/rests-on-armrests.webp",
+          "sha256": "6ae928982a95ad8394c86b45144caafee52849e66a3aa0d671186be6db0bfd50",
+          "anchors": {
+            "cabeza": [
+              387,
+              225
+            ],
+            "centro": [
+              381,
+              453
+            ],
+            "pies": [
+              562,
+              928
+            ],
+            "gesto": [
+              634,
+              534
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-power-occupies-head-chair/rests-on-armrests.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "rests-on-armrests",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-power-makes-entrance",
+      "version": 1,
+      "type": "personaje",
+      "name": "Se hace presente · Avanza con decisión",
+      "description": "Se hace presente · Avanza con decisión. Dar una entrada con energía antes de una negociación, anuncio o desafío. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "poder y triunfo",
+        "entrada",
+        "confianza"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-power-makes-entrance.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-6c86809183bc",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original 6c86809183bcbe30a344d4078a996a3b61bb364bab124d213e1a6a8bc129c4b2."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-6c86809183bc",
+        "file": "masters/titanes-power-makes-entrance.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "strides-with-coat": {
+          "file": "assets/titanes-power-makes-entrance/strides-with-coat.webp",
+          "sha256": "02cabdd18d71776ecc5a80e7cda1b84e8f9d10951295a7bd1b22d6712e5f1d26",
+          "anchors": {
+            "cabeza": [
+              384,
+              172
+            ],
+            "centro": [
+              365,
+              381
+            ],
+            "pies": [
+              456,
+              928
+            ],
+            "gesto": [
+              306,
+              275
+            ],
+            "objeto": [
+              219,
+              368
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-power-makes-entrance/strides-with-coat.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "strides-with-coat",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-power-lifts-trophy",
+      "version": 1,
+      "type": "personaje",
+      "name": "Triunfo visible · Levanta el trofeo",
+      "description": "Triunfo visible · Levanta el trofeo. Usar la conquista como símbolo de supremacía, premio o meta alcanzada. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "poder y triunfo",
+        "trofeo",
+        "reconocimiento"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-power-lifts-trophy.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-c0a06d28cf00",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original c0a06d28cf00b97f5f4980d5556567ff7807582d76da8bb34267238432327971."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-c0a06d28cf00",
+        "file": "masters/titanes-power-lifts-trophy.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 817,
+      "poses": {
+        "raises-trophy": {
+          "file": "assets/titanes-power-lifts-trophy/raises-trophy.webp",
+          "sha256": "17c2dd7d73b4f2c53b8c1562734c10e6fa5f8e92042ace355181ed7a6eaa848f",
+          "anchors": {
+            "cabeza": [
+              390,
+              331
+            ],
+            "centro": [
+              375,
+              500
+            ],
+            "pies": [
+              458,
+              928
+            ],
+            "gesto": [
+              425,
+              215
+            ],
+            "objeto": [
+              393,
+              147
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-power-lifts-trophy/raises-trophy.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "raises-trophy",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
+      ]
+    },
+    {
+      "id": "titanes-power-owns-the-floor",
+      "version": 1,
+      "type": "personaje",
+      "name": "Domina el debate · Da el último argumento",
+      "description": "Domina el debate · Da el último argumento. Marcar el remate de un discurso o una réplica que cambia el equilibrio de la sala. Ilustración simbólica.",
+      "tags": [
+        "titanes",
+        "personaje",
+        "poder y triunfo",
+        "discurso",
+        "debate"
+      ],
+      "status": "aprobado",
+      "review": {
+        "by": "Codex",
+        "date": "2026-12-03",
+        "sheet": "review/titanes-power-owns-the-floor.jpg",
+        "notes": "Revisión técnica de contorno, archivo, escala y montaje. Derechos de distribución pendientes."
+      },
+      "source": {
+        "resource_id": "titanes-imagegen-dd1aa1374ebe",
+        "original": "original.png",
+        "origin": "ImageGen integrado en Codex",
+        "license": "desconocida",
+        "author": null,
+        "url": null,
+        "notes": "Ilustración simbólica. SHA-256 del original dd1aa1374ebe0e70c23292b83e7283445a0a96ac2b017f9870e1bbe04278901e."
+      },
+      "master": {
+        "resource_id": "titanes-imagegen-dd1aa1374ebe",
+        "file": "masters/titanes-power-owns-the-floor.xcf"
+      },
+      "canvas": {
+        "w": 768,
+        "h": 1024
+      },
+      "pivot": [
+        384,
+        932
+      ],
+      "height_ref": 816,
+      "poses": {
+        "presses-argument": {
+          "file": "assets/titanes-power-owns-the-floor/presses-argument.webp",
+          "sha256": "f7b4c3036a29c24df5f851de8444a88ee7a113cbbefb6865c7d5bbd0b5b716cc",
+          "anchors": {
+            "cabeza": [
+              431,
+              181
+            ],
+            "centro": [
+              412,
+              353
+            ],
+            "pies": [
+              459,
+              928
+            ],
+            "gesto": [
+              681,
+              231
+            ],
+            "objeto": [
+              381,
+              459
+            ]
+          },
+          "masks": {
+            "brillo": "assets/titanes-power-owns-the-floor/presses-argument.brillo.png"
+          },
+          "notes": "WebP sin pérdida con alfa."
+        }
+      },
+      "default_pose": "presses-argument",
+      "anchors": [
+        "cabeza",
+        "centro",
+        "pies",
+        "gesto",
+        "objeto"
+      ],
+      "color_zones": {
+        "brillo": {
+          "default": "#A7ADB5",
+          "doc": "Máscara de luz de borde neutra."
+        }
+      },
+      "animations": [
+        "entrar-sube",
+        "entrar-desliza",
+        "salir-funde",
+        "respirar"
+      ],
+      "defaults": {
+        "scale": 0.65,
+        "rim": "#A7ADB5",
+        "shadow": false,
+        "glow": 0
+      },
+      "limits": {
+        "scale": [
+          0.05,
+          1.3
+        ]
+      },
+      "limitations": [
+        "Una pose simbólica. La utilería sostenida queda unida a la figura."
       ]
     }
   ]

@@ -360,7 +360,12 @@ def resolve_publication_rules(root: Path, category_path: str, design_id: str, *,
 
 def strategies_for_review(video):
     """Review against the exact frozen rules used to prepare existing content."""
-    file = video.path / 'work/editorial/effective-strategies.json'
+    from src.core.explainer.publication_workspace import publication_workspace
+    file = publication_workspace(video) / 'work/editorial/effective-strategies.json'
+    from src.core.explainer.publication_workspace import is_bundled_demo
+    if is_bundled_demo(video):
+        from src.adapters.data.runtime_paths import assert_profile_path
+        assert_profile_path(file)
     if file.is_file():
         return resolved_from_snapshot(json.loads(file.read_text())).rules
     return resolve_for_video(video).rules

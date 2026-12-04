@@ -1,0 +1,1258 @@
+{
+  "schema": "nexa.localizable/1",
+  "design_id": "titanes",
+  "limit_policy": "Borrador: comprobar valores implícitos y legibilidad antes de activar otros mercados.",
+  "components": {
+    "titanes.escenario": {
+      "source": "designs/titanes/components/_titanes.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "escenario": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "titanes.introv1": {
+      "source": "designs/titanes/components/intros.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "figura": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "text": {
+          "type": "label",
+          "max_chars": 90,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "contexto": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "entrada": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "salida": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "titanes.introv2": {
+      "source": "designs/titanes/components/intros.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "figura": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "text": {
+          "type": "label",
+          "max_chars": 90,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "contexto": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "entrada": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "salida": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "pregunta": {
+          "type": "question",
+          "max_chars": 90,
+          "translate": true
+        }
+      }
+    },
+    "titanes.outro": {
+      "source": "designs/titanes/components/outro.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "thanks": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "channel": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "cta": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "support": {
+          "type": "label",
+          "max_chars": 90,
+          "translate": true
+        },
+        "handle": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "like": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "salida": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "titanes.capitulo": {
+      "source": "designs/titanes/components/capitulo.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "figura": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "entrada": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "salida": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "numero": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "titulo": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "contexto": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        }
+      }
+    },
+    "titanes.cifra": {
+      "source": "designs/titanes/components/cifra.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "entrada": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "salida": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "titulo": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "fuente": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "prefijo": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "sufijo": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "contexto": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "fecha": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "modo": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "cifras.*.contexto": {
+          "type": "label",
+          "max_chars": 64,
+          "translate": true
+        },
+        "cifras.*.etiqueta": {
+          "type": "label",
+          "max_chars": 64,
+          "translate": true
+        }
+      }
+    },
+    "titanes.bolsa": {
+      "source": "designs/titanes/components/bolsa.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "entrada": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "salida": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "titulo": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "fuente": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "modo": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "unidad": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "pulso": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "plano": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "eventos.*.texto": {
+          "type": "label",
+          "max_chars": 64,
+          "translate": true
+        }
+      }
+    },
+    "titanes.escala": {
+      "source": "designs/titanes/components/escala.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "entrada": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "salida": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "titulo": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "fuente": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "forma": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "proporcion": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "figura": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "unidad": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "entidades.*.contexto": {
+          "type": "label",
+          "max_chars": 64,
+          "translate": true
+        },
+        "entidades.*.nombre": {
+          "type": "label",
+          "max_chars": 64,
+          "translate": true
+        }
+      }
+    },
+    "titanes.plantilla": {
+      "source": "designs/titanes/components/plantilla.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "entrada": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "salida": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "titulo": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "fuente": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "fecha": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "equivalencia": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "figura": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "titanes.duelo": {
+      "source": "designs/titanes/components/duelo.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "entrada": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "salida": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "titulo": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "fuente": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "ganador": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "veredicto": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "lados.*.metrica": {
+          "type": "label",
+          "max_chars": 64,
+          "translate": true
+        },
+        "lados.*.nombre": {
+          "type": "label",
+          "max_chars": 64,
+          "translate": true
+        }
+      }
+    },
+    "titanes.cronologia": {
+      "source": "designs/titanes/components/cronologia.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "entrada": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "salida": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "titulo": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "fuente": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "eras.*.contexto": {
+          "type": "label",
+          "max_chars": 64,
+          "translate": true
+        },
+        "eras.*.titulo": {
+          "type": "label",
+          "max_chars": 64,
+          "translate": true
+        }
+      }
+    },
+    "titanes.titular": {
+      "source": "designs/titanes/components/titular.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "entrada": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "salida": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "titulo": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "fuente": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "variante": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "text": {
+          "type": "label",
+          "max_chars": 90,
+          "translate": true
+        },
+        "autor": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "fecha": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "sello": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "referencia": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "antetitulo": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        }
+      }
+    },
+    "titanes.foto": {
+      "source": "designs/titanes/components/foto.js",
+      "fields": {
+        "bg": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "entrada": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "salida": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "titulo": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "fuente": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "tipo": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "poster": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "credito": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "sinMedio": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        }
+      }
+    },
+    "common.capas": {
+      "source": "designs/common/capas.js",
+      "fields": {
+        "textos.*.texto": {
+          "type": "label",
+          "max_chars": 64,
+          "translate": true
+        }
+      }
+    },
+    "common.endcard": {
+      "source": "designs/common/text.js",
+      "fields": {
+        "line": {
+          "type": "label",
+          "max_chars": 90,
+          "translate": true
+        },
+        "brand": {
+          "type": "label",
+          "max_chars": 0,
+          "translate": false
+        },
+        "cta": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        }
+      }
+    },
+    "common.flash": {
+      "source": "designs/common/text.js",
+      "fields": {}
+    },
+    "common.lyric": {
+      "source": "designs/common/text.js",
+      "fields": {
+        "text": {
+          "type": "label",
+          "max_chars": 90,
+          "translate": true
+        },
+        "accent.*": {
+          "type": "label",
+          "max_chars": 64,
+          "translate": true
+        }
+      }
+    },
+    "common.punch": {
+      "source": "designs/common/text.js",
+      "fields": {
+        "text": {
+          "type": "label",
+          "max_chars": 90,
+          "translate": true
+        },
+        "style": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "common.tag": {
+      "source": "designs/common/text.js",
+      "fields": {
+        "text": {
+          "type": "label",
+          "max_chars": 90,
+          "translate": true
+        },
+        "pos": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "common.tabloid": {
+      "source": "designs/common/tabloid.js",
+      "fields": {
+        "text": {
+          "type": "label",
+          "max_chars": 90,
+          "translate": true
+        },
+        "src": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "srcAfter": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "video": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "poster": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "accent": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "bullet": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "beforeLabel": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "afterLabel": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "imageSide": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "mode": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "palette": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "strap": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "seal": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "tapeText": {
+          "type": "label",
+          "max_chars": 54,
+          "translate": true
+        },
+        "textIn": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "accentIn": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "bulletIn": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "logo": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        },
+        "logoPos": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "common.question": {
+      "source": "designs/common/question.js",
+      "fields": {
+        "text": {
+          "type": "question",
+          "max_chars": 90,
+          "translate": true
+        }
+      }
+    },
+    "titanes.gatekeeper": {
+      "source": "designs/titanes/components/dramatic-scenes.js",
+      "fields": {
+        "title": {
+          "type": "title",
+          "max_chars": 55,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 32,
+          "translate": true
+        },
+        "outcome": {
+          "type": "label",
+          "max_chars": 66,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 68,
+          "translate": true
+        },
+        "condition": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        },
+        "access": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "titanes.bargainingTable": {
+      "source": "designs/titanes/components/dramatic-scenes.js",
+      "fields": {
+        "title": {
+          "type": "title",
+          "max_chars": 55,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 32,
+          "translate": true
+        },
+        "outcome": {
+          "type": "label",
+          "max_chars": 66,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 68,
+          "translate": true
+        },
+        "firstTerm": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        },
+        "secondTerm": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        }
+      }
+    },
+    "titanes.dependencyChain": {
+      "source": "designs/titanes/components/dramatic-scenes.js",
+      "fields": {
+        "title": {
+          "type": "title",
+          "max_chars": 55,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 32,
+          "translate": true
+        },
+        "outcome": {
+          "type": "label",
+          "max_chars": 66,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 68,
+          "translate": true
+        },
+        "product": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        },
+        "dependency": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        },
+        "status": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "titanes.attentionShift": {
+      "source": "designs/titanes/components/dramatic-scenes.js",
+      "fields": {
+        "title": {
+          "type": "title",
+          "max_chars": 55,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 32,
+          "translate": true
+        },
+        "outcome": {
+          "type": "label",
+          "max_chars": 66,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 68,
+          "translate": true
+        },
+        "firstName": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        },
+        "secondName": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        },
+        "metric": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        },
+        "locale": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "titanes.beforeTheApplause": {
+      "source": "designs/titanes/components/dramatic-scenes.js",
+      "fields": {
+        "title": {
+          "type": "title",
+          "max_chars": 55,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 32,
+          "translate": true
+        },
+        "outcome": {
+          "type": "label",
+          "max_chars": 66,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 68,
+          "translate": true
+        },
+        "line": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        },
+        "reaction": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "archiveClip": {
+          "type": "media",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "titanes.theDissentingSeat": {
+      "source": "designs/titanes/components/dramatic-scenes.js",
+      "fields": {
+        "title": {
+          "type": "title",
+          "max_chars": 55,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 32,
+          "translate": true
+        },
+        "outcome": {
+          "type": "label",
+          "max_chars": 66,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 68,
+          "translate": true
+        },
+        "objection": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        },
+        "response": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "titanes.afterHours": {
+      "source": "designs/titanes/components/dramatic-scenes.js",
+      "fields": {
+        "title": {
+          "type": "title",
+          "max_chars": 55,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 32,
+          "translate": true
+        },
+        "outcome": {
+          "type": "label",
+          "max_chars": 66,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 68,
+          "translate": true
+        },
+        "clock": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        },
+        "pressure": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        }
+      }
+    },
+    "titanes.warningOnTheTable": {
+      "source": "designs/titanes/components/dramatic-scenes.js",
+      "fields": {
+        "title": {
+          "type": "title",
+          "max_chars": 55,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 32,
+          "translate": true
+        },
+        "outcome": {
+          "type": "label",
+          "max_chars": 66,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 68,
+          "translate": true
+        },
+        "document": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        },
+        "warning": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        }
+      }
+    },
+    "titanes.pointOfNoReturn": {
+      "source": "designs/titanes/components/dramatic-scenes.js",
+      "fields": {
+        "title": {
+          "type": "title",
+          "max_chars": 55,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 32,
+          "translate": true
+        },
+        "outcome": {
+          "type": "label",
+          "max_chars": 66,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 68,
+          "translate": true
+        },
+        "action": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "commitment": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        }
+      }
+    },
+    "titanes.whoPaysThePrice": {
+      "source": "designs/titanes/components/dramatic-scenes.js",
+      "fields": {
+        "title": {
+          "type": "title",
+          "max_chars": 55,
+          "translate": true
+        },
+        "kicker": {
+          "type": "label",
+          "max_chars": 32,
+          "translate": true
+        },
+        "outcome": {
+          "type": "label",
+          "max_chars": 66,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 68,
+          "translate": true
+        },
+        "role": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        },
+        "impact": {
+          "type": "label",
+          "max_chars": 60,
+          "translate": true
+        }
+      }
+    }
+  },
+  "script": {},
+  "storyboard": {}
+}

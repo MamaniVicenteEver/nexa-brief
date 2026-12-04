@@ -1,0 +1,86 @@
+{
+ "id": "sovereign",
+ "name": "Sovereign",
+ "version": 1,
+ "kind": "engine",
+ "category": "node_politics",
+ "folder": "sandbox/nodepolitics/_engine",
+ "summary": "Motor WebGL2 de tráileres de estrategia histórica (naciones, imperios, partidos): láminas pintadas en capas, cámara 2.5D con paralaje, perspectiva real, telas, tablero de mapa, transiciones de cartel y acabado de película. Todo en JSON.",
+ "entry": "player.js",
+ "project_page": "<proyecto>/index.html con <canvas data-sovereign> y ../_engine/player.js",
+ "scene": "<proyecto>/assets/scene.json",
+ "config": "<proyecto>/assets/config.json",
+ "audio": "<proyecto>/assets/song.mp3 (tools/mix.py)",
+ "catalog": "catalog.json",
+ "schema": "schema/scene.schema.json",
+ "presets": {
+  "palettes": "presets/palettes.json",
+  "looks": "presets/looks.json",
+  "emblems": "presets/emblems.json"
+ },
+ "showcase": {
+  "gallery": "showcase.html",
+  "components": "showcase/components.json",
+  "demos": "showcase/demos/"
+ },
+ "tools": {
+  "prep_art": "tools/prep_art.py",
+  "contact_sheet": "tools/contact_sheet.py (hoja de revisión de láminas)",
+  "beats": "tools/beats.py <audio> --offset <o> (golpes y tramos de la música)",
+  "sfx": "tools/sfx.py",
+  "mix": "tools/mix.py",
+  "build_catalog": "tools/build_catalog.py (regenera catalog.json)",
+  "build_showcase": "tools/build_showcase.py <sovereign-reel/assets/scene.json> [<otros proyectos>/assets/scene.json] (regenera el Showcase)"
+ },
+ "capture_contract": {
+  "window.__promo": [
+   "total",
+   "scenes()",
+   "prepare",
+   "seek",
+   "release",
+   "missingAnchors",
+   "play",
+   "pause"
+  ],
+  "window.__nexaProtoControl": [
+   "setTime(t, freeze)",
+   "release"
+  ],
+  "query": [
+   "?t=",
+   "?paused",
+   "?headless",
+   "?controls=1",
+   "?aspect=16x9|9x16",
+   "?view=portrait|landscape",
+   "?res=",
+   "?scene="
+  ]
+ },
+ "deterministic": true,
+ "aspects": [
+  "16x9",
+  "9x16"
+ ],
+ "demo_project": "sandbox/nodepolitics/sovereign-reel",
+ "docs": [
+  "SOVEREIGN.md",
+  "SKILL.md",
+  "BIBLIOTECA.md"
+ ],
+ "licenses": "cada proyecto lleva licencias.json + LICENCIAS.md",
+ "projects": [
+  "sandbox/nodepolitics/sovereign-reel",
+  "sandbox/nodepolitics/sovereign-usa"
+ ],
+ "default_mold": "sandbox/nodepolitics/sovereign-usa (23 planos, 81 s)",
+ "kit": {
+  "scene_mold": "kit/build_scene.molde.py",
+  "art": [
+   "kit/arte/ESTILO.plantilla.md",
+   "kit/arte/COMUN.md",
+   "kit/arte/LOTES.md"
+  ]
+ }
+}

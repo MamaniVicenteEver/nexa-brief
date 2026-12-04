@@ -1,0 +1,36 @@
+--- a/gateway/backend_client.py
++++ b/gateway/backend_client.py
+@@ -10,6 +10,8 @@
+ 
+ _JOB_ID = r"[A-Za-z0-9_-]{1,128}"
+ _COMPONENT_TYPE = r"[a-z][a-z0-9_.-]{1,79}"
++_DESIGN_CONTEXT_PATH = re.compile(r"^/design-context/(?:vida-en-escena|promo-silhouette|sovereign-reel)/(?:stages/(?:research|script|media|scenes|publication)|components(?:/[A-Za-z0-9][A-Za-z0-9_.-]{0,127})?)$")
++_DESIGN_CONTEXT_PAGE = re.compile(r"^/design-context/(?:vida-en-escena|promo-silhouette|sovereign-reel)/components$")
+ _GET_JOB_PATH = re.compile(
+     rf"^/jobs/{_JOB_ID}(?:/(?:instrucciones|resultado|avance|catalogo-piezas(?:/{_COMPONENT_TYPE})?))?$"
+ )
+@@ -46,7 +48,7 @@
+         allowed = (
+             method == "GET" and path in {"/catalogo", "/catalog-unified", "/capabilities", "/images/catalog", "/images/capabilities"}
+             or method == "POST" and path in {"/jobs", "/creation-status", "/images/jobs", "/images/creation-status"}
+-            or method == "GET" and bool(_GET_JOB_PATH.fullmatch(path) or _MOTION_CONTEXT_PATH.fullmatch(path))
++            or method == "GET" and bool(_GET_JOB_PATH.fullmatch(path) or _MOTION_CONTEXT_PATH.fullmatch(path) or _DESIGN_CONTEXT_PATH.fullmatch(path))
+             or method == "POST" and bool(_POST_JOB_PATH.fullmatch(path) or _MOTION_CORRECTION_PATH.fullmatch(path)
+                                          or _MOTION_PUBLICATION_PATH.fullmatch(path))
+             or method in {"GET", "POST"} and bool(_LOCALIZATION_PATH.fullmatch(path))
+@@ -69,6 +71,15 @@
+             if (not isinstance(params, dict) or set(params) != {"content_type"}
+                     or not isinstance(params["content_type"], str)
+                     or params["content_type"] not in {"all", "video", "image_post"}):
++                raise ApiError("ERR_INVALID_INPUT")
++            return
++        if method == "GET" and _DESIGN_CONTEXT_PAGE.fullmatch(path):
++            if not isinstance(params, dict) or set(params) - {"query", "offset", "limit"}:
++                raise ApiError("ERR_INVALID_INPUT")
++            query, offset, limit = params.get("query", ""), params.get("offset", 0), params.get("limit", 24)
++            if (not isinstance(query, str) or len(query) > 100 or _CONTROL.search(query)
++                    or isinstance(offset, bool) or not isinstance(offset, int) or offset < 0
++                    or isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 50):
+                 raise ApiError("ERR_INVALID_INPUT")
+             return
+         if method != "GET" or not _COMPONENT_PAGE_PATH.fullmatch(path) or not isinstance(params, dict):

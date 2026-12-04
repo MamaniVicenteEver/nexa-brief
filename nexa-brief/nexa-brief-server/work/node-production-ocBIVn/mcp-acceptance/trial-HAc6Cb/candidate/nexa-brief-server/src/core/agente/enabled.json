@@ -1,0 +1,262 @@
+{
+  "agente_productor": "claude",
+  "categorias": [
+    {
+      "id": "node_actualidad",
+      "nombre": "NodeNews",
+      "disenos": [
+        {
+          "id": "cara-a-cara",
+          "nombre": "Cara a Cara",
+          "descripcion": "Vertical 9:16 video with an animated presenter explaining the topic, supported by photographs.",
+          "requiere_personaje": true,
+          "formato": "9:16",
+          "adaptador": "cara_a_cara",
+          "miniatura": false
+        }
+      ]
+    },
+    {
+      "id": "node_atlas",
+      "nombre": "NodeAtlas",
+      "disenos": [
+        {
+          "id": "sandbox-a476d9552a6cf43f01c78eb8",
+          "nombre": "Resumen geopolítico · Atlas noticiero",
+          "descripcion": "Daily or weekly news summary on a 3D globe, with maps, figures, parliamentary chambers, portraits and routes, narrated in a newsreader voice.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "noticiero",
+          "contrato": "../designs/nodeatlas/atlas-news/profiles/agent-contract.json",
+          "miniatura": true
+        },
+        {
+          "id": "atlas-en-movimiento",
+          "nombre": "Atlas en Movimiento",
+          "descripcion": "Animated tactical maps and territories with selectable visual styles.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "atlas_en_movimiento",
+          "miniatura": true
+        },
+        {
+          "id": "mapas-satelitales",
+          "nombre": "Mapas satelitales",
+          "descripcion": "Animated geographic maps with images and selectable styles.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "mapas_satelitales",
+          "miniatura": true
+        },
+        {
+          "id": "atlas-cinematico",
+          "nombre": "Atlas Cinemático",
+          "descripcion": "Narrated geographic videos with cinematic camera work, maps, overlays and interchangeable looks.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "atlas_cinematico",
+          "native_scene_schema": "atlas-v1",
+          "miniatura": true
+        },
+        {
+          "id": "atlas",
+          "nombre": "Atlas · Neón Geopolítica",
+          "descripcion": "Geographic stories using the Atlas map, country highlights, routes and catalog components.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "atlas_neon",
+          "miniatura": true
+        }
+      ]
+    },
+    {
+      "id": "node_history",
+      "nombre": "NodeHistory",
+      "disenos": [
+        {
+          "id": "binary",
+          "nombre": "Binary",
+          "descripcion": "Historical documentaries drawn with ones and zeros in black and white.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "binary",
+          "miniatura": true
+        },
+        {
+          "id": "acuarela",
+          "nombre": "Tinta",
+          "descripcion": "Archival photographs with ink washes, watercolor and restrained brick-red typography.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "acuarela",
+          "miniatura": true
+        },
+        {
+          "id": "carta",
+          "nombre": "Carta",
+          "descripcion": "An album of archival photographs arranged over aged handwritten paper.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "carta",
+          "miniatura": true
+        },
+        {
+          "id": "collage",
+          "nombre": "Hemeroteca",
+          "descripcion": "Archival clippings, photographs and newspaper pages arranged on a documentary desk.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "collage",
+          "miniatura": true
+        },
+        {
+          "id": "cronica",
+          "nombre": "Crónica",
+          "descripcion": "Layered black-and-white archival images, dated captions and rack focus.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "cronica",
+          "miniatura": true
+        },
+        {
+          "id": "enmienda",
+          "nombre": "Enmienda",
+          "descripcion": "Investigative history told with archival photos, redacted documents and ink typography.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "enmienda",
+          "miniatura": true
+        },
+        {
+          "id": "grunge",
+          "nombre": "Grunge",
+          "descripcion": "Rough ink headlines, duotone photos and a single accent color per visual beat.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "grunge",
+          "miniatura": true
+        },
+        {
+          "id": "pelicula",
+          "nombre": "Película",
+          "descripcion": "Archivo de 35 mm con fotogramas, perforaciones y fugas de luz.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "pelicula",
+          "miniatura": true
+        },
+        {
+          "id": "periodico",
+          "nombre": "Periódico",
+          "descripcion": "Titulares, fotografías y artículos con la composición de un diario impreso.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "periodico",
+          "miniatura": true
+        },
+        {
+          "id": "pop",
+          "nombre": "Pop",
+          "descripcion": "Fotografías en duotono, tipografía gráfica y formas geométricas.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "pop",
+          "miniatura": true
+        },
+        {
+          "id": "memorias",
+          "nombre": "Memorias",
+          "descripcion": "Fotografías de archivo que pasan de boceto a lápiz a tinta y acuarela sobre papel.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "memorias",
+          "miniatura": true
+        }
+      ]
+    },
+    {
+      "id": "node_politics",
+      "nombre": "NodePolitics",
+      "disenos": [
+        {
+          "id": "imperio",
+          "nombre": "Imperio",
+          "descripcion": "Cinematic geopolitical documentaries with historical maps, archival media and continuous narration.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "imperio",
+          "miniatura": true
+        }
+      ]
+    },
+    {
+      "id": "node_tech",
+      "nombre": "NodeTech",
+      "disenos": [
+        {
+          "id": "rough",
+          "nombre": "Prototipo",
+          "descripcion": "Explainer video with direct narration and sketch-style illustrations, without a character.",
+          "requiere_personaje": false,
+          "formato": "16:9",
+          "miniatura": true,
+          "adaptador": "rough"
+        }
+      ]
+    },
+    {
+      "id": "node_economy",
+      "nombre": "NodeEconomy",
+      "disenos": [
+        {
+          "id": "titanes",
+          "nombre": "TITANES",
+          "descripcion": "Documentary stories of money and power using archival images, data and illustrated layers.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "titanes",
+          "miniatura": true
+        }
+      ]
+    },
+    {
+      "id": "node_action",
+      "nombre": "NodeAction",
+      "disenos": [
+        {
+          "id": "vida-en-escena",
+          "nombre": "Vida en Escena",
+          "descripcion": "Animación de personajes sin diálogo con revisión humana.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "vida_external",
+          "miniatura": true
+        }
+      ]
+    },
+    {
+      "id": "node_visual",
+      "nombre": "NodeVisual",
+      "disenos": [
+        {
+          "id": "promo-silhouette",
+          "nombre": "Silhouette Sequence",
+          "descripcion": "Secuencia de siluetas y créditos 16:9, sin audio y con revisión humana.",
+          "requiere_personaje": false,
+          "formato": "16:9",
+          "adaptador": "stencil_external",
+          "miniatura": true
+        },
+        {
+          "id": "sovereign-reel",
+          "nombre": "Sovereign",
+          "descripcion": "Tráiler ilustrado sin audio, con revisión humana.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "sovereign_external",
+          "miniatura": true
+        }
+      ]
+    }
+  ]
+}

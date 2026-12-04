@@ -1,0 +1,934 @@
+{
+  "design_id": "promo-silhouette",
+  "schema_version": 1,
+  "revision": "5497c4ce9ee70673a3fb2abaa1ba74adf4e9bf6b7480d41f5c99241f0f5b0a4c",
+  "entries": [
+    {
+      "id": "scenes.aim-shadow",
+      "name": "scenes.aim-shadow",
+      "label": "Apunta con sombra larga",
+      "kind": "component",
+      "summary": "figura que apunta, y al fondo una figura pequeña con sombra larga en línea.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s26-aim",
+        "type": "aim-shadow",
+        "start": 0,
+        "end": 2.4,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-aim-shadow.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.angled-panel",
+      "name": "scenes.angled-panel",
+      "label": "Panel inclinado + emblema",
+      "kind": "component",
+      "summary": "panel claro inclinado que guarda el crédito, emblema circular al lado; al final el panel sale y el emblema rueda fuera.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s05-panel",
+        "type": "angled-panel",
+        "start": 0,
+        "end": 2.83,
+        "bg": "ink"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-angled-panel.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.bar-sweep",
+      "name": "scenes.bar-sweep",
+      "label": "Barras que barren y forman banda",
+      "kind": "component",
+      "summary": "barras gruesas con quiebre que barren el cuadro y se juntan en una sola banda que lleva el crédito.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s08-bars",
+        "type": "bar-sweep",
+        "start": 0,
+        "end": 3.4,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-bar-sweep.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.bust-row",
+      "name": "scenes.bust-row",
+      "label": "Fila de bustos",
+      "kind": "component",
+      "summary": "fila de bustos que suben desde abajo, escalonados, de menor a mayor.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s25-row",
+        "type": "bust-row",
+        "start": 0,
+        "end": 3.0,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-bust-row.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.carrier",
+      "name": "scenes.carrier",
+      "label": "Máquina gigante que cruza",
+      "kind": "component",
+      "summary": "máquina gigante (fortaleza volante genérica) que cruza el cuadro; turbinas que giran.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s07-carrier",
+        "type": "carrier",
+        "start": 0,
+        "end": 2.17,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-carrier.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.corridor",
+      "name": "scenes.corridor",
+      "label": "Pasillo de marcos con lanzamiento",
+      "kind": "component",
+      "summary": "panel de color con marcos en perspectiva; una figura lanza un disco que vuelve hacia cámara.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s15-corridor",
+        "type": "corridor",
+        "start": 0,
+        "end": 3.0,
+        "bg": "ink"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-corridor.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.crack-split",
+      "name": "scenes.crack-split",
+      "label": "Grieta que parte el cuadro",
+      "kind": "component",
+      "summary": "una grieta negra irregular entra desde un borde y se abre hasta tragarse el cuadro.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s10-crack",
+        "type": "crack-split",
+        "start": 0,
+        "end": 3.5,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-crack-split.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.doorway",
+      "name": "scenes.doorway",
+      "label": "Vano de luz con figura",
+      "kind": "component",
+      "summary": "muro en sombra con vanos de luz; la luz cae al piso en perspectiva y una figura espera en el vano. La cámara se acerca despacio y al final atraviesa el marco.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s04-door",
+        "type": "doorway",
+        "start": 0,
+        "end": 4.8,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-doorway.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.figure",
+      "name": "scenes.figure",
+      "label": "Figura en pose",
+      "kind": "component",
+      "summary": "una o más figuras en pose (ver shapes.json → poses) con sombra proyectada, barras diagonales, piso en cuña y cámara. Es el componente más reutilizable del motor.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s20-stance",
+        "type": "figure",
+        "start": 0,
+        "end": 2.0,
+        "bg": "ink",
+        "params": {
+          "figures": [
+            {
+              "pose": "hands-hips",
+              "x": [
+                [
+                  0,
+                  0.74
+                ],
+                [
+                  2,
+                  0.72,
+                  "linear"
+                ]
+              ],
+              "y": 1.22,
+              "h": 1.15,
+              "fill": "paper",
+              "build": "slim",
+              "hair": "long",
+              "props": [
+                {
+                  "type": "pistol",
+                  "hand": "back"
+                }
+              ],
+              "sil": "person-hands-hips-woman"
+            }
+          ],
+          "floor": {
+            "pts": [
+              [
+                0,
+                0.83
+              ],
+              [
+                0.44,
+                1.02
+              ],
+              [
+                0,
+                1.02
+              ]
+            ],
+            "color": "paper"
+          }
+        }
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-figure.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.flag-crest",
+      "name": "scenes.flag-crest",
+      "label": "Bandera + escudo + figura",
+      "kind": "component",
+      "summary": "franjas de bandera con quiebre, estrellas, escudo circular, trazos de circuito y una figura de traje que sube desde abajo.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s31-crest",
+        "type": "flag-crest",
+        "start": 0,
+        "end": 4.8,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-flag-crest.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.frame-lines",
+      "name": "scenes.frame-lines",
+      "label": "Marcos inclinados",
+      "kind": "component",
+      "summary": "marcos gruesos inclinados que giran despacio; a mitad de escena los colores se invierten.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s30-frames",
+        "type": "frame-lines",
+        "start": 0,
+        "end": 7.2,
+        "bg": "ink"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-frame-lines.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.gear",
+      "name": "scenes.gear",
+      "label": "Engranajes en primer plano",
+      "kind": "component",
+      "summary": "engranajes y anillos dentados gigantes que giran muy cerca de cámara.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s11-gear",
+        "type": "gear",
+        "start": 0,
+        "end": 4.4,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-gear.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.glass-lines",
+      "name": "scenes.glass-lines",
+      "label": "Vidrio agrietado (línea)",
+      "kind": "component",
+      "summary": "vidrio agrietado en línea fina: rayos y anillos que se dibujan desde el punto de impacto.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s16-glass",
+        "type": "glass-lines",
+        "start": 0,
+        "end": 3.0,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-glass-lines.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.hero-bust",
+      "name": "scenes.hero-bust",
+      "label": "Busto con insignia",
+      "kind": "component",
+      "summary": "busto enorme de perfil con insignia en el pecho; la cámara arranca en el pecho y se abre.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s19-bust",
+        "type": "hero-bust",
+        "start": 0,
+        "end": 4.2,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-hero-bust.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.horizon",
+      "name": "scenes.horizon",
+      "label": "Horizonte con reflejo",
+      "kind": "component",
+      "summary": "mitad clara arriba, mitad negra abajo. Figura pequeña sobre el horizonte con su reflejo, dos emblemas (uno arriba, otro reflejado abajo) y una ciudad que crece a lo largo del horizonte.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s06-horizon",
+        "type": "horizon",
+        "start": 0,
+        "end": 7.8,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-horizon.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.jets",
+      "name": "scenes.jets",
+      "label": "Aviones con estela",
+      "kind": "component",
+      "summary": "siluetas de aviones que entran con estela larga; uno grande y luego una formación.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s09-jets",
+        "type": "jets",
+        "start": 0,
+        "end": 3.2,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-jets.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.locket",
+      "name": "scenes.locket",
+      "label": "Relicario con retrato",
+      "kind": "component",
+      "summary": "relicario/brújula que se abre y muestra un retrato; al final se balancea y sale.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s27-locket",
+        "type": "locket",
+        "start": 0,
+        "end": 3.0,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-locket.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.plain",
+      "name": "scenes.plain",
+      "label": "Fondo liso",
+      "kind": "component",
+      "summary": "fondo liso (el fondo lo pone la escena con \"bg\"); útil para créditos solos y \"presenta\".",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s01-open",
+        "type": "plain",
+        "start": 0,
+        "end": 1.55,
+        "bg": "ink"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-plain.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.profile-bust",
+      "name": "scenes.profile-bust",
+      "label": "Busto de perfil con columnas",
+      "kind": "component",
+      "summary": "busto de perfil que sostiene un arma hacia arriba; columnas negras que corren al lado.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s24-columns",
+        "type": "profile-bust",
+        "start": 0,
+        "end": 3.4,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-profile-bust.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.profile-portrait",
+      "name": "scenes.profile-portrait",
+      "label": "Retrato de perfil",
+      "kind": "component",
+      "summary": "cabeza de perfil enorme con un parche y su cinta en línea clara; trazos de circuito que se apagan.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s32-profile",
+        "type": "profile-portrait",
+        "start": 0,
+        "end": 2.3,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-profile-portrait.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.reel",
+      "name": "scenes.reel",
+      "label": "Máquinas de cinta",
+      "kind": "component",
+      "summary": "máquina de cinta en primer plano; la cámara se abre a una fila de máquinas y el piso negro sube.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s28-reel",
+        "type": "reel",
+        "start": 0,
+        "end": 4.6,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-reel.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.roundel",
+      "name": "scenes.roundel",
+      "label": "Emblema circular",
+      "kind": "component",
+      "summary": "emblema circular: entra desde muy cerca, se asienta, puede cambiar de color, girar de canto y moverse.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s12-roundel",
+        "type": "roundel",
+        "start": 0,
+        "end": 3.9,
+        "bg": "ink",
+        "params": {
+          "x": [
+            [
+              0,
+              0.5
+            ],
+            [
+              0.7,
+              0.62,
+              "outExpo"
+            ]
+          ],
+          "y": [
+            [
+              0,
+              0.5
+            ],
+            [
+              0.7,
+              0.6,
+              "outExpo"
+            ]
+          ],
+          "r": [
+            [
+              0,
+              3.2
+            ],
+            [
+              0.7,
+              0.2,
+              "outExpo"
+            ]
+          ],
+          "rings": [
+            1,
+            0.88,
+            0.76
+          ],
+          "glyph": "sun",
+          "recolor": {
+            "at": 0.95,
+            "dur": 0.35,
+            "to": "accent"
+          }
+        }
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-roundel.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.shard-star",
+      "name": "scenes.shard-star",
+      "label": "Astillas con estrella",
+      "kind": "component",
+      "summary": "astillas negras que barren el cuadro claro; una estrella grande queda en el centro del estallido.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s17-shards",
+        "type": "shard-star",
+        "start": 0,
+        "end": 3.0,
+        "bg": "paper"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-shard-star.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.shatter",
+      "name": "scenes.shatter",
+      "label": "Salto que rompe el vidrio",
+      "kind": "component",
+      "summary": "la figura salta y atraviesa un vidrio: astillas que vuelan, galones al fondo, piso en cuña.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s14-shatter",
+        "type": "shatter",
+        "start": 0,
+        "end": 3.0,
+        "bg": "accent"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-shatter.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.spiral-tunnel",
+      "name": "scenes.spiral-tunnel",
+      "label": "Túnel en espiral",
+      "kind": "component",
+      "summary": "túnel de marcos cuadrados que giran y se acercan sin fin; figura corriendo al fondo.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s13-tunnel",
+        "type": "spiral-tunnel",
+        "start": 0,
+        "end": 4.0,
+        "bg": "accent"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-spiral-tunnel.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.star-burst",
+      "name": "scenes.star-burst",
+      "label": "Estrellas que estallan",
+      "kind": "component",
+      "summary": "estrellas que aparecen con rebote cerca del crédito, giran y se encogen al salir.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s03-stars",
+        "type": "star-burst",
+        "start": 0,
+        "end": 2.97,
+        "bg": "ink"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-star-burst.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.title-roundel",
+      "name": "scenes.title-roundel",
+      "label": "Título sobre emblema",
+      "kind": "component",
+      "summary": "título final grande con contorno sobre un emblema circular gigante; ambos se asientan.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s34-title",
+        "type": "title-roundel",
+        "start": 0,
+        "end": 2.0,
+        "bg": "ink",
+        "params": {
+          "title": "SILUETAS",
+          "subtitle": "EL ÚLTIMO ACTO"
+        }
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-title-roundel.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "scenes.windows",
+      "name": "scenes.windows",
+      "label": "Ventanales de sala",
+      "kind": "component",
+      "summary": "sala oscura con ventanales claros (mapa arriba, sillas abajo) y una figura en el panel derecho.",
+      "family": "scenes",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "id": "s29-windows",
+        "type": "windows",
+        "start": 0,
+        "end": 4.0,
+        "bg": "ink"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Fscenes-windows.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.cut",
+      "name": "transitions.cut",
+      "label": "cut",
+      "kind": "component",
+      "summary": "Corte seco (por defecto).",
+      "family": "transitions",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "type": "cut",
+        "dur": 0
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Ftransitions-cut.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.fade",
+      "name": "transitions.fade",
+      "label": "fade",
+      "kind": "component",
+      "summary": "Fundido de la escena nueva sobre la anterior.",
+      "family": "transitions",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "type": "fade",
+        "dur": 0.65
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Ftransitions-fade.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.wipe",
+      "name": "transitions.wipe",
+      "label": "wipe",
+      "kind": "component",
+      "summary": "Barrido recto; angle en grados (0 = de izquierda a derecha).",
+      "family": "transitions",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "type": "wipe",
+        "dur": 0.65
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Ftransitions-wipe.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.iris",
+      "name": "transitions.iris",
+      "label": "iris",
+      "kind": "component",
+      "summary": "Forma que se cierra o se abre (shape: star|circle, mode: close|open, reach, spin, cx, cy).",
+      "family": "transitions",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "type": "iris",
+        "dur": 0.65,
+        "shape": "star",
+        "mode": "close"
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Ftransitions-iris.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "transitions.bars",
+      "name": "transitions.bars",
+      "label": "bars",
+      "kind": "component",
+      "summary": "Barras horizontales que cubren alternando lados (count).",
+      "family": "transitions",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "type": "bars",
+        "dur": 0.65
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Ftransitions-bars.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "titles.editorial-intro",
+      "name": "titles.editorial-intro",
+      "label": "Apertura editorial",
+      "kind": "component",
+      "summary": "Placa opcional con panel inclinado, emblema y título editable.",
+      "family": "titles",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "name": "Apertura editorial · Silhouette",
+        "theme": "red-black",
+        "format": "16x9",
+        "duration": 4.5,
+        "audio": null,
+        "scenes": [
+          {
+            "id": "intro",
+            "type": "angled-panel",
+            "start": 0,
+            "end": 4.5,
+            "bg": "ink",
+            "params": {
+              "panel": [
+                [
+                  -0.02,
+                  -0.02
+                ],
+                [
+                  0.46,
+                  -0.02
+                ],
+                [
+                  0.45,
+                  1.02
+                ],
+                [
+                  -0.02,
+                  1.02
+                ]
+              ],
+              "emblem": {
+                "x": 0.72,
+                "y": 0.5,
+                "r": 0.24,
+                "glyph": "sun"
+              },
+              "drift": 0.006,
+              "exitAt": 4.4
+            }
+          }
+        ],
+        "credits": [
+          {
+            "start": 0.35,
+            "end": 4.3,
+            "x": 0.225,
+            "y": 0.5,
+            "align": "center",
+            "on": "paper",
+            "scale": 1.05,
+            "lines": [
+              {
+                "t": "presenta",
+                "s": "role"
+              },
+              {
+                "t": "TÍTULO DEL EPISODIO"
+              }
+            ]
+          }
+        ]
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Ftitle-intro.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    },
+    {
+      "id": "titles.editorial-outro",
+      "name": "titles.editorial-outro",
+      "label": "Cierre editorial",
+      "kind": "component",
+      "summary": "Placa final opcional con emblema y créditos editables.",
+      "family": "titles",
+      "section": "components",
+      "tags": [],
+      "params": {},
+      "example": {
+        "name": "Cierre editorial · Silhouette",
+        "theme": "red-black",
+        "format": "16x9",
+        "duration": 4.5,
+        "audio": null,
+        "scenes": [
+          {
+            "id": "outro",
+            "type": "roundel",
+            "start": 0,
+            "end": 4.5,
+            "bg": "ink",
+            "params": {
+              "x": [
+                [
+                  0,
+                  0.72
+                ]
+              ],
+              "y": [
+                [
+                  0,
+                  0.5
+                ]
+              ],
+              "r": [
+                [
+                  0,
+                  0.3
+                ],
+                [
+                  0.8,
+                  0.24,
+                  "outExpo"
+                ]
+              ],
+              "rings": [
+                1,
+                0.88,
+                0.76
+              ],
+              "glyph": "sun",
+              "fg": "paper",
+              "bg": "ink",
+              "spin": 0
+            }
+          }
+        ],
+        "credits": [
+          {
+            "start": 0.35,
+            "end": 4.3,
+            "x": 0.28,
+            "y": 0.5,
+            "align": "center",
+            "on": "ink",
+            "scale": 1.05,
+            "lines": [
+              {
+                "t": "una producción de",
+                "s": "role"
+              },
+              {
+                "t": "NOMBRE DEL PROYECTO"
+              }
+            ]
+          }
+        ]
+      },
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html?timeline=showcase%2Ftitle-outro.json&loop=1&showcase=1",
+      "preview_kind": "iframe"
+    }
+  ],
+  "groups": [
+    {
+      "id": "transitions",
+      "label": "Transiciones",
+      "families": [
+        "transitions"
+      ]
+    },
+    {
+      "id": "titles",
+      "label": "Entrada y salida",
+      "families": [
+        "titles"
+      ]
+    },
+    {
+      "id": "scenes",
+      "label": "Escenas",
+      "families": [
+        "scenes"
+      ]
+    }
+  ]
+}

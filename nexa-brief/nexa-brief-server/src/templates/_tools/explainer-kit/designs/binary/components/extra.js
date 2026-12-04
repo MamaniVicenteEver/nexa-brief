@@ -1,10 +1,10 @@
 /* =============================================================================
-   binary · extra — binary.banknote escrito por DeepSeek V4.1 Flash (prompt v5, sin
-   retoques de código) y revisado en la galería: 16:9 billete apaisado; 9:16 apilado.
+   binary · extra — binary.banknote: billete apaisado en 16:9 y apilado en 9:16.
    ========================================================================== */
-/* generado por deepseek-flash · prompt prompts/component-author.md · v5-fix2 — revisar antes de usar */
+/* Versión inicial del billete: DeepSeek Flash, prompt component-author.md v5. */
 (function () {
   const K = Kit, B = Kit.binary, { clamp, prog } = K;
+  const noteBox = ctx => B.boxIn(ctx, ctx.stage.portrait ? 0.90 : 0.84, ctx.stage.portrait ? 1.10 : 2.10);
   K.register({
     name: "binary.banknote",
     tags: ["billete", "dinero", "retrato", "historia"],
@@ -25,27 +25,23 @@
     // sin girar nada. En 16:9 va apaisado clásico (proporción ~2.1).
     points(ctx, p) {
       const portrait = ctx.stage.portrait;
-      const ar = portrait ? 1.15 : 2.1;
-      const bx = B.boxIn(ctx, portrait ? 0.86 : 0.78, ar);
+      const bx = noteBox(ctx);
       const cell = B.cellOf(ctx, portrait ? 0.85 : 0.9);
       const parts = [];
 
-      // --- marco doble (rectángulo exterior + interior) ---
       const frame = B.sampleShape((g, w, h) => {
-        g.fillStyle = "#fff";
-        g.fillRect(0, 0, w, h);
-        g.globalCompositeOperation = "destination-out";
-        const t = Math.max(2, h * 0.035);
-        g.fillRect(t, t, w - 2 * t, h - 2 * t);
-        const t2 = Math.max(1, h * 0.018);
-        g.fillRect(t * 2.2, t * 2.2, w - 4.4 * t, h - 4.4 * t);
-        g.fillRect(t * 2.2 + t2, t * 2.2 + t2, w - 4.4 * t - 2 * t2, h - 4.4 * t - 2 * t2);
-      }, bx, { cell, edge: true, seed: 11 });
-      parts.push(...frame);
+        const edge = Math.max(1, h * 0.018);
+        g.lineWidth = edge;
+        g.strokeRect(edge, edge, w - 2 * edge, h - 2 * edge);
+        const inset = edge * 3.1;
+        g.strokeRect(inset, inset, w - 2 * inset, h - 2 * inset);
+      }, bx, { cell, jitter: 0.06, edge: true, seed: 11 });
+      parts.push(...frame.map(q => ({ ...q, c: 1, a: 0.85, s: 1, glyphScale: 1.10,
+        o: (q.x - bx.x) / bx.w * 0.55 })));
 
       // --- medallón ovalado (a la derecha en 16:9, abajo en 9:16) ---
       const medW = portrait ? bx.w * 0.62 : bx.w * 0.34;
-      const medH = portrait ? bx.h * 0.46 : bx.h * 0.72;
+      const medH = portrait ? bx.h * 0.49 : bx.h * 0.75;
       const medX = portrait ? bx.x + (bx.w - medW) / 2 : bx.x + bx.w - medW - bx.w * 0.06;
       const medY = portrait ? bx.y + bx.h - medH - bx.h * 0.10 : bx.y + (bx.h - medH) / 2;
       const medBox = { x: medX, y: medY, w: medW, h: medH };
@@ -61,8 +57,8 @@
         g.beginPath();
         g.ellipse(w / 2, h / 2, w / 2 - t, h / 2 - t, 0, 0, Math.PI * 2);
         g.fill();
-      }, medBox, { cell, edge: true, seed: 22 });
-      parts.push(...ring);
+      }, medBox, { cell, jitter: 0.10, edge: true, seed: 22 });
+      parts.push(...ring.map(q => ({ ...q, c: 1, a: 0.91, s: 1, glyphScale: 1.15, o: 0.20 })));
 
       // --- retrato dentro del medallón ---
       const img = p.src ? ctx.img(p.src) : null;
@@ -73,18 +69,11 @@
           w: medBox.w * 0.80,
           h: medBox.h * 0.80,
         };
-        const face = B.sampleImage(img, inner, {
-          cell: B.cellOf(ctx, portrait ? 0.75 : 0.8),
-          contrast: 1.3,
-          threshold: 0.08,
+        const face = B.samplePortrait(img, inner, {
+          cell: B.cellOf(ctx, portrait ? 0.81 : 0.87),
+          shape: "oval", zoom: 1.15, contrast: 1.42, gamma: 0.9, threshold: 0.12, treatment: "clear",
         });
-        // recortar a la elipse del medallón
-        const ecx = medBox.x + medBox.w / 2, ecy = medBox.y + medBox.h / 2;
-        const rx = medBox.w * 0.40, ry = medBox.h * 0.40;
-        for (const q of face) {
-          const dx = (q.x - ecx) / rx, dy = (q.y - ecy) / ry;
-          if (dx * dx + dy * dy <= 1) parts.push(q);
-        }
+        parts.push(...face.map(q => ({ ...q, glyphScale: 1.15, o: 0.33 + (q.y - inner.y) / inner.h * 0.60 })));
       }
 
       // --- valor grande a la izquierda (o arriba en 9:16) ---
@@ -94,9 +83,9 @@
       const val = B.sampleText(String(p.value), valBox, {
         font: "900 100px 'Inter', sans-serif",
         cell: B.cellOf(ctx, portrait ? 0.9 : 1.0),
-        fit: "lines",
+        fit: "lines", jitter: 0.06, edge: true,
       });
-      parts.push(...val);
+      parts.push(...B.clearText(val, 1).map(q => ({ ...q, o: 0.15 + (q.y - valBox.y) / valBox.h * 0.48 })));
 
       return B.pack(parts, ctx.family.binary.N);
     },
@@ -112,8 +101,7 @@
       const c = ctx.stage.content;
 
       // caja del billete (misma fórmula que en points)
-      const ar = portrait ? 1.15 : 2.1;
-      const bx = B.boxIn(ctx, portrait ? 0.86 : 0.78, ar);
+      const bx = noteBox(ctx);
 
       // posición del símbolo de moneda: junto al valor, arriba-izq del billete
       const curX = bx.x + bx.w * (portrait ? 0.10 : 0.08);
@@ -137,7 +125,7 @@
           // caption mono debajo
           if (p.caption) {
             B.mono(G, String(p.caption), c.x + c.w / 2, capY, {
-              u, size: 1.6, color: P.muted, alpha: a * 0.9, align: "center",
+              u, size: 1.85, color: P.ink, alpha: a * 0.88, align: "center", maxWidth: c.w,
             });
           }
         },
@@ -166,7 +154,7 @@
 
   /** ladrillos dentro de la caja: [{x,y,w,h,row,col}] (filas desde abajo) */
   function bricks(bx, rows) {
-    const out = [], bh = bx.h / rows, bw = bh * 2.1, gap = Math.max(1.5, bh * 0.12);
+    const out = [], bh = bx.h / rows, bw = bh * 2.1, gap = Math.max(1.5, bh * 0.14);
     for (let r = 0; r < rows; r++) {
       const y = bx.y + bx.h - (r + 1) * bh, off = r % 2 ? bw / 2 : 0;
       for (let x = bx.x - off, c = 0; x < bx.x + bx.w; x += bw, c++) {
@@ -176,7 +164,7 @@
     }
     return out;
   }
-  const wallBox = ctx => { const c = ctx.stage.content, h = c.h * (ctx.stage.portrait ? 0.5 : 0.52); return { x: c.x, y: ctx.stage.cy - h / 2 + c.h * 0.04, w: c.w, h }; };
+  const wallBox = ctx => { const c = ctx.stage.content, h = c.h * (ctx.stage.portrait ? 0.5 : 0.52); return { x: c.x, y: ctx.stage.cy - h / 2 + c.h * 0.015, w: c.w, h }; };
   /* la brecha: un hueco irregular en el centro (el muro "cae" por ahí) */
   const inBreach = (bx, b) => { const cxr = (b.x + b.w / 2 - bx.x) / bx.w, top = (bx.y + bx.h - b.y - b.h / 2) / bx.h; return Math.abs(cxr - 0.5) < 0.17 + 0.1 * top; };
 
@@ -194,19 +182,19 @@
       morph: { type: "number", default: 1.0, doc: "Segundos de armado." },
     },
     points(ctx, p) {
-      const bx = wallBox(ctx), cell = B.cellOf(ctx, 0.62), out = [], r = K.rng(1961);
+      const bx = wallBox(ctx), cell = B.cellOf(ctx, 0.76), out = [], r = K.rng(1961);
       for (const b of bricks(bx, p.rows)) {
         const br = p.mode === "break" && inBreach(bx, b);
         for (let y = b.y + cell * 0.5; y < b.y + b.h; y += cell) for (let x = b.x + cell * 0.31; x < b.x + b.w; x += cell * 0.62) {
           const edge = y - b.y < cell || b.y + b.h - y < cell || x - b.x < cell * 0.6 || b.x + b.w - x < cell * 0.6;
-          out.push({ x, y, a: edge ? 0.95 : 0.35 + 0.25 * r(), s: edge ? 1 : 0, g: r() < .5 ? 0 : 1, o: b.row / p.rows, grp: br ? 1 : 0 });
+          out.push({ x, y, a: edge ? 0.97 : 0.46 + 0.20 * r(), s: edge ? 2 : 0, c: 1, glyphScale: edge ? 1.13 : 1.03, g: r() < .5 ? 0 : 1, o: b.row / p.rows, grp: br ? 1 : 0 });
         }
       }
-      /* alambre de púas: una línea de "·" con cruces */
+      /* Alambre de púas en 0 y 1, sobre el último ladrillo. */
       for (let x = bx.x; x <= bx.x + bx.w; x += cell * 0.6) {
         const y = bx.y - cell * 1.6 + Math.sin(x * 0.05) * cell * 0.3;
-        out.push({ x, y, a: 0.7, s: 0, g: 2, o: 1, grp: p.mode === "break" && Math.abs((x - bx.x) / bx.w - 0.5) < 0.27 ? 1 : 0 });
-        if (Math.round(x / cell) % 6 === 0) out.push({ x, y: y - cell * 0.5, a: 0.8, s: 0, g: 1, o: 1, grp: 0 });
+        out.push({ x, y, a: 0.68, c: 1, s: 1, g: Math.round(x / cell) % 2, o: 1, grp: p.mode === "break" && Math.abs((x - bx.x) / bx.w - 0.5) < 0.27 ? 1 : 0 });
+        if (Math.round(x / cell) % 6 === 0) out.push({ x, y: y - cell * 0.5, a: 0.87, c: 1, s: 1, g: 1, o: 1, grp: p.mode === "break" && Math.abs((x - bx.x) / bx.w - 0.5) < 0.27 ? 1 : 0 });
       }
       return B.pack(out, ctx.family.binary.N);
     },
@@ -214,18 +202,24 @@
     groupAlpha: (lt, b, p) => (p && p.mode === "break" ? [1, 1 - prog(lt, p.breakAt, 0.35)] : null),
     motion: lt => ({ s: 1 + lt * 0.006 }),
     create(ctx, p) {
-      const C = ctx.C.palette, bx = wallBox(ctx), cell = B.cellOf(ctx, 0.62), r = K.rng(1989);
+      const C = ctx.C.palette, bx = wallBox(ctx), r = K.rng(1989);
       /* fragmentos que caen al romperse: puntos de la brecha con velocidad propia */
       const frags = [];
       if (p.mode === "break") for (const b of bricks(bx, p.rows)) if (inBreach(bx, b))
-        for (let k = 0; k < 6; k++) frags.push({ x: b.x + r() * b.w, y: b.y + r() * b.h, vx: (r() - 0.5) * ctx.stage.u * 30, vy: -r() * ctx.stage.u * 18, g: r() < .5 ? 0 : 1, s: r() < 0.3 ? 1 : 0 });
+        for (let k = 0; k < 6; k++) frags.push({ x: b.x + r() * b.w, y: b.y + r() * b.h, vx: (r() - 0.5) * ctx.stage.u * 18, vy: -r() * ctx.stage.u * 10, lag: (p.rows - b.row) * 0.012, g: r() < .5 ? 0 : 1, s: r() < 0.45 ? 2 : 1 });
       return { render(lt, b) {
-        const { u, cx, H } = ctx.stage, G = ctx.g.top, a = B.fadeIO(lt, b.dur, 0.6, 0.45, (p.morph ?? 1) * 0.5);
+        const { u, cx } = ctx.stage, G = ctx.g.top, a = B.fadeIO(lt, b.dur, 0.6, 0.45, (p.morph ?? 1) * 0.5);
         if (p.label) B.tag(G, p.label, cx, bx.y - u * 7, { u, size: 1.7, alpha: a, bg: C.ink, color: C.bg });
-        if (p.sub) B.mono(G, p.sub, cx, bx.y + bx.h + u * 4, { u, size: 1.5, alpha: a * 0.85, color: C.ink, spacing: u * 0.25 });
+        if (p.sub) B.mono(G, p.sub, cx, bx.y + bx.h + u * 4, { u, size: 1.5, alpha: a * 0.85, color: C.ink, spacing: u * 0.25, maxWidth: bx.w });
         if (p.mode === "break" && lt > p.breakAt) {
-          const dt = lt - p.breakAt, g = u * 160, list = [];
-          for (const f of frags) { const y = f.y + f.vy * dt + 0.5 * g * dt * dt; if (y < H + u * 5) list.push({ x: f.x + f.vx * dt, y, a: clamp(1 - dt / 1.6), g: f.g, s: f.s }); }
+          const dt = lt - p.breakAt, g = u * 82, list = [];
+          for (const f of frags) {
+            if (dt <= f.lag) continue;
+            const t = dt - f.lag, y = f.y + f.vy * t + 0.5 * g * t * t;
+            const ground = bx.y + bx.h + u * 1.1;
+            const opacity = clamp(1 - t / 1.25) * clamp((ground - y) / (u * 3));
+            if (opacity > 0) list.push({ x: f.x + f.vx * t, y, a: opacity, g: f.g, s: f.s, c: 1, glyphScale: 1.23 });
+          }
           B.drawPts(G, list, 0, 0, { alpha: a }, ctx);
         }
       } };
@@ -334,7 +328,7 @@
   function kindOf(ch) { return ({ p:"pawn", n:"knight", b:"bishop", r:"rook", q:"queen", k:"king" })[String(ch).toLowerCase()] || "pawn"; }
   function boardLayout(ctx) {
     const { content:c, cx, u, portrait } = ctx.stage;
-    const s = Math.min(c.w * (portrait ? .84 : .76), c.h * (portrait ? .70 : .78));
+    const s = Math.min(c.w * (portrait ? .88 : .80), c.h * (portrait ? .72 : .80));
     const top = u * 4, foot = u * 8, y = c.y + (c.h - s - top - foot) / 2 + top;
     return { x:cx-s/2, y, s, sq:s/8, u, cx, content:c };
   }
@@ -376,8 +370,8 @@
     if(/^[a-h][1-8]$/.test(focus)){const [r,c]=squareIndex(focus);G.globalAlpha=a*.28;G.fillStyle=P.accent;G.fillRect(L.x+c*sq,L.y+r*sq,sq,sq);G.globalAlpha=a*.9;G.strokeStyle=P.accent;G.lineWidth=Math.max(2,L.u*.2);G.strokeRect(L.x+c*sq+L.u*.18,L.y+r*sq+L.u*.18,sq-L.u*.36,sq-L.u*.36);}
     const S=moveSchedule(ctx,{...p,_lt:lt}), st=S.board, m=S.active; let moving=null;
     if(m){G.globalAlpha=a;const mm=String(m.uci).slice(0,4);if(/^[a-h][1-8][a-h][1-8]$/.test(mm)){const [r1,c1]=squareIndex(mm.slice(0,2)),[r2,c2]=squareIndex(mm.slice(2,4)),x1=L.x+(c1+.5)*sq,y1=L.y+(r1+.5)*sq,x2=L.x+(c2+.5)*sq,y2=L.y+(r2+.5)*sq,old=m.before[r1*8+c1],lift=Math.sin(Math.PI*m.q)*sq*.42;G.globalAlpha=a*.4;G.strokeStyle=P.accent;G.lineWidth=Math.max(2,L.u*.18);G.setLineDash([L.u*.48,L.u*.34]);G.beginPath();G.moveTo(x1,y1);G.lineTo(x2,y2);G.stroke();G.setLineDash([]);G.globalAlpha=a*.25;G.fillStyle=P.accent;G.fillRect(L.x+c2*sq,L.y+r2*sq,sq,sq);st[r1*8+c1]="";if(old)moving={kind:kindOf(old),side:old===old.toUpperCase()?"white":"black",x:lerp(x1,x2,m.q),y:lerp(y1,y2,m.q)-lift};}}
-    for(let i=0;i<64;i++){const pc=st[i];if(!pc)continue;const r=Math.floor(i/8),c=i%8;G.globalAlpha=a;drawPiece(G,kindOf(pc),pc===pc.toUpperCase()?"white":"black",L.x+(c+.5)*sq,L.y+(r+.5)*sq,sq*.82,P,1);}
-    if(moving){G.globalAlpha=a;drawPiece(G,moving.kind,moving.side,moving.x,moving.y,sq*.80,P,1);}
+    for(let i=0;i<64;i++){const pc=st[i];if(!pc)continue;const r=Math.floor(i/8),c=i%8;G.globalAlpha=a;drawPiece(G,kindOf(pc),pc===pc.toUpperCase()?"white":"black",L.x+(c+.5)*sq,L.y+(r+.5)*sq,sq*.86,P,1);}
+    if(moving){G.globalAlpha=a;drawPiece(G,moving.kind,moving.side,moving.x,moving.y,sq*.84,P,1);}
     if(p.label)B.tag(G,p.label,L.cx,L.y-L.u*2.1,{u:L.u,size:1.6,alpha:a,bg:P.ink,color:P.bg});
     const noteY=L.y+L.s+L.u*6.6;
     const tag=(m?S.labels[m.i]:null) || (S.shown>=0?S.labels[S.shown]:null);
@@ -390,7 +384,7 @@
     summary:"Diagrama de ajedrez con piezas vectoriales y jugadas UCI animadas; muestra aperturas y momentos concretos de una partida.",
     example:{fen:STANDARD,moves:["e2e4","c7c6","d2d4","d7d5"],notation:["1. e4","1... c6","2. d4","2... d5"],moveSec:1.1,label:"DEFENSA CARO-KANN",note:"DIAGRAMA DE APERTURA"},
     params:{fen:{type:"string",default:STANDARD,doc:"FEN inicial del tablero."},moves:{type:"array",default:[],doc:"Lista de jugadas UCI, como e2e4 o g5e6."},notation:{type:"array",default:[],doc:"Rótulo opcional por jugada, por ejemplo 8. Nxe6."},moveSec:{type:"number",default:1.15,min:.35,max:4,doc:"Intervalo entre comienzos de jugadas."},animSec:{type:"number",default:.78,min:.3,max:3,doc:"Duración del desplazamiento de cada pieza."},delay:{type:"number",default:.4,min:0,max:5,doc:"Espera antes de la primera jugada."},focus:{type:"string",default:"",doc:"Casilla para enmarcar, por ejemplo b5."},label:{type:"string",default:"",doc:"Etiqueta sobre el tablero."},note:{type:"string",default:"",doc:"Nota debajo del tablero."},morph:{type:"number",default:1,doc:"Segundos para armar la trama binaria."}},
-    points(ctx,p){return B.pack(boardPoints(ctx),ctx.family.binary.N);},
+    points(ctx,p){return B.pack(boardPoints(ctx).map(q=>({...q,c:1,a:clamp(q.a+.16),glyphScale:1.12})),ctx.family.binary.N);},
     reveal:(lt,b,p)=>clamp(lt/Math.max(.4,p.morph||1))+1e-6,
     create(ctx,p){const G=ctx.g.top;return{render(lt,b){drawBoard(G,ctx,p,lt,b);}};}
   });
@@ -417,7 +411,7 @@
     mg.putImageData(px,0,0);
     const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
     const g=cv.getContext("2d"); g.setTransform(ratio,0,0,ratio,0,0);
-    const step=Math.max(6,Math.min(w,h)/29), fontSize=step*1.18;
+    const step=Math.max(6,Math.min(w,h)/27), fontSize=step*1.22;
     g.font=`700 ${fontSize}px ${MONO}`;g.textAlign="center";g.textBaseline="middle";g.fillStyle=color;
     let seed=0x4b41534;
     for(let row=0,y=step*.52;y<h+step;y+=step,row++){
@@ -435,9 +429,9 @@
     summary:"Pieza de ajedrez con siluetas SVG trazadas en dígitos 0/1 generados por Canvas; permite elegir entre los dos caballos de referencia.",
     example:{piece:"knight",side:"white",action:"threatened",art:"variable",label:"CABALLO BLANCO",note:"EL PEÓN h6 AMENAZA g5"},
     params:{piece:{type:"enum",options:["pawn","knight","bishop","rook","queen","king"],default:"knight",doc:"Tipo de pieza."},side:{type:"enum",options:["white","black"],default:"white",doc:"Color de la pieza."},action:{type:"enum",options:["idle","advance","threatened","sacrifice"],default:"idle",doc:"Tratamiento visual."},art:{type:"enum",options:["variable","referencia"],default:"variable",doc:"Silueta SVG fuente del caballo: versión detallada o trazado de referencia."},srcVariable:{type:"image",default:"",doc:"SVG del caballo detallado de 360 × 360."},srcReference:{type:"image",default:"",doc:"SVG del caballo de referencia de 687 × 1024."},label:{type:"string",default:"",doc:"Etiqueta superior."},note:{type:"string",default:"",doc:"Nota inferior."},morph:{type:"number",default:1,doc:"Segundos para armar la trama binaria."}},
-    points(ctx,p){const c=ctx.stage.content,u=ctx.stage.u,img=horseImage(ctx,p);if(p.piece==="knight"&&img){const L=horseMetrics(ctx,img),box={x:ctx.stage.cx-L.w/2,y:ctx.stage.cy+u*2-L.h/2,w:L.w,h:L.h},pts=B.sampleImage(img,box,{cell:B.cellOf(ctx,.72),invert:true,autoLevels:false,keyBackground:false,vignette:false,threshold:.06,gamma:.9,seed:911});return B.pack(pts,ctx.family.binary.N);}const wide=p.piece==="knight"?1.3:1,h=Math.min(c.h*.72,c.w*.92/wide),box={x:ctx.stage.cx-h*wide/2,y:ctx.stage.cy+u*2-h/2,w:h*wide,h};return B.pack(B.sampleShape((g)=>{g.fillStyle="#fff";piecePath(g,p.piece);g.fill();},box,{cell:B.cellOf(ctx,.72),edge:true,seed:911}),ctx.family.binary.N);},
+    points(ctx,p){const c=ctx.stage.content,u=ctx.stage.u,img=horseImage(ctx,p);if(p.piece==="knight"&&img){const L=horseMetrics(ctx,img),box={x:ctx.stage.cx-L.w/2,y:ctx.stage.cy+u*2-L.h/2,w:L.w,h:L.h},pts=B.sampleImage(img,box,{cell:B.cellOf(ctx,.72),invert:true,autoLevels:false,keyBackground:false,vignette:false,threshold:.06,gamma:.9,seed:911});return B.pack(pts.map(q=>({...q,c:1,a:clamp(q.a+.12),glyphScale:1.12})),ctx.family.binary.N);}const wide=p.piece==="knight"?1.3:1,h=Math.min(c.h*.72,c.w*.92/wide),box={x:ctx.stage.cx-h*wide/2,y:ctx.stage.cy+u*2-h/2,w:h*wide,h};return B.pack(B.sampleShape((g)=>{g.fillStyle="#fff";piecePath(g,p.piece);g.fill();},box,{cell:B.cellOf(ctx,.72),edge:true,seed:911}).map(q=>({...q,c:1,a:clamp(q.a+.12),glyphScale:1.12})),ctx.family.binary.N);},
     reveal:(lt,b,p)=>clamp(lt/Math.max(.4,p.morph||1))+1e-6,
-    create(ctx,p){const G=ctx.g.top,P=ctx.C.palette,img=horseImage(ctx,p),L=horseMetrics(ctx,img),binary=img?binaryHorseTexture(img,L.w,L.h,P.ink,ctx.dpr):null;return{render(lt,b){const {u,cx,cy,content:c}=ctx.stage,a=B.fadeIO(lt,b.dur,.35,.45,.15),wide=L.ar,S=L.h,bob=p.action==="advance"?Math.sin(lt*2.2)*u*.22:0,x=cx,y=cy+u*2+bob;G.save();if(!(p.piece==="knight"&&binary)){G.globalAlpha=a*.45;G.strokeStyle=P.muted;G.lineWidth=Math.max(1,u*.12);G.beginPath();G.ellipse(cx,y+S*.38,S*.3,S*.055,0,0,Math.PI*2);G.stroke();G.globalAlpha=a;G.strokeStyle=P.muted;G.lineWidth=Math.max(2,u*.18);G.beginPath();G.moveTo(cx-S*wide*.38,y+S*.4);G.lineTo(cx+S*wide*.38,y+S*.4);G.stroke();}G.globalAlpha=a;if(p.piece==="knight"&&binary)G.drawImage(binary,cx-L.w/2,y-S/2,L.w,S);else drawPiece(G,p.piece,p.side,cx,y,S,P,1,wide);if(p.action==="threatened"){const q=.62+.12*Math.sin(lt*3);G.globalAlpha=a*.65;G.strokeStyle=P.ink;G.lineWidth=Math.max(2,u*.2);G.setLineDash([u*.7,u*.42]);G.beginPath();G.moveTo(cx+S*wide*.36,y-S*.28);G.quadraticCurveTo(cx+S*wide*.48,y-S*.02,cx+S*wide*.27,y+S*.02);G.stroke();G.setLineDash([]);G.globalAlpha=a*q;G.beginPath();G.arc(cx,y,S*.48,0,Math.PI*2);G.stroke();G.globalAlpha=a*.9;drawPiece(G,"pawn","black",cx+S*wide*.46,y-S*.31,S*.26,P,1);}else if(p.action==="sacrifice"){G.globalAlpha=a*.65;G.strokeStyle=P.muted;G.lineWidth=Math.max(2,u*.16);G.setLineDash([u*.35,u*.4]);G.beginPath();G.arc(cx,y,S*.47,Math.PI*.1,Math.PI*1.8);G.stroke();G.setLineDash([]);}if(p.label)B.tag(G,p.label,cx,c.y+u*3,{u,size:1.6,alpha:a,bg:P.ink,color:P.bg});if(p.note)B.mono(G,p.note,cx,c.y+c.h-u*2.2,{u,size:1.65,weight:700,color:P.ink,alpha:a*.82,spacing:u*.2});G.restore();}};}
+    create(ctx,p){const G=ctx.g.top,P=ctx.C.palette,img=horseImage(ctx,p),L=horseMetrics(ctx,img),binary=img?binaryHorseTexture(img,L.w,L.h,P.accent || P.ink,ctx.dpr):null;return{render(lt,b){const {u,cx,cy,content:c}=ctx.stage,a=B.fadeIO(lt,b.dur,.35,.45,.15),wide=L.ar,S=L.h,bob=p.action==="advance"?Math.sin(lt*2.2)*u*.22:0,x=cx,y=cy+u*2+bob;G.save();if(!(p.piece==="knight"&&binary)){G.globalAlpha=a*.45;G.strokeStyle=P.muted;G.lineWidth=Math.max(1,u*.12);G.beginPath();G.ellipse(cx,y+S*.38,S*.3,S*.055,0,0,Math.PI*2);G.stroke();G.globalAlpha=a;G.strokeStyle=P.muted;G.lineWidth=Math.max(2,u*.18);G.beginPath();G.moveTo(cx-S*wide*.38,y+S*.4);G.lineTo(cx+S*wide*.38,y+S*.4);G.stroke();}G.globalAlpha=a;if(p.piece==="knight"&&binary)G.drawImage(binary,cx-L.w/2,y-S/2,L.w,S);else drawPiece(G,p.piece,p.side,cx,y,S,P,1,wide);if(p.action==="threatened"){const q=.62+.12*Math.sin(lt*3);G.globalAlpha=a*.65;G.strokeStyle=P.ink;G.lineWidth=Math.max(2,u*.2);G.setLineDash([u*.7,u*.42]);G.beginPath();G.moveTo(cx+S*wide*.36,y-S*.28);G.quadraticCurveTo(cx+S*wide*.48,y-S*.02,cx+S*wide*.27,y+S*.02);G.stroke();G.setLineDash([]);G.globalAlpha=a*q;G.beginPath();G.arc(cx,y,S*.48,0,Math.PI*2);G.stroke();G.globalAlpha=a*.9;drawPiece(G,"pawn","black",cx+S*wide*.46,y-S*.31,S*.26,P,1);}else if(p.action==="sacrifice"){G.globalAlpha=a*.65;G.strokeStyle=P.muted;G.lineWidth=Math.max(2,u*.16);G.setLineDash([u*.35,u*.4]);G.beginPath();G.arc(cx,y,S*.47,Math.PI*.1,Math.PI*1.8);G.stroke();G.setLineDash([]);}if(p.label)B.tag(G,p.label,cx,c.y+u*3,{u,size:1.6,alpha:a,bg:P.ink,color:P.bg});if(p.note)B.mono(G,p.note,cx,c.y+c.h-u*2.2,{u,size:1.65,weight:700,color:P.ink,alpha:a*.82,spacing:u*.2});G.restore();}};}
   });
 
   function treeLayout(ctx,p){const c=ctx.stage.content,u=ctx.stage.u,depth=Math.max(2,Math.min(4,+p.depth||4)),branch=Math.max(2,Math.min(3,+p.branching||2)),box={x:c.x+u*2,y:c.y+u*8,w:c.w-u*4,h:c.h-u*17},levels=[];for(let l=0;l<=depth;l++){const n=branch**l,arr=[];for(let i=0;i<n;i++)arr.push({level:l,index:i,x:box.x+box.w*(i+.5)/n,y:box.y+box.h*l/depth});levels.push(arr);}return{depth,branch,box,levels};}
@@ -447,8 +441,40 @@
     summary:"Árbol esquemático de jugadas posibles con una ruta destacada; sirve para explicar búsqueda y evaluación sin afirmar que sea un registro literal del cálculo.",
     example:{depth:4,branching:2,focusPath:[1,0,1,0],label:"HARDWARE + BÚSQUEDA",note:"ESQUEMA DE OPCIONES"},
     params:{depth:{type:"number",default:4,min:2,max:4,doc:"Cantidad de niveles de decisión."},branching:{type:"number",default:2,min:2,max:3,doc:"Ramas por posición."},focusPath:{type:"array",default:[1,0,1,0],doc:"Índice de la rama destacada en cada nivel."},label:{type:"string",default:"",doc:"Etiqueta superior."},note:{type:"string",default:"",doc:"Nota inferior; usar ESQUEMA para aclarar el dibujo."},morph:{type:"number",default:1,doc:"Segundos para armar la trama binaria."}},
-    points(ctx,p){const L=treeLayout(ctx,p),edges=focusedEdges(p,L);return B.pack(B.sampleShape((g,w,h)=>{g.strokeStyle="#fff";g.lineWidth=Math.max(2,w*.003);for(let l=0;l<L.depth;l++){const a=L.levels[l],z=L.levels[l+1];for(const n of a)for(let k=0;k<L.branch;k++){const j=n.index*L.branch+k,d=z[j];g.beginPath();g.moveTo((n.x-L.box.x)/L.box.w*w,(n.y-L.box.y)/L.box.h*h);g.lineTo((d.x-L.box.x)/L.box.w*w,(d.y-L.box.y)/L.box.h*h);g.stroke();}}},L.box,{cell:B.cellOf(ctx,.95),edge:true,seed:919}),ctx.family.binary.N);},
-    reveal:(lt,b,p)=>clamp(lt/Math.max(.4,p.morph||1))+1e-6,
-    create(ctx,p){return{render(lt,b){const G=ctx.g.top,P=ctx.C.palette,u=ctx.stage.u,L=treeLayout(ctx,p),edges=focusedEdges(p,L),a=B.fadeIO(lt,b.dur,.4,.45,.15);G.save();for(let l=0;l<L.depth;l++){const q=prog(lt,.35+l*.42,.48,"out");for(const n of L.levels[l])for(let k=0;k<L.branch;k++){const j=n.index*L.branch+k,d=L.levels[l+1][j],hi=edges.some(e=>e[0]===l&&e[1]===n.index&&e[2]===j);G.globalAlpha=a*q*(hi?.92:.23);G.strokeStyle=hi?P.ink:P.muted;G.lineWidth=hi?Math.max(2,u*.2):Math.max(1,u*.1);G.beginPath();G.moveTo(n.x,n.y);G.lineTo(d.x,d.y);G.stroke();}}for(let l=0;l<=L.depth;l++)for(const n of L.levels[l]){const hi=edges.some(e=>e[0]===l&&e[1]===n.index);G.globalAlpha=a*(hi?.95:.44);G.beginPath();G.arc(n.x,n.y,Math.max(2,u*(hi?.72:.46)),0,Math.PI*2);G.fillStyle=hi?P.ink:P.bg;G.fill();G.strokeStyle=hi?P.ink:P.muted;G.lineWidth=Math.max(1,u*.12);G.stroke();}const travel=clamp((lt-.45)/(L.depth*.42+1)),edge=Math.min(L.depth-1,Math.floor(travel*L.depth)),q=(travel*L.depth)%1;if(edge>=0){const e=edges[edge],from=L.levels[e[0]][e[1]],to=L.levels[e[0]+1][e[2]];G.globalAlpha=a*.9;G.fillStyle=P.ink;G.beginPath();G.arc(lerp(from.x,to.x,q),lerp(from.y,to.y,q),Math.max(2,u*.36),0,Math.PI*2);G.fill();}if(p.label)B.tag(G,p.label,ctx.stage.cx,ctx.stage.content.y+u*2.5,{u,size:1.6,alpha:a,bg:P.ink,color:P.bg});if(p.note)B.mono(G,p.note,ctx.stage.cx,ctx.stage.content.y+ctx.stage.content.h-u*2.4,{u,size:1.6,weight:700,color:P.ink,alpha:a*.76,spacing:u*.2});G.restore();}};}
+    // Revela las alternativas y recorre la ruta elegida.
+    points(ctx,p){return B.pack([],ctx.family.binary.N);},
+    create(ctx,p){
+      const L=treeLayout(ctx,p), path=focusedEdges(p,L), P=ctx.C.palette;
+      const selected=new Set(path.map(e=>`${e[0]}:${e[1]}:${e[2]}`));
+      return {render(lt,b){
+        const G=ctx.g.top,{u,cx,content:c,portrait}=ctx.stage;
+        const a=B.fadeIO(lt,b.dur,.4,.45,.15), available=Math.max(.8,b.dur-.9);
+        const build=Math.max(.45,Math.min(available*.48,Math.max(.65,+p.morph||1)*1.6));
+        const trace=Math.max(.35,available*.36), traceStart=.18+build;
+        G.save();G.textAlign="center";G.textBaseline="middle";
+        for(let l=0;l<L.depth;l++){
+          const grow=clamp((lt-.18-build*l/(L.depth+1))/(build*.55));
+          for(const n of L.levels[l])for(let k=0;k<L.branch;k++){
+            const j=n.index*L.branch+k,d=L.levels[l+1][j],hi=selected.has(`${l}:${n.index}:${j}`);
+            const dx=d.x-n.x,dy=d.y-n.y,len=Math.hypot(dx,dy);
+            const count=Math.max(2,Math.floor(len/Math.max(u*1.45,portrait?6:7)));
+            const chosen=hi?clamp((lt-traceStart-l*trace/L.depth)/(trace/L.depth)):0;
+            const fs=Math.max(7,Math.min(u*1.55,L.box.w/(L.branch**L.depth)*.38));G.font=`700 ${fs}px ${MONO}`;
+            for(let i=1;i<count;i++){const q=i/count;if(q>grow)break;const active=hi&&q<=chosen;G.globalAlpha=a*(active?.98:.48);G.fillStyle=active?(P.accent||P.ink):P.ink;G.fillText((i+l+n.index)%2?"1":"0",n.x+dx*q,n.y+dy*q);}
+          }
+        }
+        for(let l=0;l<=L.depth;l++)for(const n of L.levels[l]){
+          const q=clamp((lt-.18-build*Math.max(0,l-.3)/(L.depth+1))/(build*.35));
+          const active=(l===0||path.some(e=>e[0]+1===l&&e[2]===n.index))&&lt>=traceStart+Math.max(0,l-1)*trace/L.depth;
+          const radius=Math.max(2.2,Math.min(u*(active?.85:.55),L.box.w/(L.branch**L.depth)*.24));
+          G.globalAlpha=a*q*(active?1:.48);G.beginPath();G.arc(n.x,n.y,radius,0,Math.PI*2);G.fillStyle=active?(P.accent||P.ink):P.bg;G.fill();G.strokeStyle=P.ink;G.lineWidth=Math.max(1,u*.14);G.stroke();
+          if(active&&l===L.depth){G.globalAlpha=a*q*.55;G.beginPath();G.arc(n.x,n.y,radius*(1.8+.18*Math.sin(lt*4)),0,Math.PI*2);G.stroke();}
+        }
+        const travel=clamp((lt-traceStart)/trace)*L.depth;
+        if(travel>0&&travel<L.depth){const i=Math.floor(travel),q=travel-i,e=path[i],n=L.levels[i][e[1]],d=L.levels[i+1][e[2]];G.globalAlpha=a;G.fillStyle=P.ink;G.beginPath();G.arc(lerp(n.x,d.x,q),lerp(n.y,d.y,q),Math.max(3,u*.65),0,Math.PI*2);G.fill();}
+        if(p.label)B.tag(G,p.label,cx,c.y+u*2.5,{u,size:1.6,alpha:a,bg:P.ink,color:P.bg});
+        if(p.note)B.mono(G,p.note,cx,c.y+c.h-u*2.4,{u,size:1.6,weight:700,color:P.ink,alpha:a*.85,spacing:u*.2,maxWidth:c.w});G.restore();
+      }};
+    }
   });
 })();

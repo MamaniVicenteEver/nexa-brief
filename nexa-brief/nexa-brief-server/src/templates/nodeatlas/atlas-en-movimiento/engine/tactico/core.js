@@ -338,6 +338,10 @@ export async function create(c, input) {
     duration,
     draw(g, view, t, info = {}) {
       for (const record of records) {
+        if (info.cineLayer) {
+          const inBand = record.item.type === 'header.date' || record.item.type === 'caption.transcript';
+          if (inBand !== (info.cineLayer === 'bandas')) continue;
+        }
         const s = snapshot(record, t, loc); if (!s) continue;
         const projected = s.pos ? view.project(s.pos.lon, s.pos.lat) : null;
         const env = {W: view.W ?? c.st.W, H: view.H ?? c.st.H, U: c.st.U, zoom: view.zoom, k: projected?.k ?? 1, rng: (seed = record.item.id) => rng(seed),

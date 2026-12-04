@@ -24,6 +24,13 @@ export function time(value, ctx, fallback=0) {
   if (value==null) return fallback;
   return ctx?.T ? ctx.T(value,fallback) : Number.isFinite(+value) ? +value : fallback;
 }
+export const TROOP_SOUNDS=['troops-battle-cries','troops-war-drums','troops-march','troops-gunfire','battlefield-firefight'];
+export function troopAdvanceSound(item,ctx) {
+  const start=time(item.t,ctx), at=time(item.path?.t,ctx,start);
+  const end=time(item.out,ctx,start+time(item.dur,ctx,6));
+  const dur=Math.min(8,time(item.path?.dur,ctx,end-at),end-at);
+  return dur>0?[{sfx:'troops-march',at,dur,gain_db:-20}]:[];
+}
 export function place(value,ctx,seen=new Set()) {
   if (Array.isArray(value)) return value.slice(0,2);
   if (value && Number.isFinite(value.lon)) return [value.lon,value.lat];
@@ -99,6 +106,24 @@ export function unitLabel(g,label,x,y,env,opts={}) {
   const nm=st.txt('unidad.nombre'),tp=u.tipo&&u.tipo.visible&&(opts.type??item.labelType)?st.txt('unidad.tipo'):null;
   let side=opts.side||item.labelSide||'auto';if(side==='auto')side=x>env.W*.62?'left':'right';
   const dir=side==='left'?-1:1,reach=opts.reach??30*U,y0=y+(opts.dy??0);
+  if(env.cineLabels){
+    const size=main&&u.principal?.tam?u.principal.tam:nm.size;
+    const nameStyle={...nm,size,font:`${nm.peso} ${size}px ${nm.fuente}`};
+    const titleWidth=Math.max(util.measureToken(nameStyle,g,label),
+      tp?util.measureToken(tp,g,String(opts.type??item.labelType).split(' · ')[0]):0)*U;
+    const furniture=(gd.visible!==false?(gd.largo||30)+5:0)
+      +(mk.tipo!=='ninguno'?(mk.tam||12)+8:0)+(flag?(fl.ancho||30)+8:0);
+    const width=reach+furniture*U+titleWidth;
+    const choices=[0,-44,44,-82,82].flatMap(offset=>[dir,-dir].map(direction=>{
+      const dy=(opts.dy??0)+offset*U;
+      return {side:direction===1?'right':'left',dy,box:{
+        x:direction===1?x:x-width,y:y+dy-size*U*.6,w:width,h:size*U*(tp?2:1.2),
+      }};
+    }));
+    env.cineLabels.add(g,{id:item.id,main,choices,draw:choice=>
+      unitLabel(g,label,x,y,{...env,cineLabels:undefined},{...opts,side:choice.side,dy:choice.dy})});
+    return;
+  }
   g.save();g.lineCap='butt';
   let cx=x+dir*reach;
   if(gd.visible!==false){g.strokeStyle=st.col(gd.color||'tinta2');g.lineWidth=(gd.grosor||1.5)*U;g.beginPath();g.moveTo(cx-dir*reach*.0,y0);g.lineTo(cx+dir*(gd.largo||30)*U,y0);g.stroke();cx+=dir*((gd.largo||30)*U+5*U);}
@@ -207,6 +232,7 @@ for(const type of ['unit.token','unit.group','unit.move','unit.advance','unit.re
     states:LAND_STATES,
     validate:(item,ctx)=>[...motionErrors(item,ctx,{states:LAND_STATES,requirePath:['unit.move','unit.advance','unit.retreat'].includes(type)}),...(item.formation&&!['line','wedge','column'].includes(item.formation)?['formation debe ser line, wedge o column']:[])],
     prepare:prepareMotion,draw:drawLand,
+    ...(type==='unit.advance'?{sfx:troopAdvanceSound,sfxChoices:TROOP_SOUNDS}:{}),
     demo:{id:type.replace('.','-'),type,at:[48.4,30.6],flag:'IQ',label:type==='unit.retreat'?'RETIRADA':'FRENTE',count:type==='unit.token'?1:5,t:0,dur:7,
       ...(type==='unit.token'||type==='unit.group'?{}:{path:{via:[[48.2,30.5],[48.6,30.7],[48.9,30.6]],t:.5,dur:5,curve:'smooth'}}),states:[{at:1,state:'active'},{at:5.8,state:type==='unit.retreat'?'retreat':'idle'}]},
   });
@@ -216,6 +242,7 @@ Tactico.component('fx.clash',{
   params:{at:motionParams.at,groups:{type:'array',default:[]},scale:motionParams.scale},states:[],
   validate:(item,ctx)=>{const errors=motionErrors(item,ctx);if(item.groups?.length&&item.groups.length!==2)errors.push('groups requiere exactamente dos ids');for(const id of item.groups||[])if(!(ctx.scene?.items||[]).some(i=>i.id===id))errors.push(`grupo desconocido: ${id}`);return errors;},
   prepare(item,ctx){return {...prepareMotion(item,ctx),groups:(item.groups||[]).map(id=>(ctx.scene?.items||[]).find(i=>i.id===id)).filter(Boolean).map(item=>({item,motion:prepareMotion(item,ctx)}))};},
+  sfx:(item,ctx)=>[{sfx:'explosion-far',at:time(item.t,ctx),dur:Math.min(item.dur??1.2,1.4),gain_db:-20,impact:true}],
   draw(g,s,view,env){
     let p=screenPose(s,view);const refs=s.internal?.groups||[];
     if(refs.length===2){const qs=refs.map(r=>poseAt(r.motion,r.item,s.t)).map(q=>view.project(q.lon,q.lat));p={x:(qs[0].x+qs[1].x)/2,y:(qs[0].y+qs[1].y)/2};}

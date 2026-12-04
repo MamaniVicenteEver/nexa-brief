@@ -26,22 +26,36 @@ export function cueGain(cue, t) {
   if (elapsed < 0 || remaining <= 0) return 0;
   return dbGain(cue.gain_db) * Math.min(1, cue.fade_in ? elapsed/cue.fade_in : 1, cue.fade_out ? remaining/cue.fade_out : 1);
 }
-export async function collectCues(scene, {T, lyrics = {}, derived} = {}) {
+const IMPACT_SFX = new Set(['explosion-near','explosion-far','explosion-heavy','water-impact','water-impact-far']);
+export async function collectCues(scene, {T, lyrics = {}, derived, completeImpacts = false} = {}) {
   if (derived) return structuredClone(derived); // c.tactico.sfx() ya incluye sound.cues: no duplicar.
-  if ((scene.items || []).some(i => i.sfx !== false)) await loadComponents();
+  if (completeImpacts || (scene.items || []).some(i => i.sfx !== false)) await loadComponents();
   T ||= timerFromWords((lyrics.segments || []).flatMap(s => s.words || []));
   const errors = [], resolved = resolveScene(scene, {T, errors});
   if (errors.length) throw Error(errors.map(e => `${e.path}: ${e.message}`).join('\n'));
-  const ctx = {scene:resolved, T, place:ref => Array.isArray(ref) ? ref : resolved.places?.[ref]};
+  const ctx = {scene:resolved, T, completeImpacts, place:ref => Array.isArray(ref) ? ref : resolved.places?.[ref]};
   const cues = [];
   for (const raw of resolved.items || []) {
-    if (raw.sfx === false) continue;
+    if (raw.sfx === false && !completeImpacts) continue;
     const def = Tactico.get(raw.type);
     if (!def) throw Error(`Audio: componente desconocido ${raw.type}`);
     const defaults = Object.fromEntries(Object.entries(def.params).filter(([,v]) => v.default !== undefined).map(([k,v]) => [k,structuredClone(v.default)]));
     const item = {...defaults,...raw};
-    const own = item.sfx == null ? def.sfx?.(item,ctx) || [] : Array.isArray(item.sfx) ? item.sfx : [item.sfx];
-    for (const v of own) { const c = typeof v === 'string' ? {sfx:v} : v; cues.push({...c, at:T(c.at,item.t ?? 0), dur:T(c.dur,item.dur ?? 0),item:item.id}); }
+    const normalize = value => {
+      const cue = typeof value === 'string' ? {sfx:value} : value;
+      return {...cue,at:T(cue.at,item.t ?? 0),dur:T(cue.dur,item.dur ?? 0),item:item.id};
+    };
+    const native = (item.sfx == null || completeImpacts) ? (def.sfx?.({...item,sfx:null},ctx) || []).map(normalize) : [];
+    const authored = item.sfx === false ? [] : (Array.isArray(item.sfx) ? item.sfx : [item.sfx]).filter(Boolean).map(normalize);
+    const selected = item.sfx == null ? native : authored;
+    if(completeImpacts && item.sfx != null) {
+      for(const impact of native.filter(cue=>cue.impact)) {
+        const replacement=selected.find(cue=>IMPACT_SFX.has(cue.sfx)&&Math.abs(cue.at-impact.at)<.08);
+        if(replacement)replacement.impact=true;
+        else selected.push(impact);
+      }
+    }
+    cues.push(...selected);
   }
   cues.push(...(resolved.sound?.cues || []));
   return cues.sort((a,b) => a.at-b.at);
@@ -69,4 +83,27 @@ export async function makePlan(scene, catalog, options = {}) {
   const duration = options.duration ?? scene.duration ?? scene.end;
   return {version:1,duration,duck_db:-9,speech_ranges:speechRanges(options.lyrics,duration),
     cues:normalizeCues(await collectCues(scene,options),catalog,duration)};
+}
+
+export function cinematicScene(scene, profile) {
+  const overrides = profile.componentOverrides || {};
+  const items = scene.items.map(item => {
+    const override = overrides[item.id];
+    if (override === true) return {...item, sfx: null};
+    if (override === false || !profile.components && override == null) return {...item, sfx: false};
+    return override ? {...item, sfx: override} : item;
+  });
+  return {...scene, items, sound: {cues: profile.cues || []}};
+}
+
+// El mismo efecto casi simultáneo se oye una vez, aunque varias piezas lo generen.
+export function balanceCinematicCues(cues, {preserveImpacts=false}={}) {
+  const picked = [];
+  for (const cue of cues) {
+    if(preserveImpacts && cue.impact){picked.push(cue);continue;}
+    const recent = picked.findLastIndex(other => other.sfx === cue.sfx && Math.abs(other.at - cue.at) < .24);
+    if (recent < 0) picked.push(cue);
+    else if (cue.gain_db > picked[recent].gain_db) picked[recent] = cue;
+  }
+  return picked.sort((a,b) => a.at-b.at);
 }

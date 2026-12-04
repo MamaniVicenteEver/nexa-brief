@@ -88,5 +88,20 @@
     "poster": "work/tactico/thumbs/label.neon.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "ui-tick",
+        "title": "Clic discreto",
+        "description": "Pulso corto para acompañar un rótulo o dato.",
+        "recommended_uses": [
+          "Dato, indicador, etiqueta o subtítulo"
+        ],
+        "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+        "license": "CC0"
+      }
+    ]
+  }
 }

@@ -4,7 +4,7 @@ async function json(url) { const r = await fetch(url); if (!r.ok) throw Error(`A
 
 // El audio de narración sigue siendo el reloj y la salida de Proto/NexaPlayerBridge.
 // Nunca se conecta a MediaElementSource: volumen, mute y autoplay conservan su contrato.
-export async function createAudio({scene, lyrics, T, derived, media, duration, baseURL=rootURL, context} = {}) {
+export async function createAudio({scene, lyrics, T, derived, media, duration, baseURL=rootURL, context, manual=false} = {}) {
   const catalog = await json(new URL('./sfx.json',import.meta.url));
   const plan = await makePlan(scene,catalog,{lyrics,T,derived,duration});
   const ac = context || new AudioContext(), master = ac.createGain(); master.connect(ac.destination);
@@ -40,7 +40,10 @@ export async function createAudio({scene, lyrics, T, derived, media, duration, b
   }
   function sync() {
     if (disposed || frozen || !media || media.paused || media.ended || media.seeking || media.readyState<3 || ac.state!=='running') { if(active.size)stop(); return; }
-    const t=media.currentTime, rate=media.playbackRate || 1;
+    syncAt(media.currentTime,media.playbackRate || 1);
+  }
+  function syncAt(t,rate=1) {
+    if (disposed || frozen || ac.state!=='running') return;
     if (t>=plan.duration) {stop();return;}
     if (anchor && Math.abs(t-(anchor.t+(ac.currentTime-anchor.clock)*anchor.rate))>.08) stop();
     if(!anchor)anchor={t,clock:ac.currentTime,rate};
@@ -52,10 +55,14 @@ export async function createAudio({scene, lyrics, T, derived, media, duration, b
   for(const name of ['pause','ended','waiting','seeking'])listen(media,name,stop);
   for(const name of ['seeked','ratechange'])listen(media,name,()=>{stop();sync();});
   listen(media,'volumechange',()=>setVolume());
-  listen(globalThis.window,'pointerdown',unlock,{capture:true}); listen(globalThis.window,'keydown',unlock,{capture:true});
-  timer=setInterval(sync,25); setVolume();
+  if(!manual){
+    listen(globalThis.window,'pointerdown',unlock,{capture:true});
+    listen(globalThis.window,'keydown',unlock,{capture:true});
+    timer=setInterval(sync,25);
+  }
+  setVolume();
   return {plan, context:ac, unlock, setVolume, pause(){frozen=true;stop();}, release(){frozen=false;sync();},
-    seek(){frozen=true;stop();}, sync,
+    seek(){frozen=true;stop();}, sync, syncAt,
     stats:()=>({active:active.size,sources:[...active.entries()].map(([id,v])=>({id,at:v.at,end:v.end,offset:v.offset})),decoded:buffers.size,master_gain:master.gain.value,volume,context:ac.state,frozen,serial,errors:[...problems]}),
     dispose(){if(disposed)return;disposed=true;clearInterval(timer);stop();listeners.splice(0).forEach(f=>f());master.disconnect();if(!context)void ac.close();},
   };

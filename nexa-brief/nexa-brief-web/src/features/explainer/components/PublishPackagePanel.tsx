@@ -157,14 +157,18 @@ function Thumbnails({
   // La vista previa usa la intro REAL del diseño de este video (introv1/introv2 de rough, binary,
   // acuarela, crónica…) con los mismos params con que abre el video: los arma el server.
   useEffect(() => {
-    if (thumbnails.options.length === 0) {
-      setComponentPreviewUrls({});
+    const capturedPreviews = Object.fromEntries(thumbnails.options.flatMap((option) =>
+      option.component === "native-cover" && option.url ? [[option.option, option.url]] : [],
+    ));
+    const animated = thumbnails.options.filter((option) => option.component !== "native-cover");
+    if (animated.length === 0) {
+      setComponentPreviewUrls(capturedPreviews);
       return;
     }
     let current = true;
     const controller = new AbortController();
     requestComponentPreviews(
-      thumbnails.options.map((o) => ({
+      animated.map((o) => ({
         key: o.option,
         videoId,
         component: o.component,
@@ -176,12 +180,12 @@ function Thumbnails({
       .then((items) => {
         if (!current) return;
         setComponentPreviewUrls(
-          Object.fromEntries(items.map((item) => [item.key, item.previewUrl])),
+          { ...capturedPreviews, ...Object.fromEntries(items.map((item) => [item.key, item.previewUrl])) },
         );
       })
       .catch(() => {
         if (!current) return;
-        setComponentPreviewUrls({});
+        setComponentPreviewUrls(capturedPreviews);
       });
     return () => {
       current = false;

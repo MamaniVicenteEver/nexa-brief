@@ -1,0 +1,35 @@
+{
+  "id": "titanes",
+  "name": "TITANES",
+  "category": "nodeeconomy",
+  "state": "produccion",
+  "family": "titanes",
+  "engine_id": "explainer-kit",
+  "description": "Historias de dinero y poder.",
+  "schema_version": 1,
+  "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+  "engine_root": "_tools/explainer-kit",
+  "legacy_engine_roots": [],
+  "episodes": [],
+  "definition_source": "builtin",
+  "production_template": {
+    "folder": "nodepolitics/titanes-ibm",
+    "demo": true,
+    "origin_folder": "nodeeconomy",
+    "project_id": "titanes-ibm",
+    "title": "EL GIGANTE QUE ROMPIÓ SU PALABRA",
+    "preview_url": "/api/v1/explainer/files/bundled/nodepolitics/titanes-ibm/index.html"
+  },
+  "package_version": 1,
+  "agent_category_id": "node_economy",
+  "agent_scene_schema": "explainer-storyboard",
+  "agent_profiles": {
+    "narration": "profiles/narration.json",
+    "storyboard": "profiles/storyboard.json"
+  },
+  "localization_dir": "localization",
+  "legacy_revisions": [
+    "1a79276170e339269958e4871bfab6d3381c864a498aca9fea2ea477a2d7413f"
+  ],
+  "revision": "10aa7a6fc16cf8862eacd2b261f2f90bd6f0576e19ccd898c0525d05466d007f"
+}

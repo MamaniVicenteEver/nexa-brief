@@ -1,0 +1,62 @@
+{
+  "status": "derived-not-approved",
+  "title": "Un helado a tiempo",
+  "duration_seconds": 30.311251,
+  "source_files": {
+    "assets/episode.json": "6079a650ca437667f2df1f4d325c1c1f348f26614e04c3bf8c9cb3e2d58665ee",
+    "assets/dialogue.mix.json": "680f6640c17112a95e39518bb6aa6e76c5eb9cf2f88934729d8ddbd6145ed71c"
+  },
+  "source_text_episode_sha256": "22752eccbe4eb6458e7569313d12fb8401a0a03a35746e91f338b9bae5ca6948",
+  "method": "Se incluyen solo IDs say activos en scenes y presentes en dialogue.mix.json, en su orden. Texto y hablante de script del episodio principal; tiempos absolutos de la mezcla del episodio. No es transcripción auditiva.",
+  "lines": [
+    {
+      "id": "L10",
+      "t0": 1.35,
+      "t1": 4.805458,
+      "clip": "audio/lines/L10.wav"
+    },
+    {
+      "id": "L11",
+      "t0": 4.805458,
+      "t1": 9.029125,
+      "clip": "audio/lines/L11.wav"
+    },
+    {
+      "id": "L12",
+      "t0": 9.029125,
+      "t1": 11.567667,
+      "clip": "audio/lines/L12.wav"
+    },
+    {
+      "id": "L13",
+      "t0": 11.567667,
+      "t1": 14.630459,
+      "clip": "audio/lines/L13.wav"
+    },
+    {
+      "id": "L14",
+      "t0": 14.630459,
+      "t1": 17.655126,
+      "clip": "audio/lines/L14.wav"
+    },
+    {
+      "id": "L16",
+      "t0": 22.455126,
+      "t1": 24.557543,
+      "clip": "audio/lines/L16.wav"
+    },
+    {
+      "id": "L17",
+      "t0": 24.557543,
+      "t1": 28.255376,
+      "clip": "audio/lines/L17.wav"
+    },
+    {
+      "id": "L18",
+      "t0": 28.255376,
+      "t1": 30.311251,
+      "clip": "audio/lines/L18.wav"
+    }
+  ],
+  "excluded_unvoiced": []
+}

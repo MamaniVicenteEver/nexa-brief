@@ -136,5 +136,43 @@
     "poster": "work/tactico/thumbs/strike.torpedo.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [
+      "torpedo",
+      "water-impact"
+    ],
+    "referencias": [
+      {
+        "id": "torpedo",
+        "title": "Motor submarino estilizado",
+        "description": "Motor amortiguado usado como referencia submarina.",
+        "recommended_uses": [
+          "Trayectoria bajo el agua"
+        ],
+        "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+        "license": "CC0"
+      },
+      {
+        "id": "water-impact",
+        "title": "Impacto en el agua",
+        "description": "Caída y salpicadura de un impacto naval.",
+        "recommended_uses": [
+          "Impacto junto al barco o en un mapa naval"
+        ],
+        "sha256": "994cbe33428ae29d279c27b3a6197daa6bbab056851ee72b4491e0d58cda2e57",
+        "license": "CC0"
+      },
+      {
+        "id": "water-impact-far",
+        "title": "Impacto acuático lejano",
+        "description": "Salpicadura con sensación de distancia.",
+        "recommended_uses": [
+          "Impacto naval secundario"
+        ],
+        "sha256": "386f850e5bc60b33bd578b5b1333c35bec93fa3e060b67c25af109b303319ff0",
+        "license": "CC0"
+      }
+    ]
+  }
 }

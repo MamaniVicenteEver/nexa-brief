@@ -80,6 +80,34 @@ function fireSheet(p){
  }cache.set(key,frames);return frames;
 }
 function position(s,view){const a=s.pos??s.item.at;if(Array.isArray(a))return view.project(...a);if(a&&Number.isFinite(a.lon))return view.project(a.lon,a.lat);return null;}
+function drawSiteLabel(g,s,env,point,w,h){
+  const st=env.estilo, marker=st.marcadores.lugar, guide=st.trazos.guia, U=env.U;
+  const parts=String(s.item.label).split(' · '), la=parts[0], lb=parts.slice(1).join(' · ');
+  const a=st.txt('instalacion.a'), b=lb?st.txt('instalacion.b'):null;
+  const width=Math.max(measureToken(a,g,la),b?measureToken(b,g,lb):0)*U;
+  const fitsR=point.x+w*.55+14*U+width<env.W-8*U, fitsL=point.x-w*.55-14*U-width>8*U;
+  const preferred=s.item.labelSide?s.item.labelSide==='izq':(fitsR?false:fitsL?true:point.x>env.W*.5);
+  function draw(left,offset=0){
+    const x=w*.55*(left?-1:1),y=-h*.45+offset,m=marker.tam*U;
+    g.strokeStyle=st.col(guide.color);g.lineWidth=guide.grosor*U;g.beginPath();
+    g.moveTo(0,-h*.2);g.lineTo(x*.55,y);g.lineTo(x,y);g.stroke();
+    g.fillStyle=st.col(marker.relleno);g.strokeStyle=st.col(marker.borde);g.lineWidth=marker.grosor*U;
+    g.fillRect(-m/2,-h*.2-m/2,m,m);g.strokeRect(-m/2,-h*.2-m/2,m,m);
+    drawScaled(a,g,U,la,x+(left?-12:12)*U,y-8*U,{maxWidth:400,align:left?'right':'left'});
+    if(b)drawScaled(b,g,U,lb,x+(left?-12:12)*U,y-8*U+a.size*U*1.05,
+      {maxWidth:Math.max(120,Math.min(400,(left?point.x+x-20*U:env.W-(point.x+x)-20*U)/U)),align:left?'right':'left'});
+  }
+  if(!env.cineLabels){draw(preferred);return;}
+  const choices=[0,56,-56,106].flatMap(offset=>[preferred,!preferred].map(left=>{
+    const stretch=w*.55+12*U, labelWidth=Math.min(width,400*U);
+    return {left,offset:offset*U,box:{
+      x:left?point.x-stretch-labelWidth:point.x+stretch,
+      y:point.y-h*.45+(offset-8-a.size*.64)*U,
+      w:labelWidth,h:(a.size+(b?.size??0))*1.15*U,
+    }};
+  }));
+  env.cineLabels.add(g,{id:s.item.id,choices,draw:choice=>draw(choice.left,choice.offset)});
+}
 const params={scale:{type:'number',default:1,min:.15,max:4},zoomScale:{type:'boolean',default:true},label:{type:'string',default:''},labelSize:{type:'number',default:24}};
 for(const kind of ['plant','refinery','oilfield','port','base','platform'])Tactico.component('site.'+kind,{
  layer:20,summary:`${{plant:'Planta industrial',refinery:'Refinería con torres y tuberías',oilfield:'Campo petrolero con balancines',port:'Terminal de tanques y muelle',base:'Base con pista y hangares',platform:'Plataforma petrolera elevada'}[kind]}; extrusión, sombra y daño persistente.`,
@@ -97,7 +125,7 @@ for(const kind of ['plant','refinery','oilfield','port','base','platform'])Tacti
   if(burning>0){const frame=((Math.floor(s.t*12)%12)+12)%12;g.save();g.globalAlpha*=burning;g.drawImage(s.internal.fire[frame],-w*.24,-h*.63,w*.49,h*.8);g.restore();}
   const hit=s.internal.hits.filter(at=>at<=s.t).at(-1);const pulse=hit==null?0:Math.max(0,1-(s.t-hit)/.32);
   if(pulse){g.save();g.globalAlpha*=pulse;g.fillStyle=p.accent;g.beginPath();g.arc(0,-h*.14,w*.16,0,Math.PI*2);g.fill();g.restore();}
-  if(s.item.label&&env.estilo){const st=env.estilo, marker=st.marcadores.lugar, guide=st.trazos.guia, parts=String(s.item.label).split(' · '), la=parts[0], lb=parts.slice(1).join(' · '), tw=Math.max(measureToken(st.txt('instalacion.a'),g,la),lb?measureToken(st.txt('instalacion.b'),g,lb):0)*env.U, fitsR=point.x+w*.55+14*env.U+tw<env.W-8*env.U, fitsL=point.x-w*.55-14*env.U-tw>8*env.U, left=s.item.labelSide?s.item.labelSide==='izq':(fitsR?false:fitsL?true:point.x>env.W*.5), x=w*.55*(left?-1:1),y=-h*.45, m=marker.tam*env.U;g.strokeStyle=st.col(guide.color);g.lineWidth=guide.grosor*env.U;g.beginPath();g.moveTo(0,-h*.2);g.lineTo(x*.55,y);g.lineTo(x,y);g.stroke();g.fillStyle=st.col(marker.relleno);g.strokeStyle=st.col(marker.borde);g.lineWidth=marker.grosor*env.U;g.fillRect(-m/2,-h*.2-m/2,m,m);g.strokeRect(-m/2,-h*.2-m/2,m,m);drawScaled(st.txt('instalacion.a'),g,env.U,la,x+(left?-12:12)*env.U,y-8*env.U,{maxWidth:400,align:left?'right':'left'});if(lb)drawScaled(st.txt('instalacion.b'),g,env.U,lb,x+(left?-12:12)*env.U,y-8*env.U+st.txt('instalacion.a').size*env.U*1.05,{maxWidth:Math.max(120,Math.min(400,(left?point.x+x-20*env.U:env.W-(point.x+x)-20*env.U)/env.U)),align:left?'right':'left'});}
+  if(s.item.label&&env.estilo)drawSiteLabel(g,s,env,point,w,h);
   g.restore();
  },
  demo:{id:'demo-site-'+kind,type:'site.'+kind,at:[50.33,29.25],label:kind==='port'?'Kharg · terminal':kind==='refinery'?'Abadán · refinería':kind,t:0,dur:8,out:7,states:[{at:3,state:'hit'},{at:3.4,state:'burning'},{at:6,state:'ruined'}]},

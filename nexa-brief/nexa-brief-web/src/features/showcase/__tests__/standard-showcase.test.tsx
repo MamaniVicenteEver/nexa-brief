@@ -97,6 +97,27 @@ function setup(handler: (path: string, options?: { method?: string }) => unknown
 const response = (path: string) =>
   path.endsWith("/catalog") ? catalog : { schema_version: 1, designs: [rough, design] };
 
+it("muestra el título editorial de un personaje de capas y permite buscarlo por su ID", async () => {
+  const character = {
+    ...catalog.entries[1],
+    id: "capas.titanes-internal-whistleblower",
+    name: "capas.titanes-internal-whistleblower",
+    label: "Denunciante · Revela el sobre",
+    family: "capas",
+    summary: "Para representar una filtración interna.",
+    preview_url: "/api/v1/explainer/files/_tools/explainer-kit/capas/assets/titanes-internal-whistleblower/reveals-envelope.webp",
+  };
+  setup((path) =>
+    path.endsWith("/catalog")
+      ? { ...catalog, entries: [character] }
+      : { schema_version: 1, designs: [{ ...design, state: "produccion" }] },
+  );
+  const card = await screen.findByRole("article", { name: character.label });
+  expect(within(card).getByText(character.summary)).toBeDefined();
+  fireEvent.change(screen.getByPlaceholderText(/buscar/i), { target: { value: character.id } });
+  expect(screen.getByRole("article", { name: character.label })).toBeDefined();
+});
+
 it("abre desde Plantillas el proyecto elegido en la sección Sandbox", async () => {
   window.history.replaceState(null, "", "/showcase?section=prueba&design=one");
   try {

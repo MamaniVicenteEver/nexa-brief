@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "guion": "assets/script.json",
+  "luz": {
+    "estilo": "v3-cine",
+    "campo": "segments[].plan.luzCine",
+    "ejemplo": {"ancla": "terminal", "centro": "Puerto", "dur": 5, "radio": 0.44, "intensidad": 0.18},
+    "reglas": "Opcional. El centro es lon/lat o un nombre de escena.places. Usa una palabra dicha en el segmento; palabra#2 elige la segunda ocurrencia. Espacia los focos. Usa la luz para revelar un lugar importante en los dos formatos y conserva la composición oscura en el resto."
+  },
+  "sonido": {
+    "estilos": "Cualquier estilo de Atlas en Movimiento con plan explícito.",
+    "fondo": {"campo": "escena.audioCine", "ejemplo": {"fondo": "industrial-hum", "gananciaDb": -25, "continuo": true, "componentes": true}},
+    "segmento": {"campo": "segments[].plan.sonidoCine", "ejemplo": {"nivelFondoDb": -6, "efectos": [{"sfx": "whoosh", "ancla": "terminal", "dur": 0.8, "gananciaDb": -26}]}},
+    "componente": {"campo": "segments[].plan.componentes[].sfxCine", "ejemplo": {"sfx": "ui-tick", "dur": 0.18, "gananciaDb": -26}},
+    "tropas": {
+      "componentes": ["unit.advance", "army.advance"],
+      "campo": "segments[].plan.componentes[].sfxCine",
+      "predeterminado": "troops-march",
+      "referencias": [
+        {"sfx": "troops-battle-cries", "usar": "Gritos de grupo en una carga o choque visible. Úsalos como recreación sonora breve.", "dur": 3.5},
+        {"sfx": "troops-war-drums", "usar": "Percusión grave para anticipar o acompañar un avance tenso.", "dur": 5},
+        {"sfx": "troops-march", "usar": "Cadencia de marcha en columnas, formaciones o desplazamientos coordinados.", "dur": 6}
+      ],
+      "combate": [
+        {"sfx": "troops-gunfire", "usar": "Ráfagas breves cuando el guion muestra contacto o un avance bajo fuego.", "dur": 4.5},
+        {"sfx": "battlefield-firefight", "usar": "Ambiente localizado de enfrentamiento amplio o asedio. Usa una sola capa por escena y completa con un impacto puntual si el plano lo muestra.", "dur": 7}
+      ],
+      "reglas": "Elige una opción por avance. Si varias fichas representan el mismo movimiento, comparte un solo efecto. Mantén el diálogo inteligible. En V3 Cine cada explosión o impacto visible conserva un efecto sincronizado."
+    },
+    "catalogo": "/api/v1/explainer/files/bundled/nodeatlas/atlas-en-movimiento/engine/tactico/sfx.json",
+    "biblioteca": "/api/v1/library/sounds",
+    "referencias_componentes": "Cada ficha expone data.sonido.referencias con ID estable, título, descripción, usos, licencia y huella del archivo. En el perfil con biblioteca registrada incluye asset_id y recurso_url para reutilizar el mismo sonido. En Atlas, usa el ID del efecto en sfxCine. Para otros videos, resuelve recurso_url a través de la biblioteca compartida. Los efectos que aparecen solo como referencia se añaden cuando la escena los necesita.",
+    "reglas": "V3 Cine usa por defecto un fondo continuo, suave bajo la voz, y los sonidos de los componentes. Puedes elegir otro fondo del catálogo, reducirlo por segmento o usar audioCine:false para una versión sin mezcla cinematográfica. En modo continuo, null reduce el fondo; en un plan no continuo puede silenciarlo. En los otros estilos, las opciones de audio son explícitas. Los efectos se disparan en el tiempo del componente, incluso en el impacto animado. Usa sfxCine:false para silenciar un componente, true para recuperar su efecto predeterminado o un ID o cue para sustituirlo. Los sonidos disponibles aparecen en data.sonidos_de_componente de las fichas. El host guarda la voz original, el master del estilo y el informe de tiempos y licencias."
+  },
+  "ritmo": [
+    "Abre con el primer hecho o pregunta significativa y coloca el título donde la voz haga espacio.",
+    "Alterna contexto, revelación y pausa según la historia. Reserva los focos de luz y los efectos para los puntos de giro.",
+    "Para pasar del mapa al archivo, comparte un lugar, silueta o dirección entre los dos planos y cruza en la misma ancla de voz.",
+    "Cierra recuperando un lugar o imagen de la apertura cuando ayude a entender su consecuencia."
+  ]
+}

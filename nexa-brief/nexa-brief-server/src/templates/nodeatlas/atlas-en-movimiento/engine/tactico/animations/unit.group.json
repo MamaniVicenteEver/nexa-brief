@@ -141,5 +141,30 @@
   },
   "dependsOn": [
     "engine/tactico/sprites/sprites.json"
-  ]
+  ],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "footsteps",
+        "title": "Pasos coordinados",
+        "description": "Cadencia de pisadas en grupo.",
+        "recommended_uses": [
+          "Formación terrestre y marcha pausada"
+        ],
+        "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+        "license": "CC0"
+      },
+      {
+        "id": "troops-march",
+        "title": "Marcha coordinada",
+        "description": "Cadencia rítmica de redoblante para acompañar una formación.",
+        "recommended_uses": [
+          "Marcha o desplazamiento organizado de tropas"
+        ],
+        "sha256": "64fabb65e77bc1b309f5ae6e8ba63de053161673a5122653e439f3ed4e08d14c",
+        "license": "CC0"
+      }
+    ]
+  }
 }

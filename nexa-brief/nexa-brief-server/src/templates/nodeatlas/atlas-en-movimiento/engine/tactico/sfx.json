@@ -19,7 +19,12 @@
       "fade_out": 0.6,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Motor diésel naval",
+      "description": "Motor grave continuo de una embarcación.",
+      "recommended_uses": [
+        "Convoy, patrulla o buque en movimiento"
+      ]
     },
     {
       "id": "ship-horn",
@@ -38,7 +43,12 @@
       "fade_out": 0.3,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Bocina de barco",
+      "description": "Aviso de bocina grave de embarcación.",
+      "recommended_uses": [
+        "Puerto, salida o llegada de un carguero"
+      ]
     },
     {
       "id": "helicopter",
@@ -57,7 +67,12 @@
       "fade_out": 0.5,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Rotor de helicóptero",
+      "description": "Golpe rítmico de palas en vuelo.",
+      "recommended_uses": [
+        "Sobrevuelo o entrada de helicóptero"
+      ]
     },
     {
       "id": "jet-pass",
@@ -76,7 +91,12 @@
       "fade_out": 0.35,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Pasada de reactor",
+      "description": "Paso breve de un avión a reacción.",
+      "recommended_uses": [
+        "Sobrevuelo rápido o despegue"
+      ]
     },
     {
       "id": "bomber-prop",
@@ -96,7 +116,12 @@
       "loop": false,
       "source_in": 0,
       "substitute": true,
-      "note": "Avión de hélice genérico, no bombardero identificado."
+      "note": "Avión de hélice genérico, no bombardero identificado.",
+      "title": "Motor de hélice",
+      "description": "Motor y giro de hélices de avión.",
+      "recommended_uses": [
+        "Avión de transporte o bombardero de hélice"
+      ]
     },
     {
       "id": "bomber-jet",
@@ -115,7 +140,12 @@
       "fade_out": 0.5,
       "loop": true,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Motor de reactor sostenido",
+      "description": "Motor de reacción de mayor duración.",
+      "recommended_uses": [
+        "Fondo localizado de bombardero en vuelo"
+      ]
     },
     {
       "id": "bomb-whistle",
@@ -135,7 +165,12 @@
       "loop": false,
       "source_in": 0,
       "substitute": true,
-      "note": "Proyectil genérico; no es una bomba identificada."
+      "note": "Proyectil genérico; no es una bomba identificada.",
+      "title": "Silbido de caída",
+      "description": "Silbido rápido anterior a un impacto.",
+      "recommended_uses": [
+        "Caída, lanzamiento o proyectil animado"
+      ]
     },
     {
       "id": "explosion-near",
@@ -154,7 +189,12 @@
       "fade_out": 0.4,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Explosión cercana",
+      "description": "Estallido con cuerpo grave y cola breve.",
+      "recommended_uses": [
+        "Impacto principal o explosión visible"
+      ]
     },
     {
       "id": "explosion-far",
@@ -173,7 +213,12 @@
       "fade_out": 0.4,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Explosión lejana",
+      "description": "Estallido breve y más apagado.",
+      "recommended_uses": [
+        "Explosión al fondo o segundo plano"
+      ]
     },
     {
       "id": "water-impact",
@@ -193,7 +238,12 @@
       "loop": false,
       "source_in": 4.2,
       "substitute": true,
-      "note": "Cola de compuesto cañón/silbido/agua desde 4.2 s; recorte provisional sin aprobación auditiva."
+      "note": "Cola de compuesto cañón/silbido/agua desde 4.2 s; recorte provisional sin aprobación auditiva.",
+      "title": "Impacto en el agua",
+      "description": "Caída y salpicadura de un impacto naval.",
+      "recommended_uses": [
+        "Impacto junto al barco o en un mapa naval"
+      ]
     },
     {
       "id": "missile-pass",
@@ -213,7 +263,12 @@
       "loop": false,
       "source_in": 0,
       "substitute": true,
-      "note": "Lanzamiento de diseño sci-fi, no una pasada realista."
+      "note": "Lanzamiento de diseño sci-fi, no una pasada realista.",
+      "title": "Pasada de misil",
+      "description": "Barrido estilizado para el vuelo de un misil.",
+      "recommended_uses": [
+        "Lanzamiento o trayectoria animada"
+      ]
     },
     {
       "id": "torpedo",
@@ -233,7 +288,12 @@
       "loop": false,
       "source_in": 0,
       "substitute": true,
-      "note": "Motor naval grave, no propulsión de torpedo ni burbujas submarinas."
+      "note": "Motor naval grave, no propulsión de torpedo ni burbujas submarinas.",
+      "title": "Motor submarino estilizado",
+      "description": "Motor amortiguado usado como referencia submarina.",
+      "recommended_uses": [
+        "Trayectoria bajo el agua"
+      ]
     },
     {
       "id": "sonar-ping",
@@ -252,7 +312,12 @@
       "fade_out": 0.25,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Pulso de sonar",
+      "description": "Pulso electrónico corto y nítido.",
+      "recommended_uses": [
+        "Búsqueda submarina, alcance o detección en mapa"
+      ]
     },
     {
       "id": "industrial-hum",
@@ -271,7 +336,12 @@
       "fade_out": 0.6,
       "loop": true,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Ambiente industrial grave",
+      "description": "Murmullo continuo de maquinaria.",
+      "recommended_uses": [
+        "Instalación, refinería o ambiente continuo"
+      ]
     },
     {
       "id": "hit-soft",
@@ -291,7 +361,12 @@
       "loop": false,
       "source_in": 0.25,
       "substitute": true,
-      "note": "Fragmento de transición con barrido; no golpe seco aislado."
+      "note": "Fragmento de transición con barrido; no golpe seco aislado.",
+      "title": "Golpe suave de transición",
+      "description": "Barrido breve para puntuar un cambio.",
+      "recommended_uses": [
+        "Entrada de documento o cambio editorial"
+      ]
     },
     {
       "id": "whoosh",
@@ -310,7 +385,12 @@
       "fade_out": 0.2,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Barrido de transición",
+      "description": "Barrido ligero de una sola entrada.",
+      "recommended_uses": [
+        "Cambio de escena, ruta o revelación de mapa"
+      ]
     },
     {
       "id": "riser",
@@ -329,7 +409,12 @@
       "fade_out": 0.12,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Ascenso de tensión",
+      "description": "Subida gradual que prepara una entrada.",
+      "recommended_uses": [
+        "Apertura o cambio de capítulo"
+      ]
     },
     {
       "id": "ui-tick",
@@ -348,7 +433,12 @@
       "fade_out": 0.12,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Clic discreto",
+      "description": "Pulso corto para acompañar un rótulo o dato.",
+      "recommended_uses": [
+        "Dato, indicador, etiqueta o subtítulo"
+      ]
     },
     {
       "id": "water-impact-far",
@@ -368,7 +458,12 @@
       "loop": false,
       "source_in": 2.6,
       "substitute": true,
-      "note": "Compuesto cañón/agua: cola provisional desde 2.6 s, pendiente de escucha."
+      "note": "Compuesto cañón/agua: cola provisional desde 2.6 s, pendiente de escucha.",
+      "title": "Impacto acuático lejano",
+      "description": "Salpicadura con sensación de distancia.",
+      "recommended_uses": [
+        "Impacto naval secundario"
+      ]
     },
     {
       "id": "footsteps",
@@ -387,7 +482,12 @@
       "fade_out": 0.12,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Pasos coordinados",
+      "description": "Cadencia de pisadas en grupo.",
+      "recommended_uses": [
+        "Formación terrestre y marcha pausada"
+      ]
     },
     {
       "id": "drone-buzz",
@@ -401,7 +501,12 @@
       "fade_out": 0.2,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Zumbido de dron",
+      "description": "Zumbido sostenido de un dron.",
+      "recommended_uses": [
+        "Dron o enjambre en movimiento"
+      ]
     },
     {
       "id": "crowd-siren",
@@ -415,7 +520,127 @@
       "fade_out": 0.2,
       "loop": false,
       "source_in": 0,
-      "substitute": false
+      "substitute": false,
+      "title": "Multitud con sirena",
+      "description": "Ruido de multitud con una señal de alarma.",
+      "recommended_uses": [
+        "Fondo urbano o alarma estilizada"
+      ]
+    },
+    {
+      "id": "troops-battle-cries",
+      "file": "assets/sfx/troops-battle-cries.mp3",
+      "author": "egomassive",
+      "duration": 4.675918,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/egomassive/sounds/536791/",
+      "download_url": "https://cdn.freesound.org/previews/536/536791_1415754-hq.mp3",
+      "provider": "freesound",
+      "provider_sound_id": "536791",
+      "sha256": "5c36452a86121c9b493f0810937b68b81e727770c9a0a9722658bc0959b58650",
+      "gain_db": -19,
+      "fade_in": 0.12,
+      "fade_out": 0.55,
+      "loop": false,
+      "source_in": 0,
+      "title": "Gritos de grupo",
+      "description": "Voces de grupo usadas como recreación de un avance.",
+      "recommended_uses": [
+        "Carga, irrupción o choque visible"
+      ]
+    },
+    {
+      "id": "troops-war-drums",
+      "file": "assets/sfx/troops-war-drums.mp3",
+      "author": "Sclolex",
+      "duration": 15.048,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Sclolex/sounds/209546/",
+      "download_url": "https://cdn.freesound.org/previews/209/209546_985466-hq.mp3",
+      "provider": "freesound",
+      "provider_sound_id": "209546",
+      "sha256": "ae71ef0100c79bef3d4f17f4544e8050d4e7a3578a0157abad6dc9213a371393",
+      "gain_db": -22,
+      "fade_in": 0.28,
+      "fade_out": 0.7,
+      "loop": false,
+      "source_in": 0,
+      "title": "Tambores graves",
+      "description": "Percusión grave y espaciada para acumular tensión.",
+      "recommended_uses": [
+        "Avance tenso o antes de una entrada"
+      ]
+    },
+    {
+      "id": "troops-march",
+      "file": "assets/sfx/troops-march.mp3",
+      "author": "aUREa",
+      "duration": 10.44898,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/aUREa/sounds/475246/",
+      "download_url": "https://cdn.freesound.org/previews/475/475246_542096-hq.mp3",
+      "provider": "freesound",
+      "provider_sound_id": "475246",
+      "sha256": "64fabb65e77bc1b309f5ae6e8ba63de053161673a5122653e439f3ed4e08d14c",
+      "gain_db": -20,
+      "fade_in": 0.25,
+      "fade_out": 0.6,
+      "loop": false,
+      "source_in": 0,
+      "title": "Marcha coordinada",
+      "description": "Cadencia rítmica de redoblante para acompañar una formación.",
+      "recommended_uses": [
+        "Marcha o desplazamiento organizado de tropas"
+      ]
+    },
+    {
+      "id": "troops-gunfire",
+      "file": "assets/sfx/troops-gunfire.mp3",
+      "author": "alanmcki",
+      "duration": 40.176,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/alanmcki/sounds/326442/",
+      "download_url": "https://cdn.freesound.org/previews/326/326442_5564376-hq.mp3",
+      "provider": "freesound",
+      "provider_sound_id": "326442",
+      "sha256": "2e6982f2130a6be91affca927a0a7b1ed3e6acd97eafb62da503aea964c2364a",
+      "gain_db": -18,
+      "fade_in": 0.14,
+      "fade_out": 0.7,
+      "loop": false,
+      "source_in": 0,
+      "title": "Disparos de grupo",
+      "description": "Ráfagas de recreación sonora a varias distancias.",
+      "recommended_uses": [
+        "Contacto breve o avance bajo fuego"
+      ]
+    },
+    {
+      "id": "battlefield-firefight",
+      "file": "assets/sfx/battlefield-firefight.mp3",
+      "author": "TheBuilder15",
+      "duration": 20.427755,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/TheBuilder15/sounds/404334/",
+      "download_url": "https://cdn.freesound.org/previews/404/404334_6090639-hq.mp3",
+      "provider": "freesound",
+      "provider_sound_id": "404334",
+      "sha256": "eefa32f4d81d89273ed095c799ee8cab2250504cd26bb77a6502b8f6b1477ac5",
+      "gain_db": -25,
+      "fade_in": 0.14,
+      "fade_out": 0.7,
+      "loop": false,
+      "source_in": 0,
+      "title": "Ambiente de combate en escala",
+      "description": "Composición sonora de ráfagas e impactos a distancia.",
+      "recommended_uses": [
+        "Asedio o enfrentamiento amplio"
+      ]
     }
   ],
   "aliases": {

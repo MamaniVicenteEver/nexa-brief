@@ -1,0 +1,1224 @@
+--- a/src/core/agente/designs/__init__.py
++++ b/src/core/agente/designs/__init__.py
+@@ -33,6 +33,10 @@
+     from src.core.agent.registry import packages
+ 
+     package = packages(settings.templates_dir).get(design_id)
++    if package is None and design_id in {"vida-en-escena", "promo-silhouette", "sovereign-reel"}:
++        # Reuse the existing canonical Showcase definition and its adjacent agent flow.
++        from src.core.agent.design_context import _package
++        package = _package(settings.templates_dir, design_id)
+     if package is not None:
+         return package.load_adapter()
+     return importlib.import_module(f"{__name__}.{entry['adaptador']}")
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -13,6 +13,7 @@
+     "google-auth-oauthlib>=1.4.0",
+     "google-genai>=2.8.0",
+     "httpx>=0.28.1",
++    "jsonschema>=4.23,<5",
+     "numpy>=2.0.0",
+     "onnxruntime<1.20",
+     "openai>=2.41.1",
+--- a/src/core/explainer/producer.py
++++ b/src/core/explainer/producer.py
+@@ -729,7 +729,10 @@
+                 raise ValueError(f"{category.display_name} usa el pipeline de plantillas, no el motor explainer")
+             # Cualquier diseño del kit sirve en cualquier categoría explainer (p. ej. una plantilla
+             # de History en un video de Tech): el video pertenece a la categoría desde la que se crea.
+-            if design not in available_design_ids():
++            staged_native = external_editorial and (category_path, design) in {
++                ("node_action", "vida-en-escena"), ("node_visual", "promo-silhouette"),
++                ("node_visual", "sovereign-reel")}
++            if design not in available_design_ids() and not staged_native:
+                 raise ValueError(f"diseño desconocido: '{design}'")
+             from src.core.explainer.native_production import NATIVE_DESIGNS, selected_style
+             from src.core.explainer.native_production import refresh_native_designs
+--- a/src/core/agente/review.py
++++ b/src/core/agente/review.py
+@@ -79,7 +79,7 @@
+ 
+ 
+ async def inspect_video(root: Path, sampled_times: list[float], prepare=None, *, strict: bool = False,
+-                  orientation: str = "16x9") -> tuple[dict[float, bytes], list[float]]:
++                  orientation: str = "16x9", selector: str = "#stage canvas") -> tuple[dict[float, bytes], list[float]]:
+     """Cuadros del video en esos segundos y los segundos en los que algo tapa lo que se dibuja.
+ 
+     `prepare` (solo para pruebas) recibe la página antes de la primera captura.
+@@ -109,11 +109,21 @@
+                 try:
+                     format_query = "&formato=movil" if orientation == "9x16" else ""
+                     await page.goto(f"{video_url}?t={time_seconds}{format_query}", wait_until="domcontentloaded", timeout=180000)
+-                    await page.wait_for_function("document.querySelectorAll('#stage canvas').length > 0", timeout=180000)
++                    if selector not in {"#stage canvas", "#stage svg", "canvas[data-sovereign]", "canvas[data-vida]"}:
++                        raise ReviewError("unsupported player")
++                    await page.wait_for_function("selector => document.querySelectorAll(selector).length > 0", arg=selector, timeout=180000)
++                    if selector == "#stage svg":
++                        ok = await page.evaluate("() => window.__promoInfo?.engine === 'stencil' && !!window.__promoInfo.library && window.__promoInfo.libraryFailed.length === 0")
++                        if not ok: raise ReviewError("Stencil resources could not be loaded")
++                    elif selector == "canvas[data-sovereign]":
++                        await page.wait_for_function("window.__promo && window.__sovereign", timeout=180000)
++                    elif selector == "canvas[data-vida]":
++                        await page.wait_for_function("window.__promo && window.__vida", timeout=180000)
+                     if prepare is not None:
+                         await prepare(page)
+                     captured_frame = await _wait_for_stable_frame(page)
+-                    await page.evaluate(HIDE_EXTERNAL_CANVASES)
++                    if selector not in {"canvas[data-sovereign]", "canvas[data-vida]"}:
++                        await page.evaluate(HIDE_EXTERNAL_CANVASES)
+                     stage_frame = await page.screenshot(type="png", timeout=300000)
+                     if strict and javascript_errors:
+                         logger.error("agente_revision_error_javascript", error=javascript_errors[0][:300])
+@@ -155,6 +165,8 @@
+         manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+         duration = float(manifest.get("duration_seconds") or 0)
+         sampled_times = sample_times(duration)
++        if record["design"] in {"promo-silhouette", "sovereign-reel", "vida-en-escena"} and 0 < duration < 8:
++            sampled_times = sorted({0.0, round(duration / 2, 3), round(max(0.0, duration - 0.05), 3)})
+         module = flow.adapter(record)
+         if prepare is None:
+             prepare = getattr(module, "prepare_review", None)
+@@ -165,9 +177,11 @@
+             captured_frames, occluded_times = {}, []
+             for orientation in formats:
+                 if orientation == "16x9":
+-                    current_frames, blocked_times = await inspect_video(root, sampled_times, prepare=prepare, strict=True)
++                    selector = {"promo-silhouette":"#stage svg", "sovereign-reel":"canvas[data-sovereign]", "vida-en-escena":"canvas[data-vida]"}.get(record["design"], "#stage canvas")
++                    current_frames, blocked_times = await inspect_video(root, sampled_times, prepare=prepare, strict=True, selector=selector)
+                 else:
+-                    current_frames, blocked_times = await inspect_video(root, sampled_times, prepare=prepare, strict=True, orientation=orientation)
++                    selector = {"sovereign-reel":"canvas[data-sovereign]", "vida-en-escena":"canvas[data-vida]"}.get(record["design"], "#stage canvas")
++                    current_frames, blocked_times = await inspect_video(root, sampled_times, prepare=prepare, strict=True, orientation=orientation, selector=selector)
+                 if set(current_frames) != set(sampled_times) or any(is_empty_frame(frame) for frame in current_frames.values()):
+                     raise ReviewError(f"the player showed an empty frame in {orientation}; review the scenes")
+                 if orientation == "16x9" or not captured_frames:
+@@ -178,7 +192,8 @@
+         if occluded_times:
+             raise ReviewError("something obscures the video text; the team must review it before proceeding")
+         if catalog.thumbnail_enabled(record["design"]):
+-            write_poster(root, captured_frames[POSTER_TIME])
++            poster_at = POSTER_TIME if POSTER_TIME in captured_frames else sampled_times[len(sampled_times) // 2]
++            write_poster(root, captured_frames[poster_at])
+         if flow.publishes_by_stage(record):
+             await _wait_for_publication(producer, production_id, root, duration)
+         else:
+--- a/src/core/agente/flow.py
++++ b/src/core/agente/flow.py
+@@ -119,6 +119,8 @@
+     elif rec.get("agente_post") == "running":
+         post_stage = "miniaturas" if rec.get("agente_post_kind") == "publicacion" else "revision"
+         out.update(etapa=post_stage, progreso=max(progress, 90), estado="processing", siguiente="consultar_trabajo")
++    elif wait == "human_review":
++        out.update(estado="needs_review", etapa="revision", siguiente="resultado")
+     elif stage == "listo":
+         out.update(estado="completed", siguiente="resultado")
+     elif wait == "failed" or rec.get("state") == "failed":
+--- a/src/presentation/api/routers/agente.py
++++ b/src/presentation/api/routers/agente.py
+@@ -584,6 +584,10 @@
+     if agent_motion.matches(production_id):
+         return await _run_stage(agent_motion.result(production_id))
+     record = _own(production_id)
++    if record.get("design") in {"promo-silhouette", "sovereign-reel", "vida-en-escena"} and record.get("agente_wait") == "human_review":
++        return {"job_id": production_id, "estado": "needs_review", "titulo": record["topic"],
++                "ubicacion": "Preparación", "listo_para_grabar": False, "grabado": False,
++                "human_approval_required": True}
+     if record.get("agente_stage") != "listo":
+         raise _fail(409, "ERR_WRONG_STAGE")
+     from src.core.explainer.catalog import get_video
+--- /dev/null
++++ b/src/core/agente/designs/native_asset_plan.py
+@@ -0,0 +1,90 @@
++"""Validate and plan native scene assets without I/O or profile mutation.
++
++The caller MUST authorize each supplied asset ID for its job before resolving it.
++This module intentionally does not create a production or advertise support.
++"""
++from __future__ import annotations
++import copy
++import math
++import re
++from pathlib import Path
++
++from .native_scene_preflight import validate
++
++_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$')
++_ALIAS = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$')
++# External payloads may contain text and component IDs, never addressable URLs or paths.
++_UNSAFE = re.compile(r'(?:https?:|file:|data:|[<>/\\\x00-\x1f\x7f])', re.I)
++_ALLOWED_EXT = frozenset({'.png', '.jpg', '.jpeg', '.webp'})
++
++
++class InvalidPlan(ValueError):
++    pass
++
++
++def _safe_strings(value):
++    if isinstance(value, str):
++        if len(value) > 10000 or _UNSAFE.search(value):
++            raise InvalidPlan('Scene contains a URL or path')
++    elif isinstance(value, dict):
++        for key, item in value.items():
++            if not isinstance(key, str) or _UNSAFE.search(key) or key.lower() in {'src', 'url', 'href', 'file'}:
++                raise InvalidPlan('Scene contains an unsafe key')
++            _safe_strings(item)
++    elif isinstance(value, float) and not math.isfinite(value):
++        raise InvalidPlan('Scene contains a non-finite number')
++    elif isinstance(value, list):
++        if len(value) > 10000:
++            raise InvalidPlan('Scene contains too many items')
++        for item in value: _safe_strings(item)
++
++
++def plan(templates: Path, design: str, scene: dict, authorize):
++    """Return (scene, copies); authorize(id) returns an authorized file Path.
++
++    Native Sovereign `assets` values are asset IDs. They are replaced by
++    generated paths relative to scene.json. Stencil is intentionally silent.
++    No arbitrary file names or paths are accepted from the client.
++    """
++    if design not in {'sovereign-reel', 'promo-silhouette'} or not isinstance(scene, dict):
++        raise InvalidPlan('Unsupported scene')
++    scene = copy.deepcopy(scene)
++    _safe_strings(scene)
++    if design == 'promo-silhouette':
++        if 'audio' not in scene or scene['audio'] is not None:
++            raise InvalidPlan('Stencil requires explicit silent audio')
++        result = validate(templates, design, scene)
++        if not result['valid']: raise InvalidPlan('Invalid scene')
++        return scene, []
++    if 'audio' in scene:
++        raise InvalidPlan('Sovereign audio integration is not implemented')
++    assets = scene.get('assets', {})
++    if not isinstance(assets, dict) or len(assets) > 200:
++        raise InvalidPlan('Invalid asset map')
++    copies = []
++    for alias, asset_id in assets.items():
++        if not isinstance(alias, str) or not _ALIAS.fullmatch(alias) or not isinstance(asset_id, str) or not _ID.fullmatch(asset_id):
++            raise InvalidPlan('Invalid asset ID')
++        source = authorize(asset_id)
++        if not isinstance(source, Path) or source.is_symlink() or not source.is_file():
++            raise InvalidPlan('Asset unavailable or unauthorized')
++        ext = source.suffix.lower()
++        if ext not in _ALLOWED_EXT:
++            raise InvalidPlan('Unsupported asset type')
++        destination = f'media/{alias}{ext}'
++        scene['assets'][alias] = destination
++        copies.append((source, destination))
++    # Check every asset reference, including nested layer and texture data.
++    known=set(assets)
++    def check_refs(value):
++        if isinstance(value,dict):
++            for key,item in value.items():
++                if key in {'asset','image'} and item is not None and (not isinstance(item,str) or item not in known):
++                    raise InvalidPlan('Scene refers to an unavailable asset')
++                check_refs(item)
++        elif isinstance(value,list):
++            for item in value: check_refs(item)
++    check_refs({k:v for k,v in scene.items() if k != 'assets'})
++    result = validate(templates, design, scene)
++    if not result['valid']: raise InvalidPlan('Invalid scene')
++    return scene, copies
+--- /dev/null
++++ b/src/core/agente/designs/native_editorial.py
+@@ -0,0 +1,66 @@
++"""Shared native editorial draft: no approval, publication or rendering."""
++from __future__ import annotations
++import json
++
++from src.core.agente import flow
++
++
++def scene_times(root, design):
++    if design == 'promo-silhouette':
++        data=json.loads((root/'assets/timeline.json').read_text(encoding='utf-8'))
++        return [{'segmento':f's{i:02d}','scene_id':r['id'],'inicio_s':float(r['start']),'texto':r['type']} for i,r in enumerate(data['scenes'][:999],1)]
++    if design == 'sovereign-reel':
++        data=json.loads((root/'assets/scene.json').read_text(encoding='utf-8'))
++        return [{'segmento':f's{i:02d}','scene_id':r['id'],'inicio_s':float(r['t0']),'texto':r.get('label','shot')} for i,r in enumerate(data['shots'][:999],1)]
++    if design == 'vida-en-escena':
++        data=json.loads((root/'work/vida-compiled.json').read_text(encoding='utf-8'))
++        return [{'segmento':f's{i:02d}','scene_id':r['id'],'inicio_s':float(r['start']),'texto':'escena'} for i,r in enumerate(data['scenes'][:999],1)]
++    raise ValueError('Unsupported design')
++
++
++def context(rec, root):
++    from src.core.agente import publication
++    if root is None:raise flow.StageError([{'campo':'job','problema':'episode missing'}], 'ERR_WRONG_STAGE')
++    return publication.publication_context(root,design_id=rec['design'],category=rec['category_path'],
++        example_payload=publication.publication_example(),segments=scene_times(root,rec['design']))
++
++
++async def deliver(producer, rec, body, write):
++    from pydantic import ValidationError
++    from src.core.agente import publication
++    from src.core.explainer.publishing.package import PublishPackage
++    root=flow.root_of(producer,rec)
++    try:
++        payload=publication.PublicationInput.model_validate(body)
++        if payload.thumbnail.chosen != 'A':
++            raise ValueError('Only text-only thumbnail is available for draft review')
++        research=json.loads((root/'research.json').read_text(encoding='utf-8')).get('sources',[])
++        rows=scene_times(root,rec['design'])
++        starts={row['segmento']:row['inicio_s'] for row in rows}
++        licenses=json.loads((root/'licencias.json').read_text(encoding='utf-8')).get('medios',[]) if (root/'licencias.json').is_file() else []
++        package=publication.build_package_data(payload,category=rec['category_path'],segment_starts=starts,
++                                               research=research,licenses=licenses)
++        # Unreviewed image alternatives are briefs, not cleared image files.
++        package['thumbnail']['with_image']['image']=None
++        if package['thumbnail'].get('tabloid'):package['thumbnail']['tabloid']['image']=None
++        PublishPackage.model_validate(package)
++    except (ValidationError,ValueError,KeyError,OSError) as exc:
++        raise flow.StageError([{'campo':'publicacion','problema':'invalid editorial draft or scene anchors'}]) from exc
++    draft_path=root/'work/publication-draft.json'
++    manifest_path=root/'manifest.json'
++    previous_manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
++    previous_draft=json.loads(draft_path.read_text(encoding='utf-8')) if draft_path.is_file() else None
++    manifest={**previous_manifest,'status':'requiere revisión humana','editorial_status':'draft',
++              'human_approval_required':True,'ready_to_record':False}
++    try:
++        write(draft_path,package)
++        write(manifest_path,manifest)
++        await producer._update(rec['production_id'],agente_stage='publicacion',agente_wait='human_review',
++                               state='incomplete',phase='revision',video_status='requiere revisión humana',
++                               agente_msg='Review the scenes, media rights, editorial draft and thumbnails before approval.')
++    except Exception:
++        write(manifest_path,previous_manifest)
++        if previous_draft is None:draft_path.unlink(missing_ok=True)
++        else:write(draft_path,previous_draft)
++        raise
++    return {'estado':'needs_review','etapa':'revision','siguiente':'resultado','listo_para_grabar':False}
+--- /dev/null
++++ b/src/core/agente/designs/native_scene_preflight.py
+@@ -0,0 +1,71 @@
++"""Pure, side-effect-free native scene preflight; not a producer or authorization.
++
++Call with trusted packaged templates root and a JSON-compatible in-memory scene.
++The result must not be used as proof of media availability, review or readiness.
++"""
++from __future__ import annotations
++import json
++import math
++from pathlib import Path
++from jsonschema import Draft202012Validator
++
++_SCHEMAS = {
++    'vida-en-escena': ('node_action','vida-en-escena','_vida','schema','episode.schema.json'),
++    'promo-silhouette': ('node_visual','promo-silhouette','schema','timeline.schema.json'),
++    'sovereign-reel': ('node_visual','sovereign-reel','_engine','schema','scene.schema.json'),
++}
++
++
++def _schema(templates: Path, design: str) -> dict:
++    if design not in _SCHEMAS:
++        raise ValueError('Unsupported design')
++    path = templates
++    if path.is_symlink():
++        raise ValueError('Invalid schema root')
++    for part in _SCHEMAS[design]:
++        path = path / part
++        if path.is_symlink():
++            raise ValueError('Invalid schema path')
++    schema = json.loads(path.read_text(encoding='utf-8'))
++    if not isinstance(schema, dict):
++        raise ValueError('Invalid schema')
++    # External references could trigger a network request; only local fragments are valid.
++    def check(value):
++        if isinstance(value, dict):
++            for k, v in value.items():
++                if k in ('$ref', '$dynamicRef') and (not isinstance(v, str) or not v.startswith('#/')):
++                    raise ValueError('External schema reference')
++                check(v)
++        elif isinstance(value, list):
++            for v in value: check(v)
++    check(schema)
++    Draft202012Validator.check_schema(schema)
++    return schema
++
++
++def validate(templates: Path, design: str, scene: dict) -> dict:
++    if not isinstance(scene, dict):
++        return {'valid': False, 'issues': [{'field': '$', 'issue': 'Expected an object'}]}
++    validator = Draft202012Validator(_schema(templates, design))
++    errors = list(validator.iter_errors(scene))
++    issues = [{'field': '.'.join(str(v) for v in error.absolute_path) or '$',
++               'issue': 'Does not satisfy the scene schema'} for error in errors[:50]]
++    if issues:
++        return {'valid': False, 'issues': issues}
++    if design == 'vida-en-escena':
++        return {'valid': True, 'issues': []}  # Native compiler validates timing and semantics separately.
++    duration = scene['duration']
++    if isinstance(duration, bool) or not math.isfinite(duration):
++        return {'valid': False, 'issues':[{'field':'duration','issue':'Duration must be finite'}]}
++    collections = [('scenes','start','end'),('credits','start','end')] if design == 'promo-silhouette' else [('shots','t0','t1'),('transitions','t0','t1')]
++    for key, start, end in collections:
++        ids = set()
++        for i, row in enumerate(scene.get(key, [])):
++            a, b = row[start], row[end]
++            if not (math.isfinite(a) and math.isfinite(b) and 0 <= a < b <= duration):
++                issues.append({'field':f'{key}.{i}', 'issue':'Timing must be finite, ordered and within duration'})
++            if key in ('scenes','shots'):
++                ident = row['id']
++                if ident in ids: issues.append({'field':f'{key}.{i}.id','issue':'Duplicate ID'})
++                ids.add(ident)
++    return {'valid': not issues, 'issues': issues[:50]}
+--- /dev/null
++++ b/src/core/agente/designs/native_script.py
+@@ -0,0 +1,41 @@
++"""Shared short-script validation for external native visual designs."""
++import math
++import re
++from src.core.agente import flow
++
++_ID=re.compile(r'^[a-z][a-z0-9_]{1,29}$')
++_FACT=re.compile(r'^fact-[a-zA-Z0-9_-]{1,64}$')
++_CLAIM=re.compile(r'^[A-Z][A-Z0-9_-]{0,15}$')
++_TEXT={'text':2500,'act':30,'tone':80,'on_screen_question':120,'delivery_note':240,'chapter':120,'visual_intent':300}
++
++
++def validate(segments):
++    if not isinstance(segments,list) or not 1 <= len(segments) <= 150:
++        raise flow.StageError([{'campo':'segmentos','problema':'provide 1–150 script segments'}])
++    allowed=set(_TEXT)|{'id','intensity','fact_ids','claim_ids','loop'}
++    clean=[];seen=set()
++    for row in segments:
++        if not isinstance(row,dict) or set(row)-allowed or not isinstance(row.get('id'),str) or not _ID.fullmatch(row['id']) or row['id'] in seen:
++            raise flow.StageError([{'campo':'segmentos','problema':'invalid or duplicate segment'}])
++        seen.add(row['id']); out={'id':row['id']}
++        for key,limit in _TEXT.items():
++            value=row.get(key)
++            if value is not None:
++                out[key]=flow.clean(value,key,max_len=limit)
++        if not out.get('text'): raise flow.StageError([{'campo':'segmentos.text','problema':'text is required'}])
++        if row.get('intensity') is not None:
++            value=row['intensity']
++            if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or not 0<=value<=1:
++                raise flow.StageError([{'campo':'segmentos.intensity','problema':'invalid intensity'}])
++            out['intensity']=value
++        for key,pattern in [('fact_ids',_FACT),('claim_ids',_CLAIM)]:
++            value=row.get(key)
++            if value is not None:
++                if not isinstance(value,list) or len(value)>50 or any(not isinstance(x,str) or not pattern.fullmatch(x) for x in value):
++                    raise flow.StageError([{'campo':'segmentos.'+key,'problema':'invalid identifiers'}])
++                out[key]=list(value)
++        if row.get('loop') is not None:
++            if row['loop'] not in {'abre','cierra','ninguno'}:raise flow.StageError([{'campo':'segmentos.loop','problema':'invalid loop'}])
++            out['loop']=row['loop']
++        clean.append(out)
++    return clean
+--- /dev/null
++++ b/src/core/agente/designs/sovereign_external.py
+@@ -0,0 +1,157 @@
++"""Sovereign external-editorial adapter. No model, recording or publishing is started."""
++from __future__ import annotations
++import json
++import os
++import re
++import tempfile
++from pathlib import Path
++
++from src.config.settings import settings
++from src.core.agente import flow
++from src.core.agent.orchestrator import load_flow
++from src.core.agent.prompt_loader import load_prompt
++from src.core.agent.design_context import _package
++from .native_asset_plan import plan
++from .native_script import validate as validate_script
++from .stencil_stage import initialize_sovereign
++
++DESIGN = 'sovereign-reel'
++PUBLISHES_BY_STAGE = True
++STRICT_REVIEW = True
++REVIEW_FORMATS = ('16x9','9x16')
++BACKGROUND_MEDIA = False
++
++
++def design_flow():
++    return load_flow(_package(settings.templates_dir,DESIGN))
++
++
++def characters(): return []
++
++def durations(): return {'nota': 'La duración se determina por la escena.'}
++
++def plan_request(minutes):
++    if minutes is None: return None, False, []
++    return None, False, [{'campo': 'duracion_min', 'problema': 'Sovereign duration is specified in its scene'}]
++
++def research_limits(): return design_flow().research_limits
++
++def media_limits(): return {'imagenes_min':0,'imagenes_max':48,'imagenes_por_llamada':12,'clips_max':0,'clips_por_llamada':0}
++
++def brief(rec, stage, root=None):
++    stages={'investigacion':'research','guion':'script','medios':'media','escenas':'scenes','publicacion':'publication'}
++    native=stages.get(stage)
++    step=next((s for s in design_flow().input_steps() if s.id == native), None)
++    if not step: raise flow.StageError([{'campo':'etapa','problema':'stage unavailable'}], 'ERR_WRONG_STAGE')
++    result={'etapa':stage,'instrucciones':load_prompt(_package(settings.templates_dir,DESIGN),step)}
++    if stage == 'investigacion': result['limites']=research_limits()
++    if stage == 'medios': result['limites']=media_limits()
++    if stage == 'escenas': result['esquema']='sovereign-scene-v1'
++    if stage == 'publicacion':
++        from .native_editorial import context
++        result['limites']=context(rec,root)
++        result['instrucciones'] += (' Use los IDs s01, s02... del contexto como anclas de capítulos. '
++            'Seleccione miniatura A; el campo de imagen de la alternativa es un marcador y no se usa hasta revisión humana.')
++    return result
++
++
++async def create(producer, *, category, design, topic, description, minutes, short, character,
++                 creation_key=None, request_digest=None):
++    if (category, design) != ('node_visual', DESIGN) or character or short:
++        raise ValueError('Unsupported design request')
++    if not isinstance(creation_key,str) or not re.fullmatch(r'[0-9a-f]{48}',creation_key) or not isinstance(request_digest,str) or not re.fullmatch(r'[0-9a-f]{64}',request_digest):
++        raise ValueError('Idempotent creation is required')
++    rec = await producer.submit(category_path=category, design=design, topic=topic, description=description,
++                                minutes=minutes, auto_record=False, external_editorial=True,
++                                **flow.creation_options(creation_key,request_digest))
++    return await initialize(producer,rec)
++
++
++async def initialize(producer, rec):
++    root=flow.root_of(producer,rec)
++    initialize_sovereign(root, rec)
++    producer._prepare_video(rec,root)
++    return await flow.open_record(producer,rec)
++
++
++async def recover_creation(producer, rec):
++    # The marker binds a preexisting scaffold to the server record and request.
++    root=flow.root_of(producer,rec)
++    if root.exists():
++        initialize_sovereign(root,rec,verify_existing=True)
++        producer._prepare_video(rec,root)
++        return await flow.open_record(producer,rec)
++    return await initialize(producer,rec)
++
++
++async def deliver_script(producer, rec, segments, publication):
++    if publication:
++        raise flow.StageError([{'campo':'publicacion','problema':'publication follows later'}])
++    clean=validate_script(segments)
++    root=flow.root_of(producer,rec)
++    _write(root/'assets/script.json',{'segments':clean})
++    await producer._update(rec['production_id'], agente_stage='medios', agente_wait='input', agente_audio='ready',phase='medios')
++    return {'etapa':'medios'}
++
++
++def _write(path: Path, value):
++    data=json.dumps(value,ensure_ascii=False,allow_nan=False)+'\n'
++    fd,tmp=tempfile.mkstemp(prefix='.native-',dir=path.parent)
++    try:
++        with os.fdopen(fd,'w',encoding='utf-8') as f:
++            f.write(data);f.flush();os.fsync(f.fileno())
++        os.replace(tmp,path)
++    finally:
++        if os.path.exists(tmp): os.unlink(tmp)
++
++
++def scene_context(root, rec):
++    return {'esquema':'sovereign-scene-v1','formato':'16x9 y 9x16','audio':'none'}
++
++
++async def deliver_scene(producer, rec, scene_in):
++    root=flow.root_of(producer,rec)
++    def authorized_current_image(asset_id):
++        # The media stage owns only the image files downloaded into this job.
++        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{2,39}', asset_id): return None
++        p=root/'assets/media'/f'{asset_id}.jpg'
++        if p.is_symlink() or p.parent.is_symlink() or not p.is_file(): return None
++        return p
++    try:
++        scene, copies=plan(settings.templates_dir, DESIGN, scene_in, authorized_current_image)
++        for alias, source_id in scene_in.get('assets',{}).items():
++            scene['assets'][alias]=f'media/{source_id}.jpg'
++        from .sovereign_prepare import validate_compilation
++        await __import__('asyncio').to_thread(validate_compilation, settings.templates_dir, scene)
++
++    except (ValueError,OSError) as exc:
++        raise flow.StageError([{'campo':'escenas','problema':'invalid Sovereign scene or unavailable media'}]) from exc
++    root=flow.root_of(producer,rec)
++    target=root/'assets/scene.json'
++    old=target.read_bytes() if target.exists() else None
++    manifest=root/'manifest.json'
++    old_manifest=manifest.read_bytes()
++    try:
++        _write(target,scene)
++        return await flow.start_post(producer,rec,root,duration=scene['duration'])
++    except Exception:
++        fd,manifest_tmp=tempfile.mkstemp(prefix='.native-',dir=manifest.parent)
++        with os.fdopen(fd,'wb') as f: f.write(old_manifest)
++        os.replace(manifest_tmp,manifest)
++        if old is None: target.unlink(missing_ok=True)
++        else:
++            fd,tmp=tempfile.mkstemp(prefix='.native-',dir=target.parent)
++            with os.fdopen(fd,'wb') as f: f.write(old)
++            os.replace(tmp,target)
++        raise
++
++
++def progress(root):
++    try: data=json.loads((root/'assets/scene.json').read_text(encoding='utf-8'))
++    except (OSError,ValueError): return []
++    return [{'n':i+1,'segundo':row['t0'],'pieza':'shot'} for i,row in enumerate(data.get('shots',[]))]
++
++
++async def deliver_publication(producer, rec, body):
++    from .native_editorial import deliver
++    return await deliver(producer,rec,body,_write)
+--- /dev/null
++++ b/src/core/agente/designs/sovereign_prepare.py
+@@ -0,0 +1,30 @@
++"""Run the existing Sovereign compiler without browser, media fetch or rendering."""
++import json
++import math
++import subprocess
++from pathlib import Path
++
++_PROGRAM = r'''import {readFile} from 'node:fs/promises';import {pathToFileURL} from 'node:url';
++const path=process.argv[1];const m=await import(pathToFileURL(path+'/core/renderer.js'));
++const catalog=JSON.parse(await readFile(path+'/catalog.json','utf8'));
++const palettes=JSON.parse(await readFile(path+'/presets/palettes.json','utf8'));
++let text='';for await(const chunk of process.stdin)text+=chunk;
++const result=m.compileScene(JSON.parse(text),{catalog,palettes});
++console.log(JSON.stringify({duration:result.duration,warnings:result.warnings}));'''
++
++
++def validate_compilation(templates: Path, scene: dict) -> None:
++    engine=templates/'node_visual/sovereign-reel/_engine'
++    if engine.is_symlink() or not (engine/'core/renderer.js').is_file():raise ValueError('Sovereign engine unavailable')
++    payload=json.dumps(scene,ensure_ascii=False,allow_nan=False)
++    if len(payload.encode('utf-8'))>400_000:raise ValueError('Scene too large')
++    try:
++        p=subprocess.run(['node','--input-type=module','-e',_PROGRAM,str(engine)],input=payload,
++                         text=True,capture_output=True,check=False,timeout=30)
++    except (OSError,subprocess.TimeoutExpired) as exc:raise ValueError('Compiler unavailable') from exc
++    if p.returncode:raise ValueError('Native compiler rejected the scene')
++    try: report=json.loads(p.stdout.splitlines()[-1])
++    except (ValueError,IndexError) as exc:raise ValueError('Invalid compiler response') from exc
++    duration=report.get('duration')
++    if isinstance(duration,bool) or not isinstance(duration,(int,float)) or not math.isfinite(duration) or duration<=0 or report.get('warnings'):
++        raise ValueError('Native compiler reported an invalid scene')
+--- /dev/null
++++ b/src/core/agente/designs/stencil_external.py
+@@ -0,0 +1,145 @@
++"""Stencil external-editorial adapter. No model, recording or publishing is started."""
++from __future__ import annotations
++import json
++import os
++import re
++import tempfile
++from pathlib import Path
++
++from src.config.settings import settings
++from src.core.agente import flow
++from src.core.agent.orchestrator import load_flow
++from src.core.agent.prompt_loader import load_prompt
++from src.core.agent.design_context import _package
++from .native_asset_plan import plan
++from .native_script import validate as validate_script
++from .stencil_stage import initialize_stencil
++
++DESIGN = 'promo-silhouette'
++PUBLISHES_BY_STAGE = True
++STRICT_REVIEW = True
++REVIEW_FORMATS = ('16x9',)
++BACKGROUND_MEDIA = False
++
++
++def design_flow():
++    return load_flow(_package(settings.templates_dir,DESIGN))
++
++
++def characters(): return []
++
++def durations(): return {'duracion_s': [114, 114]}
++
++def plan_request(minutes):
++    if minutes is None: return None, False, []
++    return None, False, [{'campo': 'duracion_min', 'problema': 'Stencil duration is specified in its timeline'}]
++
++def research_limits(): return design_flow().research_limits
++
++def media_limits(): return {'imagenes_min':0,'imagenes_max':0,'imagenes_por_llamada':0,'clips_max':0,'clips_por_llamada':0}
++
++def brief(rec, stage, root=None):
++    stages={'investigacion':'research','guion':'script','medios':'media','escenas':'scenes','publicacion':'publication'}
++    native=stages.get(stage)
++    step=next((s for s in design_flow().input_steps() if s.id == native), None)
++    if not step: raise flow.StageError([{'campo':'etapa','problema':'stage unavailable'}], 'ERR_WRONG_STAGE')
++    result={'etapa':stage,'instrucciones':load_prompt(_package(settings.templates_dir,DESIGN),step)}
++    if stage == 'investigacion': result['limites']=research_limits()
++    if stage == 'medios': result['limites']=media_limits()
++    if stage == 'escenas': result['esquema']='stencil-timeline-v1'
++    if stage == 'publicacion':
++        from .native_editorial import context
++        result['limites']=context(rec,root)
++        result['instrucciones'] += (' Use los IDs s01, s02... del contexto como anclas de capítulos. '
++            'Seleccione miniatura A; el campo de imagen de la alternativa es un marcador y no se usa hasta revisión humana.')
++    return result
++
++
++async def create(producer, *, category, design, topic, description, minutes, short, character,
++                 creation_key=None, request_digest=None):
++    if (category, design) != ('node_visual', DESIGN) or character or short:
++        raise ValueError('Unsupported design request')
++    if not isinstance(creation_key,str) or not re.fullmatch(r'[0-9a-f]{48}',creation_key) or not isinstance(request_digest,str) or not re.fullmatch(r'[0-9a-f]{64}',request_digest):
++        raise ValueError('Idempotent creation is required')
++    rec = await producer.submit(category_path=category, design=design, topic=topic, description=description,
++                                minutes=minutes, auto_record=False, external_editorial=True,
++                                **flow.creation_options(creation_key,request_digest))
++    return await initialize(producer,rec)
++
++
++async def initialize(producer, rec):
++    root=flow.root_of(producer,rec)
++    initialize_stencil(root, rec)
++    producer._prepare_video(rec,root)
++    return await flow.open_record(producer,rec)
++
++
++async def recover_creation(producer, rec):
++    # The marker binds a preexisting scaffold to the server record and request.
++    root=flow.root_of(producer,rec)
++    if root.exists():
++        initialize_stencil(root,rec,verify_existing=True)
++        producer._prepare_video(rec,root)
++        return await flow.open_record(producer,rec)
++    return await initialize(producer,rec)
++
++
++async def deliver_script(producer, rec, segments, publication):
++    if publication:
++        raise flow.StageError([{'campo':'publicacion','problema':'publication follows later'}])
++    clean=validate_script(segments)
++    root=flow.root_of(producer,rec)
++    _write(root/'assets/script.json',{'segments':clean})
++    await producer._update(rec['production_id'], agente_stage='medios', agente_wait='input', agente_audio='ready',phase='medios')
++    return {'etapa':'medios'}
++
++
++def _write(path: Path, value):
++    data=json.dumps(value,ensure_ascii=False,allow_nan=False)+'\n'
++    fd,tmp=tempfile.mkstemp(prefix='.native-',dir=path.parent)
++    try:
++        with os.fdopen(fd,'w',encoding='utf-8') as f:
++            f.write(data);f.flush();os.fsync(f.fileno())
++        os.replace(tmp,path)
++    finally:
++        if os.path.exists(tmp): os.unlink(tmp)
++
++
++def scene_context(root, rec):
++    return {'esquema':'stencil-timeline-v1','formato':'16x9','audio':'none'}
++
++
++async def deliver_scene(producer, rec, scene_in):
++    try: scene, copies=plan(settings.templates_dir, DESIGN, scene_in, lambda _:None)
++    except (ValueError,OSError) as exc:
++        raise flow.StageError([{'campo':'escenas','problema':'invalid Stencil timeline'}]) from exc
++    if copies: raise flow.StageError([{'campo':'escenas','problema':'unexpected resources'}])
++    root=flow.root_of(producer,rec)
++    target=root/'assets/timeline.json'
++    old=target.read_bytes() if target.exists() else None
++    manifest=root/'manifest.json'
++    old_manifest=manifest.read_bytes()
++    try:
++        _write(target,scene)
++        return await flow.start_post(producer,rec,root,duration=scene['duration'])
++    except Exception:
++        fd,manifest_tmp=tempfile.mkstemp(prefix='.native-',dir=manifest.parent)
++        with os.fdopen(fd,'wb') as f: f.write(old_manifest)
++        os.replace(manifest_tmp,manifest)
++        if old is None: target.unlink(missing_ok=True)
++        else:
++            fd,tmp=tempfile.mkstemp(prefix='.native-',dir=target.parent)
++            with os.fdopen(fd,'wb') as f: f.write(old)
++            os.replace(tmp,target)
++        raise
++
++
++def progress(root):
++    try: data=json.loads((root/'assets/timeline.json').read_text(encoding='utf-8'))
++    except (OSError,ValueError): return []
++    return [{'n':i+1,'segundo':row['start'],'pieza':row['type']} for i,row in enumerate(data.get('scenes',[]))]
++
++
++async def deliver_publication(producer, rec, body):
++    from .native_editorial import deliver
++    return await deliver(producer,rec,body,_write)
+--- /dev/null
++++ b/src/core/agente/designs/stencil_stage.py
+@@ -0,0 +1,182 @@
++"""Private Stencil scaffold primitive. Not registered as a producer adapter.
++
++No user-supplied path is accepted. Caller must use the selected profile layout,
++a server-generated video ID, and an already validated/materialized scene.
++"""
++from __future__ import annotations
++import ctypes
++import errno
++import json
++import os
++import re
++import shutil
++import tempfile
++from pathlib import Path
++from .native_asset_plan import plan
++
++_VIDEO_ID = re.compile(r'^[a-z0-9][a-z0-9-]{0,63}$')
++
++
++def _rename_noreplace(src: Path, dst: Path) -> None:
++    libc = ctypes.CDLL(None, use_errno=True)
++    try: renameat2 = libc.renameat2
++    except AttributeError: raise OSError(errno.ENOSYS, 'Atomic no-replace rename unavailable') from None
++    renameat2.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
++    renameat2.restype = ctypes.c_int
++    if renameat2(-100, os.fsencode(src), -100, os.fsencode(dst), 1):
++        code = ctypes.get_errno()
++        raise OSError(code, os.strerror(code))
++
++
++def create_stencil(layout, templates: Path, video_id: str, scene: dict, title: str) -> Path:
++    if layout.schema_version < 2 or not isinstance(video_id, str) or not _VIDEO_ID.fullmatch(video_id):
++        raise ValueError('Invalid profile or video identity')
++    if not isinstance(scene, dict) or scene.get('format') != '16x9' or 'audio' not in scene or scene['audio'] is not None:
++        raise ValueError('A validated silent 16x9 scene is required')
++    if not isinstance(title, str) or not title.strip() or len(title) > 200:
++        raise ValueError('Invalid title')
++    scene, _ = plan(templates, 'promo-silhouette', scene, lambda _: None)
++    payload = json.dumps(scene, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
++    if len(payload.encode('utf-8')) > 2_000_000:
++        raise ValueError('Scene exceeds size limit')
++    root = layout.productions_dir
++    if root.is_symlink() or not root.is_dir():
++        raise ValueError('Invalid productions root')
++    category = root / 'node_visual'
++    category.mkdir(mode=0o700, exist_ok=True)
++    if category.is_symlink() or not category.is_dir():
++        raise ValueError('Invalid category root')
++    tmp = Path(tempfile.mkdtemp(prefix='.stencil-', dir=category))
++    try:
++        assets = tmp / 'assets'; assets.mkdir(mode=0o700)
++        (assets/'timeline.json').write_text(payload+'\n', encoding='utf-8')
++        meta = {'video_id': video_id, 'title': title, 'category':'node_visual',
++                'design':'promo-silhouette', 'engine':'stencil', 'status':'en preparación'}
++        (tmp/'manifest.json').write_text(json.dumps(meta, ensure_ascii=False)+'\n', encoding='utf-8')
++        timeline_url = '/api/v1/explainer/files/productions/node_visual/'+video_id+'/assets/timeline.json'
++        html = '''<!doctype html><html lang="es"><meta charset="utf-8"><script src="/api/v1/explainer/files/_tools/player/finish-cards/bootstrap.js" data-design="promo-silhouette"></script><script>
++const t=new URL('/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html',location.origin);
++for(const k of ['format','controls','autoplay','t','loop']) { const v=new URLSearchParams(location.search).get(k); if(v!==null)t.searchParams.set(k,v); }
++t.searchParams.set('timeline', TIMELINE); location.replace(t.href);
++</script></html>'''.replace('TIMELINE', json.dumps(timeline_url))
++        (tmp/'index.html').write_text(html, encoding='utf-8')
++        target = category / video_id
++        _rename_noreplace(tmp, target)
++        return target
++    finally:
++        if tmp.exists(): shutil.rmtree(tmp)
++
++
++def initialize_stencil(root: Path, rec: dict, *, verify_existing: bool = False) -> None:
++    """Prepare an empty episode for later timeline delivery; bind recovery to the job."""
++    import hashlib
++    if (rec.get('design') != 'promo-silhouette' or rec.get('category_path') != 'node_visual'
++            or not _VIDEO_ID.fullmatch(str(rec.get('video_id',''))) or root.name != rec['video_id']
++            or root.parent.name != 'node_visual' or root.parent.is_symlink() or root.is_symlink()):
++        raise ValueError('Invalid producer identity')
++    identity={'video_id':rec['video_id'], 'production_id':rec['production_id'],
++              'request_digest':rec.get('mcp_request_digest')}
++    if verify_existing:
++        marker=root/'work'/'mcp-scaffold.json'
++        if marker.is_symlink() or not marker.is_file() or json.loads(marker.read_text()) != identity:
++            raise ValueError('Existing episode does not belong to this job')
++        if (root/'manifest.json').is_symlink() or not (root/'index.html').is_file():
++            raise ValueError('Incomplete episode')
++        return
++    if root.exists(): raise FileExistsError('Episode already exists')
++    root.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
++    if root.parent.is_symlink(): raise ValueError('Invalid category root')
++    tmp=Path(tempfile.mkdtemp(prefix='.stencil-',dir=root.parent))
++    try:
++        (tmp/'assets').mkdir(mode=0o700);(tmp/'work').mkdir(mode=0o700)
++        (tmp/'work/mcp-scaffold.json').write_text(json.dumps(identity)+'\n',encoding='utf-8')
++        (tmp/'manifest.json').write_text(json.dumps({'video_id':rec['video_id'],'title':rec['topic'],
++            'category':'node_visual','design':'promo-silhouette','engine':'stencil','status':'en preparación'},ensure_ascii=False)+'\n')
++        url='/api/v1/explainer/files/productions/node_visual/'+rec['video_id']+'/assets/timeline.json'
++        page='''<!doctype html><html lang="es"><meta charset="utf-8"><script src="/api/v1/explainer/files/_tools/player/finish-cards/bootstrap.js" data-design="promo-silhouette"></script><script>
++const t=new URL('/api/v1/explainer/files/bundled/node_visual/promo-silhouette/index.html',location.origin);
++for(const k of ['format','controls','autoplay','t','loop']){const v=new URLSearchParams(location.search).get(k);if(v!==null)t.searchParams.set(k,v)}
++t.searchParams.set('timeline',TIMELINE);location.replace(t.href);
++</script></html>'''.replace('TIMELINE',json.dumps(url))
++        (tmp/'index.html').write_text(page,encoding='utf-8')
++        _rename_noreplace(tmp,root)
++    finally:
++        if tmp.exists():shutil.rmtree(tmp)
++
++
++def initialize_sovereign(root: Path, rec: dict, *, verify_existing: bool = False) -> None:
++    """Initialize an isolated Sovereign episode using only its canonical player."""
++    if (rec.get('design') != 'sovereign-reel' or rec.get('category_path') != 'node_visual'
++            or not _VIDEO_ID.fullmatch(str(rec.get('video_id',''))) or root.name != rec['video_id']
++            or root.parent.name != 'node_visual' or root.parent.is_symlink() or root.is_symlink()):
++        raise ValueError('Invalid producer identity')
++    identity={'video_id':rec['video_id'],'production_id':rec['production_id'],'request_digest':rec.get('mcp_request_digest')}
++    if verify_existing:
++        marker=root/'work/mcp-scaffold.json'
++        if marker.is_symlink() or not marker.is_file() or json.loads(marker.read_text()) != identity:
++            raise ValueError('Existing episode does not belong to this job')
++        if (root/'manifest.json').is_symlink() or not (root/'index.html').is_file():raise ValueError('Incomplete episode')
++        return
++    if root.exists(): raise FileExistsError('Episode already exists')
++    root.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
++    if root.parent.is_symlink():raise ValueError('Invalid category root')
++    tmp=Path(tempfile.mkdtemp(prefix='.sovereign-',dir=root.parent))
++    try:
++        (tmp/'assets').mkdir(mode=0o700);(tmp/'work').mkdir(mode=0o700)
++        (tmp/'work/mcp-scaffold.json').write_text(json.dumps(identity)+'\n',encoding='utf-8')
++        manifest={'video_id':rec['video_id'],'title':rec['topic'],'category':'node_visual',
++                  'design':'sovereign-reel','engine':'sovereign','status':'en preparación'}
++        (tmp/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False)+'\n',encoding='utf-8')
++        (tmp/'assets/config.json').write_text(json.dumps({'scene':'assets/scene.json','audio':None,
++            'design':'sovereign-reel','engine':'sovereign'})+'\n',encoding='utf-8')
++        page='''<!doctype html><html lang="es"><meta charset="utf-8"><script src="/api/v1/explainer/files/_tools/player/finish-cards/bootstrap.js" data-design="sovereign-reel"></script><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}body{display:grid;place-items:center}canvas{display:block}[hidden]{display:none}</style><body><audio preload="auto"></audio><canvas data-sovereign aria-label="Video Sovereign"></canvas><button id="play" hidden>Play</button><p id="status" hidden></p><script type="module" src="/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/player.js"></script></body></html>'''
++        (tmp/'index.html').write_text(page,encoding='utf-8')
++        _rename_noreplace(tmp,root)
++    finally:
++        if tmp.exists():shutil.rmtree(tmp)
++
++
++def initialize_vida(root: Path, rec: dict, *, verify_existing: bool = False) -> None:
++    """Create an episode with an explicitly silent clock; no speech is synthesized."""
++    import wave
++    if (rec.get('design') != 'vida-en-escena' or rec.get('category_path') != 'node_action'
++            or not _VIDEO_ID.fullmatch(str(rec.get('video_id',''))) or root.name != rec['video_id']
++            or root.parent.name != 'node_action' or root.parent.is_symlink() or root.is_symlink()):
++        raise ValueError('Invalid producer identity')
++    identity={'video_id':rec['video_id'],'production_id':rec['production_id'],'request_digest':rec.get('mcp_request_digest')}
++    if verify_existing:
++        marker=root/'work/mcp-scaffold.json'
++        if (root/'work').is_symlink() or (root/'assets').is_symlink():
++            raise ValueError('Invalid episode paths')
++        if marker.is_symlink() or not marker.is_file() or json.loads(marker.read_text()) != identity:
++            raise ValueError('Existing episode does not belong to this job')
++        required=[root/'manifest.json',root/'index.html',root/'assets/config.json',
++                  root/'assets/timing.json',root/'assets/silence.wav']
++        if any(path.is_symlink() or not path.is_file() for path in required):
++            raise ValueError('Incomplete episode')
++        config=json.loads((root/'assets/config.json').read_text(encoding='utf-8'))
++        if config.get('episode')!='assets/episode.json' or config.get('audio',{}).get('src')!='assets/silence.wav':
++            raise ValueError('Inconsistent episode configuration')
++        return
++    if root.exists():raise FileExistsError('Episode already exists')
++    root.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
++    if root.parent.is_symlink():raise ValueError('Invalid category root')
++    tmp=Path(tempfile.mkdtemp(prefix='.vida-',dir=root.parent))
++    try:
++        (tmp/'assets').mkdir(mode=0o700);(tmp/'work').mkdir(mode=0o700)
++        (tmp/'work/mcp-scaffold.json').write_text(json.dumps(identity)+'\n',encoding='utf-8')
++        manifest={'video_id':rec['video_id'],'title':rec['topic'],'category':'node_action','design':'vida-en-escena',
++                  'engine':'vida','status':'en preparación','audio_description':'silencio generado, sin diálogo'}
++        (tmp/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False)+'\n',encoding='utf-8')
++        (tmp/'assets/config.json').write_text(json.dumps({'episode':'assets/episode.json','audio':{'src':'assets/silence.wav'}})+'\n',encoding='utf-8')
++        (tmp/'assets/timing.json').write_text('{"version":1,"fps":30,"lines":{}}\n',encoding='utf-8')
++        with wave.open(str(tmp/'assets/silence.wav'),'wb') as f:
++            f.setnchannels(1);f.setsampwidth(2);f.setframerate(8000)
++            # Provisional one-second silent clock: deliver_scene replaces this with
++            # an exact-length track only after native compilation succeeds.
++            f.writeframesraw(b'\x00'*(8000*2))
++        page='''<!doctype html><html lang="es"><meta charset="utf-8"><script src="/api/v1/explainer/files/_tools/player/finish-cards/bootstrap.js" data-design="vida-en-escena"></script><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8ded0}body{display:grid;place-items:center}canvas{display:block;object-fit:contain}[hidden]{display:none}</style><body><audio preload="auto"></audio><canvas data-vida aria-label="Vida en Escena"></canvas><button id="play" hidden>Play</button><p id="status" hidden></p><script type="module" src="/api/v1/explainer/files/bundled/node_action/vida-en-escena/_vida/player.js"></script></body></html>'''
++        (tmp/'index.html').write_text(page,encoding='utf-8')
++        _rename_noreplace(tmp,root)
++    finally:
++        if tmp.exists():shutil.rmtree(tmp)
+--- /dev/null
++++ b/src/core/agente/designs/vida_external.py
+@@ -0,0 +1,191 @@
++"""Vida silent-action external-editorial adapter. No model, recording or publishing is started."""
++from __future__ import annotations
++import json
++import os
++import re
++import tempfile
++from pathlib import Path
++
++from src.config.settings import settings
++from src.core.agente import flow
++from src.core.agent.orchestrator import load_flow
++from src.core.agent.prompt_loader import load_prompt
++from src.core.agent.design_context import _package
++from .native_asset_plan import plan
++from .native_script import validate as validate_script
++from .stencil_stage import initialize_vida
++
++DESIGN = 'vida-en-escena'
++PUBLISHES_BY_STAGE = True
++STRICT_REVIEW = True
++REVIEW_FORMATS = ('16x9','9x16')
++BACKGROUND_MEDIA = False
++
++
++def design_flow():
++    return load_flow(_package(settings.templates_dir,DESIGN))
++
++
++def characters(): return []
++
++def durations(): return {'nota': 'La duración se determina por la escena.'}
++
++def plan_request(minutes):
++    if minutes is None: return None, False, []
++    return None, False, [{'campo': 'duracion_min', 'problema': 'Vida duration is determined by the native compiler'}]
++
++def research_limits(): return design_flow().research_limits
++
++def media_limits(): return {'imagenes_min':0,'imagenes_max':0,'imagenes_por_llamada':0,'clips_max':0,'clips_por_llamada':0}
++
++def brief(rec, stage, root=None):
++    stages={'investigacion':'research','guion':'script','medios':'media','escenas':'scenes','publicacion':'publication'}
++    native=stages.get(stage)
++    step=next((s for s in design_flow().input_steps() if s.id == native), None)
++    if not step: raise flow.StageError([{'campo':'etapa','problema':'stage unavailable'}], 'ERR_WRONG_STAGE')
++    result={'etapa':stage,'instrucciones':load_prompt(_package(settings.templates_dir,DESIGN),step)}
++    if stage == 'investigacion': result['limites']=research_limits()
++    if stage == 'medios': result['limites']=media_limits()
++    if stage == 'escenas': result['esquema']='vida-episode-v1'
++    if stage == 'publicacion':
++        from .native_editorial import context
++        result['limites']=context(rec,root)
++        result['instrucciones'] += (' Use los IDs s01, s02... del contexto como anclas de capítulos. '
++            'Seleccione miniatura A; el campo de imagen de la alternativa es un marcador y no se usa hasta revisión humana.')
++    return result
++
++
++async def create(producer, *, category, design, topic, description, minutes, short, character,
++                 creation_key=None, request_digest=None):
++    if (category, design) != ('node_action', DESIGN) or character or short:
++        raise ValueError('Unsupported design request')
++    if not isinstance(creation_key,str) or not re.fullmatch(r'[0-9a-f]{48}',creation_key) or not isinstance(request_digest,str) or not re.fullmatch(r'[0-9a-f]{64}',request_digest):
++        raise ValueError('Idempotent creation is required')
++    rec = await producer.submit(category_path=category, design=design, topic=topic, description=description,
++                                minutes=minutes, auto_record=False, external_editorial=True,
++                                **flow.creation_options(creation_key,request_digest))
++    return await initialize(producer,rec)
++
++
++async def initialize(producer, rec):
++    root=flow.root_of(producer,rec)
++    initialize_vida(root, rec)
++    producer._prepare_video(rec,root)
++    return await flow.open_record(producer,rec)
++
++
++async def recover_creation(producer, rec):
++    # The marker binds a preexisting scaffold to the server record and request.
++    root=flow.root_of(producer,rec)
++    if root.exists():
++        initialize_vida(root,rec,verify_existing=True)
++        producer._prepare_video(rec,root)
++        return await flow.open_record(producer,rec)
++    return await initialize(producer,rec)
++
++
++async def deliver_script(producer, rec, segments, publication):
++    if publication:
++        raise flow.StageError([{'campo':'publicacion','problema':'publication follows later'}])
++    clean=validate_script(segments)
++    root=flow.root_of(producer,rec)
++    _write(root/'assets/script.json',{'segments':clean})
++    await producer._update(rec['production_id'], agente_stage='medios', agente_wait='input', agente_audio='ready',phase='medios')
++    return {'etapa':'medios'}
++
++
++def _write(path: Path, value):
++    data=json.dumps(value,ensure_ascii=False,allow_nan=False)+'\n'
++    fd,tmp=tempfile.mkstemp(prefix='.native-',dir=path.parent)
++    try:
++        with os.fdopen(fd,'w',encoding='utf-8') as f:
++            f.write(data);f.flush();os.fsync(f.fileno())
++        os.replace(tmp,path)
++    finally:
++        if os.path.exists(tmp): os.unlink(tmp)
++
++
++def scene_context(root, rec):
++    # Expose only stable native component IDs and parameters, never file paths.
++    engine=settings.templates_dir/'node_action/vida-en-escena/_vida'
++    try:
++        catalog=json.loads((engine/'catalog.json').read_text(encoding='utf-8'))
++        characters=[x['name'] for x in catalog['characters']]
++        actions=[{k:x[k] for k in ('name','params','required','minDur','defaultDur') if k in x}
++                 for x in catalog['actions'] if x.get('name') not in {'talk','listen'}]
++        sets=[]
++        for item in catalog['sets']:
++            ident=item.get('id') or item.get('name')
++            if not isinstance(ident,str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}',ident):
++                raise ValueError('Invalid set identity')
++            data=json.loads((engine/'sets'/ident/'set.json').read_text(encoding='utf-8'))
++            sets.append({'id':ident,'anclas':list(data.get('anchors',{}))})
++    except (OSError,ValueError,KeyError,TypeError) as exc:
++        raise flow.StageError([{'campo':'escenas','problema':'Vida catalog unavailable'}]) from exc
++    return {'esquema':'vida-episode-v1','formato':'16x9 y 9x16',
++            'audio':'Pista de silencio generada con duración exacta; sin diálogo ni narración.',
++            'reglas':['Cada escena requiere set, actors y steps con acciones o esperas.',
++                      'No se permite say, script hablado ni rutas externas; el backend asigna id, timing y audio.',
++                      'La duración, los identificadores y parámetros se verifican con el compilador nativo.',
++                      'La entrega pasa a revisión; no inicia una grabación.'],
++            'personajes':characters,'escenarios':sets,'acciones':actions,
++            'ejemplo':{'version':1,'id':'ejemplo','title':'Encuentro silencioso',
++                       'cast':{'tomas':'tomas'},'scenes':[{'id':'encuentro','set':'escuela-entrada',
++                       'actors':{'tomas':{'at':'arrive'}},'steps':[{'do':{'who':'tomas','action':'wave','dur':1.2}},
++                       {'wait':1}]}]}}
++
++
++async def deliver_scene(producer, rec, scene_in):
++    from .vida_prepare import prepare
++    root=flow.root_of(producer,rec)
++    if root.is_symlink() or (root/'assets').is_symlink() or (root/'work').is_symlink():
++        raise flow.StageError([{'campo':'escenas','problema':'invalid episode paths'}])
++    try:
++        scene, compiled = await __import__('asyncio').to_thread(prepare, settings.templates_dir, root, rec['video_id'], scene_in)
++    except (ValueError,OSError) as exc:
++        raise flow.StageError([{'campo':'escenas','problema':'invalid Vida silent episode or unavailable engine resources'}]) from exc
++    # The HTML player uses the audio element as clock. A fixed long silent file
++    # freezes the final frame long after the native episode has ended.
++    import io, math, wave
++    samples=math.ceil(compiled['duration']*8000)
++    with io.BytesIO() as buffer:
++        with wave.open(buffer,'wb') as audio:
++            audio.setnchannels(1);audio.setsampwidth(2);audio.setframerate(8000)
++            audio.writeframes(b'\x00'*(samples*2))
++        silence=buffer.getvalue()
++    targets={root/'assets/episode.json':(json.dumps(scene,ensure_ascii=False,allow_nan=False)+'\n').encode(),
++             root/'assets/silence.wav':silence,
++             root/'work/vida-compiled.json':(json.dumps(compiled,ensure_ascii=False,allow_nan=False)+'\n').encode()}
++    previous={}
++    for target in [*targets, root/'manifest.json']:
++        if target.is_symlink(): raise flow.StageError([{'campo':'escenas','problema':'invalid episode asset'}])
++        previous[target]=target.read_bytes() if target.exists() else None
++    def replace_bytes(path, data):
++        fd,tmp=tempfile.mkstemp(prefix='.vida-',dir=path.parent)
++        try:
++            with os.fdopen(fd,'wb') as f:
++                f.write(data);f.flush();os.fsync(f.fileno())
++            os.replace(tmp,path)
++        finally:
++            if os.path.exists(tmp):os.unlink(tmp)
++    try:
++        for target, data in targets.items(): replace_bytes(target,data)
++        return await flow.start_post(producer,rec,root,duration=compiled['duration'])
++    except BaseException:
++        for target, data in previous.items():
++            if data is None: target.unlink(missing_ok=True)
++            else: replace_bytes(target,data)
++        raise
++
++
++
++def progress(root):
++    try: data=json.loads((root/'work/vida-compiled.json').read_text(encoding='utf-8'))
++    except (OSError,ValueError): return []
++    return [{'n':i+1,'segundo':row['start'],'pieza':'scene'} for i,row in enumerate(data.get('scenes',[]))]
++
++
++async def deliver_publication(producer, rec, body):
++    """Keep the shared editorial draft explicitly pending human review."""
++    from .native_editorial import deliver
++    return await deliver(producer,rec,body,_write)
+--- /dev/null
++++ b/src/core/agente/designs/vida_prepare.py
+@@ -0,0 +1,77 @@
++"""Validate and compile a Vida action episode with synthetic silence, no dialogue."""
++from __future__ import annotations
++import copy
++import json
++import math
++import re
++import subprocess
++import tempfile
++from pathlib import Path
++from .native_asset_plan import _safe_strings
++from .native_scene_preflight import validate
++
++_COMPILE = r'''import {pathToFileURL} from 'node:url';
++const m=await import(pathToFileURL(process.argv[1]));
++const c=await m.loadEpisode(process.argv[2],{images:false});
++console.log(JSON.stringify({duration:c.duration,scenes:c.scenes.map(s=>({id:s.id,start:s.t0,end:s.t1}))}));'''
++
++
++def _no_speech(value):
++    if isinstance(value,dict):
++        for key,item in value.items():
++            if key == 'say': raise ValueError('Dialog requires real voice and timing')
++            _no_speech(item)
++    elif isinstance(value,list):
++        for item in value:_no_speech(item)
++
++
++def prepare(templates: Path, root: Path, video_id: str, episode: dict) -> tuple[dict,dict]:
++    if not isinstance(episode,dict):raise ValueError('Invalid episode')
++    if not isinstance(video_id,str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}',video_id):
++        raise ValueError('Invalid episode identity')
++    try:
++        encoded=json.dumps(episode,ensure_ascii=False,allow_nan=False,separators=(',', ':')).encode('utf-8')
++    except (TypeError,ValueError,RecursionError) as exc:
++        raise ValueError('Invalid episode data') from exc
++    if len(encoded)>2_000_000:raise ValueError('Episode exceeds size limit')
++    if not isinstance(episode.get('scenes'),list) or len(episode['scenes'])>100:
++        raise ValueError('Invalid scene count')
++    episode=copy.deepcopy(episode)
++    # Paths and timing are owned by this backend, never supplied by the caller.
++    if episode.get('resources') not in (None,{}):raise ValueError('External resource paths are forbidden')
++    if episode.get('script'):raise ValueError('Dialog is not available in silent mode')
++    _no_speech(episode);_safe_strings(episode)
++    episode['id']=video_id
++    episode['resources']={'timing':'timing.json','audioBase':'.','dialogue':'silence.wav'}
++    if not validate(templates,'vida-en-escena',episode)['valid']:raise ValueError('Invalid episode schema')
++    engine=templates/'node_action/vida-en-escena/_vida/tools/runtime.mjs'
++    work=root/'work'
++    if not engine.is_file() or work.is_symlink() or not work.is_dir():raise ValueError('Engine unavailable')
++    with tempfile.TemporaryDirectory(prefix='.vida-check-',dir=work) as d:
++        temp=Path(d)
++        (temp/'episode.json').write_text(json.dumps(episode,ensure_ascii=False,allow_nan=False),encoding='utf-8')
++        (temp/'timing.json').write_text('{"version":1,"fps":30,"lines":{}}',encoding='utf-8')
++        try:
++            proc=subprocess.run(['node','--input-type=module','-e',_COMPILE,str(engine),str(temp/'episode.json')],
++                                capture_output=True,text=True,timeout=60,check=False)
++        except (subprocess.TimeoutExpired,OSError) as exc:raise ValueError('Native compiler unavailable') from exc
++        if proc.returncode:raise ValueError('Native compiler rejected episode')
++        try: compiled=json.loads(proc.stdout.splitlines()[-1])
++        except (ValueError,IndexError) as exc:raise ValueError('Invalid compiler result') from exc
++    duration=compiled.get('duration')
++    if isinstance(duration,bool) or not isinstance(duration,(int,float)) or not math.isfinite(duration) or not 0<duration<=600:
++        raise ValueError('Invalid episode duration')
++    scenes=compiled.get('scenes')
++    if not isinstance(scenes,list) or not scenes:
++        raise ValueError('Missing compiled scenes')
++    seen=set(); previous=0.0
++    for scene in scenes:
++        if not isinstance(scene,dict): raise ValueError('Invalid compiled scene')
++        ident=scene.get('id'); start=scene.get('start'); end=scene.get('end')
++        if not isinstance(ident,str) or not ident or ident in seen: raise ValueError('Invalid compiled scene identity')
++        if any(isinstance(t,bool) or not isinstance(t,(int,float)) or not math.isfinite(t) for t in (start,end)):
++            raise ValueError('Invalid compiled scene time')
++        if start < previous - 1e-6 or end <= start or end > duration + 1e-6:
++            raise ValueError('Invalid compiled scene bounds')
++        seen.add(ident); previous=end
++    return episode,compiled
+--- /dev/null
++++ b/src/designs/nodeaction/vida-en-escena/adapter/__init__.py
+@@ -0,0 +1,2 @@
++"""Candidate Vida adapter for silent action episodes; no synthesized dialogue."""
++from src.core.agente.designs.vida_external import *  # noqa: F401,F403
+--- /dev/null
++++ b/src/designs/nodevisual/promo-silhouette/adapter/__init__.py
+@@ -0,0 +1,2 @@
++"""MCP adapter for the silent Stencil timeline. Candidate; not registered."""
++from src.core.agente.designs.stencil_external import *  # noqa: F401,F403
+--- /dev/null
++++ b/src/designs/nodevisual/sovereign/adapter/__init__.py
+@@ -0,0 +1,2 @@
++"""Candidate MCP Sovereign adapter; no automatic recording."""
++from src.core.agente.designs.sovereign_external import *  # noqa: F401,F403

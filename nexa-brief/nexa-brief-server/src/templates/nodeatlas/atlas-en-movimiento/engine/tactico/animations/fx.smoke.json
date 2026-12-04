@@ -138,5 +138,20 @@
     "poster": "work/tactico/thumbs/fx.smoke.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "whoosh",
+        "title": "Barrido de transición",
+        "description": "Barrido ligero de una sola entrada.",
+        "recommended_uses": [
+          "Cambio de escena, ruta o revelación de mapa"
+        ],
+        "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+        "license": "CC0"
+      }
+    ]
+  }
 }

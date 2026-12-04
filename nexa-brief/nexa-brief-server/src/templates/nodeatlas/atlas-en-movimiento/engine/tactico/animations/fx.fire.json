@@ -106,5 +106,30 @@
     "poster": "work/tactico/thumbs/fx.fire.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "hit-soft",
+        "title": "Golpe suave de transición",
+        "description": "Barrido breve para puntuar un cambio.",
+        "recommended_uses": [
+          "Entrada de documento o cambio editorial"
+        ],
+        "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+        "license": "CC0"
+      },
+      {
+        "id": "explosion-far",
+        "title": "Explosión lejana",
+        "description": "Estallido breve y más apagado.",
+        "recommended_uses": [
+          "Explosión al fondo o segundo plano"
+        ],
+        "sha256": "4e947d7bcf1fd30e3d4855dca7bffb29f818ba027246f7fb546f6bff0c571bb4",
+        "license": "CC0"
+      }
+    ]
+  }
 }

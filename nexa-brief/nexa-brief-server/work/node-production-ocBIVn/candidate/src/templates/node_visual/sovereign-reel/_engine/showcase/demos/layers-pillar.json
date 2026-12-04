@@ -1,0 +1,54 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 2,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {},
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 2,
+   "bg": "#f4efe4",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "pillar",
+     "x": 0,
+     "y": 0,
+     "w": 5,
+     "h": 12,
+     "fixed": true,
+     "anim": [
+      {
+       "t": 0,
+       "x": 12
+      },
+      {
+       "t": 2,
+       "x": -12,
+       "ease": "inOutSine"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

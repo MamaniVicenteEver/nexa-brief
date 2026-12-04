@@ -1,0 +1,177 @@
+{
+  "schema_version": 2,
+  "category": "node_visual",
+  "preserve_opening": true,
+  "thumbnail": {
+    "text_only": {
+      "lines": [
+        "UN VIAJE",
+        "GRÁFICO ENTRE",
+        "LUCES Y SOMBRAS"
+      ],
+      "highlight": "UN VIAJE",
+      "pair_title": "A"
+    },
+    "with_image": {
+      "text": "DISEÑO EN SILUETAS",
+      "image": "portada-fotograma.jpg",
+      "composition": "Propuesta pendiente: fotograma nativo de la demo; confirmar captura y derechos.",
+      "pair_title": "B",
+      "image_side": "auto",
+      "image_review": []
+    },
+    "tabloid": {
+      "text": "FIGURAS EN MOVIMIENTO",
+      "image": null,
+      "image_side": "auto",
+      "image_after": null,
+      "accent": "",
+      "bullet": "",
+      "bullet_scale": 1.0,
+      "image_review": [],
+      "before_label": "",
+      "after_label": "",
+      "mode": "impact",
+      "palette": "brand",
+      "strap": "",
+      "seal": "",
+      "tape_text": "",
+      "marker": false,
+      "target": [
+        0.72,
+        0.52
+      ],
+      "focus": null,
+      "pair_title": "C"
+    },
+    "chosen": "text_only",
+    "kicker": "SILHOUETTE SEQUENCE"
+  },
+  "titles": {
+    "youtube": [
+      {
+        "option": "A",
+        "text": "Silhouette Sequence: demo original",
+        "strategy": 1,
+        "emotion": "curiosidad"
+      },
+      {
+        "option": "B",
+        "text": "Una secuencia de créditos en contraste",
+        "strategy": 2,
+        "emotion": "interés visual"
+      },
+      {
+        "option": "C",
+        "text": "El lenguaje visual de las formas",
+        "strategy": 3,
+        "emotion": "reflexión"
+      }
+    ],
+    "facebook": {
+      "title": "Silhouette Sequence: demo original",
+      "first_line": "Una secuencia de créditos construida con formas en movimiento."
+    },
+    "tiktok": {
+      "caption": "Una secuencia de créditos construida con formas en movimiento."
+    },
+    "chosen": "A"
+  },
+  "description": {
+    "hook": "Una secuencia de créditos construida con formas en movimiento.",
+    "context": "La demo original de Silhouette Sequence reúne 34 escenas en 114 segundos. Sus siluetas, geometría y tipografía forman una secuencia visual; no es la versión de campaña.",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "Apertura y estrellas"
+      },
+      {
+        "at": "0:44",
+        "title": "Túnel y cristales"
+      },
+      {
+        "at": "1:22",
+        "title": "Figuras y emblemas"
+      }
+    ],
+    "reflection": "Una demostración del motor Stencil.",
+    "question": "¿Qué aporta el contraste a una secuencia de títulos?",
+    "gratitude": null,
+    "gratitude_topic": "narrativa visual"
+  },
+  "sources": [
+    "https://github.com/google/fonts/blob/main/ofl/barlowcondensed/OFL.txt"
+  ],
+  "credits": [
+    "Fuente Barlow Condensed, SIL OFL 1.1, según inventario; confirmar carga efectiva.",
+    "Música: la línea de tiempo original declara audio null; comprobar la pista efectiva antes de publicar y atribuirla si corresponde."
+  ],
+  "tags": {
+    "youtube": [
+      "NodeVisual",
+      "Silhouette Sequence",
+      "siluetas",
+      "animación",
+      "créditos",
+      "diseño gráfico",
+      "narrativa visual",
+      "motion graphics",
+      "arte digital",
+      "secuencia de títulos",
+      "tipografía"
+    ],
+    "youtube_hashtags": [
+      "#NodeVisual",
+      "#Animacion",
+      "#NarrativaVisual"
+    ],
+    "tiktok": [
+      "#NodeVisual",
+      "#Animacion",
+      "#DiseñoGrafico"
+    ],
+    "facebook": [
+      "#NodeVisual",
+      "#Animacion"
+    ]
+  },
+  "pinned_comment": "Dato extra: la demo usa transiciones de iris y barrido. ¿Qué escena te llamó más la atención? ¿Qué tema te gustaría ver después?",
+  "strategies_used": {
+    "title": "title_alarmista_v1",
+    "thumbnail": "thumb_two_modes_v1",
+    "platforms": "platforms_v1",
+    "description": "desc_nine_blocks_v1",
+    "gratitude": "gratitude_rotation_v1",
+    "tags": "tags_minimal_v1",
+    "pinned": "pinned_fact_two_questions_v1"
+  },
+  "youtube_title": "Silhouette Sequence: demo original",
+  "youtube_title_alternatives": [
+    "Una secuencia de créditos en contraste",
+    "El lenguaje visual de las formas"
+  ],
+  "youtube_description": "Una secuencia de créditos construida con formas en movimiento.\n\n¿Qué aporta el contraste a una secuencia de títulos?\n\n#NodeVisual #Animacion #NarrativaVisual",
+  "youtube_tags": [
+    "NodeVisual",
+    "Silhouette Sequence",
+    "siluetas",
+    "animación",
+    "créditos",
+    "diseño gráfico",
+    "narrativa visual",
+    "motion graphics",
+    "arte digital",
+    "secuencia de títulos",
+    "tipografía"
+  ],
+  "facebook_title": "Silhouette Sequence: demo original",
+  "facebook_description": "Una secuencia de créditos construida con formas en movimiento.\n\n¿Qué aporta el contraste a una secuencia de títulos?\n\n#NodeVisual #Animacion",
+  "tiktok_caption": "Una secuencia de créditos construida con formas en movimiento.\n\n¿Qué aporta el contraste a una secuencia de títulos?",
+  "tiktok_hashtags": [
+    "#NodeVisual",
+    "#Animacion",
+    "#DiseñoGrafico"
+  ],
+  "thumbnail_text": "UN VIAJE GRÁFICO ENTRE LUCES Y SOMBRAS",
+  "gratitude_used": "G3_pertenencia"
+}

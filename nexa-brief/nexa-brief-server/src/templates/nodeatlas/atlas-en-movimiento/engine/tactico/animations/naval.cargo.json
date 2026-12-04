@@ -162,5 +162,32 @@
   },
   "dependsOn": [
     "engine/tactico/sprites/sprites.json"
-  ]
+  ],
+  "sonido": {
+    "automaticos": [
+      "naval-engine-low"
+    ],
+    "referencias": [
+      {
+        "id": "naval-engine-low",
+        "title": "Motor diésel naval",
+        "description": "Motor grave continuo de una embarcación.",
+        "recommended_uses": [
+          "Convoy, patrulla o buque en movimiento"
+        ],
+        "sha256": "d73f32b4f267e225c00210cbcafeee10c001c8dda0e7f0d2f47fecb95fcb6217",
+        "license": "CC0"
+      },
+      {
+        "id": "ship-horn",
+        "title": "Bocina de barco",
+        "description": "Aviso de bocina grave de embarcación.",
+        "recommended_uses": [
+          "Puerto, salida o llegada de un carguero"
+        ],
+        "sha256": "a09702eefcbf67e8a2536dd2dab5102c1188c3505b8a9d4a2b6a066ccd5a0230",
+        "license": "CC0"
+      }
+    ]
+  }
 }

@@ -114,6 +114,27 @@ NODETECH (ver `../EXPLAINER.md` §4). Pedile al usuario el nombre y el handle re
 
 - 2026-11-02 · Imperio compartido: NodePolitics conserva la propiedad de `imperio`; NodeAtlas lo ofrece mediante `shared_designs`, sin duplicar el motor. `imperio-demo` vive en producción NodePolitics y usa `shared_categories: [node_atlas]`; sigue marcado como demo por su audio heredado de Turing. `japon-expansion-prueba` vive solo en `nodeatlas/`. La promoción respeta la categoría declarada en el manifest y ajusta las rutas al kit. Para campañas continuas se cuentan hitos distintos con anclas reales (`storyboard.moments`); el perfil `short_map` conserva el formato aprobado de dos minutos. Los paquetes v2 con `preserve_opening` generan miniaturas independientes sin sustituir la apertura nativa. El registro de categorías activo está en el perfil de datos: actualizarlo junto con el de referencia del repo. Conservar los miembros del grupo al incorporarlo como categoría de producción.
 
+- 2026-12-03 · **Motor Sovereign** (`_engine/`, ver `_engine/SOVEREIGN.md` y `_engine/SKILL.md`): tráileres de
+  naciones e imperios al estilo «tráiler de juego de estrategia» (cartel en capas, paralaje, telas, tablero de mapa,
+  telones y acabado papel/rojo), todo en `scene.json`. Demo `sovereign-reel` (perfil) = réplica de
+  `referencias/nodepolitics/hoi4-no-step-back`: 18 planos, 20 transiciones, sin grabar. Lo aprendido:
+  la vista por la ventana es un `portal` fijo a pantalla (`fill: screen`): el exterior no se achica, solo se aleja el
+  marco; el rojo vivo se conserva con `grade: poster` (los cielos naranjas de las láminas pasan a papel);
+  los cortes van en los golpes de la música; personas reales solo con foto de archivo de dominio público;
+  el rival es un emblema genérico. La carpeta de datos del motor se llama `presets/` porque el `.gitignore`
+  del repo padre ignora cualquier `data/` (le pasa también a `_vida/data`). Componentes aislados en
+  `_engine/showcase.html` (58 filas: capas, cámara, transiciones, acabados y los 18 planos).
+- 2026-12-03 · **Sovereign EE. UU.** (`sovereign-usa`, perfil): fórmula completa de 23 planos y 81 s, molde por
+  defecto para otras naciones (`_engine/kit/build_scene.molde.py`). Antes de crear algo, mirar
+  `_engine/BIBLIOTECA.md`; el paso a paso con comandos está en `_engine/SKILL.md`. Lo aprendido: medir la música con
+  `_engine/tools/beats.py` y poner lo lento en los tramos suaves; `offset` negativo deja una apertura con redoble;
+  los fuegos estallan sobre el acorde final; en 9:16 casi todo plano necesita `portrait` propio (y las capas anchas,
+  como reflectores y fuegos, su `portrait` por capa); una textura que se redibuja (flechas del tablero) debe
+  regenerar mipmaps o se apaga al alejar la cámara; nunca pedir al generador banderas del bando enemigo (dibujó un
+  tricolor negro-blanco-rojo) y revisar los fondos lejanos con `_engine/tools/contact_sheet.py`. Showcase: 90 filas
+  (capas `roundel`, `searchlight`, `particles` `fireworks`, transiciones `blinds` e `iris`, acabado `poster-rwb`,
+  planos `sets.sovereign-usa.*`).
+
 ## 8. Promover
 
 `kit.py promote <id>` → crea `nodepolitics/<id>/` (la carpeta nace con el primer video), después

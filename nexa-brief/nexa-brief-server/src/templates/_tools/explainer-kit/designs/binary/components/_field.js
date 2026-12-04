@@ -165,7 +165,9 @@
       const gg = glyph === 2 ? 2 : (((t * 2 + sd * 97) | 0) % 9 === 0 ? 1 - glyph : glyph);
       const al = Math.min(ALPHA_LEVELS - 1, (a * ALPHA_LEVELS) | 0);
       const row = F.spriteRow(color, gg, size);
-      G.drawImage(atlas, al * cell, row * cell, cell, cell, x * dpr - cell / 2, y * dpr - cell / 2, cell, cell);
+      const scale = (q < 0.5 ? P?.glyphScale?.[i] : A?.glyphScale?.[i]) ?? 1;
+      const side = cell * scale;
+      G.drawImage(atlas, al * cell, row * cell, cell, cell, x * dpr - side / 2, y * dpr - side / 2, side, side);
     }
   }
 
@@ -181,16 +183,22 @@
     /* o (orden de aparición) y grp (grupo) viajan con cada punto: así sobreviven al submuestreo */
     if (list.some(q => q.o != null)) P.o = Float32Array.from(list, q => q.o ?? 0);
     if (list.some(q => q.grp != null)) P.grp = Uint8Array.from(list, q => q.grp ?? 0);
+    if (list.some(q => q.glyphScale != null)) P.glyphScale = Float32Array.from(list, q => q.glyphScale ?? 1);
     return P;
   }
   /**
    * Muestrea una imagen (retrato / foto) como grilla de glifos: brillo → opacidad.
    * box {x,y,w,h} en px del escenario; cell = tamaño de celda en px.
    */
+  function imageBounds(img, box) {
+    const ar = img.width / img.height, w = Math.min(box.w, box.h * ar), h = w / ar;
+    return { x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w, h };
+  }
+
   function sampleImage(img, box, o = {}) {
     if (!img) return [];
-    const ar = img.width / img.height, bw = Math.min(box.w, box.h * ar), bh = bw / ar;
-    const x0 = box.x + (box.w - bw) / 2, y0 = box.y + (box.h - bh) / 2;
+    const { x: x0, y: y0, w: bw, h: bh } = imageBounds(img, box);
+    const clear = o.treatment === "clear";
     const cell = o.cell, cols = Math.max(4, Math.floor(bw / (cell * 0.62))), rows = Math.max(4, Math.floor(bh / cell));
     off.width = cols; off.height = rows; og.clearRect(0, 0, cols, rows);
     og.filter = `grayscale(1) contrast(${o.contrast ?? 1.25}) brightness(${o.brightness ?? 1.05})`;
@@ -211,14 +219,24 @@
       if (iqr < 0.12 && med > lo + 0.08) lo = Math.min(hi - 0.1, med + 0.05);
     }
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      let L = clamp((lum[y * cols + x] - lo) / (hi - lo));
+      const index = y * cols + x;
+      let value = lum[index];
+      if (o.detail && x > 0 && y > 0 && x + 1 < cols && y + 1 < rows) {
+        const neighbors = (lum[index - 1] + lum[index + 1] + lum[index - cols] + lum[index + cols]) * 0.25;
+        value += (value - neighbors) * o.detail;
+      }
+      let L = clamp((value - lo) / (hi - lo));
       if (o.invert) L = 1 - L;
       /* viñeta circular suave: el retrato se funde en el negro */
       if (o.vignette !== false) { const vx = x / cols - 0.5, vy = y / rows - 0.5; L *= clamp(1.25 - Math.hypot(vx * 1.1, vy) * 1.9); }
       if (L < (o.threshold ?? 0.08)) continue;
       /* luces = dígitos más grandes y opacos; medios tonos apagados (gamma): así el rostro se
          separa del fondo gris aunque todas las celdas tengan un dígito */
-      out.push({ x: x0 + (x + 0.5) * bw / cols, y: y0 + (y + 0.5) * bh / rows, a: Math.pow(L, o.gamma ?? 1.15), s: L > 0.8 ? 2 : L > 0.5 ? 1 : 0, g: r() < 0.5 ? 0 : 1 });
+      const gamma = o.gamma ?? 1.15;
+      const alpha = clear ? clamp(0.10 + 1.05 * Math.pow(L, gamma * 0.74)) : Math.pow(L, gamma);
+      const size = L > 0.8 ? 2 : L > (clear ? 0.30 : 0.5) ? 1 : 0;
+      out.push({ x: x0 + (x + 0.5) * bw / cols, y: y0 + (y + 0.5) * bh / rows,
+        a: alpha, s: size, g: r() < 0.5 ? 0 : 1, c: clear ? 1 : 0 });
     }
     return out;
   }
@@ -231,42 +249,59 @@
    *   o: zoom (1 = entera), focusX/focusY (0–1), cell, contrast, gamma, threshold, max
    */
   const portraitCrops = new Map();
-  function portraitCrop(img, zoom, fx, fy) {
-    if (zoom <= 1) return img;
-    const key = `${img.src || img.width + "x" + img.height}|${zoom}|${fx}|${fy}`;
-    if (img.tagName === "VIDEO") {
-      const w = img.width / zoom, h = img.height / zoom;
-      const x = clamp(img.width * fx - w / 2, 0, img.width - w), y = clamp(img.height * fy - h / 2, 0, img.height - h);
-      const cv = document.createElement("canvas"); cv.width = Math.round(w); cv.height = Math.round(h);
-      cv.getContext("2d").drawImage(img, x, y, w, h, 0, 0, cv.width, cv.height);
-      return cv;
-    }
-    if (!portraitCrops.has(key)) {
-      const w = img.width / zoom, h = img.height / zoom;
-      const x = clamp(img.width * fx - w / 2, 0, img.width - w), y = clamp(img.height * fy - h / 2, 0, img.height - h);
-      const cv = document.createElement("canvas"); cv.width = Math.round(w); cv.height = Math.round(h);
-      cv.getContext("2d").drawImage(img, x, y, w, h, 0, 0, cv.width, cv.height);
-      portraitCrops.set(key, cv);
-    }
-    return portraitCrops.get(key);
+  function portraitCrop(img, zoom, fx, fy, square) {
+    if (zoom <= 1 && !square) return img;
+    const cacheable = img.tagName !== "VIDEO";
+    const key = `${img.src || img.width + "x" + img.height}|${zoom}|${fx}|${fy}|${square}`;
+    if (cacheable && portraitCrops.has(key)) return portraitCrops.get(key);
+
+    const side = Math.min(img.width, img.height);
+    const w = (square ? side : img.width) / zoom;
+    const h = (square ? side : img.height) / zoom;
+    const x = clamp(img.width * fx - w / 2, 0, img.width - w);
+    const y = clamp(img.height * fy - h / 2, 0, img.height - h);
+    const crop = document.createElement("canvas");
+    crop.width = Math.max(1, Math.round(w));
+    crop.height = Math.max(1, Math.round(h));
+    crop.getContext("2d").drawImage(img, x, y, w, h, 0, 0, crop.width, crop.height);
+    if (cacheable) portraitCrops.set(key, crop);
+    return crop;
   }
   function samplePortrait(img, box, o = {}) {
     if (!img) return [];
-    const src = portraitCrop(img, o.zoom ?? 1.2, o.focusX ?? 0.5, o.focusY ?? 0.5);
-    /* rectángulo real de la foto en la caja (encajada sin recortar, como la dibuja sampleImage) */
-    const ar = src.width / src.height, fw = Math.min(box.w, box.h * ar), fh = fw / ar;
-    const cx = box.x + box.w / 2, cy = box.y + box.h / 2, inner = 0.62;
+    const shape = o.shape ?? "oval", mosaic = shape === "circle" || shape === "square";
+    const src = portraitCrop(img, o.zoom ?? 1.2, o.focusX ?? 0.5, o.focusY ?? 0.5, mosaic);
+    const { x, y, w, h } = imageBounds(src, box);
+    const clear = o.treatment === "clear";
+    const cx = x + w / 2, cy = y + h / 2;
+    const inner = shape === "circle" ? 0.92 : clear ? 0.78 : 0.62;
     const pts = [];
     for (const q of sampleImage(src, box, {
       cell: o.cell, contrast: o.contrast ?? 1.9, brightness: 1.1, gamma: o.gamma ?? 1,
-      threshold: o.threshold ?? 0.14, keyBackground: true, autoLevels: true, vignette: false, seed: o.seed,
+      threshold: o.threshold ?? 0.14, keyBackground: !clear, autoLevels: true, vignette: false,
+      treatment: o.treatment, detail: mosaic ? 0.28 : 0, seed: o.seed,
     })) {
-      const r = Math.hypot((q.x - cx) / (fw / 2), (q.y - cy) / (fh / 2)), k = clamp((1 - r) / (1 - inner));
-      const a = q.a * k * k * (3 - 2 * k);
-      if (a > 0.04) pts.push({ ...q, a });
+      const r = Math.hypot((q.x - cx) / (w / 2), (q.y - cy) / (h / 2));
+      const k = clamp((1 - r) / (1 - inner));
+      const a = shape === "square" ? q.a : q.a * k * k * (3 - 2 * k);
+      if (a > 0.04) {
+        const point = { ...q, a };
+        if (mosaic) {
+          point.glyphScale = 1.23;
+          if (a >= 0.34) point.s = 2;
+        }
+        pts.push(point);
+      }
     }
     if (o.max == null || pts.length <= o.max) return pts;
-    return pts.sort((p1, p2) => p2.a - p1.a).slice(0, Math.max(0, o.max));
+    const max = Math.max(0, o.max);
+    if (max === 0) return [];
+    if (mosaic) {
+      // Distribuir el presupuesto de la foto entre luces y tonos medios de todo el recorte.
+      const step = pts.length / max;
+      return Array.from({ length: max }, (_, index) => pts[Math.floor((index + 0.5) * step)]);
+    }
+    return pts.sort((p1, p2) => p2.a - p1.a).slice(0, max);
   }
   /** rasteriza una forma (callback de dibujo en canvas) y la llena de glifos */
   function sampleShape(draw, box, o = {}) {
@@ -315,6 +350,15 @@
       for (const L of textLayout(g, text, w, h, font, o.fit, o.lead)) { g.font = font.replace(/\d+px/, L.fs + "px"); g.fillText(L.l, w / 2, L.cy + L.fs * 0.06); }
     }, box, { ...o, res: o.res ?? 320 });
   }
+  function clearText(points, minSize = 1) {
+    for (const point of points) {
+      point.a = clamp(0.24 + point.a);
+      point.c = 1;
+      point.s = Math.max(minSize, point.s);
+      point.glyphScale = 1.12;
+    }
+    return points;
+  }
   /** dibuja texto directamente como grilla de glifos (contadores que cambian cada cuadro) */
   const gtCache = new Map();
   function glyphText(G, text, cx, cy, h, o, ctx) {
@@ -336,7 +380,9 @@
     for (const q of pts) {
       const al = Math.min(ALPHA_LEVELS - 1, Math.ceil(q.a * (o.alpha ?? 1) * ALPHA_LEVELS) - 1);
       if (al < 0) continue;
-      G.drawImage(F.atlas, al * cell, F.spriteRow(o.color ?? q.c ?? 0, q.g, q.s) * cell, cell, cell, (cx + q.x * k) * dpr - cell / 2, (cy + q.y * k) * dpr - cell / 2, cell, cell);
+      const side = cell * (q.glyphScale ?? 1);
+      G.drawImage(F.atlas, al * cell, F.spriteRow(o.color ?? q.c ?? 0, q.g, q.s) * cell, cell, cell,
+        (cx + q.x * k) * dpr - side / 2, (cy + q.y * k) * dpr - side / 2, side, side);
     }
     G.restore();
   }
@@ -361,7 +407,9 @@
     G.save(); G.font = `${o.weight || 500} ${(o.size ?? 1.3) * o.u * TEXT}px ${o.font || "'JetBrains Mono', monospace"}`;
     G.fillStyle = o.color || "#cfcfcf"; G.globalAlpha = o.alpha ?? 1; G.textAlign = o.align || "center"; G.textBaseline = "middle";
     if (o.spacing) G.letterSpacing = o.spacing + "px";
-    G.fillText(text, x, y); G.restore();
+    if (o.maxWidth > 0) G.fillText(text, x, y, o.maxWidth);
+    else G.fillText(text, x, y);
+    G.restore();
   }
   /** anillo punteado (órbitas, relojes) */
   function ring(G, cx, cy, r, o = {}) {
@@ -370,5 +418,5 @@
     G.beginPath(); G.arc(cx, cy, r, o.a0 ?? 0, o.a1 ?? Math.PI * 2); G.stroke(); G.restore();
   }
 
-  K.binary = { pack, sampleImage, samplePortrait, sampleShape, sampleText, textLayout, glyphText, drawPts, tag, mono, ring, ALPHA_LEVELS, SIZES, get textScale() { return TEXT; } };
+  K.binary = { pack, imageBounds, sampleImage, samplePortrait, sampleShape, sampleText, clearText, textLayout, glyphText, drawPts, tag, mono, ring, ALPHA_LEVELS, SIZES, get textScale() { return TEXT; } };
 })();

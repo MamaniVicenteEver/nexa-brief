@@ -1,0 +1,9 @@
+{
+  "id": "node_action",
+  "channel": "NodeAction",
+  "emotion": "Curiosidad por un conflicto cotidiano y cercanía con sus personajes",
+  "anchors": ["personajes", "diálogo", "acción", "historia animada"],
+  "preferred_title_strategies": [1, 2, 3],
+  "avoid": ["Presentar una historia ficticia como un hecho real", "Prometer un conflicto ajeno al episodio", "Cambiar la apertura original para crear una miniatura"],
+  "required_hashtags": {"youtube": ["#NodeAction"], "tiktok": ["#animacion"], "facebook": ["#NodeAction"]}
+}

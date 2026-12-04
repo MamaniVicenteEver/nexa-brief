@@ -1,0 +1,492 @@
+{
+  "state": "production",
+  "draft": {
+    "title": "Ni un paso atrás · URSS",
+    "description": "Réplica de la referencia «HOI4 No Step Back trailer» (58,64 s, 18 planos, 20 transiciones) sobre el motor nuevo Sovereign: láminas de cartel en capas con paralaje, habitación con ventana viva, bandera de tela, tablero de mapa con flechas y fichas, transiciones de cartel y acabado papel/rojo. Todo el video es assets/scene.json; la banda sonora sale de su bloque audio.",
+    "publication": {},
+    "demo": true,
+    "category": "node_visual",
+    "shared_categories": [],
+    "poster_styles": []
+  },
+  "error": null,
+  "fingerprint": "47bcf0fd6ab2e35877dcee266153eb4011e92130025ca47cc50b250199e1c9e5",
+  "selection_signature": "b3777b462f268a25e030d3e2deaabb3b60bdb5e6bb54c2de2dcd4a49df0b888f",
+  "validation_version": 4,
+  "component_count": 92,
+  "report": {
+    "files_checked": 61,
+    "resources_checked": 46,
+    "issues": [],
+    "warnings": [
+      "Revisión visual manual pendiente; esta comprobación no genera imágenes"
+    ],
+    "posters": [
+      {
+        "entry": "layers.image",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.image-ink",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.image-portrait",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.solid",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.quad",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.quad-frame",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.portal",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.text",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.pillar",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.flag",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.flag-plain",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.flag-canton",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.sunburst",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.rays",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.smoke",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.particles-dust",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.particles-embers",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.particles-bubbles",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.particles-debris",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.flash",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.star",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.squadron",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.mapboard",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.roundel",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.searchlight",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.particles-fireworks",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.flag-raise",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "layers.text-title",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "camera.parallax",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "camera.shake",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "transitions.crossfade",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "transitions.fade",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "transitions.ink",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "transitions.whip",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "transitions.zoomflash",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "transitions.startear",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "transitions.blinds",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "transitions.iris",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "transitions.cover-cloth",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "transitions.cover-flag",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "transitions.cover-pillar",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "transitions.cover-waves",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "finish.trailer",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "finish.red-black",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "finish.noir",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "finish.sepia",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "finish.clean",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "finish.poster",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "finish.poster-rwb",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s01-medals",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s02-flag-skyline",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s03-room",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s04-workers",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s05-soldier-eagle",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s06-worker-serpent",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s07-ink-battle",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s08-leader",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s09-factory",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s10-railway-gun",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s11-aircraft-crane",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s12-star-tanks",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s13-submarine",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s14-hands-book",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s15-artillery",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s16-artillery-fire",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s17-map-board",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.s18-finale",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s01-medals",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s02-flag-skyline",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s03-room",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s04-rally",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s05-gi-eagle",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s06-riveter-serpent",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s07-ink-beach",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s08-leader",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s09-carrier",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s10-submarine",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s11-hands-torch",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s12-assembly",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s13-battleship",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s14-airfield",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s15-roundel-tanks",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s16-landing",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s17-artillery",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s18-artillery-fire",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s19-flag-raise",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s20-map-board",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s21-victory-night",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s22-finale",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.sovereign-usa.s23-liberty-title",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "titles.editorial-intro",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "titles.editorial-outro",
+        "style": "",
+        "exists": false
+      }
+    ],
+    "engine_move": {
+      "source": "sandbox/nodepolitics/_engine",
+      "target": "node_visual/sovereign-reel/_engine",
+      "signature": "603e42dc9a5159ccff83700ac45af7fb901c17972661c31716a679ca387d5ec6"
+    }
+  }
+}

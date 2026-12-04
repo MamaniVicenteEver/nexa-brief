@@ -133,5 +133,20 @@
     "poster": "work/tactico/thumbs/fx.ring.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "sonar-ping",
+        "title": "Pulso de sonar",
+        "description": "Pulso electrónico corto y nítido.",
+        "recommended_uses": [
+          "Búsqueda submarina, alcance o detección en mapa"
+        ],
+        "sha256": "a84102ca7abdbecc9ddd0f83ffb2b15b14534d3492a15a841a3924ef3ea0e62e",
+        "license": "CC0"
+      }
+    ]
+  }
 }

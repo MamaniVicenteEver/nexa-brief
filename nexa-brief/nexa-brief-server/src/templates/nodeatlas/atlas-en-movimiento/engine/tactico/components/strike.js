@@ -244,9 +244,10 @@ for (const [name, defaults] of Object.entries(DEFAULTS)) {
         at: internal.launches[0]?.path.t ?? internal.start,
         dur: Math.max(.1, (internal.launches.at(-1)?.arrival ?? internal.start) - (internal.launches[0]?.path.t ?? internal.start)), gain_db: -16});
       let previous = -Infinity;
-      for (const launch of internal.launches) if (launch.hit && launch.arrival - previous >= .35) {
+      for (const launch of internal.launches) if (launch.hit && launch.arrival < internal.start+internal.duration
+        && (ctx?.completeImpacts || launch.arrival - previous >= .35)) {
         const events = effectDefinition(launch.hit.type).sfx(launch.hit, ctx);
-        cues.push(...events);previous = launch.arrival;
+        cues.push(...events.map(event=>({...event,impact:true})));previous = launch.arrival;
       }
       return cues;
     },

@@ -16,7 +16,25 @@ class ProfileContentMixin:
         from src.config.settings import settings
         from src.config.profile_layout import layout_for_settings
         try:
-            key = unquote(urlsplit(path).path).lstrip("/")
+            logical = urlsplit(path).path
+            # Same registered resource and path identity check as the preview API.
+            if logical.startswith("/api/v1/explainer/stencil-library/"):
+                import re
+                from src.core.content_registry import resolve_resource
+                match = re.fullmatch(r"/api/v1/explainer/stencil-library/(nodevisual-sil-([a-z0-9][a-z0-9-]{0,79}))/file", logical)
+                if not match:
+                    raise ValueError("Invalid Stencil resource")
+                asset_id, ident = match.groups()
+                base = layout_for_settings(settings).resources_dir / "siluetas"
+                expected = base / ("catalogo-nodevisual.json" if ident == "catalog" else f"png/{ident}.png")
+                try:
+                    target = resolve_resource(asset_id)
+                except (KeyError, ValueError, OSError):
+                    target = None
+                if target is None or target != expected.resolve() or not target.is_file():
+                    raise ValueError("Stencil resource unavailable")
+                return str(target)
+            key = unquote(logical).lstrip("/")
             api_prefix = "api/v1/explainer/files/"
             if key.startswith(api_prefix):
                 key = key[len(api_prefix):]

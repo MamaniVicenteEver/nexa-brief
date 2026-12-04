@@ -111,5 +111,30 @@
   "dependsOn": [
     "assets/fonts/AtlasIntroTitle.ttf",
     "assets/fonts/AtlasIntroUI.ttf"
-  ]
+  ],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "riser",
+        "title": "Ascenso de tensión",
+        "description": "Subida gradual que prepara una entrada.",
+        "recommended_uses": [
+          "Apertura o cambio de capítulo"
+        ],
+        "sha256": "ea48ab768e7a06c05af0778e48d7e6e48ae3f8529a78f070ef06b567ae1efbde",
+        "license": "CC0"
+      },
+      {
+        "id": "whoosh",
+        "title": "Barrido de transición",
+        "description": "Barrido ligero de una sola entrada.",
+        "recommended_uses": [
+          "Cambio de escena, ruta o revelación de mapa"
+        ],
+        "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+        "license": "CC0"
+      }
+    ]
+  }
 }

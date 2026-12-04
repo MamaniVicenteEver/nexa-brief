@@ -67,7 +67,7 @@ No renderizar. Esta excepción de diseño no cambia el resto de las familias.
 
 ### Si el diseño es titanes
 
-Leer `src/templates/_tools/explainer-kit/designs/titanes/FABRICA.md` antes de
+Leer `src/designs/nodeeconomy/titanes/guides/production.md` antes de
 producir. Para elegir personajes y objetos, ejecutar
 `.venv/bin/python src/templates/_tools/explainer-kit/tools/capas.py list --json`
 y usar solo los IDs y opciones que devuelve; revisar también sus licencias.
@@ -81,7 +81,7 @@ Cada tercio necesita foto/video real, capas, o cifra/bolsa/plantilla con figura;
 clips largos opcionales y mínimo un componente propio cuando aplica el umbral
 general de duración. El check bloquea más del 12 % de planos principales de solo
 texto o más de dos seguidos: titular sin variante documental (`documento` o `cita`),
-duelo sin métricas e introv1 sin figura ni foto. Ver detalles en FABRICA.md.
+duelo sin métricas e introv1 sin figura ni foto. Ver detalles en la guía de producción de Titanes.
 
 ### Estrategia narrativa
 

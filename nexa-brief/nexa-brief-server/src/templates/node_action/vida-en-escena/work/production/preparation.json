@@ -1,0 +1,657 @@
+{
+  "state": "production",
+  "draft": {
+    "title": "Un día cualquiera",
+    "description": "Historias cotidianas 9:16 con personajes de tinta articulados que caminan, hablan, escuchan, reaccionan, se sientan y manipulan objetos. Episodio de muestra «Un día cualquiera» (2:08, 4 escenarios, 4 personajes, 25 líneas con voz).",
+    "publication": {},
+    "demo": true,
+    "category": "node_action",
+    "shared_categories": [],
+    "poster_styles": []
+  },
+  "error": null,
+  "fingerprint": "dc7f13dbf9d60ccd80078bf8012977773caf7c738f36806a2ef51734f1f94e04",
+  "selection_signature": "2ea662902f0290da9881e6618932524a9e410096a2cf88ef7daa4428f0cff53f",
+  "validation_version": 4,
+  "component_count": 125,
+  "report": {
+    "files_checked": 150,
+    "resources_checked": 3,
+    "issues": [],
+    "warnings": [
+      "Revisión visual manual pendiente; esta comprobación no genera imágenes"
+    ],
+    "posters": [
+      {
+        "entry": "characters.heladero",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "characters.mama",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "characters.nico",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "characters.tomas",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "characters.valeria",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.neutral",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.smile",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.smirk",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.grin",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.laugh",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.sad",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.worry",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.surprise",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.shock",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.annoyed",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.skeptical",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.shy",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.love",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "expressions.think",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "visemes.X",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "visemes.A",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "visemes.E",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "visemes.I",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "visemes.O",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "visemes.U",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "visemes.MBP",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "visemes.FV",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "visemes.L",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hands.open",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hands.fist",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hands.point",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hands.thumb",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hands.hold",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hands.wave",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hands.flat",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hands.two",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hands.three",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hair.spiky",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hair.ponytail",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hair.curly",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "hair.buzz",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "outfits.tshirt",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "outfits.hoodie",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "outfits.dress",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "outfits.skirt",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "outfits.pants",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "outfits.apron",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.idle",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.walk",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.stop",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.talk",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.listen",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.react",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.look",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.point",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.turn",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.wave",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.cross-arms",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.hands-hips",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.touch-head",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.sit",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.stand",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.pick",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.take",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.hold",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.give",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.put",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.wear",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.unwear",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.stow",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.unstow",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.highfive",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.eat",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.gesture",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.fx",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "actions.open",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.backpack",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.notebook",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.icecream",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.phone",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.spoon",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.plate",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.cup",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.school-gate",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.desk",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.counter",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.chair",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.bench",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.table",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.door",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.lamp",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.plant",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.wall-clock",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.frame",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.shelf",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.rug",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "props.poster",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.aula",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.casa-comedor",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.escuela-entrada",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.heladeria",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sets.parque",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "shots.wide",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "shots.two",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "shots.medium",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "shots.close",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "shots.insert",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "fx.shock",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "fx.symbol-question",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "fx.symbol-exclamation",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "fx.sweat",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "fx.blush",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "fx.tears",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "fx.sparkle",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "fx.hearts",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "fx.motion",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "ui.subtitles",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "ui.title",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "ui.end",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "castModes.offscreen",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sceneTransitions.cut",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sceneTransitions.fade",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sceneTransitions.wipe",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "sceneTransitions.dip-white",
+        "style": "",
+        "exists": false
+      },
+      {
+        "entry": "initialState.start",
+        "style": "",
+        "exists": false
+      }
+    ],
+    "engine_move": {
+      "source": "sandbox/nodeaction/_vida",
+      "target": "node_action/vida-en-escena/_vida",
+      "signature": "7bc8739b1559c34635220ae1d0434c51a8ec1f220bb99ac4bd12a6aa4bebcf4a"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { BarChart3, Clapperboard, ExternalLink, Loader2, Type } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -15,7 +15,7 @@ import {
   groupAccountsByBrand,
   youtubeFormatHint,
 } from "@/shared/components/publish/brand-groups";
-import { getExplainerJobs } from "../api/explainer-service";
+import { getExplainerJobs, saveOptionalVideoCards } from "../api/explainer-service";
 import {
   RECORDING_JOBS_QUERY_KEY,
   usePublishAccounts,
@@ -27,12 +27,14 @@ import {
   ACTIVE_JOB_STATES,
   type ExplainerJob,
   type ExplainerVideo,
+  type OptionalVideoCards,
   type RecordDuration,
   type RecordExplainerInput,
   type RecordFormat,
   type ThumbnailPreview,
 } from "../types";
 import { PublishPackagePanel } from "./PublishPackagePanel";
+import { CompletePreparation } from "./CompletePreparation";
 import { type UsageModelDetails, VideoUsageModelDetails } from "./VideoUsageModelDetails";
 
 type Tab = "texts" | "record" | "usage";
@@ -340,6 +342,13 @@ function RecordTab({ video, edition }: { video: ExplainerVideo; edition?: Locali
   const tp = useTranslations("templates");
   const { mutate: record, isPending, error } = useRecordExplainerVideo();
   const native = edition && !edition.is_original ? edition : undefined;
+  const queryClient = useQueryClient();
+  const optional = native ? null : video.optionalCards;
+  const cards = useMutation({
+    mutationFn: (selection: OptionalVideoCards) => saveOptionalVideoCards(video.videoId, selection),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["explainer-videos"] }),
+  });
+  const allowedFormats = native ? RECORD_FORMATS : (video.recordingFormats ?? RECORD_FORMATS);
   const canOperate = !native || native.studio?.capabilities.record === true;
   const canPublishEdition = !native || native.studio?.capabilities.publish === true;
   const mutate = (input: RecordExplainerInput) => {
@@ -356,9 +365,13 @@ function RecordTab({ video, edition }: { video: ExplainerVideo; edition?: Locali
   const [channels, setChannels] = useState<string[]>([]);
   // Un solo formato por cuenta (elegir 9:16 desmarca 16:9 y al revés).
   const [accountFormats, setAccountFormats] = useState<Record<string, RecordFormat>>({});
-  const [formats, setFormats] = useState<RecordFormat[]>([
-    video.previewMode === "mobile" ? "9x16" : "16x9",
+  const [preferredFormats, setFormats] = useState<RecordFormat[]>([
+    video.previewMode === "mobile" && allowedFormats.includes("9x16") ? "9x16" : "16x9",
   ]);
+  const formats = useMemo(() => {
+    const valid = preferredFormats.filter((format) => allowedFormats.includes(format));
+    return !valid.length && preferredFormats.length ? allowedFormats.slice(0, 1) : valid;
+  }, [allowedFormats, preferredFormats]);
   // Publicar es para el público: por defecto, público (se puede cambiar).
   const [privacy, setPrivacy] = useState<ExplainerJob["privacy"]>("public");
   const [restored, setRestored] = useState(false);
@@ -402,10 +415,10 @@ function RecordTab({ video, edition }: { video: ExplainerVideo; edition?: Locali
   }, [restored, storageKey, duration, channels, accountFormats, formats, privacy]);
 
   const job = video.lastJob;
-  const busy = isPending || (job !== null && ACTIVE_JOB_STATES.includes(job.state));
+  const busy = isPending || cards.isPending || (job !== null && ACTIVE_JOB_STATES.includes(job.state));
   const toggleFormat = (format: RecordFormat) =>
-    setFormats((prev) =>
-      prev.includes(format) ? prev.filter((f) => f !== format) : [...prev, format],
+    setFormats(
+      formats.includes(format) ? formats.filter((f) => f !== format) : [...formats, format],
     );
   const preferredFormat: RecordFormat | undefined =
     video.previewMode === "mobile" ? "9x16" : undefined;
@@ -439,13 +452,31 @@ function RecordTab({ video, edition }: { video: ExplainerVideo; edition?: Locali
         className="flex min-w-0 max-w-full flex-col gap-4 disabled:opacity-60"
       >
         {job && <JobStatus job={job} />}
+        {optional && !video.ready && <CompletePreparation videoId={video.videoId} />}
+        {optional && (
+          <fieldset disabled={busy} className="flex flex-wrap gap-4 rounded-xl border border-nb-line p-3 text-[13px]">
+            <legend className="px-1 font-semibold">{t("optionalCards")}</legend>
+            {(["intro", "outro"] as const).map((part) => (
+              <label key={part} className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={(cards.isPending ? cards.variables : optional)?.[part] ?? false}
+                  onChange={(event) => cards.mutate({ ...optional, [part]: event.target.checked })}
+                  className="size-4 accent-black"
+                />
+                {t(part === "intro" ? "includeIntro" : "includeOutro")}
+              </label>
+            ))}
+            {cards.error && <p role="alert">{cards.error.message}</p>}
+          </fieldset>
+        )}
 
         <section className="flex flex-col gap-2">
           <h3 className="text-[13px] font-bold text-nb-ink">{t("recordHeading")}</h3>
           <p className="text-[11.5px] text-nb-mute">{t("recordHint")}</p>
           <fieldset className="flex gap-2">
             <legend className="sr-only">{t("formatsLabel")}</legend>
-            {RECORD_FORMATS.map((format) => (
+            {allowedFormats.map((format) => (
               <label
                 key={format}
                 className={cn(

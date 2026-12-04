@@ -57,6 +57,8 @@ from src.config.content_paths import content_key, production_root, sandbox_root 
 from src.config.profile_layout import layout_for_settings  # noqa: E402
 from src.config.settings import settings  # noqa: E402
 from src.core.explainer.render_paths import full_render_files, latest_render  # noqa: E402
+from src.core.explainer.native_playback import RECORDING_FORMATS  # noqa: E402
+from src.core.explainer.production_templates import managed_recording_category, shared_demo  # noqa: E402
 PY = sys.executable
 TOOLS = KIT / "tools"
 
@@ -361,6 +363,14 @@ def cmd_render(a):
     # --seconds N: preview corto (0..N s) en render/preview/ — no cuenta como "renderizado" en el manifest.
     d = vdir(a.id); sizes = {"9x16": "1080x1920", "16x9": "1920x1080"}
     layout = layout_for_settings(settings)
+    native_design = (jload(d / "manifest.json", {}) or {}).get("design")
+    allowed = RECORDING_FORMATS.get(native_design)
+    formats = (a.formats or (allowed[0] if allowed else "9x16")).split(",")
+    if (invalid := set(formats).difference(allowed or sizes)):
+        sys.exit(f"Formato no admitido: {', '.join(sorted(invalid))}")
+    category = None
+    if layout.schema_version >= 3:
+        category = managed_recording_category(d, settings.templates_dir, layout.productions_dir)
     external_out = os.environ.get("NEXA_RENDER_OUTPUT_DIR")
     recording_id = uuid.uuid4().hex[:8]
     managed = os.environ.get("NEXA_RENDER_MANAGED") == "1"
@@ -377,7 +387,6 @@ def cmd_render(a):
         assert_profile_path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     suffix = f"-{a.seconds:g}s" if a.seconds else ""
-    formats = a.formats.split(",")
     final_paths = {}
     for i, f in enumerate(formats, start=1):
         print(f"@@format {f} {i} {len(formats)}", flush=True)
@@ -391,7 +400,6 @@ def cmd_render(a):
         if r.returncode: sys.exit(r.returncode)
         if layout.schema_version >= 3 and not managed:
             from src.config.media_paths import video_key
-            category = d.resolve().relative_to(layout.productions_dir.resolve()).parts[0]
             destination = layout.renders_dir / video_key(category, a.id, recording_id, f, preview=bool(a.seconds))
             assert_profile_path(destination)
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -402,8 +410,7 @@ def cmd_render(a):
             move_completed_render(out_dir / f"{a.id}-{f}{suffix}.mp4", destination)
             final_paths[f] = destination
     if not a.seconds:
-        from src.core.explainer.production_templates import shared_demo
-        if shared_demo(settings.templates_dir, a.id) is None:
+        if not allowed and shared_demo(settings.templates_dir, a.id) is None:
             cmd_manifest(a)
         try:
             from src.core.explainer.backup_event import write_render_event
@@ -494,7 +501,7 @@ def main():
     p = sp.add_parser("voice"); p.add_argument("id"); p.add_argument("--voice", default=""); p.add_argument("--model", default=""); p.add_argument("--parts", type=int, default=0); p.add_argument("--dry", action="store_true")
     p = sp.add_parser("preview"); p.add_argument("id"); p.add_argument("--force", action="store_true")
     p = sp.add_parser("sheet"); p.add_argument("id"); p.add_argument("--orient", default="9x16")
-    p = sp.add_parser("render"); p.add_argument("id"); p.add_argument("--formats", default="9x16"); p.add_argument("--seconds", type=float, default=0, help="preview: solo los primeros N segundos (render/preview/)")
+    p = sp.add_parser("render"); p.add_argument("id"); p.add_argument("--formats"); p.add_argument("--seconds", type=float, default=0, help="preview: solo los primeros N segundos (render/preview/)")
     p = sp.add_parser("poster"); p.add_argument("id")
     p = sp.add_parser("promote"); p.add_argument("id"); p.add_argument("--force", action="store_true")
     sp.add_parser("catalog")

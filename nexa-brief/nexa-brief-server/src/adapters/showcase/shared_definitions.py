@@ -73,7 +73,8 @@ class SharedDefinitionsShowcaseAdapter(FilesystemShowcaseAdapter):
             raise ShowcaseInvalid("Contrato de diseño compartido inválido")
         if ident == 'atlas-en-movimiento':
             from src.adapters.showcase.atlas_catalog import atlas_engine_catalog
-            catalog = atlas_engine_catalog(self.templates, catalog)
+            catalog = atlas_engine_catalog(self.templates, catalog,
+                                           sound_records=self.store.collection("sound_assets").list())
         return design, catalog
 
     def _states(self):

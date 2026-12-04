@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Línea de tiempo materializada de Silhouette Sequence (16:9)",
+  "type": "object",
+  "required": [
+    "duration",
+    "scenes"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "duration": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "theme": {
+      "enum": [
+        "noir-crimson",
+        "red-black",
+        "white-black",
+        "blue-black"
+      ]
+    },
+    "format": {
+      "const": "16x9"
+    },
+    "audio": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "aim-shadow",
+              "angled-panel",
+              "bar-sweep",
+              "bust-row",
+              "carrier",
+              "corridor",
+              "crack-split",
+              "doorway",
+              "figure",
+              "flag-crest",
+              "frame-lines",
+              "gear",
+              "glass-lines",
+              "hero-bust",
+              "horizon",
+              "jets",
+              "locket",
+              "plain",
+              "profile-bust",
+              "profile-portrait",
+              "reel",
+              "roundel",
+              "shard-star",
+              "shatter",
+              "spiral-tunnel",
+              "star-burst",
+              "title-roundel",
+              "windows"
+            ]
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0
+          },
+          "bg": {
+            "enum": [
+              "ink",
+              "paper",
+              "accent",
+              "none"
+            ]
+          },
+          "params": {
+            "type": "object"
+          },
+          "in": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "cut",
+                  "fade",
+                  "wipe",
+                  "iris",
+                  "bars"
+                ]
+              },
+              "dur": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "credits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "lines"
+        ],
+        "properties": {
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0
+          },
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": [
+                "string",
+                "object"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

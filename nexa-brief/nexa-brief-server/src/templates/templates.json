@@ -2730,6 +2730,14 @@
       "type": "atlas-news",
       "preview_url": "/api/v1/explainer/files/bundled/nodeatlas/resumen-geopolitico-demo/index.html",
       "flow": "designs/nodeatlas/atlas-news/agent-flow/flow.json"
+    },
+    "titanes": {
+      "title": "TITANES",
+      "description": "Historias de dinero y poder.",
+      "category_id": "node_economy",
+      "type": "explainer-storyboard",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/index.html",
+      "flow": "designs/nodeeconomy/titanes/agent-flow/flow.json"
     }
   }
 }

@@ -126,8 +126,9 @@
 
   K.register({
     name: "binary.introv2", tags: ["intro", "miniatura", "texto e imagen"], layer: "main",
-    summary: "Miniatura de texto e imagen: la frase (como en introv1, más chica) en una mitad y el retrato en glifos 0/1 en la otra; el lado de la foto se elige con imageSide.",
-    example: { text: "ELLA LO\nPREVIÓ", kicker: "APOLO 11 · 1969", src: "assets/media/hamilton.jpg", imageSide: "right" },
+    summary: "Título y retrato construidos con 0 y 1. El mosaico puede ser circular, cuadrado u ovalado. En vertical el retrato queda encima del título.",
+    example: { text: "ELLA LO\nPREVIÓ", kicker: "APOLO 11 · 1969", src: "assets/media/hamilton.jpg", imageSide: "right",
+      treatment: "clear", portraitShape: "circle", zoom: 3, focusX: 0.408, focusY: 0.165, imageCell: 1.36, contrast: 1.24, threshold: 0.10 },
     params: {
       text: { type: "string", required: true, doc: "Texto de la miniatura; sin '\\n' se corta solo en 1–3 renglones (el corte con la letra más grande)." },
       textPortrait: { type: "string", default: "", doc: "Cortes alternativos para 9:16." },
@@ -144,7 +145,9 @@
       zoom: { type: "number", default: 1.2, min: 1, max: 3, doc: "Ampliación de la foto (1 = entera): un retrato más grande se reconoce mejor." },
       focusX: { type: "number", default: 0.5, min: 0, max: 1, doc: "Centro del recorte en la foto, horizontal (0 = izquierda). Moverlo hacia el rostro si queda cortado." },
       focusY: { type: "number", default: 0.5, min: 0, max: 1, doc: "Centro del recorte en la foto, vertical (0 = arriba)." },
-      imageCell: { type: "number", default: 0.65, min: 0.5, max: 1.5, doc: "Escala de glifos de la fotografía (menor = más detalle)." },
+      imageCell: { type: "number", default: 0.65, min: 0.5, max: 1.5, doc: "Separación de las celdas de la foto (menor conserva más detalle)." },
+      treatment: { type: "enum", options: ["classic", "clear"], default: "classic", doc: "Claro refuerza los dígitos blancos y conserva tonos medios del retrato." },
+      portraitShape: { type: "enum", options: ["oval", "circle", "square"], default: "oval", doc: "Forma del mosaico para fotos fijas: óvalo, círculo o cuadrado." },
       contrast: { type: "number", default: 1.9, min: 1, max: 2.5, doc: "Contraste de la foto antes de muestrear (más = luces y sombras más separadas)." },
       gamma: { type: "number", default: 1, min: 1, max: 3, doc: "Curva de la foto: más alto = medios tonos y sombras más oscuros." },
       threshold: { type: "number", default: 0.14, min: 0, max: 0.8, doc: "Brillo mínimo para formar la imagen (lo que queda debajo es negro)." },
@@ -171,7 +174,8 @@
       /* el texto nunca se submuestrea: la foto se ajusta al resto del presupuesto */
       const photo = B.samplePortrait(media, L.image, {
         zoom: p.zoom, focusX: p.focusX, focusY: p.focusY, cell: B.cellOf(ctx, p.imageCell),
-        contrast: p.contrast, gamma: p.gamma, threshold: p.threshold, max: N - phrase.length,
+        contrast: p.contrast, gamma: p.gamma, threshold: p.threshold, treatment: p.treatment,
+        shape: p.video ? "oval" : p.portraitShape, max: N - phrase.length,
       });
       return B.pack([...photo, ...phrase], N);
     },

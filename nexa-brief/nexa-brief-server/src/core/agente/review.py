@@ -79,7 +79,7 @@ async def _wait_for_stable_frame(page) -> bytes:
 
 
 async def inspect_video(root: Path, sampled_times: list[float], prepare=None, *, strict: bool = False,
-                  orientation: str = "16x9") -> tuple[dict[float, bytes], list[float]]:
+                  orientation: str = "16x9", selector: str = "#stage canvas") -> tuple[dict[float, bytes], list[float]]:
     """Cuadros del video en esos segundos y los segundos en los que algo tapa lo que se dibuja.
 
     `prepare` (solo para pruebas) recibe la página antes de la primera captura.
@@ -109,11 +109,21 @@ async def inspect_video(root: Path, sampled_times: list[float], prepare=None, *,
                 try:
                     format_query = "&formato=movil" if orientation == "9x16" else ""
                     await page.goto(f"{video_url}?t={time_seconds}{format_query}", wait_until="domcontentloaded", timeout=180000)
-                    await page.wait_for_function("document.querySelectorAll('#stage canvas').length > 0", timeout=180000)
+                    if selector not in {"#stage canvas", "#stage svg", "canvas[data-sovereign]", "canvas[data-vida]"}:
+                        raise ReviewError("unsupported player")
+                    await page.wait_for_function("selector => document.querySelectorAll(selector).length > 0", arg=selector, timeout=180000)
+                    if selector == "#stage svg":
+                        ok = await page.evaluate("() => window.__promoInfo?.engine === 'stencil' && !!window.__promoInfo.library && window.__promoInfo.libraryFailed.length === 0")
+                        if not ok: raise ReviewError("Stencil resources could not be loaded")
+                    elif selector == "canvas[data-sovereign]":
+                        await page.wait_for_function("window.__promo && window.__sovereign", timeout=180000)
+                    elif selector == "canvas[data-vida]":
+                        await page.wait_for_function("window.__promo && window.__vida", timeout=180000)
                     if prepare is not None:
                         await prepare(page)
                     captured_frame = await _wait_for_stable_frame(page)
-                    await page.evaluate(HIDE_EXTERNAL_CANVASES)
+                    if selector not in {"canvas[data-sovereign]", "canvas[data-vida]"}:
+                        await page.evaluate(HIDE_EXTERNAL_CANVASES)
                     stage_frame = await page.screenshot(type="png", timeout=300000)
                     if strict and javascript_errors:
                         logger.error("agente_revision_error_javascript", error=javascript_errors[0][:300])
@@ -155,6 +165,8 @@ async def _review_production(producer, production_id: str, *, prepare=None) -> N
         manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
         duration = float(manifest.get("duration_seconds") or 0)
         sampled_times = sample_times(duration)
+        if record["design"] in {"promo-silhouette", "sovereign-reel", "vida-en-escena"} and 0 < duration < 8:
+            sampled_times = sorted({0.0, round(duration / 2, 3), round(max(0.0, duration - 0.05), 3)})
         module = flow.adapter(record)
         if prepare is None:
             prepare = getattr(module, "prepare_review", None)
@@ -165,9 +177,11 @@ async def _review_production(producer, production_id: str, *, prepare=None) -> N
             captured_frames, occluded_times = {}, []
             for orientation in formats:
                 if orientation == "16x9":
-                    current_frames, blocked_times = await inspect_video(root, sampled_times, prepare=prepare, strict=True)
+                    selector = {"promo-silhouette":"#stage svg", "sovereign-reel":"canvas[data-sovereign]", "vida-en-escena":"canvas[data-vida]"}.get(record["design"], "#stage canvas")
+                    current_frames, blocked_times = await inspect_video(root, sampled_times, prepare=prepare, strict=True, selector=selector)
                 else:
-                    current_frames, blocked_times = await inspect_video(root, sampled_times, prepare=prepare, strict=True, orientation=orientation)
+                    selector = {"sovereign-reel":"canvas[data-sovereign]", "vida-en-escena":"canvas[data-vida]"}.get(record["design"], "#stage canvas")
+                    current_frames, blocked_times = await inspect_video(root, sampled_times, prepare=prepare, strict=True, orientation=orientation, selector=selector)
                 if set(current_frames) != set(sampled_times) or any(is_empty_frame(frame) for frame in current_frames.values()):
                     raise ReviewError(f"the player showed an empty frame in {orientation}; review the scenes")
                 if orientation == "16x9" or not captured_frames:
@@ -178,7 +192,8 @@ async def _review_production(producer, production_id: str, *, prepare=None) -> N
         if occluded_times:
             raise ReviewError("something obscures the video text; the team must review it before proceeding")
         if catalog.thumbnail_enabled(record["design"]):
-            write_poster(root, captured_frames[POSTER_TIME])
+            poster_at = POSTER_TIME if POSTER_TIME in captured_frames else sampled_times[len(sampled_times) // 2]
+            write_poster(root, captured_frames[poster_at])
         if flow.publishes_by_stage(record):
             await _wait_for_publication(producer, production_id, root, duration)
         else:

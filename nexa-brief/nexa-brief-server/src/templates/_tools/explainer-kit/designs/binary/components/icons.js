@@ -14,6 +14,7 @@
     key: "M28 30a20 20 0 1 0 .01 0Z M28 42a8 8 0 1 0 .01 0Z M48 45h46v10h-7v12h-9V55h-6v9h-9V55H48Z",
     lock: "M22 44h56v50H22Z M32 44V30c0-11 8-20 18-20s18 9 18 20v14h-9V30c0-6-4-11-9-11s-9 5-9 11v14Z M46 60h8v18h-8Z",
     ship: "M8 62h84l-12 22H20Z M24 62V48h40v14Z M30 48V34h18v14Z M52 48V40h8v8Z M36 34V26h6v8Z",
+    cableShip: "M3 43h78l16-7-5 13-12 8H18L8 52Z M18 36h18V25h24v5h11v13H18Z M40 25V19h15v6Z M45 19V9h7v10Z M72 43V27h2v16Z M72 28l11 5v2l-11-4Z M22 43V32h2v11Z M14 41a6 6 0 1 0 .01 0Z M14 43a3 3 0 1 1-.01 0Z M32 47h53v1.7H32Z M41 31h5v3h-5Z M49 31h5v3h-5Z M57 31h5v3h-5Z M35 13h2v12h-2Z M36 14h10v2H36Z",
     submarine: "M10 58c0-9 8-14 18-14h44c10 0 18 5 18 14s-8 14-18 14H28c-10 0-18-5-18-14Z M42 44V32h16v12Z M48 32V20h4v12Z M90 58l8-8v16Z",
     apple: "M50 26c-6-4-14-6-22-2C16 30 12 44 16 60c4 16 14 30 24 30 4 0 6-2 10-2s6 2 10 2c6 0 11-5 15-11-8-5-11-13-9-21-6-2-6-14-2-20-4-6-11-9-18-9-2 0-4 0-6 1Z M50 24c0-8 4-15 12-18 1 8-4 16-12 18Z M78 52a9 9 0 1 1-0.1 0Z",
     gear: "M44 6h12l2 12 9 4 10-7 8 8-7 10 4 9 12 2v12l-12 2-4 9 7 10-8 8-10-7-9 4-2 12H44l-2-12-9-4-10 7-8-8 7-10-4-9-12-2V44l12-2 4-9-7-10 8-8 10 7 9-4Z M50 34a16 16 0 1 0 0.1 0Z",
@@ -37,9 +38,11 @@
     radar: "M50 6a44 44 0 1 1-0.1 0Z M50 14a36 36 0 1 0 0.1 0Z M50 26a24 24 0 1 1-0.1 0Z M50 32a18 18 0 1 0 0.1 0Z M48 50L84 30l2 4-34 20Z",
     keyboard: "M4 30h92v42H4Z M10 36v8h8v-8Z M22 36v8h8v-8Z M34 36v8h8v-8Z M46 36v8h8v-8Z M58 36v8h8v-8Z M70 36v8h8v-8Z M82 36v8h8v-8Z M14 50v8h8v-8Z M26 50v8h8v-8Z M38 50v8h8v-8Z M50 50v8h8v-8Z M62 50v8h8v-8Z M74 50v8h8v-8Z M24 62v6h52v-6Z",
   };
+  const aspect = name => name === "cableShip" ? 100 / 60 : 1;
   /** dibuja la silueta en un canvas: `name` puede ser icono, "text:X" o "svg:<path>" */
   function drawIcon(g, name, w, h, o = {}) {
-    const s = Math.min(w, h) / 100, ox = (w - 100 * s) / 2, oy = (h - 100 * s) / 2;
+    const height = 100 / aspect(name);
+    const s = Math.min(w / 100, h / height), ox = (w - 100 * s) / 2, oy = (h - height * s) / 2;
     if (String(name).startsWith("text:")) {
       const ch = name.slice(5); g.textAlign = "center"; g.textBaseline = "middle";
       g.font = `${o.weight || 800} ${h * 0.9}px ${o.font || "'Inter', sans-serif"}`;
@@ -51,4 +54,5 @@
   }
   Kit.binary.ICONS = ICONS;
   Kit.binary.drawIcon = drawIcon;
+  Kit.binary.iconAspect = aspect;
 })();

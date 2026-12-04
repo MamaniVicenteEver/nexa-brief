@@ -110,7 +110,11 @@ export interface PublishPackageReview {
   titleMaxChars: number;
 }
 
+export type OptionalVideoCards = { intro: boolean; outro: boolean };
+
 export interface ExplainerVideo {
+  optionalCards?: OptionalVideoCards | null;
+  recordingFormats?: RecordFormat[];
   videoId: string;
   design: string;
   categoryId: string;

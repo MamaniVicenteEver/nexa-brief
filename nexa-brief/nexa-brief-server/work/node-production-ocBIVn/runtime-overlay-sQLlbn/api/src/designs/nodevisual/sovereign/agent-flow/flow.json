@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "scene_schema": "sovereign-scene-v1",
+  "review_formats": [
+    "16x9",
+    "9x16"
+  ],
+  "stages": [
+    {
+      "id": "research",
+      "prompt": "research.md"
+    },
+    {
+      "id": "script",
+      "depends_on": [
+        "research"
+      ],
+      "prompt": "script.md"
+    },
+    {
+      "id": "media",
+      "depends_on": [
+        "script"
+      ],
+      "prompt": "media.md"
+    },
+    {
+      "id": "scenes",
+      "depends_on": [
+        "script",
+        "media"
+      ],
+      "prompt": "scenes.md"
+    },
+    {
+      "id": "review",
+      "depends_on": [
+        "scenes"
+      ]
+    },
+    {
+      "id": "publication",
+      "depends_on": [
+        "review"
+      ],
+      "prompt": "publication.md"
+    }
+  ],
+  "fixed_duration_seconds": [
+    59,
+    81
+  ],
+  "research_limits": {
+    "markdown_min_chars": 600,
+    "markdown_max_chars": 20000,
+    "fuentes_min": 0,
+    "fuentes_max": 25
+  },
+  "media_limits": {
+    "imagenes_min": 0,
+    "imagenes_max": 48,
+    "imagenes_por_llamada": 12,
+    "clips_max": 0,
+    "clips_por_llamada": 0
+  }
+}

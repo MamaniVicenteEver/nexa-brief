@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "id": "encuentro-en-el-camino",
+  "title": "Encuentro en el camino",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "language": "es-419",
+  "cast": {
+    "tomas": "tomas",
+    "nico": "nico"
+  },
+  "scenes": [
+    {
+      "id": "encuentro",
+      "set": "escuela-entrada",
+      "actors": {
+        "tomas": {
+          "at": "arrive"
+        },
+        "nico": {
+          "at": "meet"
+        }
+      },
+      "steps": [
+        {
+          "do": {
+            "who": "tomas",
+            "action": "wave",
+            "dur": 1.2
+          }
+        },
+        {
+          "do": {
+            "who": "nico",
+            "action": "wave",
+            "dur": 1.2
+          }
+        },
+        {
+          "wait": 0.8
+        }
+      ]
+    },
+    {
+      "id": "paseo",
+      "set": "parque",
+      "actors": {
+        "tomas": {
+          "at": "enter-left"
+        },
+        "nico": {
+          "at": "path"
+        }
+      },
+      "steps": [
+        {
+          "do": {
+            "who": "tomas",
+            "action": "walk",
+            "to": "path",
+            "speed": 1
+          }
+        },
+        {
+          "do": {
+            "who": "nico",
+            "action": "wave",
+            "dur": 1.2
+          }
+        },
+        {
+          "wait": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "engine": "sovereign",
+  "version": 1,
+  "duration": 3,
+  "fps": 30,
+  "palette": "soviet",
+  "finish": {
+    "look": "clean"
+  },
+  "assets": {
+    "sprite-bomber": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/sprite-bomber.webp"
+  },
+  "textures": {},
+  "shots": [
+    {
+      "id": "demo",
+      "label": "demo",
+      "t0": 0,
+      "t1": 3,
+      "bg": "#f4efe4",
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "rot": 0
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "solid",
+          "top": "#e9dcc4",
+          "bottom": "#cdb894"
+        },
+        {
+          "type": "squadron",
+          "color": "#2a1d16",
+          "size": 0.32,
+          "groups": [
+            {
+              "shape": "v",
+              "count": 9,
+              "spacing": 0.45,
+              "from": [
+                9,
+                -1.0
+              ],
+              "to": [
+                -3,
+                -3.0
+              ],
+              "dur": 3,
+              "rot": -8,
+              "flipX": true
+            }
+          ]
+        },
+        {
+          "type": "squadron",
+          "asset": "sprite-bomber",
+          "groups": [
+            {
+              "shape": "v",
+              "count": 3,
+              "spacing": 2.2,
+              "from": [
+                9,
+                3.0
+              ],
+              "to": [
+                -6,
+                -1.5
+              ],
+              "dur": 3,
+              "size": 2.4,
+              "rot": -14,
+              "flipX": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "transitions": []
+}

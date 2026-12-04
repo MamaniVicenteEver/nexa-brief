@@ -1,0 +1,3137 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "id": "sovereign-reel",
+ "title": "Ni un paso atrás — Unión Soviética",
+ "reference": "HOI4 «No Step Back» trailer (remezcla con Soviet March): 58,64 s, 24 planos",
+ "duration": 58.64,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "poster"
+ },
+ "audio": {
+  "out": "assets/song.mp3",
+  "music": {
+   "src": "audio/music.wav",
+   "offset": 5.35,
+   "gain_db": -1.0,
+   "fade_in": 0.0,
+   "fade_out": 0.6
+  },
+  "sfx": [
+   {
+    "id": "riser",
+    "at": 7.2,
+    "gain_db": -20
+   },
+   {
+    "id": "whoosh",
+    "at": 19.55,
+    "gain_db": -16
+   },
+   {
+    "id": "cloth",
+    "at": 23.45,
+    "gain_db": -15
+   },
+   {
+    "id": "shot",
+    "at": 24.25,
+    "gain_db": -18
+   },
+   {
+    "id": "shot",
+    "at": 25.05,
+    "gain_db": -20
+   },
+   {
+    "id": "whoosh",
+    "at": 25.5,
+    "gain_db": -17
+   },
+   {
+    "id": "impact",
+    "at": 29.25,
+    "gain_db": -14
+   },
+   {
+    "id": "whoosh",
+    "at": 34.1,
+    "gain_db": -17
+   },
+   {
+    "id": "whoosh",
+    "at": 37.8,
+    "gain_db": -17
+   },
+   {
+    "id": "drone",
+    "at": 40.7,
+    "gain_db": -22
+   },
+   {
+    "id": "whoosh",
+    "at": 42.6,
+    "gain_db": -17
+   },
+   {
+    "id": "splash",
+    "at": 44.25,
+    "gain_db": -16
+   },
+   {
+    "id": "tear",
+    "at": 45.95,
+    "gain_db": -15
+   },
+   {
+    "id": "whoosh",
+    "at": 50.05,
+    "gain_db": -17
+   },
+   {
+    "id": "impact",
+    "at": 51.5,
+    "gain_db": -16
+   },
+   {
+    "id": "boom",
+    "at": 51.97,
+    "gain_db": -10
+   },
+   {
+    "id": "boom",
+    "at": 52.6,
+    "gain_db": -14
+   },
+   {
+    "id": "shatter",
+    "at": 56.25,
+    "gain_db": -15
+   }
+  ]
+ },
+ "assets": {
+  "art-bg": "art/art-bg.webp",
+  "art-crew": "art/art-crew.webp",
+  "art-sandbags": "art/art-sandbags.webp",
+  "crane-bg": "art/crane-bg.webp",
+  "crane-fg": "art/crane-fg.webp",
+  "eagle-bg": "art/eagle-bg.webp",
+  "eagle-bird": "art/eagle-bird.webp",
+  "eagle-soldier": "art/eagle-soldier.webp",
+  "factory-bg": "art/factory-bg.webp",
+  "factory-workers": "art/factory-workers.webp",
+  "family-photo": "art/family-photo.webp",
+  "fin-bg": "art/fin-bg.webp",
+  "fin-soldiers": "art/fin-soldiers.webp",
+  "fin-worker": "art/fin-worker.webp",
+  "hands-fg": "art/hands-fg.webp",
+  "ink-soldiers-a": "art/ink-soldiers-a.webp",
+  "ink-soldiers-b": "art/ink-soldiers-b.webp",
+  "leader-bg": "art/leader-bg.webp",
+  "medals": "art/medals.webp",
+  "ocean-waves": "art/ocean-waves.webp",
+  "prop-frame": "art/prop-frame.webp",
+  "prop-lamp": "art/prop-lamp.webp",
+  "prop-medallion": "art/prop-medallion.webp",
+  "prop-radio": "art/prop-radio.webp",
+  "rail-bg": "art/rail-bg.webp",
+  "rail-gun": "art/rail-gun.webp",
+  "room-bg": "art/room-bg.webp",
+  "ruins-bg": "art/ruins-bg.webp",
+  "serpent-bg": "art/serpent-bg.webp",
+  "serpent-worker": "art/serpent-worker.webp",
+  "skyline-city": "art/skyline-city.webp",
+  "skyline-sky": "art/skyline-sky.webp",
+  "sprite-bomber": "art/sprite-bomber.webp",
+  "star-skyline": "art/star-skyline.webp",
+  "star-tanks": "art/star-tanks.webp",
+  "sub-fg": "art/sub-fg.webp",
+  "token-eagle": "art/ficha-eagle.webp",
+  "token-red": "art/ficha-red.webp",
+  "workers-bg": "art/workers-bg.webp",
+  "workers-fg": "art/workers-fg.webp",
+  "leader": "media/leader-1942.webp"
+ },
+ "textures": {
+  "poster-main": {
+   "type": "poster",
+   "width": 1100,
+   "height": 1500,
+   "frame": [
+    0.07,
+    0.05,
+    0.86,
+    0.73
+   ],
+   "paper": "@paperLight",
+   "age": 0.6,
+   "layers": [
+    {
+     "image": "workers-bg",
+     "ax": 0.32
+    },
+    {
+     "image": "workers-fg",
+     "ax": 0.32
+    }
+   ],
+   "emblems": [
+    {
+     "id": "hammer-sickle",
+     "x": 0.16,
+     "y": 0.14,
+     "size": 0.2,
+     "color": "@red"
+    }
+   ],
+   "headline": {
+    "text": "НИ ШАГУ НАЗАД!",
+    "size": 0.1,
+    "y": 0.885,
+    "rot": -2.5,
+    "color": "@red",
+    "letterSpacing": 0.02
+   }
+  }
+ },
+ "shots": [
+  {
+   "id": "s01-medals",
+   "label": "Medallas sobre tela roja",
+   "t0": 0.0,
+   "t1": 3.45,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.5,
+      "y": 0.25,
+      "zoom": 1.0,
+      "rot": -2.2
+     },
+     {
+      "t": 3.45,
+      "x": -0.35,
+      "y": -0.1,
+      "zoom": 1.13,
+      "rot": 0.6,
+      "ease": "inOutSine"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "medals",
+     "fit": "cover",
+     "overscan": 1.14,
+     "sat": 0.8,
+     "bright": -0.06,
+     "sway": {
+      "x": 0.05,
+      "y": 0.04,
+      "r": 0.3,
+      "freq": 0.3
+     },
+     "anim": [
+      {
+       "t": 0,
+       "bias": 3.0
+      },
+      {
+       "t": 0.5,
+       "bias": 2.6
+      },
+      {
+       "t": 1.25,
+       "bias": 0.0,
+       "ease": "inOutSine"
+      },
+      {
+       "t": 2.0,
+       "bias": 0.0
+      },
+      {
+       "t": 2.7,
+       "bias": 2.6,
+       "ease": "inOutSine"
+      },
+      {
+       "t": 3.45,
+       "bias": 3.0
+      }
+     ]
+    },
+    {
+     "type": "particles",
+     "preset": "dust",
+     "count": 40,
+     "size": 0.035,
+     "alpha": 0.35,
+     "color": "#ffe2b0",
+     "seed": 3,
+     "depth": 0.3
+    }
+   ],
+   "focus": 0,
+   "portrait": {
+    "x": -1.2
+   },
+   "finish": {
+    "grade": "none",
+    "saturation": 0.85,
+    "warmth": 0.25,
+    "contrast": 1.08
+   }
+  },
+  {
+   "id": "s02-flag-skyline",
+   "label": "Bandera sobre la ciudad",
+   "t0": 3.45,
+   "t1": 8.0,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.35,
+      "y": 0.25,
+      "zoom": 1.03,
+      "rot": 0
+     },
+     {
+      "t": 4.55,
+      "x": -0.25,
+      "y": -0.05,
+      "zoom": 1.12,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "skyline-sky",
+     "fit": "cover",
+     "overscan": 1.18,
+     "depth": -0.35,
+     "sat": 0.42,
+     "contrast": 1.06,
+     "bright": 0.05,
+     "tint": "#fff1e2"
+    },
+    {
+     "type": "squadron",
+     "color": "#2a1d16",
+     "size": 0.3,
+     "groups": [
+      {
+       "shape": "v",
+       "count": 9,
+       "spacing": 0.42,
+       "from": [
+        8.5,
+        -3.0
+       ],
+       "to": [
+        2.0,
+        -4.0
+       ],
+       "dur": 5.5,
+       "rot": -6,
+       "flipX": true
+      },
+      {
+       "shape": "v",
+       "count": 7,
+       "spacing": 0.32,
+       "from": [
+        10.5,
+        -2.2
+       ],
+       "to": [
+        4.5,
+        -3.2
+       ],
+       "dur": 5.5,
+       "size": 0.22,
+       "rot": -6,
+       "flipX": true,
+       "delay": 0.3
+      },
+      {
+       "shape": "v",
+       "count": 5,
+       "spacing": 0.26,
+       "from": [
+        7.0,
+        -1.6
+       ],
+       "to": [
+        1.8,
+        -2.4
+       ],
+       "dur": 5.5,
+       "size": 0.17,
+       "rot": -5,
+       "flipX": true,
+       "delay": 0.6
+      }
+     ],
+     "depth": -0.2
+    },
+    {
+     "type": "image",
+     "asset": "skyline-city",
+     "fit": "cover",
+     "overscan": 1.18,
+     "depth": 0.05,
+     "sat": 0.6
+    },
+    {
+     "type": "smoke",
+     "sources": [
+      [
+       2.6,
+       1.4
+      ],
+      [
+       5.8,
+       1.6
+      ],
+      [
+       -4.8,
+       1.8
+      ]
+     ],
+     "color": "#4a3b30",
+     "alpha": 0.22,
+     "height": 3.5,
+     "width": 0.3,
+     "drift": 0.5,
+     "depth": 0.05
+    },
+    {
+     "type": "flag",
+     "x": -6.9,
+     "y": -0.4,
+     "w": 6.6,
+     "rot": -14,
+     "cloth": {
+      "field": "@red",
+      "ratio": 2,
+      "emblems": [
+       {
+        "id": "star-outline",
+        "x": 0.17,
+        "y": 0.14,
+        "size": 0.15,
+        "color": "@gold"
+       },
+       {
+        "id": "hammer-sickle",
+        "x": 0.165,
+        "y": 0.37,
+        "size": 0.36,
+        "color": "@gold"
+       }
+      ]
+     },
+     "pole": {
+      "width": 0.12,
+      "length": 9,
+      "color": "#1d1511"
+     },
+     "wind": {
+      "amp": 0.42,
+      "freq": 1.55,
+      "speed": 1.05,
+      "droop": 0.14,
+      "curl": 0.35
+     },
+     "depth": 0.3,
+     "light": 1.6,
+     "gloss": 0.08
+    },
+    {
+     "type": "particles",
+     "preset": "dust",
+     "count": 50,
+     "size": 0.03,
+     "alpha": 0.3,
+     "color": "#ffd9a0",
+     "seed": 5,
+     "depth": 0.5
+    }
+   ],
+   "portrait": {
+    "x": -3.0
+   },
+   "drift": {
+    "x": 0.05,
+    "y": 0.03,
+    "rot": 0.1
+   },
+   "finish": {
+    "saturation": 0.7
+   }
+  },
+  {
+   "id": "s03-room",
+   "label": "Habitación: ventana, radio, foto y cartel",
+   "t0": 7.55,
+   "t1": 19.95,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 5.06,
+      "y": -0.95,
+      "zoom": 3.6,
+      "rot": 0
+     },
+     {
+      "t": 0.25,
+      "x": 5.08,
+      "y": -0.93,
+      "zoom": 3.45,
+      "rot": 0
+     },
+     {
+      "t": 0.45,
+      "x": 5.07,
+      "y": -0.9,
+      "zoom": 3.3,
+      "rot": 0
+     },
+     {
+      "t": 0.65,
+      "x": 4.96,
+      "y": -0.85,
+      "zoom": 2.9,
+      "rot": 0
+     },
+     {
+      "t": 0.85,
+      "x": 4.6,
+      "y": -0.55,
+      "zoom": 2.5,
+      "rot": 0
+     },
+     {
+      "t": 1.05,
+      "x": 4.3,
+      "y": -0.4,
+      "zoom": 2.3,
+      "rot": 0
+     },
+     {
+      "t": 1.25,
+      "x": 3.85,
+      "y": -0.15,
+      "zoom": 1.98,
+      "rot": 0
+     },
+     {
+      "t": 1.45,
+      "x": 3.55,
+      "y": 0.0,
+      "zoom": 1.82,
+      "rot": 0
+     },
+     {
+      "t": 1.85,
+      "x": 3.0,
+      "y": 0.1,
+      "zoom": 1.65,
+      "rot": 0
+     },
+     {
+      "t": 2.25,
+      "x": 2.7,
+      "y": 0.35,
+      "zoom": 1.55,
+      "rot": 0
+     },
+     {
+      "t": 2.85,
+      "x": 2.1,
+      "y": 0.7,
+      "zoom": 1.7,
+      "rot": 0
+     },
+     {
+      "t": 3.25,
+      "x": 1.4,
+      "y": 1.1,
+      "zoom": 2.0,
+      "rot": 0
+     },
+     {
+      "t": 4.15,
+      "x": 0.9,
+      "y": 1.45,
+      "zoom": 2.5,
+      "rot": 0
+     },
+     {
+      "t": 5.05,
+      "x": -0.4,
+      "y": 1.35,
+      "zoom": 2.35,
+      "rot": 0
+     },
+     {
+      "t": 5.95,
+      "x": -2.0,
+      "y": 1.1,
+      "zoom": 2.1,
+      "rot": 0
+     },
+     {
+      "t": 6.95,
+      "x": -3.0,
+      "y": 0.9,
+      "zoom": 2.0,
+      "rot": 0
+     },
+     {
+      "t": 8.05,
+      "x": -4.0,
+      "y": 0.4,
+      "zoom": 1.8,
+      "rot": 0
+     },
+     {
+      "t": 9.05,
+      "x": -5.2,
+      "y": 1.2,
+      "zoom": 1.75,
+      "rot": 0
+     },
+     {
+      "t": 9.85,
+      "x": -6.2,
+      "y": 1.9,
+      "zoom": 1.8,
+      "rot": 0
+     },
+     {
+      "t": 10.75,
+      "x": -6.9,
+      "y": 2.6,
+      "zoom": 2.1,
+      "rot": 0
+     },
+     {
+      "t": 11.45,
+      "x": -7.0,
+      "y": 2.9,
+      "zoom": 2.3,
+      "rot": 0
+     },
+     {
+      "t": 12.4,
+      "x": -7.0,
+      "y": 2.9,
+      "zoom": 2.7,
+      "rot": 0,
+      "ease": "inCubic"
+     }
+    ],
+    "interpolation": "continuous"
+   },
+   "layers": [
+    {
+     "type": "solid",
+     "color": "#0b0806"
+    },
+    {
+     "type": "portal",
+     "shot": "s02-flag-skyline",
+     "fixed": true,
+     "fill": "screen",
+     "t1": 5.6,
+     "bias": 0.0,
+     "anim": [
+      {
+       "t": 0,
+       "bright": 0
+      },
+      {
+       "t": 2.3,
+       "bright": 0.05
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "room-bg",
+     "fit": "cover",
+     "flipX": true,
+     "id": "room",
+     "anim": [
+      {
+       "t": 0,
+       "bright": -0.45
+      },
+      {
+       "t": 1.45,
+       "bright": -0.36
+      },
+      {
+       "t": 2.85,
+       "bright": -0.1
+      },
+      {
+       "t": 3.4,
+       "bright": 0
+      }
+     ]
+    },
+    {
+     "type": "rays",
+     "x": 5.0,
+     "y": -4.6,
+     "w": 18,
+     "h": 12,
+     "rot": 38,
+     "color": "#ffc27a",
+     "intensity": 0.12,
+     "count": 6,
+     "speed": 0.1,
+     "spread": 0.5
+    },
+    {
+     "type": "quad",
+     "parent": "medallion",
+     "asset": "leader",
+     "rel": [
+      [
+       0.22,
+       0.25
+      ],
+      [
+       0.78,
+       0.25
+      ],
+      [
+       0.78,
+       0.8
+      ],
+      [
+       0.22,
+       0.8
+      ]
+     ],
+     "sat": 0.0,
+     "tint": "#efdcc0",
+     "contrast": 1.1,
+     "crop": [
+      0.05,
+      0.02,
+      0.95,
+      0.72
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "prop-medallion",
+     "fit": "rect",
+     "id": "medallion",
+     "x": -6.3,
+     "y": -2.2,
+     "h": 2.8
+    },
+    {
+     "type": "quad",
+     "parent": "frame",
+     "asset": "family-photo",
+     "rel": [
+      [
+       0.18,
+       0.16
+      ],
+      [
+       0.83,
+       0.18
+      ],
+      [
+       0.88,
+       0.8
+      ],
+      [
+       0.22,
+       0.84
+      ]
+     ],
+     "sat": 0.15,
+     "contrast": 1.05,
+     "depth": 0.1
+    },
+    {
+     "type": "image",
+     "asset": "prop-frame",
+     "fit": "rect",
+     "id": "frame",
+     "x": -3.9,
+     "y": 1.55,
+     "w": 4.7,
+     "depth": 0.1,
+     "flipX": true
+    },
+    {
+     "type": "image",
+     "asset": "prop-radio",
+     "fit": "rect",
+     "x": 1.0,
+     "y": 1.62,
+     "w": 4.3,
+     "depth": 0.06
+    },
+    {
+     "type": "image",
+     "asset": "prop-lamp",
+     "fit": "rect",
+     "x": -10.9,
+     "y": 1.0,
+     "h": 3.2,
+     "depth": 0.16
+    },
+    {
+     "type": "quad",
+     "texture": "poster-main",
+     "depth": 0.12,
+     "shadow": {
+      "opacity": 0.55,
+      "offset": [
+       0.18,
+       0.12
+      ],
+      "soft": 0.08
+     },
+     "cornerKeys": [
+      {
+       "t": 0,
+       "c": [
+        [
+         -8.7,
+         1.95
+        ],
+        [
+         -6.2,
+         2.2
+        ],
+        [
+         -4.9,
+         4.75
+        ],
+        [
+         -8.8,
+         4.45
+        ]
+       ]
+      },
+      {
+       "t": 11.55,
+       "c": [
+        [
+         -8.7,
+         1.95
+        ],
+        [
+         -6.2,
+         2.2
+        ],
+        [
+         -4.9,
+         4.75
+        ],
+        [
+         -8.8,
+         4.45
+        ]
+       ]
+      },
+      {
+       "t": 12.4,
+       "c": [
+        [
+         -9.4,
+         0.2
+        ],
+        [
+         -4.6,
+         0.6
+        ],
+        [
+         -4.4,
+         5.6
+        ],
+        [
+         -9.6,
+         5.3
+        ]
+       ],
+       "ease": "inCubic"
+      }
+     ]
+    },
+    {
+     "type": "particles",
+     "preset": "dust",
+     "count": 70,
+     "size": 0.03,
+     "alpha": 0.45,
+     "color": "#ffd59a",
+     "seed": 8,
+     "depth": 0.25,
+     "region": [
+      -10,
+      -4.5,
+      20,
+      9
+     ]
+    }
+   ],
+   "portrait": {
+    "zoom": 1.0
+   },
+   "finish": {
+    "grade": "none",
+    "saturation": 0.82,
+    "warmth": 0.4,
+    "contrast": 1.08,
+    "vignette": 0.7
+   }
+  },
+  {
+   "id": "s04-workers",
+   "label": "Cartel: obreros y catedral",
+   "t0": 19.77,
+   "t1": 23.95,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.45,
+      "y": 0.3,
+      "zoom": 1.04,
+      "rot": 0
+     },
+     {
+      "t": 4.2,
+      "x": -0.35,
+      "y": -0.12,
+      "zoom": 1.15,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "workers-bg",
+     "fit": "cover",
+     "overscan": 1.14,
+     "depth": -0.18
+    },
+    {
+     "type": "image",
+     "asset": "workers-fg",
+     "fit": "cover",
+     "overscan": 1.14,
+     "depth": 0.16,
+     "sway": {
+      "x": 0.04,
+      "y": 0.03,
+      "r": 0.15,
+      "freq": 0.35
+     }
+    },
+    {
+     "type": "particles",
+     "preset": "dust",
+     "count": 40,
+     "size": 0.03,
+     "alpha": 0.3,
+     "color": "#fff0d0",
+     "seed": 11,
+     "depth": 0.4
+    }
+   ],
+   "portrait": {
+    "x": 2.2
+   },
+   "drift": {
+    "x": 0.04,
+    "y": 0.03,
+    "rot": 0.08
+   }
+  },
+  {
+   "id": "s05-soldier-eagle",
+   "label": "Cartel: soldado contra el águila",
+   "t0": 23.7,
+   "t1": 25.8,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.4,
+      "y": 0.2,
+      "zoom": 1.03,
+      "rot": 0
+     },
+     {
+      "t": 2.1,
+      "x": -0.2,
+      "y": -0.1,
+      "zoom": 1.12,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "eagle-bg",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": -0.12
+    },
+    {
+     "type": "smoke",
+     "sources": [
+      [
+       -6.6,
+       -1.6
+      ],
+      [
+       -5.5,
+       -1.9
+      ]
+     ],
+     "color": "#3e332b",
+     "alpha": 0.5,
+     "height": 3.0,
+     "width": 0.25,
+     "drift": 0.8,
+     "depth": -0.12
+    },
+    {
+     "type": "image",
+     "asset": "eagle-bird",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": 0.3,
+     "anim": [
+      {
+       "t": 0,
+       "x": -0.7,
+       "y": -0.45,
+       "s": 0.96
+      },
+      {
+       "t": 2.1,
+       "x": 0.25,
+       "y": 0.15,
+       "s": 1.05
+      }
+     ],
+     "pivot": [
+      -3,
+      -3
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "eagle-soldier",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": 0.16
+    },
+    {
+     "type": "flash",
+     "x": 1.45,
+     "y": -1.5,
+     "at": [
+      0.55,
+      1.35
+     ],
+     "size": 1.6,
+     "dur": 0.18,
+     "rot": -25,
+     "depth": 0.16
+    }
+   ],
+   "portrait": {
+    "x": 2.5
+   },
+   "shake": null
+  },
+  {
+   "id": "s06-worker-serpent",
+   "label": "Cartel: obrero y serpiente",
+   "t0": 25.6,
+   "t1": 27.75,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -0.3,
+      "y": 0.2,
+      "zoom": 1.03,
+      "rot": 0
+     },
+     {
+      "t": 2.15,
+      "x": 0.25,
+      "y": -0.1,
+      "zoom": 1.12,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "serpent-bg",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": -0.12
+    },
+    {
+     "type": "smoke",
+     "sources": [
+      [
+       -7.1,
+       -2.6
+      ],
+      [
+       -6.0,
+       -2.9
+      ],
+      [
+       -4.9,
+       -2.4
+      ]
+     ],
+     "color": "#3e332b",
+     "alpha": 0.45,
+     "height": 2.8,
+     "width": 0.25,
+     "drift": 0.9,
+     "depth": -0.12
+    },
+    {
+     "type": "image",
+     "asset": "serpent-worker",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": 0.14,
+     "anim": [
+      {
+       "t": 0,
+       "s": 1.0
+      },
+      {
+       "t": 2.1,
+       "s": 1.025
+      }
+     ],
+     "pivot": [
+      0,
+      2
+     ]
+    }
+   ],
+   "portrait": {
+    "x": -0.4
+   }
+  },
+  {
+   "id": "s07-ink-battle",
+   "label": "Tinta roja: combate en ruinas",
+   "t0": 27.3,
+   "t1": 29.9,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -0.4,
+      "y": 0.2,
+      "zoom": 1.05,
+      "rot": 0
+     },
+     {
+      "t": 2.6,
+      "x": 0.4,
+      "y": -0.1,
+      "zoom": 1.14,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "ruins-bg",
+     "fit": "cover",
+     "overscan": 1.12,
+     "sat": 0.25,
+     "bright": -0.08,
+     "contrast": 1.1,
+     "depth": -0.1
+    },
+    {
+     "type": "image",
+     "asset": "ink-soldiers-a",
+     "fit": "cover",
+     "overscan": 1.0,
+     "depth": 0.18,
+     "ink": {
+      "color": "@red",
+      "rough": 5,
+      "dir": [
+       1,
+       0.2
+      ]
+     },
+     "anim": [
+      {
+       "t": 0.0,
+       "x": -1.2,
+       "reveal": 0
+      },
+      {
+       "t": 0.6,
+       "reveal": 1
+      },
+      {
+       "t": 2.6,
+       "x": 0.8,
+       "reveal": 1
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "ink-soldiers-b",
+     "fit": "cover",
+     "overscan": 1.1,
+     "depth": 0.35,
+     "ink": {
+      "color": "@red",
+      "rough": 6,
+      "dir": [
+       -1,
+       0.1
+      ]
+     },
+     "t0": 0.7,
+     "anim": [
+      {
+       "t": 0.7,
+       "x": 0.8,
+       "reveal": 0
+      },
+      {
+       "t": 1.3,
+       "reveal": 1
+      },
+      {
+       "t": 2.6,
+       "x": -0.3,
+       "reveal": 1
+      }
+     ]
+    },
+    {
+     "type": "particles",
+     "preset": "embers",
+     "count": 90,
+     "size": 0.05,
+     "color": "#ffb060",
+     "color2": "#ff5a20",
+     "alpha": 0.9,
+     "speed": 1.4,
+     "blend": "add",
+     "region": [
+      -8,
+      -2,
+      16,
+      7
+     ],
+     "seed": 4
+    },
+    {
+     "type": "flash",
+     "x": 0.6,
+     "y": 2.6,
+     "at": [
+      1.95
+     ],
+     "size": 4.5,
+     "dur": 0.35,
+     "stretch": 1.1
+    }
+   ],
+   "portrait": {
+    "x": 0.0
+   },
+   "finish": {
+    "contrast": 1.12
+   }
+  },
+  {
+   "id": "s08-leader",
+   "label": "Retrato del líder con banderas",
+   "t0": 29.75,
+   "t1": 34.5,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.2,
+      "y": 0.15,
+      "zoom": 1.02,
+      "rot": 0
+     },
+     {
+      "t": 4.75,
+      "x": -0.2,
+      "y": -0.05,
+      "zoom": 1.1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "leader-bg",
+     "fit": "cover",
+     "overscan": 1.1,
+     "depth": -0.1
+    },
+    {
+     "type": "image",
+     "asset": "leader",
+     "fit": "rect",
+     "x": 1.6,
+     "y": 1.0,
+     "h": 10.2,
+     "sat": 0.0,
+     "contrast": 1.18,
+     "tint": "#f1e2c8",
+     "mask": {
+      "cx": 0.5,
+      "cy": 0.48,
+      "rx": 0.55,
+      "ry": 0.56,
+      "soft": 0.45
+     },
+     "depth": 0.06
+    },
+    {
+     "type": "flag",
+     "x": -9.4,
+     "y": -0.6,
+     "w": 4.2,
+     "rot": -14,
+     "cloth": {
+      "field": "@red",
+      "ratio": 1.5,
+      "emblems": [
+       {
+        "id": "star-outline",
+        "x": 0.17,
+        "y": 0.14,
+        "size": 0.15,
+        "color": "@gold"
+       },
+       {
+        "id": "hammer-sickle",
+        "x": 0.165,
+        "y": 0.37,
+        "size": 0.36,
+        "color": "@gold"
+       }
+      ]
+     },
+     "pole": {
+      "width": 0.07,
+      "length": 12,
+      "color": "#2a1a12"
+     },
+     "wind": {
+      "amp": 0.2,
+      "freq": 1.1,
+      "speed": 0.8,
+      "droop": 0.07
+     },
+     "seed": 1,
+     "phase": 0.37,
+     "depth": 0.2,
+     "anim": [
+      {
+       "t": 0,
+       "x": -3.5,
+       "y": 8.0
+      },
+      {
+       "t": 0.0,
+       "x": -3.5,
+       "y": 8.0
+      },
+      {
+       "t": 0.9,
+       "x": 0,
+       "y": 0,
+       "ease": "outCubic"
+      }
+     ],
+     "pivot": [
+      -9.4,
+      -0.6
+     ]
+    },
+    {
+     "type": "flag",
+     "x": -8.0,
+     "y": 0.4,
+     "w": 4.6,
+     "rot": -12,
+     "cloth": {
+      "field": "@red",
+      "ratio": 1.5,
+      "emblems": [
+       {
+        "id": "star-outline",
+        "x": 0.17,
+        "y": 0.14,
+        "size": 0.15,
+        "color": "@gold"
+       },
+       {
+        "id": "hammer-sickle",
+        "x": 0.165,
+        "y": 0.37,
+        "size": 0.36,
+        "color": "@gold"
+       }
+      ]
+     },
+     "pole": {
+      "width": 0.07,
+      "length": 12,
+      "color": "#2a1a12"
+     },
+     "wind": {
+      "amp": 0.2,
+      "freq": 1.1,
+      "speed": 0.8,
+      "droop": 0.07
+     },
+     "seed": 2,
+     "phase": 0.74,
+     "depth": 0.24,
+     "anim": [
+      {
+       "t": 0,
+       "x": -3.5,
+       "y": 8.0
+      },
+      {
+       "t": 0.15,
+       "x": -3.5,
+       "y": 8.0
+      },
+      {
+       "t": 1.05,
+       "x": 0,
+       "y": 0,
+       "ease": "outCubic"
+      }
+     ],
+     "pivot": [
+      -8.0,
+      0.4
+     ]
+    },
+    {
+     "type": "flag",
+     "x": -6.4,
+     "y": 1.4,
+     "w": 4.8,
+     "rot": -10,
+     "cloth": {
+      "field": "@red",
+      "ratio": 1.5,
+      "emblems": [
+       {
+        "id": "star-outline",
+        "x": 0.17,
+        "y": 0.14,
+        "size": 0.15,
+        "color": "@gold"
+       },
+       {
+        "id": "hammer-sickle",
+        "x": 0.165,
+        "y": 0.37,
+        "size": 0.36,
+        "color": "@gold"
+       }
+      ]
+     },
+     "pole": {
+      "width": 0.07,
+      "length": 12,
+      "color": "#2a1a12"
+     },
+     "wind": {
+      "amp": 0.2,
+      "freq": 1.1,
+      "speed": 0.8,
+      "droop": 0.07
+     },
+     "seed": 3,
+     "phase": 1.1099999999999999,
+     "depth": 0.28,
+     "anim": [
+      {
+       "t": 0,
+       "x": -3.5,
+       "y": 8.0
+      },
+      {
+       "t": 0.3,
+       "x": -3.5,
+       "y": 8.0
+      },
+      {
+       "t": 1.2,
+       "x": 0,
+       "y": 0,
+       "ease": "outCubic"
+      }
+     ],
+     "pivot": [
+      -6.4,
+      1.4
+     ]
+    },
+    {
+     "type": "flag",
+     "x": -4.6,
+     "y": 2.5,
+     "w": 5.0,
+     "rot": -8,
+     "cloth": {
+      "field": "@red",
+      "ratio": 1.5,
+      "emblems": [
+       {
+        "id": "star-outline",
+        "x": 0.17,
+        "y": 0.14,
+        "size": 0.15,
+        "color": "@gold"
+       },
+       {
+        "id": "hammer-sickle",
+        "x": 0.165,
+        "y": 0.37,
+        "size": 0.36,
+        "color": "@gold"
+       }
+      ]
+     },
+     "pole": {
+      "width": 0.07,
+      "length": 12,
+      "color": "#2a1a12"
+     },
+     "wind": {
+      "amp": 0.2,
+      "freq": 1.1,
+      "speed": 0.8,
+      "droop": 0.07
+     },
+     "seed": 4,
+     "phase": 1.48,
+     "depth": 0.32,
+     "anim": [
+      {
+       "t": 0,
+       "x": -3.5,
+       "y": 8.0
+      },
+      {
+       "t": 0.45,
+       "x": -3.5,
+       "y": 8.0
+      },
+      {
+       "t": 1.35,
+       "x": 0,
+       "y": 0,
+       "ease": "outCubic"
+      }
+     ],
+     "pivot": [
+      -4.6,
+      2.5
+     ]
+    },
+    {
+     "type": "flag",
+     "x": 4.2,
+     "y": -4.2,
+     "w": 7.0,
+     "rot": 8,
+     "cloth": {
+      "field": "@red",
+      "ratio": 1.5,
+      "emblems": [
+       {
+        "id": "star-outline",
+        "x": 0.17,
+        "y": 0.14,
+        "size": 0.15,
+        "color": "@gold"
+       },
+       {
+        "id": "hammer-sickle",
+        "x": 0.165,
+        "y": 0.37,
+        "size": 0.36,
+        "color": "@gold"
+       }
+      ]
+     },
+     "pole": {
+      "length": 0
+     },
+     "wind": {
+      "amp": 0.24,
+      "freq": 1.0,
+      "speed": 0.7,
+      "droop": 0.1
+     },
+     "seed": 7,
+     "depth": 0.25,
+     "anim": [
+      {
+       "t": 0,
+       "x": 9,
+       "y": -2
+      },
+      {
+       "t": 1.15,
+       "x": 9,
+       "y": -2
+      },
+      {
+       "t": 1.9,
+       "x": 0,
+       "y": 0,
+       "ease": "outCubic"
+      }
+     ],
+     "portrait": {
+      "x": 4.0,
+      "y": -6.0,
+      "w": 5.5
+     }
+    }
+   ],
+   "portrait": {
+    "x": 3.6
+   },
+   "drift": {
+    "x": 0.03,
+    "y": 0.02,
+    "rot": 0.06
+   }
+  },
+  {
+   "id": "s09-factory",
+   "label": "Fábrica de proyectiles",
+   "t0": 34.35,
+   "t1": 38.2,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -0.9,
+      "y": 0.15,
+      "zoom": 1.06,
+      "rot": 0
+     },
+     {
+      "t": 3.85,
+      "x": 0.7,
+      "y": 0.0,
+      "zoom": 1.1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "factory-bg",
+     "fit": "cover",
+     "overscan": 1.14,
+     "depth": -0.12
+    },
+    {
+     "type": "rays",
+     "x": -6.5,
+     "y": -4.8,
+     "w": 16,
+     "h": 12,
+     "rot": -30,
+     "color": "#ffcf8a",
+     "intensity": 0.18,
+     "count": 7,
+     "speed": 0.12,
+     "spread": 0.6
+    },
+    {
+     "type": "particles",
+     "preset": "dust",
+     "count": 90,
+     "size": 0.03,
+     "alpha": 0.5,
+     "color": "#ffe0a8",
+     "seed": 13,
+     "depth": 0.1
+    },
+    {
+     "type": "image",
+     "asset": "factory-workers",
+     "fit": "cover",
+     "overscan": 1.14,
+     "depth": 0.14,
+     "anim": [
+      {
+       "t": 0,
+       "x": -0.25
+      },
+      {
+       "t": 3.8,
+       "x": 0.35
+      }
+     ]
+    },
+    {
+     "type": "pillar",
+     "x": -6.9,
+     "y": 0,
+     "w": 1.6,
+     "h": 12,
+     "depth": 0.7,
+     "color": "#100c09",
+     "edge": "#4a3220"
+    }
+   ],
+   "portrait": {
+    "x": 1.0
+   }
+  },
+  {
+   "id": "s10-railway-gun",
+   "label": "Cañón ferroviario",
+   "t0": 37.95,
+   "t1": 40.95,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.6,
+      "y": 0.2,
+      "zoom": 1.22,
+      "rot": 5.0
+     },
+     {
+      "t": 0.55,
+      "x": 0.15,
+      "y": 0.05,
+      "zoom": 1.1,
+      "rot": 0.5,
+      "ease": "outCubic"
+     },
+     {
+      "t": 3.0,
+      "x": -0.2,
+      "y": 0.0,
+      "zoom": 1.07,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "rail-bg",
+     "fit": "cover",
+     "overscan": 1.14,
+     "depth": -0.15
+    },
+    {
+     "type": "smoke",
+     "sources": [
+      [
+       -5.2,
+       -0.4
+      ],
+      [
+       -3.0,
+       -0.5
+      ],
+      [
+       -0.6,
+       -0.45
+      ],
+      [
+       1.8,
+       -0.5
+      ],
+      [
+       4.2,
+       -0.55
+      ],
+      [
+       6.4,
+       -0.4
+      ],
+      [
+       7.6,
+       -0.6
+      ]
+     ],
+     "color": "#3b3029",
+     "alpha": 0.5,
+     "height": 3.6,
+     "width": 0.22,
+     "drift": 0.7,
+     "depth": -0.15
+    },
+    {
+     "type": "image",
+     "asset": "rail-gun",
+     "fit": "cover",
+     "overscan": 1.14,
+     "depth": 0.16,
+     "anim": [
+      {
+       "t": 0,
+       "x": 0.3
+      },
+      {
+       "t": 3.0,
+       "x": -0.2
+      }
+     ]
+    },
+    {
+     "type": "particles",
+     "preset": "dust",
+     "count": 40,
+     "size": 0.035,
+     "alpha": 0.35,
+     "color": "#ffe0a8",
+     "seed": 17,
+     "depth": 0.35
+    }
+   ],
+   "portrait": {
+    "x": -2.5
+   }
+  },
+  {
+   "id": "s11-aircraft-crane",
+   "label": "Escuadrillas y grúa",
+   "t0": 40.75,
+   "t1": 42.98,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.6,
+      "y": 0.6,
+      "zoom": 1.08,
+      "rot": -2
+     },
+     {
+      "t": 2.23,
+      "x": -0.6,
+      "y": -0.4,
+      "zoom": 1.15,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "crane-bg",
+     "fit": "cover",
+     "overscan": 1.14,
+     "depth": -0.2
+    },
+    {
+     "type": "squadron",
+     "asset": "sprite-bomber",
+     "tint": "#d8d2c6",
+     "bias": 0.6,
+     "depth": -0.05,
+     "groups": [
+      {
+       "shape": "rows",
+       "count": 12,
+       "cols": 4,
+       "spacing": 1.25,
+       "from": [
+        6.0,
+        0.6
+       ],
+       "to": [
+        0.2,
+        -2.8
+       ],
+       "dur": 2.4,
+       "size": 1.05,
+       "rot": -14,
+       "flipX": true
+      },
+      {
+       "shape": "v",
+       "count": 7,
+       "spacing": 0.95,
+       "from": [
+        8.5,
+        -1.6
+       ],
+       "to": [
+        3.0,
+        -4.6
+       ],
+       "dur": 2.4,
+       "size": 0.75,
+       "rot": -14,
+       "flipX": true
+      },
+      {
+       "shape": "v",
+       "count": 5,
+       "spacing": 0.7,
+       "from": [
+        2.5,
+        1.8
+       ],
+       "to": [
+        -3.0,
+        -1.6
+       ],
+       "dur": 2.4,
+       "size": 0.6,
+       "rot": -14,
+       "flipX": true
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "crane-fg",
+     "fit": "cover",
+     "overscan": 1.14,
+     "depth": 0.18
+    },
+    {
+     "type": "squadron",
+     "asset": "sprite-bomber",
+     "depth": 0.35,
+     "groups": [
+      {
+       "shape": "v",
+       "count": 3,
+       "spacing": 2.6,
+       "from": [
+        8.0,
+        2.4
+       ],
+       "to": [
+        -1.5,
+        -2.6
+       ],
+       "dur": 2.3,
+       "size": 3.0,
+       "rot": -18,
+       "flipX": true
+      }
+     ]
+    }
+   ],
+   "portrait": {
+    "x": 1.5
+   }
+  },
+  {
+   "id": "s12-star-tanks",
+   "label": "Estrella roja y tanques",
+   "t0": 42.8,
+   "t1": 44.62,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0.2,
+      "zoom": 1.03,
+      "rot": 0
+     },
+     {
+      "t": 1.82,
+      "x": 0,
+      "y": -0.05,
+      "zoom": 1.1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "sunburst",
+     "x": 0,
+     "y": -1.6,
+     "size": 40,
+     "count": 34,
+     "colorA": "#f1e1c0",
+     "colorB": "#d9b98a",
+     "core": "#fff7e6",
+     "coreAlpha": 0.85,
+     "glow": 0.25,
+     "spin": 0.006
+    },
+    {
+     "type": "star",
+     "x": 0,
+     "y": -1.9,
+     "size": 6.2,
+     "light": "@red",
+     "dark": "@redDark",
+     "depth": 0.02,
+     "anim": [
+      {
+       "t": 0,
+       "s": 0.94
+      },
+      {
+       "t": 1.8,
+       "s": 1.0
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "star-skyline",
+     "fit": "cover",
+     "overscan": 1.1,
+     "depth": 0.05
+    },
+    {
+     "type": "image",
+     "asset": "star-tanks",
+     "fit": "cover",
+     "overscan": 1.1,
+     "depth": 0.16,
+     "anim": [
+      {
+       "t": 0,
+       "y": 0.15
+      },
+      {
+       "t": 1.8,
+       "y": 0.0
+      }
+     ]
+    },
+    {
+     "type": "particles",
+     "preset": "dust",
+     "count": 30,
+     "size": 0.035,
+     "alpha": 0.3,
+     "color": "#fff2d8",
+     "seed": 19,
+     "depth": 0.4
+    }
+   ],
+   "portrait": {
+    "x": 0
+   }
+  },
+  {
+   "id": "s13-submarine",
+   "label": "Submarino bajo el agua",
+   "t0": 44.4,
+   "t1": 46.5,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.3,
+      "y": -0.2,
+      "zoom": 1.05,
+      "rot": 2
+     },
+     {
+      "t": 2.1,
+      "x": -0.2,
+      "y": 0.15,
+      "zoom": 1.12,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "solid",
+     "top": "#2d6a8a",
+     "bottom": "#04101a"
+    },
+    {
+     "type": "rays",
+     "x": -1.5,
+     "y": -5.6,
+     "w": 30,
+     "h": 18,
+     "rot": 12,
+     "color": "#b9e4ff",
+     "intensity": 0.26,
+     "count": 16,
+     "speed": 0.2,
+     "spread": 1.0,
+     "sharp": 1.0
+    },
+    {
+     "type": "particles",
+     "preset": "dust",
+     "count": 120,
+     "size": 0.025,
+     "alpha": 0.4,
+     "color": "#cde9ff",
+     "seed": 23,
+     "depth": -0.1
+    },
+    {
+     "type": "image",
+     "asset": "sub-fg",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": 0.14,
+     "anim": [
+      {
+       "t": 0,
+       "x": 0.6,
+       "y": -0.35
+      },
+      {
+       "t": 2.1,
+       "x": -0.4,
+       "y": 0.3
+      }
+     ]
+    },
+    {
+     "type": "particles",
+     "preset": "bubbles",
+     "count": 70,
+     "size": 0.12,
+     "alpha": 0.7,
+     "color": "#e6f6ff",
+     "speed": 1.2,
+     "region": [
+      3.0,
+      -3.5,
+      4.0,
+      7.0
+     ],
+     "seed": 29,
+     "depth": 0.3
+    }
+   ],
+   "portrait": {
+    "x": 0.5
+   },
+   "finish": {
+    "grade": "none",
+    "saturation": 0.9,
+    "warmth": -0.2
+   }
+  },
+  {
+   "id": "s14-hands-book",
+   "label": "Manos con martillo y libro",
+   "t0": 46.2,
+   "t1": 50.4,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0.2,
+      "zoom": 1.02,
+      "rot": 0
+     },
+     {
+      "t": 3.4,
+      "x": -0.2,
+      "y": 0.0,
+      "zoom": 1.1,
+      "rot": 0
+     },
+     {
+      "t": 4.2,
+      "x": 3.4,
+      "y": -1.7,
+      "zoom": 2.7,
+      "rot": 3,
+      "ease": "inCubic"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "sunburst",
+     "x": -0.5,
+     "y": 5.5,
+     "size": 42,
+     "count": 30,
+     "colorA": "#efd8a8",
+     "colorB": "#c99a5c",
+     "core": "#fff4dc",
+     "coreAlpha": 0.6,
+     "glow": 0.16,
+     "spin": -0.004
+    },
+    {
+     "type": "particles",
+     "preset": "dust",
+     "count": 30,
+     "size": 0.035,
+     "alpha": 0.35,
+     "color": "#fff2d8",
+     "seed": 31
+    },
+    {
+     "type": "image",
+     "asset": "hands-fg",
+     "fit": "cover",
+     "overscan": 1.06,
+     "depth": 0.15,
+     "anim": [
+      {
+       "t": 0,
+       "y": 0.9
+      },
+      {
+       "t": 1.2,
+       "y": 0.0,
+       "ease": "outCubic"
+      }
+     ],
+     "sway": {
+      "x": 0.05,
+      "y": 0.04,
+      "r": 0.25,
+      "freq": 0.4
+     }
+    }
+   ],
+   "portrait": {
+    "x": 2.0
+   }
+  },
+  {
+   "id": "s15-artillery",
+   "label": "Dotación de artillería",
+   "t0": 50.2,
+   "t1": 51.8,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.3,
+      "y": 0.2,
+      "zoom": 1.04,
+      "rot": 0
+     },
+     {
+      "t": 1.6,
+      "x": -0.1,
+      "y": 0.0,
+      "zoom": 1.12,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "art-bg",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": -0.12
+    },
+    {
+     "type": "image",
+     "asset": "art-crew",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": 0.12
+    },
+    {
+     "type": "image",
+     "asset": "art-sandbags",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": 0.32
+    },
+    {
+     "type": "particles",
+     "preset": "dust",
+     "count": 40,
+     "size": 0.035,
+     "alpha": 0.3,
+     "color": "#fff0d0",
+     "seed": 37,
+     "depth": 0.4
+    }
+   ],
+   "portrait": {
+    "x": 1.0
+   }
+  },
+  {
+   "id": "s16-artillery-fire",
+   "label": "Disparo del cañón",
+   "t0": 51.65,
+   "t1": 53.45,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -1.2,
+      "y": -0.6,
+      "zoom": 1.2,
+      "rot": -1
+     },
+     {
+      "t": 1.8,
+      "x": -0.6,
+      "y": -0.3,
+      "zoom": 1.14,
+      "rot": 0
+     }
+    ],
+    "shake": [
+     {
+      "at": 0.32,
+      "amp": 0.16,
+      "dur": 0.6
+     },
+     {
+      "at": 0.95,
+      "amp": 0.1,
+      "dur": 0.4
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "art-bg",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": -0.12
+    },
+    {
+     "type": "image",
+     "asset": "art-crew",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": 0.12
+    },
+    {
+     "type": "image",
+     "asset": "art-sandbags",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": 0.32
+    },
+    {
+     "type": "flash",
+     "x": -7.1,
+     "y": -4.0,
+     "at": [
+      0.32,
+      0.95
+     ],
+     "size": 4.2,
+     "dur": 0.3,
+     "rot": -35,
+     "depth": 0.12
+    },
+    {
+     "type": "particles",
+     "preset": "debris",
+     "at": 0.32,
+     "origin": [
+      -7.0,
+      -3.8
+     ],
+     "angle": -150,
+     "cone": 1.4,
+     "speed": 3,
+     "gravity": -0.5,
+     "life": 1.4,
+     "count": 60,
+     "size": 0.5,
+     "color": "#5a4d42",
+     "color2": "#2b241f",
+     "alpha": 0.55,
+     "seed": 41,
+     "depth": 0.12
+    }
+   ],
+   "portrait": {
+    "x": -1.5
+   }
+  },
+  {
+   "id": "s17-map-board",
+   "label": "Tablero: contraofensiva",
+   "t0": 53.3,
+   "t1": 56.85,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.6,
+      "y": 0.6,
+      "zoom": 1.12,
+      "rot": -2.5
+     },
+     {
+      "t": 3.55,
+      "x": -0.2,
+      "y": 0.1,
+      "zoom": 1.2,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "solid",
+     "top": "#0a0d16",
+     "bottom": "#020203"
+    },
+    {
+     "type": "particles",
+     "preset": "dust",
+     "count": 120,
+     "size": 0.02,
+     "alpha": 0.7,
+     "color": "#dfe8ff",
+     "region": [
+      -12,
+      -6,
+      24,
+      3.5
+     ],
+     "drift": 0.0,
+     "fall": 0.0,
+     "seed": 43
+    },
+    {
+     "type": "mapboard",
+     "bbox": [
+      [
+       4,
+       40
+      ],
+      [
+       58,
+       62
+      ]
+     ],
+     "angle": -90,
+     "sea": "#121318",
+     "land": "#3b3833",
+     "border": "#0b0a09",
+     "groups": [
+      {
+       "id": "soviet",
+       "countries": [
+        "Russia",
+        "Ukraine",
+        "Belarus",
+        "Lithuania",
+        "Latvia",
+        "Estonia",
+        "Moldova",
+        "Georgia",
+        "Armenia",
+        "Azerbaijan",
+        "Kazakhstan"
+       ],
+       "color": "@red",
+       "side": "#4a0806",
+       "highlight": "#ff8a70"
+      },
+      {
+       "id": "axis",
+       "countries": [
+        "Germany",
+        "Poland",
+        "Austria",
+        "Czechia",
+        "Slovakia",
+        "Hungary",
+        "Romania",
+        "Bulgaria",
+        "Netherlands",
+        "Belgium",
+        "Luxembourg",
+        "France",
+        "Denmark",
+        "Norway",
+        "Italy",
+        "Slovenia",
+        "Croatia",
+        "Serbia",
+        "Bosnia and Herz.",
+        "Montenegro",
+        "Albania",
+        "Greece",
+        "North Macedonia",
+        "Finland"
+       ],
+       "color": "#2b2927",
+       "side": "#0d0c0b",
+       "grid": {
+        "color": "#e6e0d4",
+        "alpha": 0.55,
+        "size": 0.03,
+        "width": 2
+       }
+      }
+     ],
+     "arrows": [
+      {
+       "path": [
+        [
+         37.6,
+         55.7
+        ],
+        [
+         32.0,
+         54.6
+        ],
+        [
+         27.5,
+         53.9
+        ],
+        [
+         21.0,
+         52.2
+        ],
+        [
+         14.5,
+         52.5
+        ]
+       ],
+       "t0": 0.6,
+       "t1": 2.6,
+       "width": 0.03
+      },
+      {
+       "path": [
+        [
+         44.5,
+         48.7
+        ],
+        [
+         36.2,
+         49.9
+        ],
+        [
+         30.5,
+         50.4
+        ],
+        [
+         24.0,
+         49.8
+        ],
+        [
+         19.0,
+         47.5
+        ]
+       ],
+       "t0": 0.9,
+       "t1": 2.8,
+       "width": 0.026
+      },
+      {
+       "path": [
+        [
+         30.3,
+         59.9
+        ],
+        [
+         24.1,
+         56.9
+        ],
+        [
+         19.0,
+         54.8
+        ]
+       ],
+       "t0": 1.2,
+       "t1": 2.7,
+       "width": 0.022
+      }
+     ],
+     "tokens": [
+      {
+       "asset": "token-red",
+       "at": [
+        41.0,
+        53.5
+       ],
+       "height": 3.1,
+       "rise": {
+        "at": 0.0,
+        "dur": 0.5
+       }
+      },
+      {
+       "asset": "token-eagle",
+       "at": [
+        12.5,
+        51.5
+       ],
+       "height": 2.4,
+       "break": {
+        "at": 2.95,
+        "dur": 0.6,
+        "color": "#b8904c"
+       }
+      }
+     ],
+     "corners": [
+      [
+       -10.5,
+       -2.6
+      ],
+      [
+       10.5,
+       -2.6
+      ],
+      [
+       17.5,
+       6.8
+      ],
+      [
+       -17.5,
+       6.8
+      ]
+     ],
+     "bias": 0.2
+    }
+   ],
+   "portrait": {
+    "x": 0,
+    "zoom": 0.9
+   },
+   "finish": {
+    "warmth": 0.1,
+    "vignette": 0.75
+   }
+  },
+  {
+   "id": "s18-finale",
+   "label": "Obrero con el martillo en alto",
+   "t0": 56.55,
+   "t1": 58.64,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -4.2,
+      "y": -1.7,
+      "zoom": 2.0,
+      "rot": -3
+     },
+     {
+      "t": 0.75,
+      "x": -0.4,
+      "y": -0.2,
+      "zoom": 1.08,
+      "rot": 0,
+      "ease": "outCubic"
+     },
+     {
+      "t": 2.09,
+      "x": -0.1,
+      "y": 0.0,
+      "zoom": 1.03,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "fin-bg",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": -0.18
+    },
+    {
+     "type": "squadron",
+     "asset": "sprite-bomber",
+     "tint": "#3b2f27",
+     "bias": 0.8,
+     "depth": -0.15,
+     "groups": [
+      {
+       "shape": "v",
+       "count": 5,
+       "spacing": 0.7,
+       "from": [
+        -2.5,
+        -3.6
+       ],
+       "to": [
+        -6.5,
+        -4.3
+       ],
+       "dur": 2.1,
+       "size": 0.55,
+       "rot": -6,
+       "flipX": true
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "fin-soldiers",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": 0.1
+    },
+    {
+     "type": "image",
+     "asset": "fin-worker",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": 0.24
+    },
+    {
+     "type": "particles",
+     "preset": "dust",
+     "count": 40,
+     "size": 0.035,
+     "alpha": 0.3,
+     "color": "#fff0d0",
+     "seed": 47,
+     "depth": 0.4
+    },
+    {
+     "type": "text",
+     "text": "UNIÓN",
+     "fixed": true,
+     "x": -4.9,
+     "y": 1.42,
+     "h": 1.08,
+     "color": "#f4efe4",
+     "stroke": "@ink",
+     "strokeWidth": 0.042,
+     "shadow": "#000000bb",
+     "letterSpacing": 0.08,
+     "t0": 0.39,
+     "fadeIn": 0.3,
+     "anim": [
+      {
+       "t": 0.39,
+       "y": 0.14
+      },
+      {
+       "t": 0.71,
+       "y": 0,
+       "ease": "outCubic"
+      }
+     ],
+     "portrait": {
+      "x": 0,
+      "y": 1.83,
+      "h": 0.76
+     }
+    },
+    {
+     "type": "text",
+     "text": "SOVIÉTICA",
+     "fixed": true,
+     "x": -4.9,
+     "y": 2.57,
+     "h": 1.02,
+     "color": "#ef6154",
+     "stroke": "@ink",
+     "strokeWidth": 0.042,
+     "shadow": "#000000bb",
+     "letterSpacing": 0.11,
+     "t0": 0.65,
+     "fadeIn": 0.3,
+     "anim": [
+      {
+       "t": 0.65,
+       "y": 0.14
+      },
+      {
+       "t": 0.97,
+       "y": 0,
+       "ease": "outCubic"
+      }
+     ],
+     "portrait": {
+      "x": 0,
+      "y": 2.68,
+      "h": 0.73
+     }
+    },
+    {
+     "type": "text",
+     "text": "NI UN PASO ATRÁS",
+     "fixed": true,
+     "x": -4.9,
+     "y": 3.5,
+     "h": 0.44,
+     "color": "#f4efe4",
+     "stroke": "@ink",
+     "strokeWidth": 0.042,
+     "shadow": "#000000bb",
+     "letterSpacing": 0.18,
+     "t0": 1.02,
+     "fadeIn": 0.3,
+     "anim": [
+      {
+       "t": 1.02,
+       "y": 0.14
+      },
+      {
+       "t": 1.34,
+       "y": 0,
+       "ease": "outCubic"
+      }
+     ],
+     "portrait": {
+      "x": 0,
+      "y": 3.42,
+      "h": 0.39
+     }
+    }
+   ],
+   "portrait": {
+    "x": 3.4,
+    "zoom": 0.9
+   }
+  }
+ ],
+ "transitions": [
+  {
+   "type": "crossfade",
+   "t0": 0.0,
+   "t1": 0.55,
+   "from": null,
+   "to": "s01-medals",
+   "color": "#000000"
+  },
+  {
+   "type": "crossfade",
+   "t0": 2.75,
+   "t1": 3.45,
+   "from": "s01-medals",
+   "to": null,
+   "color": "#000000"
+  },
+  {
+   "type": "crossfade",
+   "t0": 3.45,
+   "t1": 4.15,
+   "from": null,
+   "to": "s02-flag-skyline",
+   "color": "#000000"
+  },
+  {
+   "type": "crossfade",
+   "t0": 7.55,
+   "t1": 7.95,
+   "from": "s02-flag-skyline",
+   "to": "s03-room"
+  },
+  {
+   "type": "zoomflash",
+   "t0": 19.6,
+   "t1": 19.95,
+   "from": "s03-room",
+   "to": "s04-workers",
+   "flash": 0.55,
+   "length": 0.6
+  },
+  {
+   "type": "cover",
+   "t0": 23.45,
+   "t1": 23.95,
+   "from": "s04-workers",
+   "to": "s05-soldier-eagle",
+   "switch": 0.5,
+   "layers": [
+    {
+     "type": "flag",
+     "x": 0,
+     "y": -7.5,
+     "w": 30,
+     "h": 16,
+     "rot": -8,
+     "cloth": {
+      "field": "@red",
+      "ratio": 1.875
+     },
+     "pole": {
+      "length": 0
+     },
+     "wind": {
+      "amp": 0.12,
+      "freq": 0.8,
+      "speed": 1.2,
+      "droop": 0.0
+     },
+     "fixed": true,
+     "light": 1.4,
+     "anim": [
+      {
+       "t": 0,
+       "x": 15
+      },
+      {
+       "t": 0.5,
+       "x": -30,
+       "ease": "inOutCubic"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "whip",
+   "t0": 25.55,
+   "t1": 25.8,
+   "from": "s05-soldier-eagle",
+   "to": "s06-worker-serpent",
+   "angle": 0,
+   "length": 0.4
+  },
+  {
+   "type": "ink",
+   "t0": 27.2,
+   "t1": 27.85,
+   "from": "s06-worker-serpent",
+   "to": "s07-ink-battle",
+   "ink": "@red",
+   "dir": [
+    0.9,
+    0.3
+   ]
+  },
+  {
+   "type": "zoomflash",
+   "t0": 29.6,
+   "t1": 29.9,
+   "from": "s07-ink-battle",
+   "to": "s08-leader",
+   "flash": 1.0,
+   "length": 0.5
+  },
+  {
+   "type": "cover",
+   "t0": 34.12,
+   "t1": 34.55,
+   "from": "s08-leader",
+   "to": "s09-factory",
+   "switch": 0.5,
+   "layers": [
+    {
+     "type": "pillar",
+     "x": 0,
+     "y": 0,
+     "w": 9,
+     "h": 13,
+     "fixed": true,
+     "soft": 0.1,
+     "anim": [
+      {
+       "t": 0,
+       "x": 14
+      },
+      {
+       "t": 0.43,
+       "x": -14,
+       "ease": "inOutSine"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "whip",
+   "t0": 37.85,
+   "t1": 38.2,
+   "from": "s09-factory",
+   "to": "s10-railway-gun",
+   "angle": -20,
+   "length": 0.45
+  },
+  {
+   "type": "cover",
+   "t0": 40.6,
+   "t1": 40.98,
+   "from": "s10-railway-gun",
+   "to": "s11-aircraft-crane",
+   "switch": 0.5,
+   "layers": [
+    {
+     "type": "pillar",
+     "x": 0,
+     "y": 0,
+     "w": 7,
+     "h": 13,
+     "fixed": true,
+     "rot": 8,
+     "anim": [
+      {
+       "t": 0,
+       "x": 13
+      },
+      {
+       "t": 0.38,
+       "x": -13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "whip",
+   "t0": 42.65,
+   "t1": 42.98,
+   "from": "s11-aircraft-crane",
+   "to": "s12-star-tanks",
+   "angle": 60,
+   "length": 0.45
+  },
+  {
+   "type": "cover",
+   "t0": 44.2,
+   "t1": 44.62,
+   "from": "s12-star-tanks",
+   "to": "s13-submarine",
+   "switch": 0.55,
+   "layers": [
+    {
+     "type": "image",
+     "asset": "ocean-waves",
+     "fit": "cover",
+     "overscan": 1.6,
+     "fixed": true,
+     "anim": [
+      {
+       "t": 0,
+       "y": 14
+      },
+      {
+       "t": 0.42,
+       "y": -14,
+       "ease": "inOutSine"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "startear",
+   "t0": 45.95,
+   "t1": 46.55,
+   "from": "s13-submarine",
+   "to": "s14-hands-book",
+   "center": [
+    0.42,
+    0.52
+   ],
+   "rotation": 0.25
+  },
+  {
+   "type": "whip",
+   "t0": 50.08,
+   "t1": 50.4,
+   "from": "s14-hands-book",
+   "to": "s15-artillery",
+   "angle": 0,
+   "length": 0.5
+  },
+  {
+   "type": "zoomflash",
+   "t0": 51.5,
+   "t1": 51.8,
+   "from": "s15-artillery",
+   "to": "s16-artillery-fire",
+   "flash": 1.0,
+   "length": 0.6
+  },
+  {
+   "type": "whip",
+   "t0": 53.2,
+   "t1": 53.45,
+   "from": "s16-artillery-fire",
+   "to": "s17-map-board",
+   "angle": 0,
+   "length": 0.45
+  },
+  {
+   "type": "zoomflash",
+   "t0": 56.5,
+   "t1": 56.85,
+   "from": "s17-map-board",
+   "to": "s18-finale",
+   "flash": 0.7,
+   "length": 0.5
+  },
+  {
+   "type": "crossfade",
+   "t0": 58.3,
+   "t1": 58.64,
+   "from": "s18-finale",
+   "to": null,
+   "color": "#000000"
+  }
+ ]
+}

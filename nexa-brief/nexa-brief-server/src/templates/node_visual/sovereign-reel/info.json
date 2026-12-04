@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "title": "Ni un paso atrás · URSS",
+  "summary": "Réplica de la referencia «HOI4 No Step Back trailer» (58,64 s, 18 planos, 20 transiciones) sobre el motor nuevo Sovereign: láminas de cartel en capas con paralaje, habitación con ventana viva, bandera de tela, tablero de mapa con flechas y fichas, transiciones de cartel y acabado papel/rojo. Todo el video es assets/scene.json; la banda sonora sale de su bloque audio.",
+  "engine": "nodepolitics/_engine",
+  "design": "sovereign-reel",
+  "based_on": "hoi4-no-step-back",
+  "reference": "referencias/nodepolitics/hoi4-no-step-back",
+  "is_new_design": true,
+  "status": "en preparación",
+  "created_at": "2026-12-03",
+  "libraries": [
+    {
+      "name": "WebGL2 (ES modules)",
+      "version": "nativo del navegador",
+      "purpose": "motor Sovereign: render por cuadro, determinista"
+    },
+    {
+      "name": "d3-geo + d3-array + topojson-client",
+      "version": "vendor del motor (ISC)",
+      "purpose": "proyección del tablero de mapa"
+    },
+    {
+      "name": "world-atlas countries-50m (Natural Earth)",
+      "version": "vendor del motor (ISC / dominio público)",
+      "purpose": "fronteras del tablero"
+    },
+    {
+      "name": "Oswald 700",
+      "version": "fuente local (OFL 1.1)",
+      "purpose": "titulares con cirílico"
+    },
+    {
+      "name": "numpy + ffmpeg",
+      "version": "del sistema",
+      "purpose": "tools/mix.py y tools/sfx.py: banda sonora y efectos sintetizados"
+    },
+    {
+      "name": "Pillow",
+      "version": "del sistema",
+      "purpose": "tools/prep_art.py: PNG → WebP y medidas"
+    }
+  ],
+  "inputs": [
+    "Escena: assets/scene.json (esquema _engine/schema/scene.schema.json)",
+    "Láminas: assets/art/*.webp generadas con Codex image_gen (briefs e informes en work/arte/)",
+    "Retrato: assets/media/leader-1942.webp (Wikimedia Commons, dominio público)",
+    "Música: assets/audio/music.wav (US Navy Band, dominio público), mezclada en assets/song.mp3 por _engine/tools/mix.py"
+  ],
+  "notes": [
+    "Sin grabar: solo vista previa en el navegador. Para otra nación: _engine/SKILL.md.",
+    "Componentes aislados en el Showcase: _engine/showcase.html (58 filas: capas, cámara, transiciones, acabados y los 18 planos).",
+    "La música de la referencia (Soviet March) no tiene licencia libre: se usa el himno soviético (misma melodía de Alexandrov) por la US Navy Band; los cortes caen en sus golpes con offset 5,35 s.",
+    "El enemigo es un águila genérica gris oscuro, sin insignias reales.",
+    "Diferencias conocidas con la referencia: láminas propias (no son las del juego), habitación con otra disposición de objetos, humo más simple."
+  ],
+  "catalog": {
+    "base": "sandbox/nodepolitics/_engine",
+    "components": "showcase/components.json",
+    "gallery": "showcase.html"
+  }
+}

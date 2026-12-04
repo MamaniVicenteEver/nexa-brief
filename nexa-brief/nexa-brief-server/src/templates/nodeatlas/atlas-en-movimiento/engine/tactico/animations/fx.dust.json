@@ -136,5 +136,30 @@
     "poster": "work/tactico/thumbs/fx.dust.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "footsteps",
+        "title": "Pasos coordinados",
+        "description": "Cadencia de pisadas en grupo.",
+        "recommended_uses": [
+          "Formación terrestre y marcha pausada"
+        ],
+        "sha256": "e10cd0b39c5fa5e47f267238bd0afe33d68ab87e94fe88a7ef7810e1665d89a3",
+        "license": "CC0"
+      },
+      {
+        "id": "whoosh",
+        "title": "Barrido de transición",
+        "description": "Barrido ligero de una sola entrada.",
+        "recommended_uses": [
+          "Cambio de escena, ruta o revelación de mapa"
+        ],
+        "sha256": "987f6336d81f0b0debc47c99412fe2bc3469f97b7ee5b86002a72a170db445f0",
+        "license": "CC0"
+      }
+    ]
+  }
 }

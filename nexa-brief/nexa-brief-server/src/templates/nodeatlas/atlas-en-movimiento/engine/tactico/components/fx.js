@@ -358,7 +358,8 @@ for (const [name, summary, defaults, variants, paint] of DEFINITIONS) {
       if (name === 'fx.explosion') id = item.distance === 'far' || item.variant === 'air' ? 'explosion-far' : 'explosion-near';
       if (name === 'fx.impact') id = item.variant === 'water' ? 'water-impact' : 'explosion-far';
       if (name === 'fx.shockwave' && item.variant === 'water') id = 'water-impact';
-      return id ? [{sfx: id, at: time(ctx, item.t), dur: Math.min(defaults.dur, number(item.dur, defaults.dur)), gain_db: -12}] : [];
+      return id ? [{sfx: id, at: time(ctx, item.t), dur: Math.min(defaults.dur, number(item.dur, defaults.dur)), gain_db: -12,
+        impact: name === 'fx.explosion' || name === 'fx.impact'}] : [];
     },
     demo: {id: name.replace('.', '-'), type: name, at: [54, 27], t: 0, dur: defaults.dur, ...defaults, ...(variants ? {variant: variants[0]} : {}), seed: 73},
   };

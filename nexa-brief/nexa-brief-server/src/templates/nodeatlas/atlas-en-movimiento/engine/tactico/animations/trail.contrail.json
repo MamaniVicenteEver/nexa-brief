@@ -118,5 +118,20 @@
     "poster": "work/tactico/thumbs/trail.contrail.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "jet-pass",
+        "title": "Pasada de reactor",
+        "description": "Paso breve de un avión a reacción.",
+        "recommended_uses": [
+          "Sobrevuelo rápido o despegue"
+        ],
+        "sha256": "5116c06db0927ce20f3fd4b3d13f92df1a7fabf06513185e7cd68a31d87a8acb",
+        "license": "CC0"
+      }
+    ]
+  }
 }

@@ -1,0 +1,55 @@
+{
+  "engine": "sovereign",
+  "version": 1,
+  "duration": 3,
+  "fps": 30,
+  "palette": "soviet",
+  "finish": {
+    "look": "sepia"
+  },
+  "assets": {
+    "workers-bg": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/workers-bg.webp",
+    "workers-fg": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/workers-fg.webp"
+  },
+  "textures": {},
+  "shots": [
+    {
+      "id": "demo",
+      "label": "demo",
+      "t0": 0,
+      "t1": 3,
+      "bg": "#f4efe4",
+      "camera": {
+        "keys": [
+          {
+            "t": 0,
+            "x": 0.2,
+            "y": 0,
+            "zoom": 1.02
+          },
+          {
+            "t": 3,
+            "x": -0.2,
+            "y": 0,
+            "zoom": 1.06
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "image",
+          "asset": "workers-bg",
+          "fit": "cover",
+          "overscan": 1.08
+        },
+        {
+          "type": "image",
+          "asset": "workers-fg",
+          "fit": "cover",
+          "overscan": 1.08
+        }
+      ]
+    }
+  ],
+  "transitions": []
+}

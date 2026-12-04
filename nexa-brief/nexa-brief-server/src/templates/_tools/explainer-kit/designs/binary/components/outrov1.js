@@ -110,7 +110,9 @@
     points(ctx, p) {
       const { W, H, portrait } = ctx.stage, w = W * 0.82, h = portrait ? H * 0.2 : H * 0.26;
       const yName = (portrait ? H * 0.36 : H * 0.31) + (portrait ? 0 : 20);
-      return B.pack(B.sampleText(p.channel, { x: (W - w) / 2, y: yName - h / 2, w, h }, { fit: "lines", cell: B.cellOf(ctx, 0.8), jitter: 0.2, alpha: 0.95, edge: true }), ctx.family.binary.N);
+      const points = B.sampleText(p.channel, { x: (W - w) / 2, y: yName - h / 2, w, h }, { fit: "lines", cell: B.cellOf(ctx, 0.8), jitter: 0.2, alpha: 0.95, edge: true });
+      for (const point of points) { point.c = 1; point.a = clamp(point.a + 0.15); point.glyphScale = 1.12; }
+      return B.pack(points, ctx.family.binary.N);
     },
     motion: lt => ({ s: 1 + lt * 0.004 }),
     create(ctx, p) {

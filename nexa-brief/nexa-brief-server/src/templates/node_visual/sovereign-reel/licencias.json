@@ -1,0 +1,529 @@
+{
+ "version": 1,
+ "project": "sovereign-reel",
+ "checked_at": "2026-12-03",
+ "items": [
+  {
+   "file": "assets/audio/music.wav",
+   "used_as": "música (assets/song.mp3)",
+   "title": "National anthem of Russia, performed by the United States Navy Band",
+   "author": "United States Navy Band (melodía: Alexander Alexandrov, 1944)",
+   "source": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Russia,_performed_by_the_United_States_Navy_Band.wav",
+   "license": "Dominio público (obra del Gobierno de EE. UU.)",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/media/leader-1942.webp",
+   "used_as": "retrato del líder (s03 medallón, s08)",
+   "title": "JStalin Secretary general CCCP 1942",
+   "author": "desconocido",
+   "source": "https://commons.wikimedia.org/wiki/File:JStalin_Secretary_general_CCCP_1942.jpg",
+   "license": "Dominio público según Wikimedia Commons",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/presets/emblems.json",
+   "used_as": "hoz y martillo, estrella (trazos del SVG)",
+   "title": "Flag of the Soviet Union",
+   "author": "Wikimedia Commons",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union.svg",
+   "license": "Dominio público",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/fonts/Oswald-700.ttf",
+   "used_as": "titulares",
+   "title": "Oswald",
+   "author": "Vernon Adams y colaboradores",
+   "source": "https://fonts.google.com/specimen/Oswald",
+   "license": "SIL Open Font License 1.1",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/vendor/countries-50m.js",
+   "used_as": "tablero de mapa",
+   "title": "world-atlas (Natural Earth)",
+   "author": "Mike Bostock / Natural Earth",
+   "source": "https://github.com/topojson/world-atlas",
+   "license": "ISC; datos Natural Earth en dominio público",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/vendor/d3-*.js, topojson-client.min.js",
+   "used_as": "proyección",
+   "title": "d3-geo, d3-array, topojson-client",
+   "author": "Mike Bostock",
+   "source": "https://d3js.org",
+   "license": "ISC",
+   "attribution_required": false
+  },
+  {
+   "file": "(efectos de sonido)",
+   "used_as": "riser, whoosh, cloth, shot, impact, drone, splash, tear, boom, shatter",
+   "title": "Efectos sintetizados por _engine/tools/sfx.py",
+   "author": "propio",
+   "source": "generado",
+   "license": "propio, sin terceros",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/art-bg.webp",
+   "used_as": "lámina",
+   "title": "art-bg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/art-crew.webp",
+   "used_as": "lámina",
+   "title": "art-crew",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/art-full.webp",
+   "used_as": "composición de referencia (no se dibuja)",
+   "title": "art-full",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/art-sandbags.webp",
+   "used_as": "lámina",
+   "title": "art-sandbags",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/crane-bg.webp",
+   "used_as": "lámina",
+   "title": "crane-bg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/crane-fg.webp",
+   "used_as": "lámina",
+   "title": "crane-fg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/crane-full.webp",
+   "used_as": "composición de referencia (no se dibuja)",
+   "title": "crane-full",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/eagle-bg.webp",
+   "used_as": "lámina",
+   "title": "eagle-bg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/eagle-bird.webp",
+   "used_as": "lámina",
+   "title": "eagle-bird",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/eagle-full.webp",
+   "used_as": "composición de referencia (no se dibuja)",
+   "title": "eagle-full",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/eagle-soldier.webp",
+   "used_as": "lámina",
+   "title": "eagle-soldier",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/factory-bg.webp",
+   "used_as": "lámina",
+   "title": "factory-bg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/factory-full.webp",
+   "used_as": "composición de referencia (no se dibuja)",
+   "title": "factory-full",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/factory-workers.webp",
+   "used_as": "lámina",
+   "title": "factory-workers",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/family-photo.webp",
+   "used_as": "lámina",
+   "title": "family-photo",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/fin-bg.webp",
+   "used_as": "lámina",
+   "title": "fin-bg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/fin-full.webp",
+   "used_as": "composición de referencia (no se dibuja)",
+   "title": "fin-full",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/fin-soldiers.webp",
+   "used_as": "lámina",
+   "title": "fin-soldiers",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/fin-worker.webp",
+   "used_as": "lámina",
+   "title": "fin-worker",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/hands-fg.webp",
+   "used_as": "lámina",
+   "title": "hands-fg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/ink-soldiers-a.webp",
+   "used_as": "lámina",
+   "title": "ink-soldiers-a",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/ink-soldiers-b.webp",
+   "used_as": "lámina",
+   "title": "ink-soldiers-b",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/leader-bg.webp",
+   "used_as": "lámina",
+   "title": "leader-bg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/medals.webp",
+   "used_as": "lámina",
+   "title": "medals",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/ocean-waves.webp",
+   "used_as": "lámina",
+   "title": "ocean-waves",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/prop-frame.webp",
+   "used_as": "lámina",
+   "title": "prop-frame",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/prop-lamp.webp",
+   "used_as": "lámina",
+   "title": "prop-lamp",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/prop-medallion.webp",
+   "used_as": "lámina",
+   "title": "prop-medallion",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/prop-radio.webp",
+   "used_as": "lámina",
+   "title": "prop-radio",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/rail-bg.webp",
+   "used_as": "lámina",
+   "title": "rail-bg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/rail-full.webp",
+   "used_as": "composición de referencia (no se dibuja)",
+   "title": "rail-full",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/rail-gun.webp",
+   "used_as": "lámina",
+   "title": "rail-gun",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/room-bg.webp",
+   "used_as": "lámina",
+   "title": "room-bg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/ruins-bg.webp",
+   "used_as": "lámina",
+   "title": "ruins-bg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/serpent-bg.webp",
+   "used_as": "lámina",
+   "title": "serpent-bg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/serpent-full.webp",
+   "used_as": "composición de referencia (no se dibuja)",
+   "title": "serpent-full",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/serpent-worker.webp",
+   "used_as": "lámina",
+   "title": "serpent-worker",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/skyline-city.webp",
+   "used_as": "lámina",
+   "title": "skyline-city",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/skyline-full.webp",
+   "used_as": "composición de referencia (no se dibuja)",
+   "title": "skyline-full",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/skyline-sky.webp",
+   "used_as": "lámina",
+   "title": "skyline-sky",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/sprite-bomber.webp",
+   "used_as": "lámina",
+   "title": "sprite-bomber",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/star-full.webp",
+   "used_as": "composición de referencia (no se dibuja)",
+   "title": "star-full",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/star-skyline.webp",
+   "used_as": "lámina",
+   "title": "star-skyline",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/star-tanks.webp",
+   "used_as": "lámina",
+   "title": "star-tanks",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/sub-fg.webp",
+   "used_as": "lámina",
+   "title": "sub-fg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/sub-full.webp",
+   "used_as": "composición de referencia (no se dibuja)",
+   "title": "sub-full",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/ficha-eagle.webp",
+   "used_as": "lámina",
+   "title": "token-eagle",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/ficha-red.webp",
+   "used_as": "lámina",
+   "title": "token-red",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/workers-bg.webp",
+   "used_as": "lámina",
+   "title": "workers-bg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/workers-fg.webp",
+   "used_as": "lámina",
+   "title": "workers-fg",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/workers-full.webp",
+   "used_as": "composición de referencia (no se dibuja)",
+   "title": "workers-full",
+   "author": "generada con IA (Codex image_gen) para este proyecto",
+   "source": "work/arte/ (brief y prompt final)",
+   "license": "propia, generada para este proyecto",
+   "attribution_required": false
+  }
+ ]
+}

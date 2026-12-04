@@ -100,7 +100,7 @@ def production_guide(design_id: str, estilo: str | None = None, format: str = "1
     styles = _call(service.styles, design_id)
     selected = estilo or styles["default"]
     catalog = _call(service.catalog, design_id, selected, format)
-    return {
+    guide = {
         "schema_version": 1, "design_id": design_id, "estilo": selected,
         "styles": styles["styles"], "estilo_revision": catalog.estilo_revision, "format": format,
         "prepare_url": f"/api/v1/showcase/designs/{design_id}/prepare",
@@ -117,6 +117,10 @@ def production_guide(design_id: str, estilo: str | None = None, format: str = "1
         "rules": {"engine_edits": False, "read_engine": False, "auto_record": False,
                   "timing": "Anclas de voz; conservar los datos del tema separados de la apariencia."},
     }
+    if design_id == "atlas-en-movimiento":
+        from src.core.explainer.native_production import atlas_direction_contract
+        guide["editorial_direction"] = atlas_direction_contract(selected)
+    return guide
 
 
 def _styled_target(service: ShowcaseService, design_id: str, entry: str | None, format: str, style: str | None) -> str:

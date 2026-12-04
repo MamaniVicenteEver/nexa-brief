@@ -88,5 +88,30 @@
     "poster": "work/tactico/thumbs/site.refinery.jpg",
     "autoplay": true
   },
-  "dependsOn": []
+  "dependsOn": [],
+  "sonido": {
+    "automaticos": [],
+    "referencias": [
+      {
+        "id": "ui-tick",
+        "title": "Clic discreto",
+        "description": "Pulso corto para acompañar un rótulo o dato.",
+        "recommended_uses": [
+          "Dato, indicador, etiqueta o subtítulo"
+        ],
+        "sha256": "407d38370f89d477dc892b3abc2a5badbed6b0914229ca6feb1e8e78e9ff19be",
+        "license": "CC0"
+      },
+      {
+        "id": "industrial-hum",
+        "title": "Ambiente industrial grave",
+        "description": "Murmullo continuo de maquinaria.",
+        "recommended_uses": [
+          "Instalación, refinería o ambiente continuo"
+        ],
+        "sha256": "1270878d1b7f1cc2536bf9cca572ecb81e90c813451796f2a5ba3b92a035ad47",
+        "license": "CC0"
+      }
+    ]
+  }
 }

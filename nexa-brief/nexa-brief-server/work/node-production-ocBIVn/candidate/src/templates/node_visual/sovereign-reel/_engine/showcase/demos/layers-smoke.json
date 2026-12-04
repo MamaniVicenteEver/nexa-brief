@@ -1,0 +1,62 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 4,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {},
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 4,
+   "bg": "#e9dcc0",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "smoke",
+     "sources": [
+      [
+       -4.5,
+       3.6
+      ],
+      [
+       -1.0,
+       3.8
+      ],
+      [
+       2.6,
+       3.5
+      ],
+      [
+       5.6,
+       3.9
+      ]
+     ],
+     "color": "#3b3029",
+     "alpha": 0.85,
+     "height": 6,
+     "width": 0.45,
+     "drift": 0.7,
+     "density": 1.6
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

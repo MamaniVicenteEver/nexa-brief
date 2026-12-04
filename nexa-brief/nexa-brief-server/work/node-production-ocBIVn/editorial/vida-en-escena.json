@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "category": "node_action",
+  "preserve_opening": true,
+  "thumbnail": {
+    "text_only": {
+      "lines": [
+        "UN DÍA",
+        "CON SORPRESAS"
+      ],
+      "highlight": "UN DÍA",
+      "pair_title": "A"
+    },
+    "with_image": {
+      "text": "UN AMIGO A TIEMPO",
+      "image": null,
+      "composition": "Proponer un fotograma existente de Tomás y Nico con los apuntes; comprobar derechos y preparar un archivo válido en assets/media antes de usarlo.",
+      "pair_title": "B",
+      "image_side": "auto",
+      "image_review": []
+    },
+    "tabloid": {
+      "text": "ENTRE APUNTES Y HELADO",
+      "image": null,
+      "pair_title": "C",
+      "palette": "brand",
+      "mode": "impact"
+    },
+    "chosen": "text_only",
+    "kicker": "VIDA EN ESCENA"
+  },
+  "titles": {
+    "youtube": [
+      {
+        "option": "A",
+        "text": "Un día cualquiera: un examen, un amigo y un helado",
+        "strategy": 1,
+        "emotion": "cercanía"
+      },
+      {
+        "option": "B",
+        "text": "Tomás olvidó dos cosas en un solo día",
+        "strategy": 2,
+        "emotion": "curiosidad"
+      },
+      {
+        "option": "C",
+        "text": "Los apuntes de Nico y una sorpresa en el parque",
+        "strategy": 3,
+        "emotion": "ternura"
+      }
+    ],
+    "facebook": {
+      "title": "Un día cualquiera de Tomás",
+      "first_line": "Un examen inesperado cambia la mañana de Tomás."
+    },
+    "tiktok": {
+      "caption": "Un examen sorpresa, unos apuntes y un aniversario olvidado. ¿Cómo habría sido tu día?"
+    },
+    "chosen": "A"
+  },
+  "description": {
+    "hook": "Tomás llega tarde y descubre que tiene un examen de historia.",
+    "context": "Una historia animada de Vida en Escena: Nico comparte sus apuntes, Valeria aparece con un helado y el día termina en casa.",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "Una mañana inesperada"
+      },
+      {
+        "at": "0:35",
+        "title": "Los apuntes de Nico"
+      },
+      {
+        "at": "0:51",
+        "title": "Una sorpresa en el parque"
+      },
+      {
+        "at": "1:34",
+        "title": "La cena en casa"
+      }
+    ],
+    "reflection": "A veces un gesto pequeño cambia el rumbo del día.",
+    "question": "¿Qué momento de esta historia te gustó más?",
+    "gratitude": null,
+    "gratitude_topic": "historias cotidianas"
+  },
+  "sources": [],
+  "credits": [],
+  "tags": {
+    "youtube": [
+      "vida en escena",
+      "animación",
+      "historia cotidiana",
+      "amistad",
+      "examen sorpresa",
+      "cortometraje animado"
+    ],
+    "youtube_hashtags": [
+      "#VidaEnEscena",
+      "#Animacion"
+    ],
+    "tiktok": [
+      "#VidaEnEscena",
+      "#Animacion",
+      "#Historias"
+    ],
+    "facebook": [
+      "#VidaEnEscena",
+      "#Animacion"
+    ]
+  },
+  "pinned_comment": "Nico comparte sus apuntes cuando Tomás más los necesita. ¿Qué gesto de amistad recuerdas con cariño?",
+  "strategies_used": {}
+}

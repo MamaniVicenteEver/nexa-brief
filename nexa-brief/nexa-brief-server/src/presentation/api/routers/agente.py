@@ -161,6 +161,52 @@ async def list_catalog() -> dict:
     return payload
 
 
+@router.get("/design-context/{design}/stages/{stage}")
+def design_context_stage(design: str, stage: str) -> dict:
+    from src.core.agent import design_context as dc
+    from src.config.profile_layout import layout_for_settings
+    from src.config.settings import settings
+
+    try:
+        resources = layout_for_settings(settings).resources_dir if design == "promo-silhouette" and stage == "media" else None
+        return dc.stage(settings.templates_dir, design, stage, resources=resources)
+    except LookupError:
+        raise _fail(404, "ERR_NOT_FOUND") from None
+    except (ValueError, OSError):
+        raise _fail(503, "ERR_UNAVAILABLE") from None
+
+
+@router.get("/design-context/{design}/components")
+def design_context_components(design: str, query: str = Query(default="", max_length=100),
+                              offset: int = Query(default=0, ge=0), limit: int = Query(default=24, ge=1, le=50)) -> dict:
+    from src.core.agent import design_context as dc
+    from src.config.settings import settings
+
+    try:
+        return dc.components(settings.templates_dir, design, query, offset, limit)
+    except LookupError:
+        raise _fail(404, "ERR_NOT_FOUND") from None
+    except ValueError:
+        raise _fail(422, "ERR_INVALID_INPUT") from None
+    except OSError:
+        raise _fail(503, "ERR_UNAVAILABLE") from None
+
+
+@router.get("/design-context/{design}/components/{component_id}")
+def design_context_component(design: str, component_id: str) -> dict:
+    from src.core.agent import design_context as dc
+    from src.config.settings import settings
+
+    try:
+        return dc.component(settings.templates_dir, design, component_id)
+    except LookupError:
+        raise _fail(404, "ERR_NOT_FOUND") from None
+    except ValueError:
+        raise _fail(422, "ERR_INVALID_INPUT") from None
+    except OSError:
+        raise _fail(503, "ERR_UNAVAILABLE") from None
+
+
 @router.get("/motion/context/{design}/{stage}")
 def get_motion_context(design: str, stage: Literal["audio", "brief", "research", "script", "media", "publication"],
                              query: str = Query(default="", max_length=80)) -> dict:
@@ -538,6 +584,10 @@ async def get_job_result(production_id: str) -> dict:
     if agent_motion.matches(production_id):
         return await _run_stage(agent_motion.result(production_id))
     record = _own(production_id)
+    if record.get("design") in {"promo-silhouette", "sovereign-reel", "vida-en-escena"} and record.get("agente_wait") == "human_review":
+        return {"job_id": production_id, "estado": "needs_review", "titulo": record["topic"],
+                "ubicacion": "Preparación", "listo_para_grabar": False, "grabado": False,
+                "human_approval_required": True}
     if record.get("agente_stage") != "listo":
         raise _fail(409, "ERR_WRONG_STAGE")
     from src.core.explainer.catalog import get_video

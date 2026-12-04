@@ -1,0 +1,55 @@
+--- a/presentation/api/routers/agente.py
++++ b/presentation/api/routers/agente.py
+@@ -159,6 +159,52 @@
+     if motion["disenos"]:
+         payload["motion_category"] = motion
+     return payload
++
++
++@router.get("/design-context/{design}/stages/{stage}")
++def design_context_stage(design: str, stage: str) -> dict:
++    from src.core.agent import design_context as dc
++    from src.config.profile_layout import layout_for_settings
++    from src.config.settings import settings
++
++    try:
++        resources = layout_for_settings(settings).resources_dir if design == "promo-silhouette" and stage == "media" else None
++        return dc.stage(settings.templates_dir, design, stage, resources=resources)
++    except LookupError:
++        raise _fail(404, "ERR_NOT_FOUND") from None
++    except (ValueError, OSError):
++        raise _fail(503, "ERR_UNAVAILABLE") from None
++
++
++@router.get("/design-context/{design}/components")
++def design_context_components(design: str, query: str = Query(default="", max_length=100),
++                              offset: int = Query(default=0, ge=0), limit: int = Query(default=24, ge=1, le=50)) -> dict:
++    from src.core.agent import design_context as dc
++    from src.config.settings import settings
++
++    try:
++        return dc.components(settings.templates_dir, design, query, offset, limit)
++    except LookupError:
++        raise _fail(404, "ERR_NOT_FOUND") from None
++    except ValueError:
++        raise _fail(422, "ERR_INVALID_INPUT") from None
++    except OSError:
++        raise _fail(503, "ERR_UNAVAILABLE") from None
++
++
++@router.get("/design-context/{design}/components/{component_id}")
++def design_context_component(design: str, component_id: str) -> dict:
++    from src.core.agent import design_context as dc
++    from src.config.settings import settings
++
++    try:
++        return dc.component(settings.templates_dir, design, component_id)
++    except LookupError:
++        raise _fail(404, "ERR_NOT_FOUND") from None
++    except ValueError:
++        raise _fail(422, "ERR_INVALID_INPUT") from None
++    except OSError:
++        raise _fail(503, "ERR_UNAVAILABLE") from None
+ 
+ 
+ @router.get("/motion/context/{design}/{stage}")

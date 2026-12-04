@@ -1,0 +1,51 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 4,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {},
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 4,
+   "bg": "#0d2c40",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "particles",
+     "preset": "bubbles",
+     "seed": 5,
+     "count": 80,
+     "size": 0.14,
+     "alpha": 0.75,
+     "color": "#e6f6ff",
+     "speed": 1.2,
+     "region": [
+      -4,
+      -3.5,
+      8,
+      7
+     ]
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

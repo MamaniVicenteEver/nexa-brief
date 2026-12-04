@@ -87,8 +87,14 @@ def _character_details(templates: Path) -> dict[str, dict]:
 
 def availability(templates: Path, sandbox: Path, design_id: str, entries: list[dict]) -> list[dict]:
     """Copy catalog entries and hide examples requiring absent profile-owned data."""
+    vida_demo = None
     if design_id == 'vida-en-escena':
-        source = _gallery_index(templates, 'sandbox', 'nodeaction', '_vida', 'showcase', 'components.json')
+        from src.core.explainer.engine_locations import engine_root
+        from src.core.explainer.production_templates import shared_demo
+
+        root = engine_root(templates, 'nodeaction/_vida')
+        source = _gallery_index(templates, *root.relative_to(templates).parts, 'showcase', 'components.json')
+        vida_demo = shared_demo(templates, design_id)
     elif design_id == 'cara-a-cara':
         source = _gallery_index(templates, 'nodeactualidad', 'cara-a-cara', 'showcase', 'components.json')
     else:
@@ -105,7 +111,23 @@ def availability(templates: Path, sandbox: Path, design_id: str, entries: list[d
             declaration = source.get(name)
             preview = declaration.get('preview') if isinstance(declaration, dict) else None
             url = preview.get('url') if isinstance(preview, dict) else None
-            if not isinstance(url, str):
+            if vida_demo is not None:
+                if name in ('titles.editorial-intro', 'titles.editorial-outro'):
+                    piece = name.rsplit('-', 1)[1]
+                    if not _owned_file(root, 'showcase', 'titles', piece + '.html'):
+                        item['preview_url'] = None
+                elif isinstance(url, str) and declaration['preview'].get('section') in {
+                    'actions', 'shots', 'ui', 'castModes', 'sceneTransitions', 'initialState',
+                }:
+                    parsed = urlsplit(url)
+                    episode = parse_qs(parsed.query).get('ep', [])
+                    target = '/api/v1/explainer/files/bundled/' + vida_demo.relative_to(templates).as_posix() + '/index.html'
+                    if (parsed.path != target or len(episode) != 1 or not episode[0].startswith('assets/')
+                            or not _owned_file(vida_demo, *episode[0].split('/'))):
+                        item['preview_url'] = None
+                elif not isinstance(url, str):
+                    item['preview_url'] = None
+            elif not isinstance(url, str):
                 item['preview_url'] = None
             elif url.startswith('../vida-en-escena/'):
                 parsed = urlsplit(url)

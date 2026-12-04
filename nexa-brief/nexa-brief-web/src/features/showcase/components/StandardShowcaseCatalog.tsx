@@ -29,7 +29,9 @@ function isExample(entry: ShowcaseEntry) {
 
 function entryTitle(entry: ShowcaseEntry) {
   if (entryType(entry) === "sketch") return entry.name;
-  return isExample(entry) ? entry.label : entry.name;
+  const isLayerPreview = entry.family === "capas" && (entry.kind === "character" || entry.kind === "set");
+  const isEditorialComponent = entry.family === "titanes" && entry.tags?.includes("editorial");
+  return isExample(entry) || isLayerPreview || isEditorialComponent ? entry.label : entry.name;
 }
 
 export function StandardShowcaseCatalog({

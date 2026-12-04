@@ -155,5 +155,22 @@
   },
   "dependsOn": [
     "engine/tactico/sprites/sprites.json"
-  ]
+  ],
+  "sonido": {
+    "automaticos": [
+      "bomber-prop"
+    ],
+    "referencias": [
+      {
+        "id": "bomber-prop",
+        "title": "Motor de hélice",
+        "description": "Motor y giro de hélices de avión.",
+        "recommended_uses": [
+          "Avión de transporte o bombardero de hélice"
+        ],
+        "sha256": "b826e2d2ee718ccfaad099c84186c9409ab99af0e2ad970ede86cbc897b2becb",
+        "license": "CC0"
+      }
+    ]
+  }
 }

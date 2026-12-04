@@ -1,0 +1,64 @@
+{
+  "name": "Apertura editorial · Silhouette",
+  "theme": "red-black",
+  "format": "16x9",
+  "duration": 4.5,
+  "audio": null,
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "angled-panel",
+      "start": 0,
+      "end": 4.5,
+      "bg": "ink",
+      "params": {
+        "panel": [
+          [
+            -0.02,
+            -0.02
+          ],
+          [
+            0.46,
+            -0.02
+          ],
+          [
+            0.45,
+            1.02
+          ],
+          [
+            -0.02,
+            1.02
+          ]
+        ],
+        "emblem": {
+          "x": 0.72,
+          "y": 0.5,
+          "r": 0.24,
+          "glyph": "sun"
+        },
+        "drift": 0.006,
+        "exitAt": 4.4
+      }
+    }
+  ],
+  "credits": [
+    {
+      "start": 0.35,
+      "end": 4.3,
+      "x": 0.225,
+      "y": 0.5,
+      "align": "center",
+      "on": "paper",
+      "scale": 1.05,
+      "lines": [
+        {
+          "t": "presenta",
+          "s": "role"
+        },
+        {
+          "t": "TÍTULO DEL EPISODIO"
+        }
+      ]
+    }
+  ]
+}

@@ -836,6 +836,8 @@
       "remove": "Quitar"
     },
     "prep": {
+      "loadError": "No se pudieron cargar los videos.",
+      "retry": "Reintentar",
       "heading": "Preparación",
       "emptyRendered": "Todavía no hay videos completos renderizados.",
       "emptyPreparation": "No hay videos completos pendientes de grabación.",
@@ -2366,6 +2368,9 @@
       },
       "textsHint": "Son los textos que se usan al publicar en cada red.",
       "recordHeading": "Grabar",
+      "optionalCards": "Tarjetas opcionales",
+      "includeIntro": "Incluir entrada",
+      "includeOutro": "Incluir salida",
       "recordHint": "Preview de 10 o 20 s para revisar rápido, o el video completo (queda listo para los horarios de su categoría).",
       "publishHeading": "Publicar",
       "publishHint": "Elegí uno o varios canales: se graba el video completo y se publica en todos, cada red con sus propios textos y formato.",

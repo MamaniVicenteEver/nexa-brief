@@ -1,0 +1,36 @@
+--- a/src/adapters/showcase/technical_review.py
++++ b/src/adapters/showcase/technical_review.py
+@@ -30,15 +30,30 @@
+     if path.suffix == '.json':
+         payload = json.loads(text)
+         resource_keys = {'src','srcAfter','poster','image','image_path','audio','gallery','components','preview_url'}
+-        def collect(value):
++        catalog = payload.get('catalog') if path.name == 'info.json' and isinstance(payload, dict) else None
++        catalog_base = catalog.get('base') if isinstance(catalog, dict) else None
++        assets = payload.get('assets') if isinstance(payload, dict) and payload.get('engine') == 'sovereign' else None
++        sovereign_assets = assets if isinstance(assets, dict) else {}
++        for asset in sovereign_assets.values():
++            if isinstance(asset, str) and asset:
++                refs.append(asset)
++
++        def collect(value, parents=()):
+             if isinstance(value, dict):
+                 for key, child in value.items():
+                     if key in resource_keys and isinstance(child, str) and child and '$' not in child:
++                        if parents[:1] == ('textures',) and key == 'image' and child in sovereign_assets:
++                            continue  # Poster layers use a name from assets.
++                        if parents == ('catalog',) and key in {'gallery', 'components'} and isinstance(catalog_base, str):
++                            url = urlsplit(child)
++                            if not url.scheme and not url.netloc and not child.startswith('/'):
++                                child = f'/api/v1/explainer/files/{catalog_base}/{child}'
+                         refs.append(child)
+                     else:
+-                        collect(child)
++                        collect(child, (*parents, key))
+             elif isinstance(value, list):
+-                for child in value: collect(child)
++                for child in value:
++                    collect(child, parents)
+         collect(payload)
+     if path.suffix in {'.html', '.js', '.mjs', '.css'}:
+         refs += re.findall(r'''(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)["']([^"']+)["']''', text)
