@@ -32,7 +32,7 @@ Stencil.register("reel", {
     s += K.rect(-W, rw.y * H, W * 3, H, c.ink);
     const fx = (rw.x0 + P.focusIndex * (rw.w + rw.gap) + rw.w / 2) * W, fy = (rw.y - rw.w * W / H * 0.5) * H;
     const z = K.track(P.zoom, t);
-    s = K.g(s, `translate(${K.f(W / 2)} ${K.f(H * 0.5)}) scale(${K.f(z)}) translate(${K.f(-K.lerp(W / 2, fx, K.clamp((z - 1) / 3)))} ${K.f(-K.lerp(H * 0.5, fy, K.clamp((z - 1) / 3)))})`);
+    s = K.g(s, `translate(${K.f(W / 2)} ${K.f(H * 0.5)}) scale(${K.scalar(z)}) translate(${K.f(-K.lerp(W / 2, fx, K.clamp((z - 1) / 3)))} ${K.f(-K.lerp(H * 0.5, fy, K.clamp((z - 1) / 3)))})`);
     const rise = K.track(P.rise, t);
     if (rise > 0) s += K.rect(-10, H * (1 - rise), W + 20, H * rise + 10, c.ink);
     return s;

@@ -74,9 +74,23 @@ def _stencil_timeline(folder):
     if timeline.is_symlink() or not timeline.is_file():
         raise ValueError("Falta la línea de tiempo Stencil")
     data = json.loads(timeline.read_text(encoding="utf-8"))
-    if not isinstance(data, dict) or "audio" not in data or data["audio"] is not None or data.get("format") != "16x9":
-        raise ValueError("Solo se admite Stencil 16x9 con audio explícitamente nulo")
-    return data
+    if not isinstance(data, dict) or "audio" not in data or data.get("format") != "16x9":
+        raise ValueError("Stencil requiere formato 16x9 y una pista declarada o nula")
+    if data["audio"] is None:
+        return data, None
+
+    source = data["audio"]
+    match = re.fullmatch(r"/api/v1/library/music/([a-zA-Z0-9_-]{1,80})/file", source) if isinstance(source, str) else None
+    if match is None:
+        raise ValueError("La pista Stencil debe usar un ID de la biblioteca de música")
+    from src.core.library.asset_library import AssetNotFoundError, resolve_music_path
+    try:
+        audio = resolve_music_path(match[1])
+    except (AssetNotFoundError, OSError, ValueError) as exc:
+        raise ValueError("La pista Stencil no está disponible") from exc
+    if not audio.is_file():
+        raise ValueError("No existe el archivo de audio Stencil")
+    return data, audio
 
 
 def _ffmpeg_args(args, outdir, staged, audio, duration, *, intro=0, outro=0):
@@ -110,8 +124,8 @@ def render_inputs(page_key, edition_arg=None):
     if design == "promo-silhouette":
         if edition_arg:
             raise ValueError("Stencil no admite ediciones en este capturador")
-        timeline = _stencil_timeline(folder)
-        return folder, {"engine": "stencil", "timeline": timeline, "recording_design": design}, None, None
+        timeline, audio = _stencil_timeline(folder)
+        return folder, {"engine": "stencil", "timeline": timeline, "recording_design": design}, audio, None
     cands = [folder / "assets" / (page.stem + ".config.json"), folder / "assets" / "config.json"]
     original = next(c for c in cands if c.is_file())
     config_file, native = original, None
@@ -217,7 +231,8 @@ async def render(args):
     try:
         query = {"t": 0, "headless": 1}
         if _cfg.get("engine") == "stencil":
-            query["format"] = "16x9"
+            # FFmpeg incorpora la pista; el navegador solo captura fotogramas.
+            query.update(format="16x9", audio="0")
         if with_intro:
             query["intro"] = "1"
         if with_outro:

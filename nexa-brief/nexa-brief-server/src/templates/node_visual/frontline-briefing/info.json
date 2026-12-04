@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "title": "Berlín 1945 · Frontline",
+  "summary": "Réplica de la referencia «Call of Duty World at War · Soviet March Extended (Legendado)» (266 s, 1280x720) sobre el motor nuevo Frontline: globo 3D con tinta roja que avanza, emblemas, fichas y flechas, paneles de archivo que se levantan con fecha, maquetas blancas con telones pintados, ciudad low-poly, montaje de archivo, rótulos de cartel y transiciones de niebla, nubes, tela, barras y destello. 48 escenas, 79 planos, 16 recetas. Todo el video es assets/story.json → assets/scene.json; la música sale de su bloque audio.",
+  "engine": "node_visual/frontline-briefing/_engine",
+  "design": "frontline-briefing",
+  "based_on": "cod-waw-soviet-march",
+  "reference": "videos/Call of Duty World at War - Soviet March Extended (Legendado).mp4 (carpeta de trabajo local; 1280x720, 15 fps, 266,07 s)",
+  "is_new_design": true,
+  "status": "en preparación",
+  "created_at": "2026-12-04",
+  "libraries": [
+    {
+      "name": "three.js",
+      "version": "0.187 (vendor del motor, MIT)",
+      "purpose": "motor Frontline: WebGL2, globo, maquetas, partículas y posproceso; determinista por cuadro"
+    },
+    {
+      "name": "topojson-client + world-atlas countries-50m (Natural Earth)",
+      "version": "vendor del motor (ISC / dominio público)",
+      "purpose": "países del globo, tinta de territorio"
+    },
+    {
+      "name": "Natural Earth Gray Earth 1:10m",
+      "version": "textures/ del motor (dominio público)",
+      "purpose": "relieve del globo"
+    },
+    {
+      "name": "Fuentes OFL 1.1 y Apache 2.0",
+      "version": "_engine/fonts",
+      "purpose": "rótulos, títulos 3D, estarcido, mecanografía, manuscrita"
+    },
+    {
+      "name": "Pillow",
+      "version": "del sistema",
+      "purpose": "tools/prep_art.py: PNG → WebP y medidas"
+    },
+    {
+      "name": "Codex (gpt-6.1-terra, xhigh, image_gen)",
+      "version": "local",
+      "purpose": "39 láminas PNG: archivo, recortes y maquetas"
+    }
+  ],
+  "inputs": [
+    "Guion: assets/story.json (esquema _engine/schema/story.schema.json, frontline-story-v1)",
+    "Escena compilada: assets/scene.json (python3 _engine/kit/build_scene.py assets/story.json)",
+    "Láminas: assets/art/*.webp + _art.json, generadas con Codex (estilos y lotes en _engine/kit/arte/)",
+    "Emblemas: _engine/emblems/*.svg propios",
+    "Música: assets/song.mp3 (pista de la referencia, sin licencia; ver review_requirements)"
+  ],
+  "notes": [
+    "Sin grabar: solo vista previa en el navegador (index.html, ?aspect=9x16 para vertical). Para otro video: _engine/SKILL.md.",
+    "Componentes aislados en el Showcase: _engine/showcase.html (108 filas: 24 capas, 3 cámaras, 12 transiciones, 5 acabados, 16 recetas y las 48 escenas del demo).",
+    "La música es la pista de la referencia («Soviet March Extended», banda sonora de videojuego con derechos de terceros), puesta por pedido expreso para el demo. No tiene licencia: no publicar con esta pista. Para publicar, cambiar assets/song.mp3 por música con licencia y reajustar los tiempos de story.json a sus golpes.",
+    "Bandos: hoz y martillo propio; el enemigo usa la cruz de borde blanco (Balkenkreuz) y la Cruz de Hierro, sin esvásticas ni runas. Las banderas de las maquetas son rojas lisas.",
+    "Personas: todas inventadas por Codex, sin parecido con personas reales.",
+    "Diferencias conocidas con la referencia: láminas propias (no son las del juego), plano de calles más regular, rótulo SEELOW algo mayor, mapa de Berlín estilizado propio, emblemas enemigos distintos."
+  ],
+  "catalog": {
+    "base": "node_visual/frontline-briefing/_engine",
+    "components": "showcase/components.json",
+    "gallery": "showcase.html"
+  }
+}

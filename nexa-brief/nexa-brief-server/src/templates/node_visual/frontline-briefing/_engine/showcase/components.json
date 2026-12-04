@@ -1,0 +1,5193 @@
+{
+ "engine": "frontline",
+ "design": "frontline-briefing",
+ "groups": [
+  {
+   "id": "layers",
+   "label": "Capas",
+   "families": [
+    "layers"
+   ]
+  },
+  {
+   "id": "camera",
+   "label": "Cámaras",
+   "families": [
+    "camera"
+   ]
+  },
+  {
+   "id": "transitions",
+   "label": "Transiciones",
+   "families": [
+    "transitions"
+   ]
+  },
+  {
+   "id": "finish",
+   "label": "Acabados",
+   "families": [
+    "finish"
+   ]
+  },
+  {
+   "id": "recipes",
+   "label": "Recetas (escenas completas)",
+   "families": [
+    "recipes"
+   ]
+  },
+  {
+   "id": "sets",
+   "label": "Planos del video demo",
+   "families": [
+    "sets"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "layers.image",
+   "name": "layers.image",
+   "label": "Imagen de pantalla",
+   "kind": "component",
+   "summary": "Foto o lámina a pantalla completa (cover) o con medida, con Ken Burns, tinta, grano y parpadeo de archivo.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "image": {
+     "type": "string",
+     "default": "",
+     "summary": "clave en scene.assets"
+    },
+    "fit": {
+     "type": "string",
+     "default": "cover",
+     "summary": "cover | contain | none (usa w/h); cover llena también el vertical"
+    },
+    "kb": {
+     "type": "keys",
+     "default": "[[t,[zoom,dx,dy,zoomY?]]]",
+     "summary": "Ken Burns: zoom y desplazamiento de la textura; zoomY recorta una franja sin deformar"
+    },
+    "gray": {
+     "type": "number",
+     "default": 0,
+     "summary": "0 color .. 1 blanco y negro"
+    },
+    "brightness": {
+     "type": "number",
+     "default": 1,
+     "summary": "brillo"
+    },
+    "contrast": {
+     "type": "number",
+     "default": 1,
+     "summary": "contraste"
+    },
+    "ink": {
+     "type": "number",
+     "default": 0,
+     "summary": "tinta: umbral duro tipo serigrafía"
+    },
+    "flicker": {
+     "type": "number",
+     "default": 0,
+     "summary": "parpadeo de proyector"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-image.json"
+   }
+  },
+  {
+   "id": "layers.sprite",
+   "name": "layers.sprite",
+   "label": "Recorte (sprite)",
+   "kind": "component",
+   "summary": "Imagen con alfa (maqueta, figura, avión) con pivote, borde difuminado y tinte; en cualquier mundo.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "image": {
+     "type": "string",
+     "default": "",
+     "summary": "clave en scene.assets"
+    },
+    "w": {
+     "type": "number",
+     "default": 2,
+     "summary": "ancho (px en screen, unidades en 3D)"
+    },
+    "h": {
+     "type": "number",
+     "default": "w / proporción",
+     "summary": "alto"
+    },
+    "pivot": {
+     "type": "string",
+     "default": "bottom",
+     "summary": "bottom | center | top | left | right"
+    },
+    "feather": {
+     "type": "number",
+     "default": 0,
+     "summary": "borde suave"
+    },
+    "gray": {
+     "type": "number",
+     "default": 0,
+     "summary": "blanco y negro"
+    },
+    "tint": {
+     "type": "color",
+     "default": "",
+     "summary": "tinte"
+    },
+    "tintAmount": {
+     "type": "number",
+     "default": 0,
+     "summary": "fuerza del tinte"
+    },
+    "kb": {
+     "type": "keys",
+     "default": "",
+     "summary": "Ken Burns de la textura"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-sprite.json"
+   }
+  },
+  {
+   "id": "layers.label",
+   "name": "layers.label",
+   "label": "Rótulo de texto",
+   "kind": "component",
+   "summary": "Texto en canvas: una o varias líneas, fondo, trazo, sombra, desgaste y revelado por tecleo o barrido.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "text": {
+     "type": "string",
+     "default": "",
+     "summary": "texto"
+    },
+    "lines": {
+     "type": "array",
+     "default": "",
+     "summary": "[{text,font,size,color}] para varias líneas"
+    },
+    "texts": {
+     "type": "array",
+     "default": "",
+     "summary": "[[t, texto]] contador que cambia"
+    },
+    "font": {
+     "type": "string",
+     "default": "display",
+     "summary": "display | heavy | slab | stencil | type | hand | caption | condensed"
+    },
+    "size": {
+     "type": "number",
+     "default": 96,
+     "summary": "px"
+    },
+    "color": {
+     "type": "color",
+     "default": "#f2efe8",
+     "summary": ""
+    },
+    "bg": {
+     "type": "color",
+     "default": "",
+     "summary": "placa de fondo"
+    },
+    "pad": {
+     "type": "array",
+     "default": "[16,6]",
+     "summary": "relleno de la placa"
+    },
+    "height": {
+     "type": "number",
+     "default": "auto",
+     "summary": "alto en unidades 3D"
+    },
+    "distress": {
+     "type": "number",
+     "default": 0,
+     "summary": "desgaste de imprenta"
+    },
+    "reveal": {
+     "type": "string",
+     "default": "",
+     "summary": "'type' teclea | 'wipe' barre (usa progress)"
+    },
+    "progress": {
+     "type": "keys",
+     "default": 1,
+     "summary": "avance del revelado"
+    },
+    "tracking": {
+     "type": "number",
+     "default": 0,
+     "summary": "espaciado"
+    },
+    "shadow": {
+     "type": "object",
+     "default": "",
+     "summary": "{color,blur,y}"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-label.json"
+   }
+  },
+  {
+   "id": "layers.tag",
+   "name": "layers.tag",
+   "label": "Ficha (tag)",
+   "kind": "component",
+   "summary": "Pila de placas de texto (fecha, operación, batalla, frente, puntero, estarcido) con puntero opcional. Las recetas traen plantillas listas.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "rows": {
+     "type": "array",
+     "default": "",
+     "summary": "[{text,size,bg,color,font,pad}] de arriba abajo"
+    },
+    "pointer": {
+     "type": "object|string",
+     "default": "",
+     "summary": "triángulo bajo la ficha"
+    },
+    "height": {
+     "type": "number",
+     "default": 1.6,
+     "summary": "alto total"
+    },
+    "pivot": {
+     "type": "string",
+     "default": "bottom",
+     "summary": "punto de apoyo"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-tag.json"
+   }
+  },
+  {
+   "id": "layers.panel",
+   "name": "layers.panel",
+   "label": "Panel de archivo",
+   "kind": "component",
+   "summary": "Foto enmarcada que se levanta del suelo (in.from.tilt -90), con coordenadas y ficha de batalla; parpadeo de proyector.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "image": {
+     "type": "string",
+     "default": "",
+     "summary": "foto"
+    },
+    "w": {
+     "type": "number",
+     "default": 5.2,
+     "summary": "ancho"
+    },
+    "lift": {
+     "type": "number",
+     "default": 0,
+     "summary": "altura sobre el suelo"
+    },
+    "border": {
+     "type": "number",
+     "default": 0.02,
+     "summary": "marco"
+    },
+    "coords": {
+     "type": "string",
+     "default": "",
+     "summary": "texto de coordenadas en el borde"
+    },
+    "tag": {
+     "type": "object",
+     "default": "",
+     "summary": "ficha pegada: rows + pos [x,y] + height"
+    },
+    "flicker": {
+     "type": "number",
+     "default": 0,
+     "summary": ""
+    },
+    "kb": {
+     "type": "keys",
+     "default": "",
+     "summary": "Ken Burns"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-panel.json"
+   }
+  },
+  {
+   "id": "layers.backdrop",
+   "name": "layers.backdrop",
+   "label": "Telón de maqueta",
+   "kind": "component",
+   "summary": "Lámina pintada que cubre la vista detrás de los objetos 3D (maqueta de nieve, ciudad, tren), con Ken Burns.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "image": {
+     "type": "string",
+     "default": "",
+     "summary": "lámina"
+    },
+    "kb": {
+     "type": "keys",
+     "default": "",
+     "summary": "Ken Burns"
+    },
+    "mode": {
+     "type": "string",
+     "default": "camera",
+     "summary": "'camera' cubre la vista | 'world' telón fijo"
+    },
+    "gray": {
+     "type": "number",
+     "default": 0,
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-backdrop.json"
+   }
+  },
+  {
+   "id": "layers.title3d",
+   "name": "layers.title3d",
+   "label": "Título 3D",
+   "kind": "component",
+   "summary": "Letras extruidas con bisel y desgaste que se levantan una a una (GERMANY, SEELOW, BERLIN).",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "text": {
+     "type": "string",
+     "default": "",
+     "summary": ""
+    },
+    "size": {
+     "type": "number",
+     "default": 1.5,
+     "summary": "alto de letra"
+    },
+    "depth": {
+     "type": "number",
+     "default": "0.25·size",
+     "summary": "grosor"
+    },
+    "color": {
+     "type": "color",
+     "default": "#a3191b",
+     "summary": ""
+    },
+    "sideColor": {
+     "type": "color",
+     "default": "oscuro",
+     "summary": "cantos"
+    },
+    "font": {
+     "type": "string",
+     "default": "display",
+     "summary": "tipografía 3D (typeface)"
+    },
+    "letters": {
+     "type": "object",
+     "default": "",
+     "summary": "{at, stagger, dur, ease, from:{tilt,y}} entrada letra a letra"
+    },
+    "grunge": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "desgaste"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-title3d.json"
+   }
+  },
+  {
+   "id": "layers.roundel",
+   "name": "layers.roundel",
+   "label": "Emblema circular",
+   "kind": "component",
+   "summary": "Disco con emblema (cruz, hoz y martillo) que marca un bando en el mapa o la maqueta.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "radius": {
+     "type": "number",
+     "default": 1.6,
+     "summary": "radio"
+    },
+    "fill": {
+     "type": "color",
+     "default": "#f2efe8",
+     "summary": "disco"
+    },
+    "emblem": {
+     "type": "string",
+     "default": "balkenkreuz",
+     "summary": "presets/emblems.json"
+    },
+    "emblemColor": {
+     "type": "color",
+     "default": "#151515",
+     "summary": ""
+    },
+    "emblemSize": {
+     "type": "number",
+     "default": 0.68,
+     "summary": "proporción del emblema"
+    },
+    "ring": {
+     "type": "color",
+     "default": "",
+     "summary": "aro"
+    },
+    "distress": {
+     "type": "number",
+     "default": 0,
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-roundel.json"
+   }
+  },
+  {
+   "id": "layers.flag",
+   "name": "layers.flag",
+   "label": "Bandera de tela",
+   "kind": "component",
+   "summary": "Bandera que ondea (diseño en JSON: fondo, disco, emblema) con mástil opcional.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "design": {
+     "type": "object",
+     "default": "",
+     "summary": "{bg, disc, discSize, emblem, emblemPos, emblemSize, emblemColor}"
+    },
+    "w": {
+     "type": "number",
+     "default": 1,
+     "summary": "ancho"
+    },
+    "wave": {
+     "type": "number",
+     "default": 0.12,
+     "summary": "amplitud"
+    },
+    "speed": {
+     "type": "number",
+     "default": 1,
+     "summary": "velocidad"
+    },
+    "pole": {
+     "type": "number|bool",
+     "default": "",
+     "summary": "altura del mástil"
+    },
+    "phase": {
+     "type": "number",
+     "default": 0,
+     "summary": "desfase"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-flag.json"
+   }
+  },
+  {
+   "id": "layers.arrow",
+   "name": "layers.arrow",
+   "label": "Flecha de avance",
+   "kind": "component",
+   "summary": "Cinta que crece por una ruta (relleno, rieles dorados, punta, trazo, contorno); en globo sigue la curvatura.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "path": {
+     "type": "array",
+     "default": "",
+     "summary": "puntos: [lon,lat] en globo, [x,z] o [x,y,z] en maqueta, [x,y] px en screen"
+    },
+    "width": {
+     "type": "number",
+     "default": "60 px | 1",
+     "summary": "ancho"
+    },
+    "head": {
+     "type": "object",
+     "default": "{len,width}",
+     "summary": "punta"
+    },
+    "fill": {
+     "type": "color",
+     "default": "#a3191b",
+     "summary": "relleno"
+    },
+    "rail": {
+     "type": "color",
+     "default": "#d6b25e",
+     "summary": "rieles"
+    },
+    "railWidth": {
+     "type": "number",
+     "default": 0.13,
+     "summary": "grosor de rieles (0..0.5)"
+    },
+    "style": {
+     "type": "string",
+     "default": "",
+     "summary": "'solid' sin rieles"
+    },
+    "outline": {
+     "type": "bool",
+     "default": false,
+     "summary": "solo el contorno (rieles)"
+    },
+    "dash": {
+     "type": "number",
+     "default": 0,
+     "summary": "rayado"
+    },
+    "flow": {
+     "type": "number",
+     "default": 0,
+     "summary": "velocidad del rayado"
+    },
+    "progress": {
+     "type": "keys",
+     "default": 1,
+     "summary": "avance 0..1 (animable)"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-arrow.json"
+   }
+  },
+  {
+   "id": "layers.front",
+   "name": "layers.front",
+   "label": "Línea de frente",
+   "kind": "component",
+   "summary": "Chevrones negros que aparecen en orden a lo largo de una ruta.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "path": {
+     "type": "array",
+     "default": "",
+     "summary": "ruta"
+    },
+    "spacing": {
+     "type": "number",
+     "default": "0.6 | 40 px",
+     "summary": "separación"
+    },
+    "size": {
+     "type": "number",
+     "default": "0.55·spacing",
+     "summary": "tamaño"
+    },
+    "color": {
+     "type": "color",
+     "default": "#151515",
+     "summary": ""
+    },
+    "progress": {
+     "type": "keys",
+     "default": 1,
+     "summary": "avance"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-front.json"
+   }
+  },
+  {
+   "id": "layers.territory",
+   "name": "layers.territory",
+   "label": "Territorio ocupado",
+   "kind": "component",
+   "summary": "Mancha de tinta roja que se extiende desde un origen sobre países (Natural Earth) y polígonos propios; solo en el globo.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "countries": {
+     "type": "array",
+     "default": "[]",
+     "summary": "nombres de países"
+    },
+    "polygons": {
+     "type": "array",
+     "default": "[]",
+     "summary": "[[lon,lat],…] propios"
+    },
+    "holes": {
+     "type": "array",
+     "default": "[]",
+     "summary": "huecos"
+    },
+    "origin": {
+     "type": "array",
+     "default": "",
+     "summary": "desde dónde crece"
+    },
+    "progress": {
+     "type": "keys",
+     "default": 1,
+     "summary": "crecimiento 0..1"
+    },
+    "color": {
+     "type": "color",
+     "default": "#8f171a",
+     "summary": ""
+    },
+    "alpha": {
+     "type": "number",
+     "default": 0.92,
+     "summary": ""
+    },
+    "rough": {
+     "type": "number",
+     "default": 0.35,
+     "summary": "borde de tinta"
+    },
+    "clip": {
+     "type": "array",
+     "default": "",
+     "summary": "recorte [lon0,lat0,lon1,lat1]"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "barbarossa"
+   }
+  },
+  {
+   "id": "layers.smoke",
+   "name": "layers.smoke",
+   "label": "Humo",
+   "kind": "component",
+   "summary": "Bocanadas de humo deterministas (preset smoke | dark), en ráfagas o caudal.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "preset": {
+     "type": "string",
+     "default": "smoke",
+     "summary": "smoke | dark | embers"
+    },
+    "bursts": {
+     "type": "array",
+     "default": "",
+     "summary": "[{at,n,spread,window}]"
+    },
+    "rate": {
+     "type": "number",
+     "default": 0,
+     "summary": "partículas por segundo (con from/to)"
+    },
+    "dir": {
+     "type": "array",
+     "default": "",
+     "summary": "velocidad fija (estelas)"
+    },
+    "style": {
+     "type": "object",
+     "default": "",
+     "summary": "{color, shade, size, grow, life, rise, speed, spread, stretch, opacity}"
+    },
+    "seed": {
+     "type": "number",
+     "default": 7,
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-smoke.json"
+   }
+  },
+  {
+   "id": "layers.streaks",
+   "name": "layers.streaks",
+   "label": "Estelas de nubes",
+   "kind": "component",
+   "summary": "Humo estirado que cruza la pantalla rápido: el vuelo a través de nubes (beat streaks de las recetas).",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "dir": {
+     "type": "array",
+     "default": "[-2600,-700,0]",
+     "summary": "px por segundo"
+    },
+    "rate": {
+     "type": "number",
+     "default": 70,
+     "summary": ""
+    },
+    "style.stretch": {
+     "type": "number",
+     "default": 0.012,
+     "summary": "estiramiento por velocidad"
+    },
+    "style.opacity": {
+     "type": "number",
+     "default": 0.7,
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-streaks.json"
+   }
+  },
+  {
+   "id": "layers.clouds",
+   "name": "layers.clouds",
+   "label": "Nubes",
+   "kind": "component",
+   "summary": "Cúmulos fijos para atravesar con la cámara (se desvanecen al acercarse con nearFade).",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "count": {
+     "type": "number",
+     "default": 70,
+     "summary": ""
+    },
+    "spread": {
+     "type": "array",
+     "default": "[10,1.5,10]",
+     "summary": "volumen"
+    },
+    "size": {
+     "type": "array",
+     "default": "[3,7]",
+     "summary": ""
+    },
+    "nearFade": {
+     "type": "number",
+     "default": 0,
+     "summary": "distancia de desvanecido"
+    },
+    "color": {
+     "type": "color",
+     "default": "#f1f1ef",
+     "summary": ""
+    },
+    "shade": {
+     "type": "color",
+     "default": "#bdbdba",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-clouds.json"
+   }
+  },
+  {
+   "id": "layers.rockets",
+   "name": "layers.rockets",
+   "label": "Cohetes",
+   "kind": "component",
+   "summary": "Estelas brillantes en salva (Katiusha) con dirección y ventana de disparo.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "dir": {
+     "type": "array",
+     "default": "[6,3.2,-4]",
+     "summary": "velocidad"
+    },
+    "count": {
+     "type": "number",
+     "default": 14,
+     "summary": ""
+    },
+    "window": {
+     "type": "number",
+     "default": 1.2,
+     "summary": "duración de la salva"
+    },
+    "from": {
+     "type": "number",
+     "default": 0,
+     "summary": "inicio"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-rockets.json"
+   }
+  },
+  {
+   "id": "layers.snow",
+   "name": "layers.snow",
+   "label": "Nieve",
+   "kind": "component",
+   "summary": "Copos que caen de forma continua.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "rate": {
+     "type": "number",
+     "default": 60,
+     "summary": ""
+    },
+    "from": {
+     "type": "number",
+     "default": 0,
+     "summary": ""
+    },
+    "to": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "spread": {
+     "type": "array",
+     "default": "[12,3,8]",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-snow.json"
+   }
+  },
+  {
+   "id": "layers.shape-rays",
+   "name": "layers.shape-rays",
+   "label": "Abanico de rayos",
+   "kind": "component",
+   "summary": "Rayos alternos que giran detrás de un rótulo (shape kind rays).",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "kind": {
+     "type": "string",
+     "default": "rays",
+     "summary": ""
+    },
+    "count": {
+     "type": "number",
+     "default": 18,
+     "summary": ""
+    },
+    "colors": {
+     "type": "array",
+     "default": "[RED, transparente]",
+     "summary": ""
+    },
+    "duty": {
+     "type": "number",
+     "default": 0.35,
+     "summary": "grosor relativo"
+    },
+    "innerRadius": {
+     "type": "number",
+     "default": 0,
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-shape-rays.json"
+   }
+  },
+  {
+   "id": "layers.shape-crossframe",
+   "name": "layers.shape-crossframe",
+   "label": "Marco de cruz",
+   "kind": "component",
+   "summary": "Cruz con doble filete que enmarca recortes (shape kind crossframe).",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "kind": {
+     "type": "string",
+     "default": "crossframe",
+     "summary": ""
+    },
+    "line": {
+     "type": "number",
+     "default": 0.026,
+     "summary": "grosor"
+    },
+    "inner": {
+     "type": "color",
+     "default": "#a3191b",
+     "summary": "filete interior"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-shape-crossframe.json"
+   }
+  },
+  {
+   "id": "layers.shape-splat",
+   "name": "layers.shape-splat",
+   "label": "Mancha de sangre",
+   "kind": "component",
+   "summary": "Salpicadura con gotas (shape kind splat), crece con scale.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "kind": {
+     "type": "string",
+     "default": "splat",
+     "summary": ""
+    },
+    "seed": {
+     "type": "number",
+     "default": 1,
+     "summary": "forma"
+    },
+    "color": {
+     "type": "color",
+     "default": "#6e0b0e",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-shape-splat.json"
+   }
+  },
+  {
+   "id": "layers.shape-emblem",
+   "name": "layers.shape-emblem",
+   "label": "Emblema plano",
+   "kind": "component",
+   "summary": "Emblema SVG teñido (estrella, hoz y martillo, cruz, corona) como forma.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "kind": {
+     "type": "string",
+     "default": "emblem",
+     "summary": ""
+    },
+    "emblem": {
+     "type": "string",
+     "default": "",
+     "summary": "presets/emblems.json"
+    },
+    "color": {
+     "type": "color",
+     "default": "#a3191b",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-shape-emblem.json"
+   }
+  },
+  {
+   "id": "layers.shape-streets",
+   "name": "layers.shape-streets",
+   "label": "Plano de calles",
+   "kind": "component",
+   "summary": "Papel con calles y río (shape kind streets) para el plano de ciudad.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "kind": {
+     "type": "string",
+     "default": "streets",
+     "summary": ""
+    },
+    "blocks": {
+     "type": "number",
+     "default": 26,
+     "summary": "densidad"
+    },
+    "line": {
+     "type": "number",
+     "default": 1,
+     "summary": "grosor"
+    },
+    "res": {
+     "type": "number",
+     "default": 1024,
+     "summary": "resolución del lienzo"
+    },
+    "river": {
+     "type": "color",
+     "default": "#4f4e4b",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-shape-streets.json"
+   }
+  },
+  {
+   "id": "layers.bars",
+   "name": "layers.bars",
+   "label": "Barras diagonales",
+   "kind": "component",
+   "summary": "Franjas rojo y negro que barren en diagonal (fondo de SEELOW / MOVING THROUGH BERLIN).",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "count": {
+     "type": "number",
+     "default": 6,
+     "summary": ""
+    },
+    "angle": {
+     "type": "number",
+     "default": 24,
+     "summary": "grados"
+    },
+    "thickness": {
+     "type": "number",
+     "default": 130,
+     "summary": "px"
+    },
+    "colors": {
+     "type": "array",
+     "default": "[RED,#0e0e0e,#2b2b2b]",
+     "summary": ""
+    },
+    "stagger": {
+     "type": "number",
+     "default": 0.12,
+     "summary": ""
+    },
+    "inAt": {
+     "type": "number",
+     "default": 0,
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": 0.35,
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-bars.json"
+   }
+  },
+  {
+   "id": "layers.city",
+   "name": "layers.city",
+   "label": "Ciudad low-poly",
+   "kind": "component",
+   "summary": "Manzanas procedurales con ventanas, ruinas y estandartes rojos; vista cenital o rasante por la calle.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "size": {
+     "type": "array",
+     "default": "[60,60]",
+     "summary": "extensión"
+    },
+    "block": {
+     "type": "number",
+     "default": 6,
+     "summary": "manzana"
+    },
+    "street": {
+     "type": "number",
+     "default": 1.6,
+     "summary": "ancho de calle"
+    },
+    "heights": {
+     "type": "array",
+     "default": "[0.8,3.2]",
+     "summary": ""
+    },
+    "density": {
+     "type": "number",
+     "default": 0.9,
+     "summary": ""
+    },
+    "ruin": {
+     "type": "number",
+     "default": 0.15,
+     "summary": ""
+    },
+    "banners": {
+     "type": "number",
+     "default": 0.05,
+     "summary": "probabilidad de estandarte"
+    },
+    "windows": {
+     "type": "number",
+     "default": 0.55,
+     "summary": "oscuridad de ventanas"
+    },
+    "color": {
+     "type": "color",
+     "default": "#ecebe7",
+     "summary": ""
+    },
+    "ground": {
+     "type": "color",
+     "default": "#cfcdc7",
+     "summary": ""
+    },
+    "landmarks": {
+     "type": "array",
+     "default": "",
+     "summary": "[{at:[x,z], size:[w,h,d]}]"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-city.json"
+   }
+  },
+  {
+   "id": "camera.globe",
+   "name": "camera.globe",
+   "label": "Cámara de globo",
+   "kind": "component",
+   "summary": "Órbita geográfica: lon, lat, dist (o logDist), tilt (0 cenital .. 90 rasante), heading, roll, fov, oy/ox (desplaza el encuadre), clouds, dim; keys con ease o spline.",
+   "family": "camera",
+   "section": "components",
+   "tags": [
+    "cámara"
+   ],
+   "params": {
+    "keys": {
+     "type": "array",
+     "default": "",
+     "summary": "[{t, ...propiedades, ease}]"
+    },
+    "spline": {
+     "type": "bool",
+     "default": false,
+     "summary": "interpolación suave"
+    },
+    "shake": {
+     "type": "array",
+     "default": "",
+     "summary": "[{at, amp, dur, freq}]"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "three-years"
+   }
+  },
+  {
+   "id": "camera.stage",
+   "name": "camera.stage",
+   "label": "Cámara de maqueta",
+   "kind": "component",
+   "summary": "Posición y objetivo (pos, target) en unidades de la maqueta; roll, fov, shake.",
+   "family": "camera",
+   "section": "components",
+   "tags": [
+    "cámara"
+   ],
+   "params": {
+    "keys": {
+     "type": "array",
+     "default": "",
+     "summary": "[{t, ...propiedades, ease}]"
+    },
+    "spline": {
+     "type": "bool",
+     "default": false,
+     "summary": "interpolación suave"
+    },
+    "shake": {
+     "type": "array",
+     "default": "",
+     "summary": "[{at, amp, dur, freq}]"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "street-assault"
+   }
+  },
+  {
+   "id": "camera.screen",
+   "name": "camera.screen",
+   "label": "Cámara de pantalla",
+   "kind": "component",
+   "summary": "Plano de diseño 1920x1080: zoom, x, y, rot, yaw, pitch (inclina el papel), shake. En vertical muestra un ancho seguro (portraitWidth).",
+   "family": "camera",
+   "section": "components",
+   "tags": [
+    "cámara"
+   ],
+   "params": {
+    "keys": {
+     "type": "array",
+     "default": "",
+     "summary": "[{t, ...propiedades, ease}]"
+    },
+    "spline": {
+     "type": "bool",
+     "default": false,
+     "summary": "interpolación suave"
+    },
+    "shake": {
+     "type": "array",
+     "default": "",
+     "summary": "[{at, amp, dur, freq}]"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/camera-screen.json"
+   }
+  },
+  {
+   "id": "transitions.fog",
+   "name": "transitions.fog",
+   "label": "Niebla",
+   "kind": "component",
+   "summary": "Nube que tapa y destapa. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "family": "transitions",
+   "section": "components",
+   "tags": [
+    "transición"
+   ],
+   "params": {
+    "preset": {
+     "type": "string",
+     "default": "fog",
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": "del preset",
+     "summary": "s"
+    },
+    "align": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "0 empieza en el corte .. 1 termina en el corte"
+    },
+    "color": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    },
+    "color2": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/transitions-fog.json"
+   }
+  },
+  {
+   "id": "transitions.fog-quick",
+   "name": "transitions.fog-quick",
+   "label": "Niebla rápida",
+   "kind": "component",
+   "summary": "Niebla corta. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "family": "transitions",
+   "section": "components",
+   "tags": [
+    "transición"
+   ],
+   "params": {
+    "preset": {
+     "type": "string",
+     "default": "fog-quick",
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": "del preset",
+     "summary": "s"
+    },
+    "align": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "0 empieza en el corte .. 1 termina en el corte"
+    },
+    "color": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    },
+    "color2": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/transitions-fog-quick.json"
+   }
+  },
+  {
+   "id": "transitions.clouds",
+   "name": "transitions.clouds",
+   "label": "Nubes rasgadas",
+   "kind": "component",
+   "summary": "Atravesar nubes hacia el siguiente plano. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "family": "transitions",
+   "section": "components",
+   "tags": [
+    "transición"
+   ],
+   "params": {
+    "preset": {
+     "type": "string",
+     "default": "clouds",
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": "del preset",
+     "summary": "s"
+    },
+    "align": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "0 empieza en el corte .. 1 termina en el corte"
+    },
+    "color": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    },
+    "color2": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/transitions-clouds.json"
+   }
+  },
+  {
+   "id": "transitions.blood",
+   "name": "transitions.blood",
+   "label": "Sangre",
+   "kind": "component",
+   "summary": "Salpicadura roja que cubre. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "family": "transitions",
+   "section": "components",
+   "tags": [
+    "transición"
+   ],
+   "params": {
+    "preset": {
+     "type": "string",
+     "default": "blood",
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": "del preset",
+     "summary": "s"
+    },
+    "align": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "0 empieza en el corte .. 1 termina en el corte"
+    },
+    "color": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    },
+    "color2": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/transitions-blood.json"
+   }
+  },
+  {
+   "id": "transitions.bars",
+   "name": "transitions.bars",
+   "label": "Barras",
+   "kind": "component",
+   "summary": "Franjas diagonales rojo/negro. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "family": "transitions",
+   "section": "components",
+   "tags": [
+    "transición"
+   ],
+   "params": {
+    "preset": {
+     "type": "string",
+     "default": "bars",
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": "del preset",
+     "summary": "s"
+    },
+    "align": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "0 empieza en el corte .. 1 termina en el corte"
+    },
+    "color": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    },
+    "color2": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/transitions-bars.json"
+   }
+  },
+  {
+   "id": "transitions.cloth",
+   "name": "transitions.cloth",
+   "label": "Tela",
+   "kind": "component",
+   "summary": "Barrido de tela roja. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "family": "transitions",
+   "section": "components",
+   "tags": [
+    "transición"
+   ],
+   "params": {
+    "preset": {
+     "type": "string",
+     "default": "cloth",
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": "del preset",
+     "summary": "s"
+    },
+    "align": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "0 empieza en el corte .. 1 termina en el corte"
+    },
+    "color": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    },
+    "color2": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/transitions-cloth.json"
+   }
+  },
+  {
+   "id": "transitions.flash",
+   "name": "transitions.flash",
+   "label": "Destello",
+   "kind": "component",
+   "summary": "Blanco de explosión. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "family": "transitions",
+   "section": "components",
+   "tags": [
+    "transición"
+   ],
+   "params": {
+    "preset": {
+     "type": "string",
+     "default": "flash",
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": "del preset",
+     "summary": "s"
+    },
+    "align": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "0 empieza en el corte .. 1 termina en el corte"
+    },
+    "color": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    },
+    "color2": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/transitions-flash.json"
+   }
+  },
+  {
+   "id": "transitions.dip",
+   "name": "transitions.dip",
+   "label": "Fundido",
+   "kind": "component",
+   "summary": "Fundido a un color. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "family": "transitions",
+   "section": "components",
+   "tags": [
+    "transición"
+   ],
+   "params": {
+    "preset": {
+     "type": "string",
+     "default": "dip",
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": "del preset",
+     "summary": "s"
+    },
+    "align": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "0 empieza en el corte .. 1 termina en el corte"
+    },
+    "color": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    },
+    "color2": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/transitions-dip.json"
+   }
+  },
+  {
+   "id": "transitions.whip",
+   "name": "transitions.whip",
+   "label": "Barrido",
+   "kind": "component",
+   "summary": "Latigazo de cámara. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "family": "transitions",
+   "section": "components",
+   "tags": [
+    "transición"
+   ],
+   "params": {
+    "preset": {
+     "type": "string",
+     "default": "whip",
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": "del preset",
+     "summary": "s"
+    },
+    "align": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "0 empieza en el corte .. 1 termina en el corte"
+    },
+    "color": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    },
+    "color2": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/transitions-whip.json"
+   }
+  },
+  {
+   "id": "transitions.ink",
+   "name": "transitions.ink",
+   "label": "Tinta",
+   "kind": "component",
+   "summary": "Mancha de tinta que revela. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "family": "transitions",
+   "section": "components",
+   "tags": [
+    "transición"
+   ],
+   "params": {
+    "preset": {
+     "type": "string",
+     "default": "ink",
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": "del preset",
+     "summary": "s"
+    },
+    "align": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "0 empieza en el corte .. 1 termina en el corte"
+    },
+    "color": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    },
+    "color2": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/transitions-ink.json"
+   }
+  },
+  {
+   "id": "transitions.zoom",
+   "name": "transitions.zoom",
+   "label": "Zoom",
+   "kind": "component",
+   "summary": "Empuje radial. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "family": "transitions",
+   "section": "components",
+   "tags": [
+    "transición"
+   ],
+   "params": {
+    "preset": {
+     "type": "string",
+     "default": "zoom",
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": "del preset",
+     "summary": "s"
+    },
+    "align": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "0 empieza en el corte .. 1 termina en el corte"
+    },
+    "color": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    },
+    "color2": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/transitions-zoom.json"
+   }
+  },
+  {
+   "id": "transitions.crossfade",
+   "name": "transitions.crossfade",
+   "label": "Encadenado",
+   "kind": "component",
+   "summary": "Mezcla directa. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "family": "transitions",
+   "section": "components",
+   "tags": [
+    "transición"
+   ],
+   "params": {
+    "preset": {
+     "type": "string",
+     "default": "crossfade",
+     "summary": ""
+    },
+    "dur": {
+     "type": "number",
+     "default": "del preset",
+     "summary": "s"
+    },
+    "align": {
+     "type": "number",
+     "default": 0.5,
+     "summary": "0 empieza en el corte .. 1 termina en el corte"
+    },
+    "color": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    },
+    "color2": {
+     "type": "color",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/transitions-crossfade.json"
+   }
+  },
+  {
+   "id": "finish.archive",
+   "name": "finish.archive",
+   "label": "Archivo",
+   "kind": "component",
+   "summary": "Blanco y negro con grano, viñeta y rayas de película. finish: {look} en la escena o en un plano.",
+   "family": "finish",
+   "section": "components",
+   "tags": [
+    "acabado"
+   ],
+   "params": {
+    "look": {
+     "type": "string",
+     "default": "archive",
+     "summary": "presets/looks.json"
+    },
+    "grain": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "vignette": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "desat": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "tintAmount": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/finish-archive.json"
+   }
+  },
+  {
+   "id": "finish.archive-heavy",
+   "name": "finish.archive-heavy",
+   "label": "Archivo intenso",
+   "kind": "component",
+   "summary": "Más grano y parpadeo. finish: {look} en la escena o en un plano.",
+   "family": "finish",
+   "section": "components",
+   "tags": [
+    "acabado"
+   ],
+   "params": {
+    "look": {
+     "type": "string",
+     "default": "archive-heavy",
+     "summary": "presets/looks.json"
+    },
+    "grain": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "vignette": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "desat": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "tintAmount": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/finish-archive-heavy.json"
+   }
+  },
+  {
+   "id": "finish.color",
+   "name": "finish.color",
+   "label": "Color",
+   "kind": "component",
+   "summary": "Color apagado para estandartes y telas rojas. finish: {look} en la escena o en un plano.",
+   "family": "finish",
+   "section": "components",
+   "tags": [
+    "acabado"
+   ],
+   "params": {
+    "look": {
+     "type": "string",
+     "default": "color",
+     "summary": "presets/looks.json"
+    },
+    "grain": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "vignette": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "desat": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "tintAmount": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/finish-color.json"
+   }
+  },
+  {
+   "id": "finish.clean",
+   "name": "finish.clean",
+   "label": "Limpio",
+   "kind": "component",
+   "summary": "Sin efectos. finish: {look} en la escena o en un plano.",
+   "family": "finish",
+   "section": "components",
+   "tags": [
+    "acabado"
+   ],
+   "params": {
+    "look": {
+     "type": "string",
+     "default": "clean",
+     "summary": "presets/looks.json"
+    },
+    "grain": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "vignette": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "desat": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "tintAmount": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/finish-clean.json"
+   }
+  },
+  {
+   "id": "finish.sepia",
+   "name": "finish.sepia",
+   "label": "Sepia",
+   "kind": "component",
+   "summary": "Tono cálido del final. finish: {look} en la escena o en un plano.",
+   "family": "finish",
+   "section": "components",
+   "tags": [
+    "acabado"
+   ],
+   "params": {
+    "look": {
+     "type": "string",
+     "default": "sepia",
+     "summary": "presets/looks.json"
+    },
+    "grain": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "vignette": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "desat": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "tintAmount": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/finish-sepia.json"
+   }
+  },
+  {
+   "id": "recipes.insignia",
+   "name": "recipes.insignia",
+   "label": "Apertura con insignia",
+   "kind": "component",
+   "summary": "Tela roja ondeando + insignia + nombre; empuje final. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "insignia"
+   }
+  },
+  {
+   "id": "recipes.footage",
+   "name": "recipes.footage",
+   "label": "Montaje de archivo",
+   "kind": "component",
+   "summary": "Un plano por foto con cortes secos, Ken Burns, cámara en mano y capas extra por clip. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "explosions-1"
+   }
+  },
+  {
+   "id": "recipes.stencil_collage",
+   "name": "recipes.stencil_collage",
+   "label": "Collage de estarcido",
+   "kind": "component",
+   "summary": "Palabras en placas (PUSH TOWARDS REICHSTAG) sobre maqueta de papel. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "push"
+   }
+  },
+  {
+   "id": "recipes.emblem_stamp",
+   "name": "recipes.emblem_stamp",
+   "label": "Sello del año",
+   "kind": "component",
+   "summary": "Año con águila y emblema (1945 / NAZI GERMANY). Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "stamp-1945"
+   }
+  },
+  {
+   "id": "recipes.cutout_collage",
+   "name": "recipes.cutout_collage",
+   "label": "Recortes OLD / YOUNG / WEAK",
+   "kind": "component",
+   "summary": "Recortes con abanico rojo → marco de cruz → manchas de sangre. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "old-young-weak"
+   }
+  },
+  {
+   "id": "recipes.banner",
+   "name": "recipes.banner",
+   "label": "Estandarte y tren",
+   "kind": "component",
+   "summary": "Estandarte rojo con rayos dorados + tren en franja + cifra. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "banner"
+   }
+  },
+  {
+   "id": "recipes.bars_title",
+   "name": "recipes.bars_title",
+   "label": "Barras con palabra",
+   "kind": "component",
+   "summary": "Barras diagonales sobre archivo con palabra grande. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "bars-seelow"
+   }
+  },
+  {
+   "id": "recipes.sunburst_title",
+   "name": "recipes.sunburst_title",
+   "label": "Rótulo con rayos",
+   "kind": "component",
+   "summary": "Abanico de rayos detrás de un rótulo de varias líneas sobre archivo. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "enter-berlin"
+   }
+  },
+  {
+   "id": "recipes.run_to",
+   "name": "recipes.run_to",
+   "label": "Flecha hacia objetivo",
+   "kind": "component",
+   "summary": "Flecha roja con riel dorado y rótulo sobre la maqueta de papel. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "run-to"
+   }
+  },
+  {
+   "id": "recipes.photo_cards",
+   "name": "recipes.photo_cards",
+   "label": "Tarjetas de fotos",
+   "kind": "component",
+   "summary": "Fotos con coordenadas y flechas de contorno en paneo lateral. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "photo-cards"
+   }
+  },
+  {
+   "id": "recipes.diary",
+   "name": "recipes.diary",
+   "label": "Diario de campaña",
+   "kind": "component",
+   "summary": "Cuaderno con título manuscrito. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "diary"
+   }
+  },
+  {
+   "id": "recipes.city_plan",
+   "name": "recipes.city_plan",
+   "label": "Plano de calles",
+   "kind": "component",
+   "summary": "Papel de calles que se inclina y acerca. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "street-plan"
+   }
+  },
+  {
+   "id": "recipes.finale",
+   "name": "recipes.finale",
+   "label": "Final",
+   "kind": "component",
+   "summary": "Archivo con empuje lento y fundido. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "victory"
+   }
+  },
+  {
+   "id": "recipes.screen",
+   "name": "recipes.screen",
+   "label": "Composición libre",
+   "kind": "component",
+   "summary": "Capas 2D tal cual en tiempos absolutos. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "bomber-close"
+   }
+  },
+  {
+   "id": "recipes.globe_sequence",
+   "name": "recipes.globe_sequence",
+   "label": "Secuencia de globo",
+   "kind": "component",
+   "summary": "Plano continuo sobre el globo: cámara geográfica + beats (territory, roundel, tag, label, title, panels, arrows, front, flags, tokens, clouds, streaks, sprite, hud, counter, rays, smoke, layers). Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "three-years"
+   }
+  },
+  {
+   "id": "recipes.stage_sequence",
+   "name": "recipes.stage_sequence",
+   "label": "Secuencia de maqueta",
+   "kind": "component",
+   "summary": "Telones + cámara 3D + beats (title, panels, flags, tags, label, rockets, snow, sprites, city, arrow, emblem, roundel, hud, streaks, smoke, layers). Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "family": "recipes",
+   "section": "components",
+   "tags": [
+    "receta"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ver BIBLIOTECA.md"
+    }
+   },
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "typhoon"
+   }
+  },
+  {
+   "id": "sets.insignia",
+   "name": "sets.insignia",
+   "label": "insignia",
+   "kind": "set",
+   "summary": "Plano del video demo (0.00–2.05 s), receta insignia.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "insignia"
+   }
+  },
+  {
+   "id": "sets.three-years",
+   "name": "sets.three-years",
+   "label": "three-years",
+   "kind": "set",
+   "summary": "Plano del video demo (2.05–6.90 s), receta globe_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "three-years"
+   }
+  },
+  {
+   "id": "sets.barbarossa",
+   "name": "sets.barbarossa",
+   "label": "barbarossa",
+   "kind": "set",
+   "summary": "Plano del video demo (6.90–24.10 s), receta globe_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "barbarossa"
+   }
+  },
+  {
+   "id": "sets.typhoon",
+   "name": "sets.typhoon",
+   "label": "typhoon",
+   "kind": "set",
+   "summary": "Plano del video demo (24.10–34.07 s), receta stage_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "typhoon"
+   }
+  },
+  {
+   "id": "sets.casualties",
+   "name": "sets.casualties",
+   "label": "casualties",
+   "kind": "set",
+   "summary": "Plano del video demo (34.07–44.20 s), receta stage_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "casualties"
+   }
+  },
+  {
+   "id": "sets.stalingrad",
+   "name": "sets.stalingrad",
+   "label": "stalingrad",
+   "kind": "set",
+   "summary": "Plano del video demo (44.20–59.90 s), receta globe_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "stalingrad"
+   }
+  },
+  {
+   "id": "sets.bombers",
+   "name": "sets.bombers",
+   "label": "bombers",
+   "kind": "set",
+   "summary": "Plano del video demo (59.90–66.50 s), receta stage_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "bombers"
+   }
+  },
+  {
+   "id": "sets.bomber-close",
+   "name": "sets.bomber-close",
+   "label": "bomber-close",
+   "kind": "set",
+   "summary": "Plano del video demo (66.50–71.70 s), receta screen.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "bomber-close"
+   }
+  },
+  {
+   "id": "sets.street-plan",
+   "name": "sets.street-plan",
+   "label": "street-plan",
+   "kind": "set",
+   "summary": "Plano del video demo (71.70–74.30 s), receta city_plan.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "street-plan"
+   }
+  },
+  {
+   "id": "sets.years",
+   "name": "sets.years",
+   "label": "years",
+   "kind": "set",
+   "summary": "Plano del video demo (74.30–77.40 s), receta globe_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "years"
+   }
+  },
+  {
+   "id": "sets.allied",
+   "name": "sets.allied",
+   "label": "allied",
+   "kind": "set",
+   "summary": "Plano del video demo (77.40–84.47 s), receta globe_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "allied"
+   }
+  },
+  {
+   "id": "sets.seelow",
+   "name": "sets.seelow",
+   "label": "seelow",
+   "kind": "set",
+   "summary": "Plano del video demo (84.47–91.13 s), receta globe_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "seelow"
+   }
+  },
+  {
+   "id": "sets.explosions",
+   "name": "sets.explosions",
+   "label": "explosions",
+   "kind": "set",
+   "summary": "Plano del video demo (91.13–94.93 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "explosions-1"
+   }
+  },
+  {
+   "id": "sets.seelow-top",
+   "name": "sets.seelow-top",
+   "label": "seelow-top",
+   "kind": "set",
+   "summary": "Plano del video demo (94.93–100.73 s), receta globe_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "seelow-top"
+   }
+  },
+  {
+   "id": "sets.assault-cuts",
+   "name": "sets.assault-cuts",
+   "label": "assault-cuts",
+   "kind": "set",
+   "summary": "Plano del video demo (100.73–105.07 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "assault-cuts-1"
+   }
+  },
+  {
+   "id": "sets.offensive",
+   "name": "sets.offensive",
+   "label": "offensive",
+   "kind": "set",
+   "summary": "Plano del video demo (105.07–115.30 s), receta globe_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "offensive"
+   }
+  },
+  {
+   "id": "sets.train",
+   "name": "sets.train",
+   "label": "train",
+   "kind": "set",
+   "summary": "Plano del video demo (115.30–120.60 s), receta stage_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "train"
+   }
+  },
+  {
+   "id": "sets.archive-1",
+   "name": "sets.archive-1",
+   "label": "archive-1",
+   "kind": "set",
+   "summary": "Plano del video demo (120.60–125.20 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "archive-1-1"
+   }
+  },
+  {
+   "id": "sets.defenses",
+   "name": "sets.defenses",
+   "label": "defenses",
+   "kind": "set",
+   "summary": "Plano del video demo (125.20–133.00 s), receta stage_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "defenses"
+   }
+  },
+  {
+   "id": "sets.banner",
+   "name": "sets.banner",
+   "label": "banner",
+   "kind": "set",
+   "summary": "Plano del video demo (133.00–135.40 s), receta banner.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "banner"
+   }
+  },
+  {
+   "id": "sets.target",
+   "name": "sets.target",
+   "label": "target",
+   "kind": "set",
+   "summary": "Plano del video demo (135.40–143.50 s), receta globe_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "target"
+   }
+  },
+  {
+   "id": "sets.push",
+   "name": "sets.push",
+   "label": "push",
+   "kind": "set",
+   "summary": "Plano del video demo (143.50–145.40 s), receta stencil_collage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "push"
+   }
+  },
+  {
+   "id": "sets.stamp-1945",
+   "name": "sets.stamp-1945",
+   "label": "stamp-1945",
+   "kind": "set",
+   "summary": "Plano del video demo (145.40–148.40 s), receta emblem_stamp.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "stamp-1945"
+   }
+  },
+  {
+   "id": "sets.old-young-weak",
+   "name": "sets.old-young-weak",
+   "label": "old-young-weak",
+   "kind": "set",
+   "summary": "Plano del video demo (148.40–157.87 s), receta cutout_collage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "old-young-weak"
+   }
+  },
+  {
+   "id": "sets.street-war",
+   "name": "sets.street-war",
+   "label": "street-war",
+   "kind": "set",
+   "summary": "Plano del video demo (157.87–181.60 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "street-war-1"
+   }
+  },
+  {
+   "id": "sets.berlin-map",
+   "name": "sets.berlin-map",
+   "label": "berlin-map",
+   "kind": "set",
+   "summary": "Plano del video demo (181.60–186.60 s), receta globe_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "berlin-map"
+   }
+  },
+  {
+   "id": "sets.street-assault",
+   "name": "sets.street-assault",
+   "label": "street-assault",
+   "kind": "set",
+   "summary": "Plano del video demo (186.60–197.13 s), receta stage_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "street-assault"
+   }
+  },
+  {
+   "id": "sets.archive-2",
+   "name": "sets.archive-2",
+   "label": "archive-2",
+   "kind": "set",
+   "summary": "Plano del video demo (197.13–201.80 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "archive-2-1"
+   }
+  },
+  {
+   "id": "sets.reichstag-model",
+   "name": "sets.reichstag-model",
+   "label": "reichstag-model",
+   "kind": "set",
+   "summary": "Plano del video demo (201.80–210.60 s), receta stage_sequence.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "reichstag-model"
+   }
+  },
+  {
+   "id": "sets.photo-cards",
+   "name": "sets.photo-cards",
+   "label": "photo-cards",
+   "kind": "set",
+   "summary": "Plano del video demo (210.60–217.53 s), receta photo_cards.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "photo-cards"
+   }
+  },
+  {
+   "id": "sets.fast-cuts",
+   "name": "sets.fast-cuts",
+   "label": "fast-cuts",
+   "kind": "set",
+   "summary": "Plano del video demo (217.53–223.87 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "fast-cuts-1"
+   }
+  },
+  {
+   "id": "sets.statue-bridge",
+   "name": "sets.statue-bridge",
+   "label": "statue-bridge",
+   "kind": "set",
+   "summary": "Plano del video demo (223.87–227.40 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "statue-bridge-1"
+   }
+  },
+  {
+   "id": "sets.diary",
+   "name": "sets.diary",
+   "label": "diary",
+   "kind": "set",
+   "summary": "Plano del video demo (227.40–229.90 s), receta diary.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "diary"
+   }
+  },
+  {
+   "id": "sets.archive-3",
+   "name": "sets.archive-3",
+   "label": "archive-3",
+   "kind": "set",
+   "summary": "Plano del video demo (229.90–232.60 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "archive-3-1"
+   }
+  },
+  {
+   "id": "sets.bars-seelow",
+   "name": "sets.bars-seelow",
+   "label": "bars-seelow",
+   "kind": "set",
+   "summary": "Plano del video demo (232.60–234.30 s), receta bars_title.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "bars-seelow"
+   }
+  },
+  {
+   "id": "sets.tank",
+   "name": "sets.tank",
+   "label": "tank",
+   "kind": "set",
+   "summary": "Plano del video demo (234.30–235.40 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "tank"
+   }
+  },
+  {
+   "id": "sets.paper-reichstag",
+   "name": "sets.paper-reichstag",
+   "label": "paper-reichstag",
+   "kind": "set",
+   "summary": "Plano del video demo (235.40–237.50 s), receta photo_cards.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "paper-reichstag"
+   }
+  },
+  {
+   "id": "sets.archive-dark",
+   "name": "sets.archive-dark",
+   "label": "archive-dark",
+   "kind": "set",
+   "summary": "Plano del video demo (237.50–241.60 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "archive-dark-1"
+   }
+  },
+  {
+   "id": "sets.enter-berlin",
+   "name": "sets.enter-berlin",
+   "label": "enter-berlin",
+   "kind": "set",
+   "summary": "Plano del video demo (241.60–243.00 s), receta sunburst_title.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "enter-berlin"
+   }
+  },
+  {
+   "id": "sets.archive-4",
+   "name": "sets.archive-4",
+   "label": "archive-4",
+   "kind": "set",
+   "summary": "Plano del video demo (243.00–248.00 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "archive-4-1"
+   }
+  },
+  {
+   "id": "sets.bars-through",
+   "name": "sets.bars-through",
+   "label": "bars-through",
+   "kind": "set",
+   "summary": "Plano del video demo (248.00–249.10 s), receta bars_title.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "bars-through"
+   }
+  },
+  {
+   "id": "sets.archive-5",
+   "name": "sets.archive-5",
+   "label": "archive-5",
+   "kind": "set",
+   "summary": "Plano del video demo (249.10–252.80 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "archive-5-1"
+   }
+  },
+  {
+   "id": "sets.interior",
+   "name": "sets.interior",
+   "label": "interior",
+   "kind": "set",
+   "summary": "Plano del video demo (252.80–254.00 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "interior"
+   }
+  },
+  {
+   "id": "sets.hitler-dead",
+   "name": "sets.hitler-dead",
+   "label": "hitler-dead",
+   "kind": "set",
+   "summary": "Plano del video demo (254.00–255.20 s), receta sunburst_title.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "hitler-dead"
+   }
+  },
+  {
+   "id": "sets.arrow-down",
+   "name": "sets.arrow-down",
+   "label": "arrow-down",
+   "kind": "set",
+   "summary": "Plano del video demo (255.20–257.00 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "arrow-down"
+   }
+  },
+  {
+   "id": "sets.run-to",
+   "name": "sets.run-to",
+   "label": "run-to",
+   "kind": "set",
+   "summary": "Plano del video demo (257.00–259.30 s), receta run_to.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "run-to"
+   }
+  },
+  {
+   "id": "sets.archive-6",
+   "name": "sets.archive-6",
+   "label": "archive-6",
+   "kind": "set",
+   "summary": "Plano del video demo (259.30–260.67 s), receta footage.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "archive-6"
+   }
+  },
+  {
+   "id": "sets.victory",
+   "name": "sets.victory",
+   "label": "victory",
+   "kind": "set",
+   "summary": "Plano del video demo (260.67–265.90 s), receta finale.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "../assets/scene.json",
+    "shot": "victory"
+   }
+  }
+ ]
+}

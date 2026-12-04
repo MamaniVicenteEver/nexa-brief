@@ -31,7 +31,7 @@ Stencil.register("spiral-tunnel", {
       // the mouth of the tunnel fades out so the edges of the frame stay clear for the credit
       const op = 1 - K.seg(size, P.fade[0] * H, P.fade[1] * H);
       if (op <= 0) continue;
-      s += `<path d="${d}" fill="${c.c(P.color)}" fill-rule="evenodd" opacity="${K.f(op)}" transform="translate(${K.f(cx)} ${K.f(cy)}) rotate(${K.f(rot)})"/>`;
+      s += `<path d="${d}" fill="${c.c(P.color)}" fill-rule="evenodd" opacity="${K.scalar(op)}" transform="translate(${K.f(cx)} ${K.f(cy)}) rotate(${K.f(rot)})"/>`;
     }
     const f = P.figure;
     if (f) s += c.fig(f.pose, { x: cx, y: cy + f.h * H * 0.55, h: f.h * H, fill: c.c(P.color), build: f.build, detail: c.paper, sil: f.sil, silScale: f.silScale,

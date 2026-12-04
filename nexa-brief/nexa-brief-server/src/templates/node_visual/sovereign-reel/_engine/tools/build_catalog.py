@@ -27,6 +27,15 @@ L["image"] = {"category": "base", "label": "Imagen", "summary": "Lámina o figur
   "params": {"asset": "clave en scene.assets", "fit": "cover | contain | rect", "overscan": "1 — margen extra para mover cámara",
              "x": "0", "y": "0", "w": "ancho (rect)", "h": "alto (rect)", "rot": "0 — grados", "flipX": "false — espejo horizontal",
              "anchor": "[0.5, 0.5] — punto de anclaje en la imagen", **IMAGE_LOOK}}
+L["forge-workers"] = {'category': 'base',
+ 'label': 'Forja secuencial',
+ 'summary': 'Obreros articulados que golpean el yunque por turnos, con cámara en avance y chispas en el '
+            'contacto.',
+ 'params': {'body': 'clave en scene.assets — recorte del obrero de perfil, con alfa, proporcionado para '
+                    'el rig',
+            'stations': 'lista de estaciones — {x, y, height, impactAt, tempo?, seed?, tint?, bright?}; '
+                        'el impacto se mide desde el inicio del plano',
+            'sparkCount': '22 — chispas por contacto'}}
 L["solid"] = {"category": "base", "label": "Fondo liso", "summary": "Color o degradado vertical a pantalla completa.",
   "params": {"color": "#000", "top": "color arriba (degradado)", "bottom": "color abajo (degradado)"}}
 L["quad"] = {"category": "base", "label": "Cuadrilátero", "summary": "Imagen deformada a 4 esquinas con perspectiva real (homografía): fotos dentro de marcos, cartel que se levanta de la mesa.",

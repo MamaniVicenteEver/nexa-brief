@@ -5,4 +5,6 @@ import { flag, sunburst, rays, smoke, particles, flash, star, squadron } from '.
 import { mapboard } from './mapboard.js';
 import { roundel, searchlight } from './nation.js';
 
-export const LAYERS = { image, solid, quad, portal, text, pillar, flag, sunburst, rays, smoke, particles, flash, star, squadron, mapboard, roundel, searchlight };
+import { forgeWorkers } from './forge.js';
+
+export const LAYERS = { image, solid, quad, portal, text, pillar, flag, sunburst, rays, smoke, particles, flash, star, squadron, mapboard, roundel, searchlight, 'forge-workers': forgeWorkers };

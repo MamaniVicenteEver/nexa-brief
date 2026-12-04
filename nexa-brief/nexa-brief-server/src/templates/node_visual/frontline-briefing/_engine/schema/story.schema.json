@@ -1,0 +1,476 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "frontline/story.schema.json",
+ "title": "Frontline · story.json (frontline-story-v1)",
+ "description": "Guion de un video Frontline: escenas seguidas con tiempos absolutos de la canción y una receta cada una. kit/build_scene.py lo convierte en scene.json. Campos de cada receta y beat: BIBLIOTECA.md y catalog.json (grupo recipes).",
+ "type": "object",
+ "required": [
+  "id",
+  "scenes"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "title": {
+   "type": "string"
+  },
+  "duration": {
+   "type": "number",
+   "exclusiveMinimum": 0
+  },
+  "audio": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "src": {
+     "type": "string"
+    },
+    "offset": {
+     "type": "number"
+    }
+   }
+  },
+  "art": {
+   "type": "string",
+   "default": "art/",
+   "description": "carpeta de láminas relativa al story (con _art.json)"
+  },
+  "aliases": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   },
+   "description": "alias de recurso → clave de lámina (por defecto badge → cut-badge, eagle → cut-eagle)"
+  },
+  "sides": {
+   "type": "object",
+   "properties": {
+    "own": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "emblem": {
+       "enum": [
+        "badge",
+        "balkenkreuz",
+        "eagle",
+        "hammer-sickle",
+        "iron-cross",
+        "soviet-star",
+        "star-hammer-sickle",
+        "wreath"
+       ]
+      },
+      "roundelFill": {
+       "type": "string"
+      },
+      "emblemColor": {
+       "type": "string"
+      },
+      "territory": {
+       "type": "string"
+      },
+      "flag": {
+       "type": "object",
+       "properties": {
+        "bg": {
+         "type": "string"
+        },
+        "disc": {
+         "type": "string"
+        },
+        "emblemColor": {
+         "type": "string"
+        },
+        "emblem": {
+         "enum": [
+          "badge",
+          "balkenkreuz",
+          "eagle",
+          "hammer-sickle",
+          "iron-cross",
+          "soviet-star",
+          "star-hammer-sickle",
+          "wreath"
+         ]
+        },
+        "discSize": {
+         "type": "number"
+        },
+        "emblemSize": {
+         "type": "number"
+        },
+        "emblemPos": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       }
+      }
+     }
+    },
+    "enemy": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "emblem": {
+       "enum": [
+        "badge",
+        "balkenkreuz",
+        "eagle",
+        "hammer-sickle",
+        "iron-cross",
+        "soviet-star",
+        "star-hammer-sickle",
+        "wreath"
+       ]
+      },
+      "roundelFill": {
+       "type": "string"
+      },
+      "emblemColor": {
+       "type": "string"
+      },
+      "territory": {
+       "type": "string"
+      },
+      "flag": {
+       "type": "object",
+       "properties": {
+        "bg": {
+         "type": "string"
+        },
+        "disc": {
+         "type": "string"
+        },
+        "emblemColor": {
+         "type": "string"
+        },
+        "emblem": {
+         "enum": [
+          "badge",
+          "balkenkreuz",
+          "eagle",
+          "hammer-sickle",
+          "iron-cross",
+          "soviet-star",
+          "star-hammer-sickle",
+          "wreath"
+         ]
+        },
+        "discSize": {
+         "type": "number"
+        },
+        "emblemSize": {
+         "type": "number"
+        },
+        "emblemPos": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "emblem": {
+      "enum": [
+       "badge",
+       "balkenkreuz",
+       "eagle",
+       "hammer-sickle",
+       "iron-cross",
+       "soviet-star",
+       "star-hammer-sickle",
+       "wreath"
+      ]
+     },
+     "roundelFill": {
+      "type": "string"
+     },
+     "emblemColor": {
+      "type": "string"
+     },
+     "territory": {
+      "type": "string"
+     },
+     "flag": {
+      "type": "object",
+      "properties": {
+       "bg": {
+        "type": "string"
+       },
+       "disc": {
+        "type": "string"
+       },
+       "emblemColor": {
+        "type": "string"
+       },
+       "emblem": {
+        "enum": [
+         "badge",
+         "balkenkreuz",
+         "eagle",
+         "hammer-sickle",
+         "iron-cross",
+         "soviet-star",
+         "star-hammer-sickle",
+         "wreath"
+        ]
+       },
+       "discSize": {
+        "type": "number"
+       },
+       "emblemSize": {
+        "type": "number"
+       },
+       "emblemPos": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "finish": {
+   "type": "object",
+   "description": "acabado (presets/looks.json) + valores sueltos",
+   "properties": {
+    "look": {
+     "enum": [
+      "archive",
+      "archive-heavy",
+      "clean",
+      "color",
+      "sepia"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "film": {
+   "type": "object",
+   "description": "intensidad mínima de la textura de película en todo el video",
+   "properties": {
+    "grain": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "scratches": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "dust": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "flicker": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  "globe": {
+   "type": "object",
+   "description": "colores y texturas del globo por defecto"
+  },
+  "captions": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "style": {
+     "type": "object",
+     "properties": {
+      "size": {
+       "type": "number"
+      },
+      "y": {
+       "type": "number"
+      },
+      "portraitY": {
+       "type": "number"
+      },
+      "font": {
+       "enum": [
+        "caption",
+        "condensed",
+        "display",
+        "hand",
+        "heavy",
+        "slab",
+        "stencil",
+        "type"
+       ]
+      },
+      "color": {
+       "type": "string"
+      }
+     }
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "t0",
+       "t1",
+       "text"
+      ],
+      "properties": {
+       "t0": {
+        "type": "number"
+       },
+       "t1": {
+        "type": "number"
+       },
+       "text": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "scenes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "recipe",
+     "t0",
+     "t1"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "recipe": {
+      "enum": [
+       "banner",
+       "bars_title",
+       "city_plan",
+       "cutout_collage",
+       "diary",
+       "emblem_stamp",
+       "finale",
+       "footage",
+       "globe_sequence",
+       "insignia",
+       "photo_cards",
+       "run_to",
+       "screen",
+       "stage_sequence",
+       "stencil_collage",
+       "sunburst_title"
+      ]
+     },
+     "t0": {
+      "type": "number"
+     },
+     "t1": {
+      "type": "number"
+     },
+     "in": {
+      "type": "object",
+      "description": "transición de entrada (presets/transitions.json); align 0 empieza en el corte, 1 termina en el corte",
+      "properties": {
+       "preset": {
+        "enum": [
+         "bars",
+         "blood",
+         "cloth",
+         "clouds",
+         "crossfade",
+         "dip",
+         "flash",
+         "fog",
+         "fog-quick",
+         "ink",
+         "whip",
+         "zoom"
+        ]
+       },
+       "type": {
+        "enum": [
+         "bars",
+         "blood",
+         "cloth",
+         "clouds",
+         "crossfade",
+         "dip",
+         "flash",
+         "fog",
+         "fog-quick",
+         "ink",
+         "whip",
+         "zoom"
+        ]
+       },
+       "dur": {
+        "type": "number"
+       },
+       "align": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "color": {
+        "type": "string"
+       }
+      }
+     },
+     "portrait": {
+      "type": "object",
+      "description": "ajuste vertical 9:16 de la escena",
+      "properties": {
+       "width": {
+        "type": "number"
+       },
+       "fovScale": {
+        "type": "number"
+       },
+       "fov": {
+        "type": "number"
+       }
+      }
+     },
+     "data": {
+      "type": "object",
+      "description": "parámetros de la receta (BIBLIOTECA.md)"
+     }
+    }
+   }
+  }
+ }
+}

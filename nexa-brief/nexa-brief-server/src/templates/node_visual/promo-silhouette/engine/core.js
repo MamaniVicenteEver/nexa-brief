@@ -61,7 +61,7 @@
     cfg: null, shapes: null, tl: null, theme: null, fmt: null,
     W: 1920, H: 804, FW: 1920, FH: 1080, barTop: 138,
     duration: 0, t: 0, playing: false, base: 0, t0: 0, last: -1, range: null,
-    audio: null, stage: null, ended: null,
+    audio: null, stage: null, ended: null, raf: null, lastMarkup: null,
     lib: null, libBase: "", imgs: [], libFailed: [], silN: 0,
   };
 
@@ -136,7 +136,7 @@
       },
       /** camera: wraps svg in a zoom around (cx, cy) in px. */
       cam: (svg, z, cx, cy, dx = 0, dy = 0, rot = 0) =>
-        K.g(svg, `translate(${K.f(cx + dx)} ${K.f(cy + dy)}) rotate(${K.f(rot)}) scale(${K.f(z)}) translate(${K.f(-cx)} ${K.f(-cy)})`),
+        K.g(svg, `translate(${K.f(cx + dx)} ${K.f(cy + dy)}) rotate(${K.f(rot)}) scale(${K.scalar(z)}) translate(${K.f(-cx)} ${K.f(-cy)})`),
     };
     try {
       body += comp.render(ctx);
@@ -192,7 +192,7 @@
 
   function transitionLayer(prevSvg, curSvg, tr, p, uid) {
     const e = K.ez(tr.ease || "inOut")(p);
-    if (tr.type === "fade") return prevSvg + `<g opacity="${K.f(e)}">${curSvg}</g>`;
+    if (tr.type === "fade") return prevSvg + `<g opacity="${K.scalar(e)}">${curSvg}</g>`;
     const fn = REG.transitions[tr.type];
     if (!fn) return curSvg;
     const d = fn(e, S.W, S.H, tr);
@@ -237,7 +237,7 @@
       out += `<text x="${K.f(x)}" y="${K.f(base)}" text-anchor="${anchor}" font-family="${ty.family}" font-weight="${m.st.weight}" font-size="${K.f(m.size)}" letter-spacing="${K.f((m.st.tracking || 0) * sc)}" fill="${lt}">${spans}</text>`;
     });
     const rise = (1 - K.ease.out(K.seg(t, cr.start, cr.start + fade * 2))) * (cr.rise || 0) * u;
-    return `<g opacity="${K.f(op)}" transform="translate(0 ${K.f(rise)})">${out}</g>`;
+    return `<g opacity="${K.scalar(op)}" transform="translate(0 ${K.f(rise)})">${out}</g>`;
   }
 
   // ---------- frame ----------
@@ -270,7 +270,10 @@
     if (!force && Math.abs(t - S.last) < 1e-6) return;
     S.last = t;
     S.t = t;
-    S.stage.innerHTML = frame(t);
+    const markup = frame(t);
+    if (markup === S.lastMarkup) return;
+    S.stage.innerHTML = markup;
+    S.lastMarkup = markup;
   }
 
   // ---------- clock ----------
@@ -288,7 +291,11 @@
     if (S.audio && S.audio.src) return S.audio.currentTime;
     return S.playing ? S.base + (performance.now() - S.t0) / 1000 : S.base;
   };
+  function scheduleTick() {
+    S.raf = requestAnimationFrame(tick);
+  }
   function tick() {
+    S.raf = null;
     if (!S.playing) return;
     const t = now();
     // ?scene=<id> or ?loop=1: repeat a range instead of stopping (preview and component review)
@@ -296,7 +303,7 @@
       api.seek(S.range[0]);
       S.playing = true;
       if (S.audio && S.audio.src) S.audio.play().catch(dropAudio);
-      requestAnimationFrame(tick);
+      scheduleTick();
       return;
     }
     if (t >= S.duration) {
@@ -307,9 +314,10 @@
       return;
     }
     draw(t);
-    requestAnimationFrame(tick);
+    scheduleTick();
   }
   const api = {
+    get total() { return S.duration; },
     duration: () => S.duration,
     scenes: () => S.tl.scenes.map((s) => ({ id: s.id, type: s.type, t0: s.start, t1: s.end })),
     currentTime: () => now(),
@@ -319,11 +327,15 @@
       S.playing = true;
       S.t0 = performance.now();
       if (S.audio && S.audio.src) S.audio.play().catch(dropAudio);
-      requestAnimationFrame(tick);
+      scheduleTick();
     },
     pause() {
       S.base = now();
       S.playing = false;
+      if (S.raf !== null) {
+        cancelAnimationFrame(S.raf);
+        S.raf = null;
+      }
       if (S.audio && S.audio.src) S.audio.pause();
     },
     seek(t) {
@@ -394,7 +406,8 @@
     } catch (e) {}
 
     // audio (optional)
-    const audioSrc = qs.get("audio") || S.tl.audio;
+    const audioOverride = qs.get("audio");
+    const audioSrc = audioOverride === "0" ? null : audioOverride || S.tl.audio;
     S.audio = document.getElementById("audio");
     if (audioSrc && S.audio) {
       S.audio.src = here(audioSrc);

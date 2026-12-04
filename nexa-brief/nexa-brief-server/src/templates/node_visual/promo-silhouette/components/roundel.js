@@ -19,8 +19,8 @@ Stencil.register("roundel", {
     let s = draw(c.c(P.fg));
     if (P.recolor) {
       const k = K.seg(t, P.recolor.at, P.recolor.at + (P.recolor.dur || 0.4));
-      if (k > 0) s += `<g opacity="${K.f(k)}">${draw(c.c(P.recolor.to))}</g>`;
+      if (k > 0) s += `<g opacity="${K.scalar(k)}">${draw(c.c(P.recolor.to))}</g>`;
     }
-    return sx === 1 ? s : K.g(s, `translate(${K.f(x)} 0) scale(${K.f(sx)} 1) translate(${K.f(-x)} 0)`);
+    return sx === 1 ? s : K.g(s, `translate(${K.f(x)} 0) scale(${K.scalar(sx)} 1) translate(${K.f(-x)} 0)`);
   },
 });

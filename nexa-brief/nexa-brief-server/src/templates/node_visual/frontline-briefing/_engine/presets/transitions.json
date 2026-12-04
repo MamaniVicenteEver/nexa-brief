@@ -1,0 +1,14 @@
+{
+  "fog": { "type": "fog", "dur": 1.8, "color": "#e4e4e1" },
+  "fog-quick": { "type": "fog", "dur": 1.0, "color": "#e4e4e1" },
+  "clouds": { "type": "fog", "dur": 1.4, "color": "#dcdcda", "soft": 0.4 },
+  "blood": { "type": "splatter", "dur": 2.4, "color": "#8a0d10" },
+  "bars": { "type": "bars", "dur": 1.0, "color": "#a3191b", "color2": "#0d0d0d", "angle": 28, "count": 6 },
+  "cloth": { "type": "cloth", "dur": 0.7, "angle": 35, "soft": 0.1, "color": "#3a0606" },
+  "flash": { "type": "flash", "dur": 0.35, "color": "#f2f0ea" },
+  "dip": { "type": "dip", "dur": 0.6 },
+  "whip": { "type": "whip", "dur": 0.5, "angle": 0 },
+  "ink": { "type": "ink", "dur": 0.9 },
+  "zoom": { "type": "zoom", "dur": 0.5 },
+  "crossfade": { "type": "crossfade", "dur": 0.6 }
+}

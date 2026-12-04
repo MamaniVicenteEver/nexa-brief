@@ -1,0 +1,534 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "frontline/scene.schema.json",
+ "title": "Frontline · scene.json",
+ "description": "Escena compilada que lee el motor. Tiempos de plano absolutos; todo lo de dentro del plano es local. Parámetros de cada capa en catalog.json.",
+ "type": "object",
+ "required": [
+  "engine",
+  "duration",
+  "shots"
+ ],
+ "properties": {
+  "engine": {
+   "const": "frontline"
+  },
+  "version": {
+   "type": "integer"
+  },
+  "id": {
+   "type": "string"
+  },
+  "title": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "duration": {
+   "type": "number",
+   "exclusiveMinimum": 0
+  },
+  "audio": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "src": {
+     "type": "string"
+    },
+    "offset": {
+     "type": "number"
+    }
+   }
+  },
+  "assets": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "finish": {
+   "type": "object",
+   "description": "acabado (presets/looks.json) + valores sueltos",
+   "properties": {
+    "look": {
+     "enum": [
+      "archive",
+      "archive-heavy",
+      "clean",
+      "color",
+      "sepia"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "film": {
+   "type": "object",
+   "description": "intensidad mínima de la textura de película en todo el video",
+   "properties": {
+    "grain": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "scratches": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "dust": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "flicker": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  "globe": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "captions": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "style": {
+     "type": "object",
+     "properties": {
+      "size": {
+       "type": "number"
+      },
+      "y": {
+       "type": "number"
+      },
+      "portraitY": {
+       "type": "number"
+      },
+      "font": {
+       "enum": [
+        "caption",
+        "condensed",
+        "display",
+        "hand",
+        "heavy",
+        "slab",
+        "stencil",
+        "type"
+       ]
+      },
+      "color": {
+       "type": "string"
+      }
+     }
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "t0",
+       "t1",
+       "text"
+      ],
+      "properties": {
+       "t0": {
+        "type": "number"
+       },
+       "t1": {
+        "type": "number"
+       },
+       "text": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "portraitWidth": {
+   "type": "number"
+  },
+  "shots": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/shot"
+   }
+  }
+ },
+ "$defs": {
+  "shot": {
+   "type": "object",
+   "required": [
+    "world",
+    "t0",
+    "t1"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "world": {
+     "enum": [
+      "globe",
+      "stage",
+      "screen"
+     ]
+    },
+    "t0": {
+     "type": "number"
+    },
+    "t1": {
+     "type": "number"
+    },
+    "in": {
+     "type": "object",
+     "description": "transición de entrada (presets/transitions.json); align 0 empieza en el corte, 1 termina en el corte",
+     "properties": {
+      "preset": {
+       "enum": [
+        "bars",
+        "blood",
+        "cloth",
+        "clouds",
+        "crossfade",
+        "dip",
+        "flash",
+        "fog",
+        "fog-quick",
+        "ink",
+        "whip",
+        "zoom"
+       ]
+      },
+      "type": {
+       "enum": [
+        "bars",
+        "blood",
+        "cloth",
+        "clouds",
+        "crossfade",
+        "dip",
+        "flash",
+        "fog",
+        "fog-quick",
+        "ink",
+        "whip",
+        "zoom"
+       ]
+      },
+      "dur": {
+       "type": "number"
+      },
+      "align": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "color": {
+       "type": "string"
+      }
+     }
+    },
+    "finish": {
+     "type": "object",
+     "description": "acabado (presets/looks.json) + valores sueltos",
+     "properties": {
+      "look": {
+       "enum": [
+        "archive",
+        "archive-heavy",
+        "clean",
+        "color",
+        "sepia"
+       ]
+      }
+     },
+     "additionalProperties": true
+    },
+    "bg": {
+     "type": "string"
+    },
+    "fog": {
+     "type": "object"
+    },
+    "globe": {
+     "type": "object"
+    },
+    "camera": {
+     "type": "object",
+     "properties": {
+      "keys": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "t"
+        ],
+        "properties": {
+         "t": {
+          "type": "number"
+         },
+         "ease": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "spline": {
+       "type": "boolean"
+      },
+      "shake": {
+       "type": "array"
+      },
+      "portraitFov": {
+       "type": "number"
+      },
+      "portraitFovScale": {
+       "type": "number"
+      },
+      "portraitWidth": {
+       "type": "number"
+      },
+      "near": {
+       "type": "number"
+      },
+      "far": {
+       "type": "number"
+      }
+     }
+    },
+    "layers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/layer"
+     }
+    }
+   }
+  },
+  "layer": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "arrow",
+      "backdrop",
+      "bars",
+      "city",
+      "clouds",
+      "embers",
+      "flag",
+      "front",
+      "image",
+      "label",
+      "panel",
+      "rockets",
+      "roundel",
+      "shape",
+      "smoke",
+      "snow",
+      "sprite",
+      "tag",
+      "territory",
+      "text",
+      "title3d"
+     ]
+    },
+    "id": {
+     "type": "string"
+    },
+    "order": {
+     "type": "number"
+    },
+    "space": {
+     "enum": [
+      "world",
+      "screen"
+     ]
+    },
+    "t0": {
+     "type": "number"
+    },
+    "t1": {
+     "type": "number"
+    },
+    "fadeIn": {
+     "type": "number"
+    },
+    "fadeOut": {
+     "type": "number"
+    },
+    "opacity": {
+     "description": "valor fijo o claves [[t, valor, ease?], …] (t local al plano)",
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 3
+       }
+      }
+     ]
+    },
+    "at": {
+     "description": "globo {lon, lat, alt} · maqueta y pantalla [x, y, z] (admite claves)"
+    },
+    "heading": {
+     "description": "valor fijo o claves [[t, valor, ease?], …] (t local al plano)",
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 3
+       }
+      }
+     ]
+    },
+    "tilt": {
+     "description": "valor fijo o claves [[t, valor, ease?], …] (t local al plano)",
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 3
+       }
+      }
+     ]
+    },
+    "roll": {
+     "description": "valor fijo o claves [[t, valor, ease?], …] (t local al plano)",
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 3
+       }
+      }
+     ]
+    },
+    "scale": {
+     "description": "valor fijo o claves [[t, valor, ease?], …] (t local al plano)",
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 3
+       }
+      }
+     ]
+    },
+    "face": {
+     "enum": [
+      "yaw",
+      "camera"
+     ]
+    },
+    "kind": {
+     "enum": [
+      "chevron",
+      "circle",
+      "crossframe",
+      "emblem",
+      "rays",
+      "rect",
+      "ring",
+      "splat",
+      "streets"
+     ],
+     "description": "solo shape"
+    },
+    "fit": {
+     "enum": [
+      "cover",
+      "contain",
+      "none"
+     ]
+    },
+    "in": {
+     "type": "object",
+     "properties": {
+      "at": {
+       "type": "number"
+      },
+      "dur": {
+       "type": "number"
+      },
+      "ease": {
+       "type": "string"
+      },
+      "from": {
+       "type": "object"
+      }
+     }
+    },
+    "out": {
+     "type": "object",
+     "properties": {
+      "at": {
+       "type": "number"
+      },
+      "dur": {
+       "type": "number"
+      },
+      "ease": {
+       "type": "string"
+      },
+      "to": {
+       "type": "object"
+      }
+     }
+    },
+    "style": {
+     "type": [
+      "object",
+      "string"
+     ],
+     "description": "partículas: objeto que sobrescribe el preset · flecha: solid | dashed | …"
+    }
+   },
+   "additionalProperties": true
+  }
+ }
+}

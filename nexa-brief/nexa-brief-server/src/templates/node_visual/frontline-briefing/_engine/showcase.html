@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frontline · componentes</title>
+<style>
+:root{--ink:#1c1c1c;--paper:#f3f2ee;--red:#a3191b;--line:#d8d6cf}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+body.single{background:#000;display:grid;place-items:center;overflow:hidden}
+body.single main{display:none}
+canvas{display:block}
+main{display:grid;grid-template-columns:280px 1fr;height:100%}
+nav{overflow:auto;border-right:1px solid var(--line);padding:12px 10px 40px}
+nav h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6d6b66;margin:18px 6px 6px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;font:inherit;color:inherit;cursor:pointer}
+nav button:hover{background:#e7e5df}nav button[aria-current]{background:var(--red);color:#fff}
+section{overflow:auto;padding:18px 24px}
+h1{font-size:20px;margin:0 0 6px}#info{margin:0 0 14px;max-width:80ch}
+iframe{width:100%;aspect-ratio:16/9;border:0;background:#000;border-radius:6px}
+table{border-collapse:collapse;margin-top:16px;width:100%;font-size:13px}td{border-top:1px solid var(--line);padding:5px 8px;vertical-align:top}td:first-child{font-family:ui-monospace,monospace;white-space:nowrap}
+.error{position:fixed;left:5%;right:5%;bottom:16px;background:#1b1b1b;color:#eee;padding:14px}
+@media (max-width:760px){main{grid-template-columns:1fr;grid-template-rows:40vh 1fr}nav{border-right:0;border-bottom:1px solid var(--line)}}
+</style></head>
+<body>
+<main><nav id="list" aria-label="Componentes"></nav>
+<section><h1 id="title"></h1><p id="info"></p><iframe id="preview" title="Vista previa del componente"></iframe><table><tbody id="params"></tbody></table></section></main>
+<script type="module" src="showcase.js"></script>
+</body></html>

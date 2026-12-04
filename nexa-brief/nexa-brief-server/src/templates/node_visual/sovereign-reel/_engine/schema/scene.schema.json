@@ -127,7 +127,10 @@
    "type": "object",
    "properties": {
     "interpolation": {
-     "enum": ["eased", "continuous"],
+     "enum": [
+      "eased",
+      "continuous"
+     ],
      "description": "La cámara continua conserva tiempos y valores de las claves, con velocidad continua entre ellas. La opción por defecto aplica el easing de cada tramo."
     },
     "keys": {
@@ -174,6 +177,7 @@
      "enum": [
       "flag",
       "flash",
+      "forge-workers",
       "image",
       "mapboard",
       "particles",
@@ -216,7 +220,82 @@
      "type": "boolean"
     }
    },
-   "additionalProperties": true
+   "additionalProperties": true,
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "forge-workers"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "body",
+       "stations"
+      ],
+      "properties": {
+       "body": {
+        "type": "string",
+        "minLength": 1
+       },
+       "sparkCount": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 80
+       },
+       "stations": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 6,
+        "items": {
+         "type": "object",
+         "required": [
+          "x",
+          "y",
+          "height",
+          "impactAt"
+         ],
+         "properties": {
+          "x": {
+           "type": "number"
+          },
+          "y": {
+           "type": "number"
+          },
+          "height": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "impactAt": {
+           "type": "number",
+           "minimum": 0
+          },
+          "tempo": {
+           "type": "number",
+           "minimum": 0.3,
+           "maximum": 3
+          },
+          "seed": {
+           "type": "integer"
+          },
+          "tint": {
+           "type": "string"
+          },
+          "bright": {
+           "type": "number",
+           "minimum": -1,
+           "maximum": 1
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ]
   },
   "shot": {
    "type": "object",

@@ -26,7 +26,7 @@ Stencil.register("glass-lines", {
       rays.push(pts);
     }
     const p = K.ease.out(K.seg(t, P.draw[0], P.draw[1]));
-    const line = (pts, w, pp) => `<polyline points="${K.pts(pts)}" fill="none" stroke="${c.ink}" stroke-width="${K.f(w)}" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${K.f(1 - pp)}"/>`;
+    const line = (pts, w, pp) => `<polyline points="${K.pts(pts)}" fill="none" stroke="${c.ink}" stroke-width="${K.f(w)}" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${K.scalar(1 - pp)}"/>`;
     let s = "";
     rays.forEach((pts) => (s += line(pts, P.width, p)));
     for (let k = 1; k <= P.rings; k++) {

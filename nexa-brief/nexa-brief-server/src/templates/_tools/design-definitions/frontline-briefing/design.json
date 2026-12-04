@@ -1,0 +1,27 @@
+{
+ "id": "frontline-briefing",
+ "name": "Frontline",
+ "category": "node_visual",
+ "category_path": "node_visual",
+ "state": "produccion",
+ "engine_id": "node_visual/frontline-briefing/_engine",
+ "engine_root": "node_visual/frontline-briefing/_engine",
+ "legacy_engine_roots": [],
+ "episodes": [],
+ "description": "Documental bélico de mapas: globo 3D con tinta roja, fichas y flechas, maquetas, archivo y rótulos de cartel. Todo en JSON.",
+ "preview_url": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/showcase.html",
+ "family": "frontline-briefing",
+ "revision": "20ca969b581605f1071c2b0608c7ac3652d69a96726b2cf641ff9e822189ce84",
+ "schema_version": 1,
+ "package_version": 1,
+ "agent_scene_schema": "frontline-story-v1",
+ "production_template": {
+  "folder": "node_visual/frontline-briefing",
+  "demo": true,
+  "origin_folder": "node_visual",
+  "project_id": "frontline-briefing",
+  "title": "Berlín 1945 · Frontline",
+  "preview_url": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/index.html"
+ },
+ "legacy_revisions": []
+}

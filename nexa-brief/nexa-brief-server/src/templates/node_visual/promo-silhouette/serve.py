@@ -23,11 +23,14 @@ HERE = Path(__file__).resolve().parent
 
 class Handler(SimpleHTTPRequestHandler):
     mounts: dict = {}
+    soundtrack: Path
 
     def translate_path(self, path):
         path = posixpath.normpath(unquote(urlsplit(path).path))
         parts = [p for p in path.split("/") if p and p not in (".", "..")]
         clean = "/" + "/".join(parts)
+        if clean == "/api/v1/library/music/c51a11eb/file":
+            return str(self.soundtrack)
         for prefix, root in self.mounts.items():
             if clean == prefix.rstrip("/") or clean.startswith(prefix):
                 return str(Path(root, *clean[len(prefix):].split("/")))
@@ -88,6 +91,7 @@ def main():
                     str(Path.home() / ".local/share/nexa-brief/profiles/profesional")))
     a = ap.parse_args()
     prof = Path(a.profile).expanduser()
+    Handler.soundtrack = prof / "resources/music/be5cb7c4/undaunted-114s.mp3"
     Handler.mounts = {"/biblioteca/siluetas/": prof / "resources/siluetas", "/musica/": prof / "resources/music"}
     srv = ThreadingHTTPServer((a.bind, a.port), partial(Handler, directory=str(HERE)))
     print(f"http://{a.bind}:{a.port}/preview.html  (perfil: {prof})")

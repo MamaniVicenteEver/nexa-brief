@@ -1,0 +1,107 @@
+{
+ "id": "frontline",
+ "name": "Frontline",
+ "version": 1,
+ "kind": "engine",
+ "category": "node_visual",
+ "folder": "node_visual/frontline-briefing/_engine",
+ "summary": "Motor WebGL2 (three.js) de documentales bélicos de mapas al ritmo de la música: globo 3D con tinta que avanza, emblemas, fichas y flechas, paneles de archivo que se levantan, maquetas blancas con telones, ciudad low-poly, montaje de archivo, rótulos de cartel y transiciones de niebla, nubes, sangre, barras o tela. Todo en JSON y determinista por tiempo.",
+ "entry": "player.js",
+ "project_page": "<proyecto>/index.html con <canvas data-frontline> y /api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/player.js",
+ "story": "<proyecto>/assets/story.json (esquema schema/story.schema.json, frontline-story-v1)",
+ "scene": "<proyecto>/assets/scene.json (sale de kit/build_scene.py; esquema schema/scene.schema.json)",
+ "config": "<proyecto>/assets/config.json",
+ "audio": "<proyecto>/assets/song.mp3",
+ "art": "<proyecto>/assets/art/*.webp + _art.json (tools/prep_art.py)",
+ "catalog": "catalog.json",
+ "schema": {
+  "story": "schema/story.schema.json",
+  "scene": "schema/scene.schema.json"
+ },
+ "presets": {
+  "transitions": "presets/transitions.json",
+  "looks": "presets/looks.json",
+  "emblems": "presets/emblems.json",
+  "fonts": "presets/fonts.json"
+ },
+ "showcase": {
+  "gallery": "showcase.html",
+  "single": "showcase.html?only=<id>&aspect=16x9|9x16",
+  "components": "showcase/components.json",
+  "demos": "showcase/demos/"
+ },
+ "kit": {
+  "build_scene": "kit/build_scene.py <story.json> [--check]",
+  "recipes": "kit/recipes.py (16 recetas: pantalla, globe_sequence, stage_sequence)",
+  "art": [
+   "kit/arte/ESTILO-archive.txt",
+   "kit/arte/ESTILO-cutout.txt",
+   "kit/arte/ESTILO-diorama.txt",
+   "kit/arte/LOTES.json",
+   "kit/arte/gen.sh <id> [salida] (Codex local gpt-6.1-terra xhigh; bloqueado en el servidor)"
+  ]
+ },
+ "tools": {
+  "build_catalog": "tools/build_catalog.py [--definitions <design-definitions/frontline-briefing>] (catálogo, Showcase y definiciones)",
+  "build_schema": "tools/build_schema.py (regenera schema/ desde los registros)",
+  "prep_art": "tools/prep_art.py <raw> <assets/art> (PNG → WebP + _art.json)",
+  "capture": "tools/capture.cjs <url> <carpeta> <t1,t2,…> [16x9|9x16] [res] (cuadros de revisión, no graba video)",
+  "contact_sheet": "tools/contact_sheet.py <carpeta> <salida.jpg> [--ref <cuadros de referencia>]",
+  "font2typeface": "tools/font2typeface.py (fuentes para title3d)"
+ },
+ "capture_contract": {
+  "window.__promo": [
+   "total",
+   "scenes()",
+   "prepare",
+   "seek",
+   "release",
+   "missingAnchors",
+   "missingAssets",
+   "play",
+   "pause"
+  ],
+  "window.__nexaProtoControl": [
+   "setTime(t, freeze)",
+   "release"
+  ],
+  "window.__frontline": [
+   "engine",
+   "scene",
+   "render(t)",
+   "warnings"
+  ],
+  "ready": "document.documentElement.dataset.ready === 'true'",
+  "query": [
+   "?t=",
+   "?paused",
+   "?mute",
+   "?controls=1",
+   "?aspect=16x9|9x16",
+   "?res=",
+   "?scene="
+  ]
+ },
+ "deterministic": true,
+ "aspects": [
+  "16x9",
+  "9x16"
+ ],
+ "demo_project": "node_visual/frontline-briefing",
+ "docs": [
+  "FRONTLINE.md",
+  "SKILL.md",
+  "BIBLIOTECA.md"
+ ],
+ "licenses": "cada proyecto lleva licencias.json + LICENCIAS.md",
+ "projects": [
+  "node_visual/frontline-briefing"
+ ],
+ "vendor": {
+  "three": "vendor/three.module.js 0.187 (MIT, vendor/three.LICENSE) + FontLoader/TextGeometry",
+  "topojson": "vendor/topojson-client.min.js (ISC)",
+  "countries": "vendor/countries-50m.js (world-atlas, Natural Earth 1:50m, dominio público)",
+  "textures": "textures/earth-8k.jpg y earth-europe.jpg (Natural Earth Gray Earth 1:10m, dominio público)",
+  "fonts": "fonts/ (OFL 1.1 y Apache 2.0, ver LICENCIAS.md del proyecto)"
+ }
+}

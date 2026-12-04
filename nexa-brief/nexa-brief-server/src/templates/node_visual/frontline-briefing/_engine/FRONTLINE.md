@@ -1,0 +1,120 @@
+# Frontline · motor
+
+Motor WebGL2 (three.js 0.187 incluido en `vendor/`) para documentales bélicos de mapas: globo 3D con tinta roja, fichas y flechas de avance, maquetas blancas con telones pintados, ciudad low-poly, montaje de archivo, rótulos de cartel y transiciones de niebla, sangre, barras o tela. Todo el video es JSON y cada cuadro depende solo del tiempo `t`, así que se puede grabar cuadro a cuadro.
+
+Diseño: `frontline-briefing` · categoría NodeVisual · carpeta `src/templates/node_visual/frontline-briefing/`.
+
+## Carpetas
+
+```
+frontline-briefing/
+  index.html              página del video (canvas data-frontline + _engine/player.js)
+  assets/story.json       guion con tiempos absolutos y recetas (lo que se escribe a mano o con IA)
+  assets/scene.json       escena compilada que lee el motor (sale de kit/build_scene.py)
+  assets/config.json      escena y audio por defecto
+  assets/art/             láminas WebP (+ _art.json con medidas)
+  assets/song.mp3         banda sonora
+  _engine/
+    player.js             arranque, reproducción, contrato de captura
+    core/                 engine.js (planos, transiciones, acabado, subtítulos), world.js (globo/maqueta/pantalla y cámaras),
+                          assets.js, text.js, anim.js (claves y easings), place.js (geo), glsl.js, materials.js
+    layers/               objects.js, geo.js, screen.js, particles.js, common.js, index.js (registro type → fábrica)
+    fx/post.js            transiciones y acabado de película
+    presets/              fonts, looks, emblems, transitions
+    emblems/ fonts/ textures/ vendor/
+    kit/                  build_scene.py + recipes.py (guion → escena), arte/ (prompts de Codex)
+    schema/               story.schema.json y scene.schema.json
+    tools/                build_catalog.py, build_schema.py, prep_art.py, capture.cjs, contact_sheet.py, font2typeface.py
+    showcase.html/.js     galería de componentes (?only=<id> para uno solo)
+    catalog.json          catálogo de componentes (lo genera tools/build_catalog.py)
+```
+
+## Flujo
+
+1. `assets/story.json`: escenas con tiempos absolutos de la canción y una receta cada una (ver `BIBLIOTECA.md`).
+2. `python3 _engine/kit/build_scene.py assets/story.json` escribe `assets/scene.json` y avisa de huecos, recetas desconocidas e imágenes que faltan (`--check` solo valida).
+3. Se abre `index.html`; el motor compila la escena, construye un mundo por plano y dibuja cualquier `t`.
+
+Se puede escribir `scene.json` directamente (esquema `schema/scene.schema.json`), pero las recetas ya traen la gramática del video de referencia: es la vía recomendada para producir en serie.
+
+## Escena (`scene.json`)
+
+```json
+{ "engine": "frontline", "version": 1, "id": "…", "duration": 265.9,
+  "audio": { "src": "assets/song.mp3", "offset": 0 },
+  "assets": { "arc-tanks": "art/arc-tanks.webp" },
+  "finish": { "look": "archive" },
+  "globe": { … opcional, por defecto para todos los planos de globo … },
+  "captions": { "style": { "size": 30, "y": -470 }, "items": [ { "t0": 40, "t1": 43.6, "text": "…" } ] },
+  "portraitWidth": 1500,
+  "shots": [ { "id": "s01", "world": "globe|stage|screen", "t0": 0, "t1": 4, "in": { "preset": "fog" }, "camera": { "keys": [ … ] }, "layers": [ … ] } ] }
+```
+
+- **Tiempos**: `shots[].t0/t1` son absolutos; todo lo de dentro del plano (claves de cámara, `t0/t1` de capas, `in/out`) es local al plano.
+- **Claves**: cualquier propiedad animable acepta un valor o `[[t, valor, ease?], …]`. Easings: `linear, in, out, inOut, expoIn, expoOut, backOut`, etc. (`core/anim.js`).
+- **Entrada/salida de capa**: `in: {at, dur, ease, from: {opacity, scale, offset, tilt, roll}}`, `out: {at, dur, ease, to: {…}}`, más `t0`, `t1`, `fadeIn`, `fadeOut`.
+
+`film` fija mínimos de proyección para todo el video (`grain`, `scratches`, `dust`, `flicker`). Se aplica en el acabado existente. Los colores y los valores más intensos de cada plano se conservan.
+
+## Mundos y cámaras
+
+| world | unidades | cámara (`camera.keys`) |
+|---|---|---|
+| `globe` | radio 100; capas en `at: {lon, lat, alt}` con marco local X este, Y arriba, Z sur | `lon, lat, dist` (o `logDist`), `tilt` 0 cenital … 90 rasante, `heading`, `roll`, `fov`, `ox/oy` (desplaza el encuadre sin mover la cámara), `clouds` (0..1), `dim` (oscurece el globo) |
+| `stage` | metros de maqueta; `at: [x, y, z]` | `pos`, `target`, `roll`, `fov`; `near/far` en `camera` |
+| `screen` | píxeles de un plano de diseño 1920x1080 | `zoom, x, y, rot, yaw, pitch` |
+
+Comunes: `camera.spline: true` (interpolación suave), `camera.shake: [{at, amp, dur, freq}]`.
+
+- Globo: `shot.globe` cambia texturas y colores (`ocean`, `land`, `detail`, `relief`, `haze`, `atmosphere`, `clouds`, `space`) y `scene.globe` fija los valores por defecto. `tilt: -90` en una capa la acuesta sobre el suelo con el borde superior al norte; `face: "yaw"` la gira hacia la cámara sobre la vertical y `face: "camera"` la vuelve un cartel que siempre mira a cámara.
+- HUD: una capa con `space: "screen"` dentro de un plano 3D se dibuja encima, en píxeles de pantalla (rótulos tecleados, contadores, rayos, emblemas).
+- Vertical (9:16): los planos 3D abren el campo de visión (x1,35 por defecto; `camera.portraitFovScale` cambia el factor y `camera.portraitFov` lo fija) y el plano 2D muestra un ancho seguro de `portraitWidth` px de diseño (1500 por defecto). Las imágenes con `fit: "cover"` y las formas con `fit: "cover"` llenan siempre toda la pantalla. Conviene dejar textos importantes entre x = ±650.
+
+## Capas
+
+`type` → fábrica en `layers/index.js`. Parámetros completos y una demo de cada una en el Showcase (`showcase.html`) y en `catalog.json`.
+
+| type | uso |
+|---|---|
+| `image` | foto o lámina a pantalla completa (`fit: cover`) con Ken Burns `kb: [[t,[zoom,dx,dy,zoomY?]]]`, `gray`, `ink`, `flicker` |
+| `sprite` | recorte con alfa (maquetas, aviones, figuras) |
+| `label` / `text` | texto en canvas, una o varias líneas, placa, tecleo (`reveal: type`) o barrido |
+| `tag` | pila de placas (fecha, operación, batalla, frente, puntero, estarcido) |
+| `panel` | foto de archivo enmarcada que se levanta del suelo, con coordenadas y ficha |
+| `backdrop` | lámina que cubre la vista detrás de la maqueta |
+| `title3d` | letras extruidas que se levantan una a una |
+| `roundel` | disco con emblema de bando |
+| `flag` | bandera de tela con diseño en JSON |
+| `territory` | tinta roja que se extiende por países y polígonos (solo globo) |
+| `arrow` | flecha que crece (relleno, rieles, punta, rayado, contorno `outline`) |
+| `front` | línea de chevrones |
+| `smoke`, `clouds`, `rockets`, `snow`, `embers` | partículas deterministas; `style` sobrescribe el preset |
+| `shape` | `kind`: rect, circle, ring, rays, crossframe, splat, emblem, streets, … |
+| `bars` | barras diagonales rojo/negro |
+| `city` | ciudad low-poly con ventanas, ruinas y estandartes |
+
+## Transiciones
+
+Se piden en el plano que entra: `"in": {"preset": "fog"}` o `{"type": "dip", "dur": 0.8, "align": 1, "color": "#111"}`. `align` 0 empieza en el corte, 0.5 lo centra, 1 termina en el corte. Presets (`presets/transitions.json`): `fog, fog-quick, clouds, blood, bars, cloth, flash, dip, whip, ink, zoom, crossfade`.
+
+## Acabado
+
+`finish.look` (`presets/looks.json`): `archive` (blanco y negro con grano, viñeta y rayas), `archive-heavy`, `color`, `clean`, `sepia`. Un plano puede llevar su propio `finish` (look + valores sueltos); en las transiciones se mezclan los dos acabados.
+
+## Subtítulos y audio
+
+`captions.items[]` con `t0, t1, text` (salto de línea con `\n`), estilo en `captions.style` (`size`, `y`, `portraitY`, `font`, `color`). `audio.offset` desplaza la música respecto del video.
+
+## Contrato de captura
+
+- URL: `?t=<s>` congela el cuadro, `?aspect=9x16|16x9`, `?res=<lado largo>`, `?paused`, `?mute`, `?controls=1` (barra del reproductor de la app), `?scene=<url>`.
+- `window.__promo`: `total, scenes(), prepare(), seek(t), release(), missingAnchors(), missingAssets(), play(), pause()`.
+- `window.__nexaProtoControl`: `setTime(t, freeze)`, `release()`; `window.__frontline`: `engine, scene, render(t), warnings`.
+- `document.documentElement.dataset.ready === "true"` cuando todo está cargado (la escena demo tarda unos 25 s con SwiftShader; un cuadro, 0,2 a 1,3 s).
+
+## Notas de motor
+
+- Color sin gestión (`ColorManagement` apagado, salida lineal): los hex del JSON son los que se ven.
+- Cada capa se monta dentro de un grupo para que el orden de dibujo respete `order` (three.js ordena por el grupo padre).
+- El color de `fill` no admite alfa (THREE.Color la ignora): para una flecha solo de contorno usar `outline: true`.
+- La opacidad de partículas va en `style.opacity`; `opacity` de la capa es la propiedad animable común.

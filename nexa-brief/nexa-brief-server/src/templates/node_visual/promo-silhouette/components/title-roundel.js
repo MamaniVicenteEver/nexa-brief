@@ -25,6 +25,6 @@ Stencil.register("title-roundel", {
     let tt = txt(P.title, P.y * H + sz * 0.34, sz, sz * 0.04);
     if (P.subtitle) tt += txt(P.subtitle, P.y * H + sz * 0.34 + sz * 0.62, sz * 0.36, sz * 0.06);
     const k = K.track(P.scale, t);
-    return s + K.g(tt, `translate(${K.f(cx)} ${K.f(cy)}) scale(${K.f(k)}) translate(${K.f(-cx)} ${K.f(-cy)})`);
+    return s + K.g(tt, `translate(${K.f(cx)} ${K.f(cy)}) scale(${K.scalar(k)}) translate(${K.f(-cx)} ${K.f(-cy)})`);
   },
 });

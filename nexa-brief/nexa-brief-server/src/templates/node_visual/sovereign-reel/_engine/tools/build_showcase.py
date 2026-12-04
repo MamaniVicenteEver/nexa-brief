@@ -172,6 +172,9 @@ row('camera.shake', 'Sacudida de disparo', 'Cámara con sacudida determinista en
      'shots': [{'id': 'demo', 'label': 'demo', 't0': 0, 't1': 2, 'camera': {'keys': [{'t': 0, 'x': -1.0, 'y': -0.5, 'zoom': 1.18}], 'shake': [{'at': 0.3, 'amp': 0.16, 'dur': 0.6}, {'at': 1.2, 'amp': 0.12, 'dur': 0.5}]}, 'layers': ART + [{'type': 'flash', 'x': -7.1, 'y': -4.0, 'at': [0.3, 1.2], 'size': 4.2, 'dur': 0.3, 'rot': -35, 'depth': 0.12}]}]},
     {'camera.shake': {'type': 'string', 'default': '[]', 'summary': '[{at, amp, dur}]'}})
 
+row('layers.forge-workers', 'Forja secuencial', cat["layers"]["forge-workers"]["summary"], ['acción', 'forja', 'paralaje'],
+    params=P("forge-workers"), scene_ref='showcase/examples/forge-workers.json')
+
 # ---------------------------------------------------------------- transiciones
 def tr_scene(tr):
     A_ = {'id': 'a', 'label': 'A', 't0': 0, 't1': 1.6, 'camera': {'keys': [{'t': 0, 'x': 0.2, 'y': 0, 'zoom': 1.04}, {'t': 1.6, 'x': -0.2, 'y': 0, 'zoom': 1.08}]},

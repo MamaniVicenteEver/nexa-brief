@@ -78,7 +78,8 @@
     if ($("theme").value) p.set("theme", $("theme").value);
     p.set("format", $("format").value);
     const pv = cfg.previews.find((x) => x.timeline === $("tl").value);
-    if ($("sound").checked && pv && pv.audio) p.set("audio", pv.audio);
+    if (!$("sound").checked) p.set("audio", "0");
+    else if (pv && pv.audio && !location.pathname.startsWith("/api/v1/explainer/files/")) p.set("audio", pv.audio);
     return p;
   };
   function load(keepTime) {

@@ -2400,6 +2400,41 @@
       }
     },
     {
+      "name": "layers.forge-workers",
+      "label": "Forja secuencial",
+      "summary": "Obreros articulados que golpean el yunque por turnos, con cámara en avance y chispas en el contacto.",
+      "tags": [
+        "acción",
+        "forja",
+        "paralaje"
+      ],
+      "params": {
+        "body": {
+          "type": "string",
+          "default": "clave en scene.assets",
+          "summary": "recorte del obrero de perfil, con alfa, proporcionado para el rig"
+        },
+        "stations": {
+          "type": "string",
+          "default": "lista de estaciones",
+          "summary": "{x, y, height, impactAt, tempo?, seed?, tint?, bright?}; el impacto se mide desde el inicio del plano"
+        },
+        "sparkCount": {
+          "type": "number",
+          "default": 22,
+          "summary": "chispas por contacto"
+        }
+      },
+      "demo": {
+        "scene": "showcase/examples/forge-workers.json"
+      },
+      "preview": {
+        "section": "components",
+        "id": "forge-workers",
+        "url": "showcase.html?only=layers.forge-workers"
+      }
+    },
+    {
       "name": "camera.parallax",
       "label": "Cámara con paralaje",
       "summary": "Láminas en capas (fondo, figuras, primer plano) con profundidades distintas: la cámara crea volumen 2.5D.",

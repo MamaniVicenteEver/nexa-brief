@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from PIL import Image, ImageChops, ImageStat
+from PIL import Image, ImageChops, ImageFilter, ImageStat
 from playwright.async_api import async_playwright
 from src.adapters.showcase import posters
 from src.config.profile_layout import layout_for_settings
@@ -67,8 +67,30 @@ def capture_target(target: str, frame: str = 'middle') -> str:
 
 
 def has_visible_content(image: Image.Image) -> bool:
-    # Full resolution keeps small but meaningful details, such as a missile trail.
-    return max(ImageStat.Stat(image).stddev) >= 2.0
+    # A vignette or gradient may have contrast even after the component has left.
+    # Keep small details (e.g. a missile trail), but reject smooth backgrounds.
+    # Assess the delivered WebP: compression can remove isolated film grain.
+    encoded = io.BytesIO()
+    image.convert("RGB").save(encoded, format="WEBP", quality=78, method=4)
+    encoded.seek(0)
+    rendered = Image.open(encoded).convert("RGB")
+    if max(ImageStat.Stat(rendered).stddev) < 2.0:
+        return False
+    gray = rendered.convert("L")
+    histogram = gray.histogram()
+    pixels = image.width * image.height
+    cumulative = 0
+    low = high = 0
+    for value, count in enumerate(histogram):
+        cumulative += count
+        if cumulative < pixels * 0.01:
+            low = value
+        if cumulative < pixels * 0.99:
+            high = value
+    if high - low < 10:
+        return False
+    detail = ImageChops.difference(gray, gray.filter(ImageFilter.GaussianBlur(3)))
+    return sum(detail.histogram()[8:]) >= max(30, pixels * 0.0015)
 
 
 def component_visible_until(entry, target: str, allow_last_visible: bool) -> float | None:
@@ -77,6 +99,9 @@ def component_visible_until(entry, target: str, allow_last_visible: bool) -> flo
         return None
     parts = urlsplit(target)
     query = dict(parse_qsl(parts.query, keep_blank_values=True))
+    # These Frontline particles disappear or become imperceptible near the end.
+    if "/frontline-briefing/" in parts.path and query.get("only") in {"layers.smoke", "layers.clouds"}:
+        return 2.0
     if parts.path.endswith('/explainer-kit/showcase/stage.html'):
         # These components define a fade inside the beat; seek to the start of
         # that exit, when the entrance animation has already finished.
@@ -248,13 +273,17 @@ async def capture(browser, path: Path, target: str, port: int, frame_position: s
         image = Image.open(io.BytesIO(png)).convert('RGB')
         is_flash = (dict(parse_qsl(urlsplit(target).query)).get('c') == 'common.flash'
                     and max(ImageStat.Stat(image).mean) >= 25)
-        if not has_visible_content(image) and not is_flash:
+        # Solid fills and sparse particle fields are intentionally low-detail.
+        only = dict(parse_qsl(urlsplit(target).query)).get("only", "")
+        is_sparse_component = (only == "layers.solid" or only.startswith("layers.particles-")
+                               or (only in {"layers.smoke", "layers.clouds"}
+                                   and (frame_position == "middle" or visible_until is not None)))
+        if not has_visible_content(image) and not is_flash and not is_sparse_component:
             if cara_gallery:
                 raise RuntimeError('La captura del canvas de Cara a Cara quedó vacía')
             if frame_position == 'last' and allow_last_visible:
                 # Work backwards from the end; record the exception instead of
                 # labelling an earlier frame as the exact last frame.
-                final_image = image
                 total = await preview.evaluate('() => window.__promo.total')
                 moments = sorted({max(0, total - step) for step in
                                   (.1, .2, .35, .5, .75, 1, 1.5, 2, 3, 4, 5, 6)}, reverse=True)
@@ -263,8 +292,7 @@ async def capture(browser, path: Path, target: str, port: int, frame_position: s
                     await preview.evaluate('(t) => window.__promo.seek(t)', moment)
                     await page.wait_for_timeout(150)
                     image = Image.open(io.BytesIO(await page.screenshot(type='png', timeout=90000))).convert('RGB')
-                    difference = ImageStat.Stat(ImageChops.difference(image, final_image)).mean
-                    if has_visible_content(image) or max(difference) >= 12:
+                    if has_visible_content(image):
                         saved_frame = 'last-visible'
                         print(f'AVISO: último fotograma visible en {moment:.2f}s; el final estaba vacío', flush=True)
                         break

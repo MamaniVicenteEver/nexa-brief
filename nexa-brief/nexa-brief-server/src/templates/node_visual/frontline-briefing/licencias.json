@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "project": "frontline-briefing",
+ "checked_at": "2026-12-04",
+ "items": [
+  {
+   "file": "assets/song.mp3",
+   "used_as": "música del demo",
+   "title": "Soviet March Extended (pista del video de referencia)",
+   "author": "terceros (banda sonora de videojuego)",
+   "source": "archivo local entregado con la referencia",
+   "license": "SIN LICENCIA: derechos de terceros. Solo demo interno por pedido expreso; no publicar con esta pista",
+   "attribution_required": false
+  },
+  {
+   "file": "assets/art/*.webp (39)",
+   "used_as": "archivo, recortes y maquetas",
+   "title": "Láminas generadas para este proyecto",
+   "author": "Codex image_gen (gpt-6.1-terra, xhigh)",
+   "source": "generado; estilos y lotes en _engine/kit/arte/",
+   "license": "propio (generado con IA para el proyecto)",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/emblems/*.svg",
+   "used_as": "emblemas de bando (estrella, hoz y martillo, cruz de borde blanco, Cruz de Hierro, corona)",
+   "title": "Emblemas SVG",
+   "author": "propio",
+   "source": "dibujado para el motor",
+   "license": "propio, sin terceros",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/vendor/three.module.js, three.core.js, FontLoader.js, TextGeometry.js",
+   "used_as": "motor 3D",
+   "title": "three.js 0.187",
+   "author": "three.js authors",
+   "source": "https://github.com/mrdoob/three.js",
+   "license": "MIT (_engine/vendor/three.LICENSE)",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/vendor/topojson-client.min.js",
+   "used_as": "lectura de países",
+   "title": "topojson-client",
+   "author": "Mike Bostock",
+   "source": "https://github.com/topojson/topojson-client",
+   "license": "ISC",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/vendor/countries-50m.js",
+   "used_as": "países del globo y tinta de territorio",
+   "title": "world-atlas (Natural Earth 1:50m)",
+   "author": "Mike Bostock / Natural Earth",
+   "source": "https://github.com/topojson/world-atlas",
+   "license": "ISC; datos Natural Earth en dominio público",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/textures/earth-8k.jpg, earth-europe.jpg",
+   "used_as": "relieve del globo",
+   "title": "Gray Earth with Shaded Relief, Hypsography, Ocean Bottom and Drainages 1:10m",
+   "author": "Natural Earth",
+   "source": "https://www.naturalearthdata.com/downloads/10m-raster-data/10m-gray-earth/",
+   "license": "Dominio público",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/fonts/AlfaSlabOne-400.ttf",
+   "used_as": "rótulos y títulos",
+   "title": "Alfa Slab One",
+   "author": "JM Solé",
+   "source": "https://fonts.google.com/specimen/Alfa+Slab+One",
+   "license": "SIL Open Font License 1.1",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/fonts/BarlowCondensed-700.ttf",
+   "used_as": "rótulos y títulos",
+   "title": "Barlow Condensed",
+   "author": "Jeremy Tribby",
+   "source": "https://fonts.google.com/specimen/Barlow+Condensed",
+   "license": "SIL Open Font License 1.1",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/fonts/BigShoulders-900.ttf",
+   "used_as": "rótulos y títulos",
+   "title": "Big Shoulders",
+   "author": "Patric King",
+   "source": "https://fonts.google.com/specimen/Big+Shoulders",
+   "license": "SIL Open Font License 1.1",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/fonts/BlackOpsOne-400.ttf",
+   "used_as": "rótulos y títulos",
+   "title": "Black Ops One",
+   "author": "James Grieshaber, Eben Sorkin",
+   "source": "https://fonts.google.com/specimen/Black+Ops+One",
+   "license": "SIL Open Font License 1.1",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/fonts/OpenSans-700.ttf",
+   "used_as": "rótulos y títulos",
+   "title": "Open Sans",
+   "author": "Steve Matteson",
+   "source": "https://fonts.google.com/specimen/Open+Sans",
+   "license": "SIL Open Font License 1.1",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/fonts/Oswald-700.ttf",
+   "used_as": "rótulos y títulos",
+   "title": "Oswald",
+   "author": "Vernon Adams y colaboradores",
+   "source": "https://fonts.google.com/specimen/Oswald",
+   "license": "SIL Open Font License 1.1",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/fonts/PermanentMarker-400.ttf",
+   "used_as": "rótulos y títulos",
+   "title": "Permanent Marker",
+   "author": "Font Diner",
+   "source": "https://fonts.google.com/specimen/Permanent+Marker",
+   "license": "Apache License 2.0",
+   "attribution_required": false
+  },
+  {
+   "file": "_engine/fonts/SpecialElite-400.ttf",
+   "used_as": "rótulos y títulos",
+   "title": "Special Elite",
+   "author": "Astigmatic",
+   "source": "https://fonts.google.com/specimen/Special+Elite",
+   "license": "Apache License 2.0",
+   "attribution_required": false
+  }
+ ]
+}

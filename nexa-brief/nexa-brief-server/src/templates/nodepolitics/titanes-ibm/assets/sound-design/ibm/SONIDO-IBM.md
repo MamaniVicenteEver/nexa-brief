@@ -1,5 +1,7 @@
 # Ajuste de mezcla del 14-11-2026 — estado vigente
 
+El montaje musical se conserva en Recursos (ID `2361ee19`); las rutas locales de música mencionadas más abajo son históricas.
+
 No se cumplieron dos objetivos: −16,8 LUFS integrados (objetivo −16 ±0,5) y 23,6 LU de diferencia en el clímax (objetivo 18–22). El validador del mezclador limita cada cue a −12 dB; el cue del clímax está en ese máximo. No se aplicó ganancia o compresión a la voz para compensar. El pico verdadero es −4,8 dBTP. Sigue pendiente escucha humana de inteligibilidad, mezcla y finales de frase; los créditos deben incorporarse a la publicación. El checker exige aún audio.src de voz limpia y reporta error ante la mezcla solicitada.
 
 Ganancias actuales por cue: −14,7; −12; −12; −12; −12; −12,5; −15 dB. Ventanas de 20 s, voz/música/diferencia: inicio −17,1/−37,1/20,0; clímax −16,2/−39,8/23,6; legado −16,2/−36,2/20,0 LUFS/LU. Detalle y hashes en mediciones.json. Se regeneró desde la voz limpia con regenerar.sh y medir.sh; el stem de efectos conserva su hash previo y la suma del máster presenta residual máximo 2,37e−7.

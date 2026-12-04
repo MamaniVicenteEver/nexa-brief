@@ -39,7 +39,7 @@ Stencil.register("locket", {
     const id = c.id + "-lid";
     lid += `<clipPath id="${id}"><circle cx="${K.f(cx)}" cy="${K.f(lidCy)}" r="${K.f(lidR * 0.8)}"/></clipPath>`;
     lid += `<g clip-path="url(#${id})">${c.shape(P.portrait, cx + lidR * 0.05, lidCy + lidR * 0.85, lidR * 1.45, c.ink, { flip: true, sil: P.portraitSil, silFlip: P.portraitSilFlip })}</g>`;
-    s += K.g(lid, `translate(0 ${K.f(cy - R * 0.9)}) scale(1 ${K.f(op)}) translate(0 ${K.f(-(cy - R * 0.9))})`);
+    s += K.g(lid, `translate(0 ${K.f(cy - R * 0.9)}) scale(1 ${K.scalar(op)}) translate(0 ${K.f(-(cy - R * 0.9))})`);
     return K.g(s, `translate(${K.f(-ex * W * 0.45)} ${K.f(ex * H * 0.35)}) rotate(${K.f(-ex * 55 + Math.sin(t * 2.2) * 2)} ${K.f(cx)} ${K.f(cy)})`);
   },
 });

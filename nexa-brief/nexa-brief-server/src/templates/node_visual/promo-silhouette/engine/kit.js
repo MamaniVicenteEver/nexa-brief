@@ -12,6 +12,9 @@
   K.rad = (d) => (d * Math.PI) / 180;
   K.f = (n) => (Math.round(n * 100) / 100).toString();
 
+  // Una fracción de escala o progreso puede mover cientos de píxeles.
+  K.scalar = (n) => (Math.round(n * 1e6) / 1e6).toString();
+
   K.ease = {
     linear: (p) => p,
     in: (p) => p * p * p,
@@ -61,7 +64,11 @@
   K.attrs = (o) =>
     Object.keys(o || {})
       .filter((k) => o[k] !== undefined && o[k] !== null && o[k] !== false)
-      .map((k) => `${k}="${typeof o[k] === "number" ? K.f(o[k]) : o[k]}"`)
+      .map((k) => {
+        const value = o[k];
+        const format = k === "opacity" ? K.scalar : K.f;
+        return `${k}="${typeof value === "number" ? format(value) : value}"`;
+      })
       .join(" ");
   K.pts = (arr) => arr.map((p) => K.f(p[0]) + "," + K.f(p[1])).join(" ");
   K.poly = (pts, fill, extra) => `<polygon points="${K.pts(pts)}" fill="${fill}" ${K.attrs(extra)}/>`;
@@ -77,7 +84,7 @@
     `<g${transform ? ` transform="${transform}"` : ""} ${K.attrs(extra)}>${inner}</g>`;
   K.tf = (x, y, s = 1, r = 0, sx) =>
     `translate(${K.f(x)} ${K.f(y)})` + (r ? ` rotate(${K.f(r)})` : "") +
-    (sx !== undefined ? ` scale(${K.f(sx)} ${K.f(s)})` : s !== 1 ? ` scale(${K.f(s)})` : "");
+    (sx !== undefined ? ` scale(${K.scalar(sx)} ${K.scalar(s)})` : s !== 1 ? ` scale(${K.scalar(s)})` : "");
   K.esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
   /** Shape from the shared library (shapes.json → paths): drawn in its own box, placed at (x,y) by anchor. */
@@ -91,7 +98,7 @@
     const inner = (s.d ? `<path d="${s.d}" fill="${fill}"/>` : "") +
       (s.cut ? `<path d="${s.cut}" fill="${o.cutFill || "none"}"/>` : "") +
       (s.line ? `<path d="${s.line}" fill="none" stroke="${o.lineFill || fill}" stroke-width="${s.lineWidth || 2}" stroke-linecap="round"/>` : "");
-    return K.g(inner, `translate(${K.f(x)} ${K.f(y)}) rotate(${K.f(o.rot || 0)}) scale(${K.f(sc * flip)} ${K.f(sc)}) translate(${K.f(-ax)} ${K.f(-ay)})`, { opacity: o.opacity });
+    return K.g(inner, `translate(${K.f(x)} ${K.f(y)}) rotate(${K.f(o.rot || 0)}) scale(${K.scalar(sc * flip)} ${K.scalar(sc)}) translate(${K.f(-ax)} ${K.f(-ay)})`, { opacity: o.opacity });
   };
 
   /**
@@ -277,7 +284,7 @@
     const lowest = Math.max(J.lF.an[1], J.lB.an[1], J.lF.ft[1], J.lB.ft[1]) + 2.8;
     const sc = (o.h || 100) / 100;
     const fx = o.flip ? -1 : 1;
-    return K.g(s, `translate(${K.f(o.x)} ${K.f(o.y)}) rotate(${K.f(o.rot || 0)}) scale(${K.f(sc * fx)} ${K.f(sc)}) translate(0 ${K.f(-lowest)})`, { opacity: o.opacity });
+    return K.g(s, `translate(${K.f(o.x)} ${K.f(o.y)}) rotate(${K.f(o.rot || 0)}) scale(${K.scalar(sc * fx)} ${K.scalar(sc)}) translate(0 ${K.f(-lowest)})`, { opacity: o.opacity });
   };
 
   K.prop = (p, J, fill, detail) => {
@@ -292,7 +299,7 @@
           s += K.circle(c[0], c[1], r * 0.8, detail) + K.circle(c[0], c[1], r * 0.62, fill);
           if (p.mark) s += K.star(c[0], c[1], r * 0.45, p.mark);
         }
-        return p.edge ? K.g(s, `translate(${K.f(c[0])} ${K.f(c[1])}) scale(${K.f(p.edge)} 1) translate(${K.f(-c[0])} ${K.f(-c[1])})`) : s;
+        return p.edge ? K.g(s, `translate(${K.f(c[0])} ${K.f(c[1])}) scale(${K.scalar(p.edge)} 1) translate(${K.f(-c[0])} ${K.f(-c[1])})`) : s;
       }
       case "pistol": {
         const a = arm.a;
@@ -331,10 +338,10 @@
       }
       const pp = K.clamp(o.p * 1.4 - (i / o.count) * 0.4);
       if (pp <= 0) continue;
-      s += `<polyline points="${K.pts(pts)}" fill="none" stroke="${o.color}" stroke-width="${K.f(o.width || 2)}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${K.f(1 - pp)}"/>`;
+      s += `<polyline points="${K.pts(pts)}" fill="none" stroke="${o.color}" stroke-width="${K.f(o.width || 2)}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${K.scalar(1 - pp)}"/>`;
       if (pp > 0.95) s += `<circle cx="${K.f(x)}" cy="${K.f(y)}" r="${K.f((o.width || 2) * 1.8)}" fill="none" stroke="${o.color}" stroke-width="${K.f((o.width || 2) * 0.8)}"/>`;
     }
-    return o.opacity === undefined ? s : `<g opacity="${K.f(o.opacity)}">${s}</g>`;
+    return o.opacity === undefined ? s : `<g opacity="${K.scalar(o.opacity)}">${s}</g>`;
   };
 
   // ---------- light / perspective ----------

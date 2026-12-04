@@ -61,6 +61,7 @@ async function boot() {
   const dur = Math.max(0.05, t1 - t0 - 1e-3);
   const at = s => t0 + (looping ? s % dur : Math.min(s, dur));
   if (frozen) {
+    window.__promo = { total: t1 - t0, pause() {}, seek(t) { render(t0 + Math.max(0, Math.min(dur, t))); } };
     const p = qs.get('framePosition');
     render(p === 'middle' ? t0 + dur / 2 : p === 'last' ? t0 + dur : t0);
     ready(); return;

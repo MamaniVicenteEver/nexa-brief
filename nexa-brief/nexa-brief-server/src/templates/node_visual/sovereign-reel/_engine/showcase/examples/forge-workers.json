@@ -1,0 +1,54 @@
+{
+  "engine": "sovereign",
+  "version": 1,
+  "id": "showcase-forge-workers",
+  "duration": 3.48,
+  "fps": 30,
+  "palette": "soviet",
+  "finish": { "look": "clean", "vignette": 0.16, "grain": 0.055 },
+  "assets": {
+    "workshop": "forge/workshop.webp",
+    "worker": "forge/worker.webp"
+  },
+  "textures": {},
+  "shots": [
+    {
+      "id": "forge",
+      "label": "Forja secuencial",
+      "t0": 0,
+      "t1": 3.48,
+      "bg": "#211719",
+      "camera": {
+        "interpolation": "continuous",
+        "keys": [
+          { "t": 0, "x": -2.03, "y": -0.1, "zoom": 0.99, "rot": 0 },
+          { "t": 1.06, "x": -1.51, "y": -0.1, "zoom": 1.038, "rot": 0 },
+          { "t": 2.39, "x": 1.5, "y": 0.33, "zoom": 1.139, "rot": 0 },
+          { "t": 3.48, "x": 2.2, "y": 0.51, "zoom": 1.20, "rot": 0 }
+        ]
+      },
+      "portrait": { "x": 0.32, "y": 0.12, "zoom": 0.95 },
+      "layers": [
+        {
+          "type": "image",
+          "asset": "workshop",
+          "fit": "cover",
+          "overscan": 1.11,
+          "depth": -0.30,
+          "sat": 0.73,
+          "bright": -0.045
+        },
+        {
+          "type": "forge-workers",
+          "body": "worker",
+          "sparkCount": 27,
+          "stations": [
+            { "x": -2.65, "y": 3.45, "height": 5.18, "impactAt": 1.08, "seed": 28, "tint": "#ebc3a8" },
+            { "x": 0.88, "y": 4.15, "height": 6.4, "impactAt": 2.4, "tempo": 0.96, "seed": 175 }
+          ]
+        }
+      ]
+    }
+  ],
+  "transitions": []
+}

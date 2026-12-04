@@ -1,0 +1,18 @@
+{
+  "video_id": "frontline-briefing",
+  "title": "Berlín 1945 · Frontline",
+  "design": "frontline-briefing",
+  "category": "node_visual",
+  "shared_categories": [],
+  "status": "en preparación",
+  "demo": true,
+  "editorial_status": "pending",
+  "engine": "node_visual/frontline-briefing/_engine",
+  "duration_seconds": 265.9,
+  "demo_summary": "Réplica de la referencia «Call of Duty World at War · Soviet March Extended (Legendado)» (266 s, 1280x720) sobre el motor nuevo Frontline: globo 3D con tinta roja que avanza, emblemas, fichas y flechas, paneles de archivo que se levantan con fecha, maquetas blancas con telones pintados, ciudad low-poly, montaje de archivo, rótulos de cartel y transiciones de niebla, nubes, tela, barras y destello. 48 escenas, 79 planos, 16 recetas. Todo el video es assets/story.json → assets/scene.json; la música sale de su bloque audio.",
+  "review_requirements": [
+    "La música es la pista de la referencia («Soviet March Extended», banda sonora de videojuego con derechos de terceros), puesta por pedido expreso para el demo. No tiene licencia: no publicar con esta pista. Para publicar, cambiar assets/song.mp3 por música con licencia y reajustar los tiempos de story.json a sus golpes.",
+    "Revisar en pantalla las cifras de los subtítulos (Seelow, Berlín) antes de cualquier uso público.",
+    "Revisar las 39 láminas generadas con IA: sin símbolos extremistas reales ni parecido con personas reales."
+  ]
+}

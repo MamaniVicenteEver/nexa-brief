@@ -1,0 +1,207 @@
+{
+  "schema_version": 2,
+  "category": "node_visual",
+  "preserve_opening": true,
+  "thumbnail": {
+    "text_only": {
+      "lines": [
+        "BERLÍN",
+        "ABRIL",
+        "1945"
+      ],
+      "highlight": "BERLÍN",
+      "pair_title": "A"
+    },
+    "with_image": {
+      "text": "EL ÚLTIMO ASALTO",
+      "image": "arc-parliament.webp",
+      "composition": "Lámina de archivo generada del parlamento en ruinas, a la derecha; texto a la izquierda.",
+      "pair_title": "B",
+      "image_side": "right",
+      "image_review": [
+        {
+          "image": "arc-parliament.webp",
+          "verdict": "apta",
+          "reason": "Lámina propia generada con IA para este proyecto, sin personas reales ni símbolos."
+        }
+      ]
+    },
+    "tabloid": {
+      "text": "TODOS HACIA BERLÍN",
+      "image": "arc-tanks.webp",
+      "image_side": "right",
+      "image_after": null,
+      "accent": "",
+      "bullet": "",
+      "bullet_scale": 1.0,
+      "image_review": [
+        {
+          "image": "arc-tanks.webp",
+          "verdict": "apta",
+          "reason": "Lámina propia generada con IA para este proyecto."
+        }
+      ],
+      "before_label": "",
+      "after_label": "",
+      "mode": "impact",
+      "palette": "brand",
+      "strap": "",
+      "seal": "",
+      "tape_text": "",
+      "marker": false,
+      "target": [
+        0.72,
+        0.52
+      ],
+      "focus": null,
+      "pair_title": "C"
+    },
+    "chosen": "text_only",
+    "kicker": "FRONTLINE"
+  },
+  "titles": {
+    "youtube": [
+      {
+        "option": "A",
+        "text": "Berlín 1945: el último asalto | Frontline",
+        "strategy": 1,
+        "emotion": "curiosidad"
+      },
+      {
+        "option": "B",
+        "text": "De Stalingrado al Reichstag en un mapa",
+        "strategy": 2,
+        "emotion": "interés visual"
+      },
+      {
+        "option": "C",
+        "text": "Cuatro años de frente oriental en cuatro minutos",
+        "strategy": 3,
+        "emotion": "asombro"
+      }
+    ],
+    "facebook": {
+      "title": "Berlín 1945: el último asalto | Frontline",
+      "first_line": "Abril de 1945: el último camino hacia Berlín, contado sobre el mapa."
+    },
+    "tiktok": {
+      "caption": "Abril de 1945: el último camino hacia Berlín, contado sobre el mapa."
+    },
+    "chosen": "A"
+  },
+  "description": {
+    "hook": "Abril de 1945: el último camino hacia Berlín, contado sobre el mapa.",
+    "context": "Del invierno ante Moscú a la caída del Reichstag: el frente oriental de la Segunda Guerra Mundial sobre un globo animado, maquetas y archivo. Las láminas y maquetas son una reconstrucción artística generada para este video, no imágenes documentales.",
+    "chapters": [
+      {
+        "at": "0:00",
+        "title": "Del invierno de Moscú al Volga"
+      },
+      {
+        "at": "0:44",
+        "title": "Stalingrado"
+      },
+      {
+        "at": "1:24",
+        "title": "Las alturas de Seelow"
+      },
+      {
+        "at": "2:15",
+        "title": "Objetivo: Berlín"
+      },
+      {
+        "at": "2:37",
+        "title": "Combate en la ciudad"
+      },
+      {
+        "at": "3:21",
+        "title": "El Reichstag"
+      },
+      {
+        "at": "4:20",
+        "title": "Victoria"
+      }
+    ],
+    "reflection": "Una forma de leer la guerra a escala de mapa, con sus fechas y sus cifras.",
+    "question": "¿Qué momento de la batalla de Berlín te gustaría ver en detalle?",
+    "gratitude": null,
+    "gratitude_topic": "historia en mapas"
+  },
+  "sources": [
+    "https://www.britannica.com/event/Battle-of-Berlin",
+    "https://www.britannica.com/event/Battle-of-Stalingrad",
+    "https://www.naturalearthdata.com/about/terms-of-use/"
+  ],
+  "credits": [
+    "Música: pista del video de referencia («Soviet March Extended»), con derechos de terceros y sin licencia: solo demo interno; cambiarla antes de publicar.",
+    "Láminas y maquetas generadas con IA (Codex) para este proyecto; mapas Natural Earth (dominio público); fuentes SIL OFL 1.1 y Apache 2.0, según LICENCIAS.md."
+  ],
+  "tags": {
+    "youtube": [
+      "NodeVisual",
+      "Frontline",
+      "Berlín 1945",
+      "batalla de Berlín",
+      "Segunda Guerra Mundial",
+      "frente oriental",
+      "Seelow",
+      "Reichstag",
+      "Stalingrado",
+      "mapa animado",
+      "historia en mapas"
+    ],
+    "youtube_hashtags": [
+      "#NodeVisual",
+      "#Historia",
+      "#Berlin1945"
+    ],
+    "tiktok": [
+      "#NodeVisual",
+      "#Historia",
+      "#MapaAnimado"
+    ],
+    "facebook": [
+      "#NodeVisual",
+      "#Historia"
+    ]
+  },
+  "pinned_comment": "Dato extra: el 16 de abril de 1945 empezó el ataque a las alturas de Seelow y la línea cedió en tres días. ¿Qué momento de la batalla de Berlín te gustaría ver en detalle? ¿Qué otra batalla te gustaría ver en el mapa?",
+  "strategies_used": {
+    "title": "title_alarmista_v1",
+    "thumbnail": "thumb_two_modes_v1",
+    "platforms": "platforms_v1",
+    "description": "desc_nine_blocks_v1",
+    "gratitude": "gratitude_rotation_v1",
+    "tags": "tags_minimal_v1",
+    "pinned": "pinned_fact_two_questions_v1"
+  },
+  "youtube_title": "Berlín 1945: el último asalto | Frontline",
+  "youtube_title_alternatives": [
+    "De Stalingrado al Reichstag en un mapa",
+    "Cuatro años de frente oriental en cuatro minutos"
+  ],
+  "youtube_description": "Abril de 1945: el último camino hacia Berlín, contado sobre el mapa.\n\n0:00 Del invierno de Moscú al Volga\n0:44 Stalingrado\n1:24 Las alturas de Seelow\n2:15 Objetivo: Berlín\n2:37 Combate en la ciudad\n3:21 El Reichstag\n4:20 Victoria\n\n¿Qué momento de la batalla de Berlín te gustaría ver en detalle?\n\n#NodeVisual #Historia #Berlin1945",
+  "youtube_tags": [
+    "NodeVisual",
+    "Frontline",
+    "Berlín 1945",
+    "batalla de Berlín",
+    "Segunda Guerra Mundial",
+    "frente oriental",
+    "Seelow",
+    "Reichstag",
+    "Stalingrado",
+    "mapa animado",
+    "historia en mapas"
+  ],
+  "facebook_title": "Berlín 1945: el último asalto | Frontline",
+  "facebook_description": "Abril de 1945: el último camino hacia Berlín, contado sobre el mapa.\n\n¿Qué momento de la batalla de Berlín te gustaría ver en detalle?\n\n#NodeVisual #Historia",
+  "tiktok_caption": "Abril de 1945: el último camino hacia Berlín, contado sobre el mapa.\n\n¿Qué momento de la batalla de Berlín te gustaría ver en detalle?",
+  "tiktok_hashtags": [
+    "#NodeVisual",
+    "#Historia",
+    "#MapaAnimado"
+  ],
+  "thumbnail_text": "BERLÍN ABRIL 1945",
+  "gratitude_used": "G3_pertenencia"
+}

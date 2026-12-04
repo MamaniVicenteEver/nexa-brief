@@ -1,7 +1,7 @@
 {
   "design_id": "sovereign-reel",
   "schema_version": 1,
-  "revision": "c489243a1df27c80e375e70156b2c01ab2abdb65a7d48bf9d3f4b019d039dd87",
+  "revision": "e5dda1ac8707cd2408de0ef596ea51ebb461f49a0835171b1ead2dbb3d0b92f2",
   "entries": [
     {
       "id": "layers.image",
@@ -2427,6 +2427,42 @@
       },
       "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.text-title&aspect=16x9",
       "preview_kind": "iframe"
+    },
+    {
+      "id": "layers.forge-workers",
+      "name": "layers.forge-workers",
+      "label": "Forja secuencial",
+      "summary": "Obreros articulados que golpean el yunque por turnos, con cámara en avance y chispas en el contacto.",
+      "tags": [
+        "acción",
+        "forja",
+        "paralaje"
+      ],
+      "params": {
+        "body": {
+          "type": "string",
+          "default": "clave en scene.assets",
+          "summary": "recorte del obrero de perfil, con alfa, proporcionado para el rig"
+        },
+        "stations": {
+          "type": "string",
+          "default": "lista de estaciones",
+          "summary": "{x, y, height, impactAt, tempo?, seed?, tint?, bright?}; el impacto se mide desde el inicio del plano"
+        },
+        "sparkCount": {
+          "type": "number",
+          "default": 22,
+          "summary": "chispas por contacto"
+        }
+      },
+      "family": "layers",
+      "section": "components",
+      "kind": "component",
+      "example": {
+        "scene": "showcase/examples/forge-workers.json"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/_engine/showcase.html?only=layers.forge-workers&aspect=16x9"
     },
     {
       "id": "camera.parallax",

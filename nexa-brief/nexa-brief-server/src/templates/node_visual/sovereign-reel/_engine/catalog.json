@@ -367,6 +367,16 @@
     "haze": "0.12 — bruma granulada"
    },
    "defaults": {}
+  },
+  "forge-workers": {
+   "category": "base",
+   "label": "Forja secuencial",
+   "summary": "Obreros articulados que golpean el yunque por turnos, con cámara en avance y chispas en el contacto.",
+   "params": {
+    "body": "clave en scene.assets — recorte del obrero de perfil, con alfa, proporcionado para el rig",
+    "stations": "lista de estaciones — {x, y, height, impactAt, tempo?, seed?, tint?, bright?}; el impacto se mide desde el inicio del plano",
+    "sparkCount": "22 — chispas por contacto"
+   }
   }
  },
  "transitions": {

@@ -34,7 +34,7 @@ Stencil.register("corridor", {
       pos = K.mixPt(d.mid, d.back, q); rr = K.lerp(d.r, 0.42, q); sx = K.lerp(0.3, 1, q);
     }
     const cx = pos[0] * W + dx, cy = pos[1] * H, R = rr * H;
-    s += K.g(K.roundel(cx, cy, R, { fg: c.paper, bg: c.ink, rings: [1, 0.82, 0.62], glyph: "star" }), `translate(${K.f(cx)} ${K.f(cy)}) rotate(-25) scale(${K.f(sx)} 1) translate(${K.f(-cx)} ${K.f(-cy)})`);
+    s += K.g(K.roundel(cx, cy, R, { fg: c.paper, bg: c.ink, rings: [1, 0.82, 0.62], glyph: "star" }), `translate(${K.f(cx)} ${K.f(cy)}) rotate(-25) scale(${K.scalar(sx)} 1) translate(${K.f(-cx)} ${K.f(-cy)})`);
     return s;
   },
 });
