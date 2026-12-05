@@ -1,6 +1,6 @@
 // Frontline · capas de composición: imagen (cover/contain), formas (rect, rayos, cruz-marco, disco, mancha, chevrón), barras diagonales y ciudad low-poly.
 import * as THREE from '../vendor/three.module.js';
-import { imageMaterial, color } from '../core/materials.js';
+import { imageMaterial, color, BARS_OPACITY } from '../core/materials.js';
 import { distress } from '../core/text.js';
 import { FOG_PARS_VERT, FOG_VERT, FOG_PARS_FRAG, FOG_FRAG } from '../core/glsl.js';
 import { sample, ease, rng, DEG, lerp } from '../core/anim.js';
@@ -99,21 +99,74 @@ export async function shape(def, world) {
 export async function bars(def, world) {
   const d = prep(def); const r = rng(d.seed ?? 5);
   const list = d.bars || Array.from({ length: d.count ?? 6 }, (_, i) => ({ color: (d.colors || ['#a3191b', '#0e0e0e'])[i % (d.colors?.length || 2)], y: lerp(-500, 500, (i + 0.5) / (d.count ?? 6)) + (r() - 0.5) * 80, thickness: (d.thickness ?? 90) * (0.6 + r() * 0.8), delay: r() * (d.stagger ?? 0.25), dir: i % 2 ? -1 : 1 }));
-  const group = new THREE.Group(); const items = [];
-  const len = d.length ?? 3400;
-  for (const b of list) {
-    const mat = imageMaterial(world.fog, null, { color: b.color, depthWrite: false }); if (d.depthTest === false) mat.depthTest = false;
-    const geo = new THREE.PlaneGeometry(len, b.thickness); const m = new THREE.Mesh(geo, mat); group.add(m); items.push({ b, m, mat });
+  const bands = list.map(b => ({ ...b, bottom: b.y - b.thickness / 2, top: b.y + b.thickness / 2 }));
+  const sorted = [...bands].sort((a, b) => a.y - b.y);
+  for (let i = 1; i < sorted.length; i++) {
+    const lower = sorted[i - 1], upper = sorted[i];
+    // Los dos colores comparten el borde para que el alfa se aplique una sola vez.
+    const seam = upper.bottom > lower.top ? (lower.top + upper.bottom) / 2 : upper.bottom;
+    lower.top = seam;
+    upper.bottom = seam;
   }
-  const upd = standard(world, { ...d, roll: d.angle ?? 28 }, group, items.map(i => i.mat));
+  const group = new THREE.Group();
+  const len = d.length ?? 3400;
+  if (!bands.length) return { obj: group, update() {} };
+
+  const bounds = bands.map(b => new THREE.Vector2(b.bottom, b.top));
+  const colors = bands.map(b => color(b.color || '#ffffff'));
+  const centers = new Float32Array(bands.length);
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, depthTest: d.depthTest !== false, side: THREE.DoubleSide,
+    defines: { BAR_COUNT: bands.length },
+    uniforms: {
+      ...world.fog, uOpacity: { value: 1 }, uHalfLength: { value: len / 2 },
+      uBounds: { value: bounds }, uColors: { value: colors }, uCenters: { value: centers },
+    },
+    vertexShader: `${FOG_PARS_VERT} varying vec2 vBar;
+      void main() {
+        vBar = position.xy;
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mvPosition;
+        ${FOG_VERT}
+      }`,
+    fragmentShader: `${FOG_PARS_FRAG} varying vec2 vBar;
+      uniform float uOpacity, uHalfLength, uCenters[BAR_COUNT];
+      uniform vec2 uBounds[BAR_COUNT];
+      uniform vec3 uColors[BAR_COUNT];
+      void main() {
+        vec2 aa = max(fwidth(vBar) * 0.5, vec2(0.001));
+        vec3 hue = vec3(0.0);
+        float coverage = 0.0;
+        for (int i = 0; i < BAR_COUNT; i++) {
+          vec2 edge = uBounds[i];
+          float across = smoothstep(edge.x-aa.y, edge.x+aa.y, vBar.y)
+                       - smoothstep(edge.y-aa.y, edge.y+aa.y, vBar.y);
+          float along = 1.0 - smoothstep(uHalfLength-aa.x, uHalfLength+aa.x, abs(vBar.x-uCenters[i]));
+          float weight = across * along;
+          hue += uColors[i] * weight;
+          coverage += weight;
+        }
+        if (coverage < 0.003) discard;
+        gl_FragColor = vec4(hue / coverage, uOpacity * min(coverage, 1.0));
+        ${FOG_FRAG}
+      }`,
+  });
+  const bottom = sorted[0].bottom;
+  const top = sorted.at(-1).top;
+  const geo = new THREE.PlaneGeometry(4 * len + 1000, top - bottom + 64);
+  geo.translate(0, (bottom + top) / 2, 0);
+  group.add(new THREE.Mesh(geo, mat));
+
+  const upd = standard(world, { ...d, opacity: d.opacity ?? BARS_OPACITY, roll: d.angle ?? 28 }, group, [mat]);
   return {
     obj: group,
     update(lt) {
       upd(lt); if (!group.visible) return;
-      for (const { b, m } of items) {
+      for (let i = 0; i < bands.length; i++) {
+        const b = bands[i];
         const kin = ease(d.ease || 'expoOut', (lt - (d.inAt ?? 0) - b.delay) / (d.dur ?? 0.45));
         const kout = d.outAt !== undefined ? ease('expoIn', (lt - d.outAt - b.delay) / (d.dur ?? 0.45)) : 0;
-        const dir = b.dir ?? 1; m.position.set(dir * (-(1 - kin) * (len + 400) + kout * (len + 400)), b.y, 0);
+        centers[i] = (b.dir ?? 1) * (-(1 - kin) * (len + 400) + kout * (len + 400));
       }
     },
   };

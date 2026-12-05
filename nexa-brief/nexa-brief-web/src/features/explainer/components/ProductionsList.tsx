@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { isHumanReviewPending } from "@/features/templates/lib/preparation-items";
 import { formatRelativeTime } from "@/lib/format/relative-time";
 import { cn } from "@/lib/utils";
 import { useProduction, useProductions, useResumeProduction } from "../hooks/useExplainer";
@@ -19,8 +20,12 @@ const STATE_TONE: Record<Production["state"], string> = {
   failed: "border-red-500/40 text-red-600",
 };
 
-export function ProductionStateBadge({ state }: { state: Production["state"] }) {
+export function ProductionStateBadge({
+  state,
+  needsReview = false,
+}: { state: Production["state"]; needsReview?: boolean }) {
   const t = useTranslations("explainer");
+  const prep = useTranslations("templates.prep");
   return (
     <span
       className={cn(
@@ -28,7 +33,7 @@ export function ProductionStateBadge({ state }: { state: Production["state"] }) 
         STATE_TONE[state] ?? STATE_TONE.queued,
       )}
     >
-      {t(`productionState.${state}`)}
+      {needsReview ? prep("statusReadyForReview") : t(`productionState.${state}`)}
     </span>
   );
 }
@@ -60,7 +65,9 @@ function LogTail({ productionId }: { productionId: string }) {
 function ProductionRow({ production }: { production: Production }) {
   const t = useTranslations("explainer");
   const resume = useResumeProduction();
-  const canResume = production.state === "failed" || production.state === "incomplete";
+  const needsReview = production.state === "incomplete" && isHumanReviewPending(production.videoStatus);
+  const canResume =
+    production.state === "failed" || (production.state === "incomplete" && !needsReview);
   const active = ACTIVE_PRODUCTION_STATES.includes(production.state);
 
   return (
@@ -81,7 +88,7 @@ function ProductionRow({ production }: { production: Production }) {
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {active && <span className="size-2 animate-pulse rounded-full bg-nb-accent-blue" />}
-          <ProductionStateBadge state={production.state} />
+          <ProductionStateBadge state={production.state} needsReview={needsReview} />
         </div>
       </div>
       {production.error && <p className="text-[12px] text-red-600">{production.error}</p>}

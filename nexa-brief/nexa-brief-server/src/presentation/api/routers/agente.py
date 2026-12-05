@@ -81,6 +81,7 @@ class JobRequest(BaseModel):
     style: str | None = Field(None, alias="estilo", pattern=r"^[a-z][a-z0-9-]{0,63}$")
     voice: str | None = Field(None, alias="voz", pattern=r"^[A-Za-z][A-Za-z0-9_-]{0,63}$")
 
+    locale: str | None = Field(None, pattern=r"^(en-US|es-419)$")
     music_asset_id: str | None = Field(None, pattern=r"^[A-Za-z0-9_-]{1,128}$")
     use_template_audio: bool = False
     image_asset_id: str | None = Field(None, pattern=r"^[A-Za-z0-9_-]{1,128}$")
@@ -334,6 +335,8 @@ async def agent_creation_status(body: CreationStatusRequest) -> dict:
 async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key")] = None) -> dict:
     if idempotency_key is not None and not re.fullmatch(r"[0-9a-f]{48}", idempotency_key):
         raise _fail(422, "ERR_INVALID_INPUT")
+    if body.locale is not None and body.design != "frontline-briefing":
+        raise _fail(422, "ERR_INVALID_INPUT", [{"campo": "locale", "problema": "locale is available for Frontline"}])
     if body.category == agent_motion.CATEGORY:
         return await _run_stage(agent_motion.create(body, idempotency_key))
     if any((body.music_asset_id, body.use_template_audio, body.image_asset_id, body.video_asset_id, body.promo_plan)):
@@ -372,8 +375,9 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
             options = {"creation_key": idempotency_key, "request_digest": digest}
         return await flow.create(producer, category=body.category, design=body.design, topic=body.topic,
                                  description=body.details, minutes=minutes, short=short, character=character,
-                                 style=body.style, voice=body.voice, **options)
-    digest = hashlib.sha256(json.dumps(body.model_dump(by_alias=True), sort_keys=True,
+                                 style=body.style, voice=body.voice, locale=body.locale, **options)
+    digest_payload = body.model_dump(by_alias=True, exclude={"locale"} if body.locale is None else None)
+    digest = hashlib.sha256(json.dumps(digest_payload, sort_keys=True,
                                        separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
     try:
         if idempotency_key is None:
@@ -584,7 +588,7 @@ async def get_job_result(production_id: str) -> dict:
     if agent_motion.matches(production_id):
         return await _run_stage(agent_motion.result(production_id))
     record = _own(production_id)
-    if record.get("design") in {"promo-silhouette", "sovereign-reel", "vida-en-escena"} and record.get("agente_wait") == "human_review":
+    if record.get("design") in {"promo-silhouette", "sovereign-reel", "vida-en-escena", "frontline-briefing"} and record.get("agente_wait") == "human_review":
         return {"job_id": production_id, "estado": "needs_review", "titulo": record["topic"],
                 "ubicacion": "Preparación", "listo_para_grabar": False, "grabado": False,
                 "human_approval_required": True}

@@ -12,8 +12,10 @@ Uso:
                                    [--definitions <src/templates/_tools/design-definitions/frontline-briefing>]
 """
 import argparse
+from copy import deepcopy
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parents[1]
@@ -117,11 +119,31 @@ LAYERS = [
       'emblemSize': P('number', 0.68, 'proporción del emblema'), 'ring': P('color', '', 'aro'), 'distress': P('number', 0, '')},
      lambda: scene('layers-roundel', [stage_shot([{'type': 'roundel', 'at': [-1.6, 1.4, 0], 'tilt': 0, 'size': 2.2, 'fill': '#ece9e2', 'emblem': 'balkenkreuz', 'emblemColor': INK, 'in': {'at': 0.2, 'dur': 0.45, 'ease': 'backOut', 'from': {'scale': 0}}},
                                                   {'type': 'roundel', 'at': [1.6, 1.4, 0], 'tilt': 0, 'size': 2.2, 'fill': '#1b1b1b', 'emblem': 'hammer-sickle', 'emblemColor': '#ece8e0', 'in': {'at': 0.5, 'dur': 0.45, 'ease': 'backOut', 'from': {'scale': 0}}}])])),
-    ('flag', 'Bandera de tela', 'Bandera que ondea (diseño en JSON: fondo, disco, emblema) con mástil opcional.',
-     {'design': P('object', '', '{bg, disc, discSize, emblem, emblemPos, emblemSize, emblemColor}'), 'w': P('number', 1, 'ancho'), 'wave': P('number', 0.12, 'amplitud'),
-      'speed': P('number', 1, 'velocidad'), 'pole': P('number|bool', '', 'altura del mástil'), 'phase': P('number', 0, 'desfase')},
-     lambda: scene('layers-flag', [stage_shot([{'type': 'flag', 'at': [-1.8, 0.4, 0], 'w': 2.4, 'pole': 3.2, 'design': {'bg': '#b0141a', 'emblem': 'star-hammer-sickle', 'emblemPos': [0.22, 0.3], 'emblemSize': 0.36, 'emblemColor': '#e2b84a'}},
-                                               {'type': 'flag', 'at': [1.8, 0.4, 0], 'w': 2.4, 'pole': 3.2, 'phase': 1.3, 'design': {'bg': '#b0141a', 'disc': '#ece9e2', 'discSize': 0.3, 'emblem': 'iron-cross', 'emblemSize': 0.42, 'emblemColor': '#111111'}}])])),
+    ('flag', 'Bandera de tela',
+     'Tela con pliegues y viento de 7 m/s por defecto. Elige el país con flag: eeuu, urss o alemania-demo. Usa design.image para otro país o combina colores, franjas y logo para un diseño propio.',
+     {'flag': P('string', '', 'ID del catálogo compartido: eeuu (Estados Unidos), urss o alemania-demo (variante estilizada). En story.json pon flag en el beat flags o en un elemento de items. En scene.json ponlo en la capa type: flag.'),
+      'design': P('object', '{bg, image, stripes, logo}', 'Usa un diseño propio o combínalo con flag para sobrescribir campos de ese país en esta instancia. Los guiones con side y sides.<bando>.flag siguen disponibles.'),
+      'design.image': P('string', '', 'PNG o SVG de la bandera completa, guardado como recurso del proyecto. Ajusta w/h a la proporción original.'),
+      'design.bg': P('color', '#b0141a', 'Color del fondo cuando no usas una bandera completa.'),
+      'design.stripes': P('array', '', 'Lista de colores en orden; stripeDirection: horizontal (arriba a abajo) o vertical (izquierda a derecha).'),
+      'design.logo': P('string', '', 'PNG transparente o SVG del logo. Conserva sus colores salvo que indiques logoColor.'),
+      'design.logoPos': P('array', [0.5, 0.5], 'Centro del logo [x, y] de 0 a 1, desde la esquina superior izquierda.'),
+      'design.logoSize': P('number', 0.42, 'Lado mayor del logo como fracción de la altura de la tela; conserva su proporción.'),
+      'design.logoColor': P('color', '', 'Tinte opcional del logo.'),
+      'design.disc': P('color', '', 'Disco opcional detrás del emblema o logo; ajusta discSize y discPos.'),
+      'design.emblem': P('string', '', 'ID en presets/emblems.json; admite emblemColor, emblemSize y emblemPos.'),
+      'w': P('number', 1.5, 'Ancho de la tela: unidades del mundo o píxeles en screen.'),
+      'h': P('number', 'del país o 0.66 × w', 'Alto de la tela. Usa h = w / proporción de la imagen para no deformar un diseño propio.'),
+      'windMps': P('number', 7, 'Viento de 5 a 10 m/s. Los pliegues se reproducen en bucle y se repiten al volver al mismo instante.'),
+      'pole': P('number|bool', '2.6 × h', 'Altura del mástil; 0 o false para ocultarlo.'),
+      'poleColor': P('color', '#171819', 'Color del mástil.'),
+      'wave': P('number', 0.12, 'Cantidad de deformación; 0 deja la tela plana.'),
+      'speed': P('number', 5, 'Ritmo de reproducción heredado: 5 es normal, 0 congela. El viento se cambia en windMps.'),
+      'phase': P('number', 0, 'Desfase en segundos para que varias banderas no se muevan a la vez.')},
+     lambda: scene('layers-flag', [stage_shot([
+         {'type': 'flag', 'flag': 'urss', 'at': [-3, 0, 0], 'w': 2.5, 'h': 1.5, 'pole': 2.8},
+         {'type': 'flag', 'flag': 'eeuu', 'at': [0.6, 0, 0], 'w': 2.2, 'pole': 2.55, 'phase': 1.3},
+     ], pos0=(0, 2.6, 11.5), pos1=(0.6, 2.2, 11), target=(0, 1.45, 0))])),
     ('arrow', 'Flecha de avance', 'Cinta que crece por una ruta (relleno, rieles dorados, punta, trazo, contorno); en globo sigue la curvatura.',
      {'path': P('array', '', 'puntos: [lon,lat] en globo, [x,z] o [x,y,z] en maqueta, [x,y] px en screen'), 'width': P('number', '60 px | 1', 'ancho'),
       'head': P('object', '{len,width}', 'punta'), 'fill': P('color', RED, 'relleno'), 'rail': P('color', GOLD, 'rieles'), 'railWidth': P('number', 0.13, 'grosor de rieles (0..0.5)'),
@@ -173,8 +195,8 @@ LAYERS = [
      {'kind': P('string', 'streets', ''), 'blocks': P('number', 26, 'densidad'), 'line': P('number', 1, 'grosor'), 'res': P('number', 1024, 'resolución del lienzo'), 'river': P('color', '#4f4e4b', '')},
      lambda: scene('layers-shape-streets', [screen_shot([{'type': 'shape', 'kind': 'streets', 'w': 2400, 'h': 1400, 'res': 4096, 'blocks': 64, 'line': 3.5, 'bg': '#86847f', 'color': '#c9c6bf', 'river': '#6a6965', 'at': [0, 0, 0], 'distress': 0.45}],
                                                         camera={'keys': [{'t': 0, 'zoom': 1.0, 'pitch': 0}, {'t': 4, 'zoom': 1.4, 'pitch': -30, 'rot': 8, 'ease': 'in'}]})])),
-    ('bars', 'Barras diagonales', 'Franjas rojo y negro que barren en diagonal (fondo de SEELOW / MOVING THROUGH BERLIN).',
-     {'count': P('number', 6, ''), 'angle': P('number', 24, 'grados'), 'thickness': P('number', 130, 'px'), 'colors': P('array', '[RED,#0e0e0e,#2b2b2b]', ''), 'stagger': P('number', 0.12, ''),
+    ('bars', 'Barras diagonales', 'Franjas diagonales unidas al 75 % de opacidad (fondo de SEELOW / MOVING THROUGH BERLIN).',
+     {'opacity': P('number', 0.75, 'opacidad conjunta de las franjas'), 'count': P('number', 6, ''), 'angle': P('number', 24, 'grados'), 'thickness': P('number', 130, 'px'), 'colors': P('array', '[RED,#0e0e0e,#2b2b2b]', ''), 'stagger': P('number', 0.12, ''),
       'inAt': P('number', 0, ''), 'dur': P('number', 0.35, '')},
      lambda: scene('layers-bars', [screen_shot([{'type': 'bars', 'count': 6, 'angle': 24, 'inAt': 0.2, 'dur': 0.35, 'thickness': 130, 'colors': [RED, '#0e0e0e', '#2b2b2b'], 'stagger': 0.12, 'seed': 4}])])),
     ('city', 'Ciudad low-poly', 'Manzanas procedurales con ventanas, ruinas y estandartes rojos; vista cenital o rasante por la calle.',
@@ -193,7 +215,7 @@ CAMERAS = [
 
 TRANSITIONS = [
     ('fog', 'Niebla', 'Nube que tapa y destapa.'), ('fog-quick', 'Niebla rápida', 'Niebla corta.'), ('clouds', 'Nubes rasgadas', 'Atravesar nubes hacia el siguiente plano.'),
-    ('blood', 'Sangre', 'Salpicadura roja que cubre.'), ('bars', 'Barras', 'Franjas diagonales rojo/negro.'), ('cloth', 'Tela', 'Barrido de tela roja.'),
+    ('blood', 'Sangre', 'Salpicadura roja que cubre.'), ('bars', 'Barras', 'Franjas diagonales rojo/negro al 75 % de opacidad.'), ('cloth', 'Tela', 'Barrido de tela roja.'),
     ('flash', 'Destello', 'Blanco de explosión.'), ('dip', 'Fundido', 'Fundido a un color.'), ('whip', 'Barrido', 'Latigazo de cámara.'),
     ('ink', 'Tinta', 'Mancha de tinta que revela.'), ('zoom', 'Zoom', 'Empuje radial.'), ('crossfade', 'Encadenado', 'Mezcla directa.'),
 ]
@@ -208,7 +230,7 @@ RECIPES = {
     'emblem_stamp': ('Sello del año', 'Año con águila y emblema (1945 / NAZI GERMANY).'),
     'cutout_collage': ('Recortes OLD / YOUNG / WEAK', 'Recortes con abanico rojo → marco de cruz → manchas de sangre.'),
     'banner': ('Estandarte y tren', 'Estandarte rojo con rayos dorados + tren en franja + cifra.'),
-    'bars_title': ('Barras con palabra', 'Barras diagonales sobre archivo con palabra grande.'),
+    'bars_title': ('Barras con palabra', 'Franjas diagonales unidas sobre archivo con palabra grande.'),
     'sunburst_title': ('Rótulo con rayos', 'Abanico de rayos detrás de un rótulo de varias líneas sobre archivo.'),
     'run_to': ('Flecha hacia objetivo', 'Flecha roja con riel dorado y rótulo sobre la maqueta de papel.'),
     'photo_cards': ('Tarjetas de fotos', 'Fotos con coordenadas y flechas de contorno en paneo lateral.'),
@@ -240,9 +262,154 @@ def first_shot(scene_json, scene_id):
     return None
 
 
+def build_set_presets(project, story, main, prefix):
+    """Fija los datos locales de los planos que también se ofrecen como recetas."""
+    names = ('barbarossa', 'typhoon', 'casualties', 'stalingrad', 'seelow', 'years', 'allied',
+             'explosions', 'seelow-top', 'assault-cuts', 'offensive', 'train',
+             'archive-1', 'defenses', 'banner', 'target', 'push', 'stamp-1945',
+             'old-young-weak', 'street-war', 'berlin-map', 'street-assault',
+             'archive-2', 'reichstag-model', 'photo-cards', 'fast-cuts', 'statue-bridge',
+             'diary', 'archive-3', 'bars-seelow', 'tank', 'paper-reichstag',
+             'insignia', 'bombers', 'bomber-close', 'street-plan', 'archive-dark', 'enter-berlin',
+             'archive-4', 'bars-through', 'archive-5', 'interior', 'hitler-dead', 'arrow-down',
+             'run-to', 'archive-6', 'victory')
+    sys.path.insert(0, str(ENGINE / 'kit'))
+    from recipes import KEYED, shift_keys, shift_layer
+    # El story vive en assets/, por lo que art/ se resuelve desde esa carpeta.
+    art_path = project / 'assets' / story.get('art', 'art/') / '_art.json'
+    art = json.loads(art_path.read_text()) if art_path.exists() else {}
+    path = ENGINE / 'presets/set-demos.json'
+    presets = json.loads(path.read_text()).get('sets', {}) if path.exists() else {}
+    for name in names:
+        original = next((sc for sc in story['scenes'] if sc['id'] == name), None)
+        if original is None:
+            continue
+        start = original['t0']
+        data = deepcopy(original['data'])
+        screen_defaults = {
+            'banner': {'train': 'dio-train', 'ground': 'bg-concrete', 'emblem': 'hammer-sickle',
+                       'trainW': 2200, 'trainH': 300, 'trainAt': [0, 40, 4], 'trainY': -0.06},
+            'push': {'paper': 'bg-concrete', 'cutout': 'cut-reichstag', 'roll': 14, 'x': -300, 'y': 170},
+            'stamp-1945': {'paper': 'bg-concrete', 'color': '#6b1214'},
+            'old-young-weak': {'paper': 'bg-concrete', 'prefix': 'THE',
+                               'slots': [[-470, 150, 0.42], [430, 170, 0.42], [0, -120, 0.55]],
+                               'splats': 7, 'bloodW': 620, 'bloodScale': 0.75},
+            'photo-cards': {'paper': 'bg-concrete', 'x0': -650, 'fromX': -200, 'toX': 700},
+            'paper-reichstag': {'paper': 'bg-concrete', 'arrows': []},
+            'diary': {'cutout': 'cut-reichstag', 'badge': 'cut-badge', 'flyAt': 0.55, 'pages': 5},
+            'bars-seelow': {'angle': 24, 'colors': [RED, '#0e0e0e', '#2b2b2b'],
+                            'x': 300, 'size': 170, 'font': 'heavy', 'color': WHITE, 'kicker': ''},
+            'insignia': {'cloth': 'bg-silk', 'badge': 'cut-badge', 'badgeW': 440, 'nameSize': 50, 'punch': 2.4},
+            'bomber-close': {},
+            'street-plan': {'res': 4096, 'blocks': 64, 'line': 3.5, 'seed': 8,
+                            'mapBg': '#86847f', 'streetColor': '#c9c6bf', 'riverColor': '#6a6965'},
+            'enter-berlin': {'brightness': 0.8, 'rayColor': RED, 'duty': 0.5, 'inner': 0,
+                             'x': 160, 'y': 120, 'cutoutW': 760, 'cutoutAt': [-560, -540, 3]},
+            'bars-through': {'count': 6, 'thickness': 130, 'angle': 24, 'colors': [RED, '#0e0e0e', '#2b2b2b'],
+                             'x': 300, 'size': 170, 'font': 'heavy', 'color': WHITE, 'kicker': ''},
+            'hitler-dead': {'brightness': 0.8, 'rayColor': RED, 'duty': 0.5, 'inner': 0,
+                            'x': 160, 'y': 120, 'cutoutW': 760, 'cutoutAt': [-560, -540, 3]},
+            'run-to': {'paper': 'bg-concrete', 'cutout': 'cut-reichstag', 'fromX': 160, 'toX': -60,
+                       'arrowPath': [[1150, 360], [450, 230], [-260, 120]], 'arrowWidth': 190,
+                       'arrowColor': RED, 'railColor': GOLD},
+            'victory': {},
+        }
+        if name in screen_defaults:
+            data = {**screen_defaults[name], **data}
+
+        def local_time(obj, keys):
+            for key in keys:
+                if isinstance(obj.get(key), (int, float)):
+                    obj[key] = round(obj[key] - start, 4)
+
+        def tidy(value):
+            if isinstance(value, float):
+                return round(value, 4)
+            if isinstance(value, list):
+                return [tidy(item) for item in value]
+            if isinstance(value, dict):
+                return {key: tidy(item) for key, item in value.items()}
+            return value
+
+        if isinstance(data.get('camera'), list):
+            for key in data['camera']:
+                local_time(key, ('t',))
+        if original['recipe'] == 'screen' and 'layers' in data:
+            data['layers'] = [tidy(shift_layer(layer, -start)) for layer in data['layers']]
+        if original['recipe'] == 'finale' and 'closingLayers' in data:
+            data['closingLayers'] = [tidy(shift_layer(layer, -start)) for layer in data['closingLayers']]
+        for item in data.get('backdrops', []):
+            local_time(item, ('t0', 't1'))
+        for clip in data.get('clips', []):
+            local_time(clip, ('t0',))
+            if 'layers' in clip:
+                # Las capas de archivo usan tiempos absolutos en el demo; el contrato
+                # público usa segundos desde el inicio del escenario.
+                clip['layers'] = [tidy(shift_layer(layer, -start)) for layer in clip['layers']]
+        for beat in data.get('beats', []):
+            local_time(beat, ('t', 'until'))
+            for item in beat.get('items', []):
+                if isinstance(item, dict):
+                    local_time(item, ('t', 'until'))
+                    if beat.get('beat') == 'sprites':
+                        for field in KEYED:
+                            if field in item:
+                                item[field] = tidy(shift_keys(item[field], -start))
+            if beat.get('beat') == 'counter':
+                beat['texts'] = [[round(t - start, 4), text] for t, text in beat.get('texts', [])]
+        image_ids = set()
+
+        def find_images(value):
+            if isinstance(value, dict):
+                for key in ('image', 'train', 'ground', 'paper', 'cutout', 'emblem', 'badge', 'cloth'):
+                    if isinstance(value.get(key), str) and (key == 'image' or value[key] in main['assets']):
+                        image_ids.add(value[key])
+                for child in value.values():
+                    find_images(child)
+            elif isinstance(value, list):
+                for child in value:
+                    find_images(child)
+
+        find_images(data)
+        if name in screen_defaults:
+            find_images(next(shot for shot in main['shots'] if shot['id'] == name))
+        images = {}
+        for image_id in sorted(image_ids):
+            if image_id not in main['assets']:
+                raise ValueError(f'El plano {name} no tiene ruta para {image_id}')
+            images[image_id] = {
+                'file': f"{prefix}/assets/{main['assets'][image_id]}",
+                'size': art.get(image_id, {}).get('size'),
+            }
+        entry = {
+            'duration': round(original['t1'] - start, 4),
+            'world': {'stage_sequence': 'stage', 'globe_sequence': 'globe', 'footage': 'footage',
+                      'banner': 'screen', 'stencil_collage': 'screen', 'emblem_stamp': 'screen',
+                      'cutout_collage': 'screen', 'photo_cards': 'screen', 'diary': 'screen',
+                      'bars_title': 'screen', 'insignia': 'screen', 'screen': 'screen', 'city_plan': 'screen',
+                      'sunburst_title': 'screen', 'run_to': 'screen', 'finale': 'screen'}[original['recipe']],
+            'data': data, 'assets': images,
+        }
+        if entry['world'] == 'screen':
+            entry['source_recipe'] = original['recipe']
+        if 'portrait' in original:
+            entry['portrait'] = deepcopy(original['portrait'])
+        if 'in' in original:
+            entry['in'] = deepcopy(original['in'])
+        if entry['world'] == 'globe':
+            fixed_targets = {'offensive': [14.3, 52.3], 'target': [13.4, 52.52], 'berlin-map': [13.4, 52.6]}
+            entry['target'] = (fixed_targets[name] if name in fixed_targets else
+                               next(b['at'] for b in data['beats'] if b.get('beat') == 'title'))
+        presets[name] = entry
+    if presets:
+        path.write_text(json.dumps({'version': 1, 'sets': presets}, ensure_ascii=False, indent=1))
+    return presets
+
+
 def build(project, prefix, defs_dir=None):
     story = json.loads((project / 'assets/story.json').read_text())
     main = json.loads((project / 'assets/scene.json').read_text())
+    set_presets = build_set_presets(project, story, main, prefix)
     demos_dir = ENGINE / 'showcase/demos'; demos_dir.mkdir(parents=True, exist_ok=True)
     for f in demos_dir.glob('*.json'): f.unlink()
     main_rel = '../assets/scene.json'
@@ -285,6 +452,15 @@ def build(project, prefix, defs_dir=None):
     for sc in story['scenes']:
         sid = first_shot(main, sc['id'])
         add(f"sets.{sc['id']}", sc.get('label') or sc['id'], 'set', 'sets', f"Plano del video demo ({sc['t0']:.2f}–{sc['t1']:.2f} s), receta {sc['recipe']}.", {}, None, sid, ('plano', 'frontline-briefing'))
+        if sc['id'] in ('explosions', 'assault-cuts', 'archive-1', 'street-war',
+                        'archive-2', 'fast-cuts', 'statue-bridge', 'archive-3', 'archive-dark', 'archive-4', 'archive-5'):
+            # Los montajes de archivo se compilan en varios planos; la vista
+            # previa debe mostrar todos los cortes, no solo el primero.
+            prefix_id = sc['id'] + '-'
+            shot_ids = [shot['id'] for shot in main['shots']
+                        if shot['id'].startswith(prefix_id) and shot['id'][len(prefix_id):].isdigit()]
+            if shot_ids:
+                entries[-1]['example'] = {'scene': main_rel, 'shots': shot_ids}
 
     groups = [{'id': 'layers', 'label': 'Capas', 'families': ['layers']}, {'id': 'camera', 'label': 'Cámaras', 'families': ['camera']},
               {'id': 'transitions', 'label': 'Transiciones', 'families': ['transitions']}, {'id': 'finish', 'label': 'Acabados', 'families': ['finish']},
@@ -297,6 +473,490 @@ def build(project, prefix, defs_dir=None):
         ex = e.get('example', {})
         if ex.get('scene', '').startswith('showcase/'): ex['scene'] = f"{prefix}/_engine/{ex['scene']}"
         elif ex.get('scene') == main_rel: ex['scene'] = f'{prefix}/assets/scene.json'
+        if e['id'] in ('layers.territory', 'sets.barbarossa'):
+            source = next(sc for sc in story['scenes'] if sc['id'] == 'barbarossa')
+            shot = deepcopy(source)
+            start = shot['t0']
+            duration = round(shot['t1'] - start, 4)
+            shot['t0'], shot['t1'] = 0, duration
+            for key in shot['data'].get('camera', []):
+                key['t'] = round(key['t'] - start, 4)
+            for beat in shot['data'].get('beats', []):
+                for key in ('t', 'until'):
+                    if key in beat:
+                        beat[key] = round(beat[key] - start, 4)
+                for item in beat.get('items', []):
+                    if 't' in item:
+                        item['t'] = round(item['t'] - start, 4)
+                    if 'until' in item:
+                        item['until'] = round(item['until'] - start, 4)
+                    image = item.get('image')
+                    if image in main['assets']:
+                        item['image'] = f"{prefix}/assets/{main['assets'][image]}"
+            example = {
+                'id': 'territorio-ejemplo', 'title': 'Territorio y recorrido de cámara',
+                'duration': duration, 'sides': deepcopy(story.get('sides', {})),
+                'finish': deepcopy(story.get('finish', {})), 'film': deepcopy(story.get('film', {})),
+                'scenes': [shot],
+            }
+            e['summary'] = ('Tinta animada sobre países o polígonos del globo. La demostración combina '
+                            'territorio, cámara, flechas, fotos y textos. Copia el ejemplo story.json para editarla.')
+            e['params'] = {
+                'scenes[0].data.camera': P('array', '', 'Fotogramas de cámara. t en segundos, lon y lat en grados; dist, tilt, heading y ease controlan el encuadre.'),
+                'scenes[0].data.beats': P('array', '', 'Lista ordenada de elementos y animaciones del plano. Se pueden añadir o quitar entradas.'),
+                'territory.countries': P('array', [], 'Nombres Natural Earth en inglés o ID numérico. Se admiten países y polígonos juntos.'),
+                'territory.polygons': P('array', [], 'Lista de polígonos, cada uno con puntos [longitud, latitud].'),
+                'territory.origin': P('array', '', 'Origen de la expansión en grados [longitud, latitud].'),
+                'territory.t / dur': P('number', '', 'Inicio y duración de la expansión en segundos absolutos del video.'),
+                'territory.color / alpha': P('color|number', '#8f171a / 0.92', 'Color y opacidad de la tinta.'),
+                'panels.items': P('array', '', 'Imágenes con URL, coordenadas at [lon, lat], t, ancho w, heading y textos battle o coords opcionales. Añade o elimina items.'),
+                'title.text / at': P('string|array', '', 'Texto y posición [longitud, latitud] del título 3D.'),
+                'arrows.items / front.path': P('array', '', 'Rutas con puntos [longitud, latitud].'),
+                'scenes[0].portrait': P('object', '', 'Ajuste de cámara vertical. Las capas conservan sus posiciones en el mapa.'),
+            }
+            if e['id'] == 'sets.barbarossa':
+                e['summary'] = ('Maqueta de mapa con territorio, rótulos, flechas y cinco paneles de archivo. '
+                                'Edita imágenes, textos, posiciones, cámara y tiempos en el ejemplo de story.json.')
+                e['params']['scenes[0].t0 / t1'] = P('number', '0 / 17.2', 'Inicio y fin absolutos del plano. Si se mueve en el video, desplaza también los tiempos t y until de cámara y beats.')
+                e['params']['tag.rows'] = P('array', '', 'Filas de texto, tamaño y colores de las placas del mapa.')
+                e['params']['panels.items[].battle'] = P('array', '', '[título, fecha, año] para la ficha de una imagen. Opcional.')
+                e['params']['panels.items[].coords'] = P('string', '', 'Texto opcional de coordenadas de cada panel.')
+                e['params']['smoke.items'] = P('array', '', 'Puntos [lon, lat] y opciones de humo. Elimina el beat si no quieres humo.')
+                e['params']['scenes[0].in'] = P('object', '', 'Transición opcional de entrada, por ejemplo {preset: cloth}.')
+            e['example'] = example
+            e['data'] = {
+                'uso': 'Pega el ejemplo completo en story.json y genera scene.json con _engine/kit/build_scene.py. Para otro video copia scenes[0], ajusta t0, t1 y los tiempos de camera y beats al tiempo absoluto del video.',
+                'imagenes': 'Los cinco paneles están en scenes[0].data.beats, beat panels, items. Cuatro URL son distintas; una se repite. Cambia image o elimina items.',
+                'mapa': 'Modifica camera, territory, arrows, front, title, tag y panels para ubicar el escenario en otro territorio. Las coordenadas son [longitud, latitud].',
+                'escena': deepcopy(shot),
+            }
+        if e['id'] == 'sets.three-years':
+            duration = 4.85
+            shot = {
+                'id': 'introduccion', 'recipe': 'sets.three-years', 't0': 0, 't1': duration,
+                'in': {'preset': 'cloth'},
+                'data': {
+                    'target': [10.5, 51.0],
+                    'caption': {'text': '3 YEARS LATER'},
+                    'title': {'text': 'GERMANY'},
+                },
+            }
+            e['summary'] = ('Vuelo cinematográfico sobre el globo con texto de transición y título 3D. '
+                            'Reutilízalo con recipe sets.three-years, indicando lugar y textos. '
+                            'La cámara y las animaciones se adaptan a la duración y al destino.')
+            e['params'] = {
+                'scenes[0].recipe': P('string', 'sets.three-years', 'Receta reutilizable para story.json.'),
+                'scenes[0].t0 / t1': P('number', '0 / 4.85', 'Inicio y final del plano en segundos absolutos del video. Las animaciones predeterminadas se adaptan a su duración.'),
+                'data.target': P('array', [10.5, 51.0], 'Destino del vuelo y posición del título [longitud, latitud] en grados.'),
+                'data.caption.text': P('string', '3 YEARS LATER', 'Texto de transición que se revela letra a letra. Usa caption: null o texto vacío para ocultarlo.'),
+                'data.caption.start / end': P('number', '0.85 / 3.55', 'Inicio y fin del texto, en segundos desde el comienzo del plano. Si se omiten, escalan con la duración.'),
+                'data.caption.x / y': P('number', '0 / -90', 'Posición del texto de pantalla en píxeles de diseño.'),
+                'data.caption.size / font / color': P('number|string|color', '92 / display / #f2efe8', 'Tamaño, fuente y color del texto de transición.'),
+                'data.caption.typeDur': P('number', 1, 'Duración del tecleo en segundos. Si se omite, escala con la duración.'),
+                'data.caption.sub / subSize': P('string|number', '', 'Texto secundario opcional y su tamaño en píxeles de diseño.'),
+                'data.caption.fade / tracking / distress / roll': P('number', '0.35 / 0.02 / 0.15 / 0', 'Desvanecimiento, espaciado, desgaste y giro del texto en pantalla.'),
+                'data.title.text': P('string', 'GERMANY', 'Palabra o nombre del lugar en letras 3D. Usa title: null o texto vacío para ocultarlo.'),
+                'data.title.start': P('number', 2.15, 'Inicio de las letras 3D en segundos desde el comienzo del plano. Si se omite, escala con la duración.'),
+                'data.title.at': P('array', 'data.target', 'Posición alternativa [longitud, latitud] del título 3D.'),
+                'data.title.size / font / color': P('number|string|color', '6.5 / display / #a3191b', 'Tamaño en unidades del globo, fuente y color del título.'),
+                'data.title.stagger / rise': P('number|bool', '0.06 / true', 'Separación temporal entre letras y opción para levantarlas.'),
+                'data.title.heading / tilt': P('number', '0 / 0', 'Giro e inclinación del título 3D en grados.'),
+                'data.title.depth': P('number', '0.18 × size', 'Profundidad de las letras 3D.'),
+                'data.title.order / depthTest': P('number|bool', 'orden del plano / true', 'Orden de dibujo y prueba de profundidad, por ejemplo para mostrar el título delante de una imagen.'),
+                'data.camera': P('array', 'vuelo automático', 'Opcional. Lista de claves {t, lon, lat, dist, tilt, heading, ease}; t es relativo al inicio del plano. Sustituye el vuelo automático.'),
+                'data.globe / finish': P('object', 'estilo de la escena', 'Opciones de apariencia del globo y acabado del plano.'),
+                'data.spline / shake': P('bool|array', 'false / []', 'Suavizado de cámara y sacudidas opcionales. Cada shake usa at relativo al plano.'),
+                'scenes[0].in': P('object', '{preset: cloth}', 'Transición opcional al entrar desde otro plano.'),
+                'scenes[0].portrait': P('object', 'ajuste del motor', 'Opcional. Controla el encuadre vertical con fov o fovScale.'),
+            }
+            e['example'] = {
+                'id': 'introduccion-lugar', 'title': 'Introducción sobre el globo', 'duration': duration,
+                'finish': deepcopy(story.get('finish', {})), 'film': deepcopy(story.get('film', {})),
+                'scenes': [shot],
+            }
+            e['data'] = {
+                'uso': 'Copia scenes[0] en story.json, cambia t0 y t1 para ubicar el plano en el video y edita data. El ejemplo completo también funciona como story.json independiente.',
+                'ubicacion': 'Cambia target y el texto del título para volar hacia otro lugar. El vuelo predeterminado se orienta alrededor del nuevo punto.',
+                'tiempos': 'Los tiempos de camera, caption y title son relativos al inicio del plano. Sus valores predeterminados se ajustan a t1 - t0.',
+                'camara': 'Omite camera para el vuelo predeterminado o pásala para controlar cada encuadre. Usa portrait para ajustar el formato vertical.',
+                'transicion': 'in es opcional. La transición de entrada se aplica cuando hay un plano anterior.',
+                'escena': deepcopy(shot),
+            }
+        if e['id'] in ('sets.barbarossa', 'sets.typhoon', 'sets.casualties', 'sets.stalingrad', 'sets.seelow', 'sets.years', 'sets.allied',
+                       'sets.explosions', 'sets.seelow-top', 'sets.assault-cuts', 'sets.offensive', 'sets.train',
+                       'sets.archive-1', 'sets.defenses', 'sets.banner', 'sets.target', 'sets.push', 'sets.stamp-1945',
+                       'sets.old-young-weak', 'sets.street-war', 'sets.berlin-map', 'sets.street-assault',
+                       'sets.archive-2', 'sets.reichstag-model', 'sets.photo-cards', 'sets.fast-cuts', 'sets.statue-bridge',
+                       'sets.diary', 'sets.archive-3', 'sets.bars-seelow', 'sets.tank', 'sets.paper-reichstag',
+                       'sets.insignia', 'sets.bombers', 'sets.bomber-close', 'sets.street-plan', 'sets.archive-dark', 'sets.enter-berlin',
+                       'sets.archive-4', 'sets.bars-through', 'sets.archive-5', 'sets.interior', 'sets.hitler-dead', 'sets.arrow-down',
+                       'sets.run-to', 'sets.archive-6', 'sets.victory') and e['id'].split('.', 1)[1] in set_presets:
+            name = e['id'].split('.', 1)[1]
+            preset = set_presets[name]
+            details = {
+                'barbarossa': ('Recorrido de mapa con territorios, flechas, rótulos y cinco paneles. ',
+                               'Mapa con imágenes, flechas y rótulos'),
+                'typhoon': ('Maqueta con dos fondos, banderas, rótulos, cohetes y humo. ',
+                            'Maqueta de operación'),
+                'casualties': ('Maqueta de invierno con nieve, dos fondos, cinco paneles y dos rótulos de cifras. ',
+                               'Maqueta de cifras y archivo'),
+                'stalingrad': ('Vuelo sobre el mapa con territorio, emblemas, título 3D, cuatro fotos, humo y estelas. ',
+                               'Maqueta de batalla sobre el globo'),
+                'seelow': ('Maqueta de mapa con título 3D, dos rótulos de soldados, banderas, flechas, humo y tres imágenes. ',
+                           'Maqueta de mapa con rótulos'),
+                'years': ('Recorrido por el mapa con contador de fechas, territorio, rótulos, marcadores y flechas. ',
+                          'Cronología sobre el globo'),
+                'allied': ('Recorrido por el mapa con territorio, flechas de dos colores, foto, etiqueta, título 3D y humo. ',
+                           'Avance sobre el globo'),
+                'explosions': ('Montaje de dos imágenes de archivo con zoom, tinta y destellos de explosión. ',
+                               'Explosiones de archivo'),
+                'seelow-top': ('Mapa que pasa de vista aérea a inclinada, con territorio, frente, flechas, banderas, títulos y dos fotos. ',
+                               'Mapa desde arriba'),
+                'assault-cuts': ('Montaje de seis imágenes de archivo con cortes de ritmo variable y movimiento de cámara. ',
+                                 'Montaje de asalto'),
+                'offensive': ('Vuelo desde el globo a un mapa con territorio, insignias, rutas, etiquetas, cuatro fotos y nubes. ',
+                              'Ofensiva sobre el mapa'),
+                'train': ('Maqueta con una imagen de tren como telón, humo, título 3D, emblema y texto con fecha. ',
+                          'Maqueta de tren'),
+                'archive-1': ('Montaje de cuatro fotos de archivo con cortes, zoom y cámara de época. ',
+                              'Montaje de cuatro imágenes'),
+                'defenses': ('Maqueta con fondo de defensas, humo, banderas, dos fotografías y rótulos de cifras. ',
+                             'Defensas y cifras'),
+                'banner': ('Composición con imagen recortada, cifra grande, subtítulo y estandarte opcional. ',
+                           'Imagen con cifra'),
+                'target': ('Vuelo hacia un objetivo en el globo con insignias, flechas y fichas de lugar y fecha. ',
+                           'Objetivo sobre el globo'),
+                'push': ('Collage inclinado con imagen recortada y palabras en placas que entran escalonadas. ',
+                         'Collage de palabras'),
+                'stamp-1945': ('Sello con año dividido en dos, imagen de emblema, insignia y pie de texto. ',
+                               'Sello de año'),
+                'old-young-weak': ('Collage secuencial de recortes y palabras que se reúnen en un marco, con manchas opcionales. ',
+                                   'Collage de personajes'),
+                'street-war': ('Montaje de seis fotos de combate y población, con cortes de distinta duración y zoom. ',
+                               'Montaje urbano de archivo'),
+                'berlin-map': ('Mapa con rótulo de ciudad, insignia, ficha de fecha, dos flechas y rayos. ',
+                               'Ciudad en el mapa'),
+                'street-assault': ('Recorrido de cámara por una ciudad 3D procedimental, con rótulos, fichas, humo y flecha de pantalla. ',
+                                   'Avance por la ciudad'),
+                'archive-2': ('Montaje de cuatro imágenes de archivo con cortes y movimiento de cámara. ',
+                              'Montaje de archivo'),
+                'reichstag-model': ('Recorrido por una ciudad 3D generada, con dos títulos, humo y una imagen recortada del edificio. ',
+                                    'Ciudad con edificio destacado'),
+                'photo-cards': ('Galería lateral de tres fotos enmarcadas, con textos de coordenadas y flechas. ',
+                                'Galería de tarjetas'),
+                'fast-cuts': ('Montaje de ocho imágenes de archivo con cortes rápidos y zoom. ',
+                              'Montaje rápido'),
+                'statue-bridge': ('Montaje de dos imágenes de archivo con movimiento de cámara y ajustes de brillo. ',
+                                  'Dos imágenes de archivo'),
+                'diary': ('Página de diario con título, fecha, recorte y emblema; varias hojas salen volando. ',
+                          'Diario ilustrado'),
+                'archive-3': ('Montaje de dos imágenes de archivo con cortes y zoom. ',
+                              'Montaje breve de archivo'),
+                'bars-seelow': ('Fotografía con barras diagonales animadas y un título de impacto. ',
+                                'Título con barras'),
+                'tank': ('Imagen de archivo a pantalla completa con zoom, sacudida y transición de destello. ',
+                         'Imagen de archivo con destello'),
+                'paper-reichstag': ('Recorte de un edificio sobre papel con una tarjeta de foto y texto de coordenadas. ',
+                                    'Recorte con tarjeta'),
+                'insignia': ('Apertura con tela, insignia, nombre y acercamiento final de cámara. ', 'Apertura con insignia'),
+                'bombers': ('Formación de tres aviones 2D sobre una maqueta 3D, con descargas de bombas, nubes, foto y rótulos. ', 'Formación de bombarderos'),
+                'bomber-close': ('Avión recortado a pantalla completa con nubes y dos descargas de bombas. ', 'Bombardero en primer plano'),
+                'street-plan': ('Plano sintético de calles y río con cámara que se inclina y acerca. No representa un lugar geográfico real. ', 'Plano sintético de calles'),
+                'archive-dark': ('Montaje de dos fotos oscuras con movimiento de archivo. ', 'Archivo oscuro'),
+                'enter-berlin': ('Título de varias líneas sobre foto, rayos y recorte opcional. ', 'Título con rayos'),
+                'archive-4': ('Montaje de cuatro fotos de archivo, una de ellas con tinta y brillo. ', 'Montaje con tinta'),
+                'bars-through': ('Foto con barras diagonales animadas, título y subtítulo. ', 'Título sobre barras'),
+                'archive-5': ('Montaje de dos imágenes de archivo con cortes y zoom. ', 'Archivo de dos imágenes'),
+                'interior': ('Imagen de archivo a pantalla completa con brillo y zoom. ', 'Archivo oscuro a pantalla completa'),
+                'hitler-dead': ('Título de varias líneas sobre una imagen con rayos y destello de entrada. ', 'Titular con rayos'),
+                'arrow-down': ('Foto de archivo con una flecha animada superpuesta. ', 'Archivo con flecha'),
+                'run-to': ('Recorte sobre papel con flecha y rótulo de dos líneas. ', 'Flecha hacia un objetivo'),
+                'archive-6': ('Imagen de archivo oscura con zoom y cámara de época. ', 'Archivo breve'),
+                'victory': ('Plano de cierre con imagen y dos rótulos de varias líneas que aparecen por turnos. ', 'Cierre con imagen y textos'),
+            }
+            label, example_title = details[name]
+            e['summary'] = (label + 'Reutiliza la escena con recipe ' + e['id']
+                            + '. El ejemplo contiene cámara, elementos, posiciones, tiempos e imágenes editables.')
+            if preset['world'] == 'screen':
+                e['summary'] = (label + 'Reutiliza la escena con recipe ' + e['id']
+                                + '. El ejemplo contiene textos e imágenes editables; Datos incluye todas las capas y la cámara para ajustes avanzados.')
+            example_data = deepcopy(preset['data'])
+
+            def image_urls(value):
+                if isinstance(value, dict):
+                    for key in ('image', 'train', 'ground', 'paper', 'cutout', 'emblem', 'badge', 'cloth'):
+                        image_id = value.get(key)
+                        if isinstance(image_id, str) and image_id in preset['assets']:
+                            value[key] = preset['assets'][image_id]['file']
+                    for child in value.values():
+                        image_urls(child)
+                elif isinstance(value, list):
+                    for child in value:
+                        image_urls(child)
+
+            image_urls(example_data)
+            shot = {
+                'id': name, 'recipe': e['id'], 't0': 0, 't1': preset['duration'],
+                'data': example_data,
+            }
+            if 'in' in preset:
+                shot['in'] = deepcopy(preset['in'])
+            if 'portrait' in preset:
+                shot['portrait'] = deepcopy(preset['portrait'])
+            e['example'] = {
+                'id': f'{name}-ejemplo', 'title': example_title, 'duration': preset['duration'],
+                'sides': deepcopy(story.get('sides', {})), 'finish': deepcopy(story.get('finish', {})),
+                'film': deepcopy(story.get('film', {})), 'scenes': [shot],
+            }
+            camera_help = ('Claves {t, pos, target, fov, ease}; pos y target son coordenadas 3D de maqueta.'
+                           if preset['world'] == 'stage' else
+                           'Cada clip controla zoom, pan, rot y shake; shake.at es relativo al clip.'
+                           if preset['world'] == 'footage' else
+                           'Opcional: objeto {keys:[{t, zoom, x, y, ...}], shake:[...]}; t es local al escenario.'
+                           if preset['world'] == 'screen' else
+                           'Claves {t, lon, lat, dist, tilt, heading, ease}; lon y lat son grados.')
+            e['params'] = {
+                'recipe': P('string', e['id'], 'Nombre del escenario reutilizable en story.json.'),
+                't0 / t1': P('number', f"0 / {preset['duration']}", 'Inicio y final absolutos del plano. Con data vacío se ajusta el ritmo predeterminado a esa duración.'),
+                'data.camera': P('array', 'cámara original', camera_help + ' t es relativo al inicio del plano.'),
+                'data.beats': P('array', 'elementos originales', 'Lista de elementos con sus datos y t/until relativos al plano. Añade, edita o elimina beats o items.'),
+                'data.images': P('object', '', 'Opcional. Sustituye imágenes por ID, por ejemplo {"arc-trench": "https://..."}. También puedes editar image directamente en beats o backdrops.'),
+                'data.texts': P('array', '', 'Opcional. Lista de textos o {text, sub, ...} para los rótulos HUD y títulos 3D en orden. Las fichas de fotos y etiquetas se editan en beats.'),
+                'data.flags': P('object', '', 'Opcional. Cambia IDs de bandera, por ejemplo {"urss": "eeuu"}. Diseños propios se editan en beats.'),
+                'data.finish': P('object', 'acabado del video', 'Opciones de acabado para este plano.'),
+                'data.spline / shake': P('bool|array', 'false / []', 'Interpolación y sacudidas de cámara opcionales. shake.at es relativo al plano.'),
+                'portrait': P('object', 'encuadre original', 'Ajuste vertical opcional mediante fovScale o fov.'),
+                'in': P('object', 'transición original', 'Transición de entrada opcional. Usa {type: cut} para un corte.'),
+            }
+            if preset['world'] == 'footage':
+                e['params'] = {
+                    'recipe': P('string', e['id'], 'Receta reutilizable en story.json. Un escenario genera un plano por imagen.'),
+                    't0 / t1': P('number', f"0 / {preset['duration']}", 'Inicio y fin absolutos del montaje en el video. Los cortes y destellos predeterminados se ajustan a la duración.'),
+                    'data.clips': P('array', 'imágenes originales', 'Lista no vacía de {t0, image, ...}. t0 son segundos desde el inicio del montaje: el primero debe ser 0 y los demás crecer antes del final. Cada clip termina al iniciar el siguiente; puedes añadir, quitar o reordenar imágenes ajustando sus tiempos.'),
+                    'data.clips[].image': P('string', '', 'URL o ruta de la imagen del clip. El ejemplo incluye las imágenes de demostración.'),
+                    'data.clips[].zoom / pan': P('array', '[1.08,1.2] / [[0,0],[desplazamiento]]', 'Zoom inicial y final; pan contiene [x,y] inicial y final para el movimiento Ken Burns.'),
+                    'data.clips[].brightness / contrast / ink / flicker': P('number', '1 / 1.12 / 0 / 0.35', 'Brillo, contraste, intensidad de tinta y parpadeo para cada imagen.'),
+                    'data.clips[].rot / shake': P('array', '[0,0] / cámara de archivo', 'Giro inicial/final y sacudidas [{at,amp,dur,freq}]. at de shake es relativo al comienzo del clip.'),
+                    'data.clips[].layers': P('array', 'sin capas extra', 'Capas opcionales, por ejemplo un destello o rótulo. Sus tiempos t0/t1, claves e in.at son relativos al inicio del montaje, no al clip.'),
+                    'data.images': P('object', '', 'Opcional: reemplaza una imagen por ID en todos los clips, por ejemplo {"arc-tanks":"https://..."}.'),
+                    'data.finish / clips[].finish': P('object', 'archive-heavy', 'Acabado del montaje o de un clip concreto, por ejemplo {look: "archive-heavy"}.'),
+                    'portrait': P('object', 'encuadre del motor', 'Ajuste para móvil con width.'),
+                    'in / clips[].in': P('object', 'corte', 'Transición del montaje o de un clip concreto.'),
+                }
+            elif preset['world'] == 'screen':
+                e['params'] = {
+                    'recipe': P('string', e['id'], 'Receta reutilizable para story.json.'),
+                    't0 / t1': P('number', f"0 / {preset['duration']}", 'Inicio y fin absolutos en el video. El ritmo original se adapta a la duración.'),
+                    'data.images': P('object', '', 'Reemplazo opcional por ID de imagen, por ejemplo {"bg-concrete":"https://..."}. También puedes cambiar directamente las URL del ejemplo.'),
+                    'data.layers': P('array', 'capas originales', 'Control avanzado opcional: sustituye todas las capas. Copia capas_avanzadas de Datos y edita textos, imágenes, posiciones, tamaños, colores y animaciones. Si usas layers, estos valores tienen prioridad sobre las opciones simples.'),
+                    'data.camera': P('object', 'cámara original', camera_help),
+                    'data.finish': P('object', 'acabado original', 'Acabado opcional de este plano.'),
+                    'portrait': P('object', 'encuadre original', 'Ajuste para móvil con width.'),
+                    'in': P('object', 'transición original', 'Transición opcional de entrada.'),
+                }
+            elif preset['world'] == 'stage':
+                e['params']['data.backdrops'] = P('array', 'fondos originales', 'Fondos con image, t0, t1, kb0 y kb1. Los tiempos son relativos al plano.')
+                e['params']['data.beats[].at'] = P('array', '[x,y,z]', 'Posición de los objetos en la maqueta. Para ajustar una ficha cambia at, w, date, ribbon o tagSide del panel.')
+                e['params']['data.beats[].items[].aspect'] = P('number', 'proporción de la imagen', 'Opcional. Ancho dividido por alto para ubicar la ficha de un panel con una imagen nueva.')
+            else:
+                e['params']['data.target'] = P('array', preset['target'], 'Destino [longitud, latitud]. Reubica cámara y elementos geográficos de la maqueta.')
+                e['params']['data.territory'] = P('object|null', 'territorio original', 'Nuevo territorio, por ejemplo {countries: ["United States of America"], origin: [-77,39]}. Al cambiar target debes indicar el territorio que quieres pintar.')
+                e['params']['data.relocate'] = P('bool', True, 'Con target, gira cámara y elementos desde la ubicación original. Usa false si ya proporcionaste coordenadas del destino.')
+                e['params']['data.beats[].at / path'] = P('array', '[lon,lat]', 'Posiciones geográficas y rutas. Edita los textos y las coordenadas impresas de cada ficha en sus items.')
+                e['params']['data.globe'] = P('object', 'globo del video', 'Apariencia y opciones del globo para este plano.')
+            if name == 'years':
+                e['params']['data.beats[beat=counter].texts'] = P('array', '', 'Fechas o textos del contador como [[segundos locales, texto], ...]; cada entrada cambia el rótulo en ese instante.')
+                e['params']['data.beats[beat=label]'] = P('object', '', 'Edita text, at [longitud, latitud], height y heading del rótulo geográfico.')
+                e['params']['data.beats[beat=tokens].items'] = P('array', '', 'Posiciones de los marcadores sobre el mapa como pares [longitud, latitud].')
+            if name == 'allied':
+                e['params']['data.beats[beat=tag]'] = P('object', '', 'Edita stencil o ribbon, sub, at [longitud, latitud] y height para cambiar la etiqueta y su fecha.')
+                e['params']['data.beats[beat=panels].items'] = P('array', '', 'Cada imagen admite image, at [longitud, latitud], w, heading y t. Añade o quita items.')
+            if name == 'seelow':
+                e['params']['data.labels'] = P('array', '', 'Rótulos en orden: soldados alemanes y soldados rusos. Usa cadenas o {text, portraitLines}. Si cambias el texto sin indicar portraitLines, el móvil se divide automáticamente.')
+                e['params']['data.labels[].portraitLines'] = P('array', '', 'Líneas para móvil. Admite cadenas o {text,font,size,color,...}; conserva el estilo de cada línea si solo cambias el texto.')
+            if name == 'seelow-top':
+                e['params']['data.texts'] = P('array', '["SEELOW", "BERLIN"]', 'Dos títulos 3D en orden. También puedes editar sus posiciones, tamaños y tiempos en beats.')
+                e['params']['data.beats[beat=front / arrows / flags]'] = P('object', '', 'Edita la ruta del frente, las trayectorias de las flechas y flag / items para elegir banderas y posiciones.')
+            if name == 'offensive':
+                # La ofensiva usa fichas tag, no beats title/hud ni banderas.
+                e['params'].pop('data.texts', None)
+                e['params'].pop('data.flags', None)
+                e['params']['data.beats[beat=tag]'] = P('object', '', 'Cada etiqueta se modifica con rows, front o pointer y su posición at. Cambia fecha, nombre de operación, frentes y lugares.')
+                e['params']['data.beats[beat=roundel]'] = P('object', '', 'Edita at, radius, emblem, fill y emblemColor; si omites los colores o el emblema se usan los datos de sides.')
+                e['params']['data.beats[beat=panels].items'] = P('array', '', 'Fotos con image, at, w, heading y t. Puedes dejar dos, añadir más o eliminarlas.')
+            if name == 'train':
+                e['params'].pop('data.flags', None)
+                e['params'].pop('data.beats[].items[].aspect', None)
+                e['params']['data.texts'] = P('array', '["BERLIN", {"text":"OFFENSIVE OPERATION","sub":"APRIL 20th 1945"}]', 'Título 3D y rótulo de pantalla, en ese orden. Un objeto permite cambiar texto y subtítulo sin perder su animación.')
+                e['params']['data.beats[beat=emblem]'] = P('object', '', 'Cambia emblem, color, w y at, o elimina el beat para ocultarlo.')
+                e['params']['data.beats[beat=smoke].items'] = P('array', '', 'Posiciones [x,y,z], cantidad y delay de cada columna de humo; ajusta el origen a la nueva imagen de fondo.')
+            if name == 'defenses':
+                e['params']['data.texts'] = P('array', '', 'Tres rótulos HUD en orden: título, primera cifra con subtítulo y segunda cifra con subtítulo. Usa cadenas u objetos {text,sub}.')
+                e['params']['data.beats[beat=tags]'] = P('array', '', 'Cambia ribbon, sub, at y height de cada ficha en items.')
+                e['params']['data.beats[beat=flags]'] = P('array', '', 'Elige flag: eeuu, urss o alemania-demo, sus tamaños y posiciones en items.')
+                e['params']['data.beats[beat=panels]'] = P('array', '', 'Lista de fotos con image, at, w y t; puedes dejar una o agregar más.')
+            if name == 'target':
+                e['params'].pop('data.texts', None)
+                e['params'].pop('data.flags', None)
+                e['params']['data.beats[beat=tag]'] = P('object', '', 'Cambia pointer para el lugar y rows para fecha y nombre de la operación; ajusta at [lon,lat].')
+                e['params']['data.beats[beat=roundel / arrows]'] = P('object', '', 'Insignias y flechas: edita emblem, fill, radius, at y cada path de las flechas.')
+            if name == 'berlin-map':
+                e['params'].pop('data.texts', None)
+                e['params'].pop('data.flags', None)
+                e['params']['data.labels'] = P('array', '["BERLIN"]', 'Cambia el nombre de la ciudad. También puedes editar el beat label completo, con at, height y heading.')
+                e['params']['data.beats[beat=tag]'] = P('object', '', 'La fecha está en date: [mes, año]; cambia at y height para moverla o cambiar su tamaño.')
+                e['params']['data.beats[beat=arrows]'] = P('object', '', 'Cada elemento de items contiene una ruta geográfica path. Añade o quita flechas y ajusta su tamaño.')
+            if name == 'street-assault':
+                e['params'].pop('data.flags', None)
+                e['params'].pop('data.beats[].items[].aspect', None)
+                e['params']['data.labels'] = P('array', '["APRIL BERLIN"]', 'Texto de la calle. También puedes cambiar at, height, color y orientación en el beat label.')
+                e['params']['data.texts'] = P('array', '[{"text":"ADVANCE","sub":"THROUGH BERLIN"}]', 'Rótulo de pantalla y subtítulo. Las fichas intermedias se cambian en beats tags.')
+                e['params']['data.beats[beat=city].spec'] = P('object', '', 'Ciudad generada: size, block, street, heights, density, ruin, banners, seed, color y ground. La misma seed repite la distribución.')
+                e['params']['data.beats[beat=layers]'] = P('object', '', 'Capas finales en pantalla: emblema y flecha con path, colores, tamaño y animación local al beat.')
+            if name == 'reichstag-model':
+                e['params'].pop('data.flags', None)
+                e['params'].pop('data.beats[].items[].aspect', None)
+                e['params']['data.texts'] = P('array', '["BERLIN", "OFFENSIVE"]', 'Los dos títulos 3D en orden. Cambia sus posiciones, colores, tamaño y tiempo en los beats title.')
+                e['params']['data.beats[beat=city].spec'] = P('object', '', 'Ciudad generada: size, block, street, heights, density, ruin, banners, seed, color y ground. La misma seed repite la distribución.')
+                e['params']['data.beats[beat=sprites].items'] = P('array', '', 'Imágenes recortadas colocadas en la ciudad: image, at [x,y,z], w, pivot y t. El edificio del ejemplo es una imagen 2D, no un modelo 3D.')
+                e['params']['data.beats[beat=tags].items'] = P('array', '', 'Ficha del edificio: edita rows[].text, at, height y pointer para cambiar nombre y fecha.')
+                e['params']['data.beats[beat=smoke / emblem]'] = P('object', '', 'Cambia posiciones de humo y el emblema, su color, tamaño y posición; puedes retirar estos beats.')
+            if name == 'bombers':
+                e['params'].pop('data.flags', None)
+                e['params']['data.texts'] = P('array', '', 'Los dos rótulos de pantalla en orden; acepta cadenas u objetos {text,sub}. La ficha de foto se edita en beats.')
+                e['params']['data.formationOffset'] = P('array', '[0,0,0]', 'Desplaza juntos todos los sprites de aviones y bombas en unidades 3D [x,y,z], manteniendo sus trayectorias relativas. Ajusta la cámara si es necesario.')
+                e['params']['data.beats[beat=sprites].items'] = P('array', '', 'El primer grupo contiene tres aviones; el segundo contiene treinta bombas en descargas. Cada item tiene image, w, t/until y claves at/roll con tiempos locales.')
+                e['params']['data.images'] = P('object', '', 'Sustituye recursos por ID, por ejemplo {"cut-bomber":"https://...", "cut-bomb":"https://..."}. Los dos pueden cambiarse de forma independiente.')
+                e['params']['data.beats[beat=panels]'] = P('object', '', 'Foto opcional: edita items con image, at, w y t o retira el beat.')
+            if name == 'banner':
+                e['params']['data.kicker / big / small'] = P('string', '', 'Texto superior, cifra principal y texto inferior, respectivamente.')
+                e['params']['data.train / ground'] = P('string', '', 'URL de la imagen principal y del fondo. La imagen principal se recorta como una franja horizontal.')
+                e['params']['data.trainW / trainH / trainAt / trainExtendUp / trainY'] = P('number|array', '', 'Tamaño, posición [x,y,z], extensión hacia arriba y recorte vertical de la imagen principal, en píxeles de diseño.')
+                e['params']['data.trainAspect'] = P('number', 'proporción conocida o 16/9', 'Para una imagen nueva, indica ancho dividido por alto para conservar correctamente su recorte.')
+                e['params']['data.showBanner / emblem / statColor / bg'] = P('bool|string|color', '', 'Activa el estandarte, selecciona su emblema del catálogo y cambia el color de la cifra y el fondo.')
+            if name == 'push':
+                e['params']['data.words'] = P('array', '', 'Lista de {text,size,color,bg,at,dx,y}. at es el inicio local en segundos; edita, agrega o quita palabras.')
+                e['params']['data.paper / cutout'] = P('string', '', 'URL del papel y del recorte transparente principal.')
+                e['params']['data.roll / x / y'] = P('number', '14 / -300 / 170', 'Inclinación y posición base de las palabras en píxeles de diseño. Cada palabra puede sobrescribir dx e y.')
+            if name == 'stamp-1945':
+                e['params']['data.year / caption'] = P('string', '1945 / NAZI GERMANY', 'Año de cuatro caracteres y texto inferior. El año se divide en dos a ambos lados de la insignia.')
+                e['params']['data.emblem / paper'] = P('string', '', 'URL de la imagen del emblema superior y de la textura de fondo.')
+                e['params']['data.mark / color'] = P('string|color', 'iron-cross / #6b1214', 'ID de la insignia central en presets/emblems.json y color del sello.')
+            if name == 'old-young-weak':
+                e['params']['data.parts'] = P('array', '', 'Recortes en orden: {t,image,word,w?}; t es local y creciente. Se recomiendan hasta tres: las posiciones iniciales se repiten a partir del cuarto.')
+                e['params']['data.prefix / stamp / stampSub'] = P('string', 'THE / 1945 / NAZI GERMANY', 'Texto pequeño antes de cada palabra y textos del marco. Usa prefix: "" para ocultar el prefijo.')
+                e['params']['data.slots'] = P('array', '', 'Posiciones finales [x,y,escala] de los recortes en el marco, en píxeles de diseño.')
+                e['params']['data.frameAt / bloodAt / splats'] = P('number', '3.8 / 5.6 / 7', 'Inicio local del marco, inicio de las manchas y su cantidad. Usa splats: 0 para ocultarlas; frameAt debe ir después de la última parte.')
+                e['params']['data.paper / bloodW / bloodScale'] = P('string|number', '', 'URL del fondo y tamaño y escala de las manchas.')
+            if name in ('photo-cards', 'paper-reichstag'):
+                e['params']['data.cards'] = P('array', '', 'Tarjetas {image,coords,t,w,y,dx,roll,aspect}. image es URL, coords es texto visible, t es local; w/y/dx son tamaño, altura y separación en píxeles. Añade o quita tarjetas.')
+                e['params']['data.cards[].aspect'] = P('number', 'proporción conocida o 16/9', 'Ancho dividido por alto de una foto nueva: asegura que el marco y su texto queden alineados.')
+                e['params']['data.x0 / fromX / toX'] = P('number', '', 'Posición horizontal de la primera tarjeta y paneo inicial/final de la cámara. Ajústalos al cambiar la cantidad de fotos.')
+                e['params']['data.arrows'] = P('array', '[]', 'Flechas de contorno [{path:[[x,y],...],t,width}]. t es local al escenario; usa [] para ocultarlas.')
+                e['params']['data.paper / cutout'] = P('string', '', 'URL del fondo de papel y, opcionalmente, del recorte transparente detrás de las tarjetas.')
+                e['params']['data.cutoutW / cutoutAt'] = P('number|array', '', 'Ancho y posición [x,y,z] del recorte opcional, en píxeles de diseño.')
+            if name == 'diary':
+                e['params']['data.title / years'] = P('string', 'Field Diary / \'42–45', 'Título y texto de fecha que aparecen en la página.')
+                e['params']['data.cutout / badge'] = P('string', '', 'URL de los dos recortes transparentes: imagen de fondo y emblema sobre la página.')
+                e['params']['data.flyAt'] = P('number', 0.55, 'Momento en que las hojas empiezan a volar, como fracción de la duración entre 0 y 1.')
+                e['params']['data.pages'] = P('integer', 5, 'Cantidad de hojas voladoras, de 0 a 30; usa 0 para ocultarlas.')
+            if name in ('bars-seelow', 'bars-through'):
+                e['params']['data.image / word / kicker'] = P('string', '', 'URL de fondo, título y subtítulo opcional.')
+                e['params']['data.count / thickness / angle / colors'] = P('number|array', '', 'Cantidad, grosor, inclinación en grados y colores de las barras.')
+                e['params']['data.x / size / font / color'] = P('number|string|color', '', 'Posición horizontal, tamaño, fuente y color del título.')
+            if name == 'insignia':
+                e['params']['data.cloth / badge'] = P('string', '', 'URL del fondo de tela y de la insignia transparente.')
+                e['params']['data.name / nameSize / badgeW'] = P('string|number', '', 'Nombre, tamaño del texto y ancho de la insignia en píxeles de diseño.')
+                e['params']['data.punch'] = P('number', 2.4, 'Zoom final de la cámara. Los movimientos de cámara y sus posiciones completas están en camara_avanzada.')
+            if name == 'bomber-close':
+                e['params']['data.layers'] = P('array', 'capas originales', 'El ejemplo ya contiene las capas: diez bombas, dos tramos del avión, nubes y fondo. Cada sprite puede editarse o eliminarse; sus tiempos son locales al plano.')
+                e['params']['data.images'] = P('object', '', 'Cambia todas las imágenes por ID, por ejemplo {"cut-bomber":"https://...", "cut-bomb":"https://..."}.')
+                e['params']['data.formationOffset'] = P('array', '[0,0,0]', 'Desplaza juntos todos los sprites de aviones y bombas en píxeles de pantalla [x,y,z], preservando sus trayectorias relativas.')
+            if name == 'street-plan':
+                e['params']['data.label'] = P('string', '', 'Rótulo pequeño que aparece sobre el plano.')
+                e['params']['data.blocks / line / seed / res'] = P('number', '64 / 3.5 / 8 / 4096', 'Cantidad de manzanas, grosor de calles, semilla y resolución de la textura. La misma seed reproduce el mismo plano sintético.')
+                e['params']['data.mapBg / streetColor / riverColor'] = P('color', '', 'Colores del fondo, las calles y el río.')
+            if name in ('enter-berlin', 'hitler-dead'):
+                e['params']['data.lines'] = P('array', '', 'Lista de líneas {text,font,size,color,dx}. Edita, añade o quita líneas; aparecen escalonadas.')
+                e['params']['data.image / cutout'] = P('string', '', 'URL de la foto de fondo y del recorte transparente opcional.')
+                e['params']['data.rays / rayColor / duty / center / inner'] = P('number|color|array', '', 'Cantidad, color, anchura relativa, centro [x,y,z] y radio interior de los rayos.')
+                e['params']['data.x / y / cutoutW / cutoutAt / brightness'] = P('number|array', '', 'Posición base de las líneas, tamaño y posición del recorte y brillo del fondo.')
+            if name == 'run-to':
+                e['params']['data.kicker / word'] = P('string', '', 'Texto superior y título principal.')
+                e['params']['data.paper / cutout'] = P('string', '', 'URL del fondo de papel y del recorte transparente.')
+                e['params']['data.arrowPath / arrowWidth / arrowColor / railColor'] = P('array|number|color', '', 'Ruta [[x,y],...], grosor, color y borde de la flecha.')
+                e['params']['data.fromX / toX'] = P('number', '160 / -60', 'Posiciones inicial y final de la cámara en píxeles de diseño.')
+            if name == 'victory':
+                e['params']['data.image'] = P('string', '', 'URL de la imagen de cierre.')
+                e['params']['data.texts'] = P('array', '', 'Atajo: lista de listas de líneas para los dos rótulos, por ejemplo [["PRIMERA", "SEGUNDA"], ["GRACIAS", "CANAL"]]. Conserva el estilo y los tiempos.')
+                e['params']['data.closingLayers'] = P('array', '', 'Rótulos completos con lines, at, estilos, t0/t1 e in.at locales al plano. Edita o elimina capas para controlar textos, posición y animación.')
+                e['params']['data.holdImage / fadeAt / fadeDur'] = P('bool|number', 'true', 'Mantiene la imagen; usa holdImage:false para desvanecerla y ajusta fadeAt y fadeDur en segundos locales.')
+            e['data'] = {
+                'uso': 'Copia el ejemplo completo como story.json o copia scenes[0] a tu guion. También puedes usar solo recipe, t0, t1 y data vacío para los valores originales.',
+                'tiempos': 't0 y t1 del plano son absolutos. Los tiempos dentro de data son relativos al inicio del plano. Con camera, beats o backdrops explícitos, edita sus tiempos al cambiar la duración.',
+                'imagenes': {key: item['file'] for key, item in preset['assets'].items()},
+                'camara': camera_help,
+                'elementos': 'Cada beat define sus textos, posiciones, animación y tiempos. Los items de panels se pueden añadir o quitar. images y texts permiten cambios rápidos.',
+                'escena': deepcopy(shot),
+            }
+            if name == 'seelow':
+                e['data']['rotulos'] = ('data.texts cambia el título 3D. data.labels cambia los dos rótulos de soldados en orden. '
+                                         'Para elegir las dos líneas de móvil pasa portraitLines en el segundo rótulo. '
+                                         'También puedes editar el texto y portraitLines dentro de beats.')
+            if preset['world'] == 'footage':
+                e['data']['tiempos'] = ('t0 y t1 del escenario son absolutos. clips[].t0 y los tiempos de sus capas son relativos al inicio del montaje; '
+                                       'shake.at es relativo al clip. Los cortes y efectos originales se escalan con la duración si no pasas clips.')
+                e['data']['elementos'] = ('Cambia image, t0, zoom, pan y estilo de cada clip. Puedes añadir o quitar clips; '
+                                         'en explosions las capas de destellos están en el segundo clip. No es un efecto de explosión generado: necesita imágenes apropiadas.')
+                if name in ('archive-1', 'street-war', 'archive-2', 'fast-cuts', 'statue-bridge', 'archive-3', 'tank',
+                            'archive-dark', 'archive-4', 'archive-5', 'interior', 'arrow-down', 'archive-6'):
+                    e['data']['elementos'] = ('Cambia las URL y tiempos en clips. Cada clip termina cuando empieza el siguiente; '
+                                             'ajusta zoom, pan, brillo o sacudidas, y añade o elimina clips según el relato.')
+                if name == 'arrow-down':
+                    e['data']['elementos'] += ' La flecha se edita en clips[0].layers: path, width, fill, rail y progress.'
+            if preset['world'] == 'screen':
+                raw_shot = next(item for item in main['shots'] if item['id'] == name)
+                layers = deepcopy(raw_shot['layers'])
+                image_urls(layers)
+                e['data']['tiempos'] = ('t0 y t1 son absolutos; los tiempos de words, parts, frameAt y bloodAt son locales al plano. '
+                                       'Los tiempos predeterminados se adaptan a la duración; los que escribas explícitamente se respetan.')
+                e['data']['elementos'] = ('El ejemplo usa opciones simples y conserva las posiciones originales. '
+                                         'Para cambiar cualquier posición o animación, copia capas_avanzadas a data.layers; '
+                                         'al hacerlo, edita el texto y las imágenes dentro de esas capas. '
+                                         'Para modificar la cámara, copia camara_avanzada a data.camera.')
+                e['data']['capas_avanzadas'] = layers
+                e['data']['camara_avanzada'] = deepcopy(raw_shot.get('camera', {}))
+                if name in ('photo-cards', 'paper-reichstag'):
+                    e['data']['tiempos'] = ('t0 y t1 del plano son absolutos; cards[].t y arrows[].t son relativos al comienzo del plano. '
+                                           'Al cambiar la duración, las entradas predeterminadas se ajustan; los tiempos escritos explícitamente se respetan.')
+                if name == 'diary':
+                    e['data']['tiempos'] = ('t0 y t1 son absolutos. flyAt es la fracción de la duración en la que comienzan a volar las hojas; '
+                                           'las animaciones predeterminadas se adaptan a la duración del plano.')
+                if name in ('bars-seelow', 'bars-through'):
+                    e['data']['tiempos'] = ('t0 y t1 son absolutos. Las barras y el título se animan con el ritmo original adaptado a la duración del plano.')
+                if name == 'bomber-close':
+                    e['data']['tiempos'] = ('t0 y t1 del plano son absolutos; las claves, t0/t1 e in.at de data.layers son locales. '
+                                           'Si pasas layers explícitamente, ajusta sus tiempos al cambiar la duración.')
+                    e['data']['elementos'] = ('El ejemplo incluye aviones y bombas como sprites con trayectorias ya calculadas. '
+                                             'formationOffset mueve todos juntos; si editas el recorrido de un avión individual, '
+                                             'ajusta manualmente las rutas de sus bombas: no se recalculan automáticamente.')
+                if name == 'victory':
+                    e['data']['tiempos'] = ('t0 y t1 son absolutos; closingLayers[].t0/t1/in.at y fadeAt son locales al plano. '
+                                           'Los valores predeterminados se escalan con la duración; los que pases explícitamente se respetan.')
+                    e['data']['elementos'] = ('Cambia image y texts para conservar estilos y posiciones. Para más control edita closingLayers; '
+                                             'data.layers sustituye todas las capas, incluida la imagen.')
+            if name == 'bombers':
+                e['data']['formacion'] = ('Los aviones y bombas son sprites con rutas y descargas precalculadas, no una simulación física aleatoria. '
+                                        'formationOffset los desplaza juntos. Si cambias la ruta de un avión individual, '
+                                        'ajusta manualmente las rutas y tiempos de sus bombas para conservar la coordinación.')
+            if name == 'offensive':
+                e['data']['elementos'] = ('Edita los textos de cada beat tag con rows, front o pointer. '
+                                         'Cambia posiciones y rutas, insignias, fotos y nubes dentro de beats; '
+                                         'puedes añadir o quitar elementos o fotos.')
+            if preset['world'] == 'globe':
+                e['data']['ubicacion'] = ('target traslada la cámara y los elementos. Al cambiarlo, los territorios originales se retiran; '
+                                          'usa territory para definir los países o polígonos del nuevo lugar. Si usas relocate: false, '
+                                          'tus coordenadas ya deben pertenecer al destino.')
         e['preview_url'] = f"{prefix}/_engine/showcase.html?only={e['id']}&aspect=16x9"; e['preview_kind'] = 'iframe'
         return e
 

@@ -90,12 +90,41 @@ Comunes: `camera.spline: true` (interpolación suave), `camera.shake: [{at, amp,
 | `front` | línea de chevrones |
 | `smoke`, `clouds`, `rockets`, `snow`, `embers` | partículas deterministas; `style` sobrescribe el preset |
 | `shape` | `kind`: rect, circle, ring, rays, crossframe, splat, emblem, streets, … |
-| `bars` | barras diagonales rojo/negro |
+| `bars` | franjas diagonales unidas rojo/negro, con opacidad de 0.75 por defecto |
 | `city` | ciudad low-poly con ventanas, ruinas y estandartes |
+
+## Banderas (layers.flag)
+
+Tela animada a partir de FlagWaver (MIT). El movimiento se precalcula, se repite en bucle y se puede consultar en cualquier segundo. No se simula en vivo. El viento se ajusta con `windMps` entre 5 y 10 m/s (7 por defecto).
+
+```json
+{
+  "type": "flag", "at": [0, 0, 0],
+  "w": 2.4, "h": 1.2, "windMps": 7, "pole": 2.8, "poleColor": "#171819",
+  "design": {
+    "stripes": ["#162c60", "#f2ecda", "#a3191b"], "stripeDirection": "vertical",
+    "logo": "flag-logo", "logoPos": [0.5, 0.5], "logoSize": 0.46
+  }
+}
+```
+
+Para reutilizar banderas entre videos, elige un ID de `presets/flags.json`: `eeuu`, `urss` o `alemania-demo` (diseño estilizado que conserva el demo). No es necesario declarar un bando. En `story.json`:
+
+```json
+{"beat": "flags", "flag": "eeuu", "w": 1.2, "items": [{"at": [0, 0, 0]}]}
+```
+
+El ejemplo usa coordenadas de maqueta; en globo usa `at: [lon, lat, alt?]`. En una capa de `scene.json` usa `{"type": "flag", "flag": "eeuu", "at": [0, 0, 0]}`.
+
+- **Tamaño:** `w` es el ancho y `h` el alto (por defecto usa la proporción del catálogo si existe, o `0.66 × w`). Se miden en las unidades del plano, o en píxeles en `screen`. `pole` es la altura del mástil; por defecto `2.6 × h` y `0` o `false` lo ocultan.
+- **Imagen propia de un país:** usa `"design": {"image": "flag-pais"}` con la referencia PNG o SVG de `scene.assets`. En un guion, registra el archivo en `assets/art/_art.json`. Ajusta `w/h` a la proporción de la bandera.
+- **Diseño propio:** usa `bg` o `stripes` con `stripeDirection` (`horizontal` o `vertical`). Agrega un `logo` PNG con alfa o SVG. `logoPos` mide el centro de izquierda a derecha y de arriba abajo, de 0 a 1. `logoSize` mide el lado mayor como fracción de la altura, y `logoColor` aplica un tinte opcional. Siguen disponibles `disc`, `discSize`, `discPos`, `emblem`, `emblemPos`, `emblemSize` y `emblemColor`.
+- **Movimiento:** `phase` desfasa la animación en segundos. `speed` cambia el ritmo de reproducción (5 es normal y 0 congela), y `wave` modifica cuánto se deforma la tela (0.12 es normal y 0 queda plano). El viento se expresa por separado en `windMps`.
+- **Banderas del guion:** un `flag` en un elemento tiene prioridad sobre el del grupo. Puedes combinar `flag` y `design` en el mismo nivel para sobrescribir atributos de esa instancia. Si solo das `design`, define una bandera propia. Las llamadas con `side` conservan su comportamiento y consultan `sides.<bando>.flag`, que admite un diseño o un ID del catálogo.
 
 ## Transiciones
 
-Se piden en el plano que entra: `"in": {"preset": "fog"}` o `{"type": "dip", "dur": 0.8, "align": 1, "color": "#111"}`. `align` 0 empieza en el corte, 0.5 lo centra, 1 termina en el corte. Presets (`presets/transitions.json`): `fog, fog-quick, clouds, blood, bars, cloth, flash, dip, whip, ink, zoom, crossfade`.
+Se piden en el plano que entra: `"in": {"preset": "fog"}` o `{"type": "dip", "dur": 0.8, "align": 1, "color": "#111"}`. `align` 0 empieza en el corte, 0.5 lo centra, 1 termina en el corte. Presets (`presets/transitions.json`): `fog, fog-quick, clouds, blood, bars, cloth, flash, dip, whip, ink, zoom, crossfade`. El barrido `bars` mezcla las franjas con la imagen al 75 % de opacidad. Sin `in` se usa corte directo.
 
 ## Acabado
 

@@ -1137,7 +1137,7 @@
    "name": "layers.flag",
    "label": "Bandera de tela",
    "kind": "component",
-   "summary": "Bandera que ondea (diseño en JSON: fondo, disco, emblema) con mástil opcional.",
+   "summary": "Tela con pliegues y viento de 7 m/s por defecto. Elige el país con flag: eeuu, urss o alemania-demo. Usa design.image para otro país o combina colores, franjas y logo para un diseño propio.",
    "family": "layers",
    "section": "components",
    "tags": [
@@ -1224,35 +1224,103 @@
      "default": "world",
      "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
     },
+    "flag": {
+     "type": "string",
+     "default": "",
+     "summary": "ID del catálogo compartido: eeuu (Estados Unidos), urss o alemania-demo (variante estilizada). En story.json pon flag en el beat flags o en un elemento de items. En scene.json ponlo en la capa type: flag."
+    },
     "design": {
      "type": "object",
+     "default": "{bg, image, stripes, logo}",
+     "summary": "Usa un diseño propio o combínalo con flag para sobrescribir campos de ese país en esta instancia. Los guiones con side y sides.<bando>.flag siguen disponibles."
+    },
+    "design.image": {
+     "type": "string",
      "default": "",
-     "summary": "{bg, disc, discSize, emblem, emblemPos, emblemSize, emblemColor}"
+     "summary": "PNG o SVG de la bandera completa, guardado como recurso del proyecto. Ajusta w/h a la proporción original."
+    },
+    "design.bg": {
+     "type": "color",
+     "default": "#b0141a",
+     "summary": "Color del fondo cuando no usas una bandera completa."
+    },
+    "design.stripes": {
+     "type": "array",
+     "default": "",
+     "summary": "Lista de colores en orden; stripeDirection: horizontal (arriba a abajo) o vertical (izquierda a derecha)."
+    },
+    "design.logo": {
+     "type": "string",
+     "default": "",
+     "summary": "PNG transparente o SVG del logo. Conserva sus colores salvo que indiques logoColor."
+    },
+    "design.logoPos": {
+     "type": "array",
+     "default": [
+      0.5,
+      0.5
+     ],
+     "summary": "Centro del logo [x, y] de 0 a 1, desde la esquina superior izquierda."
+    },
+    "design.logoSize": {
+     "type": "number",
+     "default": 0.42,
+     "summary": "Lado mayor del logo como fracción de la altura de la tela; conserva su proporción."
+    },
+    "design.logoColor": {
+     "type": "color",
+     "default": "",
+     "summary": "Tinte opcional del logo."
+    },
+    "design.disc": {
+     "type": "color",
+     "default": "",
+     "summary": "Disco opcional detrás del emblema o logo; ajusta discSize y discPos."
+    },
+    "design.emblem": {
+     "type": "string",
+     "default": "",
+     "summary": "ID en presets/emblems.json; admite emblemColor, emblemSize y emblemPos."
     },
     "w": {
      "type": "number",
-     "default": 1,
-     "summary": "ancho"
+     "default": 1.5,
+     "summary": "Ancho de la tela: unidades del mundo o píxeles en screen."
+    },
+    "h": {
+     "type": "number",
+     "default": "del país o 0.66 × w",
+     "summary": "Alto de la tela. Usa h = w / proporción de la imagen para no deformar un diseño propio."
+    },
+    "windMps": {
+     "type": "number",
+     "default": 7,
+     "summary": "Viento de 5 a 10 m/s. Los pliegues se reproducen en bucle y se repiten al volver al mismo instante."
+    },
+    "pole": {
+     "type": "number|bool",
+     "default": "2.6 × h",
+     "summary": "Altura del mástil; 0 o false para ocultarlo."
+    },
+    "poleColor": {
+     "type": "color",
+     "default": "#171819",
+     "summary": "Color del mástil."
     },
     "wave": {
      "type": "number",
      "default": 0.12,
-     "summary": "amplitud"
+     "summary": "Cantidad de deformación; 0 deja la tela plana."
     },
     "speed": {
      "type": "number",
-     "default": 1,
-     "summary": "velocidad"
-    },
-    "pole": {
-     "type": "number|bool",
-     "default": "",
-     "summary": "altura del mástil"
+     "default": 5,
+     "summary": "Ritmo de reproducción heredado: 5 es normal, 0 congela. El viento se cambia en windMps."
     },
     "phase": {
      "type": "number",
      "default": 0,
-     "summary": "desfase"
+     "summary": "Desfase en segundos para que varias banderas no se muevan a la vez."
     }
    },
    "example": {
@@ -2866,7 +2934,7 @@
    "name": "layers.bars",
    "label": "Barras diagonales",
    "kind": "component",
-   "summary": "Franjas rojo y negro que barren en diagonal (fondo de SEELOW / MOVING THROUGH BERLIN).",
+   "summary": "Franjas diagonales unidas al 75 % de opacidad (fondo de SEELOW / MOVING THROUGH BERLIN).",
    "family": "layers",
    "section": "components",
    "tags": [
@@ -2905,8 +2973,8 @@
     },
     "opacity": {
      "type": "number",
-     "default": 1,
-     "summary": "opacidad (animable)"
+     "default": 0.75,
+     "summary": "opacidad conjunta de las franjas"
     },
     "face": {
      "type": "string",
@@ -3416,7 +3484,7 @@
    "name": "transitions.bars",
    "label": "Barras",
    "kind": "component",
-   "summary": "Franjas diagonales rojo/negro. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
+   "summary": "Franjas diagonales rojo/negro al 75 % de opacidad. Se pide en el plano entrante: in: {preset, dur, align, color, color2}.",
    "family": "transitions",
    "section": "components",
    "tags": [
@@ -4100,7 +4168,7 @@
    "name": "recipes.bars_title",
    "label": "Barras con palabra",
    "kind": "component",
-   "summary": "Barras diagonales sobre archivo con palabra grande. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "summary": "Franjas diagonales unidas sobre archivo con palabra grande. Se usa en story.json: {recipe, t0, t1, in, data}.",
    "family": "recipes",
    "section": "components",
    "tags": [
@@ -4556,7 +4624,10 @@
    "params": {},
    "example": {
     "scene": "../assets/scene.json",
-    "shot": "explosions-1"
+    "shots": [
+     "explosions-1",
+     "explosions-2"
+    ]
    }
   },
   {
@@ -4592,7 +4663,14 @@
    "params": {},
    "example": {
     "scene": "../assets/scene.json",
-    "shot": "assault-cuts-1"
+    "shots": [
+     "assault-cuts-1",
+     "assault-cuts-2",
+     "assault-cuts-3",
+     "assault-cuts-4",
+     "assault-cuts-5",
+     "assault-cuts-6"
+    ]
    }
   },
   {
@@ -4646,7 +4724,12 @@
    "params": {},
    "example": {
     "scene": "../assets/scene.json",
-    "shot": "archive-1-1"
+    "shots": [
+     "archive-1-1",
+     "archive-1-2",
+     "archive-1-3",
+     "archive-1-4"
+    ]
    }
   },
   {
@@ -4772,7 +4855,14 @@
    "params": {},
    "example": {
     "scene": "../assets/scene.json",
-    "shot": "street-war-1"
+    "shots": [
+     "street-war-1",
+     "street-war-2",
+     "street-war-3",
+     "street-war-4",
+     "street-war-5",
+     "street-war-6"
+    ]
    }
   },
   {
@@ -4826,7 +4916,12 @@
    "params": {},
    "example": {
     "scene": "../assets/scene.json",
-    "shot": "archive-2-1"
+    "shots": [
+     "archive-2-1",
+     "archive-2-2",
+     "archive-2-3",
+     "archive-2-4"
+    ]
    }
   },
   {
@@ -4880,7 +4975,16 @@
    "params": {},
    "example": {
     "scene": "../assets/scene.json",
-    "shot": "fast-cuts-1"
+    "shots": [
+     "fast-cuts-1",
+     "fast-cuts-2",
+     "fast-cuts-3",
+     "fast-cuts-4",
+     "fast-cuts-5",
+     "fast-cuts-6",
+     "fast-cuts-7",
+     "fast-cuts-8"
+    ]
    }
   },
   {
@@ -4898,7 +5002,10 @@
    "params": {},
    "example": {
     "scene": "../assets/scene.json",
-    "shot": "statue-bridge-1"
+    "shots": [
+     "statue-bridge-1",
+     "statue-bridge-2"
+    ]
    }
   },
   {
@@ -4934,7 +5041,10 @@
    "params": {},
    "example": {
     "scene": "../assets/scene.json",
-    "shot": "archive-3-1"
+    "shots": [
+     "archive-3-1",
+     "archive-3-2"
+    ]
    }
   },
   {
@@ -5006,7 +5116,10 @@
    "params": {},
    "example": {
     "scene": "../assets/scene.json",
-    "shot": "archive-dark-1"
+    "shots": [
+     "archive-dark-1",
+     "archive-dark-2"
+    ]
    }
   },
   {
@@ -5042,7 +5155,12 @@
    "params": {},
    "example": {
     "scene": "../assets/scene.json",
-    "shot": "archive-4-1"
+    "shots": [
+     "archive-4-1",
+     "archive-4-2",
+     "archive-4-3",
+     "archive-4-4"
+    ]
    }
   },
   {
@@ -5078,7 +5196,10 @@
    "params": {},
    "example": {
     "scene": "../assets/scene.json",
-    "shot": "archive-5-1"
+    "shots": [
+     "archive-5-1",
+     "archive-5-2"
+    ]
    }
   },
   {

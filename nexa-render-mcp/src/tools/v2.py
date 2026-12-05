@@ -726,6 +726,7 @@ def register(mcp, ctx: RequestContext) -> None:
         use_template_audio: Annotated[bool, Field(description="Legacy demo flag. For a new Lyrics production choose library audio in the audio stage.")] = False,
         image_asset_id: Annotated[str | None, Field(description="Optional selected NodeMotion image.", pattern=r"^[A-Za-z0-9_-]{1,128}$")] = None,
         video_asset_id: Annotated[str | None, Field(description="Optional selected NodeMotion background video.", pattern=r"^[A-Za-z0-9_-]{1,128}$")] = None,
+        locale: Annotated[Literal["en-US", "es-419"] | None, Field(description="Frontline production language. Default: en-US.")] = None,
         promo_plan: Annotated[dict | None, Field(description="For a packaged NodeMotion Promo. Provide brief, research, guion, media_plan, sources, publication and reply using its stage contracts.")] = None,
     ) -> dict:
         """Start a video in the English v2 workflow. Follow the returned design instructions; this does not record or publish."""
@@ -760,6 +761,10 @@ def register(mcp, ctx: RequestContext) -> None:
             body["image_asset_id"] = image_asset_id
         if video_asset_id:
             body["video_asset_id"] = video_asset_id
+        if locale is not None:
+            if design != "frontline-briefing":
+                raise ApiError("ERR_INVALID_INPUT")
+            body["locale"] = locale
         if promo_plan is not None:
             if category != "node_motion" or not design.startswith("promo-"):
                 raise ApiError("ERR_INVALID_INPUT")
@@ -770,7 +775,7 @@ def register(mcp, ctx: RequestContext) -> None:
     @mcp.tool(name="v2_get_design_context", annotations=_READ)
     @masked_v2
     async def design_context_v2(
-        design_id: Literal["vida-en-escena", "promo-silhouette", "sovereign-reel"],
+        design_id: Literal["vida-en-escena", "promo-silhouette", "sovereign-reel", "frontline-briefing"],
         stage: Literal["research", "script", "media", "scenes", "publication"],
     ) -> dict:
         """Read a packaged stage prompt. Does not establish creation support."""
@@ -780,7 +785,7 @@ def register(mcp, ctx: RequestContext) -> None:
     @mcp.tool(name="v2_search_design_components", annotations=_READ)
     @masked_v2
     async def search_design_components_v2(
-        design_id: Literal["vida-en-escena", "promo-silhouette", "sovereign-reel"],
+        design_id: Literal["vida-en-escena", "promo-silhouette", "sovereign-reel", "frontline-briefing"],
         query: Annotated[str, Field(max_length=100)] = "",
         offset: Annotated[int, Field(ge=0)] = 0,
         limit: Annotated[int, Field(ge=1, le=50)] = 24,
@@ -792,7 +797,7 @@ def register(mcp, ctx: RequestContext) -> None:
     @mcp.tool(name="v2_get_design_component", annotations=_READ)
     @masked_v2
     async def get_design_component_v2(
-        design_id: Literal["vida-en-escena", "promo-silhouette", "sovereign-reel"],
+        design_id: Literal["vida-en-escena", "promo-silhouette", "sovereign-reel", "frontline-briefing"],
         component_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")],
     ) -> dict:
         """Get public parameters for one component returned by search."""

@@ -12,10 +12,11 @@ from src.core.agent.registry import DesignPackage, definition_file, packages
 from src.core.agent.orchestrator import load_flow
 from src.core.agent.prompt_loader import load_prompt
 
-DESIGNS = frozenset({'vida-en-escena', 'promo-silhouette', 'sovereign-reel'})
+DESIGNS = frozenset({'vida-en-escena', 'promo-silhouette', 'sovereign-reel', 'frontline-briefing'})
 DESIGN_PACKAGES = {'vida-en-escena': ('nodeaction', 'vida-en-escena'),
                    'promo-silhouette': ('nodevisual', 'promo-silhouette'),
-                   'sovereign-reel': ('nodevisual', 'sovereign')}
+                   'sovereign-reel': ('nodevisual', 'sovereign'),
+                   'frontline-briefing': ('nodevisual', 'frontline-briefing')}
 STAGES = frozenset({'research', 'script', 'media', 'scenes', 'publication'})
 SCHEMAS = {'vida-en-escena': 'episode.schema.json', 'sovereign-reel': 'scene.schema.json',
            'promo-silhouette': 'timeline.schema.json'}
@@ -54,6 +55,9 @@ def _package(templates: Path, design: str):
 
 
 def _native_schema(templates: Path, package) -> dict | None:
+    if package.id == 'frontline-briefing':
+        from src.core.agente.designs.frontline_scene import schema
+        return schema()
     filename = SCHEMAS.get(package.id)
     root = package.manifest.get('engine_root')
     if filename is None or not isinstance(root, str):

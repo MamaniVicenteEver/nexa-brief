@@ -255,6 +255,15 @@
           "formato": "9:16 y 16:9",
           "adaptador": "sovereign_external",
           "miniatura": true
+        },
+        {
+          "id": "frontline-briefing",
+          "nombre": "Frontline",
+          "descripcion": "Archival documentary with animated maps, photographs, typographic posters, narration and optional sound cues. English by default; Latin American Spanish available.",
+          "requiere_personaje": false,
+          "formato": "9:16 y 16:9",
+          "adaptador": "frontline_external",
+          "miniatura": true
         }
       ]
     }

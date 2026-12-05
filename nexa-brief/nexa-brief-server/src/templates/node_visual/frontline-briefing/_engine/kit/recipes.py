@@ -8,7 +8,9 @@ Las secuencias 3D (globe_sequence, stage_sequence) se componen con «beats»: pi
 reutilizables (territory, roundel, tag, title, panels, arrows, front, smoke, flags, tokens,
 clouds, hud, counter, label, rays, layers). Cambiar los datos produce otro video con el mismo estilo.
 """
+import json
 import math
+from pathlib import Path
 from copy import deepcopy
 
 RED, GOLD, WHITE, INK = '#a3191b', '#d6b25e', '#f2efe8', '#151515'
@@ -212,8 +214,9 @@ def cutout_collage(sc, ctx):
                   'scale': keys((ta, 1.0), (tb, 1.05, 'linear'), (tb + 0.35, ss, 'expoOut')),
                   'in': {'at': ta, 'dur': 0.25, 'ease': 'expoOut', 'from': {'offset': [0, -80, 0], 'opacity': 0}}})
         wx = bx + (520 if bx < 0 else -520)
-        L.append({'type': 'label', 'text': 'THE', 'font': 'heavy', 'size': 70, 'color': WHITE, 'at': [wx - 120, by + 120, 6], 'roll': 10, 'distress': 0.35, 't0': ta, 't1': tb + 0.05,
-                  'in': {'at': ta + 0.1, 'dur': 0.2, 'from': {'opacity': 0, 'scale': 1.8}}})
+        if d.get('prefix', 'THE'):
+            L.append({'type': 'label', 'text': d.get('prefix', 'THE'), 'font': 'heavy', 'size': 70, 'color': WHITE, 'at': [wx - 120, by + 120, 6], 'roll': 10, 'distress': 0.35, 't0': ta, 't1': tb + 0.05,
+                      'in': {'at': ta + 0.1, 'dur': 0.2, 'from': {'opacity': 0, 'scale': 1.8}}})
         L.append({'type': 'label', 'text': part['word'], 'font': 'heavy', 'size': 230, 'color': WHITE, 't0': ta, 'distress': 0.35,
                   'at': keys((ta, [wx, by - 20, 6]), (tb, [wx, by - 20, 6]), (tb + 0.35, [sx + 120, sy - 40, 6], 'expoOut')),
                   'scale': keys((tb, 1), (tb + 0.35, 0.3, 'expoOut')), 'roll': keys((tb, 10), (tb + 0.35, 0, 'expoOut')),
@@ -233,7 +236,11 @@ def banner(sc, ctx):
     El tren es una franja: trainW x trainH recortada de la imagen sin deformarla (trainY desplaza el recorte).
     trainExtendUp muestra más foto por arriba sin mover el borde inferior ni cambiar la escala."""
     d = sc['data']; dur = sc['t1'] - sc['t0']
-    train = d.get('train', 'dio-train'); tw, th = d.get('trainW', 2200), d.get('trainH', 300); zy = round((tw / th) / ctx['aspect'](train), 3)
+    train = d.get('train', 'dio-train'); tw, th = d.get('trainW', 2200), d.get('trainH', 300)
+    aspect = d.get('trainAspect', ctx['aspect'](train))
+    if not isinstance(aspect, (int, float)) or isinstance(aspect, bool) or not math.isfinite(aspect) or aspect <= 0:
+        raise ValueError('banner: trainAspect debe ser una proporción positiva')
+    zy = round((tw / th) / aspect, 3)
     extend = d.get('trainExtendUp', 0)
     x, y, z = d.get('trainAt', [0, 40, 4])
     photo_h = th + extend
@@ -284,10 +291,10 @@ def sunburst_title(sc, ctx):
 def run_to(sc, ctx):
     """Flecha roja con riel dorado y rótulo sobre la maqueta de papel (RUN TO REICHSTAG)."""
     d = sc['data']; dur = sc['t1'] - sc['t0']
-    L = [{'type': 'image', 'image': 'bg-concrete', 'fit': 'cover', 'gray': 1, 'brightness': 0.55},
+    L = [{'type': 'image', 'image': d.get('paper', 'bg-concrete'), 'fit': 'cover', 'gray': 1, 'brightness': 0.55},
          {'type': 'shape', 'kind': 'rect', 'w': 2300, 'h': 640, 'color': '#3b0909', 'at': [0, 300, 0], 'opacity': 0.85, 'distress': 0.5},
          {'type': 'sprite', 'image': d.get('cutout', 'cut-reichstag'), 'w': 1800, 'at': [-120, -600, 3], 'pivot': 'bottom', 'gray': 1, 'brightness': 1.05},
-         {'type': 'arrow', 'path': [[1150, 360], [450, 230], [-260, 120]], 'width': 190, 'head': {'len': 260, 'width': 440}, 'fill': RED, 'rail': GOLD, 'railWidth': 0.1, 'at': [0, 0, 8], 'progress': keys((0, 0), (0.6, 1, 'expoOut'))},
+         {'type': 'arrow', 'path': d.get('arrowPath', [[1150, 360], [450, 230], [-260, 120]]), 'width': d.get('arrowWidth', 190), 'head': {'len': 260, 'width': 440}, 'fill': d.get('arrowColor', RED), 'rail': d.get('railColor', GOLD), 'railWidth': 0.1, 'at': [0, 0, 8], 'progress': keys((0, 0), (0.6, 1, 'expoOut'))},
          {'type': 'label', 'lines': [{'text': d.get('kicker', 'RUN TO'), 'font': 'display', 'size': 44, 'color': WHITE}, {'text': d['word'], 'font': 'heavy', 'size': 120, 'color': WHITE}], 'align': 'left',
           'at': [420, 250, 9], 'roll': 10, 'distress': 0.25, 'in': {'at': 0.35, 'dur': 0.3, 'from': {'opacity': 0, 'offset': [200, 0, 0]}}}]
     return [{'world': 'screen', 'bg': '#141414', 'camera': {'keys': [{'t': 0, 'x': d.get('fromX', 160), 'zoom': 1.0}, {'t': dur, 'x': d.get('toX', -60), 'zoom': 1.06, 'ease': 'out'}]}, 'layers': L}]
@@ -300,7 +307,11 @@ def photo_cards(sc, ctx):
     if d.get('cutout'): L.append({'type': 'sprite', 'image': d['cutout'], 'w': d.get('cutoutW', 1500), 'at': d.get('cutoutAt', [-200, -560, 1]), 'pivot': 'bottom', 'gray': 1})
     x = d.get('x0', -650)
     for i, c in enumerate(d['cards']):
-        w = c.get('w', 760); h = w / ctx['aspect'](c['image'])
+        w = c.get('w', 760)
+        aspect = c.get('aspect', ctx['aspect'](c['image']))
+        if isinstance(aspect, bool) or not isinstance(aspect, (int, float)) or not math.isfinite(aspect) or aspect <= 0:
+            raise ValueError('photo_cards: aspect debe ser una proporción positiva')
+        h = w / aspect
         L.append({'type': 'shape', 'kind': 'rect', 'w': w + 16, 'h': h + 16, 'color': '#e9e5dc', 'at': [x, c.get('y', 0), 1.5 + i], 'roll': c.get('roll', 0), 't0': c.get('t', 0),
                   'in': {'at': c.get('t', 0), 'dur': 0.4, 'ease': 'expoOut', 'from': {'offset': [0, -120, 0], 'opacity': 0}}})
         L.append({'type': 'sprite', 'image': c['image'], 'w': w, 'at': [x, c.get('y', 0), 2 + i], 'pivot': 'center', 'gray': 1, 'contrast': 1.15, 'flicker': 0.3, 'roll': c.get('roll', 0),
@@ -324,7 +335,7 @@ def diary(sc, ctx):
          {'type': 'label', 'lines': [{'text': d.get('title', 'Field Diary'), 'font': 'hand', 'size': 74, 'color': '#2c2a26'}, {'text': d.get('years', "'42–45"), 'font': 'hand', 'size': 60, 'color': '#2c2a26'}],
           'at': keys((0, [-340, 200, 6]), (go, [-320, 190, 6]), (dur, [-240, -690, 6], 'in')), 'roll': keys((0, -8), (dur, -26, 'in'))},
          {'type': 'sprite', 'image': d.get('badge', 'cut-badge'), 'w': 210, 'pivot': 'center', 'roll': -10, 'at': keys((0, [-560, -230, 7]), (go, [-540, -240, 7]), (dur, [-470, -1100, 7], 'in'))}]
-    for i in range(5):
+    for i in range(d.get('pages', 5)):
         L.append({'type': 'shape', 'kind': 'rect', 'w': 300, 'h': 380, 'color': '#efebe1', 't0': go, 'at': keys((go, [-260 + i * 60, -60, 8]), (dur, [260 + i * 270, 700 - i * 130, 8], 'out')),
                   'roll': keys((go, -10), (dur, 40 + i * 25, 'out'))})
     return [{'world': 'screen', 'bg': '#1c0505', 'finish': {'desat': 0.7}, 'camera': {'keys': [{'t': 0, 'zoom': 1.0}, {'t': dur, 'zoom': 1.05, 'ease': 'linear'}]}, 'layers': L}]
@@ -334,7 +345,7 @@ def city_plan(sc, ctx):
     """Plano de calles (papel gris) que se inclina y acerca; antesala del mapa."""
     dur = sc['t1'] - sc['t0']; d = sc['data']
     return [{'world': 'screen', 'bg': '#77756f', 'camera': {'keys': [{'t': 0, 'zoom': 1.0, 'pitch': 0, 'rot': 0}, {'t': dur, 'zoom': 1.4, 'pitch': -30, 'rot': 8, 'ease': 'in'}]},
-             'layers': [{'type': 'shape', 'kind': 'streets', 'w': 3200, 'h': 2000, 'res': d.get('res', 4096), 'blocks': d.get('blocks', 64), 'line': d.get('line', 3.5), 'seed': d.get('seed', 8), 'bg': '#86847f', 'color': '#c9c6bf', 'river': '#6a6965', 'at': [0, 0, 0], 'distress': 0.45},
+             'layers': [{'type': 'shape', 'kind': 'streets', 'w': 3200, 'h': 2000, 'res': d.get('res', 4096), 'blocks': d.get('blocks', 64), 'line': d.get('line', 3.5), 'seed': d.get('seed', 8), 'bg': d.get('mapBg', '#86847f'), 'color': d.get('streetColor', '#c9c6bf'), 'river': d.get('riverColor', '#6a6965'), 'at': [0, 0, 0], 'distress': 0.45},
                         {'type': 'label', 'text': d.get('label', ''), 'font': 'type', 'size': 30, 'color': '#2a2a2a', 'at': [180, -90, 2], 'tracking': 0.2}]}]
 
 
@@ -363,12 +374,31 @@ def _until(b, rel):
     return {'t1': rel(b['until'])} if b.get('until') is not None else {}
 
 
+def _flag_definition(sides, beat, item):
+    for scope in (item, beat):
+        if 'flag' in scope:
+            result = {'flag': scope['flag']}
+            if 'design' in scope:
+                result['design'] = deepcopy(scope['design'])
+            return result
+        if 'design' in scope:
+            return {'design': deepcopy(scope['design'])}
+    fallback = sides[item.get('side', beat.get('side', 'own'))]['flag']
+    return {'flag': fallback} if isinstance(fallback, str) else {'design': deepcopy(fallback)}
+
+
+def _flag_options(beat, item):
+    keys = ('h', 'windMps', 'pole', 'poleColor', 'wave', 'speed', 'phase')
+    return {k: item.get(k, beat.get(k)) for k in keys if k in item or k in beat}
+
+
 def _beats_common(k, b, t, rel, L, world):
     """Beats que funcionan igual en globo y en maqueta. Devuelve True si lo atendió."""
     u = _until(b, rel); t1 = u.get('t1')
     if k == 'hud':
         L += hud_text(b['text'], t, t1, y=b.get('y', -200), size=b.get('size', 96), sub=b.get('sub'), sub_size=b.get('subSize', 46), x=b.get('x', 0), type_dur=b.get('typeDur'),
-                      font=b.get('font', 'display'), color=b.get('color', WHITE), rot=b.get('roll', 0))
+                      font=b.get('font', 'display'), color=b.get('color', WHITE), rot=b.get('roll', 0),
+                      fade=b.get('fade', 0.35), tracking=b.get('tracking', 0.02), distress=b.get('distress', 0.15))
     elif k == 'counter':
         L.append({'type': 'label', 'space': 'screen', 'text': b['texts'][0][1], 'texts': [[rel(tt), tx] for tt, tx in b['texts']], 'font': 'slab', 'size': b.get('size', 80), 'color': WHITE,
                   'bg': '#141414', 'pad': [16, 4], 'at': b.get('pos', [560, -120, 0]), 't0': t, **u, 'distress': 0.3, 'depthTest': False})
@@ -436,7 +466,8 @@ def globe_sequence(sc, ctx):
                       'shadow': {'color': 'rgba(0,0,0,0.5)', 'blur': 6, 'y': 2}, 'in': {'at': t, 'dur': 0.4, 'ease': 'expoOut', 'from': {'opacity': 0, 'scale': 1.4}}})
         elif k == 'title':
             L.append(title3d(b['text'], ll(b['at'], b.get('alt', 0)), b.get('size', 1.5), t0=t, heading=b.get('heading', 0), tilt=b.get('tilt', 0), color=b.get('color', RED), stagger=b.get('stagger', 0.05),
-                             t1=u.get('t1'), font=b.get('font', 'display'), rise=b.get('rise', True), face=b.get('face')))
+                             t1=u.get('t1'), font=b.get('font', 'display'), rise=b.get('rise', True), face=b.get('face'),
+                             **{key: b[key] for key in ('order', 'depthTest', 'depth') if key in b}))
         elif k == 'panels':
             for i, p in enumerate(b['items']):
                 tp = rel(p.get('t', b.get('t', T0) + i * b.get('every', 1.6)))
@@ -448,6 +479,9 @@ def globe_sequence(sc, ctx):
                 if p.get('battle'): spec['tag'] = {**rows_battle(*p['battle']), 'pos': p.get('tagPos', [-0.36, -0.12]), 'height': 0.42, 'in': {'at': tp + 0.35, 'dur': 0.3}}
                 if p.get('battle') and p.get('tagForeground'):
                     spec['tag']['foreground'] = True
+                if p.get('battle') and p.get('tagGrounded'):
+                    spec['tag']['grounded'] = True
+                    spec['tag']['surfaceAlt'] = p.get('tagGroundAlt', 0)
                 L.append(spec)
         elif k == 'arrows':
             for i, a in enumerate(b['items']):
@@ -461,8 +495,8 @@ def globe_sequence(sc, ctx):
         elif k == 'flags':
             for i, f in enumerate(b['items']):
                 tf = t + f.get('delay', i * 0.12)
-                L.append({'type': 'flag', 'at': ll(f['at'], 0), 'w': f.get('w', b.get('w', 0.4)), 'design': deepcopy(sides[f.get('side', b.get('side', 'own'))]['flag']), 'heading': f.get('heading', 0), 'face': 'yaw',
-                          'phase': i * 0.7, 't0': tf, 'in': pop(tf, 0.4), 'tilt': f.get('tilt', 0), 'wave': f.get('wave', 0.12), **u})
+                L.append({'type': 'flag', 'at': ll(f['at'], 0), 'w': f.get('w', b.get('w', 0.4)), **_flag_definition(sides, b, f), 'heading': f.get('heading', 0), 'face': 'yaw',
+                          'phase': i * 0.7, 't0': tf, 'in': pop(tf, 0.4), 'tilt': f.get('tilt', 0), 'wave': 0.12, **u, **_flag_options(b, f)})
         elif k == 'tokens':
             for i, p in enumerate(b['items']):
                 L.append({'type': 'shape', 'kind': 'rect', 'w': b.get('w', 0.3), 'h': b.get('h', 0.18), 'color': b.get('color', '#1b1b1b'), 'at': ll(p, 0.08), 'tilt': -90, 'heading': b.get('heading', 0),
@@ -479,6 +513,139 @@ def globe_sequence(sc, ctx):
     if d.get('globe'): shot['globe'] = d['globe']
     if d.get('finish'): shot['finish'] = d['finish']
     return [shot]
+
+# ── entrada reutilizable con vuelo alrededor del globo ─────────────────
+def _geographic_frame(lon, lat):
+    lon, lat = math.radians(lon), math.radians(lat)
+    sl, cl = math.sin(lon), math.cos(lon)
+    sa, ca = math.sin(lat), math.cos(lat)
+    return ((cl, 0, -sl), (-sa * sl, ca, -sa * cl), (ca * sl, sa, ca * cl))
+
+
+def _globe_rotation(origin, destination):
+    source = _geographic_frame(*origin)
+    target = _geographic_frame(*destination)
+
+    def rotate(vector):
+        local = [sum(vector[i] * axis[i] for i in range(3)) for axis in source]
+        return [sum(local[j] * target[j][i] for j in range(3)) for i in range(3)]
+
+    return rotate
+
+
+def _rotate_geo_position(at, rotate):
+    new_position = rotate(_geographic_frame(at[0], at[1])[2])
+    lon = math.degrees(math.atan2(new_position[0], new_position[2]))
+    lat = math.degrees(math.asin(max(-1, min(1, new_position[1]))))
+    return [lon, lat, *at[2:]]
+
+
+def _rotate_geo_heading(at, heading, rotate):
+    east, north, _ = _geographic_frame(at[0], at[1])
+    angle = math.radians(heading)
+    direction = [north[i] * math.cos(angle) + east[i] * math.sin(angle) for i in range(3)]
+    new_direction = rotate(direction)
+    lon, lat = _rotate_geo_position(at, rotate)[:2]
+    new_east, new_north, _ = _geographic_frame(lon, lat)
+    return math.degrees(math.atan2(
+        sum(new_direction[i] * new_east[i] for i in range(3)),
+        sum(new_direction[i] * new_north[i] for i in range(3)),
+    ))
+
+
+def _rotate_camera(camera, rotate, original_headings=None):
+    previous_heading = None
+    previous_lon = None
+    for i, key in enumerate(camera):
+        at = [key['lon'], key['lat']]
+        heading = original_headings[i] if original_headings is not None else key.get('heading', 0)
+        heading = _rotate_geo_heading(at, heading, rotate)
+        if previous_heading is not None:
+            heading += 360 * round((previous_heading - heading) / 360)
+        lon, lat = _rotate_geo_position(at, rotate)[:2]
+        if previous_lon is not None:
+            lon += 360 * round((previous_lon - lon) / 360)
+        key.update(lon=lon, lat=lat, heading=heading)
+        previous_heading, previous_lon = heading, lon
+
+
+def _relocate_globe_camera(camera, destination):
+    """Gira sobre la esfera el vuelo original, conservando el rumbo de cada cámara."""
+    k = 1.15 / 2.55
+    headings = [0, -4 * (4 * k ** 3), -4, 0, 0]
+    _rotate_camera(camera, _globe_rotation([10.5, 51.0], destination), headings)
+    return camera
+
+
+
+def globe_intro(sc, ctx):
+    """Vuelo Three Years reutilizable; tiempos de sus opciones relativos al inicio del plano."""
+    d = sc.get('data', {})
+    start = sc['t0']
+    duration = sc['t1'] - start
+    if duration <= 0:
+        raise ValueError('sets.three-years necesita t1 mayor que t0')
+    caption = d.get('caption', {})
+    title = d.get('title', {})
+    if caption is not None and not isinstance(caption, dict):
+        raise ValueError('sets.three-years: caption debe ser un objeto o null')
+    if title is not None and not isinstance(title, dict):
+        raise ValueError('sets.three-years: title debe ser un objeto o null')
+    title_data = title or {}
+    target = d.get('target', title_data.get('at', [10.5, 51.0]))
+    if (not isinstance(target, (list, tuple)) or len(target) != 2
+            or any(isinstance(n, bool) or not isinstance(n, (int, float)) or not math.isfinite(n) for n in target)
+            or not -180 <= target[0] <= 180 or not -90 <= target[1] <= 90):
+        raise ValueError('sets.three-years: target debe ser [longitud, latitud] en grados')
+
+    scale = duration / 4.85
+    default_camera = [
+        {'t': 0, 'lon': 92, 'lat': 18, 'dist': 82, 'tilt': 0, 'heading': 0, 'dim': 0.45},
+        {'t': 1.15, 'lon': 62, 'lat': 24, 'dist': 76, 'tilt': 10, 'dim': 0, 'ease': 'inOut'},
+        {'t': 2.55, 'lon': 22, 'lat': 33, 'dist': 66, 'tilt': 42, 'heading': -4, 'ease': 'inOut'},
+        {'t': 3.75, 'lon': 11.5, 'lat': 44.5, 'dist': 20, 'tilt': 72, 'heading': 0, 'ease': 'inOut'},
+        {'t': 4.85, 'lon': 10.5, 'lat': 54.2, 'dist': 3.0, 'tilt': 80, 'heading': 0, 'ease': 'in'},
+    ]
+    if 'camera' in d:
+        if not isinstance(d['camera'], list) or not d['camera']:
+            raise ValueError('sets.three-years: camera debe ser una lista no vacía de claves')
+        camera = deepcopy(d['camera'])
+    else:
+        camera = default_camera
+        if list(target) != [10.5, 51.0]:
+            _relocate_globe_camera(camera, target)
+        for key in camera:
+            key['t'] *= scale
+    camera = [{**key, 't': start + key['t']} for key in camera]
+    beats = []
+    if caption is not None and caption.get('text', '3 YEARS LATER'):
+        beats.append({
+            'beat': 'hud', 't': start + caption.get('start', 0.85 * scale),
+            'until': start + caption.get('end', 3.55 * scale),
+            'text': caption.get('text', '3 YEARS LATER'),
+            'x': caption.get('x', 0), 'y': caption.get('y', -90), 'size': caption.get('size', 92),
+            'font': caption.get('font', 'display'), 'color': caption.get('color', WHITE),
+            'typeDur': caption.get('typeDur', 1.0 * scale),
+            **{key: caption[key] for key in ('sub', 'subSize', 'roll', 'fade', 'tracking', 'distress') if key in caption},
+        })
+    if title is not None and title.get('text', 'GERMANY'):
+        beats.append({
+            'beat': 'title', 't': start + title.get('start', 2.15 * scale),
+            'text': title.get('text', 'GERMANY'), 'at': title.get('at', target),
+            'size': title.get('size', 6.5), 'stagger': title.get('stagger', 0.06 * scale),
+            'font': title.get('font', 'display'), 'color': title.get('color', RED),
+            'heading': title.get('heading', 0), 'tilt': title.get('tilt', 0),
+            'rise': title.get('rise', True),
+            **{key: title[key] for key in ('depth', 'order', 'depthTest') if key in title},
+        })
+    globe_data = {'camera': camera, 'beats': beats}
+    for key in ('globe', 'finish', 'spline'):
+        if key in d:
+            globe_data[key] = deepcopy(d[key])
+    if 'shake' in d:
+        globe_data['shake'] = [{**item, 'at': start + item.get('at', 0)} for item in d['shake']]
+    return globe_sequence({**sc, 'data': globe_data}, ctx)
+
 
 
 def stage_sequence(sc, ctx):
@@ -499,7 +666,12 @@ def stage_sequence(sc, ctx):
         elif k == 'panels':
             for i, p in enumerate(b['items']):
                 tp = rel(p.get('t', b.get('t', T0) + i * b.get('every', 0.8)))
-                w = p.get('w', b.get('w', 3.2)); h = w / ctx['aspect'](p['image']); lift = p.get('lift', b.get('lift', 0.4))
+                w = p.get('w', b.get('w', 3.2))
+                aspect = p.get('aspect', ctx['aspect'](p['image']))
+                if not isinstance(aspect, (int, float)) or not math.isfinite(aspect) or aspect <= 0:
+                    raise ValueError('panel: aspect debe ser una proporción positiva')
+                h = w / aspect
+                lift = p.get('lift', b.get('lift', 0.4))
                 spec = {'type': 'panel', 'image': p['image'], 'w': w, 'at': p['at'], 'heading': p.get('heading', 0), 'lift': lift, 'flicker': 0.3, 'border': 0.01,
                         'kb': keys((tp, [1.06, 0, 0]), (tp + 6, [1.2, 0.03, 0], 'linear')), 't0': tp - 0.01, **_until(p, rel),
                         'in': {'at': tp, 'dur': 0.5, 'ease': 'expoOut', 'from': {'offset': [0, -0.8, 0], 'opacity': 0}}}
@@ -513,9 +685,8 @@ def stage_sequence(sc, ctx):
         elif k == 'flags':
             for i, f in enumerate(b['items']):
                 tf = t + f.get('delay', i * 0.1)
-                spec = {'type': 'flag', 'at': f['at'], 'w': f.get('w', b.get('w', 1.0)), 'design': deepcopy(sides[f.get('side', b.get('side', 'own'))]['flag']), 'heading': f.get('heading', 0), 'phase': i * 0.9,
-                        't0': tf, 'in': pop(tf, 0.35), **u}
-                if f.get('pole', b.get('pole')) is not None: spec['pole'] = f.get('pole', b.get('pole'))
+                spec = {'type': 'flag', 'at': f['at'], 'w': f.get('w', b.get('w', 1.0)), **_flag_definition(sides, b, f), 'heading': f.get('heading', 0), 'phase': i * 0.9,
+                        't0': tf, 'in': pop(tf, 0.35), **u, **_flag_options(b, f)}
                 L.append(spec)
         elif k == 'tags':
             for i, g in enumerate(b['items']):
@@ -556,9 +727,496 @@ def stage_sequence(sc, ctx):
     if d.get('finish'): shot['finish'] = d['finish']
     return [shot]
 
+# ── escenarios reutilizables del catálogo ─────────────────────────────
+def _scale_set_layer(layer, scale):
+    """Escala tiempos de una capa sin alterar sus valores ni coordenadas."""
+    for field in ('t0', 't1', 'from', 'to', 'inAt', 'outAt', 'fadeIn', 'fadeOut', 'dur', 'stagger'):
+        if isinstance(layer.get(field), (int, float)):
+            layer[field] = round(layer[field] * scale, 4)
+    for field in KEYED:
+        if is_keys(layer.get(field)):
+            layer[field] = [[round(frame[0] * scale, 4), *frame[1:]] for frame in layer[field]]
+    for field in ('in', 'out', 'letters'):
+        if isinstance(layer.get(field), dict):
+            for prop in ('at', 'dur', 'stagger'):
+                if isinstance(layer[field].get(prop), (int, float)):
+                    layer[field][prop] = round(layer[field][prop] * scale, 4)
+    for burst in layer.get('bursts', []):
+        for prop in ('at', 'window'):
+            if isinstance(burst.get(prop), (int, float)):
+                burst[prop] = round(burst[prop] * scale, 4)
+    if 'texts' in layer:
+        layer['texts'] = [[round(t * scale, 4), text] for t, text in layer['texts']]
+
+
+def _scale_set_times(data, scale):
+    def scale_fields(obj, fields):
+        for field in fields:
+            if isinstance(obj.get(field), (int, float)):
+                obj[field] = round(obj[field] * scale, 4)
+
+    for key in data.get('camera', []):
+        scale_fields(key, ('t',))
+    for item in data.get('backdrops', []):
+        scale_fields(item, ('t0', 't1', 'fadeIn', 'fadeOut'))
+    for clip in data.get('clips', []):
+        scale_fields(clip, ('t0',))
+        if scale != 1:
+            for layer in clip.get('layers', []):
+                _scale_set_layer(layer, scale)
+            for shake in clip.get('shake', []):
+                scale_fields(shake, ('at', 'dur'))
+    for beat in data.get('beats', []):
+        scale_fields(beat, ('t', 'until', 'dur', 'delay', 'every', 'stagger', 'window', 'typeDur'))
+        for item in beat.get('items', []):
+            if isinstance(item, dict):
+                scale_fields(item, ('t', 'until', 'dur', 'delay', 'window'))
+                if beat.get('beat') == 'sprites' and scale != 1:
+                    for field in KEYED:
+                        if is_keys(item.get(field)):
+                            item[field] = [[round(frame[0] * scale, 4), *frame[1:]] for frame in item[field]]
+        if beat.get('beat') == 'counter':
+            beat['texts'] = [[round(t * scale, 4), text] for t, text in beat.get('texts', [])]
+        if scale != 1:
+            for layer in beat.get('layers', []):
+                _scale_set_layer(layer, scale)
+    for item in data.get('shake', []):
+        scale_fields(item, ('at', 'dur'))
+
+
+def _absolute_set_times(data, start):
+    def shift(obj, fields):
+        for field in fields:
+            if isinstance(obj.get(field), (int, float)):
+                obj[field] = round(start + obj[field], 4)
+
+    for key in data.get('camera', []):
+        shift(key, ('t',))
+    for item in data.get('backdrops', []):
+        shift(item, ('t0', 't1'))
+    for clip in data.get('clips', []):
+        shift(clip, ('t0',))
+        if 'layers' in clip:
+            clip['layers'] = [shift_layer(layer, start) for layer in clip['layers']]
+    for beat in data.get('beats', []):
+        shift(beat, ('t', 'until'))
+        for item in beat.get('items', []):
+            if isinstance(item, dict):
+                shift(item, ('t', 'until'))
+                if beat.get('beat') == 'sprites':
+                    for field in KEYED:
+                        if field in item:
+                            item[field] = shift_keys(item[field], start)
+        if beat.get('beat') == 'counter':
+            beat['texts'] = [[round(start + t, 4), text] for t, text in beat.get('texts', [])]
+    for item in data.get('shake', []):
+        shift(item, ('at',))
+
+
+def _relocate_set_layer(layer, rotate):
+    """Traslada capas geográficas directas, preservando sus orientaciones y altitud."""
+    if layer.get('space') == 'screen':
+        return
+    at = layer.get('at')
+    if isinstance(at, dict) and 'lon' in at and 'lat' in at:
+        coordinates = [at['lon'], at['lat']]
+        lon, lat = _rotate_geo_position(coordinates, rotate)[:2]
+        layer['at'] = {**at, 'lon': lon, 'lat': lat}
+    elif isinstance(at, list) and len(at) >= 2 and all(isinstance(v, (int, float)) for v in at[:2]):
+        coordinates = at[:2]
+        layer['at'] = _rotate_geo_position(at, rotate)
+    else:
+        return
+    if layer.get('face') in ('yaw', 'camera'):
+        return
+    for key in ('heading', 'portraitHeading'):
+        heading = layer.get(key)
+        if isinstance(heading, (int, float)) and not isinstance(heading, bool):
+            # El rumbo de una capa gira desde el este hacia el norte, opuesto al de cámara.
+            layer[key] = -_rotate_geo_heading(coordinates, -heading, rotate)
+        elif is_keys(heading):
+            layer[key] = [[frame[0], -_rotate_geo_heading(coordinates, -frame[1], rotate), *frame[2:]]
+                          for frame in heading]
+
+
+def _relocate_map_set(data, origin, destination):
+    rotate = _globe_rotation(origin, destination)
+    _rotate_camera(data.get('camera', []), rotate)
+    for beat in data.get('beats', []):
+        kind = beat.get('beat')
+        if kind == 'territory':
+            continue
+        at = beat.get('at')
+        if isinstance(at, list) and len(at) >= 2:
+            face = beat.get('face', 'yaw' if kind == 'tag' else None)
+            if kind in ('title', 'roundel', 'label', 'tag') and face not in ('yaw', 'camera'):
+                beat['heading'] = -_rotate_geo_heading(at, -beat.get('heading', 0), rotate)
+            beat['at'] = _rotate_geo_position(at, rotate)
+        if isinstance(beat.get('path'), list):
+            beat['path'] = [_rotate_geo_position(p, rotate) for p in beat['path']]
+        for layer in beat.get('layers', []):
+            _relocate_set_layer(layer, rotate)
+        if kind == 'tokens':
+            beat['items'] = [_rotate_geo_position(item, rotate) for item in beat.get('items', [])]
+            continue
+        for item in beat.get('items', []):
+            if not isinstance(item, dict):
+                continue
+            at = item.get('at')
+            if isinstance(at, list) and len(at) >= 2:
+                if kind == 'panels' and item.get('face') not in ('yaw', 'camera'):
+                    item['heading'] = -_rotate_geo_heading(at, -item.get('heading', 0), rotate)
+                item['at'] = _rotate_geo_position(at, rotate)
+            if isinstance(item.get('path'), list):
+                item['path'] = [_rotate_geo_position(p, rotate) for p in item['path']]
+
+
+def _replace_set_values(value, images, flags, preset_assets):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key in ('image', 'train', 'ground', 'paper', 'cutout', 'emblem', 'badge', 'cloth') and isinstance(item, str):
+                image_id = next((name for name, spec in preset_assets.items() if spec['file'] == item), item)
+                value[key] = images.get(item, images.get(image_id, item))
+            elif key == 'flag' and isinstance(item, str):
+                value[key] = flags.get(item, item)
+            else:
+                _replace_set_values(item, images, flags, preset_assets)
+    elif isinstance(value, list):
+        for item in value:
+            _replace_set_values(item, images, flags, preset_assets)
+
+
+def _formation_offset(layers, offset, name):
+    """Mueve conjuntamente los sprites de aviones y bombas conservando sus rutas."""
+    if (not isinstance(offset, (list, tuple)) or len(offset) != 3
+            or any(isinstance(n, bool) or not isinstance(n, (int, float)) or not math.isfinite(n) for n in offset)):
+        raise ValueError(f'sets.{name}: formationOffset debe ser [x,y,z]')
+    def translate(position):
+        if isinstance(position, list) and len(position) >= 3 and all(isinstance(v, (int, float)) for v in position[:3]):
+            return [position[i] + offset[i] for i in range(3)] + position[3:]
+        return position
+    for layer in layers:
+        if layer.get('type', 'sprite') != 'sprite':
+            continue
+        at = layer.get('at')
+        if is_keys(at):
+            layer['at'] = [[frame[0], translate(frame[1]), *frame[2:]] for frame in at]
+        elif isinstance(at, list):
+            layer['at'] = translate(at)
+
+
+def reusable_screen_set(sc, ctx, preset, options):
+    """Plantilla 2D: parámetros simples y, opcionalmente, capas/cámara completas."""
+    name = sc['recipe'].removeprefix('sets.')
+    duration = sc['t1'] - sc['t0']
+    if duration <= 0:
+        raise ValueError(f'sets.{name}: t1 debe ser mayor que t0')
+    ratio = duration / preset['duration']
+    images = options.get('images', {})
+    if not isinstance(images, dict) or any(not isinstance(k, str) or not isinstance(v, str) or not v for k, v in images.items()):
+        raise ValueError(f'sets.{name}: images necesita claves y rutas de imagen')
+    special = {'images', 'layers', 'camera', 'finish', 'formationOffset'}
+    if name == 'victory':
+        special.add('texts')
+    data = deepcopy(preset['data'])
+    data.update(deepcopy({key: value for key, value in options.items() if key not in special}))
+    if name == 'stamp-1945' and (not isinstance(data.get('year'), str) or len(data['year']) != 4):
+        raise ValueError('sets.stamp-1945: year debe tener cuatro caracteres')
+    if name == 'push' and (not isinstance(data.get('words'), list) or not data['words']):
+        raise ValueError('sets.push: words debe ser una lista no vacía')
+    if name in ('photo-cards', 'paper-reichstag'):
+        cards = data.get('cards')
+        if not isinstance(cards, list) or not cards or any(not isinstance(card, dict) or not isinstance(card.get('image'), str) or not card['image'] for card in cards):
+            raise ValueError(f'sets.{name}: cards debe contener al menos una imagen')
+    if name == 'diary':
+        fly_at, pages = data.get('flyAt', 0.55), data.get('pages', 5)
+        if isinstance(fly_at, bool) or not isinstance(fly_at, (int, float)) or not math.isfinite(fly_at) or not 0 <= fly_at <= 1:
+            raise ValueError('sets.diary: flyAt debe estar entre 0 y 1')
+        if isinstance(pages, bool) or not isinstance(pages, int) or not 0 <= pages <= 30:
+            raise ValueError('sets.diary: pages debe ser un entero entre 0 y 30')
+    if name == 'victory' and 'texts' in options:
+        texts = options['texts']
+        if not isinstance(texts, list) or len(texts) > len(data.get('closingLayers', [])):
+            raise ValueError('sets.victory: texts debe contener listas de líneas, una por rótulo')
+        for layer, lines in zip(data.get('closingLayers', []), texts):
+            if lines is None:
+                continue
+            if not isinstance(lines, list) or len(lines) > len(layer.get('lines', [])) or any(not isinstance(line, str) for line in lines):
+                raise ValueError('sets.victory: cada rótulo necesita una lista de textos')
+            for row, text in zip(layer['lines'], lines):
+                row['text'] = text
+    if name == 'old-young-weak':
+        parts = data.get('parts')
+        if not isinstance(parts, list) or not parts:
+            raise ValueError('sets.old-young-weak: parts debe ser una lista no vacía')
+        previous = -1
+        for part in parts:
+            if not isinstance(part, dict) or not isinstance(part.get('image'), str) or not isinstance(part.get('word'), str):
+                raise ValueError('sets.old-young-weak: cada parte necesita image, word y t')
+            t = part.get('t')
+            if isinstance(t, bool) or not isinstance(t, (int, float)) or not math.isfinite(t) or t < 0 or t <= previous:
+                raise ValueError('sets.old-young-weak: los tiempos de parts deben ser crecientes')
+            previous = t
+        last_time = previous if 'parts' in options else previous * ratio
+        frame_time = data.get('frameAt', 4.2)
+        if 'frameAt' not in options:
+            frame_time *= ratio
+        if not isinstance(frame_time, (int, float)) or not math.isfinite(frame_time) or last_time >= frame_time:
+            raise ValueError('sets.old-young-weak: frameAt debe ser posterior a la última parte')
+
+    # La composición se genera con su duración original y luego se escala. Los
+    # tiempos explícitos del usuario ya son locales a la duración elegida.
+    if ratio != 1:
+        if 'words' in options:
+            for word in data.get('words', []):
+                if isinstance(word.get('at'), (int, float)):
+                    word['at'] /= ratio
+        if 'parts' in options:
+            for part in data.get('parts', []):
+                part['t'] /= ratio
+        for field in ('cards', 'arrows'):
+            if field in options:
+                for item in data.get(field, []):
+                    if isinstance(item, dict) and isinstance(item.get('t'), (int, float)):
+                        item['t'] /= ratio
+        if 'closingLayers' in options:
+            for layer in data.get('closingLayers', []):
+                _scale_set_layer(layer, 1 / ratio)
+        for key in ('fadeAt', 'fadeDur'):
+            if key in options and isinstance(data.get(key), (int, float)):
+                data[key] /= ratio
+        for key in ('frameAt', 'bloodAt'):
+            if key in options and isinstance(data.get(key), (int, float)):
+                data[key] /= ratio
+    _replace_set_values(data, images, {}, preset['assets'])
+    ctx.setdefault('bundled_art', {}).update(deepcopy(preset['assets']))
+    base = {'banner': banner, 'stencil_collage': stencil_collage,
+            'emblem_stamp': emblem_stamp, 'cutout_collage': cutout_collage,
+            'photo_cards': photo_cards, 'diary': diary, 'bars_title': bars_title,
+            'insignia': insignia, 'city_plan': city_plan, 'sunburst_title': sunburst_title,
+            'run_to': run_to, 'finale': finale, 'screen': screen}[preset['source_recipe']]
+    shots = base({**sc, 't0': 0, 't1': preset['duration'], 'data': data}, ctx)
+    shot = shots[0]
+    if ratio != 1:
+        for layer in shot.get('layers', []):
+            _scale_set_layer(layer, ratio)
+        camera = shot.get('camera', {})
+        for frame in camera.get('keys', []):
+            if isinstance(frame.get('t'), (int, float)):
+                frame['t'] = round(frame['t'] * ratio, 4)
+        for shake in camera.get('shake', []):
+            for key in ('at', 'dur'):
+                if isinstance(shake.get(key), (int, float)):
+                    shake[key] = round(shake[key] * ratio, 4)
+    if 'layers' in options:
+        if not isinstance(options['layers'], list):
+            raise ValueError(f'sets.{name}: layers debe ser una lista')
+        shot['layers'] = deepcopy(options['layers'])
+    if 'camera' in options:
+        if not isinstance(options['camera'], dict):
+            raise ValueError(f'sets.{name}: camera debe ser un objeto')
+        shot['camera'] = deepcopy(options['camera'])
+    if 'finish' in options:
+        if not isinstance(options['finish'], dict):
+            raise ValueError(f'sets.{name}: finish debe ser un objeto')
+        shot['finish'] = deepcopy(options['finish'])
+    if 'formationOffset' in options:
+        if name != 'bomber-close':
+            raise ValueError(f'sets.{name}: formationOffset solo se usa en bombarderos')
+        _formation_offset(shot['layers'], options['formationOffset'], name)
+    _replace_set_values(shot, images, {}, preset['assets'])
+    if 'portrait' not in sc and preset.get('portrait'):
+        camera = shot.setdefault('camera', {})
+        for source, dest in (('width', 'portraitWidth'), ('fovScale', 'portraitFovScale'), ('fov', 'portraitFov')):
+            if source in preset['portrait']:
+                camera.setdefault(dest, preset['portrait'][source])
+    if 'in' not in sc and preset.get('in'):
+        shot['in'] = deepcopy(preset['in'])
+    return shots
+
+
+def reusable_set(sc, ctx):
+    """Compone un escenario del catálogo con tiempos locales y datos sustituibles."""
+    name = sc['recipe'].removeprefix('sets.')
+    path = Path(__file__).resolve().parent.parent / 'presets/set-demos.json'
+    preset = json.loads(path.read_text())['sets'][name]
+    options = sc.get('data', {})
+    if not isinstance(options, dict):
+        raise ValueError(f'sets.{name}: data debe ser un objeto')
+    if preset['world'] == 'screen':
+        return reusable_screen_set(sc, ctx, preset, options)
+    duration = sc['t1'] - sc['t0']
+    if duration <= 0:
+        raise ValueError(f'sets.{name}: t1 debe ser mayor que t0')
+    data = deepcopy(preset['data'])
+    _scale_set_times(data, duration / preset['duration'])
+
+    for key in ('camera', 'backdrops', 'beats', 'clips', 'zoom', 'globe', 'finish', 'spline', 'shake', 'fog', 'bg'):
+        if key in options:
+            data[key] = deepcopy(options[key])
+    if 'formationOffset' in options:
+        if name != 'bombers':
+            raise ValueError(f'sets.{name}: formationOffset solo se usa en bombarderos')
+        for beat in data.get('beats', []):
+            if beat.get('beat') == 'sprites':
+                _formation_offset(beat.get('items', []), options['formationOffset'], name)
+
+    if preset['world'] == 'footage':
+        clips = data.get('clips')
+        if not isinstance(clips, list) or not clips:
+            raise ValueError(f'sets.{name}: clips debe ser una lista no vacía')
+        previous = -1
+        for clip in clips:
+            if not isinstance(clip, dict) or not isinstance(clip.get('image'), str) or not clip['image']:
+                raise ValueError(f'sets.{name}: cada clip necesita una imagen')
+            t = clip.get('t0')
+            if (isinstance(t, bool) or not isinstance(t, (int, float)) or not math.isfinite(t)
+                    or not previous < t < duration):
+                raise ValueError(f'sets.{name}: clips necesita tiempos t0 crecientes dentro de la duración')
+            previous = t
+        if clips[0]['t0'] != 0:
+            raise ValueError(f'sets.{name}: el primer clip debe comenzar en t0 = 0')
+
+    target = options.get('target', preset.get('target'))
+    if 'relocate' in options and not isinstance(options['relocate'], bool):
+        raise ValueError(f'sets.{name}: relocate debe ser true o false')
+    if 'target' in options:
+        if preset['world'] != 'globe':
+            raise ValueError(f'sets.{name}: target solo se usa en escenarios de globo')
+        if (not isinstance(target, (list, tuple)) or len(target) != 2
+                or any(isinstance(n, bool) or not isinstance(n, (int, float)) or not math.isfinite(n) for n in target)
+                or not -180 <= target[0] <= 180 or not -90 <= target[1] <= 90):
+            raise ValueError(f'sets.{name}: target debe ser [longitud, latitud] en grados')
+        if list(target) != preset['target'] and options.get('relocate', True):
+            _relocate_map_set(data, preset['target'], target)
+            # Los países reales se indican para el nuevo lugar; no se trasladan fronteras históricas.
+            data['beats'] = [b for b in data.get('beats', []) if b.get('beat') != 'territory']
+
+    if 'territory' in options:
+        if preset['world'] != 'globe':
+            raise ValueError(f'sets.{name}: territory solo se usa en escenarios de globo')
+        territory = options['territory']
+        if territory is not None and not isinstance(territory, dict):
+            raise ValueError(f'sets.{name}: territory debe ser un objeto o null')
+        beats = data.get('beats', [])
+        first = next((i for i, beat in enumerate(beats) if beat.get('beat') == 'territory'), 0)
+        beats = [beat for beat in beats if beat.get('beat') != 'territory']
+        if territory is not None:
+            spec = {'beat': 'territory', 't': 0, 'origin': target}
+            spec.update(deepcopy(territory))
+            spec['beat'] = 'territory'
+            beats.insert(first, spec)
+        data['beats'] = beats
+
+    if 'labels' in options:
+        labels = options['labels']
+        if not isinstance(labels, list):
+            raise ValueError(f'sets.{name}: labels debe ser una lista')
+        targets = []
+        for beat in data.get('beats', []):
+            if beat.get('beat') == 'label':
+                targets.append(beat)
+            targets.extend(layer for layer in beat.get('layers', []) if layer.get('type') == 'label')
+        if len(labels) > len(targets):
+            raise ValueError(f'sets.{name}: labels tiene más entradas que rótulos')
+        for layer, replacement in zip(targets, labels):
+            if replacement is None:
+                continue
+            if isinstance(replacement, str):
+                replacement = {'text': replacement}
+            if not isinstance(replacement, dict) or 'beat' in replacement or 'type' in replacement:
+                raise ValueError(f'sets.{name}: cada label debe ser texto, objeto o null')
+            replacement = deepcopy(replacement)
+            existing_lines = layer.get('portraitLines')
+            lines = replacement.pop('portraitLines', None)
+            if lines is None and existing_lines and 'text' in replacement:
+                text = replacement['text']
+                if not isinstance(text, str):
+                    raise ValueError(f'sets.{name}: el texto de label debe ser una cadena')
+                words = text.split()
+                if len(words) > 1:
+                    pivot = min(range(1, len(words)), key=lambda i: abs(len(' '.join(words[:i])) - len(' '.join(words[i:]))))
+                    lines = [' '.join(words[:pivot]), ' '.join(words[pivot:])]
+                else:
+                    lines = [text, '']
+            if lines is not None:
+                if not isinstance(lines, list) or not lines:
+                    raise ValueError(f'sets.{name}: portraitLines debe ser una lista no vacía')
+                normalized = []
+                for i, line in enumerate(lines):
+                    style = deepcopy(existing_lines[min(i, len(existing_lines) - 1)]) if existing_lines else {}
+                    if isinstance(line, str):
+                        style['text'] = line
+                    elif isinstance(line, dict):
+                        style.update(line)
+                    else:
+                        raise ValueError(f'sets.{name}: cada línea móvil debe ser texto u objeto')
+                    normalized.append(style)
+                replacement['portraitLines'] = normalized
+            layer.update(replacement)
+
+    if 'texts' in options:
+        texts = options['texts']
+        if not isinstance(texts, list):
+            raise ValueError(f'sets.{name}: texts debe ser una lista')
+        targets = [b for b in data.get('beats', []) if b.get('beat') in ('hud', 'title')]
+        if len(texts) > len(targets):
+            raise ValueError(f'sets.{name}: texts tiene más entradas que rótulos')
+        for beat, replacement in zip(targets, texts):
+            if replacement is None:
+                continue
+            if isinstance(replacement, str):
+                beat['text'] = replacement
+            elif isinstance(replacement, dict):
+                if 'beat' in replacement:
+                    raise ValueError(f'sets.{name}: texts no cambia el tipo de beat')
+                beat.update(deepcopy(replacement))
+            else:
+                raise ValueError(f'sets.{name}: cada texto debe ser cadena, objeto o null')
+
+    images = options.get('images', {})
+    flags = options.get('flags', {})
+    if not isinstance(images, dict) or not isinstance(flags, dict):
+        raise ValueError(f'sets.{name}: images y flags deben ser objetos')
+    if any(not isinstance(k, str) or not isinstance(v, str) or not v for k, v in images.items()):
+        raise ValueError(f'sets.{name}: images necesita claves y rutas de imagen')
+    if any(not isinstance(k, str) or not isinstance(v, str) or not v for k, v in flags.items()):
+        raise ValueError(f'sets.{name}: flags necesita identificadores de bandera')
+    _replace_set_values(data, images, flags, preset['assets'])
+    ctx.setdefault('bundled_art', {}).update(deepcopy(preset['assets']))
+    _absolute_set_times(data, sc['t0'])
+    sequence = {'stage': stage_sequence, 'globe': globe_sequence, 'footage': footage}[preset['world']]
+    shots = sequence({**sc, 'data': data}, ctx)
+    if 'portrait' not in sc and preset.get('portrait'):
+        camera = shots[0].setdefault('camera', {})
+        for source, dest in (('width', 'portraitWidth'), ('fovScale', 'portraitFovScale'), ('fov', 'portraitFov')):
+            if source in preset['portrait']:
+                camera.setdefault(dest, preset['portrait'][source])
+    if 'in' not in sc and preset.get('in'):
+        shots[0]['in'] = deepcopy(preset['in'])
+    return shots
+
+
 
 RECIPES = {
     'insignia': insignia, 'footage': footage, 'stencil_collage': stencil_collage, 'emblem_stamp': emblem_stamp, 'cutout_collage': cutout_collage,
     'banner': banner, 'bars_title': bars_title, 'sunburst_title': sunburst_title, 'run_to': run_to, 'photo_cards': photo_cards, 'diary': diary,
-    'city_plan': city_plan, 'finale': finale, 'screen': screen, 'globe_sequence': globe_sequence, 'stage_sequence': stage_sequence,
+    'city_plan': city_plan, 'finale': finale, 'screen': screen, 'globe_sequence': globe_sequence, 'sets.three-years': globe_intro, 'stage_sequence': stage_sequence,
+    'sets.barbarossa': reusable_set, 'sets.typhoon': reusable_set, 'sets.casualties': reusable_set, 'sets.stalingrad': reusable_set, 'sets.seelow': reusable_set,
+    'sets.years': reusable_set, 'sets.allied': reusable_set,
+    'sets.explosions': reusable_set, 'sets.seelow-top': reusable_set,
+    'sets.assault-cuts': reusable_set, 'sets.offensive': reusable_set, 'sets.train': reusable_set,
+    'sets.archive-1': reusable_set, 'sets.defenses': reusable_set, 'sets.target': reusable_set,
+    'sets.street-war': reusable_set, 'sets.berlin-map': reusable_set, 'sets.street-assault': reusable_set,
+    'sets.banner': reusable_set, 'sets.push': reusable_set, 'sets.stamp-1945': reusable_set,
+    'sets.old-young-weak': reusable_set,
+    'sets.archive-2': reusable_set, 'sets.reichstag-model': reusable_set, 'sets.photo-cards': reusable_set,
+    'sets.fast-cuts': reusable_set, 'sets.statue-bridge': reusable_set, 'sets.diary': reusable_set,
+    'sets.archive-3': reusable_set, 'sets.bars-seelow': reusable_set, 'sets.tank': reusable_set,
+    'sets.paper-reichstag': reusable_set,
+    'sets.insignia': reusable_set, 'sets.bombers': reusable_set, 'sets.bomber-close': reusable_set,
+    'sets.street-plan': reusable_set, 'sets.archive-dark': reusable_set, 'sets.enter-berlin': reusable_set,
+    'sets.archive-4': reusable_set, 'sets.bars-through': reusable_set, 'sets.archive-5': reusable_set,
+    'sets.interior': reusable_set, 'sets.hitler-dead': reusable_set, 'sets.arrow-down': reusable_set,
+    'sets.run-to': reusable_set, 'sets.archive-6': reusable_set, 'sets.victory': reusable_set,
 }

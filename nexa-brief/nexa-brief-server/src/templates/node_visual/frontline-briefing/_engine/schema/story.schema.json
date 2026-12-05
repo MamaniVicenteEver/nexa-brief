@@ -76,42 +76,108 @@
        "type": "string"
       },
       "flag": {
-       "type": "object",
-       "properties": {
-        "bg": {
-         "type": "string"
-        },
-        "disc": {
-         "type": "string"
-        },
-        "emblemColor": {
-         "type": "string"
-        },
-        "emblem": {
-         "enum": [
-          "badge",
-          "balkenkreuz",
-          "eagle",
-          "hammer-sickle",
-          "iron-cross",
-          "soviet-star",
-          "star-hammer-sickle",
-          "wreath"
-         ]
-        },
-        "discSize": {
-         "type": "number"
-        },
-        "emblemSize": {
-         "type": "number"
-        },
-        "emblemPos": {
-         "type": "array",
-         "items": {
-          "type": "number"
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "bg": {
+           "type": "string"
+          },
+          "image": {
+           "type": "string"
+          },
+          "disc": {
+           "type": "string"
+          },
+          "emblemColor": {
+           "type": "string"
+          },
+          "logo": {
+           "type": "string"
+          },
+          "logoColor": {
+           "type": "string"
+          },
+          "stripes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "minItems": 1
+          },
+          "stripeDirection": {
+           "enum": [
+            "horizontal",
+            "vertical"
+           ]
+          },
+          "discSize": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "discPos": {
+           "type": "array",
+           "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "minItems": 2,
+           "maxItems": 2
+          },
+          "emblem": {
+           "enum": [
+            "badge",
+            "balkenkreuz",
+            "eagle",
+            "hammer-sickle",
+            "iron-cross",
+            "soviet-star",
+            "star-hammer-sickle",
+            "wreath"
+           ]
+          },
+          "emblemSize": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "emblemPos": {
+           "type": "array",
+           "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "minItems": 2,
+           "maxItems": 2
+          },
+          "logoSize": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "logoPos": {
+           "type": "array",
+           "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "minItems": 2,
+           "maxItems": 2
+          }
          }
+        },
+        {
+         "enum": [
+          "alemania-demo",
+          "eeuu",
+          "urss"
+         ]
         }
-       }
+       ]
       }
      }
     },
@@ -143,42 +209,108 @@
        "type": "string"
       },
       "flag": {
-       "type": "object",
-       "properties": {
-        "bg": {
-         "type": "string"
-        },
-        "disc": {
-         "type": "string"
-        },
-        "emblemColor": {
-         "type": "string"
-        },
-        "emblem": {
-         "enum": [
-          "badge",
-          "balkenkreuz",
-          "eagle",
-          "hammer-sickle",
-          "iron-cross",
-          "soviet-star",
-          "star-hammer-sickle",
-          "wreath"
-         ]
-        },
-        "discSize": {
-         "type": "number"
-        },
-        "emblemSize": {
-         "type": "number"
-        },
-        "emblemPos": {
-         "type": "array",
-         "items": {
-          "type": "number"
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "bg": {
+           "type": "string"
+          },
+          "image": {
+           "type": "string"
+          },
+          "disc": {
+           "type": "string"
+          },
+          "emblemColor": {
+           "type": "string"
+          },
+          "logo": {
+           "type": "string"
+          },
+          "logoColor": {
+           "type": "string"
+          },
+          "stripes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "minItems": 1
+          },
+          "stripeDirection": {
+           "enum": [
+            "horizontal",
+            "vertical"
+           ]
+          },
+          "discSize": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "discPos": {
+           "type": "array",
+           "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "minItems": 2,
+           "maxItems": 2
+          },
+          "emblem": {
+           "enum": [
+            "badge",
+            "balkenkreuz",
+            "eagle",
+            "hammer-sickle",
+            "iron-cross",
+            "soviet-star",
+            "star-hammer-sickle",
+            "wreath"
+           ]
+          },
+          "emblemSize": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "emblemPos": {
+           "type": "array",
+           "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "minItems": 2,
+           "maxItems": 2
+          },
+          "logoSize": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "logoPos": {
+           "type": "array",
+           "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "minItems": 2,
+           "maxItems": 2
+          }
          }
+        },
+        {
+         "enum": [
+          "alemania-demo",
+          "eeuu",
+          "urss"
+         ]
         }
-       }
+       ]
       }
      }
     }
@@ -211,42 +343,108 @@
       "type": "string"
      },
      "flag": {
-      "type": "object",
-      "properties": {
-       "bg": {
-        "type": "string"
-       },
-       "disc": {
-        "type": "string"
-       },
-       "emblemColor": {
-        "type": "string"
-       },
-       "emblem": {
-        "enum": [
-         "badge",
-         "balkenkreuz",
-         "eagle",
-         "hammer-sickle",
-         "iron-cross",
-         "soviet-star",
-         "star-hammer-sickle",
-         "wreath"
-        ]
-       },
-       "discSize": {
-        "type": "number"
-       },
-       "emblemSize": {
-        "type": "number"
-       },
-       "emblemPos": {
-        "type": "array",
-        "items": {
-         "type": "number"
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "bg": {
+          "type": "string"
+         },
+         "image": {
+          "type": "string"
+         },
+         "disc": {
+          "type": "string"
+         },
+         "emblemColor": {
+          "type": "string"
+         },
+         "logo": {
+          "type": "string"
+         },
+         "logoColor": {
+          "type": "string"
+         },
+         "stripes": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "minItems": 1
+         },
+         "stripeDirection": {
+          "enum": [
+           "horizontal",
+           "vertical"
+          ]
+         },
+         "discSize": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "discPos": {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+         },
+         "emblem": {
+          "enum": [
+           "badge",
+           "balkenkreuz",
+           "eagle",
+           "hammer-sickle",
+           "iron-cross",
+           "soviet-star",
+           "star-hammer-sickle",
+           "wreath"
+          ]
+         },
+         "emblemSize": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "emblemPos": {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+         },
+         "logoSize": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "logoPos": {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
         }
+       },
+       {
+        "enum": [
+         "alemania-demo",
+         "eeuu",
+         "urss"
+        ]
        }
-      }
+      ]
      }
     }
    }
@@ -390,6 +588,54 @@
        "photo_cards",
        "run_to",
        "screen",
+       "sets.allied",
+       "sets.archive-1",
+       "sets.archive-2",
+       "sets.archive-3",
+       "sets.archive-4",
+       "sets.archive-5",
+       "sets.archive-6",
+       "sets.archive-dark",
+       "sets.arrow-down",
+       "sets.assault-cuts",
+       "sets.banner",
+       "sets.barbarossa",
+       "sets.bars-seelow",
+       "sets.bars-through",
+       "sets.berlin-map",
+       "sets.bomber-close",
+       "sets.bombers",
+       "sets.casualties",
+       "sets.defenses",
+       "sets.diary",
+       "sets.enter-berlin",
+       "sets.explosions",
+       "sets.fast-cuts",
+       "sets.hitler-dead",
+       "sets.insignia",
+       "sets.interior",
+       "sets.offensive",
+       "sets.old-young-weak",
+       "sets.paper-reichstag",
+       "sets.photo-cards",
+       "sets.push",
+       "sets.reichstag-model",
+       "sets.run-to",
+       "sets.seelow",
+       "sets.seelow-top",
+       "sets.stalingrad",
+       "sets.stamp-1945",
+       "sets.statue-bridge",
+       "sets.street-assault",
+       "sets.street-plan",
+       "sets.street-war",
+       "sets.tank",
+       "sets.target",
+       "sets.three-years",
+       "sets.train",
+       "sets.typhoon",
+       "sets.victory",
+       "sets.years",
        "stage_sequence",
        "stencil_collage",
        "sunburst_title"

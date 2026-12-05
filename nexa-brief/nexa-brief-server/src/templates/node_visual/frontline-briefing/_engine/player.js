@@ -9,7 +9,7 @@ const fetchJSON = async url => { const r = await fetch(url); if (!r.ok) throw ne
 let presetsPromise = null;
 export function loadPresets() {
   presetsPromise ??= (async () => {
-    const names = ['fonts', 'looks', 'emblems', 'transitions'];
+    const names = ['fonts', 'looks', 'emblems', 'transitions', 'flags'];
     const vals = await Promise.all(names.map(n => fetchJSON(new URL(`presets/${n}.json`, engineBase))));
     return Object.fromEntries(names.map((n, i) => [n, vals[i]]));
   })();

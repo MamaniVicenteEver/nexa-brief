@@ -109,7 +109,7 @@ async def inspect_video(root: Path, sampled_times: list[float], prepare=None, *,
                 try:
                     format_query = "&formato=movil" if orientation == "9x16" else ""
                     await page.goto(f"{video_url}?t={time_seconds}{format_query}", wait_until="domcontentloaded", timeout=180000)
-                    if selector not in {"#stage canvas", "#stage svg", "canvas[data-sovereign]", "canvas[data-vida]"}:
+                    if selector not in {"#stage canvas", "#stage svg", "canvas[data-sovereign]", "canvas[data-vida]", "canvas[data-frontline]"}:
                         raise ReviewError("unsupported player")
                     await page.wait_for_function("selector => document.querySelectorAll(selector).length > 0", arg=selector, timeout=180000)
                     if selector == "#stage svg":
@@ -119,10 +119,17 @@ async def inspect_video(root: Path, sampled_times: list[float], prepare=None, *,
                         await page.wait_for_function("window.__promo && window.__sovereign", timeout=180000)
                     elif selector == "canvas[data-vida]":
                         await page.wait_for_function("window.__promo && window.__vida", timeout=180000)
+                    elif selector == "canvas[data-frontline]":
+                        await page.wait_for_function("window.__frontline && document.documentElement.dataset.ready === 'true'", timeout=90000)
+                        if await page.evaluate("window.__promo.missingAssets().length || window.__frontline.scene.warnings.length"):
+                            raise ReviewError("Frontline reported missing assets or scene warnings; review the scenes")
                     if prepare is not None:
                         await prepare(page)
-                    captured_frame = await _wait_for_stable_frame(page)
-                    if selector not in {"canvas[data-sovereign]", "canvas[data-vida]"}:
+                    if selector == "canvas[data-frontline]":
+                        captured_frame = await page.screenshot(type="png", timeout=120000)
+                    else:
+                        captured_frame = await _wait_for_stable_frame(page)
+                    if selector not in {"canvas[data-sovereign]", "canvas[data-vida]", "canvas[data-frontline]"}:
                         await page.evaluate(HIDE_EXTERNAL_CANVASES)
                     stage_frame = await page.screenshot(type="png", timeout=300000)
                     if strict and javascript_errors:
@@ -177,10 +184,10 @@ async def _review_production(producer, production_id: str, *, prepare=None) -> N
             captured_frames, occluded_times = {}, []
             for orientation in formats:
                 if orientation == "16x9":
-                    selector = {"promo-silhouette":"#stage svg", "sovereign-reel":"canvas[data-sovereign]", "vida-en-escena":"canvas[data-vida]"}.get(record["design"], "#stage canvas")
+                    selector = {"promo-silhouette":"#stage svg", "sovereign-reel":"canvas[data-sovereign]", "vida-en-escena":"canvas[data-vida]", "frontline-briefing":"canvas[data-frontline]"}.get(record["design"], "#stage canvas")
                     current_frames, blocked_times = await inspect_video(root, sampled_times, prepare=prepare, strict=True, selector=selector)
                 else:
-                    selector = {"sovereign-reel":"canvas[data-sovereign]", "vida-en-escena":"canvas[data-vida]"}.get(record["design"], "#stage canvas")
+                    selector = {"sovereign-reel":"canvas[data-sovereign]", "vida-en-escena":"canvas[data-vida]", "frontline-briefing":"canvas[data-frontline]"}.get(record["design"], "#stage canvas")
                     current_frames, blocked_times = await inspect_video(root, sampled_times, prepare=prepare, strict=True, orientation=orientation, selector=selector)
                 if set(current_frames) != set(sampled_times) or any(is_empty_frame(frame) for frame in current_frames.values()):
                     raise ReviewError(f"the player showed an empty frame in {orientation}; review the scenes")

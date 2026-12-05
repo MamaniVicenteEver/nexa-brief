@@ -22,6 +22,31 @@
    "attribution_required": false
   },
   {
+   "file": "assets/art/cut-bomb.png",
+   "used_as": "recorte animado para el plano bombers",
+   "title": "Recorte horizontal de la imagen adjunta",
+   "author": "no indicado",
+   "source": "imagen adjunta por el usuario; recortada, rotada y reflejada para el demo",
+   "license": "procedencia y licencia de la imagen original sin indicar"
+  },
+  {
+   "file": "_engine/presets/flag-motion.js y _engine/tools/bake_flag_motion.mjs",
+   "used_as": "movimiento de tela de layers.flag",
+   "title": "FlagWaver (movimiento precalculado)",
+   "author": "FlagWaver authors",
+   "source": "https://github.com/krikienoid/flagwaver",
+   "license": "MIT (_engine/tools/flagwaver.LICENSE)",
+   "attribution_required": true
+  },
+  {
+   "file": "_engine/flags/eeuu.svg",
+   "used_as": "bandera de catálogo reutilizable",
+   "title": "Flag of the United States",
+   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States.svg",
+   "license": "dominio público, según la ficha de Wikimedia Commons",
+   "attribution_required": false
+  },
+  {
    "file": "_engine/emblems/*.svg",
    "used_as": "emblemas de bando (estrella, hoz y martillo, cruz de borde blanco, Cruz de Hierro, corona)",
    "title": "Emblemas SVG",

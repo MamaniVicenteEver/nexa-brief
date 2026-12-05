@@ -700,6 +700,7 @@ class ExplainerProducer:
         mcp_creation_key: str | None = None,
         mcp_request_digest: str | None = None,
         external_editorial: bool = False,
+        editorial_locale: str | None = None,
     ) -> dict:
         if external_editorial and (agent or auto_record or batch_id or not_before):
             raise ValueError("La preparación por asistente externo requiere un pedido individual por etapas")
@@ -731,7 +732,7 @@ class ExplainerProducer:
             # de History en un video de Tech): el video pertenece a la categoría desde la que se crea.
             staged_native = external_editorial and (category_path, design) in {
                 ("node_action", "vida-en-escena"), ("node_visual", "promo-silhouette"),
-                ("node_visual", "sovereign-reel")}
+                ("node_visual", "sovereign-reel"), ("node_visual", "frontline-briefing")}
             if design not in available_design_ids() and not staged_native:
                 raise ValueError(f"diseño desconocido: '{design}'")
             from src.core.explainer.native_production import NATIVE_DESIGNS, selected_style
@@ -805,6 +806,9 @@ class ExplainerProducer:
                     f"logs/videos/{video_id}/{production_id}.log", kind="production",
                     production_id=production_id, video_id=video_id,
                 )
+            target_minutes = float(minutes) if short_test or (
+                external_editorial and design == "frontline-briefing" and minutes is not None
+            ) else clamp_minutes(minutes)
             record = {
                 "production_id": production_id,
                 "requested_agent": requested_agent,
@@ -820,7 +824,7 @@ class ExplainerProducer:
                 "folder": folder,
                 "topic": topic.strip(),
                 "description": description.strip(),
-                "target_minutes": float(minutes) if short_test else clamp_minutes(minutes),
+                "target_minutes": target_minutes,
                 "short_test": short_test,
                 "batch_id": batch_id,
                 "batch_parallel": batch_parallel,
@@ -843,6 +847,8 @@ class ExplainerProducer:
                 "created_at": _now(),
                 "updated_at": _now(),
             }
+            if editorial_locale is not None:
+                record["editorial_locale"] = editorial_locale
             if mcp_creation_key is not None:
                 record.update(mcp_creation_key=mcp_creation_key, mcp_request_digest=mcp_request_digest,
                               mcp_creation_complete=False)

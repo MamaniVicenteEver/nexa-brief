@@ -4,7 +4,7 @@ import { ArrowLeft, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useVisualStyles } from "@/features/showcase/hooks/useVisualStyles";
-import { isReviewDemo } from "@/features/templates/lib/preparation-items";
+import { isHumanReviewPending, isReviewDemo } from "@/features/templates/lib/preparation-items";
 import { resolveApiUrl } from "@/infrastructure/api/http-client";
 import { cn } from "@/lib/utils";
 import { MediaPlayerModal } from "@/shared/components/media/MediaPlayerModal";
@@ -143,7 +143,7 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
   const recorded = video.rendered.length > 0;
   const badge = video.scriptReviewRequired
     ? tx("studio.scriptReview")
-    : isReviewDemo(video)
+    : isReviewDemo(video) || isHumanReviewPending(video.status)
       ? t("prep.statusReadyForReview")
       : video.status === "en publicacion"
         ? t("prep.statusAwaitingPublication")

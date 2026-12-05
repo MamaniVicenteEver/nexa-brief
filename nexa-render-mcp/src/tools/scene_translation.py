@@ -359,7 +359,7 @@ _CARA_INSTRUCTION_CONTEXT = _obj({
 
 
 _LIMITS_SCHEMAS: dict[str, _Object] = {
-    "promo-silhouette": _obj(), "sovereign-reel": _obj(), "vida-en-escena": _obj(),
+    "promo-silhouette": _obj(), "sovereign-reel": _obj(), "vida-en-escena": _obj(), "frontline-briefing": _obj(),
     "atlas-en-movimiento": _AEM_LIMITS, "atlas_en_movimiento": _AEM_LIMITS,
     "atlas-cinematico": _AC_LIMITS, "atlas_cinematico": _AC_LIMITS,
     "noticiero": _NEWS_LIMITS, "sandbox-a476d9552a6cf43f01c78eb8": _NEWS_LIMITS,
@@ -382,7 +382,7 @@ _LIMITS_SCHEMAS: dict[str, _Object] = {
     "cara-a-cara": _CARA_LIMITS, "cara_a_cara": _CARA_LIMITS,
 }
 _CONTEXT_SCHEMAS: dict[str, _Object] = {
-    "promo-silhouette": _obj(), "sovereign-reel": _obj(), "vida-en-escena": _obj(),
+    "promo-silhouette": _obj(), "sovereign-reel": _obj(), "vida-en-escena": _obj(), "frontline-briefing": _obj(),
     "atlas-en-movimiento": _AEM_INSTRUCTION_CONTEXT, "atlas_en_movimiento": _AEM_INSTRUCTION_CONTEXT,
     "atlas-cinematico": _AC_INSTRUCTION_CONTEXT, "atlas_cinematico": _AC_INSTRUCTION_CONTEXT,
     "noticiero": _NEWS_INSTRUCTION_CONTEXT, "sandbox-a476d9552a6cf43f01c78eb8": _NEWS_INSTRUCTION_CONTEXT,
@@ -407,7 +407,7 @@ _CONTEXT_SCHEMAS: dict[str, _Object] = {
 
 
 _DESIGNS: dict[str, _Object] = {
-    "promo-silhouette": _obj(), "sovereign-reel": _obj(), "vida-en-escena": _obj(),
+    "promo-silhouette": _obj(), "sovereign-reel": _obj(), "vida-en-escena": _obj(), "frontline-briefing": _obj(),
     # NodeAtlas designs
     "noticiero": _ATLAS_NOTICIERO,
     "sandbox-a476d9552a6cf43f01c78eb8": _ATLAS_NOTICIERO,

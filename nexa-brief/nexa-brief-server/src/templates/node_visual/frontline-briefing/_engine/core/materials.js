@@ -2,6 +2,8 @@
 import * as THREE from '../vendor/three.module.js';
 import { NOISE, FOG_PARS_VERT, FOG_VERT, FOG_PARS_FRAG, FOG_FRAG } from './glsl.js';
 
+export const BARS_OPACITY = 0.75;
+
 export const color = c => new THREE.Color(c ?? '#ffffff');
 
 // Tinta 3D (títulos extruidos, flechas, fichas): cara frontal con desgaste, laterales más oscuros.

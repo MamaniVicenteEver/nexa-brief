@@ -9,7 +9,7 @@ def scene_times(root, design):
     if design == 'promo-silhouette':
         data=json.loads((root/'assets/timeline.json').read_text(encoding='utf-8'))
         return [{'segmento':f's{i:02d}','scene_id':r['id'],'inicio_s':float(r['start']),'texto':r['type']} for i,r in enumerate(data['scenes'][:999],1)]
-    if design == 'sovereign-reel':
+    if design in {'sovereign-reel', 'frontline-briefing'}:
         data=json.loads((root/'assets/scene.json').read_text(encoding='utf-8'))
         return [{'segmento':f's{i:02d}','scene_id':r['id'],'inicio_s':float(r['t0']),'texto':r.get('label','shot')} for i,r in enumerate(data['shots'][:999],1)]
     if design == 'vida-en-escena':

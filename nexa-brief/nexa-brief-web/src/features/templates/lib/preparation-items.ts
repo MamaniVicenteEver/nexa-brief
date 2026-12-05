@@ -1,7 +1,12 @@
 import { ACTIVE_JOB_STATES, type ExplainerVideo } from "@/features/explainer/types";
 import type { ImagePost } from "@/features/image-posts/types";
 
+export function isHumanReviewPending(status: string | null | undefined): boolean {
+  return status === "requiere revisión humana";
+}
+
 export function isPreparedVideo(video: ExplainerVideo): boolean {
+  if (isHumanReviewPending(video.status)) return video.rendered.length === 0;
   if (video.status === "en preparación") return true;
   // El noticiero del asistente espera su paquete de publicación: sigue en Preparación.
   if (video.status === "en publicacion") return true;

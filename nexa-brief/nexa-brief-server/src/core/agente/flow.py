@@ -81,7 +81,7 @@ def creation_options(creation_key, request_digest) -> dict:
             if creation_key is not None else {})
 
 
-async def create(producer, *, category, design, topic, description, minutes, short, character, style=None, voice=None,
+async def create(producer, *, category, design, topic, description, minutes, short, character, style=None, voice=None, locale=None,
                  creation_key=None, request_digest=None) -> dict:
     """Registra el video sin arrancar el productor (no hay agente) y deja la carpeta lista."""
     options = {"category": category, "design": design, "topic": topic, "description": description,
@@ -90,6 +90,8 @@ async def create(producer, *, category, design, topic, description, minutes, sho
         options["style"] = style
     if voice is not None:
         options["voice"] = voice
+    if locale is not None:
+        options["locale"] = locale
     if creation_key is not None:
         options["creation_key"] = creation_key
         options["request_digest"] = request_digest

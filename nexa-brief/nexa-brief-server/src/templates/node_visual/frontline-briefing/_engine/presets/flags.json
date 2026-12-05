@@ -1,0 +1,33 @@
+{
+ "eeuu": {
+  "label": "Estados Unidos",
+  "aspect": 1.9,
+  "design": {
+   "image": "engine:flags/eeuu.svg"
+  }
+ },
+ "urss": {
+  "label": "URSS",
+  "design": {
+   "bg": "#b0141a",
+   "emblem": "star-hammer-sickle",
+   "emblemPos": [
+    0.22,
+    0.3
+   ],
+   "emblemSize": 0.36,
+   "emblemColor": "#e2b84a"
+  }
+ },
+ "alemania-demo": {
+  "label": "Alemania, emblema estilizado del demo",
+  "design": {
+   "bg": "#b0141a",
+   "disc": "#ece9e2",
+   "discSize": 0.3,
+   "emblem": "balkenkreuz",
+   "emblemSize": 0.4,
+   "emblemColor": "#111111"
+  }
+ }
+}

@@ -14,14 +14,31 @@ function isolate(raw, shotId) {
   return { ...raw, duration: dur, captions: null, shots: [{ ...rest, t0: 0, t1: dur }] };
 }
 
+// Los montajes de archivo contienen varios planos con relojes internos propios.
+function isolateSequence(raw, shotIds) {
+  const shots = shotIds.map(id => {
+    const shot = raw.shots.find(s => s.id === id);
+    if (!shot) throw new Error(`plano no encontrado: ${id}`);
+    return shot;
+  });
+  if (!shots.length) throw new Error('montaje sin planos');
+  const start = shots[0].t0;
+  const end = shots[shots.length - 1].t1;
+  return { ...raw, duration: end - start, captions: null, shots: shots.map((shot, index) => {
+    const { in: transition, ...rest } = shot;
+    return { ...rest, ...(index && transition ? { in: transition } : {}), t0: shot.t0 - start, t1: shot.t1 - start };
+  }) };
+}
+
 async function single(id) {
   document.body.className = 'single';
   const comp = await fetchJSON(new URL('showcase/components.json', base));
   const e = comp.entries.find(x => x.id === id); if (!e) throw new Error(`componente desconocido: ${id}`);
   const sceneURL = new URL(e.example.scene, base); let raw = await fetchJSON(sceneURL);
-  if (e.example.shot) raw = isolate(raw, e.example.shot);
+  if (e.example.shots) raw = isolateSequence(raw, e.example.shots);
+  else if (e.example.shot) raw = isolate(raw, e.example.shot);
   const canvas = document.createElement('canvas'); document.body.append(canvas);
-  const aspect = (qs.get('aspect') || '16x9').replace(':', 'x');
+  const aspect = (qs.get('format') || qs.get('aspect') || '16x9').replace(':', 'x');
   const { render, scene } = await mount(canvas, raw, { aspect, maxLong: Number(qs.get('res')) || 1280, baseURL: sceneURL });
   const fit = () => { const k = Math.min(innerWidth / canvas.width, innerHeight / canvas.height); canvas.style.width = canvas.width * k + 'px'; canvas.style.height = canvas.height * k + 'px'; };
   addEventListener('resize', fit); fit();
@@ -30,6 +47,7 @@ async function single(id) {
   window.__promo = { total, seek, scenes: () => [{ t0: 0, t1: total, type: 'shot', seg: { text: e.label } }], prepare: async () => true, release() {}, missingAnchors: () => [], play() {}, pause() {} };
   window.__frontline = { scene, render };
   render(frozen ?? 0); document.documentElement.dataset.ready = 'true';
+  window.parent.postMessage({ type: 'nexa-animation-ready' }, location.origin);
   if (frozen == null) { const loop = () => { render(((performance.now() - start) / 1000) % total); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 }
 
@@ -58,4 +76,4 @@ async function gallery() {
   show(comp.entries.find(x => x.id === qs.get('id')) || comp.entries[0]);
 }
 
-(qs.get('only') ? single(qs.get('only')) : gallery()).catch(err => { const p = document.createElement('p'); p.className = 'error'; p.textContent = err.message; document.body.append(p); console.error(err); });
+(qs.get('only') ? single(qs.get('only')) : gallery()).catch(err => { window.parent.postMessage({ type: 'nexa-animation-error' }, location.origin); const p = document.createElement('p'); p.className = 'error'; p.textContent = err.message; document.body.append(p); console.error(err); });

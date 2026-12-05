@@ -16,6 +16,7 @@ preset = lambda n: sorted(json.loads((ENGINE / 'presets' / n).read_text()).keys(
 TRANSITIONS, LOOKS, EMBLEMS, FONTS = preset('transitions.json'), preset('looks.json'), preset('emblems.json'), preset('fonts.json')
 SHAPES = sorted(set(re.findall(r"case '([a-z]+)'", (ENGINE / 'layers/screen.js').read_text())))
 
+flag_id = {'enum': preset('flags.json')}
 num = {'type': 'number'}
 keyed = lambda v: {'description': 'valor fijo o claves [[t, valor, ease?], …] (t local al plano)', 'anyOf': [v, {'type': 'array', 'items': {'type': 'array', 'minItems': 2, 'maxItems': 3}}]}
 transition = {'type': 'object', 'description': 'transición de entrada (presets/transitions.json); align 0 empieza en el corte, 1 termina en el corte',
@@ -28,8 +29,24 @@ captions = {'type': ['object', 'null'], 'properties': {
     'style': {'type': 'object', 'properties': {'size': num, 'y': num, 'portraitY': num, 'font': {'enum': FONTS}, 'color': {'type': 'string'}}},
     'items': {'type': 'array', 'items': {'type': 'object', 'required': ['t0', 't1', 'text'], 'properties': {'t0': num, 't1': num, 'text': {'type': 'string'}}}}}}
 audio = {'type': ['object', 'null'], 'properties': {'src': {'type': 'string'}, 'offset': num}}
-flag = {'type': 'object', 'properties': {k: {'type': 'string'} for k in ('bg', 'disc', 'emblemColor')} | {'emblem': {'enum': EMBLEMS}, 'discSize': num, 'emblemSize': num, 'emblemPos': {'type': 'array', 'items': num}}}
-side = {'type': 'object', 'properties': {'name': {'type': 'string'}, 'emblem': {'enum': EMBLEMS}, 'roundelFill': {'type': 'string'}, 'emblemColor': {'type': 'string'}, 'territory': {'type': 'string'}, 'flag': flag}}
+unit = {'type': 'number', 'minimum': 0, 'maximum': 1}
+point = {'type': 'array', 'items': unit, 'minItems': 2, 'maxItems': 2}
+flag = {'type': 'object', 'properties': {
+    **{k: {'type': 'string'} for k in ('bg', 'image', 'disc', 'emblemColor', 'logo', 'logoColor')},
+    'stripes': {'type': 'array', 'items': {'type': 'string'}, 'minItems': 1},
+    'stripeDirection': {'enum': ['horizontal', 'vertical']},
+    'discSize': unit, 'discPos': point, 'emblem': {'enum': EMBLEMS},
+    'emblemSize': unit, 'emblemPos': point, 'logoSize': unit, 'logoPos': point,
+}}
+flag_options = {
+    'flag': flag_id,
+    'w': {'type': 'number', 'exclusiveMinimum': 0}, 'h': {'type': 'number', 'exclusiveMinimum': 0},
+    'windMps': {'type': 'number', 'minimum': 5, 'maximum': 10, 'default': 7},
+    'pole': {'type': ['number', 'boolean']}, 'poleColor': {'type': 'string', 'default': '#171819'},
+    'wave': {'type': 'number', 'minimum': 0, 'default': 0.12}, 'speed': num, 'phase': num, 'design': flag,
+}
+
+side = {'type': 'object', 'properties': {'name': {'type': 'string'}, 'emblem': {'enum': EMBLEMS}, 'roundelFill': {'type': 'string'}, 'emblemColor': {'type': 'string'}, 'territory': {'type': 'string'}, 'flag': {'anyOf': [flag, flag_id]}}}
 
 story = {
     '$schema': 'https://json-schema.org/draft/2020-12/schema', '$id': 'frontline/story.schema.json', 'title': 'Frontline · story.json (frontline-story-v1)',
@@ -55,6 +72,10 @@ layer = {'type': 'object', 'required': ['type'], 'properties': {
     'in': {'type': 'object', 'properties': {'at': num, 'dur': num, 'ease': {'type': 'string'}, 'from': {'type': 'object'}}},
     'out': {'type': 'object', 'properties': {'at': num, 'dur': num, 'ease': {'type': 'string'}, 'to': {'type': 'object'}}},
     'style': {'type': ['object', 'string'], 'description': 'partículas: objeto que sobrescribe el preset · flecha: solid | dashed | …'}}, 'additionalProperties': True}
+layer['allOf'] = [{
+    'if': {'properties': {'type': {'const': 'flag'}}},
+    'then': {'properties': flag_options},
+}]
 shot = {'type': 'object', 'required': ['world', 't0', 't1'], 'properties': {
     'id': {'type': 'string'}, 'label': {'type': 'string'}, 'world': {'enum': ['globe', 'stage', 'screen']}, 't0': num, 't1': num, 'in': transition, 'finish': finish,
     'bg': {'type': 'string'}, 'fog': {'type': 'object'}, 'globe': {'type': 'object'},

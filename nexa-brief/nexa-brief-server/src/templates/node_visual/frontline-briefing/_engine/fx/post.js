@@ -1,6 +1,7 @@
 // Frontline · posproceso: transiciones entre planos (pantalla completa) y acabado de película de archivo.
 import * as THREE from '../vendor/three.module.js';
 import { NOISE } from '../core/glsl.js';
+import { BARS_OPACITY } from '../core/materials.js';
 
 export const TRANSITIONS = { cut: 0, crossfade: 1, fog: 2, splatter: 3, bars: 4, wipe: 5, flash: 6, dip: 7, whip: 8, ink: 9, zoom: 10, cloth: 5 };
 
@@ -10,10 +11,10 @@ export function transitionMaterial() {
   return new THREE.ShaderMaterial({
     depthTest: false, depthWrite: false,
     uniforms: { uA: { value: null }, uB: { value: null }, uP: { value: 0 }, uType: { value: 1 }, uColor: { value: new THREE.Color('#e8e8e6') }, uColor2: { value: new THREE.Color('#0c0c0c') },
-      uAngle: { value: 0.5 }, uSeed: { value: 1 }, uAspect: { value: 16 / 9 }, uCount: { value: 7 }, uSoft: { value: 0.25 }, uAmount: { value: 1 } },
+      uAngle: { value: 0.5 }, uSeed: { value: 1 }, uAspect: { value: 16 / 9 }, uCount: { value: 7 }, uSoft: { value: 0.25 }, uAmount: { value: 1 }, uBarOpacity: { value: BARS_OPACITY } },
     vertexShader: quadVert,
     fragmentShader: `${NOISE}
-      uniform sampler2D uA, uB; uniform float uP, uAngle, uSeed, uAspect, uCount, uSoft, uAmount; uniform int uType; uniform vec3 uColor, uColor2; varying vec2 vUv;
+      uniform sampler2D uA, uB; uniform float uP, uAngle, uSeed, uAspect, uCount, uSoft, uAmount, uBarOpacity; uniform int uType; uniform vec3 uColor, uColor2; varying vec2 vUv;
       vec4 blurDir(sampler2D t, vec2 uv, vec2 d){ vec4 s = vec4(0.0); for (int i = 0; i < 12; i++){ float k = float(i) / 11.0 - 0.5; s += texture2D(t, uv + d * k); } return s / 12.0; }
       void main(){
         vec2 uv = vUv; float p = clamp(uP, 0.0, 1.0);
@@ -46,8 +47,9 @@ export function transitionMaterial() {
           float bar = p < 0.5 ? step(x, front) : step(front, x);
           vec3 bc = mod(idx, 2.0) < 1.0 ? uColor : uColor2;
           vec4 under = inB > 0.5 ? B : A;
-          o = vec4(mix(under.rgb, bc, bar * step(0.25, fract(r.y * uCount)) ), 1.0);
-          if (p > 0.48 && p < 0.52) o.rgb = mix(o.rgb, bc, 0.9);
+          float mask = bar * step(0.25, fract(r.y * uCount));
+          if (p > 0.48 && p < 0.52) mask = mix(mask, 1.0, 0.9);
+          o = vec4(mix(under.rgb, bc, mask * uBarOpacity), 1.0);
         }
         else if (uType == 5) { // barrido diagonal suave con borde oscuro (tela)
           vec2 dir = vec2(cos(uAngle), sin(uAngle)); float s = dot(q - vec2(uAspect * 0.5, 0.5), dir) / (0.5 * (abs(dir.x) * uAspect + abs(dir.y)));

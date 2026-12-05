@@ -10,8 +10,8 @@ from ..security.error_mask import ApiError
 
 _JOB_ID = r"[A-Za-z0-9_-]{1,128}"
 _COMPONENT_TYPE = r"[a-z][a-z0-9_.-]{1,79}"
-_DESIGN_CONTEXT_PATH = re.compile(r"^/design-context/(?:vida-en-escena|promo-silhouette|sovereign-reel)/(?:stages/(?:research|script|media|scenes|publication)|components(?:/[A-Za-z0-9][A-Za-z0-9_.-]{0,127})?)$")
-_DESIGN_CONTEXT_PAGE = re.compile(r"^/design-context/(?:vida-en-escena|promo-silhouette|sovereign-reel)/components$")
+_DESIGN_CONTEXT_PATH = re.compile(r"^/design-context/(?:vida-en-escena|promo-silhouette|sovereign-reel|frontline-briefing)/(?:stages/(?:research|script|media|scenes|publication)|components(?:/[A-Za-z0-9][A-Za-z0-9_.-]{0,127})?)$")
+_DESIGN_CONTEXT_PAGE = re.compile(r"^/design-context/(?:vida-en-escena|promo-silhouette|sovereign-reel|frontline-briefing)/components$")
 _GET_JOB_PATH = re.compile(
     rf"^/jobs/{_JOB_ID}(?:/(?:instrucciones|resultado|avance|catalogo-piezas(?:/{_COMPONENT_TYPE})?))?$"
 )

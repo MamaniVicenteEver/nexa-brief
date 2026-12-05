@@ -14,7 +14,7 @@ Un video es `assets/story.json`: una lista de escenas con tiempos absolutos de l
 - Las escenas deben ir seguidas, sin huecos (`build_scene.py` avisa).
 - `in` va en el primer plano de la escena (transición de entrada, ver FRONTLINE.md).
 - `portrait` ajusta la escena en vertical 9:16: `{"width": 2100}` en recetas de pantalla (ancho de diseño visible) o `{"fovScale": 2.4}` en globo y maqueta (abre el campo de visión). Usarlo cuando un rótulo lateral se corta en vertical.
-- `sides` define cada bando: `emblem`, `roundelFill`, `emblemColor`, `territory` (color de la tinta) y `flag` (`bg, disc, discSize, emblem, emblemPos, emblemSize, emblemColor`). Por defecto, `own` = hoz y martillo y `enemy` = cruz de borde blanco. Para otra guerra basta cambiar `sides`.
+- `sides` define cada bando: `emblem`, `roundelFill`, `emblemColor`, `territory` (color de la tinta) y `flag` (ver [Banderas](FRONTLINE.md#banderas-layersflag) para imagen completa, franjas, disco o logo). Por defecto, `own` = hoz y martillo y `enemy` = cruz de borde blanco. Para otra guerra basta cambiar `sides`.
 - Las imágenes se nombran por su clave en `assets/art/_art.json` (`arc-*` fotos de archivo, `cut-*` recortes con alfa, `dio-*` maquetas, `bg-*` fondos).
 
 ## Recetas de pantalla (2D)
@@ -47,14 +47,16 @@ Un video es `assets/story.json`: una lista de escenas con tiempos absolutos de l
 | `tag` | `at`, una plantilla: `rows` \| `battle: [título, fecha, año]` \| `date: [mes, año]` \| `pointer: "BERLIN"` \| `stencil` + `sub` \| `front: [código, lugar]` \| `ribbon` + `sub`; `size`, `height`, `face` (yaw), `heading`, `tilt`, `roll`, `pivot` |
 | `label` | `text`, `at`, `height`, `font`, `color`, `tilt` (-90 acostado), `heading`, `face`, `distress` |
 | `title` | título 3D: `text`, `at`, `size`, `color`, `heading`, `tilt`, `face`, `stagger`, `rise`, `font` |
-| `panels` | `items: [{t, image, at, w, heading, tilt, lift, pan, battle, coords, tagPos, fromTilt, dur, until}]` |
+| `panels` | `items: [{t, image, at, w, heading, tilt, lift, pan, battle, coords, tagPos, tagGrounded, tagGroundAlt, fromTilt, dur, until}]` |
 | `arrows` | `items: [{path, delay, width, fill, rail, head, dur}]`, `width`, `fill`, `rail`, `railWidth`, `head: {len, width}`, `style`, `dash`, `flow`, `stagger`, `dur`, `ease`, `alt` |
 | `front` | `path`, `spacing`, `size`, `color`, `dur` |
-| `flags` | `side`, `w`, `items: [{at, side, w, heading, tilt, wave, delay}]` |
+| `flags` | `side`, `w`, `items: [{at, side, w, heading, tilt, delay, …opciones de bandera}]` |
 | `tokens` | fichas rectangulares: `items: [[lon,lat]]`, `w`, `h`, `color`, `heading` |
 | `clouds` | `at`, `alt`, `count`, `spread`, `size`, `opacity`, `nearFade`, `fadeIn`, `fadeOut`, `seed` |
 | `sprite` | `image`, `at`, `w`, `face`, `heading`, `gray` |
 | comunes | ver abajo |
+
+En un panel de globo con `battle`, `tagGrounded: true` corrige la altura solo cuando la punta de la ficha queda por debajo del mapa. La ficha conserva su orden de dibujo. Si la tinta tiene altura, usa su `alt` como `tagGroundAlt` (0 por defecto).
 
 ## `stage_sequence`
 
@@ -64,7 +66,7 @@ Un video es `assets/story.json`: una lista de escenas con tiempos absolutos de l
 |---|---|
 | `title` | `text`, `at [x,y,z]`, `size`, `color`, `heading`, `tilt`, `face`, `rise`, `font` |
 | `panels` | `items: [{t, image, at, w, heading, lift, coords, date: [mes, año] o ribbon + sub, tagSide, tagH, until}]` |
-| `flags` | `side`, `w`, `pole`, `items: [{at, side, w, heading, pole, delay}]` |
+| `flags` | `side`, `w`, `items: [{at, side, w, heading, delay, …opciones de bandera}]` |
 | `tags` | `items: [{at, height, pivot, heading, roll, tilt, delay, until, …plantilla de tag}]` |
 | `label` | `text`, `at`, `height`, `tilt` (-90 sobre el suelo), `heading`, `roll`, `color`, `bg`, `pad` |
 | `rockets` | `at`, `dir`, `count`, `window`, `spread`, `size` |
@@ -74,6 +76,8 @@ Un video es `assets/story.json`: una lista de escenas con tiempos absolutos de l
 | `arrow` | `path`, `width`, `head`, `fill`, `rail`, `railWidth`, `dur`, `alt` |
 | `emblem` | `emblem`, `at`, `w`, `color`, `heading`, `tilt` |
 | `roundel` | `at`, `size`, `side`, `fill`, `emblem`, `emblemColor`, `tilt`, `heading` |
+
+En ambos mundos, `flags` elige una bandera por su ID (`flag: "eeuu"`, `"urss"` o `"alemania-demo"`). También acepta `h`, `windMps`, `pole`, `poleColor`, `wave`, `speed`, `phase` y `design` en el beat o en cada elemento. El elemento tiene prioridad. Un `design` junto al ID permite ajustar ese diseño; un `design` solo define una bandera propia. Las llamadas anteriores con `side` mantienen la bandera del bando, definida por un ID o un diseño.
 
 ## Beats comunes (globo y maqueta)
 

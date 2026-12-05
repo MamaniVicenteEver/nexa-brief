@@ -56,11 +56,16 @@ def build(story, story_dir):
     art = art_index(story_dir, story.get('art', 'art/'))
     sides = {k: {**DEFAULT_SIDES.get(k, {}), **v} for k, v in {**DEFAULT_SIDES, **story.get('sides', {})}.items()}
 
+    bundled_art = {}
+
     def aspect(name):
-        s = art.get(name, {}).get('size')
+        image = art.get(name) or bundled_art.get(name)
+        if image is None:
+            image = next((item for item in bundled_art.values() if item.get('file') == name), {})
+        s = image.get('size')
         return s[0] / s[1] if s else 16 / 9
 
-    ctx = {'sides': sides, 'aspect': aspect, 'story': story}
+    ctx = {'sides': sides, 'aspect': aspect, 'story': story, 'bundled_art': bundled_art}
     shots, problems = [], []
     scenes = story['scenes']
     for i, sc in enumerate(scenes):
@@ -79,12 +84,21 @@ def build(story, story_dir):
                 for src, dst in (('width', 'portraitWidth'), ('fovScale', 'portraitFovScale'), ('fov', 'portraitFov')):
                     if src in pv: cam.setdefault(dst, pv[src])
             shots.append(sh)
+    flags = json.loads((Path(__file__).resolve().parent.parent / 'presets/flags.json').read_text())
+    for shot in shots:
+        for layer in shot.get('layers', []):
+            if layer.get('type') != 'flag' or 'flag' not in layer:
+                continue
+            flag_id = layer['flag']
+            if not isinstance(flag_id, str) or flag_id not in flags:
+                problems.append(f"bandera de catálogo desconocida: {flag_id!r} en {shot['id']}")
     # recursos: solo los que se usan (más los alias que piden los emblemas)
     text = json.dumps(shots)
-    used = {k: v['file'] for k, v in art.items() if f'"{k}"' in text}
+    available_art = {**bundled_art, **art}
+    used = {k: v['file'] for k, v in available_art.items() if f'"{k}"' in text}
     for alias, src in story.get('aliases', {'badge': 'cut-badge', 'eagle': 'cut-eagle'}).items():
-        if src in art: used[alias] = art[src]['file']
-    missing = sorted({w for w in __import__('re').findall(r'"((?:arc|cut|dio|bg)-[a-z0-9-]+)"', text) if w not in art})
+        if src in available_art: used[alias] = available_art[src]['file']
+    missing = sorted({w for w in __import__('re').findall(r'"((?:arc|cut|dio|bg)-[a-z0-9-]+)"', text) if w not in available_art})
     problems += [f'imagen sin archivo: {m}' for m in missing]
     scene = {
         'engine': 'frontline', 'version': 1, 'id': story['id'], 'title': story.get('title'), 'duration': story.get('duration', scenes[-1]['t1']),

@@ -5,7 +5,8 @@ import { text3DGeometry, textCanvas, roundRect, distress } from '../core/text.js
 import { NOISE, FOG_PARS_VERT, FOG_VERT, FOG_PARS_FRAG, FOG_FRAG } from '../core/glsl.js';
 import { sample, ease, lerp, DEG } from '../core/anim.js';
 import { prep, snapshot, standard, kbUniform, aspectOf } from './common.js';
-import { layerMatrix } from '../core/place.js';
+import { layerMatrix, R } from '../core/place.js';
+import { loadFlagMotion, applyFlagPose } from '../core/flag-motion.js';
 
 const canvasTex = c => { const t = new THREE.CanvasTexture(c); t.anisotropy = 4; t.needsUpdate = true; return t; };
 
@@ -15,8 +16,14 @@ export async function title3d(def, world) {
   const font = await A.typeface(d.font || 'display');
   const size = d.size ?? 1, depth = d.depth ?? size * 0.16;
   const group = new THREE.Group();
-  const mk = () => [inkMaterial(world.fog, { color: d.color || '#a8191c', grunge: d.grunge ?? 0.55, speck: d.speck ?? 0.4, scale: size }, true),
-    inkMaterial(world.fog, { color: d.color || '#a8191c', side: d.sideColor, grunge: d.grunge ?? 0.55, scale: size }, false)];
+  const mk = () => {
+    const materials = [inkMaterial(world.fog, { color: d.color || '#a8191c', grunge: d.grunge ?? 0.55, speck: d.speck ?? 0.4, scale: size }, true),
+      inkMaterial(world.fog, { color: d.color || '#a8191c', side: d.sideColor, grunge: d.grunge ?? 0.55, scale: size }, false)];
+    if (d.depthTest === false) for (const material of materials) {
+      material.depthTest = false; material.depthWrite = false; material.side = THREE.FrontSide;
+    }
+    return materials;
+  };
   const L = d.letters; const shared = mk(); const mats = [...shared];
   const res = font.data.resolution, lines = String(d.text ?? '').split('\n'); const letters = [];
   const lh = (d.lineHeight ?? 1.05) * size;
@@ -25,9 +32,16 @@ export async function title3d(def, world) {
     for (const ch of line) {
       const gl = font.data.glyphs[ch] || font.data.glyphs['?']; const adv = (gl ? gl.ha : res * 0.5) * size / res;
       if (ch.trim()) {
-        const geo = text3DGeometry(font, ch, { size, depth, align: 'left', curve: d.curve ?? 4, bevel: d.bevel ?? 0 });
+        let geo = text3DGeometry(font, ch, { size, depth, align: 'left', curve: d.curve ?? 4, bevel: d.bevel ?? 0 });
+        if (d.depthTest === false) {
+          // Laterales primero y cara frontal al final: conserva el contorno sin tapar el humo.
+          geo = geo.clone();
+          geo.groups.sort((a, b) => b.materialIndex - a.materialIndex);
+        }
         const pivot = new THREE.Group(); const m = L?.from?.opacity !== undefined ? mk() : shared; if (m !== shared) mats.push(...m);
-        const mesh = new THREE.Mesh(geo, m); mesh.position.x = -adv / 2; pivot.add(mesh); items.push({ pivot, x: x + adv / 2, mats: m });
+        const mesh = new THREE.Mesh(geo, m); mesh.position.x = -adv / 2;
+        if (d.order !== undefined) { pivot.renderOrder = d.order; mesh.renderOrder = d.order; }
+        pivot.add(mesh); items.push({ pivot, x: x + adv / 2, mats: m });
       }
       x += adv + (d.tracking ?? 0) * size;
     }
@@ -57,10 +71,17 @@ export async function title3d(def, world) {
 
 // ── label: texto plano (canvas) en el mundo; tipo máquina con reveal = 'type'.
 export async function label(def, world) {
-  const d = prep(def), A = world.engine.assets;
-  const spec = { lines: d.lines || [{ text: d.text, font: d.font || 'display', size: d.size ?? 64, color: d.color || '#ffffff', italic: d.italic, tracking: d.tracking, shadow: d.shadow, stroke: d.stroke, strokeColor: d.strokeColor }], align: d.align, distress: d.distress, bg: d.bg, pad: d.pad, radius: d.radius };
+  const portrait = world.engine.aspect < 1;
+  const d = prep(portrait ? {
+    ...def,
+    heading: def.portraitHeading ?? def.heading,
+    offset: def.portraitOffset ?? def.offset,
+  } : def);
+  const A = world.engine.assets;
+  const lines = (portrait ? d.portraitLines : null) ?? d.lines;
+  const spec = { lines: lines || [{ text: d.text, font: d.font || 'display', size: d.size ?? 64, color: d.color || '#ffffff', italic: d.italic, tracking: d.tracking, shadow: d.shadow, stroke: d.stroke, strokeColor: d.strokeColor }], align: d.align, distress: d.distress, bg: d.bg, pad: d.pad, radius: d.radius };
   const full = textCanvas(A, spec);
-  const height = d.height ?? (world.kind === 'screen' ? full.h : 1);
+  const height = (portrait ? d.portraitHeight : null) ?? d.height ?? (world.kind === 'screen' ? full.h : 1);
   const width = height * full.w / full.h;
   const tex = canvasTex(full.canvas);
   const mat = imageMaterial(world.fog, tex, { aspect: width / height, depthWrite: d.depthWrite ?? false });
@@ -116,13 +137,20 @@ export function tagCanvas(A, spec, scale = 2) {
   const W = Math.ceil(Math.max(...items.map(i => i.tw)) + 8), ptr = spec.pointer ? (spec.pointer.size ?? 26) * scale : 0;
   const H = Math.ceil(items.reduce((s, i) => s + i.h + (i.r.gapAfter ?? 0) * scale, 0) + ptr + 8);
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
-  let y = 4;
+  let y = 4, tip;
   items.forEach((it, idx) => {
     const r = it.r; const bw = r.fill === false ? it.tw : W - 8; const bx = r.align === 'left' || r.fill !== false ? 4 : (W - bw) / 2;
     if (r.bg) {
       g.fillStyle = r.bg; g.beginPath();
       const last = idx === items.length - 1;
-      if (last && spec.pointer) { const px = W / 2 + (spec.pointer.x ?? 0) * W; g.moveTo(bx, y); g.lineTo(bx + bw, y); g.lineTo(bx + bw, y + it.h); g.lineTo(px + ptr, y + it.h); g.lineTo(px, y + it.h + ptr); g.lineTo(px - ptr, y + it.h); g.lineTo(bx, y + it.h); g.closePath(); }
+      if (last && spec.pointer) {
+        const px = W / 2 + (spec.pointer.x ?? 0) * W;
+        const base = y + it.h;
+        tip = [px / W, (base + ptr) / H];
+        g.moveTo(bx, y); g.lineTo(bx + bw, y); g.lineTo(bx + bw, base);
+        g.lineTo(px + ptr, base); g.lineTo(px, base + ptr); g.lineTo(px - ptr, base);
+        g.lineTo(bx, base); g.closePath();
+      }
       else roundRect(g, bx, y, bw, it.h, (r.radius ?? 0) * scale);
       g.fill();
       if (r.border) { g.strokeStyle = r.border; g.lineWidth = 2 * scale; g.stroke(); }
@@ -140,7 +168,7 @@ export function tagCanvas(A, spec, scale = 2) {
   });
   g.shadowColor = 'transparent';
   if (spec.distress) distress(g, W, H, spec.distress, spec.seed ?? 9);
-  return { canvas: c, w: W / scale, h: H / scale };
+  return { canvas: c, w: W / scale, h: H / scale, tip };
 }
 
 export async function tag(def, world) {
@@ -176,11 +204,22 @@ export async function panel(def, world) {
     group.add(new THREE.Mesh(cg, cm)); mats.push(cm);
   }
   let tagMesh = null;
+  let tagContact = null;
   if (d.tag) {
     const tc = tagCanvas(A, d.tag); const th = (d.tag.height ?? 0.38) * h, tw = th * tc.w / tc.h;
     const tm = imageMaterial(world.fog, canvasTex(tc.canvas), { aspect: tw / th, depthWrite: false }); mats.push(tm);
     const tg = new THREE.PlaneGeometry(tw, th); const [px, py] = d.tag.pos || [0.32, -0.08];
-    tg.translate(px * w, py * h + th / 2 + (d.lift ?? 0), 0.05 * w);
+    const x = px * w, y = py * h + th / 2 + (d.lift ?? 0), z = 0.05 * w;
+    tg.translate(x, y, z);
+    if (d.tag.grounded && tc.tip && world.kind === 'globe') {
+      tagContact = {
+        tip: new THREE.Vector3(x + (tc.tip[0] - 0.5) * tw, y + (0.5 - tc.tip[1]) * th, z),
+        scaledTip: new THREE.Vector3(),
+        point: new THREE.Vector3(),
+        inverse: new THREE.Matrix4(),
+        radius: R + (d.tag.surfaceAlt ?? 0),
+      };
+    }
     tagMesh = new THREE.Mesh(tg, tm); group.add(tagMesh);
   }
   const upd = standard(world, d, group, mats);
@@ -190,6 +229,17 @@ export async function panel(def, world) {
       const s = upd(lt); if (!group.visible) return;
       kbUniform(mat, d, lt); mat.uniforms.uTime.value = t; mat.uniforms.uFlicker.value = d.flicker ?? 0.25;
       if (tagMesh && d.tag.in) { const k = ease(d.tag.in.ease || 'backOut', (lt - (d.tag.in.at ?? 0)) / (d.tag.in.dur ?? 0.35)); tagMesh.scale.setScalar(Math.max(1e-4, k)); tagMesh.visible = k > 0; }
+      if (tagContact && tagMesh.visible) {
+        const {tip, scaledTip, point, inverse, radius} = tagContact;
+        scaledTip.copy(tip).multiply(tagMesh.scale);
+        point.copy(scaledTip).applyMatrix4(group.matrix);
+        tagMesh.position.set(0, 0, 0);
+        if (point.lengthSq() < radius * radius) {
+          // Solo corrige la altura radial. Conserva la posición y la animación de la ficha.
+          point.setLength(radius).applyMatrix4(inverse.copy(group.matrix).invert());
+          tagMesh.position.copy(point.sub(scaledTip));
+        }
+      }
       void s;
     },
   };
@@ -259,37 +309,116 @@ export async function roundel(def, world) {
   return { obj: group, update: standard(world, dd, group, [mat]) };
 }
 
-// ── flag: bandera de tela ondeando en su mástil (diseño por canvas o imagen).
+// ── flag: diseño dibujado en la textura de una tela que se deforma en 3D.
+async function flagLogo(A, g, design, W, H) {
+  if (!design.logo) return;
+  const image = await A.loadImage(A.resolve(design.logo));
+  if (!image) return;
+  const maxSize = Math.min(1, Math.max(0, design.logoSize ?? 0.42)) * H;
+  const scale = maxSize / Math.max(image.naturalWidth, image.naturalHeight);
+  const w = image.naturalWidth * scale, h = image.naturalHeight * scale;
+  if (!(w > 0 && h > 0)) return;
+  let logo = image;
+  if (design.logoColor) {
+    logo = document.createElement('canvas');
+    logo.width = Math.ceil(w);
+    logo.height = Math.ceil(h);
+    const ctx = logo.getContext('2d');
+    ctx.drawImage(image, 0, 0, logo.width, logo.height);
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = design.logoColor;
+    ctx.fillRect(0, 0, logo.width, logo.height);
+  }
+  const [x = 0.5, y = 0.5] = design.logoPos ?? [];
+  g.drawImage(logo, x * W - w / 2, y * H - h / 2, w, h);
+}
+
 export async function flagCanvas(A, design = {}, W = 768, H = 512) {
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   g.fillStyle = design.bg || '#b0141a'; g.fillRect(0, 0, W, H);
+  const stripes = Array.isArray(design.stripes) ? design.stripes : [];
+  const vertical = design.stripeDirection === 'vertical';
+  for (const [i, fill] of stripes.entries()) {
+    g.fillStyle = fill;
+    if (vertical) {
+      const x = Math.round(i * W / stripes.length);
+      g.fillRect(x, 0, Math.round((i + 1) * W / stripes.length) - x, H);
+    } else {
+      const y = Math.round(i * H / stripes.length);
+      g.fillRect(0, y, W, Math.round((i + 1) * H / stripes.length) - y);
+    }
+  }
   if (design.image) { const im = await A.loadImage(A.resolve(design.image)); if (im) g.drawImage(im, 0, 0, W, H); }
   if (design.disc) { g.fillStyle = design.disc; g.beginPath(); g.arc(W * (design.discPos?.[0] ?? 0.5), H * (design.discPos?.[1] ?? 0.5), H * (design.discSize ?? 0.32), 0, Math.PI * 2); g.fill(); }
   if (design.emblem) { const es = Math.round(H * (design.emblemSize ?? 0.42)); const em = await emblemTinted(A, design.emblem, es, design.emblemColor || '#e2b84a'); g.drawImage(em, W * (design.emblemPos?.[0] ?? 0.5) - es / 2, H * (design.emblemPos?.[1] ?? 0.5) - es / 2); }
+  await flagLogo(A, g, design, W, H);
   const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, 'rgba(255,255,255,0.08)'); gr.addColorStop(1, 'rgba(0,0,0,0.25)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   return c;
 }
+
 export async function flag(def, world) {
   const d = prep(def), A = world.engine.assets;
-  const fw = d.w ?? 1.5, fh = d.h ?? fw * 0.66, pole = d.pole ?? fh * 2.6;
-  const tex = canvasTex(await flagCanvas(A, d.design || {}));
-  const geo = new THREE.PlaneGeometry(fw, fh, 32, 12); geo.translate(fw / 2, pole - fh / 2, 0);
+  const flags = world.engine.presets?.flags ?? {};
+  if (d.flag !== undefined && !Object.hasOwn(flags, d.flag)) throw new Error(`bandera de catálogo desconocida: ${d.flag}`);
+  const preset = flags[d.flag];
+  const design = preset ? { ...preset.design, ...d.design } : d.design;
+  const fw = d.w > 0 ? d.w : 1.5;
+  const fh = d.h > 0 ? d.h : preset?.aspect ? fw / preset.aspect : fw * 0.66;
+  const pole = typeof d.pole === 'number' ? Math.max(0, d.pole) : d.pole === false ? 0 : fh * 2.6;
+  const textureScale = 768 / Math.max(fw, fh);
+  const [motion, canvas] = await Promise.all([
+    loadFlagMotion(),
+    flagCanvas(A, design, Math.max(1, Math.round(fw * textureScale)), Math.max(1, Math.round(fh * textureScale))),
+  ]);
+  const tex = canvasTex(canvas);
+  const geo = new THREE.PlaneGeometry(fw, fh, motion.xSegments, motion.ySegments);
+  geo.translate(fw / 2, pole - fh / 2, 0);
+  const position = geo.getAttribute('position').setUsage(THREE.DynamicDrawUsage);
+  geo.getAttribute('normal').setUsage(THREE.DynamicDrawUsage);
+  const flat = position.array.slice();
+  const amplitude = Math.max(0, (d.wave ?? 0.12) / 0.12);
+  const dimensions = [fw * amplitude, fh * amplitude, fw * amplitude];
+  const wind = Number.isFinite(d.windMps) ? d.windMps : 7;
+  const playback = (d.speed ?? 5) / 5;
+
   const mat = new THREE.ShaderMaterial({
     transparent: true, side: THREE.DoubleSide,
-    uniforms: { ...world.fog, uMap: { value: tex }, uT: { value: 0 }, uAmp: { value: d.wave ?? 0.12 }, uSpeed: { value: d.speed ?? 5 }, uW: { value: fw }, uOpacity: { value: 1 } },
-    vertexShader: `${FOG_PARS_VERT} uniform float uT, uAmp, uSpeed, uW; varying vec2 vUv; varying float vShade;
-      void main(){ vUv = uv; vec3 p = position; float k = clamp(p.x / uW, 0.0, 1.0);
-        float ph = p.x * 4.0 / uW - uT * uSpeed; float wv = sin(ph) + 0.35 * sin(ph * 2.3 + p.y * 3.0);
-        p.z += wv * uAmp * uW * k; p.y -= k * k * uAmp * uW * 0.25; vShade = 0.78 + 0.22 * cos(ph);
-        vec4 mvPosition = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mvPosition; ${FOG_VERT} }`,
-    fragmentShader: `${FOG_PARS_FRAG} uniform sampler2D uMap; uniform float uOpacity; varying vec2 vUv; varying float vShade;
-      void main(){ vec4 c = texture2D(uMap, vUv); gl_FragColor = vec4(c.rgb * vShade, uOpacity); ${FOG_FRAG} }`,
+    uniforms: { ...world.fog, uMap: { value: tex }, uOpacity: { value: 1 } },
+    vertexShader: `${FOG_PARS_VERT} varying vec2 vUv; varying vec3 vNormal;
+      void main(){ vUv = uv; vNormal = normalMatrix * normal;
+        vec4 mvPosition = modelViewMatrix * vec4(position,1.0);
+        gl_Position = projectionMatrix * mvPosition; ${FOG_VERT} }`,
+    fragmentShader: `${FOG_PARS_FRAG} uniform sampler2D uMap; uniform float uOpacity; varying vec2 vUv; varying vec3 vNormal;
+      void main(){ vec4 c = texture2D(uMap, vUv);
+        float shade = 0.64 + 0.36 * abs(dot(normalize(vNormal), normalize(vec3(-0.33, 0.55, 0.76))));
+        gl_FragColor = vec4(c.rgb * shade, uOpacity); ${FOG_FRAG} }`,
   });
-  const poleMat = new THREE.ShaderMaterial({ transparent: true, uniforms: { ...world.fog, uOpacity: { value: 1 }, uColor: { value: color(d.poleColor || '#2a2a2a') } },
-    vertexShader: `${FOG_PARS_VERT} void main(){ vec4 mvPosition = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mvPosition; ${FOG_VERT} }`,
-    fragmentShader: `${FOG_PARS_FRAG} uniform vec3 uColor; uniform float uOpacity; void main(){ gl_FragColor = vec4(uColor, uOpacity); ${FOG_FRAG} }` });
-  const pg = new THREE.CylinderGeometry(fw * 0.018, fw * 0.018, pole * 1.02, 8); pg.translate(0, pole / 2, 0);
-  const group = new THREE.Group(); group.add(new THREE.Mesh(geo, mat)); if (d.pole !== 0) group.add(new THREE.Mesh(pg, poleMat));
-  const upd = standard(world, d, group, [mat, poleMat]);
-  return { obj: group, update(lt) { upd(lt); mat.uniforms.uT.value = lt + (d.phase ?? 0); } };
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.frustumCulled = false;
+  const group = new THREE.Group();
+  group.add(mesh);
+  const materials = [mat];
+  if (pole > 0) {
+    const poleMat = new THREE.ShaderMaterial({
+      transparent: true,
+      uniforms: { ...world.fog, uOpacity: { value: 1 }, uColor: { value: color(d.poleColor || '#171819') } },
+      vertexShader: `${FOG_PARS_VERT} void main(){ vec4 mvPosition = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mvPosition; ${FOG_VERT} }`,
+      fragmentShader: `${FOG_PARS_FRAG} uniform vec3 uColor; uniform float uOpacity; void main(){ gl_FragColor = vec4(uColor, uOpacity); ${FOG_FRAG} }`,
+    });
+    const pg = new THREE.CylinderGeometry(fw * 0.018, fw * 0.018, pole * 1.02, 8);
+    pg.translate(0, pole / 2, 0);
+    group.add(new THREE.Mesh(pg, poleMat));
+    materials.push(poleMat);
+  }
+  const upd = standard(world, d, group, materials);
+  return {
+    obj: group,
+    update(lt) {
+      upd(lt);
+      if (!group.visible || !amplitude) return;
+      applyFlagPose(motion, wind, (lt + (d.phase ?? 0)) * playback, position.array, flat, dimensions);
+      position.needsUpdate = true;
+      geo.computeVertexNormals();
+    },
+  };
 }

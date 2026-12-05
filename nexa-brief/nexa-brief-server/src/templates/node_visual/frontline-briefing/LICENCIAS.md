@@ -6,6 +6,9 @@ Todos los medios del video, con su origen y licencia. Ninguno exige atribución 
 |---|---|---|---|
 | `assets/song.mp3` | música del demo | Soviet March Extended (pista del video de referencia) (archivo local entregado con la referencia) · terceros (banda sonora de videojuego) | SIN LICENCIA: derechos de terceros. Solo demo interno por pedido expreso; no publicar con esta pista |
 | `assets/art/*.webp (39)` | archivo, recortes y maquetas | Láminas generadas para este proyecto (generado; estilos y lotes en _engine/kit/arte/) · Codex image_gen (gpt-6.1-terra, xhigh) | propio (generado con IA para el proyecto) |
+| `assets/art/cut-bomb.png` | recorte animado para el plano bombers | imagen adjunta por el usuario, recortada, rotada y reflejada con código | procedencia y licencia de la imagen original sin indicar |
+| `_engine/presets/flag-motion.js` y `_engine/tools/bake_flag_motion.mjs` | movimiento de la tela | [FlagWaver](https://github.com/krikienoid/flagwaver), adaptado para precalcular el movimiento | MIT (_engine/tools/flagwaver.LICENSE) |
+| `_engine/flags/eeuu.svg` | bandera de EE. UU. | [Wikimedia Commons, Flag of the United States](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States.svg) | dominio público, según la ficha |
 | `_engine/emblems/*.svg` | emblemas de bando (estrella, hoz y martillo, cruz de borde blanco, Cruz de Hierro, corona) | Emblemas SVG (dibujado para el motor) · propio | propio, sin terceros |
 | `_engine/vendor/three.module.js, three.core.js, FontLoader.js, TextGeometry.js` | motor 3D | [three.js 0.187](https://github.com/mrdoob/three.js) · three.js authors | MIT (_engine/vendor/three.LICENSE) |
 | `_engine/vendor/topojson-client.min.js` | lectura de países | [topojson-client](https://github.com/topojson/topojson-client) · Mike Bostock | ISC |
