@@ -57,8 +57,8 @@ def stubs(monkeypatch):
 
 
 def test_noticiero_review_passes_the_video_to_the_publication_stage(tmp_path, monkeypatch, stubs):
-    async def clean(root, times, prepare=None, *, strict=False, orientation="16x9"):
-        assert strict and orientation in {"16x9", "9x16"}
+    async def clean(root, times, prepare=None, *, strict=False, orientation="16x9", selector="#stage canvas"):
+        assert strict and orientation in {"16x9", "9x16"} and selector == "#stage canvas"
         return {time: _png() for time in times}, []
 
     monkeypatch.setattr(review, "inspect_video", clean)
@@ -75,8 +75,8 @@ def test_noticiero_review_passes_the_video_to_the_publication_stage(tmp_path, mo
 
 
 def test_final_review_fails_with_a_reason_when_something_covers_the_text(tmp_path, monkeypatch, stubs):
-    async def covered(root, times, prepare=None, *, strict=False, orientation="16x9"):
-        assert strict and orientation in {"16x9", "9x16"}
+    async def covered(root, times, prepare=None, *, strict=False, orientation="16x9", selector="#stage canvas"):
+        assert strict and orientation in {"16x9", "9x16"} and selector == "#stage canvas"
         return {time: _png() for time in times}, [6.0]
 
     monkeypatch.setattr(review, "inspect_video", covered)

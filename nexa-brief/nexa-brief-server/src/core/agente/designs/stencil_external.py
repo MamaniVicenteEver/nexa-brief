@@ -12,6 +12,7 @@ from src.core.agent.orchestrator import load_flow
 from src.core.agent.prompt_loader import load_prompt
 from src.core.agent.design_context import _package
 from .native_asset_plan import plan
+from . import stencil_components
 from .native_script import validate as validate_script
 from .stencil_stage import initialize_stencil
 
@@ -106,11 +107,22 @@ def _write(path: Path, value):
 
 
 def scene_context(root, rec):
-    return {'esquema':'stencil-timeline-v1','formato':'16x9','audio':'none'}
+    return {'esquema':'stencil-timeline-v1','formato':'16x9','audio':'none',
+            'component_contract': {'version': stencil_components.SCHEMA_ID,
+                'schema': stencil_components.component_schema(),
+                'components': [stencil_components.PREFIX + name for name in stencil_components.CONTRACTS]}}
 
 
 async def deliver_scene(producer, rec, scene_in):
-    try: scene, copies=plan(settings.templates_dir, DESIGN, scene_in, lambda _:None)
+    component_input = 'component_schema' in scene_in
+    if component_input:
+        try:
+            scene_in = stencil_components.materialize(scene_in)
+        except stencil_components.ComponentError as exc:
+            raise flow.StageError([{'campo': exc.field, 'problema': exc.issue}]) from exc
+    try:
+        scene, copies=plan(settings.templates_dir, DESIGN, scene_in, lambda _:None,
+                           allow_plain_text=component_input)
     except (ValueError,OSError) as exc:
         raise flow.StageError([{'campo':'escenas','problema':'invalid Stencil timeline'}]) from exc
     if copies: raise flow.StageError([{'campo':'escenas','problema':'unexpected resources'}])

@@ -18,7 +18,7 @@ def test_job_request_uses_english_attributes_and_keeps_the_wire_contract():
     assert request.style == "claro" and request.voice == "Orus"
     assert request.model_dump(by_alias=True, exclude_none=True) == {
         "categoria": "node_atlas", "diseno": "atlas-cinematico", "tema": "A valid topic",
-        "detalles": "", "estilo": "claro", "voz": "Orus",
+        "detalles": "", "estilo": "claro", "voz": "Orus", "use_template_audio": False,
     }
     assert agente.crear is agente.create_job
     assert agente.instrucciones is agente.get_job_instructions

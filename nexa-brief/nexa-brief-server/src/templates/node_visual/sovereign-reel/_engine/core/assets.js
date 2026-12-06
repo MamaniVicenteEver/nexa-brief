@@ -123,12 +123,25 @@ export function textCanvas(spec) {
   g.font = font; g.textBaseline = 'middle';
   lines.forEach((l, i) => {
     let x = spec.align === 'left' ? pad : spec.align === 'right' ? c.width - pad - widths[i] : (c.width - widths[i]) / 2;
-    const y = pad + lh * (i + 0.5);
+    const startX = x, y = pad + lh * (i + 0.5);
     for (const ch of ls ? [...l] : [l]) {
       if (spec.shadow) { g.fillStyle = css(spec.shadow); g.fillText(ch, x + size * 0.04, y + size * 0.05); }
       if (spec.strokeWidth) { g.lineWidth = spec.strokeWidth * size; g.strokeStyle = css(spec.stroke || '#000'); g.lineJoin = 'round'; g.strokeText(ch, x, y); }
       g.fillStyle = css(spec.color || '#fff'); g.fillText(ch, x, y);
       x += ls ? g.measureText(ch).width + ls : 0;
+    }
+    // Optional word highlight for timed lyrics. Repaint the same glyphs through
+    // a measured clip, preserving the ordinary text path when absent.
+    if (spec.highlight && !ls) {
+      const chars = [...l], lineStart = lines.slice(0, i).reduce((n, line) => n + [...line].length + 1, 0);
+      const from = Math.max(0, spec.highlight.offset - lineStart);
+      const to = Math.min(chars.length, spec.highlight.offset + spec.highlight.length - lineStart);
+      if (to > from) {
+        const left = m.measureText(chars.slice(0, from).join('')).width;
+        const right = m.measureText(chars.slice(0, to).join('')).width;
+        g.save(); g.beginPath(); g.rect(startX + left, 0, Math.max(0, right - left), c.height); g.clip();
+        g.fillStyle = css(spec.highlight.color || '#ffd54a'); g.fillText(l, startX, y); g.restore();
+      }
     }
   });
   return c;

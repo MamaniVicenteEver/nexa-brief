@@ -715,6 +715,122 @@
       "type": "object",
       "description": "parámetros de la receta (BIBLIOTECA.md)"
      }
+    },
+    "if": {
+     "properties": {
+      "recipe": {
+       "const": "city_plan"
+      }
+     }
+    },
+    "then": {
+     "properties": {
+      "data": {
+       "properties": {
+        "streetMap": {
+         "type": "object",
+         "required": [
+          "src",
+          "era",
+          "attribution"
+         ],
+         "properties": {
+          "src": {
+           "type": "string",
+           "minLength": 1,
+           "description": "Imagen local relativa a la escena o engine:."
+          },
+          "era": {
+           "enum": [
+            "current",
+            "historical"
+           ]
+          },
+          "attribution": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 80
+          },
+          "creditPlacement": {
+           "enum": [
+            "credits",
+            "map"
+           ],
+           "description": "Créditos de la producción o atribución sobre el plano."
+          },
+          "year": {
+           "type": "integer"
+          }
+         },
+         "if": {
+          "properties": {
+           "era": {
+            "const": "historical"
+           }
+          }
+         },
+         "then": {
+          "required": [
+           "year"
+          ]
+         },
+         "else": {
+          "not": {
+           "required": [
+            "year"
+           ]
+          }
+         }
+        },
+        "darkness": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1,
+         "default": 0.65
+        },
+        "approach": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "start": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "prefixItems": [
+            {
+             "type": "number",
+             "minimum": -1050,
+             "maximum": 1050
+            },
+            {
+             "type": "number",
+             "minimum": -700,
+             "maximum": 700
+            }
+           ]
+          },
+          "target": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "prefixItems": [
+            {
+             "type": "number",
+             "minimum": -1050,
+             "maximum": 1050
+            },
+            {
+             "type": "number",
+             "minimum": -700,
+             "maximum": 700
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
     }
    }
   }

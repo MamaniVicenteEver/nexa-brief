@@ -15,7 +15,24 @@ export async function image(def, world) {
   if (def.fit === 'cover') { const W = def.coverW ?? CW0, H = def.coverH ?? CH0; if (W / H > ar) { d.w = W; d.h = W / ar; } else { d.h = H; d.w = H * ar; } }
   else if (def.fit === 'contain') { const W = def.coverW ?? CW0, H = def.coverH ?? CH0; if (W / H > ar) { d.h = H; d.w = H * ar; } else { d.w = W; d.h = W / ar; } }
   if (d.at === undefined) d.at = [0, 0, 0];
-  return sprite(d, world);
+  const layer = await sprite(d, world);
+  if (!def.coverPanX) return layer;
+
+  // Continuar el muro a ambos lados sin estirar la textura ni añadir huecos.
+  const tiles = [layer.obj.children[0], layer.obj.children[0].clone(), layer.obj.children[0].clone()];
+  layer.obj.add(tiles[1], tiles[2]);
+  const originX = Array.isArray(d.at) ? (d.at[0] ?? 0) : 0;
+  const update = layer.update;
+  layer.update = (lt, t) => {
+    update(lt, t);
+    const center = Math.round((world.camera.matrix.elements[12] - originX) / d.w);
+    tiles.forEach((tile, i) => {
+      const n = center + i - 1;
+      tile.position.x = n * d.w;
+      tile.scale.x = Math.abs(n) % 2 ? -1 : 1;
+    });
+  };
+  return layer;
 }
 
 const canvasTex = c => { const t = new THREE.CanvasTexture(c); t.anisotropy = 4; t.needsUpdate = true; return t; };
@@ -59,6 +76,24 @@ async function drawShape(A, d, S) {
       break;
     }
     case 'streets': {
+      if (d.streetMap) {
+        const {src} = d.streetMap;
+        const file = typeof src === 'string' && src.replace(/^engine:/, '');
+        const relative = file && /^(?:[\w.-]+\/)*[\w.-]+\.(?:png|webp|jpe?g|svg)$/.test(file)
+          && file.split('/').every(part => part !== '.' && part !== '..');
+        const embedded = file && /^data:image\/(?:png|webp|jpeg);base64,/.test(src);
+        if (!relative && !embedded) throw new Error('streetMap.src debe referenciar un mapa local preparado');
+        const im = await A.loadImage(src);
+        if (!im) throw new Error(`Mapa de calles sin recurso: ${src}`);
+        const s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+        const iw = s * im.naturalWidth, ih = s * im.naturalHeight;
+        g.drawImage(im, (W - iw) / 2, (H - ih) / 2, iw, ih);
+        const darkness = d.darkness ?? 0.65;
+        if (!Number.isFinite(darkness) || darkness < 0 || darkness > 1) throw new Error('darkness debe estar entre 0 y 1');
+        g.fillStyle = `rgba(18,20,23,${darkness})`;
+        g.fillRect(0, 0, W, H);
+        break;
+      }
       const r = rng(d.seed ?? 8); g.fillStyle = d.bg || '#8d8b86'; g.fillRect(0, 0, W, H);
       g.strokeStyle = d.color || '#e9e6df'; g.lineCap = 'round';
       const blocks = d.blocks ?? 26; const cell = W / blocks; const lw = d.line ?? 1;

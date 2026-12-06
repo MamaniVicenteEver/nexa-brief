@@ -303,7 +303,7 @@ def run_to(sc, ctx):
 def photo_cards(sc, ctx):
     """Fotos de archivo como tarjetas con coordenadas y flechas de contorno, en paneo lateral (opcional: maqueta de papel)."""
     d = sc['data']; dur = sc['t1'] - sc['t0']
-    L = [{'type': 'image', 'image': d.get('paper', 'bg-concrete'), 'fit': 'cover', 'gray': 1, 'brightness': 0.8}]
+    L = [{'type': 'image', 'image': d.get('paper', 'bg-concrete'), 'fit': 'cover', 'coverPanX': True, 'gray': 1, 'brightness': 0.8}]
     if d.get('cutout'): L.append({'type': 'sprite', 'image': d['cutout'], 'w': d.get('cutoutW', 1500), 'at': d.get('cutoutAt', [-200, -560, 1]), 'pivot': 'bottom', 'gray': 1})
     x = d.get('x0', -650)
     for i, c in enumerate(d['cards']):
@@ -344,9 +344,27 @@ def diary(sc, ctx):
 def city_plan(sc, ctx):
     """Plano de calles (papel gris) que se inclina y acerca; antesala del mapa."""
     dur = sc['t1'] - sc['t0']; d = sc['data']
-    return [{'world': 'screen', 'bg': '#77756f', 'camera': {'keys': [{'t': 0, 'zoom': 1.0, 'pitch': 0, 'rot': 0}, {'t': dur, 'zoom': 1.4, 'pitch': -30, 'rot': 8, 'ease': 'in'}]},
-             'layers': [{'type': 'shape', 'kind': 'streets', 'w': 3200, 'h': 2000, 'res': d.get('res', 4096), 'blocks': d.get('blocks', 64), 'line': d.get('line', 3.5), 'seed': d.get('seed', 8), 'bg': d.get('mapBg', '#86847f'), 'color': d.get('streetColor', '#c9c6bf'), 'river': d.get('riverColor', '#6a6965'), 'at': [0, 0, 0], 'distress': 0.45},
-                        {'type': 'label', 'text': d.get('label', ''), 'font': 'type', 'size': 30, 'color': '#2a2a2a', 'at': [180, -90, 2], 'tracking': 0.2}]}]
+    camera = {'keys': [{'t': 0, 'zoom': 1.0, 'pitch': 0, 'rot': 0},
+                       {'t': dur, 'zoom': 1.4, 'pitch': -30, 'rot': 8, 'ease': 'in'}]}
+    layer = {'type': 'shape', 'kind': 'streets', 'w': 3200, 'h': 2000, 'res': d.get('res', 4096),
+             'blocks': d.get('blocks', 64), 'line': d.get('line', 3.5), 'seed': d.get('seed', 8),
+             'bg': d.get('mapBg', '#86847f'), 'color': d.get('streetColor', '#c9c6bf'),
+             'river': d.get('riverColor', '#6a6965'), 'at': [0, 0, 0], 'distress': 0.45}
+    label_at = [180, -90, 2]
+    if 'streetMap' in d:
+        street_map = {'creditPlacement': 'credits', **d['streetMap']}
+        layer.update(streetMap=street_map, darkness=d.get('darkness', 0.65), distress=0, w=3840, h=2400)
+        approach = d.get('approach', {})
+        start_x, start_y = approach.get('start', [0, 0])
+        target_x, target_y = approach.get('target', [0, 0])
+        camera['keys'] = [{'t': 0, 'zoom': 0.82, 'pitch': 0, 'rot': 0, 'x': start_x, 'y': start_y},
+                          {'t': dur, 'zoom': 1.75, 'pitch': -23, 'rot': 5, 'x': target_x, 'y': target_y, 'ease': 'sine'}]
+        camera['portraitWidth'] = sc.get('portrait', {}).get('width', 1020)
+        label_at = [target_x + 100, target_y - 150, 2]
+    label = {'type': 'label', 'text': d.get('label', ''), 'font': 'type', 'size': 30,
+             'color': '#e8e3d6' if 'streetMap' in d else '#2a2a2a', 'at': label_at, 'tracking': 0.2}
+    return [{'world': 'screen', 'bg': '#292a2b' if 'streetMap' in d else '#77756f',
+             'camera': camera, 'layers': [layer, label]}]
 
 
 def finale(sc, ctx):

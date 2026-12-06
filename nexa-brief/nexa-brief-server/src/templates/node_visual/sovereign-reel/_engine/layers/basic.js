@@ -3,6 +3,7 @@ import { GLSL_NOISE } from '../core/gl.js';
 import { mul, spriteMatrix, squareToQuad, STAGE_W, STAGE_H, ident } from '../core/mat.js';
 import { sampleKeys } from '../core/math.js';
 import { textCanvas, toRGBA } from '../core/assets.js';
+import { loadVideo } from '../core/video.js';
 
 // Imagen con alfa premultiplicado. Incluye desenfoque por mipmap (bias), color y modo «tinta».
 export const FS_IMAGE = `#version 300 es
@@ -82,6 +83,12 @@ export function placeRect(L, tw, th) {
 
 export const image = {
   async prepare(R, L) {
+    if (L.video) {
+      const src = R.scene.assets?.[L.asset];
+      if (!src) throw new Error(`Capa video: falta el medio «${L.asset}»`);
+      const video = await loadVideo(new URL(src, R.sceneURL));
+      return { tex: R.gl.texture(video), w: video.videoWidth, h: video.videoHeight, video, videoTime: -1 };
+    }
     const img = R.images[L.asset];
     if (!img) throw new Error(`Capa image: falta el medio «${L.asset}»`);
     return { tex: R.tex(L.asset), w: img.width, h: img.height };
@@ -155,9 +162,18 @@ export const portal = {
 export const text = {
   prepare(R, L) {
     const c = textCanvas({ ...L, color: R.color(L.color || '#fff'), stroke: R.color(L.stroke || '#000'), shadow: L.shadow ? R.color(L.shadow) : null, px: 220 });
-    return { tex: R.gl.texture(c), w: c.width, h: c.height };
+    return { tex: R.gl.texture(c), w: c.width, h: c.height, lyricIndex: -1 };
   },
   draw(R, L, st, f) {
+    if (L.lyricWords) {
+      const index = L.lyricWords.findIndex(word => f.T >= word.start && f.T < word.end);
+      if (index !== st.lyricIndex) {
+        const word = L.lyricWords[index];
+        const highlight = word ? { offset: word.offset, length: word.length, color: R.color(L.lyricHighlightColor || '#ffd54a') } : null;
+        const c = textCanvas({ ...L, color: R.color(L.color || '#fff'), stroke: R.color(L.stroke || '#000'), shadow: L.shadow ? R.color(L.shadow) : null, px: 220, highlight });
+        R.gl.update(st.tex, c, true); st.w = c.width; st.h = c.height; st.lyricIndex = index;
+      }
+    }
     const g = R.gl, h = L.h ?? 1, w = h * st.w / st.h, a = L.anchor || [0.5, 0.5];
     g.use(g.program('image', FS_IMAGE), { u_m: mul(f.M, spriteMatrix(L.x ?? 0, L.y ?? 0, w, h, L.rot || 0, a[0], a[1])), ...imageUniforms(R, { ...L, tint: '#fff' }, f, st.tex) }); g.draw();
   },

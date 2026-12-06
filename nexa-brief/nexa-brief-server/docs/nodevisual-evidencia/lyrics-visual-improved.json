@@ -1,0 +1,39 @@
+{
+  "demo": [],
+  "lyrics": [
+    {
+      "format": "16x9",
+      "changes": {
+        "visible": true,
+        "highlight_moves": true,
+        "next_word": true,
+        "next_line": true
+      },
+      "repeat_after_backward_seek": true,
+      "yellow_pixels": [
+        87,
+        179
+      ],
+      "texture_reused": true,
+      "layers": 3,
+      "errors": []
+    },
+    {
+      "format": "9x16",
+      "changes": {
+        "visible": true,
+        "highlight_moves": true,
+        "next_word": true,
+        "next_line": true
+      },
+      "repeat_after_backward_seek": true,
+      "yellow_pixels": [
+        325,
+        545
+      ],
+      "texture_reused": true,
+      "layers": 3,
+      "errors": []
+    }
+  ]
+}

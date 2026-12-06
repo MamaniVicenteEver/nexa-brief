@@ -677,6 +677,86 @@
        }
       }
      }
+    },
+    {
+     "if": {
+      "required": [
+       "kind"
+      ],
+      "properties": {
+       "type": {
+        "const": "shape"
+       },
+       "kind": {
+        "const": "streets"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "streetMap": {
+        "type": "object",
+        "required": [
+         "src",
+         "era",
+         "attribution"
+        ],
+        "properties": {
+         "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Imagen local relativa a la escena o engine:."
+         },
+         "era": {
+          "enum": [
+           "current",
+           "historical"
+          ]
+         },
+         "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+         },
+         "creditPlacement": {
+          "enum": [
+           "credits",
+           "map"
+          ],
+          "description": "Créditos de la producción o atribución sobre el plano."
+         },
+         "year": {
+          "type": "integer"
+         }
+        },
+        "if": {
+         "properties": {
+          "era": {
+           "const": "historical"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "year"
+         ]
+        },
+        "else": {
+         "not": {
+          "required": [
+           "year"
+          ]
+         }
+        }
+       },
+       "darkness": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.65
+       }
+      }
+     }
     }
    ]
   }

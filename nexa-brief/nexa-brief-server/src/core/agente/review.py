@@ -116,7 +116,7 @@ async def inspect_video(root: Path, sampled_times: list[float], prepare=None, *,
                         ok = await page.evaluate("() => window.__promoInfo?.engine === 'stencil' && !!window.__promoInfo.library && window.__promoInfo.libraryFailed.length === 0")
                         if not ok: raise ReviewError("Stencil resources could not be loaded")
                     elif selector == "canvas[data-sovereign]":
-                        await page.wait_for_function("window.__promo && window.__sovereign", timeout=180000)
+                        await page.wait_for_function("window.__promo && window.__sovereign && document.documentElement.dataset.ready === 'true'", timeout=180000)
                     elif selector == "canvas[data-vida]":
                         await page.wait_for_function("window.__promo && window.__vida", timeout=180000)
                     elif selector == "canvas[data-frontline]":

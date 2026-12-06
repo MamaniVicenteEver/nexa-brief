@@ -2812,7 +2812,7 @@
    "name": "layers.shape-streets",
    "label": "Plano de calles",
    "kind": "component",
-   "summary": "Papel con calles y río (shape kind streets) para el plano de ciudad.",
+   "summary": "Mapa urbano reutilizable. La muestra recorre Berlín y París con cartografía actual y sombra al 65 %.",
    "family": "layers",
    "section": "components",
    "tags": [
@@ -2904,25 +2904,35 @@
      "default": "streets",
      "summary": ""
     },
+    "streetMap": {
+     "type": "object",
+     "default": null,
+     "summary": "Mapa preparado. src: imagen relativa a scene.json o engine:. era: current o historical. attribution: crédito de la fuente. creditPlacement: credits o map. year: entero obligatorio solo para historical."
+    },
+    "darkness": {
+     "type": "number",
+     "default": 0.65,
+     "summary": "Opacidad de la capa oscura. Entre 0 y 1."
+    },
+    "res": {
+     "type": "number",
+     "default": 4096,
+     "summary": "Resolución máxima de la textura en píxeles."
+    },
     "blocks": {
      "type": "number",
      "default": 26,
-     "summary": "densidad"
+     "summary": "Densidad del trazado ilustrativo cuando se omite streetMap."
     },
     "line": {
      "type": "number",
      "default": 1,
-     "summary": "grosor"
-    },
-    "res": {
-     "type": "number",
-     "default": 1024,
-     "summary": "resolución del lienzo"
+     "summary": "Grosor del trazado ilustrativo."
     },
     "river": {
      "type": "color",
      "default": "#4f4e4b",
-     "summary": ""
+     "summary": "Color del río en el trazado ilustrativo."
     }
    },
    "example": {
@@ -4283,22 +4293,36 @@
    "name": "recipes.city_plan",
    "label": "Plano de calles",
    "kind": "component",
-   "summary": "Papel de calles que se inclina y acerca. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "summary": "Inclina y acerca el mapa urbano preparado para la escena. Se usa en story.json: {recipe, t0, t1, in, data}.",
    "family": "recipes",
    "section": "components",
    "tags": [
     "receta"
    ],
    "params": {
-    "data": {
+    "streetMap": {
      "type": "object",
+     "default": null,
+     "summary": "Mapa preparado. src: imagen relativa a scene.json o engine:. era: current o historical. attribution: crédito de la fuente. creditPlacement: credits o map. year: entero obligatorio solo para historical."
+    },
+    "darkness": {
+     "type": "number",
+     "default": 0.65,
+     "summary": "Opacidad de la capa oscura. Entre 0 y 1."
+    },
+    "res": {
+     "type": "number",
+     "default": 4096,
+     "summary": "Resolución máxima de la textura en píxeles."
+    },
+    "label": {
+     "type": "string",
      "default": "",
-     "summary": "ver BIBLIOTECA.md"
+     "summary": "Rótulo opcional en data."
     }
    },
    "example": {
-    "scene": "../assets/scene.json",
-    "shot": "street-plan"
+    "scene": "showcase/demos/layers-shape-streets.json"
    }
   },
   {
@@ -4868,9 +4892,26 @@
   {
    "id": "sets.berlin-map",
    "name": "sets.berlin-map",
-   "label": "berlin-map",
+   "label": "Berlín en el globo",
    "kind": "set",
-   "summary": "Plano del video demo (181.60–186.60 s), receta globe_sequence.",
+   "summary": "Mapa de Berlín sobre el globo.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "showcase/demos/sets-berlin-map.json"
+   }
+  },
+  {
+   "id": "sets.reichstag-street-map",
+   "name": "sets.reichstag-street-map",
+   "label": "Berlín · Reichstag",
+   "kind": "set",
+   "summary": "Plano del video demo (181.60–186.60 s), receta city_plan.",
    "family": "sets",
    "section": "components",
    "tags": [
@@ -4880,7 +4921,7 @@
    "params": {},
    "example": {
     "scene": "../assets/scene.json",
-    "shot": "berlin-map"
+    "shot": "reichstag-street-map"
    }
   },
   {

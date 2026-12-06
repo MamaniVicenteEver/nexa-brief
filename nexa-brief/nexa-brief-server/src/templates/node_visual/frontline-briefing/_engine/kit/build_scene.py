@@ -18,6 +18,7 @@ Los tiempos son absolutos (segundos de la canción). Cada receta vive en recipes
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -52,6 +53,47 @@ def art_index(story_dir, art_dir):
     return idx
 
 
+def street_map_problem(data, story_dir):
+    if 'streetMap' not in data:
+        return None
+    m = data['streetMap']
+    if not isinstance(m, dict):
+        return 'streetMap debe contener src, era y attribution'
+    src = m.get('src')
+    path = src.removeprefix('engine:') if isinstance(src, str) else ''
+    if not re.fullmatch(r'[\w.-]+(?:/[\w.-]+)*\.(?:png|webp|jpe?g|svg)', path) or any(
+            part in {'.', '..'} for part in path.split('/')):
+        return 'streetMap.src debe ser una ruta local relativa de imagen (o engine:)'
+    root = Path(__file__).resolve().parent.parent if src.startswith('engine:') else Path(story_dir).resolve()
+    resource = (root / path).resolve()
+    if not resource.is_relative_to(root) or not resource.is_file():
+        return f'mapa de calles sin archivo: {src}'
+    era = m.get('era')
+    if era not in ('current', 'historical'):
+        return "streetMap.era debe ser 'current' o 'historical'"
+    year = m.get('year')
+    if (era == 'historical' and type(year) is not int) or (era == 'current' and year is not None):
+        return 'streetMap.year es un entero obligatorio solo para cartografía histórica'
+    credit = m.get('attribution')
+    if not isinstance(credit, str) or not credit.strip() or len(credit) > 80 or '\n' in credit:
+        return 'streetMap.attribution debe tener entre 1 y 80 caracteres en una sola línea'
+    if m.get('creditPlacement', 'credits') not in ('credits', 'map'):
+        return "streetMap.creditPlacement debe ser 'credits' o 'map'"
+    darkness = data.get('darkness', 0.65)
+    if type(darkness) not in (float, int) or not 0 <= darkness <= 1:
+        return 'darkness debe estar entre 0 y 1'
+    approach = data.get('approach', {})
+    if not isinstance(approach, dict) or set(approach) - {'start', 'target'}:
+        return 'approach admite start y target, en píxeles del plano'
+    for point in approach.values():
+        if not isinstance(point, list) or len(point) != 2 or any(
+            type(coord) not in (float, int) or not -limit <= coord <= limit
+            for coord, limit in zip(point, (1050, 700))
+        ):
+            return 'approach.start y approach.target deben ser [x, y] dentro del recorte'
+    return None
+
+
 def build(story, story_dir):
     art = art_index(story_dir, story.get('art', 'art/'))
     sides = {k: {**DEFAULT_SIDES.get(k, {}), **v} for k, v in {**DEFAULT_SIDES, **story.get('sides', {})}.items()}
@@ -72,6 +114,11 @@ def build(story, story_dir):
         if i and abs(scenes[i - 1]['t1'] - sc['t0']) > 1e-6: problems.append(f"hueco/solape entre {scenes[i - 1]['id']} ({scenes[i - 1]['t1']}) y {sc['id']} ({sc['t0']})")
         fn = RECIPES.get(sc['recipe'])
         if not fn: problems.append(f"receta desconocida: {sc['recipe']} ({sc['id']})"); continue
+        if sc['recipe'] == 'city_plan':
+            issue = street_map_problem(sc.get('data', {}), story_dir)
+            if issue:
+                problems.append(f"{sc['id']}: {issue}")
+                continue
         out = fn({**sc, 'data': sc.get('data', {})}, ctx)
         for j, sh in enumerate(out):
             sh.setdefault('t0', sc['t0']); sh.setdefault('t1', sc['t1'])
@@ -98,7 +145,7 @@ def build(story, story_dir):
     used = {k: v['file'] for k, v in available_art.items() if f'"{k}"' in text}
     for alias, src in story.get('aliases', {'badge': 'cut-badge', 'eagle': 'cut-eagle'}).items():
         if src in available_art: used[alias] = available_art[src]['file']
-    missing = sorted({w for w in __import__('re').findall(r'"((?:arc|cut|dio|bg)-[a-z0-9-]+)"', text) if w not in available_art})
+    missing = sorted({w for w in re.findall(r'"((?:arc|cut|dio|bg)-[a-z0-9-]+)"', text) if w not in available_art})
     problems += [f'imagen sin archivo: {m}' for m in missing]
     scene = {
         'engine': 'frontline', 'version': 1, 'id': story['id'], 'title': story.get('title'), 'duration': story.get('duration', scenes[-1]['t1']),

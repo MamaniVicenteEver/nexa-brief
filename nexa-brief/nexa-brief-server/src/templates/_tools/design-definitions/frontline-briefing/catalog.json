@@ -1,7 +1,7 @@
 {
  "design_id": "frontline-briefing",
  "schema_version": 1,
- "revision": "37d7fcd2ab118bf20286707288d9ab45bbe1dd81a446740ac9ea925885045cf9",
+ "revision": "8390847f0e49b9f3e7c3a621b492e4ad03c7d371156230fee7f1b3ad59ad456b",
  "entries": [
   {
    "id": "layers.image",
@@ -4024,7 +4024,7 @@
    "name": "layers.shape-streets",
    "label": "Plano de calles",
    "kind": "component",
-   "summary": "Papel con calles y río (shape kind streets) para el plano de ciudad.",
+   "summary": "Mapa urbano reutilizable. La muestra recorre Berlín y París con cartografía actual y sombra al 65 %.",
    "family": "layers",
    "section": "components",
    "tags": [
@@ -4116,29 +4116,62 @@
      "default": "streets",
      "summary": ""
     },
+    "streetMap": {
+     "type": "object",
+     "default": null,
+     "summary": "Mapa preparado. src: imagen relativa a scene.json o engine:. era: current o historical. attribution: crédito de la fuente. creditPlacement: credits o map. year: entero obligatorio solo para historical."
+    },
+    "darkness": {
+     "type": "number",
+     "default": 0.65,
+     "summary": "Opacidad de la capa oscura. Entre 0 y 1."
+    },
+    "res": {
+     "type": "number",
+     "default": 4096,
+     "summary": "Resolución máxima de la textura en píxeles."
+    },
     "blocks": {
      "type": "number",
      "default": 26,
-     "summary": "densidad"
+     "summary": "Densidad del trazado ilustrativo cuando se omite streetMap."
     },
     "line": {
      "type": "number",
      "default": 1,
-     "summary": "grosor"
-    },
-    "res": {
-     "type": "number",
-     "default": 1024,
-     "summary": "resolución del lienzo"
+     "summary": "Grosor del trazado ilustrativo."
     },
     "river": {
      "type": "color",
      "default": "#4f4e4b",
-     "summary": ""
+     "summary": "Color del río en el trazado ilustrativo."
     }
    },
    "example": {
     "scene": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/showcase/demos/layers-shape-streets.json"
+   },
+   "data": {
+    "guia": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/MAPAS.md",
+    "guion_de_muestra": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/showcase/street-maps.story.json",
+    "escena_story": {
+     "id": "berlin-reichstag",
+     "recipe": "city_plan",
+     "t0": 0,
+     "t1": 5,
+     "data": {
+      "streetMap": {
+       "src": "engine:showcase/street-maps/berlin.webp",
+       "era": "current",
+       "attribution": "© OpenStreetMap contributors",
+       "creditPlacement": "map"
+      },
+      "darkness": 0.65
+     }
+    },
+    "preparar": "Ejecuta _engine/tools/prepare_street_map.py desde nexa-brief-server. Pasa --name y --bbox OESTE SUR ESTE NORTE para cartografía actual. Para un archivo de época usa --historical-image, --year, --source, --credit y --license.",
+    "entrada": "En story.json usa recipe: city_plan y data.streetMap con src, era, attribution y year solo si era=historical. data.darkness controla la sombra, 0.65 por defecto.",
+    "edicion": "Un mapa actual conserva la identificación Cartografía actual. Los mapas de época requieren un archivo histórico con licencia y año.",
+    "crear_video": "Usa un plano type: city_plan con map y darkness entre 0.65 y 0.75. El servidor prepara o recupera el mapa."
    },
    "preview_url": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/showcase.html?only=layers.shape-streets&aspect=16x9",
    "preview_kind": "iframe"
@@ -5563,22 +5596,59 @@
    "name": "recipes.city_plan",
    "label": "Plano de calles",
    "kind": "component",
-   "summary": "Papel de calles que se inclina y acerca. Se usa en story.json: {recipe, t0, t1, in, data}.",
+   "summary": "Inclina y acerca el mapa urbano preparado para la escena. Se usa en story.json: {recipe, t0, t1, in, data}.",
    "family": "recipes",
    "section": "components",
    "tags": [
     "receta"
    ],
    "params": {
-    "data": {
+    "streetMap": {
      "type": "object",
+     "default": null,
+     "summary": "Mapa preparado. src: imagen relativa a scene.json o engine:. era: current o historical. attribution: crédito de la fuente. creditPlacement: credits o map. year: entero obligatorio solo para historical."
+    },
+    "darkness": {
+     "type": "number",
+     "default": 0.65,
+     "summary": "Opacidad de la capa oscura. Entre 0 y 1."
+    },
+    "res": {
+     "type": "number",
+     "default": 4096,
+     "summary": "Resolución máxima de la textura en píxeles."
+    },
+    "label": {
+     "type": "string",
      "default": "",
-     "summary": "ver BIBLIOTECA.md"
+     "summary": "Rótulo opcional en data."
     }
    },
    "example": {
-    "scene": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/assets/scene.json",
-    "shot": "street-plan"
+    "scene": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/showcase/demos/layers-shape-streets.json"
+   },
+   "data": {
+    "guia": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/MAPAS.md",
+    "guion_de_muestra": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/showcase/street-maps.story.json",
+    "escena_story": {
+     "id": "berlin-reichstag",
+     "recipe": "city_plan",
+     "t0": 0,
+     "t1": 5,
+     "data": {
+      "streetMap": {
+       "src": "engine:showcase/street-maps/berlin.webp",
+       "era": "current",
+       "attribution": "© OpenStreetMap contributors",
+       "creditPlacement": "map"
+      },
+      "darkness": 0.65
+     }
+    },
+    "preparar": "Ejecuta _engine/tools/prepare_street_map.py desde nexa-brief-server. Pasa --name y --bbox OESTE SUR ESTE NORTE para cartografía actual. Para un archivo de época usa --historical-image, --year, --source, --credit y --license.",
+    "entrada": "En story.json usa recipe: city_plan y data.streetMap con src, era, attribution y year solo si era=historical. data.darkness controla la sombra, 0.65 por defecto.",
+    "edicion": "Un mapa actual conserva la identificación Cartografía actual. Los mapas de época requieren un archivo histórico con licencia y año.",
+    "crear_video": "Usa un plano type: city_plan con map y darkness entre 0.65 y 0.75. El servidor prepara o recupera el mapa."
    },
    "preview_url": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/showcase.html?only=recipes.city_plan&aspect=16x9",
    "preview_kind": "iframe"
@@ -18101,7 +18171,24 @@
        "mapBg": "#86847f",
        "streetColor": "#c9c6bf",
        "riverColor": "#6a6965",
-       "label": "1941 — 1945"
+       "label": "1941 — 1945",
+       "streetMap": {
+        "src": "engine:showcase/street-maps/berlin-spree.webp",
+        "era": "current",
+        "attribution": "© OpenStreetMap contributors",
+        "creditPlacement": "credits"
+       },
+       "darkness": 0.65,
+       "approach": {
+        "start": [
+         -110,
+         100
+        ],
+        "target": [
+         150,
+         160
+        ]
+       }
       },
       "in": {
        "preset": "dip"
@@ -18128,7 +18215,24 @@
       "mapBg": "#86847f",
       "streetColor": "#c9c6bf",
       "riverColor": "#6a6965",
-      "label": "1941 — 1945"
+      "label": "1941 — 1945",
+      "streetMap": {
+       "src": "engine:showcase/street-maps/berlin-spree.webp",
+       "era": "current",
+       "attribution": "© OpenStreetMap contributors",
+       "creditPlacement": "credits"
+      },
+      "darkness": 0.65,
+      "approach": {
+       "start": [
+        -110,
+        100
+       ],
+       "target": [
+        150,
+        160
+       ]
+      }
      },
      "in": {
       "preset": "dip"
@@ -18138,8 +18242,8 @@
      {
       "type": "shape",
       "kind": "streets",
-      "w": 3200,
-      "h": 2000,
+      "w": 3840,
+      "h": 2400,
       "res": 4096,
       "blocks": 64,
       "line": 3.5,
@@ -18152,17 +18256,24 @@
        0,
        0
       ],
-      "distress": 0.45
+      "distress": 0,
+      "streetMap": {
+       "creditPlacement": "credits",
+       "src": "engine:showcase/street-maps/berlin-spree.webp",
+       "era": "current",
+       "attribution": "© OpenStreetMap contributors"
+      },
+      "darkness": 0.65
      },
      {
       "type": "label",
       "text": "1941 — 1945",
       "font": "type",
       "size": 30,
-      "color": "#2a2a2a",
+      "color": "#e8e3d6",
       "at": [
-       180,
-       -90,
+       250,
+       10,
        2
       ],
       "tracking": 0.2
@@ -18172,18 +18283,23 @@
      "keys": [
       {
        "t": 0,
-       "zoom": 1.0,
+       "zoom": 0.82,
        "pitch": 0,
-       "rot": 0
+       "rot": 0,
+       "x": -110,
+       "y": 100
       },
       {
        "t": 2.6,
-       "zoom": 1.4,
-       "pitch": -30,
-       "rot": 8,
-       "ease": "in"
+       "zoom": 1.75,
+       "pitch": -23,
+       "rot": 5,
+       "x": 150,
+       "y": 160,
+       "ease": "sine"
       }
-     ]
+     ],
+     "portraitWidth": 1020
     }
    },
    "preview_url": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/showcase.html?only=sets.street-plan&aspect=16x9",
@@ -26871,7 +26987,7 @@
   {
    "id": "sets.berlin-map",
    "name": "sets.berlin-map",
-   "label": "berlin-map",
+   "label": "Berlín en el globo",
    "kind": "set",
    "summary": "Mapa con rótulo de ciudad, insignia, ficha de fecha, dos flechas y rayos. Reutiliza la escena con recipe sets.berlin-map. El ejemplo contiene cámara, elementos, posiciones, tiempos e imágenes editables.",
    "family": "sets",
@@ -27263,6 +27379,26 @@
     "ubicacion": "target traslada la cámara y los elementos. Al cambiarlo, los territorios originales se retiran; usa territory para definir los países o polígonos del nuevo lugar. Si usas relocate: false, tus coordenadas ya deben pertenecer al destino."
    },
    "preview_url": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/showcase.html?only=sets.berlin-map&aspect=16x9",
+   "preview_kind": "iframe"
+  },
+  {
+   "id": "sets.reichstag-street-map",
+   "name": "sets.reichstag-street-map",
+   "label": "Berlín · Reichstag",
+   "kind": "set",
+   "summary": "Plano del video demo (181.60–186.60 s), receta city_plan.",
+   "family": "sets",
+   "section": "components",
+   "tags": [
+    "plano",
+    "frontline-briefing"
+   ],
+   "params": {},
+   "example": {
+    "scene": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/assets/scene.json",
+    "shot": "reichstag-street-map"
+   },
+   "preview_url": "/api/v1/explainer/files/bundled/node_visual/frontline-briefing/_engine/showcase.html?only=sets.reichstag-street-map&aspect=16x9",
    "preview_kind": "iframe"
   },
   {

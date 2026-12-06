@@ -19,6 +19,7 @@ from src.core.agent.orchestrator import load_flow
 from src.core.agent.prompt_loader import load_prompt
 from src.core.ports.sound_effects_port import SoundDesignError
 from .frontline_scene import Map, ScenePlan, schema, story
+from . import frontline_components, frontline_maps
 from .native_script import validate as validate_script
 from .sovereign_external import _write
 from .stencil_stage import _rename_noreplace, _VIDEO_ID
@@ -75,6 +76,10 @@ def brief(rec, stage, root=None):
     elif stage == 'publicacion':
         from .native_editorial import context
         result['limites'] = context(rec, root)
+        if root is not None:
+            maps = root / 'assets/frontline-map-resources.json'
+            if maps.is_file():
+                result['map_resources'] = json.loads(maps.read_text(encoding='utf-8'))
     return result
 
 
@@ -204,12 +209,20 @@ def scene_context(root, rec):
                                    'y ubicaciones por datos del video. Los tiempos de data son relativos al plano. '
                                    'Los montajes de archivo generan varios cortes: usa clips con t0 creciente desde 0. '
                                    'Termina el video con type: finale o con type: set y component: sets.victory.'),
-            'formats': list(REVIEW_FORMATS)}
+            'formats': list(REVIEW_FORMATS),
+            'urban_street_plan': {
+                'contract': frontline_maps.public_contract(),
+                'resources': frontline_maps.available_maps(frontline_maps.map_library(settings)),
+                'notes': 'El servidor prepara el recorte y guarda la imagen con su fuente. Usa map.source: prepared y resource_id para reutilizar uno. El mapa actual siempre se identifica como tal.',
+            },
+            'component_contract': {'version': frontline_components.SCHEMA_ID,
+                'schema': frontline_components.component_schema(),
+                'components': [frontline_components.PREFIX + name for name in frontline_components.CONTRACTS]}}
 
 
-async def _run(*args):
+async def _run(*args, cwd=None):
     proc = await asyncio.create_subprocess_exec(*map(str, args), stdout=asyncio.subprocess.PIPE,
-                                                stderr=asyncio.subprocess.PIPE)
+                                                stderr=asyncio.subprocess.PIPE, cwd=cwd)
     try:
         stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=120)
     except (TimeoutError, asyncio.CancelledError):
@@ -251,6 +264,12 @@ async def _prepare_audio(root, plan, staging):
 async def deliver_scene(producer, rec, scene_in):
     root = flow.root_of(producer, rec)
     locale = rec.get('editorial_locale') or DEFAULT_LOCALE
+    component_effects = None
+    if 'component_schema' in scene_in:
+        try:
+            scene_in, component_effects = frontline_components.split_input(scene_in)
+        except frontline_components.ComponentError as exc:
+            raise flow.StageError([{'campo': exc.field, 'problema': exc.issue}]) from exc
     try:
         plan = ScenePlan.model_validate(scene_in)
     except ValidationError as exc:
@@ -273,8 +292,13 @@ async def deliver_scene(producer, rec, scene_in):
         staging = Path(tmp)
         (staging / 'media').symlink_to(assets / 'media', target_is_directory=True)
         try:
+            street_maps, map_resources = await frontline_maps.prepare_for_scene(
+                plan, frontline_maps.map_library(settings), template, staging, _run,
+            )
             spec = story(plan, video_id=root.name, title=rec['topic'], locale=locale,
-                         audio=None, film=template_story['film'], country_ids=country_ids)
+                         audio=None, film=template_story['film'], country_ids=country_ids, street_maps=street_maps)
+            if component_effects is not None:
+                spec = frontline_components.apply_to_story(spec, plan, component_effects)
             _write(staging / 'story.json', spec)
             compiler = template / '_engine/kit/build_scene.py'
             await _run(sys.executable, '-B', compiler, staging / 'story.json', '--check')
@@ -283,6 +307,14 @@ async def deliver_scene(producer, rec, scene_in):
                 spec['audio'] = audio_config
                 _write(staging / 'story.json', spec)
             await _run(sys.executable, '-B', compiler, staging / 'story.json')
+            if component_effects is not None:
+                scene_path = staging / 'scene.json'
+                native_scene = json.loads(scene_path.read_text(encoding='utf-8'))
+                native_scene = frontline_components.apply_to_compiled(native_scene, component_effects)
+                native_scene['component_provenance'] = spec['component_provenance']
+                _write(scene_path, native_scene)
+        except frontline_components.ComponentError as exc:
+            raise flow.StageError([{'campo': exc.field, 'problema': exc.issue}]) from exc
         except (SoundDesignError, OSError, ValueError, TimeoutError) as exc:
             detail = 'check available image IDs, supported shots and approved sound cue timings'
             if 'imagen sin archivo:' in str(exc):
@@ -292,6 +324,9 @@ async def deliver_scene(producer, rec, scene_in):
         _write(staging / 'config.json', {'scene': 'assets/scene.json', 'audio': audio_config})
         _write(staging / 'frontline-plan.json', plan.model_dump())
         compiled = ['story.json', 'scene.json', 'frontline-plan.json', 'config.json']
+        if map_resources or (assets / 'frontline-map-resources.json').is_file():
+            _write(staging / 'frontline-map-resources.json', map_resources)
+            compiled = [*(item['path'] for item in map_resources), 'frontline-map-resources.json', *compiled]
         if audio_config:
             compiled.insert(0, 'mix.mp3')
         saved = []
@@ -300,6 +335,7 @@ async def deliver_scene(producer, rec, scene_in):
             for filename in compiled:
                 dest = assets / filename
                 backup = staging / f'{filename}.previous'
+                dest.parent.mkdir(parents=True, exist_ok=True)
                 if dest.is_file():
                     os.link(dest, backup)
                 os.replace(staging / filename, dest)

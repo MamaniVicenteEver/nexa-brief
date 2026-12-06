@@ -142,13 +142,35 @@ def _rows(templates: Path, design: str):
         except ValueError:
             continue
         result.append((public, item))
+    if design == 'sovereign-reel' and not any(row['id'] == 'layers.video' for row, _ in result):
+        result.append(({'id': 'layers.video', 'label': 'Clip de video',
+                        'summary': 'Clip del proyecto, sincronizado y sin audio propio',
+                        'kind': 'component', 'family': 'layers'}, {}))
+    if design == 'promo-silhouette':
+        # Themes are production contracts, not extra Showcase cards.
+        from src.core.agente.designs.stencil_components import THEMES
+        existing = {row['id'] for row, _raw in result}
+        for theme in THEMES:
+            ident = 'themes.' + theme
+            if ident not in existing:
+                result.append(({'id': ident, 'label': theme, 'summary': 'Tema de color del motor Stencil',
+                                'kind': 'theme', 'family': 'themes'}, {}))
     return result
 
 
 def components(templates: Path, design: str, query: str = '', offset: int = 0, limit: int = 24) -> dict:
     if not isinstance(query, str) or len(query) > 100 or PRIVATE.search(query) or isinstance(offset, bool) or not isinstance(offset, int) or offset < 0 or isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 50:
         raise ValueError('Invalid query')
-    rows = [p for p, _ in _rows(templates, design) if query.casefold() in ' '.join((p['id'], p['label'], p['summary'], p['family'])).casefold()]
+    rows = [p for p, _ in _rows(templates, design) if query.casefold() in ' '.join((design + '.' + p['id'], p['id'], p['label'], p['summary'], p['family'])).casefold()]
+    if design in {'sovereign-reel', 'promo-silhouette', 'frontline-briefing'}:
+        if design == 'sovereign-reel':
+            from src.core.agente.designs.sovereign_components import public_contract
+        elif design == 'promo-silhouette':
+            from src.core.agente.designs.stencil_components import public_contract
+        else:
+            from src.core.agente.designs.frontline_components import public_contract
+        rows = [{**row, 'qualified_id': contract['id']} if (contract := public_contract(row['id'])) else row
+                for row in rows]
     return {'design_id': design, 'items': rows[offset:offset + limit], 'offset': offset,
             'next_offset': offset + limit if offset + limit < len(rows) else None, 'total': len(rows), 'creation_supported': False}
 
@@ -156,6 +178,9 @@ def components(templates: Path, design: str, query: str = '', offset: int = 0, l
 def component(templates: Path, design: str, ident: str) -> dict:
     if not isinstance(ident, str) or not ID.fullmatch(ident):
         raise ValueError('Invalid component')
+    prefix = design + '.'
+    if ident.startswith(prefix):
+        ident = ident[len(prefix):]
     for public, raw in _rows(templates, design):
         if public['id'] == ident:
             params = {}
@@ -173,5 +198,16 @@ def component(templates: Path, design: str, ident: str) -> dict:
                     elif isinstance(val, list) and all(isinstance(v, str) and len(v) <= 128 and not PRIVATE.search(v) for v in val):
                         safe[field] = val
                 params[key] = safe
-            return {'design_id': design, 'component': {**public, 'params': params}, 'creation_supported': False}
+            component = {**public, 'params': params}
+            if design in {'sovereign-reel', 'promo-silhouette', 'frontline-briefing'}:
+                if design == 'sovereign-reel':
+                    from src.core.agente.designs.sovereign_components import public_contract
+                elif design == 'promo-silhouette':
+                    from src.core.agente.designs.stencil_components import public_contract
+                else:
+                    from src.core.agente.designs.frontline_components import public_contract
+                contract = public_contract(ident)
+                if contract:
+                    component['production_contract'] = contract
+            return {'design_id': design, 'component': component, 'creation_supported': False}
     raise LookupError('Unknown component')

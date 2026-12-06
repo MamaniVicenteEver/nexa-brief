@@ -32,7 +32,7 @@ Un video es `assets/story.json`: una lista de escenas con tiempos absolutos de l
 | `run_to` | flecha roja con riel dorado hacia la maqueta + rótulo | `kicker`, `word`, `cutout`, `fromX`, `toX` |
 | `photo_cards` | fotos con coordenadas y flechas de contorno en paneo | `cards: [{image, coords, w, y, t, dx, roll}]`, `arrows: [{path, t, width}]`, `paper`, `cutout`, `cutoutW`, `cutoutAt`, `x0`, `fromX`, `toX` |
 | `diary` | cuaderno de campaña con título manuscrito | `title`, `years`, `badge`, `cutout`, `flyAt` |
-| `city_plan` | papel de calles que se inclina y acerca | `label`, `seed`, `blocks` (64), `line` (3.5), `res` (4096) |
+| `city_plan` | plano de calles que se inclina y acerca | `streetMap`, `darkness` (0.65), `label`, `res` (4096). [Preparación y ejemplos](MAPAS.md) |
 | `finale` | archivo con empuje lento y fundido a negro | `image`, `fadeAt`, `fadeDur`, `finish` |
 | `screen` | composición libre: capas del motor tal cual | `bg`, `camera`, `layers` (tiempos absolutos), `finish` |
 

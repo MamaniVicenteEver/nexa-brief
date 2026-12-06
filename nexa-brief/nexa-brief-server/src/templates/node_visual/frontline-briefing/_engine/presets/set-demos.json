@@ -9196,7 +9196,24 @@
     "mapBg": "#86847f",
     "streetColor": "#c9c6bf",
     "riverColor": "#6a6965",
-    "label": "1941 — 1945"
+    "label": "1941 — 1945",
+    "streetMap": {
+     "src": "engine:showcase/street-maps/berlin-spree.webp",
+     "era": "current",
+     "attribution": "© OpenStreetMap contributors",
+     "creditPlacement": "credits"
+    },
+    "darkness": 0.65,
+    "approach": {
+     "start": [
+      -110,
+      100
+     ],
+     "target": [
+      150,
+      160
+     ]
+    }
    },
    "assets": {},
    "source_recipe": "city_plan",

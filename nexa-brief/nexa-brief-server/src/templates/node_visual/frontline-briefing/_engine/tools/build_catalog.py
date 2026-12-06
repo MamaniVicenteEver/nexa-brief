@@ -22,10 +22,28 @@ ENGINE = Path(__file__).resolve().parents[1]
 RED, GOLD, WHITE, INK, PLATE = '#a3191b', '#d6b25e', '#f2efe8', '#151515', 'rgba(38,38,38,0.62)'
 PAPER = '#efeee9'          # fondo liso de las demos
 ART = '../../../assets/art/'
+STREET_STORY = ENGINE / 'showcase/street-maps.story.json'
+BERLIN_GLOBE = ENGINE / 'showcase/berlin-globe.scene.json'
 
 
 def P(type_, default, summary):
     return {'type': type_, 'default': default, 'summary': summary}
+
+
+STREET_PARAMS = {
+    'streetMap': P('object', None, 'Mapa preparado. src: imagen relativa a scene.json o engine:. era: current o historical. attribution: crédito de la fuente. creditPlacement: credits o map. year: entero obligatorio solo para historical.'),
+    'darkness': P('number', 0.65, 'Opacidad de la capa oscura. Entre 0 y 1.'),
+    'res': P('number', 4096, 'Resolución máxima de la textura en píxeles.'),
+}
+
+
+def streets_demo():
+    sys.path.insert(0, str(ENGINE / 'kit'))
+    from build_scene import build as compile_story
+    raw, problems = compile_story(json.loads(STREET_STORY.read_text()), STREET_STORY.parent)
+    if problems:
+        raise ValueError('; '.join(problems))
+    return raw
 
 
 # Propiedades comunes a toda capa (animables con [[t, valor, ease]] salvo t0/t1).
@@ -191,10 +209,9 @@ LAYERS = [
      {'kind': P('string', 'emblem', ''), 'emblem': P('string', '', 'presets/emblems.json'), 'color': P('color', RED, '')},
      lambda: scene('layers-shape-emblem', [screen_shot([{'type': 'shape', 'kind': 'emblem', 'emblem': e, 'color': c, 'w': 320, 'at': [(i - 1.5) * 380, 0, 2], 'in': {'at': 0.2 + i * 0.15, 'dur': 0.35, 'ease': 'backOut', 'from': {'scale': 0}}}
                                                          for i, (e, c) in enumerate([('soviet-star', RED), ('hammer-sickle', RED), ('balkenkreuz', INK), ('wreath', GOLD)])])])),
-    ('shape-streets', 'Plano de calles', 'Papel con calles y río (shape kind streets) para el plano de ciudad.',
-     {'kind': P('string', 'streets', ''), 'blocks': P('number', 26, 'densidad'), 'line': P('number', 1, 'grosor'), 'res': P('number', 1024, 'resolución del lienzo'), 'river': P('color', '#4f4e4b', '')},
-     lambda: scene('layers-shape-streets', [screen_shot([{'type': 'shape', 'kind': 'streets', 'w': 2400, 'h': 1400, 'res': 4096, 'blocks': 64, 'line': 3.5, 'bg': '#86847f', 'color': '#c9c6bf', 'river': '#6a6965', 'at': [0, 0, 0], 'distress': 0.45}],
-                                                        camera={'keys': [{'t': 0, 'zoom': 1.0, 'pitch': 0}, {'t': 4, 'zoom': 1.4, 'pitch': -30, 'rot': 8, 'ease': 'in'}]})])),
+    ('shape-streets', 'Plano de calles', 'Mapa urbano reutilizable. La muestra recorre Berlín y París con cartografía actual y sombra al 65 %.',
+     {'kind': P('string', 'streets', ''), **STREET_PARAMS, 'blocks': P('number', 26, 'Densidad del trazado ilustrativo cuando se omite streetMap.'), 'line': P('number', 1, 'Grosor del trazado ilustrativo.'), 'river': P('color', '#4f4e4b', 'Color del río en el trazado ilustrativo.')},
+     streets_demo),
     ('bars', 'Barras diagonales', 'Franjas diagonales unidas al 75 % de opacidad (fondo de SEELOW / MOVING THROUGH BERLIN).',
      {'opacity': P('number', 0.75, 'opacidad conjunta de las franjas'), 'count': P('number', 6, ''), 'angle': P('number', 24, 'grados'), 'thickness': P('number', 130, 'px'), 'colors': P('array', '[RED,#0e0e0e,#2b2b2b]', ''), 'stagger': P('number', 0.12, ''),
       'inAt': P('number', 0, ''), 'dur': P('number', 0.35, '')},
@@ -235,7 +252,7 @@ RECIPES = {
     'run_to': ('Flecha hacia objetivo', 'Flecha roja con riel dorado y rótulo sobre la maqueta de papel.'),
     'photo_cards': ('Tarjetas de fotos', 'Fotos con coordenadas y flechas de contorno en paneo lateral.'),
     'diary': ('Diario de campaña', 'Cuaderno con título manuscrito.'),
-    'city_plan': ('Plano de calles', 'Papel de calles que se inclina y acerca.'),
+    'city_plan': ('Plano de calles', 'Inclina y acerca el mapa urbano preparado para la escena.'),
     'finale': ('Final', 'Archivo con empuje lento y fundido.'),
     'screen': ('Composición libre', 'Capas 2D tal cual en tiempos absolutos.'),
     'globe_sequence': ('Secuencia de globo', 'Plano continuo sobre el globo: cámara geográfica + beats (territory, roundel, tag, label, title, panels, arrows, front, flags, tokens, clouds, streaks, sprite, hud, counter, rays, smoke, layers).'),
@@ -447,9 +464,15 @@ def build(project, prefix, defs_dir=None):
     for sc in story['scenes']: used.setdefault(sc['recipe'], sc['id'])
     for name, (label, summary) in RECIPES.items():
         sid = used.get(name)
-        add(f'recipes.{name}', label, 'component', 'recipes', summary + ' Se usa en story.json: {recipe, t0, t1, in, data}.', {'data': P('object', '', 'ver BIBLIOTECA.md')},
+        params = {**STREET_PARAMS, 'label': P('string', '', 'Rótulo opcional en data.')} if name == 'city_plan' else {'data': P('object', '', 'ver BIBLIOTECA.md')}
+        add(f'recipes.{name}', label, 'component', 'recipes', summary + ' Se usa en story.json: {recipe, t0, t1, in, data}.', params,
             None, first_shot(main, sid) if sid else None, ('receta',))
+        if name == 'city_plan':
+            entries[-1]['example'] = {'scene': 'showcase/demos/layers-shape-streets.json'}
     for sc in story['scenes']:
+        if sc['id'] == 'reichstag-street-map' and BERLIN_GLOBE.is_file():
+            add('sets.berlin-map', 'Berlín en el globo', 'set', 'sets', 'Mapa de Berlín sobre el globo.', {},
+                json.loads(BERLIN_GLOBE.read_text()), tags=('plano', 'frontline-briefing'))
         sid = first_shot(main, sc['id'])
         add(f"sets.{sc['id']}", sc.get('label') or sc['id'], 'set', 'sets', f"Plano del video demo ({sc['t0']:.2f}–{sc['t1']:.2f} s), receta {sc['recipe']}.", {}, None, sid, ('plano', 'frontline-briefing'))
         if sc['id'] in ('explosions', 'assault-cuts', 'archive-1', 'street-war',
@@ -473,6 +496,16 @@ def build(project, prefix, defs_dir=None):
         ex = e.get('example', {})
         if ex.get('scene', '').startswith('showcase/'): ex['scene'] = f"{prefix}/_engine/{ex['scene']}"
         elif ex.get('scene') == main_rel: ex['scene'] = f'{prefix}/assets/scene.json'
+        if e['id'] in ('layers.shape-streets', 'recipes.city_plan'):
+            e['data'] = {
+                'guia': f'{prefix}/_engine/MAPAS.md',
+                'guion_de_muestra': f'{prefix}/_engine/showcase/street-maps.story.json',
+                'escena_story': json.loads(STREET_STORY.read_text())['scenes'][0],
+                'preparar': 'Ejecuta _engine/tools/prepare_street_map.py desde nexa-brief-server. Pasa --name y --bbox OESTE SUR ESTE NORTE para cartografía actual. Para un archivo de época usa --historical-image, --year, --source, --credit y --license.',
+                'entrada': 'En story.json usa recipe: city_plan y data.streetMap con src, era, attribution y year solo si era=historical. data.darkness controla la sombra, 0.65 por defecto.',
+                'edicion': 'Un mapa actual conserva la identificación Cartografía actual. Los mapas de época requieren un archivo histórico con licencia y año.',
+                'crear_video': 'Usa un plano type: city_plan con map y darkness entre 0.65 y 0.75. El servidor prepara o recupera el mapa.',
+            }
         if e['id'] in ('layers.territory', 'sets.barbarossa'):
             source = next(sc for sc in story['scenes'] if sc['id'] == 'barbarossa')
             shot = deepcopy(source)

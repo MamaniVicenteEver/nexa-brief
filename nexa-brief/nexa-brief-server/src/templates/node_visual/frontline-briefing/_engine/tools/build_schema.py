@@ -48,6 +48,27 @@ flag_options = {
 
 side = {'type': 'object', 'properties': {'name': {'type': 'string'}, 'emblem': {'enum': EMBLEMS}, 'roundelFill': {'type': 'string'}, 'emblemColor': {'type': 'string'}, 'territory': {'type': 'string'}, 'flag': {'anyOf': [flag, flag_id]}}}
 
+street_map = {
+    'type': 'object', 'required': ['src', 'era', 'attribution'],
+    'properties': {
+        'src': {'type': 'string', 'minLength': 1, 'description': 'Imagen local relativa a la escena o engine:.'},
+        'era': {'enum': ['current', 'historical']},
+        'attribution': {'type': 'string', 'minLength': 1, 'maxLength': 80},
+        'creditPlacement': {'enum': ['credits', 'map'], 'description': 'Créditos de la producción o atribución sobre el plano.'},
+        'year': {'type': 'integer'},
+    },
+    'if': {'properties': {'era': {'const': 'historical'}}},
+    'then': {'required': ['year']},
+    'else': {'not': {'required': ['year']}},
+}
+street_options = {'streetMap': street_map, 'darkness': {**unit, 'default': 0.65}}
+street_point = {'type': 'array', 'minItems': 2, 'maxItems': 2, 'prefixItems': [
+    {'type': 'number', 'minimum': -1050, 'maximum': 1050},
+    {'type': 'number', 'minimum': -700, 'maximum': 700},
+]}
+street_approach = {'type': 'object', 'additionalProperties': False,
+                   'properties': {'start': street_point, 'target': street_point}}
+
 story = {
     '$schema': 'https://json-schema.org/draft/2020-12/schema', '$id': 'frontline/story.schema.json', 'title': 'Frontline · story.json (frontline-story-v1)',
     'description': 'Guion de un video Frontline: escenas seguidas con tiempos absolutos de la canción y una receta cada una. kit/build_scene.py lo convierte en scene.json. Campos de cada receta y beat: BIBLIOTECA.md y catalog.json (grupo recipes).',
@@ -61,7 +82,9 @@ story = {
         'scenes': {'type': 'array', 'minItems': 1, 'items': {'type': 'object', 'required': ['id', 'recipe', 't0', 't1'], 'properties': {
             'id': {'type': 'string'}, 'label': {'type': 'string'}, 'recipe': {'enum': sorted(RECIPES)}, 't0': num, 't1': num, 'in': transition,
             'portrait': {'type': 'object', 'description': 'ajuste vertical 9:16 de la escena', 'properties': {'width': num, 'fovScale': num, 'fov': num}},
-            'data': {'type': 'object', 'description': 'parámetros de la receta (BIBLIOTECA.md)'}}}},
+            'data': {'type': 'object', 'description': 'parámetros de la receta (BIBLIOTECA.md)'}},
+            'if': {'properties': {'recipe': {'const': 'city_plan'}}},
+            'then': {'properties': {'data': {'properties': {**street_options, 'approach': street_approach}}}}}},
     },
 }
 layer = {'type': 'object', 'required': ['type'], 'properties': {
@@ -75,6 +98,9 @@ layer = {'type': 'object', 'required': ['type'], 'properties': {
 layer['allOf'] = [{
     'if': {'properties': {'type': {'const': 'flag'}}},
     'then': {'properties': flag_options},
+}, {
+    'if': {'required': ['kind'], 'properties': {'type': {'const': 'shape'}, 'kind': {'const': 'streets'}}},
+    'then': {'properties': street_options},
 }]
 shot = {'type': 'object', 'required': ['world', 't0', 't1'], 'properties': {
     'id': {'type': 'string'}, 'label': {'type': 'string'}, 'world': {'enum': ['globe', 'stage', 'screen']}, 't0': num, 't1': num, 'in': transition, 'finish': finish,

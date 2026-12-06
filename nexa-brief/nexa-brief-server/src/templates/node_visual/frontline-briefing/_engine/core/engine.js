@@ -68,6 +68,7 @@ export class Engine {
       onProgress?.(++i / scene.shots.length);
     }
     await this.buildCaptions(scene.captions);
+    this.buildStreetMapCredits(scene.shots);
     // precompila programas con el primer cuadro de cada plano
     for (const w of this.worlds) { w.update(0, w.shot.t0); r.setRenderTarget(this.rtA); r.render(w.scene, w.camera); if (w.overlay) r.render(w.overlay.scene, w.overlay.camera); }
     r.setRenderTarget(null);
@@ -86,6 +87,39 @@ export class Engine {
       m.position.set(0, y0 + tc.h / 2, 0); m.visible = false; this.capScene.add(m); this.captions.push({ ...it, mesh: m, fade: it.fade ?? st.fade ?? 0.12 });
     }
     this.capStyle = st;
+  }
+  buildStreetMapCredits(shots) {
+    const getMaps = shot => (shot.layers || [])
+      .filter(l => l.enabled !== false && l.type === 'shape' && l.kind === 'streets'
+        && l.streetMap?.attribution && l.streetMap.creditPlacement !== 'credits')
+      .map(l => l.streetMap);
+    const credits = shots.map(shot => [...new Set(getMaps(shot).map(m => {
+      const era = m.era === 'historical' ? `Cartografía de ${m.year}` : 'Cartografía actual';
+      return `${m.attribution} · ${era}`;
+    }))].join(' / '));
+    if (!credits.some(Boolean)) return;
+    const H = this.H, W = this.W, margin = Math.max(6, H * 0.016);
+    this.streetMapCredits = new Map();
+    this.creditScene = new THREE.Scene();
+    this.creditCamera = new THREE.OrthographicCamera(0, W, H, 0, -1, 1);
+    const size = Math.max(11, Math.min(24, Math.min(W, H) * 0.024));
+    for (const [i, credit] of credits.entries()) {
+      if (!credit) continue;
+      const c = document.createElement('canvas'), g = c.getContext('2d');
+      const font = `600 ${size}px system-ui, sans-serif`;
+      g.font = font;
+      const pad = Math.ceil(size * 0.45);
+      c.width = Math.ceil(g.measureText(credit).width) + 2 * pad;
+      c.height = Math.ceil(size * 1.6);
+      g.fillStyle = 'rgba(20,20,20,.88)'; g.fillRect(0, 0, c.width, c.height);
+      g.font = font; g.textBaseline = 'middle'; g.fillStyle = '#f3eee2';
+      g.fillText(credit, pad, c.height / 2);
+      const width = Math.min(c.width, W - 2 * margin);
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, c.height),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
+      mesh.position.set(W - margin - width / 2, margin + c.height / 2, 0);
+      this.streetMapCredits.set(i, mesh);
+    }
   }
   // Acabado de un plano: look base de la escena → preset del plano (finish.look) → valores sueltos del plano.
   lookOf(shot) {
@@ -127,6 +161,12 @@ export class Engine {
         if (on) c.mesh.material.opacity = Math.min(1, (t - c.t0) / c.fade, (c.t1 - t) / c.fade);
       }
       if (any) { r.autoClear = false; r.render(this.capScene, this.capCam); r.autoClear = true; }
+    }
+    const credit = this.streetMapCredits?.get(this.activeShot(t));
+    if (credit) {
+      this.creditScene.add(credit);
+      r.autoClear = false; r.render(this.creditScene, this.creditCamera); r.autoClear = true;
+      this.creditScene.remove(credit);
     }
     return { t };
   }

@@ -4,6 +4,7 @@ import { GL } from './gl.js';
 import { normalizeKeys, sampleKeys, continuousTangents, sampleContinuousKeys, ease, noise1, rgba, clamp, lerp } from './math.js';
 import { viewMatrix, chain, translate, rotate, scale, mul, STAGE_H } from './mat.js';
 import { loadImage, resolveColor, posterCanvas, flagCanvas, starCanvas, textCanvas } from './assets.js';
+import { seekVideo } from './video.js';
 import { LAYERS } from '../layers/index.js';
 import { SHADERS, transitionUniforms } from '../fx/transitions.js';
 import { FS_FINISH, finishUniforms } from '../fx/finish.js';
@@ -68,8 +69,9 @@ export class Renderer {
   namedTexture(name) { const t = this.textures.get('named:' + name); if (!t) throw new Error(`Textura desconocida «${name}»`); return t; }
 
   async load(scene, sceneURL, { onProgress } = {}) {
-    this.scene = scene;
-    const entries = Object.entries(scene.assets || {});
+    this.scene = scene; this.sceneURL = sceneURL;
+    const videoAssets = new Set(scene.video_assets || []);
+    const entries = Object.entries(scene.assets || {}).filter(([key]) => !videoAssets.has(key));
     let done = 0;
     await Promise.all(entries.map(async ([k, rel]) => { this.images[k] = await loadImage(new URL(rel, sceneURL)); onProgress?.(++done / entries.length); }));
     for (const [name, spec] of Object.entries(scene.textures || {})) {
@@ -83,6 +85,24 @@ export class Renderer {
     }
     const all = [...scene.shots.flatMap(s => s.layers), ...scene.transitions.flatMap(t => t.coverLayers)];
     for (const L of all) this.states.set(L._key, await LAYERS[L.type].prepare(this, L));
+  }
+
+  // Seek every visible clip before rendering a deterministic frame.
+  async prepareFrame(T) {
+    const transition = this.activeTransition(T);
+    const shots = transition ? [this.scene.shotsById[transition.from], this.scene.shotsById[transition.to]] : [this.activeShot(T)];
+    const pending = [];
+    for (const shot of shots.filter(Boolean)) {
+      const lt = T - shot.t0;
+      for (const layer of shot.layers) {
+        if (!layer.video || layer.enabled === false) continue;
+        const start = layer.t0 ?? 0, end = layer.t1 ?? shot.dur;
+        if (lt < start || lt >= end) continue;
+        const state = this.states.get(layer._key);
+        pending.push(seekVideo(state, (layer.video.source_in ?? 0) + lt - start, this.gl));
+      }
+    }
+    await Promise.all(pending);
   }
 
   // Cámara del plano en tiempo local lt (con deriva y sacudidas).
@@ -103,7 +123,7 @@ export class Renderer {
     for (const L0 of layers) {
       const L = aspect < 1 && L0._portrait ? L0._portrait : L0;
       if (L.enabled === false) continue;
-      const t0 = L.t0 ?? -1e9, t1 = L.t1 ?? 1e9; if (lt < t0 || lt > t1) continue;
+      const t0 = L.t0 ?? -1e9, t1 = L.t1 ?? 1e9; if (lt < t0 || (L.endExclusive ? lt >= t1 : lt > t1)) continue;
       const k = L.animKeys ? sampleKeys(L.animKeys, lt) : NO_ANIM;
       let op = (L.opacity ?? 1) * (k.o ?? 1);
       if (L.fadeIn) op *= clamp((lt - (L.t0 ?? 0)) / L.fadeIn);

@@ -1,0 +1,18 @@
+{
+  "fecha": "2026-12-06",
+  "pruebas_totales": 139,
+  "aprobadas": 138,
+  "fallidas": 1,
+  "fallo": {
+    "prueba": "test_isolated_production_context.py::test_context_has_selected_public_components_and_safe_references",
+    "diseno": "cara-a-cara",
+    "motivo": "El estilo predeterminado mobile no está en su catálogo",
+    "archivos_del_diseno_sin_cambios_respecto_a_head": true
+  },
+  "alcance": "Batería ampliada; los contratos NodeVisual y las pruebas de revisión pasaron",
+  "repeticion_final": {
+    "aprobadas": 140,
+    "excluidas": 1,
+    "motivo_exclusion": "Fallo previo de Cara a Cara indicado arriba"
+  }
+}

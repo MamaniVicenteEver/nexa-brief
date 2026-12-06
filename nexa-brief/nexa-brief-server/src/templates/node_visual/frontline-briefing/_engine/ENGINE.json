@@ -46,6 +46,7 @@
   "build_catalog": "tools/build_catalog.py [--definitions <design-definitions/frontline-briefing>] (catálogo, Showcase y definiciones)",
   "build_schema": "tools/build_schema.py (regenera schema/ desde los registros)",
   "prep_art": "tools/prep_art.py <raw> <assets/art> (PNG → WebP + _art.json)",
+  "prepare_street_map": "tools/prepare_street_map.py --name NOMBRE --bbox OESTE SUR ESTE NORTE (recurso reutilizable para city_plan, guía MAPAS.md)",
   "capture": "tools/capture.cjs <url> <carpeta> <t1,t2,…> [16x9|9x16] [res] (cuadros de revisión, no graba video)",
   "contact_sheet": "tools/contact_sheet.py <carpeta> <salida.jpg> [--ref <cuadros de referencia>]",
   "font2typeface": "tools/font2typeface.py (fuentes para title3d)"
@@ -92,7 +93,8 @@
  "docs": [
   "FRONTLINE.md",
   "SKILL.md",
-  "BIBLIOTECA.md"
+  "BIBLIOTECA.md",
+  "MAPAS.md"
  ],
  "licenses": "cada proyecto lleva licencias.json + LICENCIAS.md",
  "projects": [

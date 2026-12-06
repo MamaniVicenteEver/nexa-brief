@@ -64,7 +64,17 @@ async function boot() {
   let wall = null;
   const now = () => (forced != null ? forced : hasAudio ? audio.currentTime : wall ? Math.min(total, (performance.now() - wall.start) / 1000 + wall.from) : 0);
   const draw = t => { const info = render(Math.max(0, Math.min(total, t))); return info; };
-  const seek = async t => { forced = Math.max(0, Math.min(total, Number(t) || 0)); draw(forced); };
+  const hasVideo = (scene.video_assets || []).length > 0;
+  let frameSequence = 0, framePending = false;
+  const drawPrepared = async t => {
+    const sequence = ++frameSequence;
+    await renderer.prepareFrame(t);
+    if (sequence === frameSequence) return draw(t);
+  };
+  const seek = async t => {
+    forced = Math.max(0, Math.min(total, Number(t) || 0));
+    if (hasVideo) await drawPrepared(forced); else draw(forced);
+  };
   const playing = () => (hasAudio ? !audio.paused : !!wall);
   const play = async () => {
     let from = forced ?? now(); if (from >= total - 0.03) from = 0;
@@ -78,14 +88,16 @@ async function boot() {
   const finish = () => {
     wall = null;
     forced = total;
-    draw(total);
+    if (hasVideo) void drawPrepared(total).catch(showError); else draw(total);
     if (qs.get('controls') !== '1') button.hidden = false;
     for (const listener of endListeners) listener();
   };
+  // Do not expose the seek API until the first clip frame can be decoded.
+  if (hasVideo) await renderer.prepareFrame(forced ?? 0);
   const cuts = scene.shots.map(s => ({ t0: s.t0, t1: s.t1, type: 'shot', seg: { text: s.label || s.id } }));
   window.__promo = { total, scenes: () => cuts.concat([{ t0: total, t1: total, type: 'end', seg: { text: '' } }]), prepare: async () => true, seek, release() { forced = null; }, missingAnchors: () => [], play, pause };
-  window.__nexaProtoControl = { setTime: (t, freeze = true) => (freeze ? seek(t) : (forced = null, draw(t))), release() { forced = null; } };
-  window.__sovereign = { renderer, scene, render: draw, get time() { return now(); } };
+  window.__nexaProtoControl = { setTime: (t, freeze = true) => (freeze ? seek(t) : (forced = null, hasVideo ? drawPrepared(t) : draw(t))), release() { forced = null; } };
+  window.__sovereign = { renderer, scene, render: hasVideo ? drawPrepared : draw, get time() { return now(); } };
   if (qs.get('controls') === '1') {
     await new Promise((ok, no) => { const s = document.createElement('script'); s.src = new URL('../../../_tools/player/bridge.js', engineBase); s.onload = ok; s.onerror = no; document.head.append(s); });
     window.NexaPlayerBridge.attach({
@@ -95,7 +107,16 @@ async function boot() {
     });
   }
   function loop() {
-    if (forced == null && playing()) { const t = now(); if (!hasAudio && t >= total) finish(); else draw(t); }
+    if (forced == null && playing()) {
+      const t = now();
+      if (!hasAudio && t >= total) finish();
+      else if (hasVideo) {
+        if (!framePending) {
+          framePending = true;
+          void drawPrepared(t).catch(showError).finally(() => { framePending = false; });
+        }
+      } else draw(t);
+    }
     requestAnimationFrame(loop);
   }
   button.addEventListener('click', () => play().catch(() => { button.hidden = false; }));

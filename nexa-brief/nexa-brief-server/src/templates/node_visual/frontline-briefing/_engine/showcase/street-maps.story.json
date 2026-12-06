@@ -1,0 +1,39 @@
+{
+  "id": "frontline-street-maps",
+  "title": "Plano de calles · Berlín y París",
+  "finish": {
+    "look": "clean"
+  },
+  "scenes": [
+    {
+      "id": "berlin-reichstag",
+      "recipe": "city_plan",
+      "t0": 0,
+      "t1": 5,
+      "data": {
+        "streetMap": {
+          "src": "engine:showcase/street-maps/berlin.webp",
+          "era": "current",
+          "attribution": "© OpenStreetMap contributors",
+          "creditPlacement": "map"
+        },
+        "darkness": 0.65
+      }
+    },
+    {
+      "id": "paris-notre-dame",
+      "recipe": "city_plan",
+      "t0": 5,
+      "t1": 10,
+      "data": {
+        "streetMap": {
+          "src": "engine:showcase/street-maps/paris.webp",
+          "era": "current",
+          "attribution": "© OpenStreetMap contributors",
+          "creditPlacement": "map"
+        },
+        "darkness": 0.65
+      }
+    }
+  ]
+}

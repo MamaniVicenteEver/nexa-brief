@@ -18,6 +18,7 @@ Para cualquier persona o IA que arme un video con este diseño. Antes de empezar
 3. Elegir la receta según la función de la escena:
    - contexto geográfico, avances, batallas → `globe_sequence` (territorio, emblemas, fichas, flechas, paneles de archivo);
    - momentos de ciudad, ejército, defensa → `stage_sequence` (telón `dio-*` + títulos 3D, banderas, paneles, humo, cohetes, ciudad);
+   - plano urbano real con calles y río → `city_plan`. Consulta [MAPAS.md](MAPAS.md) para preparar el recorte, elegir su época y pasar `data.streetMap`;
    - golpes cortos de música → `footage`, `bars_title`, `sunburst_title`, `stencil_collage`, `emblem_stamp`;
    - aperturas y cierres → `insignia`, `finale`.
 4. Patrón del video de referencia: apertura con insignia, globo desde el espacio, tinta roja que avanza, paneles de batalla con fecha, maquetas con rótulo tecleado, cifras en pantalla, montajes de archivo de 1 a 2 s por plano, títulos de barras o rayos en los golpes fuertes y final en sepia.

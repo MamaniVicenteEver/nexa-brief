@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from typing import Annotated, Any, Literal
 
@@ -68,6 +69,36 @@ class Map(Shot):
         return self
 
 
+StreetResourceId = Annotated[str, StringConstraints(pattern=r'^frontline-map-[a-f0-9]{20}$')]
+
+
+class CurrentStreetMap(Data):
+    source: Literal['current']
+    name: Title
+    bbox: tuple[float, float, float, float] = Field(
+        description='Sector urbano [oeste, sur, este, norte] en grados. Centra el punto al que debe llegar la cámara.')
+
+    @model_validator(mode='after')
+    def urban_extent(self):
+        west, south, east, north = self.bbox
+        if not (-180 < west < east < 180 and -85 < south < north < 85 and
+                (east - west) * math.cos(math.radians((south + north) / 2)) <= .18 and north - south <= .18):
+            raise ValueError('bbox must describe a small urban area in west, south, east, north order')
+        return self
+
+
+class PreparedStreetMap(Data):
+    source: Literal['prepared']
+    resource_id: StreetResourceId
+
+
+class StreetPlan(Shot):
+    type: Literal['city_plan']
+    map: Annotated[CurrentStreetMap | PreparedStreetMap, Field(discriminator='source')]
+    darkness: float = Field(default=.65, ge=.65, le=.75,
+                            description='Opacidad de la capa oscura, de 0.65 a 0.75. Usa 0.65 para preservar detalle.')
+
+
 class Finale(Shot):
     type: Literal['finale']
     title: Title
@@ -125,7 +156,7 @@ class Caption(Data):
 
 class ScenePlan(Data):
     locale: Locale | None = None
-    shots: list[Annotated[Archive | Poster | Gallery | Map | ReusableSet | Finale, Field(discriminator='type')]] = Field(min_length=8, max_length=72)
+    shots: list[Annotated[Archive | Poster | Gallery | Map | StreetPlan | ReusableSet | Finale, Field(discriminator='type')]] = Field(min_length=8, max_length=72)
     captions: list[Caption] = Field(default_factory=list, max_length=150)
     sound: SoundMixPlan = Field(default_factory=SoundMixPlan)
     narration: bool = True
@@ -172,7 +203,7 @@ def _label(text, sub, at, end=None, *, size=64, y=230):
     return labels
 
 
-def story(plan, *, video_id, title, locale, audio, film, country_ids):
+def story(plan, *, video_id, title, locale, audio, film, country_ids, street_maps=None):
     scenes = []
     start = 0.0
     for index, shot in enumerate(plan.shots, 1):
@@ -208,6 +239,11 @@ def story(plan, *, video_id, title, locale, audio, film, country_ids):
                 {'t': start, 'lon': shot.longitude, 'lat': shot.latitude, 'dist': 52, 'tilt': 7},
                 {'t': end, 'lon': shot.longitude + 4, 'lat': shot.latitude, 'dist': 43, 'tilt': 12, 'ease': 'inOut'},
             ], 'beats': beats}
+        elif isinstance(shot, StreetPlan):
+            recipe = 'city_plan'
+            data = {'streetMap': (street_maps or {})[index - 1], 'darkness': shot.darkness,
+                    'label': shot.title or ''}
+            portrait = None
         elif isinstance(shot, ReusableSet):
             recipe, data = shot.component, shot.data
             portrait = shot.portrait.model_dump(exclude_none=True) if shot.portrait else None

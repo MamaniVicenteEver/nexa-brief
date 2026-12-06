@@ -443,7 +443,11 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
                 if not clean(item.get(field, ""), f"imagenes[{i}].{field}", max_len=300):
                     raise StageError([{"campo": f"imagenes[{i}].{field}", "problema": "required"}])
             data = await asyncio.to_thread(_download, item["url"])
-            await _save_image_atomically(data, media_dir / f"{mid}.jpg")
+            if rec.get("design") == "sovereign-reel":
+                from src.core.agente.designs import sovereign_image
+                await sovereign_image.save(data, media_dir / f"{mid}.jpg")
+            else:
+                await _save_image_atomically(data, media_dir / f"{mid}.jpg")
         except StageError as exc:
             errors += exc.fields
             continue
@@ -467,6 +471,8 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
             known["medios"] = [m for m in known["medios"] if m["id"] != it["id"]] + [
                 {"id": it["id"], "archivo": f"assets/media/{it['id']}.jpg", "muestra": it["muestra"],
                  "licencia": it["licencia"], "credito": it["credito"], "url": source}]
+            if rec.get("design") == "sovereign-reel" and (media_dir / f"{it['id']}.rgba.png").is_file():
+                known["medios"][-1]["archivo_alfa"] = f"assets/media/{it['id']}.rgba.png"
         credits.write_text("\n".join(lines) + "\n", encoding="utf-8")
         licenses.write_text(json.dumps(known, ensure_ascii=False, indent=2) + "\n")
     if clips and not limits.get("clips_max"):
