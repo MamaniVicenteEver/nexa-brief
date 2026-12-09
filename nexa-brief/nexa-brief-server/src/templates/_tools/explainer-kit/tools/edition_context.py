@@ -17,7 +17,7 @@ import sys
 
 KIT = pathlib.Path(__file__).resolve().parents[1]
 
-LANGUAGE_NAMES = {"es": "Spanish", "en": "English", "pt": "Portuguese"}
+LANGUAGE_NAMES = {"es": "Spanish", "en": "English", "pt": "Portuguese", "zh": "Mandarin Chinese"}
 
 
 def pop_edition_arg(argv: list[str]) -> tuple[str | None, list[str]]:
@@ -99,8 +99,9 @@ class EditionContext:
 
     def speakable(self, text: str) -> str:
         """Aplica el léxico de pronunciación solo al texto que va al TTS (palabra completa)."""
+        boundary = r"[A-Za-z0-9_-]" if self.whisper_language == "zh" else r"[\w-]"
         for term in sorted(self.lexicon, key=len, reverse=True):
-            text = re.sub(rf"(?<![\w-]){re.escape(term)}(?![\w-])", self.lexicon[term], text)
+            text = re.sub(rf"(?<!{boundary}){re.escape(term)}(?!{boundary})", self.lexicon[term], text)
         return text
 
     # cierre

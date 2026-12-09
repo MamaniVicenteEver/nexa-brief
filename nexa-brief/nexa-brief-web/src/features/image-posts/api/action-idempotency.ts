@@ -53,12 +53,20 @@ export async function withActionIdempotency<T>(
   identity: unknown,
   send: (key: string) => Promise<T>,
 ): Promise<T> {
-  const slot = await slotFor(action, identity);
-  const key = storedKey(slot) ?? crypto.randomUUID();
-  saveKey(slot, key);
+  // The app also runs over HTTP on the local network. Keep the retry receipt
+  // in memory there, without writing the unhashed request identity to disk.
+  const protectedStorage = Boolean(crypto.subtle);
+  const slot = protectedStorage ? await slotFor(action, identity) : `${action}:${canonicalJson(identity)}`;
+  const key = (protectedStorage ? storedKey(slot) : memory.get(slot)) ?? randomRequestId();
+  if (protectedStorage) saveKey(slot, key);
+  else memory.set(slot, key);
+  const clear = () => {
+    if (protectedStorage) clearKey(slot, key);
+    else if (memory.get(slot) === key) memory.delete(slot);
+  };
   try {
     const result = await send(key);
-    clearKey(slot, key);
+    clear();
     return result;
   } catch (error) {
     if (
@@ -68,8 +76,17 @@ export async function withActionIdempotency<T>(
       typeof error.status === "number" &&
       error.status > 0
     ) {
-      clearKey(slot, key);
+      clear();
     }
     throw error;
   }
+}
+
+export function randomRequestId(): string {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }

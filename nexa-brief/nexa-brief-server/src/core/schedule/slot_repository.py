@@ -36,6 +36,9 @@ async def create(
     content_kind: str = "video",
     category_id: str | None = None,
     timezone: str = "UTC",
+    name: str | None = None,
+    starts_on: str | None = None,
+    ends_on: str | None = None,
 ) -> ScheduleSlot:
     """Crea un nuevo horario recurrente."""
     now = _now_iso()
@@ -50,6 +53,9 @@ async def create(
         content_kind=content_kind,
         category_id=category_id,
         timezone=timezone,
+        name=name,
+        starts_on=starts_on,
+        ends_on=ends_on,
         created_at=now,
         updated_at=now,
     )

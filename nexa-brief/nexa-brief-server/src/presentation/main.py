@@ -41,6 +41,7 @@ from src.presentation.api.routers import (
     showcase,
     agente,
 )
+from src.schedule.api import build_workflow_router
 
 
 logger = structlog.get_logger(__name__)
@@ -133,8 +134,8 @@ async def lifespan(app: FastAPI):
     # The shared videos.json section is large; slow idle polls to reduce repeated parsing.
     preparation_worker = asyncio.create_task(worker_loop(preparation_producer, interval=10))
 
-    from src.core.schedule.workflows import workflow_loop
     from src.adapters.publishing.factory import get_publisher_facade
+    from src.schedule.worker import workflow_loop
     workflow_worker = asyncio.create_task(workflow_loop(
         preparation_producer, explainer.get_recorder(), get_publisher_facade))
 
@@ -267,6 +268,7 @@ app.include_router(templates.router, prefix="/api/v1")
 app.include_router(history.router, prefix="/api/v1")
 app.include_router(notifications.router, prefix="/api/v1")
 app.include_router(schedule.router, prefix="/api/v1")
+app.include_router(build_workflow_router(explainer.get_producer), prefix="/api/v1/schedule", tags=["schedule"])
 app.include_router(realtime.router, prefix="/api/v1")
 app.include_router(stats.router, prefix="/api/v1")
 app.include_router(stock.router, prefix="/api/v1")

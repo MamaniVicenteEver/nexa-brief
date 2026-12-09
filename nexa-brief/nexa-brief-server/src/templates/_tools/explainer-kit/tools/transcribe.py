@@ -15,6 +15,7 @@ import asyncio
 import copy
 import difflib
 import json
+import os
 import pathlib
 import re
 import sys
@@ -32,6 +33,28 @@ def _effective_transcription_provider() -> str:
     # process. Read the same selector there so all Explainer entry points agree.
     from src.config.settings import settings
     return settings.effective_transcription_provider()
+
+
+def _transcription_backend(language: str) -> tuple[str, pathlib.Path | None]:
+    """Use the mounted Mandarin model only when an operator configured it."""
+    configured = os.environ.get("NEXA_MANDARIN_WHISPER_MODEL_DIR", "").strip() if language == "zh" else ""
+    if not configured:
+        return _effective_transcription_provider(), None
+    directory = pathlib.Path(configured)
+    if not directory.is_absolute() or not directory.is_dir():
+        raise RuntimeError("NEXA_MANDARIN_WHISPER_MODEL_DIR debe apuntar a un directorio de modelo local accesible")
+    return "local", directory
+
+
+def _whisper_model(language: str, model_dir: pathlib.Path | None = None):
+    from faster_whisper import WhisperModel
+
+    options = {"device": "cpu", "compute_type": "int8"}
+    if language == "zh":
+        options["cpu_threads"] = 2
+    if model_dir is not None:
+        options["local_files_only"] = True
+    return WhisperModel(str(model_dir) if model_dir is not None else "large-v3", **options)
 
 
 def _transcribe_vps(audio: str | pathlib.Path, language: str) -> dict[str, Any]:
@@ -58,8 +81,9 @@ def main(audio, script_path, out, ctx=None):
     ref_txt = " ".join(s["text"] for s in script["segments"])
     names = ", ".join(sorted(set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+(?:\s[A-Z][a-z]+)*", ref_txt))))[:400]
     language = ctx.whisper_language if ctx is not None else "es"
-    provider = _effective_transcription_provider()
-    print(f"Whisper: proveedor seleccionado: {provider}.", flush=True)
+    chinese = language == "zh"
+    provider, model_dir = _transcription_backend(language)
+    print(f"Whisper: proveedor seleccionado: {provider}." + (" Modelo de mandarín montado." if model_dir else ""), flush=True)
     if provider == "vps":
         remote = _transcribe_vps(audio, language)
         whisper_segments = remote["segments"]
@@ -67,13 +91,12 @@ def main(audio, script_path, out, ctx=None):
         remote_language = remote["metadata"]["language"]
         print("Whisper: transcripción recibida desde el worker privado; alineando con el guion en Alfred.", flush=True)
     else:
-        from faster_whisper import WhisperModel
         prompt = ctx.initial_prompt(names) if ctx is not None else f"Documental narrado en español. Nombres: {names}."
-        m = WhisperModel("large-v3", device="cpu", compute_type="int8")
+        m = _whisper_model(language, model_dir)
         # condition_on_previous_text=False + VAD: con True, Whisper entró en bucle e inventó frases
         # ("un millón de pulgadas", "el código de la vida"…) que la voz nunca dijo
         segs, info = m.transcribe(audio, language=language, word_timestamps=True, beam_size=5, vad_filter=True,
-                                  initial_prompt=prompt, condition_on_previous_text=False)
+                                  initial_prompt=None if chinese else prompt, condition_on_previous_text=False)
         whisper_segments = list(segs)
         duration = float(info.duration)
         remote_language = language
@@ -82,13 +105,22 @@ def main(audio, script_path, out, ctx=None):
         if provider == "vps":
             ws = s.get("words") or []
             segment_end = float(s.get("end") or 0)
+            if chinese:
+                segment_start, segment_text = float(s["start"]), s["text"]
         else:
             ws = [
                 {"word": w.word, "start": w.start, "end": w.end, "probability": w.probability}
                 for w in (s.words or [])
             ]
             segment_end = float(s.end)
+            if chinese:
+                segment_start, segment_text = float(s.start), s.text
         print(f"Whisper: procesados {segment_end:.1f} / {duration:.1f} segundos de audio", flush=True)
+        if chinese:
+            # Whisper pieces are not space-separated words in Mandarin. Keep
+            # the original text and timings as evidence before cue alignment.
+            segments.append({"start": segment_start, "end": segment_end, "text": segment_text, "words": ws})
+            continue
         # huella de alucinación: palabras de duración ~0 (en racha); se descartan
         keep = [
             word for index, word in enumerate(ws)
@@ -139,8 +171,14 @@ def main(audio, script_path, out, ctx=None):
             "segments": copy.deepcopy(segments),
         }
         pathlib.Path(out).with_name("transcript-raw.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1))
-    merge_split_numbers(segments)
-    fixed, extra = clean_with_script(segments, ref_txt)
+    if chinese:
+        fixed, extra = 0, 0
+        for segment in segments:
+            if not segment["words"] and segment["text"].strip():
+                segment["words"] = [{"word": segment["text"], "start": segment["start"], "end": segment["end"]}]
+    else:
+        merge_split_numbers(segments)
+        fixed, extra = clean_with_script(segments, ref_txt)
     doc = {
         "metadata": {
             "source": pathlib.Path(audio).name,

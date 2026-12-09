@@ -45,6 +45,47 @@
   const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   /* los signos se quitan SIN partir la palabra: "Berners-Lee" → "bernerslee" (igual en anclas y en la transcripción) */
   const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ñ\s]+/g, "").replace(/\s+/g, " ").trim();
+  const hasHan = s => /\p{Script=Han}/u.test(s);
+  const isChinese = locale => /^zh(?:-|$)/i.test(locale || "");
+  const chineseFont = '"Nexa CJK SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei"';
+  const chineseKey = s => String(s).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  let chineseWords;
+
+  function chineseBreaks(text, words = false) {
+    const parts = [...text.matchAll(/\p{Script=Han}|[\u3000-\u303f\uff01-\uff65]|[^\s\p{Script=Han}\u3000-\u303f\uff01-\uff65]+/gu)];
+    const opening = /[\p{Ps}\p{Pi}]$/u;
+    const closing = /^[\p{Pe}\p{Pf}，。！？；：、…,.!?;:%％]/u;
+    const breaks = parts.slice(0, -1).flatMap((part, i) => (
+      opening.test(part[0]) || closing.test(parts[i + 1][0]) ? [] : [part.index + part[0].length]
+    ));
+    if (words && hasHan(text) && typeof Intl.Segmenter === "function") {
+      chineseWords ||= new Intl.Segmenter("zh-CN", { granularity: "word" });
+      const boundaries = new Set(Array.from(chineseWords.segment(text), part => part.index));
+      return [0, ...breaks.filter(at => boundaries.has(at)), text.length];
+    }
+    return [0, ...breaks, text.length];
+  }
+
+  function wrapChinese(text, limit, measure = value => [...value].length, accents = []) {
+    return String(text).split("\n").flatMap(paragraph => {
+      const ranges = accents.filter(Boolean).map(accent => [paragraph.indexOf(accent), accent.length]);
+      const breaks = chineseBreaks(paragraph, true).filter(at => !ranges.some(([start, size]) => start >= 0 && start < at && at < start + size));
+      const lines = [];
+      let start = 0;
+      for (let i = 1; i < breaks.length; i++) {
+        const next = paragraph.slice(start, breaks[i]).trim();
+        if (i > 1 && start < breaks[i - 1] && measure(next) > limit) {
+          lines.push(paragraph.slice(start, breaks[i - 1]).trim());
+          start = breaks[i - 1];
+        }
+      }
+      const tail = paragraph.slice(start).trim();
+      // Keep a final single glyph with its phrase. The consuming component can scale that line to fit.
+      if (lines.length && /^\p{Script=Han}[\p{P}]*$/u.test(tail)) lines[lines.length - 1] += tail;
+      else if (tail) lines.push(tail);
+      return lines;
+    });
+  }
 
   /* ------------------------------ registro ------------------------------ */
   const registry = new Map(), families = new Map(), fonts = new Set();
@@ -141,16 +182,28 @@
   const loadedVideos = new Map();         /* src → HTMLVideoElement con su primer cuadro listo */
 
   /* ------------------------------ transcripción ------------------------------ */
-  function wordsOf(lyrics) {
+  function wordsOf(lyrics, chinese = false) {
     const out = [];
     for (const s of lyrics?.segments || []) for (const w of s.words || []) {
-      const text = String(w.word || "").trim();
-      if (text) out.push({ text, start: +w.start, end: +(w.end ?? w.start + 0.3), n: norm(text) });
+      const raw = String(w.word || ""), text = raw.trim();
+      if (text) out.push({ text, ...(chinese ? { spaceBefore: /^\s/.test(raw) } : {}), start: +w.start, end: +(w.end ?? w.start + 0.3), n: norm(text) });
     }
     return out;
   }
   /** "Las combinaciones posibles" → índice de la 1ª palabra, buscando desde `from` */
   function findAnchor(words, anchor, from = 0) {
+    if (hasHan(anchor)) {
+      const target = chineseKey(anchor);
+      let transcript = "";
+      const owners = [];
+      for (let i = from; i < words.length; i++) {
+        const key = chineseKey(words[i].text);
+        transcript += key;
+        for (let j = 0; j < key.length; j++) owners.push(i);
+      }
+      const match = target ? transcript.indexOf(target) : -1;
+      return match >= 0 ? owners[match] : -1;
+    }
     const toks = norm(anchor).split(/\s+/).filter(Boolean);
     if (!toks.length) return -1;
     for (let i = from; i < words.length; i++) {
@@ -236,12 +289,17 @@
   /** agrupa palabras en frases cortas (≤ maxWords, corta en puntuación o pausas) */
   function captionChunks(words, o) {
     const chunks = []; let cur = [];
-    const push = () => { if (cur.length) chunks.push({ words: cur, t0: cur[0].start, t1: cur[cur.length - 1].end }); cur = []; };
-    words.forEach((w, i) => {
+    let chars = 0;
+    const push = () => { if (cur.length) chunks.push({ words: cur, t0: cur[0].start, t1: cur[cur.length - 1].end }); cur = []; chars = 0; };
+    words.forEach(w => {
       const gap = cur.length ? w.start - cur[cur.length - 1].end : 0;
-      if (cur.length && (cur.length >= o.maxWords || gap > o.gap)) push();
+      const length = o.chinese ? [...w.text].length : 0;
+      const limit = o.chinese ? chars + length > o.maxChars : cur.length >= o.maxWords;
+      if (cur.length && (limit || gap > o.gap) && (!o.chinese || !/^[，。！？；：、…]/u.test(w.text))) push();
       cur.push(w);
-      if (/[.!?…:;]$/.test(w.text) || (/,$/.test(w.text) && cur.length >= 3)) push();
+      chars += length;
+      if (/[.!?…:;]$/.test(w.text) || (/,$/.test(w.text) && cur.length >= 3) ||
+          (o.chinese && (/[。！？；]$/u.test(w.text) || (/[，、]$/u.test(w.text) && chars >= 6)))) push();
     });
     push();
     chunks.forEach((c, i) => { const nx = chunks[i + 1]; c.t1 = Math.min(c.t1 + o.hold, nx ? nx.t0 : c.t1 + o.hold); });
@@ -288,7 +346,10 @@
     doc.body.style.background = C.palette.bg;
 
     const [lyrics, sb] = await Promise.all([opts.lyrics || loadJSON(C.lyricsUrl), opts.storyboard || loadJSON(C.storyboardUrl)]);
-    const words = wordsOf(lyrics);
+    // Standalone component captures lack an edition config. Their Chinese text still needs the same font.
+    const chinese = isChinese(C.locale) || (C.family === "rough" && !C.locale && hasHan(JSON.stringify(sb)));
+    if (chinese) doc.documentElement.lang = C.locale || "zh-CN";
+    const words = wordsOf(lyrics, chinese);
     const audio = doc.getElementById("audio") || {
       readyState: 1, duration: 0, currentTime: 0, paused: true,
       addEventListener() {}, play() { return Promise.resolve(); },
@@ -344,6 +405,9 @@
        un fallback que cambia en pleno plano produce un salto de tamaño y de glifos. */
     const fontWaitMs = 10000;
     const fontLoads = [...new Set([...(C.fonts?.load || []), ...fonts])].map(f => wait(doc.fonts.load(f).catch(() => {}), fontWaitMs));
+    if (chinese) fontLoads.push(doc.fonts.load('700 40px "Nexa CJK SC"', "万维网字幕").then(faces => {
+      if (!faces.length) throw new Error("[kit] No se pudo cargar la fuente de chino simplificado");
+    }));
     const imgs = new Set();
     const firstFrameImgs = new Set();
     const vids = new Set();
@@ -397,7 +461,7 @@
     size();
 
     const ctx = {
-      C, words, beats, total, layers, dpr, Kit,
+      C, chinese, words, beats, total, layers, dpr, Kit,
       get stage() { return stage; },
       g: { bg: layers.bg.getContext("2d"), main: layers.main.getContext("2d"), top: layers.top.getContext("2d") },
       img: src => loaded.get(src) || null,
@@ -435,7 +499,7 @@
       }
       return inst;
     }
-    const capChunks = captionChunks(words, { maxWords: C.captions?.maxWords ?? 5, gap: C.captions?.gap ?? 0.6, hold: C.captions?.hold ?? 0.35 });
+    const capChunks = captionChunks(words, { chinese, maxChars: C.captions?.maxChars ?? (stage.portrait ? 16 : 24), maxWords: C.captions?.maxWords ?? 5, gap: C.captions?.gap ?? 0.6, hold: C.captions?.hold ?? 0.35 });
     let capKey = "";
 
     function renderCaptions(t) {
@@ -450,7 +514,8 @@
       ch.words.forEach((w, i) => {
         if (w.start > t + 0.02) return;
         const cur = i === ch.words.filter(x => x.start <= t + 0.02).length - 1;
-        el("span", cur ? "k-w k-w-cur" : "k-w", null, box).textContent = w.text + " ";
+        const span = el("span", cur ? "k-w k-w-cur" : "k-w", null, box);
+        span.textContent = chinese ? (i && w.spaceBefore ? " " : "") + w.text : w.text + " ";
       });
     }
 
@@ -630,5 +695,6 @@
   }
 
   window.Kit = { register, family, registry, fonts, catalog, resolveParams, boot, el, image, loaded, video, loadedVideos, makeStage, deepMerge,
-                 clamp, lerp, inv, ease, prog, rng, hash, norm, wordsOf, findAnchor, captionChunks };
+                 clamp, lerp, inv, ease, prog, rng, hash, norm, wordsOf, findAnchor, captionChunks,
+                 hasHan, chineseFont, chineseKey, chineseBreaks, wrapChinese };
 })();

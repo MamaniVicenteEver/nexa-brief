@@ -26,9 +26,10 @@ Ediciones en otro idioma (la edición maestra da voz, textos, audio de cierre y 
 """
 from __future__ import annotations
 
-import json, pathlib, re, subprocess, sys, unicodedata
+import json, pathlib, re, subprocess, sys, unicodedata, wave
 from contextlib import nullcontext
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[5]))
 import edition_context  # noqa: E402
 
 KIT = pathlib.Path(__file__).resolve().parents[1]
@@ -122,7 +123,18 @@ def apply(video: pathlib.Path, ctx=None) -> dict | None:
     words = [w for s in lyrics["segments"] for w in s.get("words", [])]
     if not words:
         sys.exit(f"{video.name}: lyrics.json no tiene palabras (correr kit.py transcribe primero)")
-    t0 = round(max(w["end"] for w in words) + GAP, 3)
+    speech_end = max(w["end"] for w in words)
+    gap = GAP
+    if getattr(ctx, "whisper_language", None) == "zh":
+        gap = .65
+        wav = song.with_suffix(".wav")
+        if wav.is_file():
+            with wave.open(str(wav), "rb") as source:
+                # Preserve the full voiced take even if recognition misses
+                # the last syllable. The lead is added when encoding song.mp3.
+                wav_end = source.getnframes() / source.getframerate() + ctx.voice.get("lead", 1.2)
+            speech_end = max(speech_end, wav_end)
+    t0 = round(speech_end + gap, 3)
     meta = spec["meta"]
     fmt = "aformat=sample_rates=44100:channel_layouts=mono"
     subprocess.run([
@@ -187,6 +199,8 @@ def _synthesize(ctx, spoken, dest):
     import tts
     wav = dest.with_suffix(".wav")
     style = f"{ctx.direction} Language: {ctx.language_name} ({ctx.locale}). Warm, grateful channel sign-off, unhurried."
+    if ctx.whisper_language == "zh":
+        style = "自然亲切的普通话。像和朋友道别，语气轻松，句意连贯。"
     text = ctx.speakable(spoken["text"])
     voice = ctx.voice["voice"]
     for model in ctx.voice.get("models") or ["gemini-3.8-flash-tts"]:
@@ -213,23 +227,50 @@ def _synthesize(ctx, spoken, dest):
     wav.unlink(missing_ok=True)
 
 
-def _measure(ctx, spoken, dest):
-    from faster_whisper import WhisperModel
-    m = WhisperModel("large-v3", device="cpu", compute_type="int8")
+def _outro_words(ctx, dest):
+    from transcribe import _transcribe_vps, _transcription_backend, _whisper_model
+
+    model_dir = None
+    if ctx.whisper_language == "zh":
+        provider, model_dir = _transcription_backend(ctx.whisper_language)
+        if provider == "vps":
+            result = _transcribe_vps(dest, ctx.whisper_language)
+            words = [word for segment in result["segments"] for word in segment["words"]]
+            return words, float(result["metadata"]["audio_duration_sec"])
+    m = _whisper_model(ctx.whisper_language, model_dir)
     # sin initial_prompt: con el texto como prompt Whisper llegó a omitir palabras clave
     segs, info = m.transcribe(str(dest), language=ctx.whisper_language, word_timestamps=True, beam_size=5,
                               condition_on_previous_text=False)
     words = [{"word": w.word, "start": round(w.start, 2), "end": round(w.end, 2)} for s in segs for w in (s.words or [])]
+    return words, info.duration
+
+
+def _measure(ctx, spoken, dest):
+    words, duration = _outro_words(ctx, dest)
     if not words:
         sys.exit("Whisper no reconoció palabras en el cierre generado")
-    spoken_words = [_norm(w) for w in spoken["text"].split()]
+    chinese = ctx.whisper_language == "zh"
+    if chinese:
+        from src.core.localization import mandarin
+        from src.core.explainer.editions.alignment import phrase_matches
+        spoken_words = mandarin.tokens(spoken["text"])
+    else:
+        spoken_words = [_norm(w) for w in spoken["text"].split()]
     timings, warnings = {}, []
     for key, cue in (spoken.get("cues") or {}).items():
-        target = _norm(cue)
-        hit = next((w for w in words if _norm(w["word"]).startswith(target)), None)
+        if chinese:
+            target = mandarin.tokens(cue)
+            hits = phrase_matches(cue, words, locale=ctx.locale)
+            hit = words[hits[0]] if len(hits) == 1 else None
+        else:
+            target = _norm(cue)
+            hit = next((w for w in words if _norm(w["word"]).startswith(target)), None)
         if hit is None:
             # Whisper la escribió distinto: se estima por su posición en el texto conocido
-            idx = next((i for i, w in enumerate(spoken_words) if w.startswith(target)), None)
+            if chinese:
+                idx = next((i for i in range(len(spoken_words)) if spoken_words[i:i + len(target)] == target), None)
+            else:
+                idx = next((i for i, w in enumerate(spoken_words) if w.startswith(target)), None)
             if idx is None:
                 sys.exit(f"la palabra clave {cue} ({key}) no está en texts.outro_spoken")
             hit = words[min(len(words) - 1, round(idx * len(words) / max(1, len(spoken_words))))]
@@ -237,7 +278,7 @@ def _measure(ctx, spoken, dest):
             print(f"  · {cue} estimada por posición en el texto: {hit['start']} s")
         timings[key] = hit["start"]
     meta = {"voice": ctx.voice["voice"], "locale": ctx.locale, "source": f"generado por outro.py --make-voice ({ctx.locale})",
-            "dur": round(info.duration, 2), "text": spoken["text"], "timings": timings, "words": words, "warnings": warnings}
+            "dur": round(duration, 2), "text": spoken["text"], "timings": timings, "words": words, "warnings": warnings}
     dest.with_suffix(".json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"✓ cierre {ctx.locale} con voz {meta['voice']}: {dest.relative_to(KIT)} ({meta['dur']} s) · {timings}")
     return dest

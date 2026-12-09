@@ -14,6 +14,7 @@ log = logging.getLogger("nexa_render_mcp")
 CODES = {
     "ERR_INVALID_INPUT": "Some input is invalid.",
     "ERR_NOT_FOUND": "The requested item was not found.",
+    "ERR_CONFLICT": "The request conflicts with the current state.",
     "ERR_WRONG_STAGE": "This job is not at that stage yet.",
     "ERR_QUOTA": "The request limit has been reached.",
     "ERR_RATE_LIMIT": "Too many requests in a short time. Wait 60 seconds before retrying.",

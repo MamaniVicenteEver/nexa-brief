@@ -86,7 +86,11 @@ function isPublicApiRequest(request: NextRequest): boolean {
   return isPublicPreviewFile(pathname);
 }
 
-function proxyApiRequest(request: NextRequest, includeInternalToken = true): NextResponse {
+function proxyApiRequest(
+  request: NextRequest,
+  includeInternalToken = true,
+  scheduleUser?: { email?: string | null; role?: string },
+): NextResponse {
   const internalToken = process.env.NEXA_INTERNAL_TOKEN;
   if (includeInternalToken && !internalToken) {
     return NextResponse.json(
@@ -100,6 +104,15 @@ function proxyApiRequest(request: NextRequest, includeInternalToken = true): Nex
   // Anonymous signed-link requests must reach the API without this header so an
   // invalid HMAC cannot be mistaken for a trusted internal request.
   headers.delete("X-Nexa-Internal");
+  headers.delete("X-Nexa-Schedule");
+  headers.delete("X-Nexa-Schedule-Actor");
+  headers.delete("X-Nexa-Schedule-Scopes");
+  headers.delete("X-Nexa-Schedule-User");
+  headers.delete("X-Nexa-Schedule-Role");
+  if (request.nextUrl.pathname.startsWith("/api/v1/schedule/") && scheduleUser?.email) {
+    headers.set("X-Nexa-Schedule-User", scheduleUser.email.trim().toLowerCase());
+    headers.set("X-Nexa-Schedule-Role", scheduleUser.role === "admin" ? "admin" : "editor");
+  }
   if (includeInternalToken && internalToken) headers.set("X-Nexa-Internal", internalToken);
 
   const apiBase = new URL(process.env.INTERNAL_API_URL ?? "http://127.0.0.1:8000");
@@ -122,7 +135,7 @@ const apiProxy = auth((request) => {
       return NextResponse.json({ detail: "Autenticación requerida." }, { status: 401 });
     }
   }
-  return proxyApiRequest(request, !signedLinkRequest || Boolean(request.auth?.user));
+  return proxyApiRequest(request, !signedLinkRequest || Boolean(request.auth?.user), request.auth?.user);
 });
 
 function isApiPath(pathname: string): boolean {

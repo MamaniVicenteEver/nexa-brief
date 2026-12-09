@@ -10,9 +10,10 @@ from .auth.tokens import ApiKeyVerifier
 from .config import Settings
 from .context import RequestContext
 from .gateway.backend_client import Backend
+from .gateway.schedule_client import ScheduleBackend
 from .security.rate_limit import RateLimiter
 from .store.jobs import Store
-from .tools import catalog, production, v2, image_posts
+from .tools import catalog, production, v2, image_posts, schedule
 
 INSTRUCTIONS = (
     "Use this MCP to request videos and image posts. Call v2_get_catalog for the unified, permission-scoped catalog of designs, languages and styles. Call v2_list_content_types "
@@ -42,8 +43,8 @@ INSTRUCTIONS = (
     "`v2_search_atlas_components` and `v2_get_atlas_component` in v2, or "
     "`buscar_componentes_atlas` and `consultar_componente_atlas` in the legacy workflow. "
     "For a completed video, use `v2_get_language_edition` and `v2_create_language_edition` with its job ID and en-US or pt-BR. "
-    "Videos remain ready for human review; this MCP does "
-    "not record or publish them."
+    "Follow each design's human review requirement. Use Schedule tools to plan recording and publication "
+    "with the corresponding explicit permissions."
 )
 
 
@@ -52,7 +53,11 @@ def build(settings: Settings) -> FastMCP:
                          backend=Backend(settings), limiter=RateLimiter(settings.requests_per_minute))
     provider = NexaOAuthProvider(settings.data_dir / "oauth.db", ApiKeyVerifier(settings.api_keys_file),
                                  settings.public_url)
-    scopes = ["video:create", "video:read", "image:create", "image:read"]
+    default_scopes = ["video:create", "video:read", "image:create", "image:read"]
+    scopes = default_scopes + [
+        "schedule:read", "schedule:write", "schedule:publish",
+        "schedule:image:read", "schedule:image:publish",
+    ]
     mcp = FastMCP(
         "nexabrief-render",
         instructions=INSTRUCTIONS,
@@ -66,7 +71,7 @@ def build(settings: Settings) -> FastMCP:
             resource_server_url=f"{settings.public_url}/mcp",
             validate_token_resource=True,
             client_registration_options=ClientRegistrationOptions(enabled=True, valid_scopes=scopes,
-                                                                  default_scopes=scopes),
+                                                                  default_scopes=default_scopes),
             revocation_options=RevocationOptions(enabled=True),
         ),
         transport_security=TransportSecuritySettings(
@@ -83,4 +88,5 @@ def build(settings: Settings) -> FastMCP:
     production.register(mcp, ctx)
     v2.register(mcp, ctx)
     image_posts.register(mcp, ctx)
+    schedule.register(mcp, ctx, ScheduleBackend(settings))
     return mcp

@@ -17,7 +17,9 @@ import {
   Upload,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { ImageAgenda } from "./ImageAgenda";
+import "./schedule-v3.css";
 import { cn } from "@/lib/utils";
 import {
   Dialog,
@@ -40,6 +42,8 @@ import { CategoryAutomationSection } from "./CategoryAutomationSection";
 import { PlannerSection } from "./PlannerSection";
 import { ScheduleSlotsSection } from "./ScheduleSlotsSection";
 import { WorkflowDialog } from "./WorkflowDialog";
+import { RecordingInventory } from "./RecordingInventory";
+import { EpisodeAgenda } from "./EpisodeAgenda";
 
 const ZONE = "America/La_Paz";
 const PAGE_SIZE = 8;
@@ -151,9 +155,10 @@ function AgendaRow({
   );
 }
 
-export function ScheduleView() {
+function LegacyScheduleView() {
   const t = useTranslations("schedule.dashboard");
   const tw = useTranslations("schedule.workflow");
+  const tRecord = useTranslations("schedule.recordInventory");
   const [workflowOpen, setWorkflowOpen] = useState(false);
   const locale = useLocale();
   const overview = useScheduleOverview();
@@ -165,6 +170,7 @@ export function ScheduleView() {
   const [status, setStatus] = useState<"all" | "active" | "attention" | "upcoming">("all");
   const [page, setPage] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [recordOpen, setRecordOpen] = useState(false);
   const [panel, setPanel] = useState<"planner" | "settings" | null>(null);
   const [settingsTab, setSettingsTab] = useState<"categories" | "slots">("categories");
   const filtered = useMemo(
@@ -253,6 +259,7 @@ export function ScheduleView() {
       data-schedule-workspace
       className="mx-auto w-full max-w-[1440px] px-4 pt-24 pb-10 sm:px-6 lg:px-8"
     >
+      {recordOpen && <RecordingInventory onClose={() => setRecordOpen(false)} />}
       {workflowOpen && <WorkflowDialog onClose={() => setWorkflowOpen(false)} />}
       <header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
         <div>
@@ -265,6 +272,7 @@ export function ScheduleView() {
           <p className="mt-1 text-[13px] text-stone-600">{t("description")}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => setRecordOpen(true)} className="nb-btn-pill inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold"><Film size={15} />{tRecord("title")}</button>
           <button
             type="button"
             onClick={() => setWorkflowOpen(true)}
@@ -702,6 +710,44 @@ export function ScheduleView() {
           )}
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+const readMedia = () => new URLSearchParams(window.location.search).get("tipo") === "img" ? "img" : "video";
+const subscribeMedia = (subscribe: () => void) => {
+  window.addEventListener("popstate", subscribe);
+  return () => window.removeEventListener("popstate", subscribe);
+};
+
+export function ScheduleView() {
+  const [legacy, setLegacy] = useState(false);
+  const media = useSyncExternalStore(subscribeMedia, readMedia, () => "video");
+  const t = useTranslations("schedule.episodeAgenda");
+  const v = useTranslations("schedule.v3");
+  const switchMedia = (
+    <nav className="sc-tabs" aria-label={v("media")}>
+      {(["img", "video"] as const).map((value) => (
+        <button type="button" className="sc-tab" key={value} aria-current={media === value ? "page" : undefined} onClick={() => {
+          if (media === value) return;
+          const url = new URL(window.location.href);
+          url.searchParams.set("tipo", value);
+          window.history.pushState(null, "", url);
+          window.dispatchEvent(new PopStateEvent("popstate"));
+        }}>{value.toUpperCase()}</button>
+      ))}
+    </nav>
+  );
+  if (legacy) {
+    return <>
+      <div className="fixed right-4 bottom-4 z-50"><button type="button" className="nb-btn-pill px-4 py-3 text-sm" onClick={() => setLegacy(false)}>{t("back")}</button></div>
+      <LegacyScheduleView />
+    </>;
+  }
+  return (
+    <div className="schedule-v3">
+      <ImageAgenda active={media === "img"} media={switchMedia} />
+      <EpisodeAgenda active={media === "video"} media={switchMedia} showLegacy={() => setLegacy(true)} />
     </div>
   );
 }

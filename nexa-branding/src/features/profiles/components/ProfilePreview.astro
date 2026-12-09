@@ -3,6 +3,7 @@ import { medallionUrl } from '@/shared/lib/images';
 import type { Channel, Platform } from '@/features/channels/model/types';
 import { text, type Locale } from '@/shared/lib/locale';
 import SocialIcon from '@/shared/ui/SocialIcon.astro';
+import { getProfileDescription } from '../lib/description';
 interface Props {
   channel: Channel;
   platform: Platform;
@@ -10,6 +11,7 @@ interface Props {
 }
 const { channel, platform, locale } = Astro.props;
 const social = channel.socials[platform];
+const { intro, invitation } = getProfileDescription(channel, platform, locale);
 const name = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' }[
   platform
 ];
@@ -44,7 +46,16 @@ const name = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook',
       <p class="profile-preview__handle">
         {social.handle || text(locale, 'Perfil en preparación', 'Profile in preparation')}
       </p>
-      <p class="profile-preview__bio">{channel.description[locale]}</p>
+      <p class="profile-preview__bio">{intro}</p>
+      {
+        invitation && (
+          <p class="profile-preview__bio">
+            <strong>{invitation.title}</strong>
+            <br />
+            {invitation.body}
+          </p>
+        )
+      }
     </div>
   </div>
   <div class="profile-preview__nav" aria-hidden="true">

@@ -5,7 +5,7 @@ import { text3DGeometry, textCanvas, roundRect, distress } from '../core/text.js
 import { NOISE, FOG_PARS_VERT, FOG_VERT, FOG_PARS_FRAG, FOG_FRAG } from '../core/glsl.js';
 import { sample, ease, lerp, DEG } from '../core/anim.js';
 import { prep, snapshot, standard, kbUniform, aspectOf } from './common.js';
-import { layerMatrix, R } from '../core/place.js';
+import { layerMatrix, geoVec, R } from '../core/place.js';
 import { loadFlagMotion, applyFlagPose } from '../core/flag-motion.js';
 
 const canvasTex = c => { const t = new THREE.CanvasTexture(c); t.anisotropy = 4; t.needsUpdate = true; return t; };
@@ -180,7 +180,32 @@ export async function tag(def, world) {
   const geo = new THREE.PlaneGeometry(width, height); const pv = d.pivot || 'bottom';
   geo.translate(pv.includes('left') ? width / 2 : pv.includes('right') ? -width / 2 : 0, pv.includes('bottom') ? height / 2 : pv.includes('top') ? -height / 2 : 0, 0);
   const group = new THREE.Group(); group.add(new THREE.Mesh(geo, mat));
-  return { obj: group, update: standard(world, d, group, [mat]) };
+  const update = standard(world, d, group, [mat]);
+  if (world.kind !== 'globe' || d.depthTest === false) return { obj: group, update };
+
+  geo.computeBoundingBox();
+  const { min, max } = geo.boundingBox;
+  const normal = new THREE.Vector3();
+  return {
+    obj: group,
+    update(lt) {
+      const state = update(lt);
+      if (!group.visible) return;
+      const at = Array.isArray(state.at) ? { lon: state.at[0], lat: state.at[1] } : (state.at || {});
+      geoVec(at.lon ?? 0, at.lat ?? 0, 0, normal).normalize();
+      const m = group.matrix.elements;
+      const base = normal.x * m[12] + normal.y * m[13] + normal.z * m[14] - R;
+      const x = normal.x * m[0] + normal.y * m[1] + normal.z * m[2];
+      const y = normal.x * m[4] + normal.y * m[5] + normal.z * m[6];
+      const lowest = base + (x < 0 ? x * max.x : x * min.x) + (y < 0 ? y * max.y : y * min.y);
+      if (lowest < -1e-5) {
+        // Eleva solo lo necesario para que el giro no hunda una esquina en el globo.
+        const lift = -lowest + 0.005;
+        m[12] += normal.x * lift; m[13] += normal.y * lift; m[14] += normal.z * lift;
+        group.matrixWorldNeedsUpdate = true;
+      }
+    },
+  };
 }
 
 // ── panel: pantalla de archivo de pie sobre el mapa (imagen con Ken Burns, marco, parpadeo) + etiqueta + coordenadas.

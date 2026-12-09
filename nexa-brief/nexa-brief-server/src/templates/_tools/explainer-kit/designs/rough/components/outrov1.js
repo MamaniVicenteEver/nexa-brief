@@ -38,8 +38,8 @@
       transform: `translate(${x + u * 3.2} ${y + u * 1.05}) scale(${u * 0.27})`,
       fill: P.accent,
     }, g);
-    const label = flatText(g, "LIKE", {
-      x: cx + u * 3.1, y: by + u * 0.55, fill: P.ink, "font-family": "Inter, sans-serif",
+    const label = flatText(g, ctx.chinese ? "点赞" : "LIKE", {
+      x: cx + u * 3.1, y: by + u * 0.55, fill: P.ink, "font-family": ctx.chinese ? K.chineseFont : "Inter, sans-serif",
       "font-size": u * 2.7, "font-weight": 900, "text-anchor": "middle",
     });
     const check = flatText(g, "✓", {
@@ -102,9 +102,10 @@
         G.linearPath([[tipX - u * 4.5 * as, tipY - u * 3.5 * as], [tipX, tipY], [tipX - u * 4.5 * as, tipY + u * 3.5 * as]], { ...o, seed: 1902 }),
       ], { color: P.accent, width: 1.4 * as, seed: 1903 });
       const bell = R.sketch(ctx, g, "alarm", { x: cx + bw / 2 + u * 4 * as, y: subBy - u * 5 * as, w: u * 8 * as, h: u * 8 * as }, { color: P.ink, width: 1.2 * as, seed: 1904 });
-      const supportSize = portrait ? 1.35 : 1.45 + 4 / u;
+      const supportSize = ctx.chinese ? (portrait ? 2.4 : 2.15) : (portrait ? 1.35 : 1.45 + 4 / u);
       const supportHalf = portrait ? bh / 2 : fullBh / 2;
-      const supLines = R.wrap(p.support, portrait ? 27 : 62).map((line, i) => R.mono(ctx, g, line, { x: cx, y: subBy + supportHalf + u * (portrait ? 8 + i * 3.1 : 7 + i * 2.7), size: supportSize, color: P.muted, opacity: 0 }));
+      const wrappedSupport = ctx.chinese ? K.wrapChinese(p.support, W * 0.8, line => R.measure(line, `600 ${supportSize * u}px 'JetBrains Mono', monospace`)) : R.wrap(p.support, portrait ? 27 : 62);
+      const supLines = wrappedSupport.map((line, i) => R.mono(ctx, g, line, { x: cx, y: subBy + supportHalf + u * (portrait ? 8 + i * 3.1 : 7 + i * 2.7), size: supportSize, color: P.muted, opacity: 0 }));
       /* el usuario del canal va un poco separado del mensaje de apoyo (+1 u ≈ 10 px en 1080) */
       const hd = p.handle ? R.mono(ctx, g, p.handle, { x: cx, y: subBy + supportHalf + u * (portrait ? 9 + supLines.length * 3.1 : 8 + supLines.length * 2.7), size: 1.5, color: P.ink, opacity: 0 }) : null;
 

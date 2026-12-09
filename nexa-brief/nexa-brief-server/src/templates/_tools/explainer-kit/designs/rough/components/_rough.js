@@ -137,12 +137,18 @@
   }
 
   /* --------------------------------------------------------------- texto */
+  function chineseFallback(family) {
+    const generic = /,\s*(sans-serif|monospace|cursive)$/;
+    return generic.test(family) ? family.replace(generic, `, ${K.chineseFont}, $1`) : `${family}, ${K.chineseFont}`;
+  }
+
   /** texto SVG: o = { x, y, size(u), font, weight, color, anchor, spacing, opacity } */
   function text(ctx, parent, str, o = {}) {
     const u = ctx.stage.u;
-    const el = svg("text", { x: o.x, y: o.y, fill: o.color || ctx.C.palette.ink, "font-family": o.font || "Inter, sans-serif", "font-weight": o.weight || 600,
+    const family = o.font || "Inter, sans-serif";
+    const el = svg("text", { x: o.x, y: o.y, fill: o.color || ctx.C.palette.ink, "font-family": ctx.chinese ? chineseFallback(family) : family, "font-weight": o.weight || 600,
       "font-size": (o.size ?? 2) * u, "text-anchor": o.anchor || "middle", "dominant-baseline": o.baseline || "central",
-      "letter-spacing": o.spacing != null ? o.spacing * u : null, opacity: o.opacity ?? 1, "font-style": o.italic ? "italic" : null }, parent);
+      "letter-spacing": o.spacing != null && !ctx.chinese ? o.spacing * u : null, opacity: o.opacity ?? 1, "font-style": o.italic ? "italic" : null }, parent);
     el.textContent = str;
     return el;
   }
@@ -154,7 +160,8 @@
   function label(ctx, parent, str, o = {}) {
     const u = ctx.stage.u, P = ctx.C.palette, fs = (o.size ?? 2.1) * u;
     const g = svg("g", { opacity: 0 }, parent);
-    const w = str.length * fs * 0.66 + fs * 1.3, h = fs * 1.9;
+    const width = ctx.chinese ? K.rough.measure(str, `700 ${fs}px 'JetBrains Mono', monospace`) : str.length * fs * 0.66;
+    const w = width + fs * 1.3, h = fs * 1.9;
     const x = o.anchor === "start" ? o.x : o.anchor === "end" ? o.x - w : o.x - w / 2;
     const bg = svg("rect", { x, y: o.y - h / 2, width: w, height: h, fill: o.bg || P.accent, rx: u * 0.25 }, g);
     text(ctx, g, str, { x: x + w / 2, y: o.y + fs * 0.04, size: o.size ?? 2.1, font: "'JetBrains Mono', monospace", weight: 700, color: o.color || P.accentInk || P.bg, spacing: 0.12 });
@@ -176,6 +183,6 @@
     return out;
   }
 
-  K.rough = { svg, root, opts, paths, fit, sketch, shape, draw, undraw, life, text, hand, mono, type, label, boxIn, exitFx, SKETCHES: {},
+  K.rough = { svg, root, opts, paths, fit, sketch, shape, draw, undraw, life, text, hand, mono, type, label, boxIn, exitFx, chineseFallback, SKETCHES: {},
               get stroke() { return STROKE; } };
 })();

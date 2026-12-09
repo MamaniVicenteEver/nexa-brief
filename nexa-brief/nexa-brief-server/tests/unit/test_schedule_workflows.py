@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import pytest
 
 from src.core.data import collection
-from src.core.schedule import workflows as w
+from src.schedule.application import workflows as w
 
 
 AT = "2026-11-14T06:10:00-04:00"
@@ -104,10 +104,12 @@ async def test_targets_create_one_durable_queue_entry_and_keep_privacy(video):
     recorder.jobs["render1"].state.value = "done"
     await w.process_workflows(None, recorder, NOW)
     await w.process_workflows(None, recorder, NOW)
+    assert collection("queue_entries").list() == []
+    await w.process_workflows(None, recorder, datetime(2026, 11, 15, 4, tzinfo=timezone.utc))
     entries = collection("queue_entries").list()
     assert len(entries) == 1
     assert entries[0]["privacy"] == "unlisted"
-    assert entries[0]["scheduled_at"] == "2026-11-15T04:00:00+00:00"
+    assert entries[0]["scheduled_at"] is None
     assert entries[0]["status"] == "queued"
     assert w._rows().get(row["workflow_id"])["publish_state"] == "scheduled"
 
@@ -159,5 +161,5 @@ async def test_patch_channel_after_render_can_be_armed(video):
         w.WorkflowTarget(platform="youtube", account_alias="later", format="9x16")]))
     assert patched["targets"][0]["account_alias"] == "later"
     assert patched["publish_at"] == "2026-11-15T04:00:00+00:00"
-    await w.process_workflows(None, Recorder(), NOW)
+    await w.process_workflows(None, Recorder(), datetime(2026, 11, 15, 4, tzinfo=timezone.utc))
     assert len(collection("queue_entries").list()) == 1

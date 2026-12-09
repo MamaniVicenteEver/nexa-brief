@@ -54,6 +54,20 @@ def _load_policy(data_dir: Path | None = None) -> dict[str, Any]:
     return value
 
 
+def image_session_for_mcp(subject: str) -> ImageSession:
+    """Map a trusted Schedule subject to an existing image account grant."""
+    emails = {
+        str(grant.get("email") or "").strip().casefold()
+        for grant in _load_policy()["users"]
+        if isinstance(grant, dict)
+        and (grant.get("mcp_subject") == subject
+             or (not grant.get("mcp_subject") and str(grant.get("email") or "").casefold() == subject.casefold()))
+    }
+    if len(emails) != 1 or "@" not in next(iter(emails)):
+        raise HTTPException(403, "El usuario del MCP necesita un permiso de publicaciones de imagen.")
+    return ImageSession(emails.pop(), "editor")
+
+
 def _user_grant(identity: ImageSession, data_dir: Path | None = None) -> dict[str, Any] | None:
     for grant in _load_policy(data_dir)["users"]:
         if isinstance(grant, dict) and str(grant.get("email") or "").strip().casefold() == identity.email:

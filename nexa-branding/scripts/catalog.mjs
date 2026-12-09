@@ -42,6 +42,13 @@ export function validateCatalog(channels, networks, { assetExists = () => true }
         )
           errors.push(`${label}: missing ${key}.${locale}.`);
       }
+    if (c.youtubeInvitation !== undefined) {
+      for (const locale of ['es', 'en']) {
+        const value = c.youtubeInvitation?.[locale];
+        if (typeof value !== 'string' || !value.trim())
+          errors.push(`${label}: missing youtubeInvitation.${locale}.`);
+      }
+    }
     for (const key of ['medallion', 'symbol']) {
       const path = c[key];
       if (

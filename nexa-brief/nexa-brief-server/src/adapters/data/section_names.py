@@ -13,7 +13,9 @@ COLLECTION_SECTIONS = {
     "execution_logs": "logs", "publication_index": "publicaciones",
     "channel_publications": "publicaciones", "published_videos": "publicaciones",
     "notifications": "notifications", "schedule_slots": "schedule", "queue_entries": "schedule",
-    "schedule_workflows": "schedule", "content_plan": "schedule", "channels": "channels", "channel_categories": "channels",
+    "schedule_recording_batches": "schedule", "schedule_series": "schedule",
+    "schedule_workflows": "schedule", "schedule_episodes": "schedule", "content_plan": "schedule",
+    "channels": "channels", "channel_categories": "channels",
 }
 DOCUMENT_SECTIONS = {
     "media_aliases": "resources",

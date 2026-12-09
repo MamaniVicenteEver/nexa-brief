@@ -72,7 +72,7 @@ async def deliver_script(producer, rec, segments, publication) -> dict:
 
 async def audio(producer, production_id: str) -> None:
     from src.core.explainer.native_production import command
-    from src.core.explainer.producer import _script_hash, _write_phase, host_timeout_seconds
+    from src.core.explainer.producer import _read_phase, _script_hash, _write_phase, host_timeout_seconds
     rec = producer.get(production_id)
     root, log = root_of(producer, rec), Path(rec["log_path"])
     log.parent.mkdir(parents=True, exist_ok=True)
@@ -81,17 +81,27 @@ async def audio(producer, production_id: str) -> None:
     design = {"voice": {"voice": voice["nombre"], "models": [voice.get("modelo", "gemini-3.8-flash-tts")],
                         "base": voice.get("direccion", "Español latinoamericano, directo y natural."),
                         "lead": 0.2, "tail": 0.5}}
-    cc._json(root / "work/voice-design.json", design)
     timeout = host_timeout_seconds(rec.get("target_minutes"))
     kit = _kit_dir()
-    await command([sys.executable, kit / "tools/narrate.py", root / "assets/script.json", root / "work/narration",
-                   "--design", root / "work/voice-design.json", "--voice", voice["nombre"],
-                   "--model", voice.get("modelo", "gemini-3.8-flash-tts"), "--lead", "0.2", "--tail", "0.5"], log, timeout)
-    qc = json.loads((root / "work/narration.qc.json").read_text())
-    if qc.get("voice") != voice["nombre"] or float(qc.get("wer_aprox", 1)) > 0.25:
-        raise ValueError("qc de voz")
-    shutil.copyfile(root / "work/narration.mp3", root / "assets/song.mp3")
-    _write_phase(root, "voice_ready", digest)
+    design_file = root / "work/voice-design.json"
+    song = root / "assets/song.mp3"
+    phase = _read_phase(root)
+    voice_ready = False
+    if digest and phase.get("phase") == "voice_ready" and phase.get("script_sha256") == digest:
+        try:
+            voice_ready = song.stat().st_size > 0 and json.loads(design_file.read_text()) == design
+        except (OSError, ValueError):
+            pass
+    if not voice_ready:
+        cc._json(design_file, design)
+        await command([sys.executable, kit / "tools/narrate.py", root / "assets/script.json", root / "work/narration",
+                       "--design", design_file, "--voice", voice["nombre"],
+                       "--model", voice.get("modelo", "gemini-3.8-flash-tts"), "--lead", "0.2", "--tail", "0.5"], log, timeout)
+        qc = json.loads((root / "work/narration.qc.json").read_text())
+        if qc.get("voice") != voice["nombre"] or float(qc.get("wer_aprox", 1)) > 0.25:
+            raise ValueError("qc de voz")
+        shutil.copyfile(root / "work/narration.mp3", song)
+        _write_phase(root, "voice_ready", digest)
     duration = cc._audio_duration(root)
     if not 90 <= duration <= 300:
         words = len(" ".join(s["text"] for s in json.loads((root / "assets/script.json").read_text())["segments"]).split())
@@ -100,7 +110,7 @@ async def audio(producer, production_id: str) -> None:
                                            "(around 130 words per minute). Rewrite the script to the appropriate length."))
         return
     await producer._update(production_id, phase="transcribe")
-    await command([sys.executable, kit / "tools/transcribe.py", root / "assets/song.mp3", root / "assets/script.json",
+    await command([sys.executable, kit / "tools/transcribe.py", song, root / "assets/script.json",
                    root / "assets/lyrics.json"], log, timeout)
     if not (root / "assets/lyrics.json").exists():
         raise ValueError("sin transcripcion")

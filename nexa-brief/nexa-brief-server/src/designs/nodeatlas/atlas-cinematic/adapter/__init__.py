@@ -36,8 +36,8 @@ async def create(producer, *, category, design, topic, description, minutes, sho
     style_def, _ = selected_style(style)
     rec = await producer.submit(
         category_path=category, design=design, topic=topic, description=description,
-        agent="claude", minutes=minutes, short_test=short, character_id=None,
-        estilo=style_def["id"], auto_record=False, not_before=flow.FAR_FUTURE,
+        external_editorial=True, minutes=minutes, short_test=short, character_id=None,
+        estilo=style_def["id"], auto_record=False,
         narrative_id=narrative_id(),
         **flow.creation_options(creation_key, request_digest),
     )

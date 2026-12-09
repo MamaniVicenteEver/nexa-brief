@@ -5,6 +5,11 @@
 (function () {
   const K = Kit, { clamp, prog, ease } = K;
   const fade = (lt, dur, a = 0.35, b = 0.35) => clamp(lt / a) * clamp((dur - lt) / b);
+  const measureChinese = text => {
+    const canvas = document.createElement("canvas").getContext("2d");
+    canvas.font = `900 100px Inter, ${K.chineseFont}, sans-serif`;
+    return Math.max(1, ...text.replace(/\^/g, "").split("\n").map(line => canvas.measureText(line.toUpperCase()).width)) / 100;
+  };
 
   /** parte "texto con ^acento^" en spans; cada carácter queda en .ch para animarlo */
   function richLines(parent, text, accentClass = "acc") {
@@ -40,7 +45,7 @@
       const chars = richLines(box, p.text);
       /* tamaño: el renglón más largo ocupa `size` del ancho */
       const longest = Math.max(...String(p.text).replace(/\^/g, "").split("\n").map(l => l.length));
-      const fs = Math.min(W * p.size / (longest * 0.6), H * 0.26);
+      const fs = Math.min(W * p.size / (ctx.chinese ? measureChinese(p.text) : longest * 0.6), H * 0.26);
       box.style.fontSize = fs + "px";
       box.style.top = (p.y * H - H / 2) + "px";
       if (p.style === "outline") { box.style.color = "transparent"; box.style.webkitTextStroke = `${Math.max(1, fs * 0.018)}px ${C.palette.ink}`; }
@@ -120,7 +125,8 @@
       const { W, H, u } = ctx.stage, C = ctx.C;
       const wrap = K.el("div", "k-punch", { top: "0", height: H + "px", color: C.palette.ink, gap: u * 3 + "px" }, ctx.layers.dom);
       wrap.style.setProperty("--accent", C.palette.accent || C.palette.ink);
-      const big = K.el("div", null, { fontSize: Math.min(W * 0.8 / Math.max(6, Math.max(...p.line.replace(/\^/g, "").split("\n").map(l => l.length)) * 0.6), H * 0.15) + "px" }, wrap);
+      const width = ctx.chinese ? measureChinese(p.line) : Math.max(6, Math.max(...p.line.replace(/\^/g, "").split("\n").map(l => l.length)) * 0.6);
+      const big = K.el("div", null, { fontSize: Math.min(W * 0.8 / width, H * 0.15) + "px" }, wrap);
       const chars = richLines(big, p.line);
       const rule = K.el("div", null, { width: "0px", height: Math.max(1, u * 0.15) + "px", background: C.palette.accent || C.palette.ink }, wrap);
       const brand = K.el("div", "k-tag", { position: "static", fontSize: u * 2 + "px", color: C.palette.ink }, wrap); brand.textContent = p.brand;
@@ -154,17 +160,54 @@
     create(ctx, p) {
       const { W, H, portrait } = ctx.stage, C = ctx.C, b0 = ctx.beat;
       ctx.beat.hideCaptions = ctx.beat.hideCaptions ?? true;
-      const ws = p.text ? p.text.trim().split(/\s+/).map(text => ({ text, start: b0.t0 })) : ctx.words.filter(w => w.start >= b0.t0 - 0.05 && w.start < b0.t1 - 0.05);
+      const explicit = p.text.trim();
+      const breaks = ctx.chinese && explicit ? K.chineseBreaks(explicit) : [];
+      const ws = explicit ? (ctx.chinese ? breaks.slice(1).map((end, i) => {
+        const part = explicit.slice(breaks[i], end);
+        return { text: part.trim(), spaceBefore: /^\s/.test(part), start: b0.t0 };
+      }) : explicit.split(/\s+/).map(text => ({ text, start: b0.t0 }))) : ctx.words.filter(w => w.start >= b0.t0 - 0.05 && w.start < b0.t1 - 0.05);
       const max = p.maxChars || (portrait ? 11 : 18), lines = [[]];
-      for (const w of ws) { const cur = lines[lines.length - 1], len = cur.reduce((a, x) => a + x.text.length + 1, 0); if (cur.length && len + w.text.length > max) lines.push([]); lines[lines.length - 1].push(w); }
+      const display = (w, i, line) => ctx.chinese ? (i && w.spaceBefore ? " " : "") + w.text : w.text.replace(/[.,;:]+$/, "") + (i < line.length - 1 ? " " : "");
+      for (const w of ws) {
+        const cur = lines[lines.length - 1], len = cur.reduce((a, x) => a + x.text.length + (ctx.chinese ? 0 : 1), 0);
+        if (cur.length && len + w.text.length > max && (!ctx.chinese || !/^[，。！？；：、…]/u.test(w.text))) lines.push([]);
+        lines[lines.length - 1].push(w);
+      }
       /* ancho real de cada renglón con la fuente del componente (estimar por caracteres desbordaba) */
-      const mc = document.createElement("canvas").getContext("2d"); mc.font = "900 100px Inter";
-      const widest = Math.max(1, ...lines.map(l => mc.measureText(l.map(w => w.text.replace(/[.,;:]+$/, "")).join(" ").toUpperCase()).width * (1 - 0.045)));
+      const mc = document.createElement("canvas").getContext("2d");
+      mc.font = `900 100px Inter${ctx.chinese ? `, ${K.chineseFont}` : ""}`;
+      const widest = Math.max(1, ...lines.map(l => mc.measureText(l.map(display).join("").toUpperCase()).width * (ctx.chinese ? 1 : 1 - 0.045)));
       const fs = Math.min(100 * W * p.size / widest, H * (portrait ? 0.11 : 0.16), (H * 0.62) / (lines.length * 0.95));
       const box = K.el("div", "k-punch", { top: (p.y * H - H / 2) + "px", height: H + "px", fontSize: fs + "px", color: C.palette.ink, gap: "0" }, ctx.layers.dom);
       const acc = new Set(p.accent.map(K.norm));
+      const chineseAccents = new Set();
+      if (ctx.chinese) {
+        const keys = ws.map(w => K.chineseKey(w.text));
+        const joined = keys.join("");
+        for (const anchor of p.accent.map(K.chineseKey).filter(Boolean)) {
+          let at = joined.indexOf(anchor);
+          while (at >= 0) {
+            let offset = 0;
+            keys.forEach((key, i) => {
+              if (offset < at + anchor.length && offset + key.length > at) chineseAccents.add(ws[i]);
+              offset += key.length;
+            });
+            at = joined.indexOf(anchor, at + anchor.length);
+          }
+        }
+      }
       const spans = [];
-      lines.forEach(l => { const ln = K.el("span", "ln", null, box); l.forEach((w, i) => { const s = K.el("span", "ch", null, ln); s.textContent = w.text.replace(/[.,;:]+$/, "") + (i < l.length - 1 ? " " : ""); s._w = w; s._acc = acc.has(K.norm(w.text)); if (s._acc) s.style.color = C.palette.accent; spans.push(s); }); });
+      for (const line of lines) {
+        const ln = K.el("span", "ln", null, box);
+        line.forEach((word, i) => {
+          const span = K.el("span", "ch", null, ln);
+          span.textContent = display(word, i, line);
+          span._w = word;
+          span._acc = ctx.chinese ? chineseAccents.has(word) : acc.has(K.norm(word.text));
+          if (span._acc) span.style.color = C.palette.accent;
+          spans.push(span);
+        });
+      }
       return {
         render(lt, b, t) {
           const out = clamp((lt - b.dur) / 0.35);

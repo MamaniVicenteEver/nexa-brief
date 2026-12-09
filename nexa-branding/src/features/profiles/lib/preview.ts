@@ -2,6 +2,7 @@ import { channels } from '@/features/channels/model/registry';
 import { platforms, type Channel, type Platform } from '@/features/channels/model/types';
 import { channelPath, type Locale } from '@/shared/lib/locale';
 import { downloadFile, downloadCover } from './downloads';
+import { getProfileDescription } from './description';
 
 export function initializePreview() {
   const dialog = document.querySelector<HTMLDialogElement>('#channel-preview');
@@ -137,7 +138,9 @@ export function initializePreview() {
   dialog.querySelector('[data-copy-description]')?.addEventListener('click', async () => {
     if (!current) return;
     try {
-      await copyText(current.description[locale]);
+      const { intro, invitation } = getProfileDescription(current, platform, locale);
+      const description = invitation ? `${intro}\n\n${invitation.title}\n${invitation.body}` : intro;
+      await copyText(description);
       message('Descripción copiada.', 'Description copied.');
     } catch {
       message(

@@ -20,6 +20,7 @@ Uso (desde nexa-brief-server/):
 from __future__ import annotations
 import argparse, json, pathlib, re, subprocess, sys, time, unicodedata, wave
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[5]))
 import tts  # noqa: E402
 import edition_context  # noqa: E402
 from narration_design import load_design  # noqa: E402
@@ -94,6 +95,10 @@ def mark_edition(seg: dict, prev: dict | None, ctx) -> str:
 def chunks_edition(script: dict, ctx) -> list[dict]:
     """Bloques con dirección de voz de la edición (en inglés para el TTS; la nota de interpretación
     de cada segmento viene escrita en el idioma de la edición)."""
+    if ctx.whisper_language == "zh":
+        style = ctx.direction or "自然、亲切，像和朋友讲一个科技故事。句意连贯，停顿随标点。"
+        return [{"id": s["id"], "text": ctx.speakable(s["text"].strip()), "style": style}
+                for s in script["segments"]]
     base = f"{ctx.direction} Language: {ctx.language_name} ({ctx.locale}). Target pace: about {ctx.target_wpm} words per minute."
     out, prev = [], None
     for s in script["segments"]:
@@ -140,9 +145,14 @@ def qc(script: dict, wav: pathlib.Path, files=None, language: str = "es") -> dic
         segs, info = m.transcribe(str(f), language=language, word_timestamps=False, vad_filter=True, beam_size=5, condition_on_previous_text=False)
         hyp_txt += " " + " ".join(s.text for s in segs)
     hyp = []
-    numw = edition_context.NUMBER_WORDS.get(language)
-    for w in norm(hyp_txt): hyp += ((numw(int(w)) if numw and w.isdigit() and len(w) < 10 else w) if language != "es" else NUMW(w)).split()
-    ref = norm(" ".join(s["text"] for s in script["segments"]))
+    ref_txt = " ".join(s["text"] for s in script["segments"])
+    if language == "zh":
+        from src.core.localization import mandarin
+        ref, hyp = mandarin.tokens(ref_txt), mandarin.tokens(hyp_txt)
+    else:
+        numw = edition_context.NUMBER_WORDS.get(language)
+        for w in norm(hyp_txt): hyp += ((numw(int(w)) if numw and w.isdigit() and len(w) < 10 else w) if language != "es" else NUMW(w)).split()
+        ref = norm(ref_txt)
     sm = difflib.SequenceMatcher(a=ref, b=hyp, autojunk=False)
     missing, extra = [], []
     for op, a0, a1, b0, b1 in sm.get_opcodes():
@@ -202,6 +212,10 @@ def _generate_group(script, grp, f, voice, model):
             else:
                 prompt = tts.director_prompt(script, segs)
             return tts.gemini_director(prompt, f, voice=voice, model=model, api_key=key)
+        if EDITION is not None and EDITION.whisper_language == "zh":
+            # Editor segments feed alignment, but their boundaries are not audio cuts.
+            text = "\n".join(c["text"] for c in grp)
+            return tts.gemini_annotated([{"text": text, "style": grp[0]["style"]}], f, voice=voice, model=model, api_key=key)
         return tts.gemini_annotated([{"text": c["text"], "style": c["style"]} for c in grp], f, voice=voice, model=model, api_key=key)
     if EDITION is not None and not EDITION.is_source:
         import edition_usage
@@ -234,6 +248,12 @@ def main():
     voice = a.voice or script.get("voice") or V.get("voice", "Charon")
     models = [a.model] if a.model else V.get("models", ["gemini-3.8-flash-tts"])
     lead = a.lead if a.lead is not None else V.get("lead", 1.2); tail = a.tail if a.tail is not None else V.get("tail", 6.0)
+    chinese = EDITION is not None and EDITION.whisper_language == "zh"
+    if chinese:
+        from src.core.localization.mandarin import spoken_units
+        count_units = spoken_units
+    else:
+        count_units = lambda text: len(text.split())
     cs = chunks_edition(script, EDITION) if EDITION is not None else chunks(script, V.get("base"))
     if a.dry:
         for c in cs: print(f"[{c['id']}] {c['style']}\n   {c['text']}\n")
@@ -244,7 +264,8 @@ def main():
     else:
         # un guion largo (10–30 min) en un solo pedido falla o se corta: partes por largo (lengths.json)
         from lengths import voice_parts
-        first = min(len(cs), voice_parts(sum(len(c["text"].split()) for c in cs)))
+        total_units = sum(count_units(c["text"]) for c in cs)
+        first = min(len(cs), max(1, (total_units + 1299) // 1300) if chinese else voice_parts(total_units))
         plans = list(dict.fromkeys([first, min(len(cs), max(3, first * 2))]))
     prov, files, n = [], [], 1
     for n in plans:
@@ -255,7 +276,8 @@ def main():
             if a.only_part >= 0 and a.only_part != k: continue
             done = False
             for model in models:
-                print(f"→ parte {k + 1}/{len(groups)}: {len(grp)} segmentos ({sum(len(c['text'].split()) for c in grp)} palabras) · {model} · {voice}", flush=True)
+                unit_label = "unidades de locución" if chinese else "palabras"
+                print(f"→ parte {k + 1}/{len(groups)}: {len(grp)} segmentos ({sum(count_units(c['text']) for c in grp)} {unit_label}) · {model} · {voice}", flush=True)
                 try:
                     dur = generate_group(script, grp, f, voice, model)
                     print(f"  ✓ {dur:.1f} s", flush=True); prov.append({"part": k, "model": model, "voice": voice, "dur": round(dur, 2)}); done = True; break
@@ -271,6 +293,9 @@ def main():
     wav = out.with_suffix(".wav")
     if n > 1: concat(files, wav)
     elif files[0] != wav: files[0].rename(wav)
+    if chinese:
+        from narration_pauses import soften
+        pause_adjustment = soften(wav)
     # mp3 final: silencio al principio (el título se arma antes de la primera palabra) y al final
     # (el cierre de canal: gracias por ver / suscríbete), y loudness de redes (-16 LUFS)
     filters = []
@@ -284,6 +309,8 @@ def main():
     r = {"voice": voice, "parts": n, "provenance": prov, "lead": lead, "tail": tail}
     if EDITION is not None:
         r["locale"] = EDITION.locale
+    if chinese:
+        r["pause_adjustment"] = pause_adjustment
     if not a.no_qc:
         r.update(qc(script, wav, files if n > 1 else None, language=EDITION.whisper_language if EDITION is not None else "es"))
         print(f"QC: {r['dur_s']} s · {r['wpm']} ppm · WER≈{r['wer_aprox']} · faltan {r['faltan'][:6]} · sobran {r['sobran'][:6]}")

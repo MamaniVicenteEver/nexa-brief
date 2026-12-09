@@ -1,0 +1,313 @@
+"""Recording inventory, previews, and batches backed by workflow episodes."""
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Literal
+from urllib.parse import quote
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from src.core import job_tracker
+from src.core.data import collection
+from src.core.explainer.batches import scheduled_time
+from src.core.explainer.catalog import get_video, list_videos
+from src.core.explainer.runtime import named_lock
+from src.core.explainer.native_playback import RECORDING_FORMATS
+from src.schedule.application import workflows
+from src.schedule.application.agenda import matches_category
+
+RenderFormat = Literal["16x9", "9x16"]
+FORMATS: tuple[RenderFormat, ...] = ("16x9", "9x16")
+
+
+class RecordingCandidate(BaseModel):
+    candidate_id: str
+    video_id: str
+    title: str
+    category: str
+    design_id: str
+    status: str
+    eligible: bool
+    reason: str | None = None
+    formats: list[RenderFormat] = Field(default_factory=lambda: list(FORMATS))
+    thumbnail_url: str | None = None
+    reusable_job_id: str | None = None
+    workflow_id: str | None = None
+
+
+class CandidatePage(BaseModel):
+    candidates: list[RecordingCandidate]
+    total: int
+    offset: int
+    limit: int
+
+
+class RecordingRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    request_id: str | None = Field(default=None, min_length=1, max_length=200)
+    candidate_ids: list[str] = Field(min_length=1, max_length=100)
+    record_at: str
+    timezone: str = "America/La_Paz"
+    formats: list[RenderFormat] = Field(default_factory=lambda: ["9x16"], min_length=1, max_length=2)
+
+    @model_validator(mode="after")
+    def normalize_dates(self):
+        if len(set(self.candidate_ids)) != len(self.candidate_ids):
+            raise ValueError("No repitas un video en el lote")
+        if len(set(self.formats)) != len(self.formats):
+            raise ValueError("No repitas un formato en el lote")
+        try:
+            ZoneInfo(self.timezone)
+            self.record_at = scheduled_time(self.record_at, self.timezone).isoformat()
+        except ZoneInfoNotFoundError as exc:
+            raise ValueError("Zona horaria desconocida") from exc
+        return self
+
+
+class RecordingPreview(BaseModel):
+    items: list[RecordingCandidate]
+    eligible_count: int
+    excluded_count: int
+    record_at: str
+    timezone: str
+    formats: list[RenderFormat]
+
+
+class RecordingMember(BaseModel):
+    candidate_id: str
+    workflow_id: str | None = None
+    record_at: str
+    status: str
+    reason: str | None = None
+    reusable_job_id: str | None = None
+
+
+class RecordingBatch(BaseModel):
+    batch_id: str
+    state: str
+    items: list[RecordingMember]
+    record_at: str
+    timezone: str
+    formats: list[RenderFormat]
+    created_at: str
+    updated_at: str
+
+
+def recording_revision(video) -> str:
+    from src.core.explainer.producer import _script_hash
+
+    if not hasattr(video, "path"):
+        return getattr(video, "revision", None) or ""
+    return ":".join((video.locale, video.revision or "", _script_hash(video.path) or ""))
+
+
+def _candidate_id(video_id: str) -> str:
+    return hashlib.sha256(f"recording:{video_id}".encode()).hexdigest()[:24]
+
+
+def _ready_jobs(video, formats: list[RenderFormat], jobs: list[dict]) -> str | None:
+    if not video.rendered:
+        return None
+    for job in jobs:
+        if job.get("stage") not in {"packaged", "published"} or job.get("video_id") != video.video_id:
+            continue
+        if job.get("locale", "es-419") != video.locale or job.get("revision") != video.revision:
+            continue
+        paths = job_tracker.format_paths(job)
+        if all(paths.get(fmt) and Path(paths[fmt]).is_file() for fmt in formats):
+            return job["job_id"]
+    return None
+
+
+def _poster(video) -> str | None:
+    from src.config.content_paths import content_key, preview_directory
+
+    if not video.has_poster:
+        return None
+    try:
+        key = content_key(preview_directory(video.path) / "poster.jpg")
+    except ValueError:
+        return None
+    return f"/api/v1/explainer/files/{quote(key, safe='/')}"
+
+
+def _inventory(recorder, formats: list[RenderFormat]) -> list[RecordingCandidate]:
+    active = {job.video_id for job in recorder.list_jobs(active=True)}
+    reservations = {
+        row["video_id"]: row["workflow_id"] for row in workflows.list_workflows()
+        if row.get("video_id") and row.get("record_state") in {"scheduled", "waiting_preparation", "dispatching", "recording"}
+        and row.get("state") not in {"cancelled", "attention"}
+    }
+    jobs = collection("jobs").list()
+    # Newest ready render wins when there are several recordings for the same revision.
+    jobs = sorted(jobs, key=lambda row: row.get("created_at", ""), reverse=True)
+    candidates = []
+    for video in list_videos():
+        if video.demo:
+            continue
+        workflow_id = reservations.get(video.video_id)
+        allowed = list(RECORDING_FORMATS.get(video.design) or FORMATS)
+        reusable = _ready_jobs(video, formats, jobs) if video.ready and not workflow_id else None
+        if workflow_id:
+            status, reason = "reserved", "El video ya tiene una grabación programada."
+        elif video.video_id in active:
+            status, reason = "in_progress", "El video se está grabando."
+        elif not video.ready:
+            status, reason = "needs_review", "La revisión vigente del video aún no está lista para grabar."
+        elif not set(formats) <= set(allowed):
+            status, reason = "unsupported_format", "El diseño no admite todos los formatos elegidos."
+        elif reusable:
+            status, reason = "reusable", None
+        else:
+            status, reason = "ready", None
+        candidates.append(RecordingCandidate(
+            candidate_id=_candidate_id(video.video_id), video_id=video.video_id,
+            title=video.title or video.topic or video.video_id, category=video.category_path,
+            design_id=video.design, status=status, eligible=reason is None, reason=reason,
+            workflow_id=workflow_id, reusable_job_id=reusable, formats=allowed,
+            thumbnail_url=_poster(video),
+        ))
+    return sorted(candidates, key=lambda item: (item.category, item.title.casefold(), item.candidate_id))
+
+
+def list_candidates(recorder, *, query: str | None, category: str | None, include_blocked: bool,
+                    offset: int, limit: int) -> CandidatePage:
+    term = (query or "").strip().casefold()
+    candidates = [
+        row for row in _inventory(recorder, ["9x16"])
+        if (include_blocked or row.eligible) and matches_category(row.category, category)
+        and (not term or term in " ".join((row.title, row.category, row.design_id, row.video_id)).casefold())
+    ]
+    return CandidatePage(candidates=candidates[offset:offset + limit], total=len(candidates), offset=offset, limit=limit)
+
+
+def preview_recording(body: RecordingRequest, recorder) -> RecordingPreview:
+    by_id = {item.candidate_id: item for item in _inventory(recorder, body.formats)}
+    items = [by_id.get(candidate_id) or RecordingCandidate(
+        candidate_id=candidate_id, video_id="", title="", category="", design_id="", status="missing",
+        eligible=False, reason="El candidato ya no está disponible.", formats=[],
+    ) for candidate_id in body.candidate_ids]
+    if scheduled_time(body.record_at) < datetime.now(timezone.utc):
+        items = [item.model_copy(update={"eligible": False, "reason": "La fecha de grabación ya pasó."})
+                 if item.eligible else item for item in items]
+    eligible = sum(item.eligible for item in items)
+    return RecordingPreview(items=items, eligible_count=eligible, excluded_count=len(items) - eligible,
+                            record_at=body.record_at, timezone=body.timezone, formats=body.formats)
+
+
+def _batch_row(batch_id: str) -> dict:
+    row = collection("schedule_recording_batches").get(batch_id)
+    if row is None:
+        raise KeyError(batch_id)
+    return row
+
+
+def get_batch(batch_id: str) -> RecordingBatch:
+    row = _batch_row(batch_id)
+    items = []
+    updated_at = row["updated_at"]
+    for item in row["items"]:
+        episode = workflows._rows().get(item.get("workflow_id")) if item.get("workflow_id") else None
+        if episode:
+            updated_at = max(updated_at, episode.get("updated_at") or "")
+        items.append(RecordingMember(
+            **{**item, "record_at": episode.get("record_at") or row["record_at"], "status": episode["record_state"]}
+            if episode and episode.get("state") != "cancelled" else
+            {**item, "record_at": row["record_at"], "status": "cancelled" if episode else item["status"]}
+        ))
+    states = {item.status for item in items}
+    state = "scheduled"
+    if states & {"dispatching", "recording"}:
+        state = "recording"
+    elif states <= {"done", "excluded", "cancelled"}:
+        state = "completed" if "done" in states else "cancelled"
+    elif states & {"failed", "interrupted", "attention"}:
+        state = "attention"
+    return RecordingBatch(**{**row, "items": items, "state": state, "updated_at": updated_at})
+
+
+async def _materialize(row: dict, producer) -> None:
+    changed = False
+    for index, item in enumerate(row["items"]):
+        if item["status"] != "pending":
+            continue
+        attached = workflows._rows().first({"recording_batch_id": row["batch_id"], "recording_order": index})
+        if attached:
+            item.update(workflow_id=attached["workflow_id"], status="scheduled")
+            changed = True
+            continue
+        video = get_video(item["video_id"])
+        if video is None or not video.ready or recording_revision(video) != item["revision"]:
+            item.update(status="excluded", reason="La revisión aprobada del video cambió.")
+            changed = True
+            continue
+        related = next((old for old in workflows.list_workflows()
+                        if old.get("dispatch_version") == 2 and old.get("video_id") == item["video_id"] and old.get("state") == "ready"
+                        and old.get("record_state") == "none"), None)
+        metadata = {"recording_batch_id": row["batch_id"], "recording_order": index,
+                    "recording_revision": item["revision"]}
+        if item.get("reusable_job_id"):
+            metadata.update(reuse_recording_id=item["reusable_job_id"])
+        if related:
+            episode = await workflows._update(related["workflow_id"], **metadata, state="scheduled",
+                record_state="scheduled", record_at=row["record_at"], formats=row["formats"])
+        else:
+            productions = collection("explainer_productions")
+            production = productions.first({"video_id": item["video_id"], "mcp_creation_complete": True}) or productions.first({
+                "video_id": item["video_id"], "origin": "agente"})
+            direct_episode_id = hashlib.sha256(f"editorial:{production['production_id']}".encode()).hexdigest()[:20] if production else None
+            if direct_episode_id and workflows._rows().get(direct_episode_id):
+                direct_episode_id = None
+            episode = await workflows.create_workflow(workflows.WorkflowRequest(
+                request_id=f"recording:{row['batch_id']}:{item['candidate_id']}", video_id=item["video_id"],
+                record_at=row["record_at"], timezone=row["timezone"], formats=row["formats"],
+            ), producer, origin="mcp" if production else row["origin"], actor=row.get("actor"),
+                metadata=metadata, episode_id=direct_episode_id)
+        item.update(workflow_id=episode["workflow_id"], status="scheduled")
+        changed = True
+    if changed:
+        await collection("schedule_recording_batches").update(row["batch_id"], {
+            "items": row["items"], "updated_at": datetime.now(timezone.utc).isoformat(),
+        })
+
+
+async def reconcile_batches(producer) -> None:
+    async with named_lock("workflow-dispatch"):
+        for row in collection("schedule_recording_batches").list():
+            if any(item["status"] == "pending" for item in row["items"]):
+                await _materialize(row, producer)
+
+
+async def create_batch(body: RecordingRequest, recorder, producer, *, origin: str, actor: str | None) -> RecordingBatch:
+    if not body.request_id:
+        raise ValueError("request_id es obligatorio")
+    batch_id = hashlib.sha256(f"recording-batch:{body.request_id}".encode()).hexdigest()[:20]
+    fingerprint = hashlib.sha256(json.dumps(body.model_dump(), sort_keys=True).encode()).hexdigest()
+    async with named_lock("workflow-dispatch"):
+        batches = collection("schedule_recording_batches")
+        row = batches.get(batch_id)
+        if row is not None:
+            if row["request_hash"] != fingerprint:
+                raise ValueError("request_id ya pertenece a otro lote")
+        else:
+            preview = preview_recording(body, recorder)
+            if not preview.eligible_count:
+                raise ValueError("El lote no contiene videos disponibles para grabar")
+            items = []
+            for candidate in preview.items:
+                video = get_video(candidate.video_id) if candidate.eligible else None
+                items.append({
+                    "candidate_id": candidate.candidate_id, "video_id": candidate.video_id,
+                    "status": "pending" if video else "excluded", "reason": candidate.reason,
+                    "reusable_job_id": candidate.reusable_job_id, "revision": recording_revision(video) if video else None,
+                })
+            now = datetime.now(timezone.utc).isoformat()
+            row = {**body.model_dump(), "batch_id": batch_id, "request_hash": fingerprint,
+                   "items": items, "origin": origin, "actor": actor, "created_at": now, "updated_at": now}
+            await batches.insert(row)
+        await _materialize(row, producer)
+        return get_batch(batch_id)

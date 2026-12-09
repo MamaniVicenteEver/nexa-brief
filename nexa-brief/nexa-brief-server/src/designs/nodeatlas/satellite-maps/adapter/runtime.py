@@ -24,8 +24,8 @@ async def create(producer, *, category, design, topic, description, minutes, sho
     """Prepara el episodio con el productor y el motor nativo compartido."""
     rec = await producer.submit(
         category_path=category, design=design, topic=topic, description=description,
-        agent="claude", minutes=minutes, short_test=short, character_id=None,
-        auto_record=False, not_before=flow.FAR_FUTURE, estilo=style,
+        external_editorial=True, minutes=minutes, short_test=short, character_id=None,
+        auto_record=False, estilo=style,
         **flow.creation_options(creation_key, request_digest),
     )
     try:

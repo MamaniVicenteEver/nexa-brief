@@ -373,9 +373,11 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
         options = {}
         if idempotency_key is not None:
             options = {"creation_key": idempotency_key, "request_digest": digest}
+        if body.locale is not None:
+            options["locale"] = body.locale
         return await flow.create(producer, category=body.category, design=body.design, topic=body.topic,
                                  description=body.details, minutes=minutes, short=short, character=character,
-                                 style=body.style, voice=body.voice, locale=body.locale, **options)
+                                 style=body.style, voice=body.voice, **options)
     digest_payload = body.model_dump(by_alias=True, exclude={"locale"} if body.locale is None else None)
     digest = hashlib.sha256(json.dumps(digest_payload, sort_keys=True,
                                        separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()

@@ -5,15 +5,17 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useChannels } from "@/features/channels/hooks/useChannels";
 import { Link } from "@/i18n/navigation";
+import { httpClient } from "@/infrastructure/api/http-client";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/components/ui/dialog";
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/shared/components/ui/sheet";
 import {
   boliviaInstant,
+  boliviaLocal,
   type ScheduleWorkflow,
   updateWorkflow,
   type WorkflowTarget,
@@ -21,9 +23,11 @@ import {
 
 export function WorkflowDetails({
   workflow: w,
+  version,
   onClose,
 }: {
   workflow: ScheduleWorkflow;
+  version?: number;
   onClose: () => void;
 }) {
   const t = useTranslations("schedule.workflow");
@@ -31,6 +35,10 @@ export function WorkflowDetails({
   const client = useQueryClient();
   const channels = useChannels();
   const [targets, setTargets] = useState<WorkflowTarget[]>(w.targets ?? []);
+  const [recordAt, setRecordAt] = useState(() =>
+    w.record_at ? boliviaLocal(Date.parse(w.record_at)) : "",
+  );
+  const [recordReview, setRecordReview] = useState(false);
   const [publishAt, setPublishAt] = useState(() =>
     w.publish_at
       ? new Date(Date.parse(w.publish_at) - 4 * 3600_000).toISOString().slice(0, 16)
@@ -77,20 +85,20 @@ export function WorkflowDetails({
     ["done", "cancelled"].includes(w.state) ||
     ["scheduled", "publishing", "published"].includes(w.publish_state);
   return (
-    <Dialog open onOpenChange={(open) => !open && !busy && onClose()}>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-3xl bg-nb-surface p-6 text-nb-ink sm:max-w-[640px] sm:p-8">
-        <DialogHeader>
-          <DialogTitle className="text-xl font-bold">{w.topic}</DialogTitle>
-          <DialogDescription>
+    <Sheet open onOpenChange={(open) => !open && !busy && onClose()}>
+      <SheetContent className="schedule-v3-drawer schedule-v3-video-drawer">
+        <SheetHeader>
+          <SheetTitle className="text-xl font-bold">{w.topic}</SheetTitle>
+          <SheetDescription>
             {w.design} · {t("zone")}
-          </DialogDescription>
-        </DialogHeader>
-        <div className="space-y-3 rounded-2xl border border-nb-line bg-white/60 p-4 text-sm">
+          </SheetDescription>
+        </SheetHeader>
+        <div className="sc-drawer-card space-y-3 text-sm">
           {w.prepare_at && (
             <p>
               <strong>{t("prepareAt")}</strong>
               <br />
-              {stamp(w.prepare_at)}
+              {stamp(w.prepare_at)}{w.editorial_state && ` · ${stateLabel(w.editorial_state)}`}
             </p>
           )}
           {w.record_at && (
@@ -107,12 +115,95 @@ export function WorkflowDetails({
               {stamp(w.publish_at)} · {stateLabel(w.publish_state)}
             </p>
           )}
-          <p className="text-xs text-stone-500">
+          <p className="text-xs sc-meta">
             {t("currentState")}: {stateLabel(w.state)}
           </p>
         </div>
+        {w.record_at &&
+          ["scheduled", "waiting_preparation", "none"].includes(w.record_state) &&
+          !["done", "cancelled"].includes(w.state) && (
+            <div className="space-y-2 rounded-2xl border border-nb-line p-4">
+              <label className="block text-xs font-semibold">
+                {t("recordAt")}
+                <input
+                  type="datetime-local"
+                  className="mt-2 block w-full rounded-xl border border-nb-line px-3 py-2"
+                  value={recordAt}
+                  onChange={(e) => {
+                    setRecordAt(e.target.value);
+                    setRecordReview(false);
+                  }}
+                />
+              </label>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  disabled={busy || !recordAt}
+                  className="rounded-full border border-nb-line px-4 py-2 text-xs"
+                  onClick={async () => {
+                    setBusy(true);
+                    setError("");
+                    try {
+                      await httpClient(
+                        `/api/v1/schedule/episodes/${encodeURIComponent(w.workflow_id)}/preview`,
+                        {
+                          method: "POST",
+                          body: {
+                            record_at: boliviaInstant(recordAt),
+                            ...(version !== undefined ? { expected_version: version } : {}),
+                          },
+                        },
+                      );
+                      setRecordReview(true);
+                    } catch (e) {
+                      setError(e instanceof Error ? e.message : t("error"));
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                >
+                  {t("previewRecord")}
+                </button>
+                <button
+                  type="button"
+                  disabled={busy || !recordReview}
+                  className="nb-btn-pill px-4 py-2 text-xs disabled:opacity-50"
+                  onClick={async () => {
+                    setBusy(true);
+                    setError("");
+                    try {
+                      await httpClient(
+                        `/api/v1/schedule/episodes/${encodeURIComponent(w.workflow_id)}`,
+                        {
+                          method: "PATCH",
+                          body: {
+                            record_at: boliviaInstant(recordAt),
+                            ...(version !== undefined ? { expected_version: version } : {}),
+                          },
+                        },
+                      );
+                      await client.invalidateQueries({ queryKey: ["scheduleWorkflows"] });
+                      toast.success(t("updated"));
+                      onClose();
+                    } catch (e) {
+                      setError(e instanceof Error ? e.message : t("error"));
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                >
+                  {t("saveRecord")}
+                </button>
+              </div>
+              {recordReview && (
+                <p className="text-xs">
+                  {t("recordReviewed", { time: recordAt.replace("T", " ") })}
+                </p>
+              )}
+            </div>
+          )}
         {w.record_started_at && (
-          <p className="text-xs text-stone-500">
+          <p className="text-xs sc-meta">
             {t("actualStart")}: {stamp(w.record_started_at)}
           </p>
         )}
@@ -128,7 +219,7 @@ export function WorkflowDetails({
                 className="mt-2 w-full rounded-xl border border-nb-line px-3 py-2"
               />
             </label>
-            <p className="text-xs text-stone-500">{t("pendingChannelsHint")}</p>
+            <p className="text-xs sc-meta">{t("pendingChannelsHint")}</p>
             <label className="block space-y-1.5 text-xs font-semibold">
               {t("privacy")}
               <select
@@ -210,7 +301,7 @@ export function WorkflowDetails({
               })}
             </div>
             {!channels.data?.length && !channels.isLoading && !channels.isError && (
-              <Link href="/canales" className="text-sm font-semibold text-nb-green-dark">
+              <Link href="/canales" className="text-sm font-semibold text-green-200">
                 {t("createChannels")}
               </Link>
             )}
@@ -239,7 +330,7 @@ export function WorkflowDetails({
           </div>
         )}
         <div className="flex flex-wrap gap-3 border-t border-nb-line pt-4">
-          {w.resume_supported && w.production_id && w.state === "attention" && (
+          {w.resume_supported && w.state === "attention" && (
             <button
               type="button"
               disabled={busy}
@@ -274,7 +365,7 @@ export function WorkflowDetails({
             </button>
           )}
         </div>
-      </DialogContent>
-    </Dialog>
+      </SheetContent>
+    </Sheet>
   );
 }

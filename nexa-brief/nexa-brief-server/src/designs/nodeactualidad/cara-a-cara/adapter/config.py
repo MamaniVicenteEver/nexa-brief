@@ -59,12 +59,24 @@ def plan_request(minutes: float | None) -> tuple[float | None, bool, list[dict]]
 async def create(producer, *, category, design, topic, description, minutes, short, character,
                  creation_key=None, request_digest=None) -> dict:
     rec = await producer.submit(
-        category_path=category, design=design, topic=topic, description=description, agent="claude",
+        category_path=category, design=design, topic=topic, description=description, external_editorial=True,
         minutes=minutes, short_test=short, character_id=character, auto_record=False,
-        not_before=flow.FAR_FUTURE, **flow.creation_options(creation_key, request_digest),
+        **flow.creation_options(creation_key, request_digest),
     )
+    return await recover_creation(producer, rec)
+
+
+async def recover_creation(producer, rec: dict) -> dict:
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
     rec = await flow.open_record(producer, rec)
     root = root_of(producer, rec)
-    cc.scaffold(rec, root)
+    if not root.exists():
+        root.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(prefix=".cara-a-cara-", dir=root.parent) as directory:
+            initial = Path(directory) / "episode"
+            cc.scaffold(rec, initial)
+            initial.rename(root)
     producer._prepare_video(rec, root)
     return rec

@@ -101,6 +101,7 @@ def test_external_editorial_allowlist_limits_method_and_locale():
 async def test_find_videos_searches_only_owned_jobs_and_hides_private_keys(tmp_path):
     store = Store(tmp_path / 'mcp.db')
     own = store.new_job('alice', 'private-alice')
+    store.new_job('alice', 'private-draft')
     store.new_job('bob', 'private-bob')
     calls = []
 
@@ -112,8 +113,11 @@ async def test_find_videos_searches_only_owned_jobs_and_hides_private_keys(tmp_p
             return {'status': 'needs_review'}
         if path.endswith('/localizaciones/pt-BR'):
             return {'status': 'missing'}
+        if path == '/jobs/private-draft/resultado':
+            return {'estado': 'needs_review', 'listo_para_grabar': False, 'titulo': 'Un código QR en revisión'}
         assert path == '/jobs/private-alice/resultado'
-        return {'titulo': 'Cómo funciona un código QR', '_category_key': 'node_tech', '_design_key': 'rough'}
+        return {'estado': 'completed', 'listo_para_grabar': True,
+                'titulo': 'Cómo funciona un código QR', '_category_key': 'node_tech', '_design_key': 'rough'}
 
     ctx = SimpleNamespace(user=lambda _: 'alice', store=store, backend=SimpleNamespace(json=backend))
     server = FastMCP('language-test')
@@ -128,6 +132,7 @@ async def test_find_videos_searches_only_owned_jobs_and_hides_private_keys(tmp_p
     ]
     assert 'private-' not in json.dumps(result)
     assert all('private-bob' not in path for path in calls)
+    assert all(not path.startswith('/jobs/private-draft/localizaciones/') for path in calls)
     result = await call(server, 'v2_find_videos', {'query': own})
     assert result['videos'][0]['job_id'] == own
     result = await call(server, 'v2_find_videos', {'query': 'unmatched'})

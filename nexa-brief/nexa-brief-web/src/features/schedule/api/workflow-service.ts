@@ -4,10 +4,12 @@ export interface WorkflowTarget {
   platform: string;
   account_alias: string;
   format: string;
+  privacy?: string;
 }
 export interface ScheduleWorkflow {
   workflow_id: string;
   resume_supported?: boolean;
+  editorial_state?: string;
   video_id: string;
   production_id?: string | null;
   category_path: string;
@@ -32,6 +34,10 @@ export interface ScheduleWorkflow {
 }
 export interface WorkflowInput {
   request_id: string;
+  editorial_mode?: "mcp_cli";
+  agent_model?: string;
+  reasoning_effort?: string;
+  generate_images?: boolean;
   video_id?: string;
   preparation?: {
     category_path: string;
@@ -50,12 +56,17 @@ export interface WorkflowInput {
   formats: string[];
   targets: WorkflowTarget[];
   privacy: string;
+  grace_minutes?: number | null;
 }
 const PATH = "/api/v1/schedule/workflows";
 export const getWorkflows = (signal?: AbortSignal) =>
   httpClient<ScheduleWorkflow[]>(PATH, { signal });
 export const createWorkflow = (input: WorkflowInput) =>
-  httpClient<ScheduleWorkflow>(PATH, { method: "POST", body: input, timeoutMs: 30_000 });
+  httpClient<ScheduleWorkflow>(PATH, {
+    method: "POST",
+    body: input,
+    timeoutMs: 30_000,
+  });
 export const updateWorkflow = (
   id: string,
   input: {

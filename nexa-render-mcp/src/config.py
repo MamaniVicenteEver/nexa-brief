@@ -31,6 +31,7 @@ class Settings:
     concurrent_job_limit: int
     requests_per_minute: int
     daily_image_limit: int = 0
+    schedule_token_file: Path = Path("/run/secrets/schedule_token")
 
     @property
     def public_url(self) -> str:
@@ -60,6 +61,7 @@ def load_settings() -> Settings:
         concurrent_job_limit=_limit(limits, "concurrent_job_limit", "trabajos_simultaneos"),
         requests_per_minute=_limit(limits, "requests_per_minute", "llamadas_por_minuto"),
         daily_image_limit=_limit(limits, "daily_image_limit", "imagenes_por_dia"),
+        schedule_token_file=Path(_env("NEXA_SCHEDULE_TOKEN_FILE", "/run/secrets/schedule_token")),
     )
 
 

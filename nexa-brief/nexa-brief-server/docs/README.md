@@ -17,6 +17,10 @@ Esta carpeta separa decisiones y guías por función para que una persona pueda 
 
 El paquete de video Rough está en src/designs/nodetech/prototype-rough/ (ID rough). Reutiliza Explainer Kit y es distinto del paquete de imágenes.
 
+## Programación
+
+- [Plan de refactor de Schedule](architecture/schedule-refactor-plan.md): arquitectura, contrato Web/MCP y seguimiento.
+
 ## Mapa de la documentación existente
 
 ~~~text
@@ -25,7 +29,9 @@ docs/
 ├── SKILL.md
 ├── architecture/
 │   ├── image-posts-system-architecture.md
-│   └── video-production-system-architecture.md
+│   ├── video-production-system-architecture.md
+│   ├── schedule-refactor-plan.md
+│   └── schedule-ui-v3-reference.html
 ├── data/
 │   ├── image-posts-storage-and-container-permissions.md
 │   └── video-productions-and-language-editions.md

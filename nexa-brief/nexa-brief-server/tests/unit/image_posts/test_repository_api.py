@@ -1741,3 +1741,146 @@ def test_v3_staging_transform_rejects_symlinks_without_mutation(tmp_path):
     with pytest.raises(ValueError, match='Symlink'):
         transform_staging(root, tx, {'mapping': {}})
     assert not (data / 'json').exists()
+
+
+def test_schedule_image_agenda_mcp_preparation_and_shared_delivery(tmp_path, monkeypatch, synthetic_account_map):
+    from fastapi import APIRouter, Depends
+
+    from src.core.image_posts.agent_jobs import ImageAgentJobs
+    from src.core.schedule import queue_repository
+    from src.presentation.api import image_post_access
+    from src.schedule import image_api
+    from src.schedule.auth import require_schedule
+
+    policy = tmp_path / "access.json"
+    policy.write_text(json.dumps({"schema_version": 1, "users": [{
+        "email": "operator@example.org", "mcp_subject": "editorial-operator",
+        "categories": ["node_tech"], "accounts": {"node_tech": ["facebook:pagina_3", "instagram:instagram_2"]},
+    }]}))
+    credential = tmp_path / "schedule.token"
+    token = "isolated-test-token-" * 3
+    credential.write_text(token)
+    monkeypatch.setattr(image_post_access, "_policy_path", lambda *_: policy)
+    monkeypatch.setattr(settings, "data_dir", tmp_path)
+    monkeypatch.setattr(settings, "schedule_mcp_token_file", credential)
+    monkeypatch.setattr(settings, "schedule_mcp_profile", settings.storage_profile_id)
+    monkeypatch.setattr(settings, "schedule_mcp_actors", "editorial-operator,unmapped")
+    monkeypatch.setattr(settings, "nexa_internal_token", "test-web-token")
+    set_data_store(None)
+    jobs = ImageAgentJobs(tmp_path)
+    monkeypatch.setattr(image_api, "ImageAgentJobs", lambda: jobs)
+    components = build_publication_components(data_dir=tmp_path, account_provider=lambda: [
+        {"platform": "facebook", "alias": "pagina_3", "target_id": "page-test", "status": "ok"},
+        {"platform": "instagram", "alias": "instagram_2", "target_id": "ig-test", "status": "ok"},
+    ])
+    set_publication_components(components)
+    design = SimpleNamespace(
+        manifest={"id": "sample", "category": "node_tech", "style_id": "sample", "formats": ["4:5"]},
+    )
+    monkeypatch.setattr("src.core.image_posts.agent_jobs.design_fingerprint", lambda *_: "fixture")
+    job = asyncio.run(jobs.create(design, "Validación de la agenda", "4:5", "a" * 48))
+    record = _record()
+    linked = record.model_copy(update={"editorial": record.editorial.model_copy(update={"source_id": job["job_id"]})})
+    app = FastAPI()
+    router = APIRouter(prefix="/api/v1/schedule", dependencies=[Depends(require_schedule)])
+    router.include_router(image_api.router)
+    @router.get("/scope-check")
+    def video_scope_check():
+        return {"ok": True}
+
+    app.include_router(router)
+    root = "/api/v1/schedule/image-posts"
+    web = TestClient(app, headers={
+        "X-Nexa-Internal": "test-web-token", "X-Nexa-Schedule-User": "operator@example.org",
+        "X-Nexa-Schedule-Role": "admin",
+    })
+    mcp_headers = {
+        "X-Nexa-Schedule": token, "X-Nexa-Schedule-Actor": "editorial-operator",
+        "X-Nexa-Schedule-Scopes": "schedule:image:read schedule:image:publish",
+    }
+    mcp = TestClient(app, headers=mcp_headers)
+    try:
+        initial = web.get(root).json()["items"]
+        assert len(initial) == 1 and initial[0]["state"] == "preparing"
+        assert initial[0]["id"] == job["job_id"]
+        assert initial[0]["publication_id"] is None
+        assert mcp.get(root).json()["items"][0]["id"] == job["job_id"]
+        assert mcp.get("/api/v1/schedule/scope-check").status_code == 403
+        assert mcp.get(root, headers={"X-Nexa-Schedule-Actor": "unmapped"}).status_code == 403
+        assert mcp.get(root, params={"category": "node_history"}).status_code == 403
+        asyncio.run(components.repository.create(linked))
+        projected = web.get(root).json()["items"]
+        assert len(projected) == 1 and projected[0]["id"] == job["job_id"]
+        assert projected[0]["state"] == "ready"
+        publication = f"{root}/{linked.publication_id}"
+        accounts = mcp.get(f"{publication}/accounts").json()["accounts"]
+        assert {account["platform"]: account["available_formats"] for account in accounts} == {
+            "facebook": ["4:5"],
+            "instagram": ["4:5"],
+        }
+        series_body = {
+            "name": "Tecnología semanal", "category_id": "node_tech", "platform": "facebook",
+            "account_alias": "pagina_3", "content_kind": "image", "days": [2, 0, 2],
+            "times": ["07:00"], "starts_on": "2030-01-01", "ends_on": "2030-12-31",
+        }
+        scheduled_series = web.post(f"{root}/series", json=series_body)
+        assert scheduled_series.status_code == 201, scheduled_series.text
+        series = scheduled_series.json()
+        assert series["days"] == [0, 2] and series["timezone"] == "America/La_Paz"
+        assert web.post(f"{root}/series", json=series_body).json()["slot_id"] == series["slot_id"]
+        resumed_path = f"{root}/series/{series['slot_id']}"
+        assert web.patch(resumed_path, json={"enabled": False}).json()["enabled"] is False
+        assert web.patch(resumed_path, json={"enabled": True}).json()["enabled"] is True
+        assert web.put(resumed_path, json={**series_body, "ends_on": "2029-01-01"}).status_code == 422
+        assert len(web.get(f"{root}/series").json()) == 1
+
+        draft = _record("pub_batch", status=PostStatus.DRAFT).model_copy(update={"post_id": "img_batch"})
+        asyncio.run(components.repository.create(draft))
+        assert web.get(root, params={"state": "ready_render"}).json()["items"][0]["id"] == draft.post_id
+        start_render = AsyncMock(return_value=draft.model_copy(update={"status": PostStatus.RENDERING}))
+        monkeypatch.setattr(components.service, "start_render", start_render)
+        batch_body = {"items": [{"id": draft.post_id, "publication_id": draft.publication_id, "revision": 1}]}
+        rejected = web.post(f"{root}/render-batches", json={
+            "items": [batch_body["items"][0], {"id": "not-an-image"}],
+        })
+        assert rejected.status_code == 404 and not start_render.await_count
+        started = web.post(f"{root}/render-batches", json=batch_body)
+        assert started.status_code == 202
+        assert started.json()["items"] == [{"id": draft.post_id, "state": "rendering"}]
+        assert start_render.await_count == 1
+
+        planned_time = (datetime.now(timezone.utc) + timedelta(days=2)).isoformat()
+        body = {
+            "request_id": "00000000-0000-4000-8000-000000000123",
+            "revision": 1,
+            "targets": [{"platform": "facebook", "account_alias": "pagina_3", "scheduled_at": planned_time}],
+        }
+        assert mcp.post(f"{publication}/deliveries", json=body, headers={
+            "X-Nexa-Schedule-Scopes": "schedule:read schedule:write",
+        }).status_code == 403
+        assert mcp.post(f"{publication}/deliveries", json={
+            **body, "targets": [{**body["targets"][0], "scheduled_at": "2026-01-01T07:30:00-04:00"}],
+        }).status_code == 422
+        assert mcp.post(f"{publication}/deliveries", json={
+            **body, "targets": [{**body["targets"][0], "account_alias": "unmapped"}],
+        }).status_code == 403
+
+        response = mcp.post(f"{publication}/deliveries", json=body)
+        assert response.status_code == 201, response.text
+        replay = web.post(f"{publication}/deliveries", json=body)
+        assert replay.status_code == 201 and replay.json() == response.json()
+        second = web.post(f"{publication}/deliveries", json={
+            **body, "request_id": "00000000-0000-4000-8000-000000000124",
+            "targets": [{"platform": "instagram", "account_alias": "instagram_2", "scheduled_at": planned_time}],
+        })
+        assert second.status_code == 201, second.text
+        deliveries = web.get(f"{root}/items/{job['job_id']}").json()["deliveries"]
+        assert len(deliveries) == 2 and all(item["status"] == "queued" for item in deliveries)
+        set_data_store(None)
+        assert all(queue_repository.find_for_delivery(item["delivery_id"]) for item in deliveries)
+        result = mcp.post(f"{root}/deliveries/{deliveries[0]['delivery_id']}/cancel")
+        assert result.status_code == 200 and result.json()["status"] == "cancelled"
+        assert web.get(f"{root}/items/{job['job_id']}").json()["deliveries"][0]["status"] == "cancelled"
+    finally:
+        set_publication_components(None)
+        set_data_store(None)

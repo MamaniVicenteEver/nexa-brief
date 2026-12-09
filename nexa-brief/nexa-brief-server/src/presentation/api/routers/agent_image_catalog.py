@@ -201,6 +201,10 @@ async def submit_image_stage(job_id: str, stage_id: str, body: dict[str, Any]) -
 
 @router.post("/jobs/{job_id}/render", status_code=202)
 async def render_image_job(job_id: str) -> dict:
+    return await start_image_job_render(job_id)
+
+
+async def start_image_job_render(job_id: str, *, rerender: bool = True) -> dict:
     try:
         from src.core.explainer.runtime import named_lock
 
@@ -210,6 +214,11 @@ async def render_image_job(job_id: str) -> dict:
             job, design = _job(job_id)
             service = get_publication_components().service
             current = _job_record(job)
+            if current and not rerender:
+                if current.status.value in {"rendering", "ready_for_review"}:
+                    return _public_job(job, design)
+                if current.status.value != "draft":
+                    raise ImageJobError("ERR_WRONG_STAGE")
             if current and current.status.value == "ready_for_review":
                 # A changed renderer creates an immutable revision that must be reviewed again.
                 from src.core.image_posts.artwork import ImagePostArtwork

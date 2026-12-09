@@ -12,9 +12,10 @@
   const pal = ctx => ctx.C.palette;
   const mc = document.createElement("canvas").getContext("2d");
   /** ancho de un texto en px para `font` (canvas, misma fuente que el SVG) */
-  const measure = (str, font) => { mc.font = font; return mc.measureText(str).width; };
+  const measure = (str, font) => { mc.font = K.hasHan(str) ? R.chineseFallback(font) : font; return mc.measureText(str).width; };
   /** parte un texto largo en renglones de hasta `max` caracteres (sin cortar palabras) */
   function wrap(str, max) {
+    if (K.hasHan(str)) return K.wrapChinese(str, max, line => measure(line, "600 100px Inter") / 66);
     const out = [""];
     for (const w of String(str).split(/\s+/)) { const cur = out[out.length - 1]; if (cur && (cur + " " + w).length > max) out.push(w); else out[out.length - 1] = cur ? cur + " " + w : w; }
     return out;

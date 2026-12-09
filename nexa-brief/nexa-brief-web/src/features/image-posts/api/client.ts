@@ -41,6 +41,4 @@ export async function requestJson<T>(path: string, options: RequestOptions = {})
   }
 }
 
-export function randomRequestId(): string {
-  return crypto.randomUUID();
-}
+export { randomRequestId } from "./action-idempotency";

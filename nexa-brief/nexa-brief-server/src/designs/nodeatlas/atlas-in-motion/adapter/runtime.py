@@ -37,12 +37,11 @@ async def create(producer, *, category, design, topic, description, minutes, sho
         design=design,
         topic=topic,
         description=description,
-        agent="claude",
+        external_editorial=True,
         minutes=minutes,
         short_test=short,
         character_id=None,
         auto_record=False,
-        not_before=flow.FAR_FUTURE,
         estilo=style,
         **flow.creation_options(creation_key, request_digest),
     )

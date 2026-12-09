@@ -218,6 +218,12 @@ class ImageAgentJobs:
             return None
         return self._jobs(self.section.read()).get(job_id)
 
+    def list(self, categories: set[str] | None = None) -> list[dict]:
+        return [
+            job for job in self._jobs(self.section.read()).values()
+            if categories is None or job["category_id"] in categories
+        ]
+
     async def delete_for_publications(
         self, publication_ids: set[str], job_ids: set[str] | None = None,
     ) -> int:

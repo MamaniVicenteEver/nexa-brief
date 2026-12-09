@@ -35,11 +35,13 @@
     create(ctx, p) {
       const { W, H, u, content } = ctx.stage;
       const C = ctx.C;
-      const font = C.fonts?.main || "Inter";
+      const main = C.fonts?.main || "Inter";
+      const font = ctx.chinese ? `${JSON.stringify(main)}, ${K.chineseFont}, sans-serif` : main;
       const measure = document.createElement("canvas").getContext("2d");
       const maxTextWidth = content.w * 0.84;
       measure.font = `900 100px ${font}`;
-      const lines = wrap(p.text, maxTextWidth * 100 / Math.max(1, u * 5.4), measure);
+      const limit = maxTextWidth * 100 / Math.max(1, u * 5.4);
+      const lines = ctx.chinese ? K.wrapChinese(p.text, limit, s => measure.measureText(s).width) : wrap(p.text, limit, measure);
       const baseSize = Math.min(u * 5.4, content.h * 0.2);
       const widest = Math.max(1, ...lines.map(line => measure.measureText(line).width));
       const fs = Math.min(baseSize, maxTextWidth * 100 / widest, content.h * 0.46 / (lines.length * 1.12));
@@ -68,7 +70,7 @@
         fontWeight: "900",
         fontSize: `${fs}px`,
         lineHeight: "1.12",
-        letterSpacing: "-0.025em",
+        letterSpacing: ctx.chinese ? "normal" : "-0.025em",
         overflowWrap: "anywhere",
         whiteSpace: "normal",
         transform: "translateY(0.4em) scale(0.98)",

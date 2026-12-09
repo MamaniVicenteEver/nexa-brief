@@ -62,7 +62,8 @@
       const filter = p.tone === "design" ? (T.filter || "none") : "none";
       const color = v => (typeof v === "string" && v.startsWith("palette.") ? pal[v.slice(8)] : v) || pal.ink;
       const frameColor = color(T.frame || "palette.ink");
-      const font = `"${C.fonts?.main || "Inter"}"`;
+      const font = `"${C.fonts?.main || "Inter"}"${ctx.chinese ? `, ${K.chineseFont}` : ""}`;
+      const mono = `'JetBrains Mono'${ctx.chinese ? `, ${K.chineseFont}` : ""}, monospace`;
       /* auto = lo que dice el diseño: así un cambio de criterio se hace en design.json, no en cada video */
       p = { ...p, layout: p.layout === "auto" || !p.layout ? (T.layout || "full") : p.layout, size: p.size || T.size || 0.84 };
       let logo = null;
@@ -107,12 +108,22 @@
             else { grad.addColorStop(0, `rgba(${shade},.82)`); grad.addColorStop(1, `rgba(${shade},0)`); }
             G.fillStyle = grad; G.fillRect(0, 0, W, H);
             const raw = p.caption.replace(/\^([^\^]+)\^/g, "$1");
-            const marked = new Set([...(Array.isArray(p.accentWords) ? p.accentWords : []), ...Array.from(p.caption.matchAll(/\^([^\^]+)\^/g), m => m[1])].flatMap(s => String(s).split(/\s+/).map(w => w.replace(/[^\p{L}\p{N}]/gu, "").toLocaleLowerCase())));
+            const accents = [...(Array.isArray(p.accentWords) ? p.accentWords : []), ...Array.from(p.caption.matchAll(/\^([^\^]+)\^/g), m => m[1])].map(String).filter(Boolean);
+            const marked = new Set(accents.flatMap(s => s.split(/\s+/).map(w => w.replace(/[^\p{L}\p{N}]/gu, "").toLocaleLowerCase())));
             let size = u * (portrait ? 8.8 : 8.0);
             const maxW = W * (side === "bottom" ? 0.86 : portrait ? 0.79 : 0.54);
             G.font = `900 ${size}px ${font}`;
             const words = raw.split(/\s+/).filter(Boolean);
-            const wrap = () => { const lines = [[]]; for (const word of words) { const line = lines[lines.length - 1]; if (line.length && G.measureText([...line, word].join(" ")).width > maxW) lines.push([]); lines[lines.length - 1].push(word); } return lines; };
+            const wrap = () => {
+              if (ctx.chinese) return K.wrapChinese(raw, maxW, s => G.measureText(s).width, accents).map(line => [line]);
+              const lines = [[]];
+              for (const word of words) {
+                const line = lines[lines.length - 1];
+                if (line.length && G.measureText([...line, word].join(" ")).width > maxW) lines.push([]);
+                lines[lines.length - 1].push(word);
+              }
+              return lines;
+            };
             let lines = wrap();
             while (size > u * 4.2 && (lines.length > (portrait ? 4 : 3) || lines.some(line => G.measureText(line.join(" ")).width > maxW))) { size *= 0.92; G.font = `900 ${size}px ${font}`; lines = wrap(); }
             const lineH = size * 1.12, subH = p.sub ? u * 3.2 : 0;
@@ -127,12 +138,34 @@
             G.shadowColor = "rgba(0,0,0,.92)"; G.shadowBlur = u * 1.6; G.shadowOffsetY = u * 0.35;
             lines.forEach((line, i) => {
               const y = centerY - blockH / 2 + (i + 1) * lineH;
+              if (ctx.chinese) {
+                const full = line[0];
+                G.textAlign = align;
+                G.fillStyle = p.textColor === "accent" ? pal.accent : pal.ink;
+                G.lineWidth = Math.max(1, u * .14);
+                G.strokeStyle = dark(G.fillStyle) ? "rgba(255,255,255,.7)" : "rgba(0,0,0,.8)";
+                G.strokeText(full, x, y, maxW);
+                G.fillText(full, x, y, maxW);
+                if (p.textColor === "mix") {
+                  const width = G.measureText(full).width, scale = Math.min(1, maxW / width);
+                  const start = x - (align === "right" ? width * scale : 0);
+                  G.textAlign = "left";
+                  G.fillStyle = pal.accent;
+                  for (const accent of accents) {
+                    const offset = full.indexOf(accent);
+                    if (offset < 0) continue;
+                    const left = start + G.measureText(full.slice(0, offset)).width * scale;
+                    G.fillText(accent, left, y, G.measureText(accent).width * scale);
+                  }
+                }
+                return;
+              }
               let cursor = x;
               const widths = line.map((word, j) => G.measureText(word + (j < line.length - 1 ? " " : "")).width);
               if (align === "right") cursor -= widths.reduce((a, b) => a + b, 0);
               line.forEach((word, j) => { G.textAlign = "left"; G.fillStyle = p.textColor === "accent" || (p.textColor === "mix" && marked.has(word.replace(/[^\p{L}\p{N}]/gu, "").toLocaleLowerCase())) ? pal.accent : pal.ink; G.lineWidth = Math.max(1, u * .14); G.strokeStyle = dark(G.fillStyle) ? "rgba(255,255,255,.7)" : "rgba(0,0,0,.8)"; G.strokeText(word, cursor, y); G.fillText(word, cursor, y); cursor += widths[j]; });
             });
-            if (p.sub) { G.fillStyle = pal.ink; G.font = `600 ${u * (portrait ? 2.2 : 1.8)}px ${font}`; G.textAlign = align; G.fillText(p.sub, x, centerY + blockH / 2); }
+            if (p.sub) { G.fillStyle = pal.ink; G.font = `600 ${u * (portrait ? 2.2 : 1.8)}px ${font}`; G.textAlign = align; G.fillText(p.sub, x, centerY + blockH / 2, ...(ctx.chinese ? [maxW] : [])); }
             G.restore();
           } else if (p.caption) {
             const ty = p.layout === "full" ? H - st.caption.h - u * (portrait ? 14 : 10) : frameBottom + u * (portrait ? 6 : 5);
@@ -141,8 +174,9 @@
             G.globalAlpha = a * ca; G.textAlign = align; G.textBaseline = "alphabetic";
             G.fillStyle = pal.ink; G.font = `800 ${u * (portrait ? 4.2 : 3.6)}px ${font}`;
             G.shadowColor = "rgba(0,0,0,.6)"; G.shadowBlur = u;
-            G.fillText(p.caption, tx, ty);
-            if (p.sub) { G.fillStyle = pal.muted || pal.ink; G.font = `600 ${u * (portrait ? 1.8 : 1.5)}px 'JetBrains Mono', monospace`; G.fillText(p.sub, tx, ty + u * (portrait ? 4 : 3.4)); }
+            const bounds = ctx.chinese ? [W * .86] : [];
+            G.fillText(p.caption, tx, ty, ...bounds);
+            if (p.sub) { G.fillStyle = pal.muted || pal.ink; G.font = `600 ${u * (portrait ? 1.8 : 1.5)}px ${mono}`; G.fillText(p.sub, tx, ty + u * (portrait ? 4 : 3.4), ...bounds); }
           }
           G.restore();
           if (logo) logo.render(lt);

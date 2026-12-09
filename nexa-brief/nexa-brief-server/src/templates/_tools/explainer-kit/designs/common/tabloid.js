@@ -37,16 +37,18 @@
   const box = (x, y, w, h, type, extra = {}) => ({ x, y, w, h, type, ...extra });
   const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
   const inside = (a, w, h) => a.x >= 0 && a.y >= 0 && a.x + a.w <= w && a.y + a.h <= h;
-  function groups(text, count, accent, measure) {
-    const words = upper(text).split(/\s+/).filter(Boolean), full = words.join(" ");
+  function groups(text, count, accent, measure, breaks) {
+    const words = breaks ? breaks.slice(1).map((end, i) => text.slice(breaks[i], end)) : upper(text).split(/\s+/).filter(Boolean);
+    const separator = breaks ? "" : " ";
+    const full = words.join(separator);
     const start = accent ? full.indexOf(accent) : -1, end = start + accent.length;
     const offsets = []; let offset = 0;
-    for (const word of words) { offset += word.length; offsets.push(offset); offset++; }
+    for (const word of words) { offset += word.length; offsets.push(offset); offset += separator.length; }
     const dp = Array.from({length: count + 1}, () => Array(words.length + 1).fill(null));
     dp[0][0] = {cost: 0, lines: []};
     for (let n=1; n<=count; n++) for (let j=n; j<=words.length; j++) for (let i=n-1; i<j; i++) {
       if (!dp[n-1][i] || (i && start >= 0 && offsets[i-1] >= start && offsets[i-1] < end)) continue;
-      const line=words.slice(i,j).join(" "), width=measure(line), cost=dp[n-1][i].cost + width*width;
+      const line=words.slice(i,j).join(separator).trim(), width=measure(line), cost=dp[n-1][i].cost + width*width;
       if (!dp[n][j] || cost < dp[n][j].cost) dp[n][j]={cost,lines:[...dp[n-1][i].lines,line]};
     }
     return dp[count][words.length] ? [dp[count][words.length].lines] : [];
@@ -190,12 +192,20 @@
         } else if (photo) layout.warnings.push("Sin focus válido: no se puede proteger automáticamente la zona de interés de la foto.");
         const canPlace = b => inside(b,W,H) && occupied.every(o => !overlap(b,o));
         const put = b => { occupied.push(b); layout.boxes.push(b); };
-        const font = size => { c.font = `${weight} ${size}px ${JSON.stringify(family)}`; c.textBaseline = "alphabetic"; };
+        const font = size => { c.font = `${weight} ${size}px ${JSON.stringify(family)}${ctx.chinese ? `, ${K.chineseFont}` : ""}`; c.textBaseline = "alphabetic"; };
         const metrics = (s, size) => { font(size); const m = c.measureText(s), left=Math.max(0,m.actualBoundingBoxLeft); return { width: Math.max(m.width,m.actualBoundingBoxRight)+left, left, asc: Math.max(0,m.actualBoundingBoxAscent), desc: Math.max(0,m.actualBoundingBoxDescent) }; };
-        const title = upper(p.text), accent = upper(p.accent), words = title.split(/\s+/).filter(Boolean);
-        const maxRows = Math.min(words.length, portrait ? 6 : 3), limitW = portrait ? W * .94 : W * (photo ? .60 : .95), limitH = photo && portrait ? H * (brand ? .55 : .51) : H * .60;
+        const title = upper(p.text), accent = upper(p.accent);
+        const breaks = ctx.chinese ? K.chineseBreaks(title, true) : null;
+        const wordCount = breaks ? breaks.length - 1 : title.split(/\s+/).filter(Boolean).length;
+        const rowLimit = ctx.chinese ? (portrait ? 3 : 2) : (portrait ? 6 : 3);
+        const maxRows = Math.min(wordCount, rowLimit), limitW = portrait ? W * .94 : W * (photo ? .60 : .95), limitH = photo && portrait ? H * (brand ? .55 : .51) : H * .60;
+        const widths = new Map();
+        const measureTitle = line => {
+          if (!widths.has(line)) widths.set(line, metrics(line, 100).width);
+          return widths.get(line);
+        };
         let best = null;
-        for (let n = 1; n <= maxRows; n++) for (const lines of groups(title,n,accent, line => metrics(line,100).width)) {
+        for (let n = 1; n <= maxRows; n++) for (const lines of groups(title, n, accent, measureTitle, breaks)) {
           // Keep the accent together whenever it is present in the title.
           if (accent && title.includes(accent) && !lines.some(l => l.includes(accent))) continue;
           const base = lines.map(l => metrics(l,100));
@@ -228,7 +238,7 @@
             if (!rows.every(canPlace)) continue;
             const offset = Math.abs(x-preferredX)/W + Math.abs(y-preferredY)/H;
             const crosses = photo && !portrait && (side === "right" ? x+totalW > photoBox.x : x < photoBox.x+photoBox.w);
-            const score = portrait && brand ? Math.min(totalH/H,.5)*3 + fs/H*.3 - offset*.09 : portrait ? fs/H - offset*.09 : Math.min(totalH/H,.55)*3 + fs/H*.9 - offset*.09 + (crosses ? .035 : 0) - (n === 1 && words.length > 1 ? .5 : 0);
+            const score = portrait && brand ? Math.min(totalH/H,.5)*3 + fs/H*.3 - offset*.09 : portrait ? fs/H - offset*.09 : Math.min(totalH/H,.55)*3 + fs/H*.9 - offset*.09 + (crosses ? .035 : 0) - (n === 1 && wordCount > 1 ? .5 : 0);
             if (!best || score > best.score) best={lines:lineData,rows,fs,sx,score};
           }
           }

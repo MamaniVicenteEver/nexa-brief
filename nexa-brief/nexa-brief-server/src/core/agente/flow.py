@@ -95,6 +95,8 @@ async def create(producer, *, category, design, topic, description, minutes, sho
     if creation_key is not None:
         options["creation_key"] = creation_key
         options["request_digest"] = request_digest
+    if design in {"rough", "atlas"}:
+        options["external_editorial"] = True
     return await adapter({"design": design}).create(producer, **options)
 
 
@@ -409,13 +411,15 @@ async def _save_image_atomically(data: bytes, dest: Path) -> None:
             temporary.unlink(missing_ok=True)
 
 
-async def deliver_media(producer, rec, items: list[dict], clips: list[dict] | None = None, *, finalize: bool = True) -> dict:
+async def deliver_media(producer, rec, items: list[dict], clips: list[dict] | None = None, *,
+                        finalize: bool = True, generated_images: dict[str, bytes] | None = None) -> dict:
     from src.core.explainer import runtime
     async with runtime.named_lock(f"agente-media-write-{rec['production_id']}"):
-        return await _deliver_media_locked(producer, rec, items, clips, finalize=finalize)
+        return await _deliver_media_locked(producer, rec, items, clips, finalize=finalize, generated_images=generated_images)
 
 
-async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[dict] | None = None, *, finalize: bool = True) -> dict:
+async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[dict] | None = None, *,
+                                finalize: bool = True, generated_images: dict[str, bytes] | None = None) -> dict:
     limits = adapter(rec).media_limits()
     root = root_of(producer, rec)
     media_dir = root / "assets/media"
@@ -442,7 +446,7 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
             for field in ("muestra", "licencia", "credito"):
                 if not clean(item.get(field, ""), f"imagenes[{i}].{field}", max_len=300):
                     raise StageError([{"campo": f"imagenes[{i}].{field}", "problema": "required"}])
-            data = await asyncio.to_thread(_download, item["url"])
+            data = generated_images[mid] if generated_images is not None else await asyncio.to_thread(_download, item["url"])
             if rec.get("design") == "sovereign-reel":
                 from src.core.agente.designs import sovereign_image
                 await sovereign_image.save(data, media_dir / f"{mid}.jpg")
@@ -466,11 +470,13 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
         existing = credits.read_text(encoding="utf-8").splitlines() if credits.exists() else []
         lines = [line for line in existing if line.split(" — ", 1)[0] not in filenames]
         for it in updates.values():
-            source = urlsplit(it["url"])._replace(query="", fragment="").geturl()
+            source = ("Codex Image Generation" if generated_images is not None
+                      else urlsplit(it["url"])._replace(query="", fragment="").geturl())
             lines.append(f"{it['id']}.jpg — {it['muestra']} — {it['credito']} — {it['licencia']} — {source}")
             known["medios"] = [m for m in known["medios"] if m["id"] != it["id"]] + [
                 {"id": it["id"], "archivo": f"assets/media/{it['id']}.jpg", "muestra": it["muestra"],
-                 "licencia": it["licencia"], "credito": it["credito"], "url": source}]
+                 "licencia": it["licencia"], "credito": it["credito"],
+                 **({"source": "codex_image_generation"} if generated_images is not None else {"url": source})}]
             if rec.get("design") == "sovereign-reel" and (media_dir / f"{it['id']}.rgba.png").is_file():
                 known["medios"][-1]["archivo_alfa"] = f"assets/media/{it['id']}.rgba.png"
         credits.write_text("\n".join(lines) + "\n", encoding="utf-8")

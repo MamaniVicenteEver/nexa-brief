@@ -1,4 +1,11 @@
 /* explainer-kit · estilos base (medidas relativas: sirve en 9:16 y 16:9) */
+@font-face {
+  font-family: "Nexa CJK SC";
+  src: url("../vendor/fonts/Nexa-CJK-SC-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+}
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
 #stage { position: fixed; inset: 0; overflow: hidden; }
 
@@ -22,3 +29,14 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
 .k-punch .acc { color: var(--accent, #fff); }
 .k-tag { position: absolute; font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 600; text-transform: uppercase;
   letter-spacing: .14em; white-space: nowrap; }
+
+html:lang(zh) .k-punch, html:lang(zh) .k-cap {
+  font-family: "Inter", "Nexa CJK SC", "Noto Sans CJK SC", sans-serif;
+  letter-spacing: normal;
+}
+html:lang(zh) .k-tag {
+  font-family: "JetBrains Mono", "Nexa CJK SC", "Noto Sans CJK SC", monospace;
+  letter-spacing: normal;
+}
+html:lang(zh) .k-cap-line { line-break: strict; }
+html:lang(zh) .k-w { white-space: pre-wrap; }

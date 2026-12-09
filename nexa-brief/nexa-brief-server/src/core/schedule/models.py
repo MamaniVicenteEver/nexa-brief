@@ -54,6 +54,9 @@ class ScheduleSlot(BaseModel):
     content_kind: Literal["video", "image", "carousel", "reel"] = "video"
     category_id: str | None = None
     timezone: str = "UTC"
+    name: str | None = None
+    starts_on: str | None = None
+    ends_on: str | None = None
     created_at: str
     updated_at: str
 
@@ -78,6 +81,7 @@ class QueueEntry(BaseModel):
     updated_at: str
     processed_at: str | None = None
     lease_until: str | None = None
+    expires_at: str | None = None
     content_kind: Literal["video", "image", "carousel", "reel"] = "video"
     content_id: str | None = None
     delivery_id: str | None = None

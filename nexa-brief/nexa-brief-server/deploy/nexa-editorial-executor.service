@@ -1,0 +1,20 @@
+[Unit]
+Description=Nexa Brief local subscription editorial executor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Projects/Git-Projects/nexa-brief/nexa-brief/nexa-brief-server
+ExecStart=%h/Projects/Git-Projects/nexa-brief/nexa-brief/nexa-brief-server/.venv/bin/python -m src.schedule.host_executor --socket %h/Projects/Git-Projects/nexa-brief/nexa-brief/nexa-brief-server/src/.editorial/socket --state-dir %S/nexa-editorial --profile profesional --peer-uid 10001 --claude-model sonnet --codex-model gpt-6.1-terra --codex-model gpt-6.1-sol --codex-native %h/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex
+Environment=NEXA_SCHEDULE_EXECUTOR_HOST=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+UnsetEnvironment=ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN CLAUDE_CODE_OAUTH_TOKEN OPENAI_API_KEY CODEX_API_KEY NEXA_PROFILE_DIR
+Restart=on-failure
+RestartSec=3
+KillMode=control-group
+TimeoutStopSec=30
+UMask=0077
+
+[Install]
+WantedBy=default.target

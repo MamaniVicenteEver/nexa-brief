@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from typing import Literal
 
@@ -477,6 +478,15 @@ class Settings(BaseSettings):
     # Ej.: AGENT_CODEX_MODEL=gpt-6-luna, AGENT_CODEX_REASONING_EFFORT=xhigh.
     agent_codex_model: str = Field(default="", alias="AGENT_CODEX_MODEL")
     agent_codex_reasoning_effort: str = Field(default="", alias="AGENT_CODEX_REASONING_EFFORT")
+    schedule_mcp_token_file: Path | None = Field(default=None, alias="NEXA_SCHEDULE_TOKEN_FILE")
+    schedule_mcp_profile: str = Field(default="", alias="SCHEDULE_MCP_PROFILE")
+    schedule_mcp_actors: str = Field(default="", alias="SCHEDULE_MCP_ACTORS")
+    schedule_editorial_enabled: bool = Field(default=False, alias="SCHEDULE_EDITORIAL_ENABLED")
+    schedule_executor_socket: Path | None = Field(default=None, alias="SCHEDULE_EXECUTOR_SOCKET")
+    schedule_executor_uid: int = Field(default=1000, ge=1, alias="SCHEDULE_EXECUTOR_UID")
+    schedule_editorial_models_codex: str = Field(default="gpt-6.2-sol", alias="SCHEDULE_CODEX_MODELS")
+    schedule_editorial_models_claude: str = Field(default="", alias="SCHEDULE_CLAUDE_MODELS")
+    schedule_editorial_timeout_seconds: int = Field(default=900, ge=30, le=3600)
     # Producir un video completo (investigar, guion, voz, storyboard) tarda.
     agent_production_timeout_seconds: int = Field(default=5400, alias="AGENT_PRODUCTION_TIMEOUT_SECONDS")
     # Una respuesta de texto/JSON (títulos, plan semanal).
@@ -496,4 +506,4 @@ class Settings(BaseSettings):
     planner_provider: str = Field(default="deepseek", alias="PLANNER_PROVIDER")
 
 
-settings = Settings()
+settings = Settings(_env_file=None) if os.environ.get("NEXA_SCHEDULE_EXECUTOR_HOST") == "1" else Settings()

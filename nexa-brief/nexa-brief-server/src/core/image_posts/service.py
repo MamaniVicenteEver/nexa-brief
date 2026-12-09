@@ -48,7 +48,7 @@ from src.core.ports.image_post_resources import (
 )
 
 logger = structlog.get_logger(__name__)
-_render_tasks: set[asyncio.Task] = set()
+_render_tasks: dict[str, asyncio.Task] = {}
 _DELIVERY_HEARTBEAT_SECONDS = 30
 _PHOTO_CHANGES = "recortada y convertida a B/N"
 
@@ -875,14 +875,31 @@ class ImagePostService:
             "editorial": record.editorial.model_copy(update={"review": EditorialReview(required=review_required)}).model_dump(mode="json"),
             "updated_at": _now().isoformat().replace("+00:00", "Z"),
         }, record.record_version)
-        task = asyncio.create_task(self._render_background(plan_id))
-        _render_tasks.add(task)
-        task.add_done_callback(_render_tasks.discard)
+        self._launch_render(plan_id)
         return updated
+
+    def _launch_render(self, plan_id: str) -> None:
+        if plan_id in _render_tasks:
+            return
+        task = asyncio.create_task(self._render_background(plan_id))
+        _render_tasks[plan_id] = task
+        task.add_done_callback(lambda _: _render_tasks.pop(plan_id, None))
+
+    async def recover_pending_renders(self) -> None:
+        pending = await asyncio.to_thread(self._all_summaries, {"status": PostStatus.RENDERING.value})
+        for summary in pending:
+            record = self.repository.get(summary["publication_id"])
+            if record and record.status == PostStatus.RENDERING:
+                self._launch_render(record.technical.composition_plan.plan_id)
 
     async def _render_background(self, plan_id: str) -> None:
         try:
-            await self.render_plan(plan_id)
+            from src.core.explainer.runtime import named_lock
+
+            async with named_lock("image-post-render"):
+                record = self._record_for_plan(plan_id)
+                if record and record.status == PostStatus.RENDERING:
+                    await self.render_plan(plan_id)
         except Exception as exc:
             record = self._record_for_plan(plan_id)
             if record and record.status == PostStatus.RENDERING:
@@ -915,6 +932,9 @@ class ImagePostService:
             result = await self._render_plan(plan_id)
             state = result.status.value
             return result
+        except asyncio.CancelledError:
+            state = "interrupted"
+            raise
         except BaseException as exc:
             state, failure = "failed", str(exc)
             emit("failure", label="Render fallido", status="failed", reason=failure)
@@ -1155,6 +1175,7 @@ class ImagePostService:
     async def schedule_deliveries(
         self, publication_id: str, revision: int, targets: list[dict[str, Any]],
         client_request_id: str, *, immediate: bool = False, request_idempotency_key: str | None = None,
+        require_future: bool = False,
     ) -> list[Delivery]:
         request_hash = hashlib.sha256(json.dumps({
             "publication_id": publication_id, "revision": revision, "targets": targets,
@@ -1175,7 +1196,7 @@ class ImagePostService:
             return claimed
         if revision != record.revision:
             raise ImagePostError("REVISION_CONFLICT", status_code=409)
-        if record.editorial.review.required and record.status != PostStatus.APPROVED:
+        if record.editorial.review.required and record.editorial.review.approved_at is None and record.status != PostStatus.APPROVED:
             raise ImagePostError("REVIEW_REQUIRED", status_code=409)
         if record.status not in {PostStatus.APPROVED, PostStatus.SCHEDULED, PostStatus.PARTIAL}:
             raise ImagePostError("INVALID_IMAGE", "La publicación todavía no está aprobada", 422)
@@ -1219,6 +1240,8 @@ class ImagePostService:
                 raise ImagePostError("INVALID_PLAN", "scheduled_at debe incluir zona horaria")
             if scheduled:
                 scheduled = scheduled.astimezone(timezone.utc)
+            if require_future and scheduled is not None and scheduled <= now:
+                raise ImagePostError("INVALID_PLAN", "El horario de publicación debe estar en el futuro", 422)
             if not immediate and scheduled is None:
                 raise ImagePostError("INVALID_PLAN", "Cada destino programado requiere scheduled_at")
             occurrence = f"manual:{client_request_id}" if immediate else f"{target.get('slot_id') or 'manual'}:{scheduled.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')}"
@@ -1237,7 +1260,7 @@ class ImagePostService:
                 except Exception as exc:
                     raise ImagePostError("INVALID_PLAN", f"Zona horaria inválida: {timezone_name}") from exc
                 await self._enforce_daily_ramp(record, platform, alias, expected_placement,
-                                               target.get("slot_id"), local_date, scheduled)
+                                               target.get("slot_id"), local_date, scheduled, timezone_name)
             # TikTok comparte deliberadamente el copy editable de Instagram: el
             # editor existente prepara caption y primer comentario para ambos.
             destination = "facebook" if platform == "facebook" else "instagram"
@@ -1772,7 +1795,7 @@ class ImagePostService:
 
     async def _enforce_daily_ramp(
         self, record: PublicationRecord, platform: str, alias: str, placement: str,
-        slot_id: str | None, local_date: date, scheduled: datetime,
+        slot_id: str | None, local_date: date, scheduled: datetime, timezone_name: str = "UTC",
     ) -> None:
         from src.core.schedule import slot_repository
 
@@ -1795,7 +1818,7 @@ class ImagePostService:
             stable = bool(snapshots)
         limit = daily_image_limit(rollout_start, scheduled, stable=stable)
         count = 0
-        zone = ZoneInfo(slot.timezone if slot else "UTC")
+        zone = ZoneInfo(slot.timezone if slot else timezone_name)
         for item in records:
             for delivery in item.deliveries:
                 if delivery.platform != platform or delivery.account_alias != alias:
@@ -1818,6 +1841,9 @@ class ImagePostService:
             if slot.content_kind == "video" or not slot.category_id:
                 continue
             local_now = now.astimezone(ZoneInfo(slot.timezone))
+            local_day = local_now.date().isoformat()
+            if (slot.starts_on and local_day < slot.starts_on) or (slot.ends_on and local_day > slot.ends_on):
+                continue
             if local_now.weekday() not in slot.days:
                 continue
             for hhmm in slot.times:

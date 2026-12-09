@@ -18,6 +18,7 @@ export interface Channel {
   category: Localized;
   headline: Localized;
   description: Localized;
+  youtubeInvitation?: Localized;
   purpose: Localized;
   topics: Localized<string[]>;
   socials: Record<Platform, SocialProfile>;

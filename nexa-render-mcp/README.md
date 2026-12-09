@@ -59,3 +59,43 @@ uv run --group dev pytest
 ## Current limitations
 
 The current service supports short tests of one to two minutes and standard durations of five to thirty minutes. Schema validation errors may mention library argument names. Image downloads are limited to 15 MB and some hosts may reject them. Media, styles, voices, character selection, and visual review depend on the selected adapter. Verify each design with real media before production. Atlas noticiero excludes `flag-fill` pending dedicated visual review and uses NodeAtlas publication title rules.
+
+### Schedule MCP integration
+
+Schedule tools use the same Schedule API as the web. They require explicit OAuth
+scopes: `schedule:read` for queries and previews, `schedule:write` for changes,
+and `schedule:publish` in addition for publication actions. Existing default
+scopes are unchanged; access requires a new consent and an access key authorized
+for the relevant scopes. The backend separately restricts allowed OAuth subjects
+and the active profile; the gateway does not grant access by selecting a profile.
+
+Configure `NEXA_SCHEDULE_TOKEN_FILE` to a mounted, dedicated service credential.
+The API must receive the same credential in its own mounted file, with
+`SCHEDULE_MCP_ACTORS` and `SCHEDULE_MCP_PROFILE` configured for the intended
+actors and active profile. Missing or mismatched configuration fails closed.
+For Docker Compose, add a `schedule_token` secret to the service and mount its
+file at the configured path; do not embed the credential in Compose or source.
+Adding the mount is an operator action and is not performed by this repository
+change. The HTTP service must only be reachable across the intended trusted
+boundary. The existing editorial agent credential remains separate.
+
+Use a new stable `request_id` per intended creation and reuse it when retrying an
+uncertain result. Do not interpret a preview as authorization to publish. The
+backend enforces eligibility and authorization again when a change is saved.
+
+#### Programación de imágenes
+
+`schedule_list_image_posts` incluye encargos MCP en preparación y publicaciones
+ya disponibles. Usa el `publication_id` que devuelve para consultar las cuentas
+con `schedule_list_image_post_accounts`, programar con `schedule_image_post`
+y cancelar entregas pendientes con `schedule_cancel_image_delivery`. Cada destino
+requiere una fecha ISO 8601 con offset. Conserva el mismo UUID v4 de solicitud al
+reintentar. La web permite aprobar la revisión y consulta la misma cola.
+
+Para habilitar exclusivamente imágenes, concede `schedule:image:read` y
+`schedule:image:publish` al sujeto OAuth autorizado. Añade ese sujeto a
+`SCHEDULE_MCP_ACTORS` y como `mcp_subject` dentro de su entrada existente del ACL
+`image-posts/access.json`. Se respetan las categorías y cuentas de esa entrada.
+Los clientes existentes deben autorizar los nuevos scopes. Las entregas se
+guardan aunque el publicador automático esté desactivado. El envío a la hora
+indicada requiere un publicador activo para el perfil.

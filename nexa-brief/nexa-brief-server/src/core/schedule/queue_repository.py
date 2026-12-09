@@ -100,6 +100,7 @@ async def create(
     content_id: str | None = None,
     delivery_id: str | None = None,
     privacy: str | None = None,
+    expires_at: str | None = None,
 ) -> QueueEntry:
     """Crea una entry de cola nueva (ad-hoc, inmediata, o auto-fill de un slot).
 
@@ -128,6 +129,7 @@ async def create(
         content_id=content_id,
         delivery_id=delivery_id,
         privacy=privacy,
+        expires_at=expires_at,
     )
     if delivery_id:
         async with coordination("queue_claim"):
@@ -228,10 +230,18 @@ async def _update_status(
 
 async def mark_publishing(entry_id: str) -> QueueEntry | None:
     async with coordination("queue_claim"):
+        now = datetime.now(timezone.utc)
+        current = _entries().get(entry_id)
+        expires_at = current.get("expires_at") if current else None
+        if expires_at and datetime.fromisoformat(expires_at.replace("Z", "+00:00")) < now:
+            await _update_status(entry_id, QueueStatus.CANCELLED,
+                only_if={"status": QueueStatus.QUEUED.value}, processed_at=_now_iso(),
+                error="La entrega venció antes de que se iniciara la publicación.")
+            return None
         entry = await _update_status(
             entry_id, QueueStatus.PUBLISHING,
             only_if={"status": QueueStatus.QUEUED.value},
-            lease_until=(datetime.now(timezone.utc) + timedelta(minutes=2)).isoformat().replace("+00:00", "Z"),
+            lease_until=(now + timedelta(minutes=2)).isoformat().replace("+00:00", "Z"),
         )
     if entry:
         _in_flight.add(entry_id)

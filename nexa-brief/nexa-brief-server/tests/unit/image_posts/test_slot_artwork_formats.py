@@ -1,6 +1,6 @@
 """Automatic image slots skip historical/incompatible art without stopping other slots."""
 
-from types import SimpleNamespace
+from datetime import timedelta
 from unittest.mock import AsyncMock
 
 import pytest
@@ -9,6 +9,7 @@ from test_artwork_formats import components, store_record
 from test_repository_api import NOW
 from src.core.image_posts.errors import ImagePostError
 from src.core.image_posts.models import PostStatus
+from src.core.schedule.models import ScheduleSlot
 
 
 @pytest.mark.asyncio
@@ -42,9 +43,8 @@ async def test_image_autofill_skips_superseded_and_incompatible_and_continues_sl
     await components.repository.create(tall)
     good = original.model_copy(update={"publication_id": "pub_compatible", "post_id": "img_compatible"})
     await components.repository.create(good)
-    slots = [SimpleNamespace(slot_id="video-slot", content_kind="video", category_id="node_tech")]
-    slots += [
-        SimpleNamespace(
+    slots = [
+        ScheduleSlot(
             slot_id=f"image-slot-{index}",
             content_kind="image",
             category_id="node_tech",
@@ -53,9 +53,18 @@ async def test_image_autofill_skips_superseded_and_incompatible_and_continues_sl
             times=["09:00"],
             platform="instagram",
             account_alias="test",
+            created_at=NOW.isoformat(),
+            updated_at=NOW.isoformat(),
         )
         for index in range(2)
     ]
+    tomorrow = (NOW + timedelta(days=1)).date().isoformat()
+    yesterday = (NOW - timedelta(days=1)).date().isoformat()
+    slots.extend([
+        slots[0].model_copy(update={"slot_id": "video-slot", "content_kind": "video"}),
+        slots[0].model_copy(update={"slot_id": "future-series", "starts_on": tomorrow}),
+        slots[0].model_copy(update={"slot_id": "expired-series", "ends_on": yesterday}),
+    ])
     monkeypatch.setattr(slot_repository, "list_slots", lambda **_: slots)
     monkeypatch.setattr(queue_repository, "find_pending_for_slot_occurrence", lambda *_: None)
     components.service._enforce_daily_ramp = AsyncMock()
@@ -83,7 +92,7 @@ async def test_image_autofill_does_not_hide_unexpected_programming_errors(compon
     from src.core.schedule import queue_repository, slot_repository
 
     record = await store_record(components)
-    slot = SimpleNamespace(
+    slot = ScheduleSlot(
         slot_id="image-slot",
         content_kind="image",
         category_id="node_tech",
@@ -92,6 +101,8 @@ async def test_image_autofill_does_not_hide_unexpected_programming_errors(compon
         times=["09:00"],
         platform="facebook",
         account_alias="test",
+        created_at=NOW.isoformat(),
+        updated_at=NOW.isoformat(),
     )
     monkeypatch.setattr(slot_repository, "list_slots", lambda **_: [slot])
     monkeypatch.setattr(queue_repository, "find_pending_for_slot_occurrence", lambda *_: None)

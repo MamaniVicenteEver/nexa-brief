@@ -10,7 +10,10 @@
 
   function textBlock(ctx, parent, text, box, highlight, align = "center") {
     const { W, H, u, portrait } = ctx.stage, P = ctx.C.palette;
-    const rows = String(text || "").toUpperCase().split("\n").filter(Boolean);
+    const headline = String(text || "").toUpperCase();
+    const rows = ctx.chinese && !headline.includes("\n")
+      ? K.wrapChinese(headline, portrait ? 9 : 11, undefined, [String(highlight || "").toUpperCase()])
+      : headline.split("\n").filter(Boolean);
     const widths = rows.map(line => Math.max(1, R.measure(line, "900 100px Inter")));
     let sizes = widths.map(width => 100 * box.w / width);
     const maxHeight = box.h;

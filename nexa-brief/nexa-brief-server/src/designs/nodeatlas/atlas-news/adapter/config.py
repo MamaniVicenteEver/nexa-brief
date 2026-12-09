@@ -112,8 +112,8 @@ def plan_request(minutes: float | None) -> tuple[float | None, bool, list[dict]]
 async def create(producer, *, category, design, topic, description, minutes, short, character, style=None,
                  creation_key=None, request_digest=None) -> dict:
     rec = await producer.submit(
-        category_path=category, design=design, topic=topic, description=description, agent="claude",
-        minutes=None, short_test=False, character_id=None, estilo=style, auto_record=False, not_before=flow.FAR_FUTURE,
+        category_path=category, design=design, topic=topic, description=description, external_editorial=True,
+        minutes=None, short_test=False, character_id=None, estilo=style, auto_record=False,
         **flow.creation_options(creation_key, request_digest),
     )
     # El noticiero tiene estilo propio: sin arco narrativo ni nivel de titulo (GUION.md).
