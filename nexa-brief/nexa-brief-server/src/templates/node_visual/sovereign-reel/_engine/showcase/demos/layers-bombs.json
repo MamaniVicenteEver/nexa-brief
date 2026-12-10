@@ -1,0 +1,96 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 3,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "cortometraje"
+ },
+ "assets": {
+  "clouds-bg": "/api/v1/explainer/files/productions/node_visual/sovereign-oriente/assets/art/clouds-bg.webp",
+  "sprite-bomber": "/api/v1/explainer/files/productions/node_visual/sovereign-oriente/assets/art/sprite-bomber.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 3,
+   "bg": "#f4efe4",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "clouds-bg",
+     "fit": "cover",
+     "overscan": 1.1
+    },
+    {
+     "type": "bombs",
+     "emitters": [
+      {
+       "from": [
+        8.6,
+        -1.4
+       ],
+       "to": [
+        -4.4,
+        -2.4
+       ],
+       "dur": 2.6,
+       "at": 0.45,
+       "count": 9,
+       "interval": 0.11,
+       "offset": [
+        0.3,
+        0.8
+       ]
+      }
+     ],
+     "size": 0.55,
+     "gravity": 5.5,
+     "inherit": 0.5
+    },
+    {
+     "type": "squadron",
+     "asset": "sprite-bomber",
+     "groups": [
+      {
+       "planes": [
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "from": [
+        8.6,
+        -1.4
+       ],
+       "to": [
+        -4.4,
+        -2.4
+       ],
+       "dur": 2.6,
+       "size": 9.0,
+       "rot": 3
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

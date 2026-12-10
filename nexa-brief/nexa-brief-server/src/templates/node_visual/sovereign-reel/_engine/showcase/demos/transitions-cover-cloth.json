@@ -1,145 +1,145 @@
 {
-  "engine": "sovereign",
-  "version": 1,
-  "duration": 2.6,
-  "fps": 30,
-  "palette": "soviet",
-  "finish": {
-    "look": "poster"
-  },
-  "assets": {
-    "workers-bg": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/workers-bg.webp",
-    "workers-fg": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/workers-fg.webp",
-    "eagle-bg": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/eagle-bg.webp",
-    "eagle-bird": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/eagle-bird.webp",
-    "eagle-soldier": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/eagle-soldier.webp",
-    "ocean-waves": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/ocean-waves.webp"
-  },
-  "textures": {},
-  "shots": [
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 2.6,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "poster"
+ },
+ "assets": {
+  "workers-bg": "../../../assets/art/workers-bg.webp",
+  "workers-fg": "../../../assets/art/workers-fg.webp",
+  "eagle-bg": "../../../assets/art/eagle-bg.webp",
+  "eagle-bird": "../../../assets/art/eagle-bird.webp",
+  "eagle-soldier": "../../../assets/art/eagle-soldier.webp",
+  "ocean-waves": "../../../assets/art/ocean-waves.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "a",
+   "label": "A",
+   "t0": 0,
+   "t1": 1.6,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.2,
+      "y": 0,
+      "zoom": 1.04
+     },
+     {
+      "t": 1.6,
+      "x": -0.2,
+      "y": 0,
+      "zoom": 1.08
+     }
+    ]
+   },
+   "layers": [
     {
-      "id": "a",
-      "label": "A",
-      "t0": 0,
-      "t1": 1.6,
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "x": 0.2,
-            "y": 0,
-            "zoom": 1.04
-          },
-          {
-            "t": 1.6,
-            "x": -0.2,
-            "y": 0,
-            "zoom": 1.08
-          }
-        ]
-      },
-      "layers": [
-        {
-          "type": "image",
-          "asset": "workers-bg",
-          "fit": "cover",
-          "overscan": 1.1
-        },
-        {
-          "type": "image",
-          "asset": "workers-fg",
-          "fit": "cover",
-          "overscan": 1.1
-        }
-      ]
+     "type": "image",
+     "asset": "workers-bg",
+     "fit": "cover",
+     "overscan": 1.1
     },
     {
-      "id": "b",
-      "label": "B",
-      "t0": 0.8,
-      "t1": 2.6,
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "x": -0.2,
-            "y": 0,
-            "zoom": 1.04
-          },
-          {
-            "t": 1.8,
-            "x": 0.2,
-            "y": 0,
-            "zoom": 1.08
-          }
-        ]
-      },
-      "layers": [
-        {
-          "type": "image",
-          "asset": "eagle-bg",
-          "fit": "cover",
-          "overscan": 1.1
-        },
-        {
-          "type": "image",
-          "asset": "eagle-bird",
-          "fit": "cover",
-          "overscan": 1.1
-        },
-        {
-          "type": "image",
-          "asset": "eagle-soldier",
-          "fit": "cover",
-          "overscan": 1.1
-        }
-      ]
+     "type": "image",
+     "asset": "workers-fg",
+     "fit": "cover",
+     "overscan": 1.1
     }
-  ],
-  "transitions": [
+   ]
+  },
+  {
+   "id": "b",
+   "label": "B",
+   "t0": 0.8,
+   "t1": 2.6,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -0.2,
+      "y": 0,
+      "zoom": 1.04
+     },
+     {
+      "t": 1.8,
+      "x": 0.2,
+      "y": 0,
+      "zoom": 1.08
+     }
+    ]
+   },
+   "layers": [
     {
-      "t0": 0.8,
-      "t1": 1.6,
-      "from": "a",
-      "to": "b",
-      "type": "cover",
-      "switch": 0.5,
-      "layers": [
-        {
-          "type": "flag",
-          "x": 0,
-          "y": -7.5,
-          "w": 30,
-          "h": 16,
-          "rot": -8,
-          "cloth": {
-            "field": "@red",
-            "ratio": 1.875
-          },
-          "pole": {
-            "length": 0
-          },
-          "wind": {
-            "amp": 0.12,
-            "freq": 0.8,
-            "speed": 1.2,
-            "droop": 0.0
-          },
-          "fixed": true,
-          "light": 1.4,
-          "anim": [
-            {
-              "t": 0,
-              "x": 15
-            },
-            {
-              "t": 0.8,
-              "x": -30,
-              "ease": "inOutCubic"
-            }
-          ]
-        }
-      ]
+     "type": "image",
+     "asset": "eagle-bg",
+     "fit": "cover",
+     "overscan": 1.1
+    },
+    {
+     "type": "image",
+     "asset": "eagle-bird",
+     "fit": "cover",
+     "overscan": 1.1
+    },
+    {
+     "type": "image",
+     "asset": "eagle-soldier",
+     "fit": "cover",
+     "overscan": 1.1
     }
-  ]
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "t0": 0.8,
+   "t1": 1.6,
+   "from": "a",
+   "to": "b",
+   "type": "cover",
+   "switch": 0.5,
+   "layers": [
+    {
+     "type": "flag",
+     "x": 0,
+     "y": -7.5,
+     "w": 30,
+     "h": 16,
+     "rot": -8,
+     "cloth": {
+      "field": "@red",
+      "ratio": 1.875
+     },
+     "pole": {
+      "length": 0
+     },
+     "wind": {
+      "amp": 0.12,
+      "freq": 0.8,
+      "speed": 1.2,
+      "droop": 0.0
+     },
+     "fixed": true,
+     "light": 1.4,
+     "anim": [
+      {
+       "t": 0,
+       "x": 15
+      },
+      {
+       "t": 0.8,
+       "x": -30,
+       "ease": "inOutCubic"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

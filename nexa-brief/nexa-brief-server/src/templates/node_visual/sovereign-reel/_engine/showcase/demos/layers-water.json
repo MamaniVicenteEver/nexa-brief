@@ -1,0 +1,88 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 4,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "cortometraje"
+ },
+ "assets": {
+  "fleet-bg": "/api/v1/explainer/files/productions/node_visual/sovereign-oriente/assets/art/fleet-bg.webp",
+  "ship-a": "/api/v1/explainer/files/productions/node_visual/sovereign-oriente/assets/art/ship-a.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 4,
+   "bg": "#0d0b0a",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -1.5,
+      "y": 0,
+      "zoom": 1.1
+     },
+     {
+      "t": 4,
+      "x": 1.5,
+      "y": -0.1,
+      "zoom": 1.1
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "fleet-bg",
+     "fit": "cover",
+     "overscan": 1.2
+    },
+    {
+     "type": "water",
+     "x": 0,
+     "y": 3.0,
+     "w": 24,
+     "h": 3.2,
+     "color": "#06080b",
+     "far": "#2b3440",
+     "glint": "#d8e4ff",
+     "glints": 0.9,
+     "band": 0.3,
+     "bandX": 0.4,
+     "anim": [
+      {
+       "t": 0,
+       "o": 0.6
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "ship-a",
+     "fit": "rect",
+     "x": -1.0,
+     "y": 1.9,
+     "h": 4.4,
+     "tint": "#a8b2c6",
+     "bright": -0.2,
+     "anim": [
+      {
+       "t": 0,
+       "x": 1.4
+      },
+      {
+       "t": 4,
+       "x": -1.4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

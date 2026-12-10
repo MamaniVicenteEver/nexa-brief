@@ -22,6 +22,7 @@ Guía para que cualquier agente haga un video nuevo con el motor **sin tocar có
 |---|---|---|---|
 | `sovereign-reel` | 58,6 s | 18 | réplica corta de la referencia HOI4; música de ~60 s |
 | `sovereign-usa` | 81 s | 23 | **por defecto**: fórmula completa (apertura con redoble, sección lenta, clímax, noche de victoria, rótulo final) |
+| `sovereign-oriente` | 58,7 s | 25 | montaje rápido tipo «edit»: prismáticos, bombardero, lemas en relieve (CJK y cirílico), tanque en llamas, estatua que se derrumba, montaje de 0,5 s con fallos de señal; acabado `cortometraje` |
 
 La fórmula de 23 planos (tiempos del molde de EE. UU.; se mueven a los golpes de la música nueva):
 
@@ -105,3 +106,16 @@ Rutas: motor en el repo `src/templates/sandbox/nodepolitics/_engine/`; proyectos
 - Telones: tela 0,5 s (`switch` 0,5), pilar 0,42 s, olas 0,42 s (`switch` 0,55), franjas 0,6 s lineal.
 - Tablero en 9:16: `portrait.zoom` 0,55 para que entren las dos fichas.
 - Disparo de obús: dibujar el humo (`debris`) antes que el `flash`, si no tapa el centro del fogonazo.
+
+## 4. Arte con Codex y recorte de verde (desde sovereign-oriente)
+
+- `kit/arte/gen.sh <carpeta-del-video> [id ...]` genera cada pieza de `work/arte/specs.json` con Codex (estilo en
+  `work/arte/estilo.txt`) y la deja en `work/arte/raw/<id>.png`. Codex corre en la máquina local; con `HOST=alfred-server`
+  sube el resultado al servidor. Piezas con `"chroma": true`: sujeto sobre verde #00FF00.
+- `tools/prep_art.py work/arte/raw assets/art --key 'sprite-*,...' --crop 'sprite-*,...'`: pasa el verde a alfa con
+  despill y recorta al contenido. Revisar con `tools/contact_sheet.py` sobre fondos de color.
+- En paisajes, empezar la petición con «SIN NINGUNA PERSONA NI FIGURA HUMANA»; donde va un titular, pedir la zona vacía.
+  Nada de soles con rayos rojos y blancos (bandera del sol naciente): estrella o haces dorados.
+- `tools/frames.py <url index.html> salida.jpg --shots [--aspect 9x16]`: un cuadro por plano sin grabar, con los
+  errores de consola. En vertical la franja visible mide unas 5 unidades: ajustar `portrait` de los titulares.
+- Por MCP el recorte es automático: el servidor detecta el borde verde al subir la imagen en la etapa de medios.

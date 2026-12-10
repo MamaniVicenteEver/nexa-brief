@@ -74,7 +74,11 @@ CANTON = object_schema({'w': {'type': 'number', 'exclusiveMinimum': 0, 'maximum'
                         'color': COLOR, 'stars': STARS}, ['color'])
 CLOTH = object_schema({'field': COLOR, 'ratio': {'type': 'number', 'minimum': 0.5, 'maximum': 5},
                        'stripes': {'type': 'array', 'minItems': 1, 'maxItems': 20, 'items': COLOR},
-                       'stripesDir': {'enum': ['horizontal', 'vertical']}, 'canton': CANTON})
+                       'stripesDir': {'enum': ['horizontal', 'vertical']}, 'canton': CANTON,
+                       'emblems': {'type': 'array', 'maxItems': 6, 'items': object_schema({
+                           'id': {'enum': ['hammer-sickle', 'star-outline']}, 'x': {'type': 'number', 'minimum': 0, 'maximum': 1},
+                           'y': {'type': 'number', 'minimum': 0, 'maximum': 1}, 'size': {'type': 'number', 'exclusiveMinimum': 0, 'maximum': 1},
+                           'color': COLOR, 'rot': NUMBER}, ['id'])}})
 CLOTH['anyOf'] = [{'required': ['field']}, {'required': ['stripes']}]
 WIND = object_schema({'amp': {'type': 'number', 'minimum': 0, 'maximum': 0.5},
                       'freq': {'type': 'number', 'minimum': 0, 'maximum': 10},
@@ -97,6 +101,108 @@ CAMERA_KEY = object_schema({'t': {'type': 'number', 'minimum': 0}, 'x': NUMBER, 
 SHAKE = object_schema({'at': {'type': 'number', 'minimum': 0}, 'amp': {'type': 'number', 'minimum': 0, 'maximum': 3},
                        'dur': {'type': 'number', 'exclusiveMinimum': 0},
                        'freq': {'type': 'number', 'exclusiveMinimum': 0, 'maximum': 120}}, ['at', 'amp', 'dur'])
+# ---- movimiento común a todas las capas (tiempos locales del plano, en segundos)
+EASE = {'type': 'string', 'maxLength': 40}
+POS = {'type': 'number', 'exclusiveMinimum': 0}
+UNIT = {'type': 'number', 'minimum': 0, 'maximum': 1}
+ANIM_KEY = object_schema({'t': {'type': 'number', 'minimum': 0}, 'x': NUMBER, 'y': NUMBER,
+                          's': {'type': 'number', 'minimum': 0}, 'r': NUMBER, 'o': UNIT,
+                          'bias': NUMBER, 'bright': NUMBER, 'reveal': UNIT, 'ease': EASE}, ['t'])
+ANIM = {'type': 'array', 'minItems': 1, 'maxItems': 40, 'items': ANIM_KEY}
+SWAY = object_schema({'x': NUMBER, 'y': NUMBER, 'r': NUMBER, 'freq': {'type': 'number', 'minimum': 0, 'maximum': 5}})
+LAYER_PORTRAIT = object_schema({'x': NUMBER, 'y': NUMBER, 'w': POS, 'h': POS, 'rot': NUMBER, 'enabled': {'type': 'boolean'}})
+MOTION = {'anim': ANIM, 'sway': SWAY, 'pivot': VECTOR2, 'portrait': LAYER_PORTRAIT,
+          'blend': {'enum': ['normal', 'add', 'screen', 'multiply']}, 'seed': NUMBER}
+for options in (LAYER_OPTIONS, IMAGE_OPTIONS, TEXT_OPTIONS):
+    options.update(MOTION)
+IMAGE_OPTIONS['mask'] = MASK
+FINISH_OPTIONS.update({'grade': {'enum': ['none', 'poster', 'noir']}, 'gate': UNIT, 'leak': UNIT,
+                       'weave': {'type': 'number', 'minimum': 0, 'maximum': 4}, 'grainSize': {'type': 'number', 'minimum': 0.5, 'maximum': 4},
+                       'aberration': {'type': 'number', 'minimum': 0, 'maximum': 0.01}, 'vignetteSoft': UNIT})
+
+LONLAT = {'type': 'array', 'minItems': 2, 'maxItems': 2, 'prefixItems': [
+    {'type': 'number', 'minimum': -180, 'maximum': 180}, {'type': 'number', 'minimum': -85, 'maximum': 85}]}
+RECT = {'type': 'array', 'items': NUMBER, 'minItems': 4, 'maxItems': 4}
+SOURCES2 = {'type': 'array', 'minItems': 1, 'maxItems': 12, 'items': VECTOR2}
+TIMES = {'type': 'array', 'minItems': 1, 'maxItems': 40, 'items': {'type': 'number', 'minimum': 0}}
+SQUAD_GROUP = object_schema({
+    'shape': {'enum': ['v', 'rows', 'line']}, 'count': {'type': 'integer', 'minimum': 1, 'maximum': 60},
+    'cols': {'type': 'integer', 'minimum': 1, 'maximum': 12}, 'spacing': POS,
+    'planes': {'type': 'array', 'minItems': 1, 'maxItems': 60, 'items': {'type': 'array', 'items': NUMBER, 'minItems': 2, 'maxItems': 3}},
+    'from': VECTOR2, 'to': VECTOR2, 'dur': POS, 'delay': {'type': 'number', 'minimum': 0},
+    'size': POS, 'rot': NUMBER, 'flipX': {'type': 'boolean'}}, ['from', 'to'])
+FIREWORK = object_schema({'at': {'type': 'number', 'minimum': 0}, 'x': NUMBER, 'y': NUMBER, 'color': COLOR, 'color2': COLOR}, ['at', 'x', 'y'])
+MAP_GROUP = object_schema({'id': ID, 'countries': {'type': 'array', 'minItems': 1, 'maxItems': 80,
+                                                   'items': {'type': 'string', 'minLength': 2, 'maxLength': 60}},
+                           'color': COLOR, 'side': COLOR, 'highlight': COLOR,
+                           'grid': object_schema({'color': COLOR, 'alpha': UNIT, 'size': POS, 'width': POS})}, ['countries'])
+MAP_ARROW = object_schema({'path': {'type': 'array', 'minItems': 2, 'maxItems': 30, 'items': LONLAT},
+                           't0': {'type': 'number', 'minimum': 0}, 't1': POS, 'width': {'type': 'number', 'exclusiveMinimum': 0, 'maximum': 0.2},
+                           'head': POS, 'color': COLOR, 'side': COLOR, 'ease': EASE}, ['path'])
+MAP_TOKEN = object_schema({'asset': ID, 'at': LONLAT, 'height': POS, 'dx': NUMBER, 'dy': NUMBER, 'rot': NUMBER,
+                           'anchorY': UNIT,
+                           'rise': object_schema({'at': {'type': 'number', 'minimum': 0}, 'dur': POS}),
+                           'break': object_schema({'at': {'type': 'number', 'minimum': 0}, 'dur': POS, 'color': COLOR})}, ['asset', 'at'])
+BEAM = object_schema({'x': NUMBER, 'y': NUMBER, 'angle': NUMBER,
+                      'sweep': object_schema({'amp': NUMBER, 'freq': {'type': 'number', 'minimum': 0}, 'phase': NUMBER})}, ['x', 'y'])
+BOMB_EMITTER = object_schema({'from': VECTOR2, 'to': VECTOR2, 'dur': POS, 'delay': {'type': 'number', 'minimum': 0},
+                              'at': {'type': 'number', 'minimum': 0}, 'count': {'type': 'integer', 'minimum': 1, 'maximum': 40},
+                              'interval': POS, 'offset': VECTOR2, 'size': POS}, ['from', 'to'])
+LENS = object_schema({'x': NUMBER, 'y': NUMBER, 'r': POS, 'zoom': POS,
+                      'center': {'type': 'array', 'items': UNIT, 'minItems': 2, 'maxItems': 2}, 'opacity': UNIT}, ['x', 'y', 'r'])
+FLAME_SOURCE = {'type': 'array', 'items': NUMBER, 'minItems': 2, 'maxItems': 4}
+FX = {
+    'layers.sunburst': ({'size': POS, 'count': {'type': 'integer', 'minimum': 4, 'maximum': 80}, 'colorA': COLOR, 'colorB': COLOR,
+                         'core': COLOR, 'coreAlpha': UNIT, 'glow': UNIT, 'spin': NUMBER}, []),
+    'layers.rays': ({'color': COLOR, 'intensity': UNIT, 'count': {'type': 'integer', 'minimum': 1, 'maximum': 40},
+                     'speed': NUMBER, 'spread': {'type': 'number', 'minimum': 0, 'maximum': 3}, 'sharp': {'type': 'number', 'minimum': 0}}, []),
+    'layers.smoke': ({'sources': SOURCES2, 'color': COLOR, 'alpha': UNIT, 'height': POS, 'width': POS, 'drift': NUMBER}, ['sources']),
+    'layers.particles': ({'preset': {'enum': ['dust', 'embers', 'bubbles', 'sparks', 'debris', 'fireworks']},
+                          'count': {'type': 'integer', 'minimum': 1, 'maximum': 2000}, 'size': POS, 'alpha': UNIT,
+                          'color': COLOR, 'color2': COLOR, 'speed': NUMBER, 'region': RECT, 'at': {'type': 'number', 'minimum': 0},
+                          'origin': VECTOR2, 'angle': NUMBER, 'cone': {'type': 'number', 'minimum': 0}, 'gravity': NUMBER,
+                          'life': POS, 'drift': NUMBER, 'fall': NUMBER,
+                          'bursts': {'type': 'array', 'minItems': 1, 'maxItems': 20, 'items': FIREWORK}}, ['preset']),
+    'layers.flash': ({'at': TIMES, 'size': POS, 'dur': POS, 'stretch': POS, 'color': COLOR}, ['at']),
+    'layers.star': ({'size': POS, 'light': COLOR, 'dark': COLOR, 'stroke': COLOR}, []),
+    'layers.squadron': ({'asset': ID, 'color': COLOR, 'tint': COLOR, 'bias': NUMBER, 'size': POS,
+                         'groups': {'type': 'array', 'minItems': 1, 'maxItems': 8, 'items': SQUAD_GROUP}}, ['groups']),
+    'layers.mapboard': ({'bbox': {'type': 'array', 'minItems': 2, 'maxItems': 2, 'items': LONLAT},
+                         'projection': {'enum': ['conic', 'mercator']}, 'angle': NUMBER,
+                         'sea': COLOR, 'land': COLOR, 'landShadow': COLOR, 'border': COLOR, 'borderWidth': POS,
+                         'extrude': {'type': 'number', 'minimum': 0, 'maximum': 0.05},
+                         'groups': {'type': 'array', 'maxItems': 12, 'items': MAP_GROUP},
+                         'arrows': {'type': 'array', 'maxItems': 12, 'items': MAP_ARROW},
+                         'tokens': {'type': 'array', 'maxItems': 12, 'items': MAP_TOKEN},
+                         'corners': POINTS, 'bias': NUMBER}, ['bbox']),
+    'layers.searchlight': ({'intensity': UNIT, 'beams': {'type': 'array', 'minItems': 1, 'maxItems': 8, 'items': BEAM}}, ['beams']),
+    'layers.extrude': ({'text': {'type': 'string', 'minLength': 1, 'maxLength': 120}, 'font': {'enum': ['SovereignDisplay', 'SovereignCJK']},
+                        'weight': {'type': 'string', 'maxLength': 4}, 'color': COLOR, 'colorTop': COLOR, 'side': COLOR, 'sideDark': COLOR,
+                        'depth': {'type': 'number', 'minimum': 0, 'maximum': 0.6}, 'dir': VECTOR2,
+                        'outline': {'type': 'number', 'minimum': 0, 'maximum': 0.2}, 'outlineColor': COLOR,
+                        'letterSpacing': NUMBER, 'lineHeight': POS, 'align': {'enum': ['center', 'left', 'right']},
+                        'wear': UNIT, 'taper': NUMBER, 'skew': NUMBER, 'corners': POINTS}, ['text']),
+    'layers.flames': ({'sources': {'type': 'array', 'minItems': 1, 'maxItems': 8, 'items': FLAME_SOURCE},
+                       'outer': COLOR, 'mid': COLOR, 'core': COLOR, 'alpha': UNIT, 'speed': NUMBER, 'scale': POS,
+                       'lick': {'type': 'number', 'minimum': 0, 'maximum': 2}, 'soft': {'type': 'number', 'minimum': 0, 'maximum': 0.2}}, ['sources']),
+    'layers.bombs': ({'emitters': {'type': 'array', 'minItems': 1, 'maxItems': 8, 'items': BOMB_EMITTER},
+                      'gravity': NUMBER, 'drop': NUMBER, 'inherit': NUMBER, 'spread': {'type': 'number', 'minimum': 0},
+                      'size': POS, 'life': POS, 'asset': ID, 'tint': COLOR}, ['emitters']),
+    'layers.water': ({'color': COLOR, 'far': COLOR, 'glint': COLOR, 'glints': {'type': 'number', 'minimum': 0, 'maximum': 2},
+                      'band': POS, 'bandX': UNIT, 'speed': NUMBER, 'scale': POS, 'perspective': POS, 'edge': UNIT}, []),
+    'layers.lens': ({'lenses': {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': LENS}, 'shot': ID, 'asset': ID,
+                     'time': {'enum': ['global', 'local']}, 'offset': NUMBER, 'zoom': POS,
+                     'center': {'type': 'array', 'items': UNIT, 'minItems': 2, 'maxItems': 2},
+                     'distort': {'type': 'number', 'minimum': -1, 'maximum': 2}, 'aberration': {'type': 'number', 'minimum': 0, 'maximum': 0.1},
+                     'vignette': UNIT, 'rim': UNIT, 'rimColor': COLOR, 'rimAlpha': UNIT, 'glare': {'type': 'number', 'minimum': 0, 'maximum': 2},
+                     'tint': COLOR}, ['lenses']),
+    'layers.crumble': ({'asset': ID, 'fit': {'enum': ['cover', 'contain', 'rect']},
+                        'region': {'type': 'array', 'items': UNIT, 'minItems': 4, 'maxItems': 4},
+                        'grid': {'type': 'array', 'items': {'type': 'integer', 'minimum': 2, 'maximum': 60}, 'minItems': 2, 'maxItems': 2},
+                        'at': {'type': 'number', 'minimum': 0}, 'dur': POS, 'dir': VECTOR2, 'jitter': UNIT, 'speed': NUMBER,
+                        'gravity': NUMBER, 'spin': NUMBER, 'life': POS, 'overlap': {'type': 'number', 'minimum': 0, 'maximum': 0.5}, 'tint': COLOR}, ['asset']),
+}
+
 CONTRACTS = {
     'layers.solid': entry({**LAYER_OPTIONS, 'color': COLOR, 'top': COLOR, 'bottom': COLOR}),
     'layers.quad': entry({**QUAD_COMMON, 'asset': ID, 'corners': POINTS, 'shadow': SHADOW}, ['asset', 'corners']),
@@ -126,8 +232,8 @@ CONTRACTS = {
     'finish.clean': entry(FINISH_OPTIONS),
     'finish.sepia': entry(FINISH_OPTIONS),
     'transitions.crossfade': entry({
-        'from': ID, 'to': ID, 't0': NUMBER, 't1': NUMBER,
-        'ease': {'type': 'string', 'maxLength': 80},
+        'from': {'anyOf': [ID, {'type': 'null'}]}, 'to': {'anyOf': [ID, {'type': 'null'}]}, 't0': NUMBER, 't1': NUMBER,
+        'ease': {'type': 'string', 'maxLength': 80}, 'color': COLOR,
     }, ['from', 'to', 't0', 't1']),
 }
 
@@ -157,6 +263,7 @@ TRANSITION_OPTIONS = {
 for transition, options in TRANSITION_OPTIONS.items():
     CONTRACTS['transitions.' + transition] = entry(
         {**TRANSITION_COMMON, **options}, ['from', 'to', 't0', 't1'])
+CONTRACTS['transitions.fade']['properties'].update({'from': {'anyOf': [ID, {'type': 'null'}]}, 'to': {'anyOf': [ID, {'type': 'null'}]}})
 
 COVER_COMMON = {'from': ID, 'to': ID, 't0': NUMBER, 't1': NUMBER,
                 'switch': {'type': 'number', 'exclusiveMinimum': 0, 'exclusiveMaximum': 1},
@@ -165,6 +272,23 @@ CONTRACTS['transitions.cover-pillar'] = entry({**COVER_COMMON, 'color': COLOR, '
 CONTRACTS['transitions.cover-cloth'] = entry({**COVER_COMMON, 'color': COLOR}, ['from', 'to', 't0', 't1'])
 CONTRACTS['transitions.cover-flag'] = entry({**COVER_COMMON, 'cloth': CLOTH}, ['from', 'to', 't0', 't1', 'cloth'])
 CONTRACTS['transitions.cover-waves'] = entry({**COVER_COMMON, 'asset': ID}, ['from', 'to', 't0', 't1', 'asset'])
+
+
+for _name, (_props, _required) in FX.items():
+    CONTRACTS[_name] = entry({**LAYER_OPTIONS, **_props}, _required)
+# Capas que fijan su propia animación: no aceptan anim libre.
+for _name in ('layers.image-ink', 'layers.text-title'):
+    CONTRACTS[_name] = deepcopy(CONTRACTS[_name])
+    CONTRACTS[_name]['properties'].pop('anim', None)
+CONTRACTS['transitions.glitch'] = entry({**TRANSITION_COMMON, 'slices': {'type': 'integer', 'minimum': 2, 'maximum': 80},
+                                         'shift': {'type': 'number', 'minimum': 0, 'maximum': 0.5}, 'split': {'type': 'number', 'minimum': 0, 'maximum': 0.05},
+                                         'steps': {'type': 'integer', 'minimum': 1, 'maximum': 40}, 'bars': UNIT, 'seed': NUMBER},
+                                        ['from', 'to', 't0', 't1'])
+CONTRACTS['transitions.cut'] = entry({**TRANSITION_COMMON, 'switch': {'type': 'number', 'exclusiveMinimum': 0, 'exclusiveMaximum': 1}},
+                                     ['from', 'to', 't0', 't1'])
+CONTRACTS['finish.cortometraje'] = entry(FINISH_OPTIONS)
+LAYER_NAMES = ['layers.solid', 'layers.pillar', 'layers.flag', 'layers.quad', 'layers.quad-frame', 'layers.portal',
+               'layers.image', 'layers.image-portrait', 'layers.image-ink', 'layers.video', 'layers.text', 'layers.text-title', *FX]
 
 
 def choice(names):
@@ -180,6 +304,7 @@ CAMERA = object_schema({
         'rot': NUMBER, 'ease': {'type': 'string', 'maxLength': 80},
     }, ['t'])},
     'interpolation': {'enum': ['eased', 'continuous']},
+    'shake': {'type': 'array', 'maxItems': 50, 'items': SHAKE},
 })
 SHOT = object_schema({
     'id': ID, 't0': NUMBER, 't1': NUMBER, 'label': {'type': 'string', 'maxLength': 200},
@@ -189,9 +314,9 @@ SHOT = object_schema({
     'portrait': object_schema({'x': NUMBER, 'y': NUMBER,
                                'zoom': {'type': 'number', 'exclusiveMinimum': 0}}),
     'layers': {'type': 'array', 'minItems': 1, 'maxItems': 100,
-               'items': choice(['layers.solid', 'layers.pillar', 'layers.flag', 'layers.quad', 'layers.quad-frame', 'layers.portal',
-                                'layers.image', 'layers.image-portrait', 'layers.image-ink',
-                                'layers.video', 'layers.text', 'layers.text-title'])},
+               'items': choice(LAYER_NAMES)},
+    'finish': object_schema(FINISH_OPTIONS),
+    'drift': object_schema({'x': NUMBER, 'y': NUMBER, 'rot': NUMBER}),
 }, ['id', 't0', 't1', 'layers'])
 
 LYRIC_WORD = object_schema({
@@ -268,6 +393,27 @@ def public_contract(ident):
         'transitions.cover-flag': {'from': 'plano_a', 'to': 'plano_b', 't0': 3.5, 't1': 4.5,
                                    'cloth': {'stripes': ['#2244aa', '#ffffff']}},
         'transitions.cover-waves': {'from': 'plano_a', 'to': 'plano_b', 't0': 3.5, 't1': 4.5, 'asset': 'oleaje'},
+        'layers.sunburst': {'x': 0, 'y': 3.5, 'size': 40, 'count': 30, 'colorA': '#efd8a8', 'colorB': '#c9473a', 'spin': -0.005},
+        'layers.rays': {'x': 0, 'y': -5, 'w': 24, 'h': 14, 'color': '#f2e3c4', 'intensity': 0.14, 'count': 10},
+        'layers.smoke': {'sources': [[-3, 2], [1, 2.4]], 'color': '#241b16', 'alpha': 0.35, 'height': 4, 'width': 0.4, 'drift': 0.6},
+        'layers.particles': {'preset': 'embers', 'count': 80, 'size': 0.05, 'color': '#ffc070', 'color2': '#ff5a20', 'blend': 'add', 'region': [-6, -4, 12, 6]},
+        'layers.flash': {'x': 2, 'y': -1, 'at': [0.4, 1.2], 'size': 3, 'dur': 0.25},
+        'layers.star': {'x': 0, 'y': 0, 'size': 5, 'anim': [{'t': 0, 's': 0.7, 'r': -20}, {'t': 0.5, 's': 1, 'r': 0, 'ease': 'outBack'}]},
+        'layers.squadron': {'asset': 'avion', 'groups': [{'shape': 'v', 'count': 5, 'spacing': 1.2, 'from': [9, -3], 'to': [-4, -4], 'dur': 3, 'size': 1.2}]},
+        'layers.mapboard': {'bbox': [[104, 36], [144, 55]], 'groups': [{'countries': ['Russia'], 'color': '@red'}],
+                            'arrows': [{'path': [[113.5, 47.6], [120, 46], [125.3, 43.9]], 't0': 0.3, 't1': 1.9}],
+                            'tokens': [{'asset': 'ficha', 'at': [125.3, 43.9], 'height': 2, 'break': {'at': 2, 'dur': 0.5}}],
+                            'corners': [[-10.5, -2.6], [10.5, -2.6], [17.5, 6.8], [-17.5, 6.8]]},
+        'layers.searchlight': {'intensity': 0.3, 'beams': [{'x': -5, 'y': 1, 'angle': -15, 'sweep': {'amp': 8, 'freq': 0.2, 'phase': 0}}]},
+        'layers.extrude': {'text': '大東亞新秩序', 'font': 'SovereignCJK', 'x': 0, 'y': -2, 'h': 2.2, 'color': '#efe3c8', 'side': '#6b1712',
+                           'anim': [{'t': 0, 's': 1.25, 'o': 0}, {'t': 0.35, 's': 1, 'o': 1, 'ease': 'outCubic'}], 'portrait': {'h': 1.3}},
+        'layers.flames': {'sources': [[-0.5, -0.5, 2.8, 3.6], [1.5, -0.1, 2.2, 3.0]], 'speed': 1.6, 'lick': 0.6},
+        'layers.bombs': {'emitters': [{'from': [8.6, -1.4], 'to': [-4.4, -2.4], 'dur': 2.1, 'at': 0.45, 'count': 9, 'interval': 0.11, 'offset': [0.3, 0.8]}]},
+        'layers.water': {'x': 0, 'y': 3, 'w': 24, 'h': 3.2, 'color': '#06080b', 'far': '#2b3440', 'glint': '#d8e4ff'},
+        'layers.lens': {'shot': 'plano_vista', 'time': 'local', 'lenses': [{'x': -2.57, 'y': -1.06, 'r': 1.46}, {'x': 2.59, 'y': -1.06, 'r': 1.46}]},
+        'layers.crumble': {'asset': 'estatua', 'fit': 'rect', 'x': 3, 'y': 0.4, 'h': 8.8, 'region': [0, 0, 1, 0.86], 'at': 1.5, 'dur': 1.8, 'dir': [1, -0.35]},
+        'transitions.glitch': {'from': 'plano_a', 'to': 'plano_b', 't0': 3.5, 't1': 3.8, 'ease': 'linear'},
+        'transitions.cut': {'from': 'plano_a', 'to': 'plano_b', 't0': 3.48, 't1': 3.52},
     }
     if name.startswith('finish.'):
         examples.setdefault(name, {})
@@ -376,6 +522,20 @@ def materialize(scene):
             local_end = data.get('t1', local_duration)
             if not 0 <= local_start < local_end <= local_duration:
                 raise ComponentError(f'{field}.layers[{j}].data', 'El tiempo local de la capa debe estar dentro del plano')
+            if 'anim' in data:
+                previous = -1
+                for key in data['anim']:
+                    if not previous <= key['t'] <= local_duration:
+                        raise ComponentError(f'{field}.layers[{j}].data.anim', 'Las claves deben estar ordenadas y dentro del plano')
+                    previous = key['t']
+            if name in FX:
+                for path, ref in _asset_refs(data):
+                    if ref not in assets:
+                        raise ComponentError(f'{field}.layers[{j}].data.{path}', 'Recurso no declarado en assets')
+            if name == 'layers.lens' and ('shot' in data) == ('asset' in data):
+                raise ComponentError(f'{field}.layers[{j}].data', 'La lente muestra un plano (shot) o una imagen (asset), no ambos')
+            if name == 'layers.lens' and data.get('shot') == shot['id']:
+                raise ComponentError(f'{field}.layers[{j}].data.shot', 'La lente no puede mostrar su propio plano')
             if name in {'layers.quad', 'layers.quad-frame'}:
                 _validate_quad(data['corners'] if name == 'layers.quad' else data['rel'], f'{field}.layers[{j}].data')
                 native['layers'].append({'type': 'quad', **data})
@@ -433,6 +593,8 @@ def materialize(scene):
         if data['from'] == data['to']:
             raise ComponentError(field, 'La transición requiere dos planos distintos')
         for key in ('from', 'to'):
+            if data[key] is None:
+                continue  # fundido desde o hacia el color (negro por defecto): solo crossfade y fade
             shot = ids.get(data[key])
             if shot is None:
                 raise ComponentError(field + '.' + key, 'El plano de la transición no existe')
@@ -492,6 +654,21 @@ def materialize(scene):
     return result
 
 
+
+def _asset_refs(value, path=''):
+    """Pares (ruta, id) de cada clave asset anidada (fichas del mapa, sprites, lente)."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            sub = f'{path}.{key}' if path else key
+            if key == 'asset' and isinstance(item, str):
+                yield sub, item
+            else:
+                yield from _asset_refs(item, sub)
+    elif isinstance(value, list):
+        for i, item in enumerate(value):
+            yield from _asset_refs(item, f'{path}[{i}]')
+
+
 def _validate_quad(points, field):
     signs = []
     for i in range(4):
@@ -524,6 +701,17 @@ def _validate_relationships(scene, shots):
                 if not parent or parent[0] != shot['id'] or parent[1] not in {
                     PREFIX + 'layers.image', PREFIX + 'layers.image-portrait', PREFIX + 'layers.image-ink'}:
                     raise ComponentError(field + '.parent', 'El marco debe referirse a una imagen del mismo plano')
+            if name == 'layers.lens' and 'shot' in data:
+                if data['shot'] not in shots:
+                    raise ComponentError(field + '.shot', 'El plano de la lente no existe')
+                if data.get('time', 'global') == 'global':
+                    target = shots[data['shot']]
+                    start = shot['t0'] + data.get('t0', 0)
+                    end = shot['t0'] + data.get('t1', shot['t1'] - shot['t0'])
+                    if not target['t0'] <= start < end <= target['t1']:
+                        raise ComponentError(field + '.shot', 'Con time global el plano de la lente debe cubrir el intervalo; usa time local')
+                graph[shot['id']].append(data['shot'])
+                portal_fields[(shot['id'], data['shot'])] = field + '.shot'
             if name == 'layers.portal':
                 target = shots.get(data['shot'])
                 if target is None:

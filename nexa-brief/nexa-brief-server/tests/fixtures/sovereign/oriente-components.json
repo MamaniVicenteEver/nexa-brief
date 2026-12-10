@@ -1,0 +1,3093 @@
+{
+ "component_schema": "sovereign-components-v1",
+ "engine": "sovereign",
+ "duration": 58.7,
+ "fps": 30,
+ "assets": {
+  "binoc-officer": "binoc-officer",
+  "clouds-bg": "clouds-bg",
+  "coast-full": "coast-full",
+  "finale-or-bg": "finale-or-bg",
+  "finale-or-hero": "finale-or-hero",
+  "finale-or-troops": "finale-or-troops",
+  "fist-bg": "fist-bg",
+  "fist-hand": "fist-hand",
+  "fleet-bg": "fleet-bg",
+  "hands-or": "hands-or",
+  "hangar-full": "hangar-full",
+  "harbor-full": "harbor-full",
+  "inkposter-full": "inkposter-full",
+  "kremlin-bg": "kremlin-bg",
+  "medals-or": "medals-or",
+  "parade-ground": "parade-ground",
+  "ship-a": "ship-a",
+  "ship-b": "ship-b",
+  "solid-front": "solid-front",
+  "sprite-bomber": "sprite-bomber",
+  "sprite-fighter": "sprite-fighter",
+  "statue-pair": "statue-pair",
+  "tankfire-bg": "tankfire-bg",
+  "tankfire-tank": "tankfire-tank",
+  "leader": "leader",
+  "token-red": "token-red",
+  "token-eagle": "token-eagle"
+ },
+ "finish": {
+  "component": "sovereign-reel.finish.cortometraje",
+  "data": {}
+ },
+ "shots": [
+  {
+   "id": "o01-medals",
+   "label": "Medallas sobre paño rojo",
+   "t0": 0.0,
+   "t1": 2.05,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.6,
+      "y": 0.3,
+      "zoom": 1.18,
+      "rot": -2.0
+     },
+     {
+      "t": 2.1,
+      "x": -0.2,
+      "y": 0.0,
+      "zoom": 1.06,
+      "rot": 0.4,
+      "ease": "outCubic"
+     }
+    ]
+   },
+   "portrait": {
+    "x": -1.0
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "medals-or",
+      "fit": "cover",
+      "overscan": 1.12,
+      "sat": 0.9,
+      "sway": {
+       "x": 0.04,
+       "y": 0.03,
+       "r": 0.25,
+       "freq": 0.3
+      },
+      "anim": [
+       {
+        "t": 0,
+        "bias": 2.6
+       },
+       {
+        "t": 1.0,
+        "bias": 0.0,
+        "ease": "inOutSine"
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 40,
+      "size": 0.035,
+      "alpha": 0.35,
+      "color": "#ffe2b0",
+      "seed": 3,
+      "depth": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "o02-harbor-flag",
+   "label": "Bandera sobre el puerto del Pacífico",
+   "t0": 2.3,
+   "t1": 6.55,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -0.4,
+      "y": 0.25,
+      "zoom": 1.04,
+      "rot": 0
+     },
+     {
+      "t": 4.1,
+      "x": 0.3,
+      "y": -0.05,
+      "zoom": 1.13,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": 3.2
+   },
+   "drift": {
+    "x": 0.05,
+    "y": 0.03,
+    "rot": 0.1
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "harbor-full",
+      "fit": "cover",
+      "overscan": 1.16,
+      "depth": -0.2,
+      "sat": 0.8
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.squadron",
+     "data": {
+      "color": "#2a1d16",
+      "size": 0.28,
+      "depth": -0.15,
+      "groups": [
+       {
+        "shape": "v",
+        "count": 9,
+        "spacing": 0.42,
+        "from": [
+         -8.5,
+         -3.4
+        ],
+        "to": [
+         -1.0,
+         -4.2
+        ],
+        "dur": 4.2,
+        "rot": 5
+       },
+       {
+        "shape": "v",
+        "count": 7,
+        "spacing": 0.32,
+        "from": [
+         -10.5,
+         -2.6
+        ],
+        "to": [
+         -3.5,
+         -3.3
+        ],
+        "dur": 4.2,
+        "size": 0.21,
+        "rot": 5,
+        "delay": 0.3
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.smoke",
+     "data": {
+      "sources": [
+       [
+        3.4,
+        0.6
+       ],
+       [
+        6.0,
+        0.9
+       ]
+      ],
+      "color": "#4a3b30",
+      "alpha": 0.2,
+      "height": 3.5,
+      "width": 0.3,
+      "drift": 0.4,
+      "depth": -0.1
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.flag",
+     "data": {
+      "x": 6.9,
+      "y": -0.4,
+      "w": 6.4,
+      "rot": 14,
+      "cloth": {
+       "field": "@red",
+       "ratio": 2,
+       "emblems": [
+        {
+         "id": "star-outline",
+         "x": 0.17,
+         "y": 0.14,
+         "size": 0.15,
+         "color": "@gold"
+        },
+        {
+         "id": "hammer-sickle",
+         "x": 0.165,
+         "y": 0.37,
+         "size": 0.36,
+         "color": "@gold"
+        }
+       ]
+      },
+      "pole": {
+       "width": 0.12,
+       "length": 9,
+       "color": "#1d1511"
+      },
+      "wind": {
+       "amp": 0.42,
+       "freq": 1.55,
+       "speed": 1.05,
+       "droop": 0.14,
+       "curl": 0.35
+      },
+      "depth": 0.3,
+      "light": 1.6,
+      "gloss": 0.08,
+      "flipX": true
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 50,
+      "size": 0.03,
+      "alpha": 0.3,
+      "color": "#ffd9a0",
+      "seed": 5,
+      "depth": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "o03-hangar",
+   "label": "Hangar: el mando prepara la ofensiva",
+   "t0": 6.25,
+   "t1": 10.05,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.8,
+      "y": 0.2,
+      "zoom": 1.22,
+      "rot": 0
+     },
+     {
+      "t": 3.5,
+      "x": -0.4,
+      "y": 0.0,
+      "zoom": 1.06,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": 0.4
+   },
+   "drift": {
+    "x": 0.03,
+    "y": 0.02,
+    "rot": 0.05
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "hangar-full",
+      "fit": "cover",
+      "overscan": 1.12,
+      "depth": -0.05
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.rays",
+     "data": {
+      "x": -4.5,
+      "y": -4.8,
+      "w": 18,
+      "h": 12,
+      "rot": -32,
+      "color": "#ffc27a",
+      "intensity": 0.16,
+      "count": 7,
+      "speed": 0.1,
+      "spread": 0.6
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 80,
+      "size": 0.028,
+      "alpha": 0.5,
+      "color": "#ffd59a",
+      "seed": 8,
+      "depth": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "id": "o04-binoculars",
+   "label": "Prismáticos: la costa vista por el cristal",
+   "t0": 9.7,
+   "t1": 14.55,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -2.57,
+      "y": -1.06,
+      "zoom": 4.4,
+      "rot": 0
+     },
+     {
+      "t": 1.3,
+      "x": -2.57,
+      "y": -1.06,
+      "zoom": 3.9,
+      "rot": 0
+     },
+     {
+      "t": 2.9,
+      "x": -0.5,
+      "y": -0.3,
+      "zoom": 1.25,
+      "rot": 0,
+      "ease": "inOutCubic"
+     },
+     {
+      "t": 4.5,
+      "x": 0.0,
+      "y": 0.0,
+      "zoom": 1.08,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": -2.57,
+    "zoom": 1.0
+   },
+   "finish": {
+    "grade": "none",
+    "saturation": 0.9,
+    "warmth": 0.35,
+    "contrast": 1.1,
+    "vignette": 0.75
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "binoc-officer",
+      "fit": "cover",
+      "overscan": 1.0
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.lens",
+     "data": {
+      "shot": "o05-coast",
+      "time": "local",
+      "offset": 0.6,
+      "zoom": 1.05,
+      "distort": 0.28,
+      "aberration": 0.012,
+      "glare": 0.55,
+      "rim": 0.1,
+      "lenses": [
+       {
+        "x": -2.57,
+        "y": -1.06,
+        "r": 1.46,
+        "center": [
+         0.42,
+         0.5
+        ]
+       },
+       {
+        "x": 2.59,
+        "y": -1.06,
+        "r": 1.46,
+        "center": [
+         0.58,
+         0.5
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "o05-coast",
+   "label": "Costa del Pacífico en llamas",
+   "t0": 14.25,
+   "t1": 17.05,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.4,
+      "y": 0.2,
+      "zoom": 1.05,
+      "rot": 0
+     },
+     {
+      "t": 2.5,
+      "x": -0.3,
+      "y": 0.0,
+      "zoom": 1.13,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": 1.6
+   },
+   "drift": {
+    "x": 0.04,
+    "y": 0.03,
+    "rot": 0.1
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "coast-full",
+      "fit": "cover",
+      "overscan": 1.14,
+      "depth": -0.15,
+      "sat": 0.85
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.smoke",
+     "data": {
+      "sources": [
+       [
+        0.4,
+        -0.6
+       ],
+       [
+        2.6,
+        -0.4
+       ],
+       [
+        6.0,
+        -0.2
+       ]
+      ],
+      "color": "#241b16",
+      "alpha": 0.4,
+      "height": 4.0,
+      "width": 0.45,
+      "drift": 0.6,
+      "depth": -0.1
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.squadron",
+     "data": {
+      "color": "#2a1d16",
+      "size": 0.26,
+      "depth": -0.05,
+      "groups": [
+       {
+        "shape": "v",
+        "count": 7,
+        "spacing": 0.4,
+        "from": [
+         8.5,
+         -3.2
+        ],
+        "to": [
+         1.5,
+         -4.0
+        ],
+        "dur": 2.6,
+        "rot": -6,
+        "flipX": true
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.water",
+     "data": {
+      "x": 0,
+      "y": 2.6,
+      "w": 18,
+      "h": 3.8,
+      "color": "#1a120c",
+      "far": "#a0703a",
+      "glint": "#ffd890",
+      "glints": 0.7,
+      "band": 0.25,
+      "bandX": 0.62,
+      "speed": 0.3,
+      "anim": [
+       {
+        "t": 0,
+        "o": 0.35
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 30,
+      "size": 0.035,
+      "alpha": 0.3,
+      "color": "#ffcf90",
+      "seed": 9,
+      "depth": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "o06-bomber",
+   "label": "Bombardero suelta su carga sobre las nubes",
+   "t0": 16.75,
+   "t1": 19.15,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.6,
+      "y": -0.4,
+      "zoom": 1.08,
+      "rot": -2
+     },
+     {
+      "t": 2.1,
+      "x": -0.6,
+      "y": 0.2,
+      "zoom": 1.15,
+      "rot": 1
+     }
+    ]
+   },
+   "portrait": {
+    "x": 1.0
+   },
+   "finish": {
+    "saturation": 0.85
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "clouds-bg",
+      "fit": "cover",
+      "overscan": 1.12,
+      "depth": -0.3,
+      "anim": [
+       {
+        "t": 0,
+        "y": -0.2
+       },
+       {
+        "t": 2.1,
+        "y": 0.25
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.squadron",
+     "data": {
+      "asset": "sprite-bomber",
+      "tint": "#6a6258",
+      "bias": 0.5,
+      "depth": -0.2,
+      "groups": [
+       {
+        "shape": "v",
+        "count": 5,
+        "spacing": 1.0,
+        "from": [
+         10.5,
+         -3.6
+        ],
+        "to": [
+         1.0,
+         -4.3
+        ],
+        "dur": 2.1,
+        "size": 1.1
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.bombs",
+     "data": {
+      "depth": 0.1,
+      "emitters": [
+       {
+        "from": [
+         8.6,
+         -1.4
+        ],
+        "to": [
+         -4.4,
+         -2.4
+        ],
+        "dur": 2.1,
+        "at": 0.45,
+        "count": 9,
+        "interval": 0.11,
+        "offset": [
+         0.3,
+         0.8
+        ]
+       }
+      ],
+      "size": 0.55,
+      "gravity": 5.5,
+      "inherit": 0.5
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.squadron",
+     "data": {
+      "asset": "sprite-bomber",
+      "depth": 0.1,
+      "groups": [
+       {
+        "planes": [
+         [
+          0,
+          0,
+          1
+         ]
+        ],
+        "from": [
+         8.6,
+         -1.4
+        ],
+        "to": [
+         -4.4,
+         -2.4
+        ],
+        "dur": 2.1,
+        "size": 9.0,
+        "rot": 3
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "o07-slogan-parade",
+   "label": "Desfile del «nuevo orden» con el lema en relieve",
+   "t0": 18.85,
+   "t1": 21.5,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0.2,
+      "zoom": 1.02,
+      "rot": 0
+     },
+     {
+      "t": 2.2,
+      "x": 0,
+      "y": 0.5,
+      "zoom": 1.1,
+      "rot": 0
+     }
+    ],
+    "shake": [
+     {
+      "at": 0.32,
+      "amp": 0.08,
+      "dur": 0.35
+     }
+    ]
+   },
+   "portrait": {
+    "x": 0
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.sunburst",
+     "data": {
+      "x": 0,
+      "y": -1.2,
+      "size": 40,
+      "count": 30,
+      "colorA": "#8c8a7a",
+      "colorB": "#6e6c60",
+      "core": "#c9c4b0",
+      "coreAlpha": 0.4,
+      "glow": 0.1,
+      "spin": 0.005
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "parade-ground",
+      "fit": "cover",
+      "overscan": 1.1,
+      "sat": 0.35,
+      "contrast": 1.08,
+      "tint": "#e6dccb",
+      "depth": 0.0,
+      "mask": {
+       "cx": 0.5,
+       "cy": 0.8,
+       "rx": 0.9,
+       "ry": 0.55,
+       "soft": 0.3
+      }
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.rays",
+     "data": {
+      "x": 0,
+      "y": -5.0,
+      "w": 26,
+      "h": 14,
+      "rot": 0,
+      "color": "#f2e3c4",
+      "intensity": 0.14,
+      "count": 10,
+      "speed": 0.12,
+      "spread": 0.9
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.extrude",
+     "data": {
+      "text": "大東亞新秩序",
+      "x": 0,
+      "y": -2.0,
+      "h": 2.3,
+      "font": "SovereignCJK",
+      "weight": "900",
+      "color": "#efe3c8",
+      "colorTop": "#fff6e2",
+      "side": "#6b1712",
+      "sideDark": "#2a0805",
+      "depth": 0.2,
+      "dir": [
+       0.35,
+       0.9
+      ],
+      "wear": 0.3,
+      "seed": 7,
+      "anim": [
+       {
+        "t": 0,
+        "s": 1.25,
+        "o": 0
+       },
+       {
+        "t": 0.35,
+        "s": 1.0,
+        "o": 1,
+        "ease": "outCubic"
+       },
+       {
+        "t": 2.2,
+        "s": 0.94
+       }
+      ],
+      "portrait": {
+       "h": 1.3
+      }
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 40,
+      "size": 0.035,
+      "alpha": 0.3,
+      "color": "#fff0d0",
+      "seed": 11,
+      "depth": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "o08-tank-fire",
+   "label": "Tanque enemigo en llamas",
+   "t0": 21.2,
+   "t1": 23.0,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.6,
+      "y": 0.2,
+      "zoom": 1.06,
+      "rot": 0
+     },
+     {
+      "t": 1.3,
+      "x": -0.1,
+      "y": 0.0,
+      "zoom": 1.12,
+      "rot": 0
+     }
+    ],
+    "shake": [
+     {
+      "at": 0.1,
+      "amp": 0.06,
+      "dur": 0.4
+     }
+    ]
+   },
+   "portrait": {
+    "x": 1.6
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "tankfire-bg",
+      "fit": "cover",
+      "overscan": 1.12,
+      "depth": -0.15
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "tankfire-tank",
+      "fit": "rect",
+      "x": 1.4,
+      "y": 1.1,
+      "h": 7.4,
+      "depth": 0.1,
+      "anim": [
+       {
+        "t": 0,
+        "x": 0.4
+       },
+       {
+        "t": 1.3,
+        "x": -0.1
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.flames",
+     "data": {
+      "depth": 0.12,
+      "sources": [
+       [
+        -2.4,
+        0.4,
+        2.2,
+        2.6
+       ],
+       [
+        -0.5,
+        -0.5,
+        2.8,
+        3.6
+       ],
+       [
+        1.5,
+        -0.1,
+        2.2,
+        3.0
+       ],
+       [
+        3.3,
+        0.5,
+        2.6,
+        2.8
+       ],
+       [
+        5.2,
+        1.1,
+        2.0,
+        2.2
+       ]
+      ],
+      "speed": 1.6,
+      "lick": 0.6
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "embers",
+      "count": 80,
+      "size": 0.05,
+      "color": "#ffc070",
+      "color2": "#ff5a20",
+      "alpha": 0.9,
+      "speed": 1.6,
+      "blend": "add",
+      "region": [
+       -3,
+       -4,
+       9,
+       5
+      ],
+      "seed": 13,
+      "depth": 0.15
+     }
+    }
+   ]
+  },
+  {
+   "id": "o09-fist",
+   "label": "El puño que exprime: lemas en relieve",
+   "t0": 22.8,
+   "t1": 24.1,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1.04,
+      "rot": 0
+     },
+     {
+      "t": 0.85,
+      "x": 0,
+      "y": 0,
+      "zoom": 1.1,
+      "rot": 0
+     }
+    ],
+    "shake": [
+     {
+      "at": 0.33,
+      "amp": 0.1,
+      "dur": 0.3
+     }
+    ]
+   },
+   "portrait": {
+    "x": 1.0
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "fist-bg",
+      "fit": "cover",
+      "overscan": 1.12,
+      "depth": -0.12,
+      "sat": 0.8
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "fist-hand",
+      "fit": "rect",
+      "x": 3.0,
+      "y": -0.6,
+      "h": 8.0,
+      "depth": 0.12,
+      "anim": [
+       {
+        "t": 0,
+        "y": -2.6,
+        "s": 1.05
+       },
+       {
+        "t": 0.35,
+        "y": 0,
+        "s": 1.0,
+        "ease": "outCubic"
+       },
+       {
+        "t": 0.8,
+        "s": 0.97
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "debris",
+      "at": 0.3,
+      "origin": [
+       2.2,
+       2.4
+      ],
+      "angle": 95,
+      "cone": 0.6,
+      "speed": 1.2,
+      "gravity": 6,
+      "life": 1.4,
+      "count": 40,
+      "size": 0.12,
+      "color": "#6a4a2a",
+      "color2": "#3a2814",
+      "alpha": 0.9,
+      "seed": 15,
+      "depth": 0.12
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.extrude",
+     "data": {
+      "text": "剝削無辜\n民膏民脂",
+      "x": -3.0,
+      "y": -0.2,
+      "h": 3.9,
+      "font": "SovereignCJK",
+      "weight": "900",
+      "color": "#f4e7c6",
+      "side": "#7e110c",
+      "sideDark": "#300605",
+      "depth": 0.18,
+      "dir": [
+       0.6,
+       0.8
+      ],
+      "wear": 0.35,
+      "seed": 9,
+      "anim": [
+       {
+        "t": 0,
+        "x": -1.2,
+        "o": 0
+       },
+       {
+        "t": 0.2,
+        "x": 0,
+        "o": 1,
+        "ease": "outCubic"
+       }
+      ],
+      "portrait": {
+       "x": 1.0,
+       "y": -2.7,
+       "h": 2.2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "o10-ink-poster",
+   "label": "Cartel en tinta: el dragón de humo",
+   "t0": 23.75,
+   "t1": 27.15,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -0.5,
+      "y": 0.3,
+      "zoom": 1.04,
+      "rot": 0
+     },
+     {
+      "t": 2.8,
+      "x": 0.4,
+      "y": -0.1,
+      "zoom": 1.14,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": -0.8
+   },
+   "drift": {
+    "x": 0.04,
+    "y": 0.03,
+    "rot": 0.08
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "inkposter-full",
+      "fit": "cover",
+      "overscan": 1.12,
+      "depth": -0.05
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.smoke",
+     "data": {
+      "sources": [
+       [
+        -5.6,
+        2.2
+       ],
+       [
+        -3.0,
+        2.6
+       ],
+       [
+        -0.6,
+        2.4
+       ]
+      ],
+      "color": "#1e1814",
+      "alpha": 0.35,
+      "height": 5.0,
+      "width": 0.55,
+      "drift": 1.1,
+      "depth": 0.05
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 40,
+      "size": 0.035,
+      "alpha": 0.3,
+      "color": "#ffe8c0",
+      "seed": 17,
+      "depth": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "o11-solidarity",
+   "label": "Solidaridad con los camaradas chinos",
+   "t0": 26.75,
+   "t1": 30.6,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0.3,
+      "zoom": 1.03,
+      "rot": 0
+     },
+     {
+      "t": 3.3,
+      "x": 0,
+      "y": 0.0,
+      "zoom": 1.1,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": 0
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.sunburst",
+     "data": {
+      "x": 0,
+      "y": 3.6,
+      "size": 42,
+      "count": 32,
+      "colorA": "#efd8a8",
+      "colorB": "#c9473a",
+      "core": "#fff4dc",
+      "coreAlpha": 0.6,
+      "glow": 0.2,
+      "spin": -0.005
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.extrude",
+     "data": {
+      "text": "СОЛИДАРНОСТЬ С НАШИМИ\nКИТАЙСКИМИ ТОВАРИЩАМИ",
+      "x": 0,
+      "y": -2.75,
+      "h": 2.5,
+      "color": "#f6ecd2",
+      "side": "#7e110c",
+      "sideDark": "#300605",
+      "depth": 0.14,
+      "dir": [
+       0.4,
+       0.9
+      ],
+      "wear": 0.3,
+      "letterSpacing": 0.02,
+      "seed": 11,
+      "anim": [
+       {
+        "t": 0,
+        "y": -1.0,
+        "o": 0
+       },
+       {
+        "t": 0.4,
+        "y": 0,
+        "o": 1,
+        "ease": "outBack"
+       }
+      ],
+      "portrait": {
+       "h": 0.85,
+       "y": -3.5
+      }
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "solid-front",
+      "fit": "rect",
+      "x": 0,
+      "y": 2.3,
+      "h": 6.6,
+      "depth": 0.12,
+      "anim": [
+       {
+        "t": 0,
+        "y": 0.8
+       },
+       {
+        "t": 0.7,
+        "y": 0,
+        "ease": "outCubic"
+       },
+       {
+        "t": 3.3,
+        "x": -0.3
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 40,
+      "size": 0.035,
+      "alpha": 0.3,
+      "color": "#fff0d0",
+      "seed": 19,
+      "depth": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "o12-fleet",
+   "label": "Flota del Pacífico de noche",
+   "t0": 30.25,
+   "t1": 37.05,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -2.2,
+      "y": 0.0,
+      "zoom": 1.12,
+      "rot": 0
+     },
+     {
+      "t": 6.3,
+      "x": 2.2,
+      "y": -0.2,
+      "zoom": 1.12,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": -1.0
+   },
+   "finish": {
+    "grade": "none",
+    "saturation": 0.8,
+    "warmth": -0.1,
+    "contrast": 1.1
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "fleet-bg",
+      "fit": "cover",
+      "overscan": 1.2,
+      "depth": -0.3
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.water",
+     "data": {
+      "x": 0,
+      "y": 3.0,
+      "w": 24,
+      "h": 3.2,
+      "color": "#06080b",
+      "far": "#2b3440",
+      "glint": "#d8e4ff",
+      "glints": 0.9,
+      "band": 0.3,
+      "bandX": 0.4,
+      "speed": 0.35,
+      "depth": 0.1,
+      "anim": [
+       {
+        "t": 0,
+        "o": 0.55
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "ship-b",
+      "fit": "rect",
+      "x": 4.8,
+      "y": 0.9,
+      "h": 1.8,
+      "depth": 0.05,
+      "tint": "#9aa4b8",
+      "bright": -0.25,
+      "anim": [
+       {
+        "t": 0,
+        "x": 0.6
+       },
+       {
+        "t": 6.3,
+        "x": -1.6
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "ship-a",
+      "fit": "rect",
+      "x": -1.0,
+      "y": 1.9,
+      "h": 4.4,
+      "depth": 0.25,
+      "tint": "#a8b2c6",
+      "bright": -0.2,
+      "anim": [
+       {
+        "t": 0,
+        "x": 1.4,
+        "y": 0.03
+       },
+       {
+        "t": 3.0,
+        "y": -0.05
+       },
+       {
+        "t": 6.3,
+        "x": -1.4,
+        "y": 0.03
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.searchlight",
+     "data": {
+      "depth": -0.2,
+      "intensity": 0.25,
+      "beams": [
+       {
+        "x": -5.5,
+        "y": 0.8,
+        "angle": -18,
+        "sweep": {
+         "amp": 8,
+         "freq": 0.15,
+         "phase": 0.0
+        }
+       },
+       {
+        "x": 6.2,
+        "y": 0.6,
+        "angle": 14,
+        "sweep": {
+         "amp": 9,
+         "freq": 0.18,
+         "phase": 1.9
+        }
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 50,
+      "size": 0.035,
+      "alpha": 0.2,
+      "color": "#d8e2ff",
+      "seed": 21,
+      "depth": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "o13-map",
+   "label": "Tablero: la pinza soviética sobre Manchuria",
+   "t0": 36.75,
+   "t1": 39.6,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.6,
+      "y": 0.6,
+      "zoom": 1.12,
+      "rot": -2.5
+     },
+     {
+      "t": 2.3,
+      "x": -0.2,
+      "y": 0.1,
+      "zoom": 1.22,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": -0.4,
+    "zoom": 0.55
+   },
+   "finish": {
+    "warmth": 0.1,
+    "vignette": 0.75
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.solid",
+     "data": {
+      "top": "#0a0d16",
+      "bottom": "#020203"
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 120,
+      "size": 0.02,
+      "alpha": 0.7,
+      "color": "#dfe8ff",
+      "region": [
+       -12,
+       -6,
+       24,
+       3.5
+      ],
+      "drift": 0.0,
+      "fall": 0.0,
+      "seed": 61
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.mapboard",
+     "data": {
+      "bbox": [
+       [
+        104,
+        36
+       ],
+       [
+        144,
+        55
+       ]
+      ],
+      "angle": 0,
+      "sea": "#121318",
+      "land": "#3b3833",
+      "border": "#0b0a09",
+      "groups": [
+       {
+        "id": "urss",
+        "countries": [
+         "Russia"
+        ],
+        "color": "@red",
+        "side": "#3a0805",
+        "highlight": "#ff8a70"
+       },
+       {
+        "id": "mongolia",
+        "countries": [
+         "Mongolia"
+        ],
+        "color": "#9a2c20",
+        "side": "#300805"
+       },
+       {
+        "id": "japon",
+        "countries": [
+         "Japan",
+         "North Korea",
+         "South Korea"
+        ],
+        "color": "#2b2927",
+        "side": "#0d0c0b",
+        "grid": {
+         "color": "#e6e0d4",
+         "alpha": 0.55,
+         "size": 0.03,
+         "width": 2
+        }
+       }
+      ],
+      "arrows": [
+       {
+        "path": [
+         [
+          113.5,
+          47.6
+         ],
+         [
+          118.5,
+          46.6
+         ],
+         [
+          122.0,
+          45.0
+         ],
+         [
+          125.3,
+          43.9
+         ]
+        ],
+        "t0": 0.3,
+        "t1": 1.9,
+        "width": 0.032,
+        "color": "#e2343f",
+        "side": "#6a0f18"
+       },
+       {
+        "path": [
+         [
+          132.0,
+          44.0
+         ],
+         [
+          129.6,
+          44.6
+         ],
+         [
+          127.6,
+          44.4
+         ],
+         [
+          125.6,
+          44.0
+         ]
+        ],
+        "t0": 0.5,
+        "t1": 2.0,
+        "width": 0.032,
+        "color": "#e2343f",
+        "side": "#6a0f18"
+       },
+       {
+        "path": [
+         [
+          127.6,
+          50.2
+         ],
+         [
+          127.0,
+          48.0
+         ],
+         [
+          126.6,
+          45.9
+         ]
+        ],
+        "t0": 0.8,
+        "t1": 2.1,
+        "width": 0.024,
+        "color": "#e2343f",
+        "side": "#6a0f18"
+       }
+      ],
+      "tokens": [
+       {
+        "asset": "token-red",
+        "at": [
+         115.5,
+         48.8
+        ],
+        "height": 2.3,
+        "rise": {
+         "at": 0.0,
+         "dur": 0.5
+        }
+       },
+       {
+        "asset": "token-eagle",
+        "at": [
+         125.3,
+         43.9
+        ],
+        "height": 2.0,
+        "break": {
+         "at": 1.95,
+         "dur": 0.5,
+         "color": "#b8904c"
+        }
+       }
+      ],
+      "corners": [
+       [
+        -10.5,
+        -2.6
+       ],
+       [
+        10.5,
+        -2.6
+       ],
+       [
+        17.5,
+        6.8
+       ],
+       [
+        -17.5,
+        6.8
+       ]
+      ],
+      "bias": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "o14-hands",
+   "label": "Manos con la hoz y el libro rojo",
+   "t0": 39.25,
+   "t1": 42.05,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0.2,
+      "zoom": 1.02,
+      "rot": 0
+     },
+     {
+      "t": 2.3,
+      "x": -0.1,
+      "y": 0.0,
+      "zoom": 1.1,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": 0,
+    "zoom": 0.7
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.sunburst",
+     "data": {
+      "x": -0.2,
+      "y": 5.5,
+      "size": 42,
+      "count": 30,
+      "colorA": "#efd8a8",
+      "colorB": "#c99a5c",
+      "core": "#fff4dc",
+      "coreAlpha": 0.6,
+      "glow": 0.16,
+      "spin": -0.004
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 30,
+      "size": 0.035,
+      "alpha": 0.3,
+      "color": "#fff0d0",
+      "seed": 31,
+      "depth": 0.4
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "hands-or",
+      "fit": "rect",
+      "x": 0,
+      "y": 0.6,
+      "h": 8.8,
+      "depth": 0.15,
+      "anim": [
+       {
+        "t": 0,
+        "y": 1.4
+       },
+       {
+        "t": 0.8,
+        "y": 0.0,
+        "ease": "outCubic"
+       }
+      ],
+      "sway": {
+       "x": 0.05,
+       "y": 0.04,
+       "r": 0.25,
+       "freq": 0.4
+      },
+      "portrait": {
+       "h": 5.6,
+       "y": 1.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "o15-statue",
+   "label": "La estatua se desmorona: «primero pacificar dentro»",
+   "t0": 41.75,
+   "t1": 46.2,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0.2,
+      "zoom": 1.03,
+      "rot": 0
+     },
+     {
+      "t": 3.8,
+      "x": 0.4,
+      "y": 0.0,
+      "zoom": 1.12,
+      "rot": 0
+     }
+    ],
+    "shake": [
+     {
+      "at": 1.5,
+      "amp": 0.05,
+      "dur": 1.6
+     }
+    ]
+   },
+   "portrait": {
+    "x": 2.6
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.sunburst",
+     "data": {
+      "x": 3.0,
+      "y": 2.0,
+      "size": 42,
+      "count": 28,
+      "colorA": "#d9e4d6",
+      "colorB": "#6f9c95",
+      "core": "#f4f2e6",
+      "coreAlpha": 0.5,
+      "glow": 0.14,
+      "spin": 0.004
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.crumble",
+     "data": {
+      "asset": "statue-pair",
+      "fit": "rect",
+      "x": 3.2,
+      "y": 0.4,
+      "h": 8.8,
+      "region": [
+       0.0,
+       0.0,
+       1.0,
+       0.86
+      ],
+      "grid": [
+       22,
+       26
+      ],
+      "at": 1.5,
+      "dur": 1.8,
+      "dir": [
+       1,
+       -0.35
+      ],
+      "speed": 2.4,
+      "seed": 5,
+      "depth": 0.1
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.extrude",
+     "data": {
+      "text": "攘外必\n先安內",
+      "x": -4.3,
+      "y": -0.6,
+      "h": 3.6,
+      "font": "SovereignCJK",
+      "weight": "900",
+      "color": "#f2ead2",
+      "side": "#1f3d39",
+      "sideDark": "#081412",
+      "depth": 0.22,
+      "dir": [
+       0.5,
+       0.85
+      ],
+      "wear": 0.4,
+      "seed": 13,
+      "anim": [
+       {
+        "t": 0,
+        "o": 0,
+        "s": 1.15
+       },
+       {
+        "t": 0.3,
+        "o": 1,
+        "s": 1.0,
+        "ease": "outCubic"
+       }
+      ],
+      "portrait": {
+       "x": 2.6,
+       "y": -2.9,
+       "h": 2.0
+      }
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 40,
+      "size": 0.035,
+      "alpha": 0.3,
+      "color": "#f0f6ee",
+      "seed": 35,
+      "depth": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "o16-redsquare",
+   "label": "Montaje · multitud en la Plaza Roja",
+   "t0": 45.85,
+   "t1": 47.02,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0.3,
+      "zoom": 1.08,
+      "rot": 0
+     },
+     {
+      "t": 0.9,
+      "x": 0,
+      "y": 0.0,
+      "zoom": 1.22,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": 0
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "kremlin-bg",
+      "fit": "cover",
+      "overscan": 1.1
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 30,
+      "size": 0.035,
+      "alpha": 0.3,
+      "color": "#fff0d0",
+      "seed": 37,
+      "depth": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "o17-rifles",
+   "label": "Montaje · fusileros",
+   "t0": 46.98,
+   "t1": 47.52,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.4,
+      "y": 0,
+      "zoom": 1.1,
+      "rot": 0
+     },
+     {
+      "t": 0.5,
+      "x": -0.2,
+      "y": 0,
+      "zoom": 1.18,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": -2.0
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.solid",
+     "data": {
+      "top": "#a8261c",
+      "bottom": "#3a0805"
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "finale-or-troops",
+      "fit": "rect",
+      "x": 0.8,
+      "y": 0.6,
+      "h": 8.6
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.flash",
+     "data": {
+      "x": -5.2,
+      "y": -2.0,
+      "at": [
+       0.12
+      ],
+      "size": 2.4,
+      "dur": 0.18
+     }
+    }
+   ]
+  },
+  {
+   "id": "o18-harbor",
+   "label": "Montaje · puerto",
+   "t0": 47.48,
+   "t1": 48.02,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -3.4,
+      "y": 0.6,
+      "zoom": 1.5,
+      "rot": 0
+     },
+     {
+      "t": 0.5,
+      "x": -3.0,
+      "y": 0.4,
+      "zoom": 1.62,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": -3.4
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "harbor-full",
+      "fit": "cover",
+      "overscan": 1.3,
+      "sat": 0.75
+     }
+    }
+   ]
+  },
+  {
+   "id": "o19-medals",
+   "label": "Montaje · medallas",
+   "t0": 47.98,
+   "t1": 48.7,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -1.5,
+      "y": 0.2,
+      "zoom": 1.9,
+      "rot": 4
+     },
+     {
+      "t": 0.5,
+      "x": -1.0,
+      "y": 0.0,
+      "zoom": 2.0,
+      "rot": 2
+     }
+    ]
+   },
+   "portrait": {
+    "x": -1.0
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "medals-or",
+      "fit": "cover",
+      "overscan": 1.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "o20-fighters",
+   "label": "Montaje · cazas sobre las nubes",
+   "t0": 48.4,
+   "t1": 49.95,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1.06,
+      "rot": 0
+     },
+     {
+      "t": 1.3,
+      "x": 0,
+      "y": 0,
+      "zoom": 1.12,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": 0
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "clouds-bg",
+      "fit": "cover",
+      "overscan": 1.12,
+      "anim": [
+       {
+        "t": 0,
+        "x": 0.6
+       },
+       {
+        "t": 1.3,
+        "x": -0.6
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.squadron",
+     "data": {
+      "asset": "sprite-fighter",
+      "depth": 0.1,
+      "groups": [
+       {
+        "shape": "v",
+        "count": 5,
+        "spacing": 2.2,
+        "from": [
+         -11,
+         -1.0
+        ],
+        "to": [
+         4.0,
+         -2.4
+        ],
+        "dur": 1.4,
+        "size": 2.6,
+        "rot": -4
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "o21-ship",
+   "label": "Montaje · buque en mar abierto",
+   "t0": 49.7,
+   "t1": 50.52,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.6,
+      "y": 0.8,
+      "zoom": 1.25,
+      "rot": 0
+     },
+     {
+      "t": 0.7,
+      "x": 0.4,
+      "y": 0.8,
+      "zoom": 1.3,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": 1.0
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "coast-full",
+      "fit": "cover",
+      "overscan": 1.2,
+      "sat": 0.7
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "ship-b",
+      "fit": "rect",
+      "x": 1.0,
+      "y": 1.8,
+      "h": 3.6,
+      "anim": [
+       {
+        "t": 0,
+        "x": 1.2
+       },
+       {
+        "t": 0.7,
+        "x": 0.2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "o22-star",
+   "label": "Montaje · estrella roja",
+   "t0": 50.48,
+   "t1": 51.1,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1.0,
+      "rot": 0
+     },
+     {
+      "t": 0.5,
+      "x": 0,
+      "y": 0,
+      "zoom": 1.06,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": 0
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.sunburst",
+     "data": {
+      "x": 0,
+      "y": 0,
+      "size": 40,
+      "count": 34,
+      "colorA": "#f1e1c0",
+      "colorB": "#c9473a",
+      "core": "#fff7e6",
+      "coreAlpha": 0.85,
+      "glow": 0.25,
+      "spin": 0.02
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.star",
+     "data": {
+      "x": 0,
+      "y": -0.2,
+      "size": 5.4,
+      "stroke": "@gold",
+      "anim": [
+       {
+        "t": 0,
+        "s": 0.7,
+        "r": -20
+       },
+       {
+        "t": 0.5,
+        "s": 1.0,
+        "r": 0,
+        "ease": "outBack"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "o23-artillery",
+   "label": "Montaje · el tanque estalla",
+   "t0": 50.9,
+   "t1": 52.1,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.6,
+      "y": -0.2,
+      "zoom": 1.55,
+      "rot": -1.5
+     },
+     {
+      "t": 0.85,
+      "x": 0.4,
+      "y": -0.1,
+      "zoom": 1.38,
+      "rot": 0
+     }
+    ],
+    "shake": [
+     {
+      "at": 0.08,
+      "amp": 0.16,
+      "dur": 0.4
+     },
+     {
+      "at": 0.45,
+      "amp": 0.1,
+      "dur": 0.3
+     }
+    ]
+   },
+   "portrait": {
+    "x": 0.4
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "tankfire-bg",
+      "fit": "cover",
+      "overscan": 1.18,
+      "sat": 0.7,
+      "contrast": 1.12
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "tankfire-tank",
+      "fit": "rect",
+      "x": 1.4,
+      "y": 1.1,
+      "h": 7.4
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.flames",
+     "data": {
+      "sources": [
+       [
+        -0.5,
+        -0.5,
+        2.8,
+        3.6
+       ],
+       [
+        1.5,
+        -0.1,
+        2.2,
+        3.0
+       ],
+       [
+        3.3,
+        0.5,
+        2.6,
+        2.8
+       ]
+      ],
+      "speed": 1.9
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.flash",
+     "data": {
+      "x": 0.4,
+      "y": -0.6,
+      "at": [
+       0.08,
+       0.45
+      ],
+      "size": 5.0,
+      "dur": 0.25,
+      "rot": -30
+     }
+    }
+   ]
+  },
+  {
+   "id": "o24-leader",
+   "label": "Retrato del líder ante el Kremlin",
+   "t0": 51.8,
+   "t1": 55.65,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.2,
+      "y": 0.15,
+      "zoom": 1.02,
+      "rot": 0
+     },
+     {
+      "t": 3.4,
+      "x": -0.2,
+      "y": -0.05,
+      "zoom": 1.1,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": 2.4
+   },
+   "drift": {
+    "x": 0.03,
+    "y": 0.02,
+    "rot": 0.06
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "kremlin-bg",
+      "fit": "cover",
+      "overscan": 1.12,
+      "depth": -0.2,
+      "sat": 0.6,
+      "bright": -0.1
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "leader",
+      "fit": "rect",
+      "x": 2.4,
+      "y": 0.9,
+      "h": 9.8,
+      "sat": 0.0,
+      "contrast": 1.15,
+      "tint": "#f1e2c8",
+      "mask": {
+       "cx": 0.5,
+       "cy": 0.45,
+       "rx": 0.5,
+       "ry": 0.52,
+       "soft": 0.42
+      },
+      "depth": 0.06
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.flag",
+     "data": {
+      "x": -9.4,
+      "y": -0.6,
+      "w": 4.2,
+      "rot": -14,
+      "cloth": {
+       "field": "@red",
+       "ratio": 2,
+       "emblems": [
+        {
+         "id": "star-outline",
+         "x": 0.17,
+         "y": 0.14,
+         "size": 0.15,
+         "color": "@gold"
+        },
+        {
+         "id": "hammer-sickle",
+         "x": 0.165,
+         "y": 0.37,
+         "size": 0.36,
+         "color": "@gold"
+        }
+       ]
+      },
+      "pole": {
+       "width": 0.07,
+       "length": 12,
+       "color": "#2a1a12"
+      },
+      "wind": {
+       "amp": 0.2,
+       "freq": 1.1,
+       "speed": 0.8,
+       "droop": 0.07
+      },
+      "seed": 1,
+      "phase": 0.37,
+      "depth": 0.2,
+      "anim": [
+       {
+        "t": 0,
+        "x": -3.5,
+        "y": 8.0
+       },
+       {
+        "t": 0.1,
+        "x": -3.5,
+        "y": 8.0
+       },
+       {
+        "t": 0.9,
+        "x": 0,
+        "y": 0,
+        "ease": "outCubic"
+       }
+      ],
+      "pivot": [
+       -9.4,
+       -0.6
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.flag",
+     "data": {
+      "x": -8.0,
+      "y": 0.4,
+      "w": 4.6,
+      "rot": -12,
+      "cloth": {
+       "field": "@red",
+       "ratio": 2,
+       "emblems": [
+        {
+         "id": "star-outline",
+         "x": 0.17,
+         "y": 0.14,
+         "size": 0.15,
+         "color": "@gold"
+        },
+        {
+         "id": "hammer-sickle",
+         "x": 0.165,
+         "y": 0.37,
+         "size": 0.36,
+         "color": "@gold"
+        }
+       ]
+      },
+      "pole": {
+       "width": 0.07,
+       "length": 12,
+       "color": "#2a1a12"
+      },
+      "wind": {
+       "amp": 0.2,
+       "freq": 1.1,
+       "speed": 0.8,
+       "droop": 0.07
+      },
+      "seed": 2,
+      "phase": 0.74,
+      "depth": 0.24,
+      "anim": [
+       {
+        "t": 0,
+        "x": -3.5,
+        "y": 8.0
+       },
+       {
+        "t": 0.3,
+        "x": -3.5,
+        "y": 8.0
+       },
+       {
+        "t": 1.1,
+        "x": 0,
+        "y": 0,
+        "ease": "outCubic"
+       }
+      ],
+      "pivot": [
+       -8.0,
+       0.4
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.flag",
+     "data": {
+      "x": -6.4,
+      "y": 1.4,
+      "w": 4.8,
+      "rot": -10,
+      "cloth": {
+       "field": "@red",
+       "ratio": 2,
+       "emblems": [
+        {
+         "id": "star-outline",
+         "x": 0.17,
+         "y": 0.14,
+         "size": 0.15,
+         "color": "@gold"
+        },
+        {
+         "id": "hammer-sickle",
+         "x": 0.165,
+         "y": 0.37,
+         "size": 0.36,
+         "color": "@gold"
+        }
+       ]
+      },
+      "pole": {
+       "width": 0.07,
+       "length": 12,
+       "color": "#2a1a12"
+      },
+      "wind": {
+       "amp": 0.2,
+       "freq": 1.1,
+       "speed": 0.8,
+       "droop": 0.07
+      },
+      "seed": 3,
+      "phase": 1.1099999999999999,
+      "depth": 0.28,
+      "anim": [
+       {
+        "t": 0,
+        "x": -3.5,
+        "y": 8.0
+       },
+       {
+        "t": 0.5,
+        "x": -3.5,
+        "y": 8.0
+       },
+       {
+        "t": 1.3,
+        "x": 0,
+        "y": 0,
+        "ease": "outCubic"
+       }
+      ],
+      "pivot": [
+       -6.4,
+       1.4
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 30,
+      "size": 0.035,
+      "alpha": 0.3,
+      "color": "#fff0d0",
+      "seed": 41,
+      "depth": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "o25-finale",
+   "label": "Final: obrero y soldados hacia el Este",
+   "t0": 55.2,
+   "t1": 58.7,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 3.0,
+      "y": -1.2,
+      "zoom": 1.7,
+      "rot": 2
+     },
+     {
+      "t": 0.7,
+      "x": 0.3,
+      "y": -0.2,
+      "zoom": 1.08,
+      "rot": 0,
+      "ease": "outCubic"
+     },
+     {
+      "t": 3.2,
+      "x": 0.1,
+      "y": 0.0,
+      "zoom": 1.03,
+      "rot": 0
+     }
+    ]
+   },
+   "portrait": {
+    "x": 2.0
+   },
+   "layers": [
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "finale-or-bg",
+      "fit": "cover",
+      "overscan": 1.12,
+      "depth": -0.18,
+      "flipX": true
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "finale-or-hero",
+      "fit": "rect",
+      "x": 3.4,
+      "y": 0.9,
+      "h": 7.8,
+      "depth": 0.12,
+      "anim": [
+       {
+        "t": 0,
+        "x": 0.6
+       },
+       {
+        "t": 3.2,
+        "x": 0.0
+       }
+      ]
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.image",
+     "data": {
+      "asset": "finale-or-troops",
+      "fit": "rect",
+      "x": -2.4,
+      "y": 2.7,
+      "h": 4.4,
+      "depth": 0.24
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.extrude",
+     "data": {
+      "text": "¡GRACIAS POR VER!",
+      "x": -1.6,
+      "y": -3.3,
+      "h": 1.3,
+      "color": "#f6ecd2",
+      "side": "#7e110c",
+      "sideDark": "#300605",
+      "depth": 0.16,
+      "dir": [
+       0.4,
+       0.9
+      ],
+      "wear": 0.25,
+      "letterSpacing": 0.03,
+      "seed": 17,
+      "t0": 0.5,
+      "anim": [
+       {
+        "t": 0.5,
+        "o": 0,
+        "y": -0.4
+       },
+       {
+        "t": 0.9,
+        "o": 1,
+        "y": 0,
+        "ease": "outBack"
+       }
+      ],
+      "portrait": {
+       "x": 2.0,
+       "y": -3.1,
+       "h": 0.62
+      }
+     }
+    },
+    {
+     "component": "sovereign-reel.layers.particles",
+     "data": {
+      "preset": "dust",
+      "count": 40,
+      "size": 0.035,
+      "alpha": 0.3,
+      "color": "#fff0d0",
+      "seed": 43,
+      "depth": 0.4
+     }
+    }
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "component": "sovereign-reel.transitions.crossfade",
+   "data": {
+    "t0": 0.0,
+    "t1": 0.4,
+    "from": null,
+    "to": "o01-medals",
+    "color": "#000000"
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.crossfade",
+   "data": {
+    "t0": 1.75,
+    "t1": 2.05,
+    "from": "o01-medals",
+    "to": null,
+    "color": "#000000"
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.crossfade",
+   "data": {
+    "t0": 2.3,
+    "t1": 2.6,
+    "from": null,
+    "to": "o02-harbor-flag",
+    "color": "#000000"
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.zoomflash",
+   "data": {
+    "t0": 6.25,
+    "t1": 6.55,
+    "from": "o02-harbor-flag",
+    "to": "o03-hangar",
+    "flash": 0.6,
+    "length": 0.5
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.iris",
+   "data": {
+    "t0": 9.7,
+    "t1": 10.05,
+    "from": "o03-hangar",
+    "to": "o04-binoculars",
+    "ease": "inOutCubic"
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.crossfade",
+   "data": {
+    "t0": 14.25,
+    "t1": 14.55,
+    "from": "o04-binoculars",
+    "to": "o05-coast"
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.whip",
+   "data": {
+    "t0": 16.75,
+    "t1": 17.05,
+    "from": "o05-coast",
+    "to": "o06-bomber",
+    "angle": 0,
+    "length": 0.45
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.glitch",
+   "data": {
+    "t0": 18.85,
+    "t1": 19.15,
+    "from": "o06-bomber",
+    "to": "o07-slogan-parade",
+    "ease": "linear",
+    "seed": 2
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.zoomflash",
+   "data": {
+    "t0": 21.2,
+    "t1": 21.5,
+    "from": "o07-slogan-parade",
+    "to": "o08-tank-fire",
+    "flash": 1.0,
+    "length": 0.5
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.whip",
+   "data": {
+    "t0": 22.8,
+    "t1": 23.0,
+    "from": "o08-tank-fire",
+    "to": "o09-fist",
+    "angle": 90,
+    "length": 0.4
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.ink",
+   "data": {
+    "t0": 23.75,
+    "t1": 24.1,
+    "from": "o09-fist",
+    "to": "o10-ink-poster",
+    "ink": "@red",
+    "dir": [
+     0.9,
+     0.3
+    ]
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.cover-flag",
+   "data": {
+    "t0": 26.75,
+    "t1": 27.15,
+    "from": "o10-ink-poster",
+    "to": "o11-solidarity",
+    "switch": 0.5,
+    "cloth": {
+     "field": "@red",
+     "ratio": 1.875
+    }
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.crossfade",
+   "data": {
+    "t0": 30.25,
+    "t1": 30.6,
+    "from": "o11-solidarity",
+    "to": "o12-fleet",
+    "color": "#000000"
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.zoomflash",
+   "data": {
+    "t0": 36.75,
+    "t1": 37.05,
+    "from": "o12-fleet",
+    "to": "o13-map",
+    "flash": 0.7,
+    "length": 0.5
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.startear",
+   "data": {
+    "t0": 39.25,
+    "t1": 39.6,
+    "from": "o13-map",
+    "to": "o14-hands",
+    "center": [
+     0.5,
+     0.5
+    ],
+    "rotation": 0.25
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.whip",
+   "data": {
+    "t0": 41.75,
+    "t1": 42.05,
+    "from": "o14-hands",
+    "to": "o15-statue",
+    "angle": 0,
+    "length": 0.45
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.glitch",
+   "data": {
+    "t0": 45.85,
+    "t1": 46.2,
+    "from": "o15-statue",
+    "to": "o16-redsquare",
+    "ease": "linear",
+    "seed": 3
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.cut",
+   "data": {
+    "t0": 46.98,
+    "t1": 47.02,
+    "from": "o16-redsquare",
+    "to": "o17-rifles",
+    "switch": 0.5
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.cut",
+   "data": {
+    "t0": 47.48,
+    "t1": 47.52,
+    "from": "o17-rifles",
+    "to": "o18-harbor",
+    "switch": 0.5
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.cut",
+   "data": {
+    "t0": 47.98,
+    "t1": 48.02,
+    "from": "o18-harbor",
+    "to": "o19-medals",
+    "switch": 0.5
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.glitch",
+   "data": {
+    "t0": 48.4,
+    "t1": 48.7,
+    "from": "o19-medals",
+    "to": "o20-fighters",
+    "ease": "linear",
+    "seed": 4,
+    "shift": 0.18
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.glitch",
+   "data": {
+    "t0": 49.7,
+    "t1": 49.95,
+    "from": "o20-fighters",
+    "to": "o21-ship",
+    "ease": "linear",
+    "seed": 5
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.cut",
+   "data": {
+    "t0": 50.48,
+    "t1": 50.52,
+    "from": "o21-ship",
+    "to": "o22-star",
+    "switch": 0.5
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.whip",
+   "data": {
+    "t0": 50.9,
+    "t1": 51.1,
+    "from": "o22-star",
+    "to": "o23-artillery",
+    "angle": 0,
+    "length": 0.45
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.zoomflash",
+   "data": {
+    "t0": 51.8,
+    "t1": 52.1,
+    "from": "o23-artillery",
+    "to": "o24-leader",
+    "flash": 1.0,
+    "length": 0.5
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.fade",
+   "data": {
+    "t0": 55.2,
+    "t1": 55.65,
+    "from": "o24-leader",
+    "to": "o25-finale",
+    "color": "#fff8ea",
+    "hold": 0.1
+   }
+  },
+  {
+   "component": "sovereign-reel.transitions.crossfade",
+   "data": {
+    "t0": 58.2,
+    "t1": 58.7,
+    "from": "o25-finale",
+    "to": null,
+    "color": "#000000"
+   }
+  }
+ ]
+}

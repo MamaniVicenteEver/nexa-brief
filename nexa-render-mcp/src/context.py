@@ -11,6 +11,7 @@ from .gateway.backend_client import Backend
 from .security.error_mask import ApiError
 from .security.rate_limit import RateLimiter
 from .store.jobs import Store
+from .store.uploads import Uploads
 
 
 @dataclass
@@ -19,6 +20,7 @@ class RequestContext:
     store: Store
     backend: Backend
     limiter: RateLimiter
+    uploads: Uploads | None = None
 
     def user(self, scope: str) -> str:
         token = get_access_token()

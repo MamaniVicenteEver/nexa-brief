@@ -1,88 +1,88 @@
 {
-  "engine": "sovereign",
-  "version": 1,
-  "duration": 4,
-  "fps": 30,
-  "palette": "usa",
-  "finish": {
-    "look": "clean"
-  },
-  "assets": {
-    "night-bg": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/art/night-bg.webp"
-  },
-  "textures": {},
-  "shots": [
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 4,
+ "fps": 30,
+ "palette": "usa",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {
+  "night-bg": "/api/v1/explainer/files/productions/node_visual/sovereign-usa/assets/art/night-bg.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 4,
+   "bg": "#0d0b0a",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
     {
-      "id": "demo",
-      "label": "demo",
-      "t0": 0,
-      "t1": 4,
-      "bg": "#0d0b0a",
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "x": 0,
-            "y": 0,
-            "zoom": 1,
-            "rot": 0
-          }
-        ]
+     "type": "image",
+     "asset": "night-bg",
+     "fit": "cover",
+     "overscan": 1.08
+    },
+    {
+     "type": "searchlight",
+     "intensity": 0.45,
+     "beams": [
+      {
+       "x": -5.5,
+       "y": 1.6,
+       "angle": -18,
+       "sweep": {
+        "amp": 12,
+        "freq": 0.25
+       }
       },
-      "layers": [
-        {
-          "type": "image",
-          "asset": "night-bg",
-          "fit": "cover",
-          "overscan": 1.08
-        },
-        {
-          "type": "searchlight",
-          "intensity": 0.45,
-          "beams": [
-            {
-              "x": -5.5,
-              "y": 1.6,
-              "angle": -18,
-              "sweep": {
-                "amp": 12,
-                "freq": 0.25
-              }
-            },
-            {
-              "x": -1.5,
-              "y": 1.8,
-              "angle": 6,
-              "sweep": {
-                "amp": 14,
-                "freq": 0.2,
-                "phase": 1.7
-              }
-            },
-            {
-              "x": 2.5,
-              "y": 1.7,
-              "angle": -8,
-              "sweep": {
-                "amp": 12,
-                "freq": 0.22,
-                "phase": 3.1
-              }
-            },
-            {
-              "x": 6.0,
-              "y": 1.5,
-              "angle": 18,
-              "sweep": {
-                "amp": 10,
-                "freq": 0.26,
-                "phase": 4.4
-              }
-            }
-          ]
-        }
-      ]
+      {
+       "x": -1.5,
+       "y": 1.8,
+       "angle": 6,
+       "sweep": {
+        "amp": 14,
+        "freq": 0.2,
+        "phase": 1.7
+       }
+      },
+      {
+       "x": 2.5,
+       "y": 1.7,
+       "angle": -8,
+       "sweep": {
+        "amp": 12,
+        "freq": 0.22,
+        "phase": 3.1
+       }
+      },
+      {
+       "x": 6.0,
+       "y": 1.5,
+       "angle": 18,
+       "sweep": {
+        "amp": 10,
+        "freq": 0.26,
+        "phase": 4.4
+       }
+      }
+     ]
     }
-  ],
-  "transitions": []
+   ]
+  }
+ ],
+ "transitions": []
 }

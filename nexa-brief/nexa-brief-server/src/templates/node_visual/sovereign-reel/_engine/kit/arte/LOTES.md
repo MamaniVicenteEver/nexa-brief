@@ -47,3 +47,9 @@ mismo lienzo. Los objetos sueltos (fichas, aviones, manos) van RGBA y se recorta
 4. Manos y caras sanas; uniformes de la nación correcta.
 5. Capas alineadas con su `-full` (mismo lienzo).
 6. Si algo falla: regenerar o tapar con un parche de cielo del mismo fondo (guardar el original como `.orig.png`).
+
+## Piezas sobre verde (Codex no entrega alfa)
+
+Las figuras, vehículos y objetos sueltos se piden «sobre verde croma plano #00FF00 uniforme, sin sombras proyectadas, sin
+degradados, sin suelo, con bordes limpios». `gen.sh` toma `specs.json` (`chroma: true`) y `prep_art.py --key` las
+recorta. Evitar verdes vivos en el sujeto (cabinas, uniformes claros): se vuelven transparentes.

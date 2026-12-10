@@ -1,77 +1,77 @@
 {
-  "engine": "sovereign",
-  "version": 1,
-  "duration": 4,
-  "fps": 30,
-  "palette": "soviet",
-  "finish": {
-    "look": "clean"
-  },
-  "assets": {
-    "family-photo": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/family-photo.webp",
-    "prop-frame": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/prop-frame.webp"
-  },
-  "textures": {},
-  "shots": [
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 4,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {
+  "family-photo": "../../../assets/art/family-photo.webp",
+  "prop-frame": "../../../assets/art/prop-frame.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 4,
+   "bg": "#f4efe4",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -0.4,
+      "y": 0,
+      "zoom": 1
+     },
+     {
+      "t": 4,
+      "x": 0.4,
+      "y": 0.1,
+      "zoom": 1.08
+     }
+    ]
+   },
+   "layers": [
     {
-      "id": "demo",
-      "label": "demo",
-      "t0": 0,
-      "t1": 4,
-      "bg": "#f4efe4",
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "x": -0.4,
-            "y": 0,
-            "zoom": 1
-          },
-          {
-            "t": 4,
-            "x": 0.4,
-            "y": 0.1,
-            "zoom": 1.08
-          }
-        ]
-      },
-      "layers": [
-        {
-          "type": "quad",
-          "parent": "frame",
-          "asset": "family-photo",
-          "rel": [
-            [
-              0.18,
-              0.16
-            ],
-            [
-              0.83,
-              0.18
-            ],
-            [
-              0.88,
-              0.8
-            ],
-            [
-              0.22,
-              0.84
-            ]
-          ],
-          "sat": 0.15
-        },
-        {
-          "type": "image",
-          "id": "frame",
-          "asset": "prop-frame",
-          "fit": "rect",
-          "x": 0,
-          "y": 0.2,
-          "w": 7.5,
-          "flipX": true
-        }
+     "type": "quad",
+     "parent": "frame",
+     "asset": "family-photo",
+     "rel": [
+      [
+       0.18,
+       0.16
+      ],
+      [
+       0.83,
+       0.18
+      ],
+      [
+       0.88,
+       0.8
+      ],
+      [
+       0.22,
+       0.84
       ]
+     ],
+     "sat": 0.15
+    },
+    {
+     "type": "image",
+     "id": "frame",
+     "asset": "prop-frame",
+     "fit": "rect",
+     "x": 0,
+     "y": 0.2,
+     "w": 7.5,
+     "flipX": true
     }
-  ],
-  "transitions": []
+   ]
+  }
+ ],
+ "transitions": []
 }

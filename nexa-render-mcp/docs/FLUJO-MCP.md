@@ -46,5 +46,8 @@ flowchart TD
 4. `v2_submit_research`, `v2_submit_script`, `v2_submit_media`, `v2_submit_scenes` y `v2_submit_publication`: entregar las etapas que solicita el diseño.
 5. `v2_get_job_status`, `v2_get_progress`, `v2_retry_job` y `v2_get_result`: consultar avance, recuperar errores y obtener el resultado.
 6. `v2_search_atlas_components` y `v2_get_atlas_component`: consultar las piezas disponibles de Atlas en Movimiento antes de entregar escenas.
+7. `v2_request_media_upload`: pedir URLs de subida para imágenes que el asistente generó o tiene en local. El asistente envía cada archivo con `PUT` (PNG, JPEG o WebP, hasta 10 MB; el PNG conserva la transparencia de los recortes `cut-`) y después entrega el elemento en `v2_submit_media` con `upload_id` y `generated: true` en lugar de `url`. Cada subida pertenece a un usuario y a un pedido, acepta un solo archivo y caduca a los 30 minutos. Una entrega admite hasta 40 MB de archivos subidos.
+
+En `v2_submit_media`, los clips admiten `start_seconds` y `end_seconds` para cortar una ventana de hasta 20 segundos de una película larga cuando el diseño lo permite (Frontline acepta Wikimedia Commons e Internet Archive además de Pexels y Pixabay).
 
 El flujo exacto y las excepciones de cada plantilla están documentados en `nexa-brief-server/docs/flujos/`.

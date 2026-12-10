@@ -47,7 +47,7 @@
     }
   ],
   "fixed_duration_seconds": [
-    120,
+    30,
     600
   ],
   "research_limits": {
@@ -58,9 +58,9 @@
   },
   "media_limits": {
     "imagenes_min": 4,
-    "imagenes_max": 48,
+    "imagenes_max": 60,
     "imagenes_por_llamada": 12,
-    "clips_max": 0,
-    "clips_por_llamada": 0
+    "clips_max": 40,
+    "clips_por_llamada": 12
   }
 }

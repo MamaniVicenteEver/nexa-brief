@@ -85,6 +85,21 @@ void main(){
   float rim=smoothstep(u_rim,0.,abs(r-rad))*step(.002,rad);
   o=mix(c,u_rimColor,rim*u_rimColor.a);
 }`,
+  // corte con fallo de señal: franjas horizontales desplazadas, canales RGB separados y líneas de ruido
+  glitch: HEAD + `uniform float u_slices,u_shift,u_split,u_seed,u_steps,u_bars;
+void main(){
+  float s=sin(u_p*3.14159265), k=floor(u_p*u_steps);
+  float band=floor(v_uv.y*u_slices*(.6+.8*h21(vec2(k,u_seed))));
+  float r=h21(vec2(band,k+u_seed)), on=step(.45,r);
+  vec2 uv=vec2(fract(v_uv.x+(r-.5)*2.*u_shift*s*on),v_uv.y);
+  float pick=step(.5,u_p+(h21(vec2(band*1.7,k))-.5)*.6*s);
+  float sp=u_split*s*(.4+.6*on);
+  vec3 c=vec3(mix(A(uv+vec2(sp,0.)),B(uv+vec2(sp,0.)),pick).r, mix(A(uv),B(uv),pick).g, mix(A(uv-vec2(sp,0.)),B(uv-vec2(sp,0.)),pick).b);
+  float line=step(1.-u_bars*s*.22,h21(vec2(floor(v_uv.y*110.),k*3.1+u_seed)));
+  c=mix(c,vec3(.95,.9,.82)*h21(vec2(v_uv.x*40.,k)),line*.7);
+  c*=1.-.16*s*step(.5,fract(v_uv.y*180.));
+  o=vec4(c,1.);
+}`,
 };
 
 export function transitionUniforms(R, T, p) {
@@ -96,6 +111,7 @@ export function transitionUniforms(R, T, p) {
     case 'zoomflash': u.u_len = T.length ?? 0.5; u.u_flash = T.flash ?? 1; u.u_center = T.center || [0.5, 0.5]; break;
     case 'blinds': u.u_count = T.count ?? 13; u.u_stagger = T.stagger ?? 0.6; u.u_vertical = T.vertical ? 1 : 0; u.u_c1 = R.rgba(T.color1 || '@red'); u.u_c2 = R.rgba(T.color2 || '@paperLight'); break;
     case 'iris': u.u_center = T.center || [0.5, 0.5]; u.u_rim = T.rim ?? 0.012; u.u_rimColor = R.rgba(T.rimColor || '@paper', T.rimAlpha ?? 0.9); break;
+    case 'glitch': u.u_slices = T.slices ?? 18; u.u_shift = T.shift ?? 0.12; u.u_split = T.split ?? 0.012; u.u_seed = T.seed ?? 1; u.u_steps = T.steps ?? 10; u.u_bars = T.bars ?? 0.6; break;
     case 'startear': u.u_center = T.center || [0.5, 0.5]; u.u_points = T.points ?? 5; u.u_rot = T.rotation ?? 0.25; u.u_rough = T.rough ?? 0.18; u.u_rim = T.rim ?? 0.035; u.u_paper = R.rgba(T.paper || '@paper'); break;
   }
   return u;

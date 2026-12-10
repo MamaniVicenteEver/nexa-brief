@@ -411,6 +411,26 @@ async def _save_image_atomically(data: bytes, dest: Path) -> None:
             temporary.unlink(missing_ok=True)
 
 
+def _decode_upload(value) -> bytes:
+    """Imagen entregada por el asistente (generada o propia) como base64, sin URL pública."""
+    import base64
+    import binascii
+    if not isinstance(value, str) or len(value) > MAX_IMAGE_BYTES * 4 // 3 + 8:
+        raise ValueError("imagen demasiado pesada")
+    try:
+        data = base64.b64decode(value, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise ValueError("base64 no válido") from exc
+    if not data or len(data) > MAX_IMAGE_BYTES:
+        raise ValueError("imagen vacía o demasiado pesada")
+    return data
+
+
+def _media_image_ids(design_adapter, media_dir: Path) -> set[str]:
+    custom = getattr(design_adapter, "media_image_ids", None)
+    return custom(media_dir) if custom is not None else {p.stem for p in media_dir.glob("*.jpg")}
+
+
 async def deliver_media(producer, rec, items: list[dict], clips: list[dict] | None = None, *,
                         finalize: bool = True, generated_images: dict[str, bytes] | None = None) -> dict:
     from src.core.explainer import runtime
@@ -420,17 +440,20 @@ async def deliver_media(producer, rec, items: list[dict], clips: list[dict] | No
 
 async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[dict] | None = None, *,
                                 finalize: bool = True, generated_images: dict[str, bytes] | None = None) -> dict:
-    limits = adapter(rec).media_limits()
+    design_adapter = adapter(rec)
+    limits = design_adapter.media_limits()
     root = root_of(producer, rec)
     media_dir = root / "assets/media"
     media_dir.mkdir(parents=True, exist_ok=True)
     errors, saved, saved_clips = [], [], []
+    saved_files: dict[str, str] = {}
     clips = clips or []
     if len(items) > limits["imagenes_por_llamada"]:
         errors.append({"campo": "imagenes", "problema": "maximum images per request exceeded"})
     if len(clips) > limits.get("clips_por_llamada", 12):
         errors.append({"campo": "clips", "problema": "maximum clips per request exceeded"})
-    image_ids = {p.stem for p in media_dir.glob("*.jpg")}
+    image_ids = _media_image_ids(design_adapter, media_dir)
+    save_hook = getattr(design_adapter, "save_media_image", None)
     for i, item in enumerate(items[:limits["imagenes_por_llamada"]]):
         mid = item.get("id", "")
         if not isinstance(mid, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,39}", mid):
@@ -446,18 +469,30 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
             for field in ("muestra", "licencia", "credito"):
                 if not clean(item.get(field, ""), f"imagenes[{i}].{field}", max_len=300):
                     raise StageError([{"campo": f"imagenes[{i}].{field}", "problema": "required"}])
-            data = generated_images[mid] if generated_images is not None else await asyncio.to_thread(_download, item["url"])
+            if generated_images is not None:
+                data = generated_images[mid]
+            elif item.get("datos_base64") is not None:
+                data = _decode_upload(item["datos_base64"])
+            else:
+                data = await asyncio.to_thread(_download, item["url"])
             if rec.get("design") == "sovereign-reel":
                 from src.core.agente.designs import sovereign_image
                 await sovereign_image.save(data, media_dir / f"{mid}.jpg")
+                saved_files[mid] = f"{mid}.jpg"
+            elif save_hook is not None:
+                saved_files[mid] = (await save_hook(data, media_dir, mid)).name
             else:
                 await _save_image_atomically(data, media_dir / f"{mid}.jpg")
+                saved_files[mid] = f"{mid}.jpg"
         except StageError as exc:
             errors += exc.fields
             continue
         except Exception as exc:  # noqa: BLE001
             logger.warning("agente_medio_rechazado", media=mid, error=str(exc)[:200])
-            errors.append({"campo": f"imagenes[{i}]", "problema": "could not download a valid public image (JPG, PNG or WEBP)"})
+            safe = getattr(design_adapter, "MEDIA_ERROR", None)
+            problem = (str(exc)[:180] if safe is not None and isinstance(exc, safe)
+                       else "could not read a valid image (JPG, PNG or WEBP)")
+            errors.append({"campo": f"imagenes[{i}]", "problema": problem})
             continue
         saved.append(item)
         image_ids.add(mid)
@@ -466,17 +501,24 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
         licenses = root / "licencias.json"
         known = json.loads(licenses.read_text()) if licenses.exists() else {"medios": []}
         updates = {item["id"]: item for item in saved}
-        filenames = {f"{ident}.jpg" for ident in updates}
+        stems = set(updates)
         existing = credits.read_text(encoding="utf-8").splitlines() if credits.exists() else []
-        lines = [line for line in existing if line.split(" — ", 1)[0] not in filenames]
+        lines = [line for line in existing if line.split(" — ", 1)[0].rsplit(".", 1)[0] not in stems]
         for it in updates.values():
-            source = ("Codex Image Generation" if generated_images is not None
-                      else urlsplit(it["url"])._replace(query="", fragment="").geturl())
-            lines.append(f"{it['id']}.jpg — {it['muestra']} — {it['credito']} — {it['licencia']} — {source}")
+            filename = saved_files.get(it["id"], f"{it['id']}.jpg")
+            if generated_images is not None:
+                source, origin = "Codex Image Generation", {"source": "codex_image_generation"}
+            elif it.get("datos_base64") is not None:
+                generated = bool(it.get("generada"))
+                source = "Generated by the assistant (reconstruction)" if generated else "Uploaded by the assistant"
+                origin = {"source": "assistant_generated" if generated else "assistant_upload"}
+            else:
+                source = urlsplit(it["url"])._replace(query="", fragment="").geturl()
+                origin = {"url": source}
+            lines.append(f"{filename} — {it['muestra']} — {it['credito']} — {it['licencia']} — {source}")
             known["medios"] = [m for m in known["medios"] if m["id"] != it["id"]] + [
-                {"id": it["id"], "archivo": f"assets/media/{it['id']}.jpg", "muestra": it["muestra"],
-                 "licencia": it["licencia"], "credito": it["credito"],
-                 **({"source": "codex_image_generation"} if generated_images is not None else {"url": source})}]
+                {"id": it["id"], "archivo": f"assets/media/{filename}", "muestra": it["muestra"],
+                 "licencia": it["licencia"], "credito": it["credito"], **origin}]
             if rec.get("design") == "sovereign-reel" and (media_dir / f"{it['id']}.rgba.png").is_file():
                 known["medios"][-1]["archivo_alfa"] = f"assets/media/{it['id']}.rgba.png"
         credits.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -487,12 +529,13 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
         from src.core.agente import clip_media
         known_ids = {p.stem for p in media_dir.glob("*.mp4")}
         max_clips = limits["clips_max"]
+        clip_hook = getattr(design_adapter, "prepare_clip", None)
         for i, item in enumerate(clips[:limits.get("clips_por_llamada", 12)]):
             mid = item.get("id", "")
             if not isinstance(mid, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,39}", mid):
                 errors.append({"campo": f"clips[{i}].id", "problema": "invalid format"})
                 continue
-            if (media_dir / f"{mid}.jpg").exists():
+            if mid in image_ids or (media_dir / f"{mid}.jpg").exists():
                 errors.append({"campo": f"clips[{i}].id", "problema": "ID already used by an image"})
                 continue
             if mid not in known_ids and len(known_ids) >= max_clips:
@@ -502,13 +545,19 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
                 for field in ("muestra", "licencia", "credito"):
                     if not clean(item.get(field, ""), f"clips[{i}].{field}", max_len=300):
                         raise StageError([{"campo": f"clips[{i}].{field}", "problema": "required"}])
-                await clip_media.prepare(item["url"], media_dir / f"{mid}.mp4")
+                if clip_hook is not None:
+                    await clip_hook(root, item, media_dir / f"{mid}.mp4")
+                else:
+                    await clip_media.prepare(item["url"], media_dir / f"{mid}.mp4")
             except StageError as exc:
                 errors += exc.fields
                 continue
             except Exception as exc:  # noqa: BLE001 - sin URL ni detalles internos al cliente
                 logger.warning("agente_clip_rechazado", media=mid, error=type(exc).__name__)
-                errors.append({"campo": f"clips[{i}]", "problema": "could not prepare the clip"})
+                safe = getattr(design_adapter, "MEDIA_ERROR", None)
+                problem = (str(exc)[:180] if safe is not None and isinstance(exc, safe)
+                           else "could not prepare the clip")
+                errors.append({"campo": f"clips[{i}]", "problema": problem})
                 continue
             known_ids.add(mid)
             saved_clips.append(item)
@@ -522,11 +571,13 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
                     parsed = urlsplit(it["url"])
                     source = parsed._replace(query="", fragment="").geturl()
                     fh.write(f"{it['id']}.mp4 — {it['muestra']} — {it['credito']} — {it['licencia']} — {source}\n")
+                    window = ({"fragmento_s": [it.get("desde_s") or 0, it.get("hasta_s")]}
+                              if it.get("desde_s") is not None or it.get("hasta_s") is not None else {})
                     known["medios"] = [m for m in known["medios"] if m["id"] != it["id"]] + [
                         {"id": it["id"], "archivo": f"assets/media/{it['id']}.mp4", "muestra": it["muestra"],
-                         "licencia": it["licencia"], "credito": it["credito"], "url": source}]
+                         "licencia": it["licencia"], "credito": it["credito"], "url": source, **window}]
             licenses.write_text(json.dumps(known, ensure_ascii=False, indent=2) + "\n")
-    total = len(list(media_dir.glob("*.jpg")))
+    total = len(_media_image_ids(design_adapter, media_dir))
     clip_total = len(list(media_dir.glob("*.mp4")))
     complete = total >= limits["imagenes_min"]
     policy = getattr(adapter(rec), "media_complete", None)

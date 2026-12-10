@@ -42,7 +42,10 @@ class ScriptPublication(_Strict):
 
 class MediaImage(_Strict):
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{2,39}$", description="Short image ID.")
-    url: str = Field(min_length=8, max_length=800, description="Direct image URL (JPG, PNG, or WEBP).")
+    url: str | None = Field(None, min_length=8, max_length=800, description="Direct image URL (JPG, PNG, or WEBP).")
+    data_base64: str | None = Field(None, alias="datos_base64", exclude_if=lambda value: value is None,
+                                    description="Image bytes uploaded through the MCP, forwarded by the gateway.")
+    generated: bool | None = Field(None, alias="generada", exclude_if=lambda value: value is None)
     subject: str = Field(alias="muestra", min_length=5, max_length=300, description="What the image actually shows.")
     license: str = Field(alias="licencia", min_length=2, max_length=300)
     credit: str = Field(alias="credito", min_length=2, max_length=300)
@@ -51,6 +54,8 @@ class MediaImage(_Strict):
 class Clip(_Strict):
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{2,39}$", description="Short clip ID.")
     url: str = Field(min_length=8, max_length=800, description="Direct MP4 clip URL.")
+    start_seconds: float | None = Field(None, alias="desde_s", ge=0, le=14400, exclude_if=lambda value: value is None)
+    end_seconds: float | None = Field(None, alias="hasta_s", gt=0, le=14400, exclude_if=lambda value: value is None)
     subject: str = Field(alias="muestra", min_length=5, max_length=300, description="What the clip actually shows.")
     license: str = Field(alias="licencia", min_length=2, max_length=300)
     credit: str = Field(alias="credito", min_length=2, max_length=300)

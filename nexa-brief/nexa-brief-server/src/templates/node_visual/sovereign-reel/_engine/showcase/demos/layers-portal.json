@@ -1,133 +1,133 @@
 {
-  "engine": "sovereign",
-  "version": 1,
-  "duration": 4,
-  "fps": 30,
-  "palette": "soviet",
-  "finish": {
-    "look": "clean"
-  },
-  "assets": {
-    "skyline-sky": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/skyline-sky.webp",
-    "skyline-city": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/skyline-city.webp"
-  },
-  "textures": {},
-  "shots": [
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 4,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {
+  "skyline-sky": "../../../assets/art/skyline-sky.webp",
+  "skyline-city": "../../../assets/art/skyline-city.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "outside",
+   "label": "exterior",
+   "t0": 0,
+   "t1": 4,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1.05
+     }
+    ]
+   },
+   "layers": [
     {
-      "id": "outside",
-      "label": "exterior",
-      "t0": 0,
-      "t1": 4,
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "x": 0,
-            "y": 0,
-            "zoom": 1.05
-          }
-        ]
-      },
-      "layers": [
-        {
-          "type": "image",
-          "asset": "skyline-sky",
-          "fit": "cover",
-          "overscan": 1.1,
-          "sat": 0.5
-        },
-        {
-          "type": "image",
-          "asset": "skyline-city",
-          "fit": "cover",
-          "overscan": 1.1,
-          "sat": 0.6
-        },
-        {
-          "type": "flag",
-          "x": -5.6,
-          "y": -0.6,
-          "w": 6,
-          "rot": -14,
-          "cloth": {
-            "field": "@red",
-            "ratio": 2,
-            "emblems": [
-              {
-                "id": "star-outline",
-                "x": 0.17,
-                "y": 0.14,
-                "size": 0.15,
-                "color": "@gold"
-              },
-              {
-                "id": "hammer-sickle",
-                "x": 0.165,
-                "y": 0.37,
-                "size": 0.36,
-                "color": "@gold"
-              }
-            ]
-          },
-          "pole": {
-            "width": 0.12,
-            "length": 9,
-            "color": "#1d1511"
-          },
-          "wind": {
-            "amp": 0.42,
-            "freq": 1.55,
-            "speed": 1.05,
-            "droop": 0.14,
-            "curl": 0.35
-          },
-          "light": 1.6
-        }
-      ]
+     "type": "image",
+     "asset": "skyline-sky",
+     "fit": "cover",
+     "overscan": 1.1,
+     "sat": 0.5
     },
     {
-      "id": "demo",
-      "label": "demo",
-      "t0": 0,
-      "t1": 4,
-      "bg": "#f4efe4",
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "x": 0,
-            "y": 0,
-            "zoom": 1,
-            "rot": 0
-          }
-        ]
-      },
-      "layers": [
-        {
-          "type": "solid",
-          "top": "#20160f",
-          "bottom": "#0b0806"
-        },
-        {
-          "type": "portal",
-          "shot": "outside",
-          "x": 0,
-          "y": -0.2,
-          "w": 11,
-          "rot": -2,
-          "anim": [
-            {
-              "t": 0,
-              "s": 0.92
-            },
-            {
-              "t": 4,
-              "s": 1.0
-            }
-          ]
-        }
+     "type": "image",
+     "asset": "skyline-city",
+     "fit": "cover",
+     "overscan": 1.1,
+     "sat": 0.6
+    },
+    {
+     "type": "flag",
+     "x": -5.6,
+     "y": -0.6,
+     "w": 6,
+     "rot": -14,
+     "cloth": {
+      "field": "@red",
+      "ratio": 2,
+      "emblems": [
+       {
+        "id": "star-outline",
+        "x": 0.17,
+        "y": 0.14,
+        "size": 0.15,
+        "color": "@gold"
+       },
+       {
+        "id": "hammer-sickle",
+        "x": 0.165,
+        "y": 0.37,
+        "size": 0.36,
+        "color": "@gold"
+       }
       ]
+     },
+     "pole": {
+      "width": 0.12,
+      "length": 9,
+      "color": "#1d1511"
+     },
+     "wind": {
+      "amp": 0.42,
+      "freq": 1.55,
+      "speed": 1.05,
+      "droop": 0.14,
+      "curl": 0.35
+     },
+     "light": 1.6
     }
-  ],
-  "transitions": []
+   ]
+  },
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 4,
+   "bg": "#f4efe4",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "solid",
+     "top": "#20160f",
+     "bottom": "#0b0806"
+    },
+    {
+     "type": "portal",
+     "shot": "outside",
+     "x": 0,
+     "y": -0.2,
+     "w": 11,
+     "rot": -2,
+     "anim": [
+      {
+       "t": 0,
+       "s": 0.92
+      },
+      {
+       "t": 4,
+       "s": 1.0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "transitions": []
 }

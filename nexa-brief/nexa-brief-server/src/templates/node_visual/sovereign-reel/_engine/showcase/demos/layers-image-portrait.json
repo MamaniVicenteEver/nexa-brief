@@ -1,65 +1,65 @@
 {
-  "engine": "sovereign",
-  "version": 1,
-  "duration": 4,
-  "fps": 30,
-  "palette": "soviet",
-  "finish": {
-    "look": "clean"
-  },
-  "assets": {
-    "leader": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/media/leader-1942.webp"
-  },
-  "textures": {},
-  "shots": [
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 4,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {
+  "leader": "../../../assets/media/leader-1942.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 4,
+   "bg": "#e9dcc0",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
     {
-      "id": "demo",
-      "label": "demo",
-      "t0": 0,
-      "t1": 4,
-      "bg": "#e9dcc0",
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "x": 0,
-            "y": 0,
-            "zoom": 1,
-            "rot": 0
-          }
-        ]
+     "type": "image",
+     "asset": "leader",
+     "fit": "rect",
+     "x": 0,
+     "y": 0.6,
+     "h": 9.6,
+     "sat": 0,
+     "contrast": 1.18,
+     "tint": "#f1e2c8",
+     "mask": {
+      "cx": 0.5,
+      "cy": 0.48,
+      "rx": 0.55,
+      "ry": 0.56,
+      "soft": 0.45
+     },
+     "anim": [
+      {
+       "t": 0,
+       "s": 1
       },
-      "layers": [
-        {
-          "type": "image",
-          "asset": "leader",
-          "fit": "rect",
-          "x": 0,
-          "y": 0.6,
-          "h": 9.6,
-          "sat": 0,
-          "contrast": 1.18,
-          "tint": "#f1e2c8",
-          "mask": {
-            "cx": 0.5,
-            "cy": 0.48,
-            "rx": 0.55,
-            "ry": 0.56,
-            "soft": 0.45
-          },
-          "anim": [
-            {
-              "t": 0,
-              "s": 1
-            },
-            {
-              "t": 4,
-              "s": 1.05
-            }
-          ]
-        }
-      ]
+      {
+       "t": 4,
+       "s": 1.05
+      }
+     ]
     }
-  ],
-  "transitions": []
+   ]
+  }
+ ],
+ "transitions": []
 }

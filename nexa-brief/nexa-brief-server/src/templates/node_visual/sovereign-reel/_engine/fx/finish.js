@@ -3,7 +3,7 @@
 export const FS_FINISH = `#version 300 es
 precision highp float;
 uniform sampler2D u_src; uniform vec2 u_res; uniform float u_frame,u_t;
-uniform float u_mode,u_sat,u_contrast,u_bright,u_warm,u_redKeep,u_blueKeep,u_vig,u_vigSoft,u_grain,u_grainSize,u_flicker,u_dust,u_scratch,u_weave,u_letter,u_ca,u_fade;
+uniform float u_mode,u_sat,u_contrast,u_bright,u_warm,u_redKeep,u_blueKeep,u_vig,u_vigSoft,u_grain,u_grainSize,u_flicker,u_dust,u_scratch,u_weave,u_letter,u_ca,u_fade,u_gate,u_leak;
 uniform vec3 u_paper,u_ink; uniform vec4 u_tint;
 in vec2 v_uv; out vec4 o;
 float h11(float n){ return fract(sin(n*127.1)*43758.5453); }
@@ -35,6 +35,10 @@ void main(){
     float m=smoothstep(rad,rad*.3,d); c=mix(c, hc<u_dust*.02?vec3(.95,.9,.8):vec3(.08,.06,.05), m*.7); }
   // rayas verticales
   for(int i=0;i<2;i++){ float hi=h11(fr*3.1+float(i)*9.7); if(hi<u_scratch){ float x=h11(fr*7.3+float(i)); float w=1.2/u_res.x; float m=smoothstep(w,0.,abs(uv.x-x))*(.5+.5*sin(uv.y*40.+fr)); c=mix(c,vec3(.92,.88,.8),m*.35); } }
+  // ventanilla del proyector: esquinas redondeadas oscuras que tiemblan un poco
+  if(u_gate>0.){ vec2 g2=abs(v_uv-.5)*2.; vec2 e=max(g2-vec2(.84,.78),0.)/vec2(.16,.22); float gd=length(e)+(h11(fr*.7)-.5)*.05; c*=1.-u_gate*smoothstep(.1,1.,gd); }
+  // fuga de luz cálida que deriva por el cuadro
+  if(u_leak>0.){ float ph=u_t*.23; vec2 lp=vec2(-.1+.25*sin(ph*1.3),.2+.5*sin(ph*.7+1.)); float ld=length((v_uv-lp)*vec2(u_res.x/u_res.y,1.)); c+=u_leak*(.55+.45*sin(u_t*.9+sin(u_t*.37)*2.))*vec3(1.,.42,.12)*exp(-ld*ld*3.); }
   c=mix(c,vec3(0.),u_fade);
   if(u_letter>0.){ float bar=(1.-(u_res.x/u_res.y)/u_letter)*.5; if(bar>0.&&(v_uv.y<bar||v_uv.y>1.-bar)) c=vec3(0.); }
   o=vec4(clamp(c,0.,1.),1.);
@@ -46,7 +50,7 @@ export function finishUniforms(R, F, frame, t, w, h) {
     u_res: [w, h], u_frame: frame, u_t: t, u_mode: MODES[F.grade] ?? 0, u_sat: F.saturation ?? 1, u_contrast: F.contrast ?? 1, u_bright: F.brightness ?? 0,
     u_warm: F.warmth ?? 0, u_redKeep: F.redKeep ?? 1, u_blueKeep: F.blueKeep ?? 0, u_vig: F.vignette ?? 0.5, u_vigSoft: F.vignetteSoft ?? 0.55, u_grain: F.grain ?? 0.08,
     u_grainSize: F.grainSize ?? 1.5, u_flicker: F.flicker ?? 0.04, u_dust: F.dust ?? 0.5, u_scratch: F.scratches ?? 0.15, u_weave: F.weave ?? 1.2,
-    u_letter: F.letterbox ?? 0, u_ca: F.aberration ?? 0, u_fade: F.fade ?? 0,
+    u_letter: F.letterbox ?? 0, u_ca: F.aberration ?? 0, u_fade: F.fade ?? 0, u_gate: F.gate ?? 0, u_leak: F.leak ?? 0,
     u_paper: R.rgba(F.paper || '@paper').slice(0, 3), u_ink: R.rgba(F.ink || '@ink').slice(0, 3), u_tint: R.rgba(F.tint || '#000000', F.tintAmount ?? 0),
   };
 }

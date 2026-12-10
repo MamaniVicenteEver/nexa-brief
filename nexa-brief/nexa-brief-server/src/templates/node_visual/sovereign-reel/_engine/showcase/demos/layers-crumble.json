@@ -1,0 +1,76 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 3.4,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "cortometraje"
+ },
+ "assets": {
+  "statue-pair": "/api/v1/explainer/files/productions/node_visual/sovereign-oriente/assets/art/statue-pair.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 3.4,
+   "bg": "#f4efe4",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "sunburst",
+     "x": 3.0,
+     "y": 2.0,
+     "size": 42,
+     "count": 28,
+     "colorA": "#d9e4d6",
+     "colorB": "#6f9c95",
+     "core": "#f4f2e6",
+     "coreAlpha": 0.5,
+     "glow": 0.14,
+     "spin": 0.004
+    },
+    {
+     "type": "crumble",
+     "asset": "statue-pair",
+     "fit": "rect",
+     "x": 0,
+     "y": 0.4,
+     "h": 8.8,
+     "region": [
+      0.0,
+      0.0,
+      1.0,
+      0.86
+     ],
+     "grid": [
+      22,
+      26
+     ],
+     "at": 0.6,
+     "dur": 1.8,
+     "dir": [
+      1,
+      -0.35
+     ],
+     "speed": 2.4,
+     "seed": 5
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

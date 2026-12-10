@@ -92,6 +92,33 @@ L["particles"]["params"]["preset"] = "dust | embers | sparks | bubbles | debris 
 L["particles"]["params"]["bursts"] = "[{at, x, y, color, color2, count 140, speed 3.2, life 2.2, rise .7, from 4.8, size}] — fireworks: cohete que sube y estalla"
 for v in L.values(): v["defaults"] = {}
 
+
+# ---- capas del frente (layers/front.js), añadidas con «Soviet Union Edit» (episodio sovereign-oriente)
+L["extrude"] = {"category": "front", "label": "Titular 3D extruido", "summary": "Letras de bloque con volumen (extrusión en una dirección), cara con degradado y desgaste de cartel, en perspectiva. Cirílico con SovereignDisplay y chino/japonés con SovereignCJK.",
+  "params": {"text": "texto (\\n = otra línea)", "font": "SovereignDisplay | SovereignCJK", "weight": "900", "x": "0", "y": "0", "h": "1.6 — alto total del bloque en escenario",
+             "color": "@paper — cara", "colorTop": "color de la cara arriba (degradado)", "side": "@redDark — color del canto", "sideDark": "color del canto al fondo (por defecto más oscuro)",
+             "depth": "0.16 — largo de la extrusión (fracción del alto de letra)", "dir": "[0.5, 0.85] — hacia dónde sale el volumen", "outline": "0 — trazo de la cara", "outlineColor": "#000000",
+             "letterSpacing": "0", "lineHeight": "1.12", "align": "center | left | right", "wear": "0.35 — desgaste (0 limpio)", "seed": "3",
+             "taper": "1 — ancho del borde superior (<1 se aleja arriba)", "skew": "0 — desplaza el borde superior", "rot": "0", "corners": "[[x,y] TL, TR, BR, BL] — perspectiva libre", **IMAGE_LOOK}, "defaults": {}}
+L["flames"] = {"category": "front", "label": "Llamas de cartel", "summary": "Fuego en tres tintas planas (serigrafía) que sube y lame en lenguas, hasta 8 focos. Tanques ardiendo, ciudades, frentes.",
+  "params": {"sources": "[[x, y, ancho, alto], ...] — base de cada foco", "x": "0", "y": "0", "w": "16", "h": "9 — rectángulo de dibujo",
+             "outer": "#c4461c", "mid": "#e8a531", "core": "#f6dc7a", "alpha": "1", "speed": "1.4", "scale": "1", "lick": "0.5 — vaivén de las lenguas", "soft": "0.025 — borde de las tintas"}, "defaults": {}}
+L["bombs"] = {"category": "front", "label": "Bombas en caída", "summary": "Rosarios de bombas que se sueltan desde un avión en vuelo y caen con gravedad, el morro siguiendo la velocidad. Sprite procedural o propio.",
+  "params": {"emitters": "[{from, to, dur, delay, at, count, interval, offset:[x,y], size}] — mismo recorrido que el avión", "at": "0 — s del primer lanzamiento",
+             "count": "6", "interval": "0.14 — s entre bombas", "gravity": "5", "drop": "0.4 — velocidad inicial hacia abajo", "inherit": "0.6 — velocidad horizontal heredada del avión",
+             "spread": "0.1", "size": "0.45", "life": "3", "asset": "sprite propio (morro a la derecha)", "tint": "#ffffff"}, "defaults": {}}
+L["water"] = {"category": "front", "label": "Agua con reflejos", "summary": "Superficie de mar o puerto en perspectiva (horizonte en el borde superior del rectángulo) con oleaje, brillos alargados y franja de luz reflejada. Flotas nocturnas, bahías.",
+  "params": {"x": "0", "y": "2.5", "w": "18", "h": "5", "color": "#0d0c0b — agua cerca", "far": "#4a4438 — agua en el horizonte", "glint": "#e8dcc2 — brillos",
+             "glints": "0.9", "band": "0.35 — ancho de la franja de luz", "bandX": "0.5 — posición de la franja (0..1)", "speed": "0.35", "scale": "1", "perspective": "3", "edge": "0.08 — fundido en el horizonte"}, "defaults": {}}
+L["lens"] = {"category": "front", "label": "Lente con vista", "summary": "Cristales redondos (prismáticos, mira, catalejo) que muestran otro plano o imagen con distorsión de barril, aberración, viñeta y brillo de vidrio. Va encima de la figura que sostiene la óptica.",
+  "params": {"lenses": "[{x, y, r, zoom, center:[u,v], opacity}] — un círculo por cristal", "shot": "id del plano que se ve dentro", "asset": "o imagen fija", "time": "global | local", "offset": "0",
+             "size": "[1280, 720]", "zoom": "1", "center": "[0.5, 0.5] — punto de la vista en el centro del cristal", "distort": "0.25", "aberration": "0.012", "vignette": "0.6",
+             "rim": "0.12 — anillo oscuro", "rimColor": "#050403", "rimAlpha": "0.92", "glare": "0.6 — brillo del cristal", "tint": "#ffffff"}, "defaults": {}}
+L["crumble"] = {"category": "front", "label": "Derrumbe en trozos", "summary": "Una imagen (estatua, muro, cartel) se parte en una rejilla de trozos que se sueltan en una dirección, giran y caen con gravedad. La zona fuera de region queda firme.",
+  "params": {"asset": "medio con alfa", "fit": "cover | contain | rect", "x": "0", "y": "0", "w": "ancho", "h": "alto", "region": "[u0, v0, u1, v1] — parte que se derrumba (0..1 de la imagen)",
+             "grid": "[26, 30] — columnas y filas de trozos", "at": "0.5 — s locales del primer trozo", "dur": "2.5 — s que tarda en propagarse", "dir": "[1, -0.4] — hacia dónde salen (empieza por el lado opuesto)",
+             "jitter": "0.35", "speed": "2.2", "gravity": "7", "spin": "540 — grados por s", "life": "1.8", "overlap": "0.08", "seed": "5", "tint": "#ffffff"}, "defaults": {}}
+
 TR = {
   "crossfade": {"label": "Fundido", "summary": "Mezcla A→B; con from/to null funde desde/hacia color.", "params": {"color": "#000000"}},
   "fade": {"label": "Fundido a color", "summary": "A→color→B con un respiro.", "params": {"color": "#000000", "hold": "0.1"}},
@@ -103,12 +130,13 @@ TR = {
   "iris": {"label": "Iris de noticiero", "summary": "Círculo que se cierra sobre A hasta el color y se abre sobre B (noticiero de época).", "params": {"center": "[0.5, 0.5]", "color": "#000000", "rim": "0.012", "rimColor": "@paper", "rimAlpha": "0.9"}},
   "cover": {"label": "Telón", "summary": "Capas que cruzan la pantalla (tela roja, pilar, olas); el corte ocurre en switch, tapado.", "params": {"switch": "0.5 — fracción del corte", "layers": "[capas con fixed:true y anim]"}},
   "cut": {"label": "Corte", "summary": "Corte seco en switch, con capas opcionales encima.", "params": {"switch": "0.5", "layers": "[]"}},
+  "glitch": {"label": "Fallo de señal", "summary": "Franjas horizontales desplazadas, canales RGB separados y líneas de ruido; el corte se reparte entre franjas (usar ease: linear).", "params": {"slices": "18", "shift": "0.12", "split": "0.012", "steps": "10 — cambios de patrón durante el corte", "bars": "0.6 — líneas de ruido", "seed": "1"}},
 }
-FINISH = {"look": "trailer | poster | poster-rwb | red-black | noir | sepia | clean (presets/looks.json)",
+FINISH = {"look": "trailer | poster | poster-rwb | red-black | noir | sepia | clean | cortometraje (presets/looks.json)",
   "grade": "none | sepia | redblack | bw | poster", "saturation": "1", "redKeep": "1 — cuánto rojo se salva en redblack/bw/poster", "blueKeep": "0 — cuánto azul se salva en poster (1 en poster-rwb: banderas de tres colores)",
   "contrast": "1", "brightness": "0", "warmth": "0", "tint": "color", "tintAmount": "0", "paper": "@paper", "ink": "@ink",
   "vignette": "0.5", "vignetteSoft": "0.55", "grain": "0.08", "grainSize": "1.5", "flicker": "0.04", "dust": "0.5", "scratches": "0.15",
-  "weave": "1.2 — vaivén de proyector (px)", "letterbox": "0 — relación de bandas (ej. 2.39)", "aberration": "0", "fade": "0"}
+  "weave": "1.2 — vaivén de proyector (px)", "letterbox": "0 — relación de bandas (ej. 2.39)", "aberration": "0", "fade": "0", "gate": "0 — ventanilla de proyector (esquinas oscuras que tiemblan)", "leak": "0 — fuga de luz cálida que deriva"}
 SCENE = {"engine": "sovereign", "duration": "s", "fps": "30", "palette": "soviet | usa | empire | mono | default (presets/palettes.json)", "paletteOverrides": "{clave: color}",
   "finish": "acabado global (ver finish)", "assets": "{clave: ruta relativa a assets/}", "textures": "{nombre: {type: poster | flag | star | text, ...}}",
   "shots": "[{id, label, t0, t1, layers, camera:{keys:[{t,x,y,zoom,rot,ease}], shake:[{at,amp,dur}], drift:{x,y,rot}}, portrait:{x,y,zoom}, finish, bg}]",
@@ -119,6 +147,6 @@ cat = {"engine": "sovereign", "version": 1, "title": "Sovereign",
   "common": COMMON, "layers": L, "transitions": TR, "finish": FINISH, "scene": SCENE,
   "textures": {"poster": "{width, height, paper, age, frame:[x,y,w,h], layers:[{image, ax, ay}], emblems:[...], headline:{text, size, y, rot, color, letterSpacing}}",
                "flag": "{field, ratio, stripes, emblems, image}", "star": "{size, light, dark}", "text": "{text, color, stroke, ...}"},
-  "emblems": "presets/emblems.json (hammer-sickle, star-outline) + 'star' procedural", "fonts": {"SovereignDisplay": "fonts/Oswald-700.ttf (OFL)"}}
+  "emblems": "presets/emblems.json (hammer-sickle, star-outline) + 'star' procedural", "fonts": {"SovereignDisplay": "fonts/Oswald-700.ttf (OFL) — latín y cirílico", "SovereignCJK": "fonts/NotoSerifTC-Black.subset.woff2 (OFL) — chino frecuente y kana; se carga solo si una capa la pide"}}
 json.dump(cat, open(E + '/catalog.json', 'w'), ensure_ascii=False, indent=1)
 print(len(L), 'capas', len(TR), 'transiciones')

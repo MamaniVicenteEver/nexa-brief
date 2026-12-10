@@ -1,83 +1,83 @@
 {
-  "engine": "sovereign",
-  "version": 1,
-  "duration": 2,
-  "fps": 30,
-  "palette": "soviet",
-  "finish": {
-    "look": "poster"
-  },
-  "assets": {
-    "art-bg": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/art-bg.webp",
-    "art-crew": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/art-crew.webp",
-    "art-sandbags": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/art-sandbags.webp"
-  },
-  "textures": {},
-  "shots": [
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 2,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "poster"
+ },
+ "assets": {
+  "art-bg": "../../../assets/art/art-bg.webp",
+  "art-crew": "../../../assets/art/art-crew.webp",
+  "art-sandbags": "../../../assets/art/art-sandbags.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 2,
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -1.0,
+      "y": -0.5,
+      "zoom": 1.18
+     }
+    ],
+    "shake": [
+     {
+      "at": 0.3,
+      "amp": 0.16,
+      "dur": 0.6
+     },
+     {
+      "at": 1.2,
+      "amp": 0.12,
+      "dur": 0.5
+     }
+    ]
+   },
+   "layers": [
     {
-      "id": "demo",
-      "label": "demo",
-      "t0": 0,
-      "t1": 2,
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "x": -1.0,
-            "y": -0.5,
-            "zoom": 1.18
-          }
-        ],
-        "shake": [
-          {
-            "at": 0.3,
-            "amp": 0.16,
-            "dur": 0.6
-          },
-          {
-            "at": 1.2,
-            "amp": 0.12,
-            "dur": 0.5
-          }
-        ]
-      },
-      "layers": [
-        {
-          "type": "image",
-          "asset": "art-bg",
-          "fit": "cover",
-          "overscan": 1.12,
-          "depth": -0.12
-        },
-        {
-          "type": "image",
-          "asset": "art-crew",
-          "fit": "cover",
-          "overscan": 1.12,
-          "depth": 0.12
-        },
-        {
-          "type": "image",
-          "asset": "art-sandbags",
-          "fit": "cover",
-          "overscan": 1.12,
-          "depth": 0.32
-        },
-        {
-          "type": "flash",
-          "x": -7.1,
-          "y": -4.0,
-          "at": [
-            0.3,
-            1.2
-          ],
-          "size": 4.2,
-          "dur": 0.3,
-          "rot": -35,
-          "depth": 0.12
-        }
-      ]
+     "type": "image",
+     "asset": "art-bg",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": -0.12
+    },
+    {
+     "type": "image",
+     "asset": "art-crew",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": 0.12
+    },
+    {
+     "type": "image",
+     "asset": "art-sandbags",
+     "fit": "cover",
+     "overscan": 1.12,
+     "depth": 0.32
+    },
+    {
+     "type": "flash",
+     "x": -7.1,
+     "y": -4.0,
+     "at": [
+      0.3,
+      1.2
+     ],
+     "size": 4.2,
+     "dur": 0.3,
+     "rot": -35,
+     "depth": 0.12
     }
-  ],
-  "transitions": []
+   ]
+  }
+ ],
+ "transitions": []
 }

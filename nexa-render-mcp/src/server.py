@@ -1,6 +1,8 @@
 """Register the MCP tools. This server exposes no resources, prompts, or diagnostics."""
 from __future__ import annotations
 
+import asyncio
+
 from mcp.server.auth.settings import AuthSettings, ClientRegistrationOptions, RevocationOptions
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
@@ -13,6 +15,7 @@ from .gateway.backend_client import Backend
 from .gateway.schedule_client import ScheduleBackend
 from .security.rate_limit import RateLimiter
 from .store.jobs import Store
+from .store.uploads import UploadError, Uploads
 from .tools import catalog, production, v2, image_posts, schedule
 
 INSTRUCTIONS = (
@@ -43,6 +46,8 @@ INSTRUCTIONS = (
     "`v2_search_atlas_components` and `v2_get_atlas_component` in v2, or "
     "`buscar_componentes_atlas` and `consultar_componente_atlas` in the legacy workflow. "
     "For a completed video, use `v2_get_language_edition` and `v2_create_language_edition` with its job ID and en-US or pt-BR. "
+    "To submit an image you generated or hold locally, call `v2_request_media_upload`, PUT the file to the "
+    "returned URL, and pass its `upload_id` to `v2_submit_media`. "
     "Follow each design's human review requirement. Use Schedule tools to plan recording and publication "
     "with the corresponding explicit permissions."
 )
@@ -50,7 +55,8 @@ INSTRUCTIONS = (
 
 def build(settings: Settings) -> FastMCP:
     ctx = RequestContext(settings=settings, store=Store(settings.data_dir / "mcp.db"),
-                         backend=Backend(settings), limiter=RateLimiter(settings.requests_per_minute))
+                         backend=Backend(settings), limiter=RateLimiter(settings.requests_per_minute),
+                         uploads=Uploads(settings.data_dir / "uploads"))
     provider = NexaOAuthProvider(settings.data_dir / "oauth.db", ApiKeyVerifier(settings.api_keys_file),
                                  settings.public_url)
     default_scopes = ["video:create", "video:read", "image:create", "image:read"]
@@ -83,6 +89,25 @@ def build(settings: Settings) -> FastMCP:
     @mcp.custom_route("/consent", methods=["GET", "POST"], include_in_schema=False)
     async def consent(request):
         return await provider.handle_consent(request)
+
+    @mcp.custom_route("/uploads/{upload_id}", methods=["PUT"], include_in_schema=False)
+    async def upload(request):
+        """Receive one image for an upload slot. The unguessable slot ID is the credential."""
+        from starlette.responses import JSONResponse
+        limit = ctx.uploads.max_bytes
+        declared = request.headers.get("content-length")
+        if declared is not None and (not declared.isdigit() or int(declared) > limit):
+            return JSONResponse({"error": "ERR_TOO_LARGE"}, status_code=413)
+        body = bytearray()
+        async for chunk in request.stream():
+            body += chunk
+            if len(body) > limit:
+                return JSONResponse({"error": "ERR_TOO_LARGE"}, status_code=413)
+        try:
+            result = await asyncio.to_thread(ctx.uploads.receive, request.path_params["upload_id"], bytes(body))
+        except UploadError as exc:
+            return JSONResponse({"error": "ERR_INVALID_INPUT", "issue": str(exc)}, status_code=400)
+        return JSONResponse({"ok": True, **result})
 
     catalog.register(mcp, ctx)
     production.register(mcp, ctx)

@@ -1,0 +1,91 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 3,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "cortometraje"
+ },
+ "assets": {
+  "solid-front": "/api/v1/explainer/files/productions/node_visual/sovereign-oriente/assets/art/solid-front.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 3,
+   "bg": "#f4efe4",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "sunburst",
+     "x": 0,
+     "y": 3.6,
+     "size": 42,
+     "count": 32,
+     "colorA": "#efd8a8",
+     "colorB": "#c9473a",
+     "core": "#fff4dc",
+     "coreAlpha": 0.6,
+     "glow": 0.2,
+     "spin": -0.005
+    },
+    {
+     "type": "extrude",
+     "text": "СОЛИДАРНОСТЬ С НАШИМИ\nКИТАЙСКИМИ ТОВАРИЩАМИ",
+     "x": 0,
+     "y": -2.6,
+     "h": 2.5,
+     "color": "#f6ecd2",
+     "side": "#7e110c",
+     "sideDark": "#300605",
+     "depth": 0.14,
+     "dir": [
+      0.4,
+      0.9
+     ],
+     "letterSpacing": 0.02,
+     "seed": 11,
+     "anim": [
+      {
+       "t": 0,
+       "y": -1.0,
+       "o": 0
+      },
+      {
+       "t": 0.4,
+       "y": 0,
+       "o": 1,
+       "ease": "outBack"
+      }
+     ],
+     "portrait": {
+      "h": 0.85
+     }
+    },
+    {
+     "type": "image",
+     "asset": "solid-front",
+     "fit": "rect",
+     "x": 0,
+     "y": 2.3,
+     "h": 6.6
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

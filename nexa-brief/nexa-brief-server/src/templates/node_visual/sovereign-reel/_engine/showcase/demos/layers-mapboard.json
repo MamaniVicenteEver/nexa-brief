@@ -1,246 +1,246 @@
 {
-  "engine": "sovereign",
-  "version": 1,
-  "duration": 3.6,
-  "fps": 30,
-  "palette": "soviet",
-  "finish": {
-    "look": "clean"
-  },
-  "assets": {
-    "token-red": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/ficha-red.webp",
-    "token-eagle": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/ficha-eagle.webp"
-  },
-  "textures": {},
-  "shots": [
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 3.6,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {
+  "token-red": "../../../assets/art/token-red.webp",
+  "token-eagle": "../../../assets/art/token-eagle.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 3.6,
+   "bg": "#0d0b0a",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0.6,
+      "y": 0.6,
+      "zoom": 1.12,
+      "rot": -2.5
+     },
+     {
+      "t": 3.6,
+      "x": -0.2,
+      "y": 0.1,
+      "zoom": 1.2,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
     {
-      "id": "demo",
-      "label": "demo",
-      "t0": 0,
-      "t1": 3.6,
-      "bg": "#0d0b0a",
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "x": 0.6,
-            "y": 0.6,
-            "zoom": 1.12,
-            "rot": -2.5
-          },
-          {
-            "t": 3.6,
-            "x": -0.2,
-            "y": 0.1,
-            "zoom": 1.2,
-            "rot": 0
-          }
-        ]
-      },
-      "layers": [
-        {
-          "type": "solid",
-          "top": "#0a0d16",
-          "bottom": "#020203"
-        },
-        {
-          "type": "mapboard",
-          "bbox": [
-            [
-              4,
-              40
-            ],
-            [
-              58,
-              62
-            ]
-          ],
-          "angle": -90,
-          "sea": "#121318",
-          "land": "#3b3833",
-          "border": "#0b0a09",
-          "groups": [
-            {
-              "id": "soviet",
-              "countries": [
-                "Russia",
-                "Ukraine",
-                "Belarus",
-                "Lithuania",
-                "Latvia",
-                "Estonia",
-                "Moldova",
-                "Georgia",
-                "Armenia",
-                "Azerbaijan",
-                "Kazakhstan"
-              ],
-              "color": "@red",
-              "side": "#4a0806",
-              "highlight": "#ff8a70"
-            },
-            {
-              "id": "axis",
-              "countries": [
-                "Germany",
-                "Poland",
-                "Austria",
-                "Czechia",
-                "Slovakia",
-                "Hungary",
-                "Romania",
-                "Bulgaria",
-                "Netherlands",
-                "Belgium",
-                "Luxembourg",
-                "France",
-                "Denmark",
-                "Norway",
-                "Italy",
-                "Slovenia",
-                "Croatia",
-                "Serbia",
-                "Bosnia and Herz.",
-                "Montenegro",
-                "Albania",
-                "Greece",
-                "North Macedonia",
-                "Finland"
-              ],
-              "color": "#2b2927",
-              "side": "#0d0c0b",
-              "grid": {
-                "color": "#e6e0d4",
-                "alpha": 0.55,
-                "size": 0.03,
-                "width": 2
-              }
-            }
-          ],
-          "arrows": [
-            {
-              "path": [
-                [
-                  37.6,
-                  55.7
-                ],
-                [
-                  32.0,
-                  54.6
-                ],
-                [
-                  27.5,
-                  53.9
-                ],
-                [
-                  21.0,
-                  52.2
-                ],
-                [
-                  14.5,
-                  52.5
-                ]
-              ],
-              "t0": 0.6,
-              "t1": 2.6,
-              "width": 0.03
-            },
-            {
-              "path": [
-                [
-                  44.5,
-                  48.7
-                ],
-                [
-                  36.2,
-                  49.9
-                ],
-                [
-                  30.5,
-                  50.4
-                ],
-                [
-                  24.0,
-                  49.8
-                ],
-                [
-                  19.0,
-                  47.5
-                ]
-              ],
-              "t0": 0.9,
-              "t1": 2.8,
-              "width": 0.026
-            },
-            {
-              "path": [
-                [
-                  30.3,
-                  59.9
-                ],
-                [
-                  24.1,
-                  56.9
-                ],
-                [
-                  19.0,
-                  54.8
-                ]
-              ],
-              "t0": 1.2,
-              "t1": 2.7,
-              "width": 0.022
-            }
-          ],
-          "tokens": [
-            {
-              "asset": "token-red",
-              "at": [
-                41.0,
-                53.5
-              ],
-              "height": 3.1,
-              "rise": {
-                "at": 0.0,
-                "dur": 0.5
-              }
-            },
-            {
-              "asset": "token-eagle",
-              "at": [
-                12.5,
-                51.5
-              ],
-              "height": 2.4,
-              "break": {
-                "at": 2.95,
-                "dur": 0.6,
-                "color": "#b8904c"
-              }
-            }
-          ],
-          "corners": [
-            [
-              -10.5,
-              -2.6
-            ],
-            [
-              10.5,
-              -2.6
-            ],
-            [
-              17.5,
-              6.8
-            ],
-            [
-              -17.5,
-              6.8
-            ]
-          ],
-          "bias": 0.2
-        }
+     "type": "solid",
+     "top": "#0a0d16",
+     "bottom": "#020203"
+    },
+    {
+     "type": "mapboard",
+     "bbox": [
+      [
+       4,
+       40
+      ],
+      [
+       58,
+       62
       ]
+     ],
+     "angle": -90,
+     "sea": "#121318",
+     "land": "#3b3833",
+     "border": "#0b0a09",
+     "groups": [
+      {
+       "id": "soviet",
+       "countries": [
+        "Russia",
+        "Ukraine",
+        "Belarus",
+        "Lithuania",
+        "Latvia",
+        "Estonia",
+        "Moldova",
+        "Georgia",
+        "Armenia",
+        "Azerbaijan",
+        "Kazakhstan"
+       ],
+       "color": "@red",
+       "side": "#4a0806",
+       "highlight": "#ff8a70"
+      },
+      {
+       "id": "axis",
+       "countries": [
+        "Germany",
+        "Poland",
+        "Austria",
+        "Czechia",
+        "Slovakia",
+        "Hungary",
+        "Romania",
+        "Bulgaria",
+        "Netherlands",
+        "Belgium",
+        "Luxembourg",
+        "France",
+        "Denmark",
+        "Norway",
+        "Italy",
+        "Slovenia",
+        "Croatia",
+        "Serbia",
+        "Bosnia and Herz.",
+        "Montenegro",
+        "Albania",
+        "Greece",
+        "North Macedonia",
+        "Finland"
+       ],
+       "color": "#2b2927",
+       "side": "#0d0c0b",
+       "grid": {
+        "color": "#e6e0d4",
+        "alpha": 0.55,
+        "size": 0.03,
+        "width": 2
+       }
+      }
+     ],
+     "arrows": [
+      {
+       "path": [
+        [
+         37.6,
+         55.7
+        ],
+        [
+         32.0,
+         54.6
+        ],
+        [
+         27.5,
+         53.9
+        ],
+        [
+         21.0,
+         52.2
+        ],
+        [
+         14.5,
+         52.5
+        ]
+       ],
+       "t0": 0.6,
+       "t1": 2.6,
+       "width": 0.03
+      },
+      {
+       "path": [
+        [
+         44.5,
+         48.7
+        ],
+        [
+         36.2,
+         49.9
+        ],
+        [
+         30.5,
+         50.4
+        ],
+        [
+         24.0,
+         49.8
+        ],
+        [
+         19.0,
+         47.5
+        ]
+       ],
+       "t0": 0.9,
+       "t1": 2.8,
+       "width": 0.026
+      },
+      {
+       "path": [
+        [
+         30.3,
+         59.9
+        ],
+        [
+         24.1,
+         56.9
+        ],
+        [
+         19.0,
+         54.8
+        ]
+       ],
+       "t0": 1.2,
+       "t1": 2.7,
+       "width": 0.022
+      }
+     ],
+     "tokens": [
+      {
+       "asset": "token-red",
+       "at": [
+        41.0,
+        53.5
+       ],
+       "height": 3.1,
+       "rise": {
+        "at": 0.0,
+        "dur": 0.5
+       }
+      },
+      {
+       "asset": "token-eagle",
+       "at": [
+        12.5,
+        51.5
+       ],
+       "height": 2.4,
+       "break": {
+        "at": 2.95,
+        "dur": 0.6,
+        "color": "#b8904c"
+       }
+      }
+     ],
+     "corners": [
+      [
+       -10.5,
+       -2.6
+      ],
+      [
+       10.5,
+       -2.6
+      ],
+      [
+       17.5,
+       6.8
+      ],
+      [
+       -17.5,
+       6.8
+      ]
+     ],
+     "bias": 0.2
     }
-  ],
-  "transitions": []
+   ]
+  }
+ ],
+ "transitions": []
 }

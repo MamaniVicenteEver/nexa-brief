@@ -11,8 +11,17 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_vali
 from src.core.sound_design.models import SoundMixPlan
 
 Locale = Literal['en-US', 'es-419']
-ImageId = Annotated[str, StringConstraints(pattern=r'^arc-[a-z0-9][a-z0-9-]{0,35}$')]
+ImageId = Annotated[str, StringConstraints(pattern=r'^(?:arc|bg)-[a-z0-9][a-z0-9-]{0,35}$')]
+ClipId = Annotated[str, StringConstraints(pattern=r'^vid-[a-z0-9][a-z0-9-]{0,35}$')]
+SetId = Annotated[str, StringConstraints(pattern=r'^sets\.[a-z0-9][a-z0-9-]{0,40}$')]
+MusicId = Annotated[str, StringConstraints(pattern=r'^[A-Za-z0-9_-]{1,128}$')]
 Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=36)]
+Year = Annotated[str, StringConstraints(strip_whitespace=True, pattern=r'^[0-9]{1,4}(?:[-–][0-9]{1,4})?$')]
+PlaceName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=18)]
+# Plano mínimo por formato: el documental respira, el tráiler corta al ritmo de la música.
+MIN_SHOT = {'documentary': 2.0, 'trailer': 0.25}
+LENGTH = {'documentary': (120, 600), 'trailer': (30, 150)}
+MAX_SHOTS = {'documentary': 72, 'trailer': 120}
 CaptionText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=110)]
 
 
@@ -28,14 +37,28 @@ class Data(BaseModel):
 
 
 class Shot(Data):
-    seconds: float = Field(ge=2, le=28)
+    seconds: float = Field(ge=0.25, le=28, description='Seconds on screen. Documentary shots need at least 2.')
     title: Title | None = None
     subtitle: Title | None = None
 
 
+class Place(Data):
+    year: Year | None = Field(default=None, description='Small red year above the place name, for example 1937.')
+    name: PlaceName = Field(description='Large stencil place name in the lower left, for example CHINA.')
+
+
 class Archive(Shot):
     type: Literal['archive']
-    image: ImageId
+    image: ImageId | ClipId = Field(description='arc- photograph or vid- clip from available_media.')
+    start: float | None = Field(default=None, ge=0, le=20,
+                                description='vid- only: second inside the prepared clip where this shot begins.')
+    place: Place | None = Field(default=None, description='Optional year and place stamp over the shot.')
+
+    @model_validator(mode='after')
+    def clip_options(self):
+        if self.start is not None and not self.image.startswith('vid-'):
+            raise ValueError('start applies only to vid- clips')
+        return self
 
 
 class Poster(Shot):
@@ -116,18 +139,8 @@ class ReusableSet(Shot):
 
     type: Literal['set']
     seconds: float = Field(ge=0.25, le=28, description='Duración del escenario en segundos.')
-    component: Literal[
-        'sets.three-years', 'sets.barbarossa', 'sets.typhoon', 'sets.casualties',
-        'sets.stalingrad', 'sets.years', 'sets.allied', 'sets.seelow',
-        'sets.explosions', 'sets.seelow-top', 'sets.assault-cuts', 'sets.offensive', 'sets.train',
-        'sets.archive-1', 'sets.defenses', 'sets.banner', 'sets.target', 'sets.push',
-        'sets.stamp-1945', 'sets.old-young-weak', 'sets.street-war', 'sets.berlin-map', 'sets.street-assault',
-        'sets.archive-2', 'sets.reichstag-model', 'sets.photo-cards', 'sets.fast-cuts', 'sets.statue-bridge',
-        'sets.diary', 'sets.archive-3', 'sets.bars-seelow', 'sets.tank', 'sets.paper-reichstag',
-        'sets.insignia', 'sets.bombers', 'sets.bomber-close', 'sets.street-plan', 'sets.archive-dark',
-        'sets.enter-berlin', 'sets.archive-4', 'sets.bars-through', 'sets.archive-5', 'sets.interior',
-        'sets.hitler-dead', 'sets.arrow-down', 'sets.run-to', 'sets.archive-6', 'sets.victory',
-    ] = Field(description='ID del escenario Frontline. Consulta sus parámetros en el catálogo de Showcase.')
+    component: SetId = Field(description='ID del escenario Frontline (reusable_sets del contexto). '
+                                         'Consulta sus parámetros en el catálogo de Showcase.')
     data: dict[str, Any] = Field(default_factory=dict, description=(
         'Datos del componente. Según el escenario admite target, caption, title, texts, images, flags, '
         'camera, beats, backdrops, clips, layers y territory. Los tiempos dentro de data son relativos al plano; '
@@ -154,23 +167,45 @@ class Caption(Data):
     text: CaptionText
 
 
+class Music(Data):
+    asset_id: MusicId = Field(description='Track ID from music_library.')
+    start: float = Field(default=0, ge=0, le=1800, description='Second of the track that plays at 0:00.')
+    gain_db: float = Field(default=-3, ge=-30, le=6)
+    fade_out: float = Field(default=2.5, ge=0, le=12, description='Fade at the end of the video, seconds.')
+    duck: bool = Field(default=True, description='Lower the music under the narration.')
+    snap_cuts: bool = Field(default=False, description='Move each cut up to 0.12 s onto the nearest strong hit '
+                                                       '(percussive tracks; orchestral beds rarely need it).')
+
+
 class ScenePlan(Data):
     locale: Locale | None = None
-    shots: list[Annotated[Archive | Poster | Gallery | Map | StreetPlan | ReusableSet | Finale, Field(discriminator='type')]] = Field(min_length=8, max_length=72)
+    format: Literal['documentary', 'trailer'] = Field(default='documentary', description=(
+        'documentary: narrated, 120–600 s, shots of 2 s or more, ends on finale or sets.victory. '
+        'trailer: music-driven, 30–150 s, shots from 0.25 s, music required, free ending.'))
+    shots: list[Annotated[Archive | Poster | Gallery | Map | StreetPlan | ReusableSet | Finale, Field(discriminator='type')]] = Field(min_length=8, max_length=120)
     captions: list[Caption] = Field(default_factory=list, max_length=150)
     sound: SoundMixPlan = Field(default_factory=SoundMixPlan)
+    music: Music | None = None
     narration: bool = True
 
     @model_validator(mode='after')
     def check_timeline(self):
         length = self.duration
-        if not 120 <= length <= 600:
-            raise ValueError('total duration must be 120–600 seconds')
+        low, high = LENGTH[self.format]
+        if not low <= length <= high:
+            raise ValueError(f'total duration must be {low}–{high} seconds for {self.format}')
+        if len(self.shots) > MAX_SHOTS[self.format]:
+            raise ValueError(f'use up to {MAX_SHOTS[self.format]} shots for {self.format}')
+        minimum = MIN_SHOT[self.format]
+        if any(shot.seconds < minimum for shot in self.shots if not isinstance(shot, ReusableSet)):
+            raise ValueError(f'{self.format} shots need at least {minimum} seconds')
+        if self.format == 'trailer' and self.music is None:
+            raise ValueError('a trailer needs music')
         last_shot = self.shots[-1]
         victory_end = isinstance(last_shot, ReusableSet) and last_shot.component == 'sets.victory'
-        if (not isinstance(last_shot, Finale) and not victory_end) or any(
-            isinstance(shot, Finale) for shot in self.shots[:-1]
-        ):
+        if any(isinstance(shot, Finale) for shot in self.shots[:-1]):
+            raise ValueError('finale can only be the last shot')
+        if self.format == 'documentary' and not isinstance(last_shot, Finale) and not victory_end:
             raise ValueError('finish with finale or sets.victory; finale cannot appear earlier')
         last = 0
         for row in self.captions:
@@ -203,6 +238,18 @@ def _label(text, sub, at, end=None, *, size=64, y=230):
     return labels
 
 
+def _place(place, at):
+    """Sello de lugar del tráiler: año pequeño sobre el nombre grande, rojo, abajo a la izquierda."""
+    lines = []
+    if place.year:
+        lines.append({'text': place.year, 'font': 'stencil', 'size': 58, 'color': '#c8201e', 'tracking': 0.04})
+    lines.append({'text': place.name.upper(), 'font': 'stencil', 'size': 150, 'color': '#c8201e', 'tracking': 0.01})
+    return [{'type': 'label', 'space': 'screen', 'lines': lines, 'align': 'left', 'pivot': 'bottom-left',
+             'at': [-600, -420, 9], 't0': at, 'depthTest': False, 'distress': 0.18,
+             'shadow': {'color': '#000000', 'blur': 18, 'y': 3},
+             'in': {'at': at, 'dur': 0.18, 'from': {'opacity': 0, 'scale': 1.12}}}]
+
+
 def story(plan, *, video_id, title, locale, audio, film, country_ids, street_maps=None):
     scenes = []
     start = 0.0
@@ -210,9 +257,13 @@ def story(plan, *, video_id, title, locale, audio, film, country_ids, street_map
         end = round(start + shot.seconds, 4)
         portrait = {'width': 1270}
         if isinstance(shot, Archive):
-            recipe, data = 'footage', {'clips': [{'t0': start, 'image': shot.image,
-                'label': shot.title or shot.image, 'zoom': [1.03, 1.15],
-                'layers': _label(shot.title, shot.subtitle, start + 0.6)}]}
+            clip = {'t0': start, 'image': shot.image, 'label': shot.title or shot.image,
+                    'zoom': [1.0, 1.06] if shot.image.startswith('vid-') else [1.03, 1.15],
+                    'layers': _label(shot.title, shot.subtitle, start + 0.6)
+                    + (_place(shot.place, start + min(0.15, shot.seconds / 4)) if shot.place else [])}
+            if shot.image.startswith('vid-'):
+                clip['videoStart'] = shot.start or 0
+            recipe, data = 'footage', {'clips': [clip]}
         elif isinstance(shot, Poster):
             recipe, data = 'bars_title', {
                 'image': shot.image, 'word': shot.title, 'kicker': shot.subtitle, 'x': 0,
@@ -264,7 +315,7 @@ def story(plan, *, video_id, title, locale, audio, film, country_ids, street_map
             scene['in'] = shot.transition
         scenes.append(scene)
         start = end
-    return {'id': video_id, 'title': title, 'locale': locale, 'duration': plan.duration,
+    return {'id': video_id, 'title': title, 'locale': locale, 'duration': plan.duration, 'format': plan.format,
             'audio': audio, 'art': 'media', 'film': film, 'finish': {'look': 'archive'},
             'aliases': {}, 'scenes': scenes,
             'captions': {'style': {'size': 30, 'y': -470},

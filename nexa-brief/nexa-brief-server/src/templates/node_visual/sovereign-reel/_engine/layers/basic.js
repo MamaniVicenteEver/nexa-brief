@@ -4,6 +4,7 @@ import { mul, spriteMatrix, squareToQuad, STAGE_W, STAGE_H, ident } from '../cor
 import { sampleKeys } from '../core/math.js';
 import { textCanvas, toRGBA } from '../core/assets.js';
 import { loadVideo } from '../core/video.js';
+import { ensureFont } from '../core/fonts.js';
 
 // Imagen con alfa premultiplicado. Incluye desenfoque por mipmap (bias), color y modo «tinta».
 export const FS_IMAGE = `#version 300 es
@@ -160,7 +161,8 @@ export const portal = {
 };
 
 export const text = {
-  prepare(R, L) {
+  async prepare(R, L) {
+    if (L.font) await ensureFont(R.engineBase, L.font);
     const c = textCanvas({ ...L, color: R.color(L.color || '#fff'), stroke: R.color(L.stroke || '#000'), shadow: L.shadow ? R.color(L.shadow) : null, px: 220 });
     return { tex: R.gl.texture(c), w: c.width, h: c.height, lyricIndex: -1 };
   },

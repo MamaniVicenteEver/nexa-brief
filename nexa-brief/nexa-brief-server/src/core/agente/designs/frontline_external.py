@@ -18,8 +18,8 @@ from src.core.agent.design_context import _package
 from src.core.agent.orchestrator import load_flow
 from src.core.agent.prompt_loader import load_prompt
 from src.core.ports.sound_effects_port import SoundDesignError
-from .frontline_scene import Map, ScenePlan, schema, story
-from . import frontline_components, frontline_maps
+from .frontline_scene import MIN_SHOT, Archive, Map, ReusableSet, ScenePlan, schema, story
+from . import frontline_components, frontline_maps, frontline_media
 from .native_script import validate as validate_script
 from .sovereign_external import _write
 from .stencil_stage import _rename_noreplace, _VIDEO_ID
@@ -33,6 +33,15 @@ BACKGROUND_MEDIA = True
 REOPEN_SCENES_BEFORE_PUBLICATION = True
 DEFAULT_LOCALE = 'en-US'
 _IMAGE = re.compile(r'arc-[a-z0-9][a-z0-9-]{0,35}')
+_MEDIA_REF = re.compile(r'"((?:arc|bg|cut|vid)-[a-z0-9][a-z0-9-]{0,35})"')
+# El flujo común llama a estos ganchos para imágenes con alfa y clips de archivo.
+MEDIA_ERROR = frontline_media.MediaError
+media_image_ids = frontline_media.image_ids
+save_media_image = frontline_media.save_image
+
+
+async def prepare_clip(root, item, target):
+    return await frontline_media.prepare_clip(item, target, cache=root / 'work/fuentes-cache')
 
 
 def design_flow():
@@ -44,14 +53,34 @@ def characters():
 
 
 def durations():
-    return {'normal_min': [2, 10], 'default_min': 3.5}
+    # De 1 a 2 minutos solo cabe el formato tráiler (30–150 s); el documental pide 2 a 10.
+    return {'normal_min': [1, 10], 'default_min': 3.5}
 
 
 def plan_request(minutes):
     if minutes is None:
         return 3.5, False, []
-    return minutes, False, [] if 2 <= minutes <= 10 else [
-        {'campo': 'duracion_min', 'problema': 'choose 2 to 10 minutes'}]
+    return minutes, False, [] if 1 <= minutes <= 10 else [
+        {'campo': 'duracion_min', 'problema': 'choose 1 to 10 minutes (under 2 minutes only for trailer format)'}]
+
+
+def _set_demos():
+    path = settings.templates_dir / TEMPLATE / '_engine/presets/set-demos.json'
+    return json.loads(path.read_text(encoding='utf-8')).get('sets', {})
+
+
+def _music_library(limit=80):
+    try:
+        from src.core.library.asset_library import list_music
+        tracks = list_music()
+    except Exception:  # noqa: BLE001 - la biblioteca puede no estar disponible en este perfil
+        return []
+    rows = []
+    for track in tracks[:limit]:
+        rows.append({'asset_id': track.asset_id, 'name': track.track_name or track.original_filename,
+                     'artist': track.artist, 'genre': track.genre, 'category': track.category,
+                     'seconds': track.duration_seconds, 'license': track.license_note})
+    return rows
 
 
 def research_limits():
@@ -174,16 +203,8 @@ def scene_context(root, rec):
     catalog_path = settings.templates_dir / '_tools/design-definitions/frontline-briefing/catalog.json'
     try:
         catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
-        supported = {'sets.three-years', 'sets.barbarossa', 'sets.typhoon', 'sets.casualties',
-                     'sets.stalingrad', 'sets.years', 'sets.allied', 'sets.seelow',
-                     'sets.explosions', 'sets.seelow-top', 'sets.assault-cuts', 'sets.offensive', 'sets.train',
-                     'sets.archive-1', 'sets.defenses', 'sets.banner', 'sets.target', 'sets.push',
-                     'sets.stamp-1945', 'sets.old-young-weak', 'sets.street-war', 'sets.berlin-map', 'sets.street-assault',
-                     'sets.archive-2', 'sets.reichstag-model', 'sets.photo-cards', 'sets.fast-cuts', 'sets.statue-bridge',
-                     'sets.diary', 'sets.archive-3', 'sets.bars-seelow', 'sets.tank', 'sets.paper-reichstag',
-                     'sets.insignia', 'sets.bombers', 'sets.bomber-close', 'sets.street-plan', 'sets.archive-dark',
-                     'sets.enter-berlin', 'sets.archive-4', 'sets.bars-through', 'sets.archive-5', 'sets.interior',
-                     'sets.hitler-dead', 'sets.arrow-down', 'sets.run-to', 'sets.archive-6', 'sets.victory'}
+        # Todo escenario registrado en set-demos.json y documentado en el catálogo queda disponible.
+        supported = {'sets.' + name for name in _set_demos()}
         components = []
         for entry in catalog.get('entries', []):
             if entry.get('id') not in supported:
@@ -202,13 +223,29 @@ def scene_context(root, rec):
             'target_seconds': round(rec['target_minutes'] * 60),
             'narration': json.loads(narration_file.read_text()) if narration_file.is_file() else {'available': False},
             'available_images': sorted(path.stem for path in (root / 'assets/media').glob('*.jpg') if _IMAGE.fullmatch(path.stem)),
+            'available_media': frontline_media.media_index(root),
+            'available_media_note': ('images (arc-, bg-) go in archive, poster, gallery, finale and set data; '
+                                     'cutouts (cut-, transparent PNG) go in set sprites, panels and collages; '
+                                     'clips (vid-) go in archive shots with start = second inside the clip, '
+                                     'and in set clips as image with videoStart.'),
+            'plan_formats': {
+                'documentary': {'seconds': [120, 600], 'min_shot': MIN_SHOT['documentary'], 'narration': 'usual',
+                                'ending': 'finale or sets.victory'},
+                'trailer': {'seconds': [30, 150], 'min_shot': MIN_SHOT['trailer'], 'narration': 'usually false',
+                            'music': 'required', 'ending': 'free; a hold or fade to white works'},
+            },
+            'music_library': _music_library(),
+            'music_note': ('Choose music.asset_id from music_library. start is the second of the track heard at 0:00. '
+                           'With snap_cuts (off by default) the server moves each cut up to 0.12 s onto the nearest strong hit; '
+                           'with narration the music is lowered under the voice.'),
             'reusable_sets': components,
             'reusable_sets_note': ('Para usar un ejemplo en el plan, crea un shot con type: set, component: id, '
                                    'seconds y data de example_scene; no copies la escena entera como shot. '
                                    'Los valores iniciales pertenecen al demo histórico: sustituye textos, imágenes '
                                    'y ubicaciones por datos del video. Los tiempos de data son relativos al plano. '
                                    'Los montajes de archivo generan varios cortes: usa clips con t0 creciente desde 0. '
-                                   'Termina el video con type: finale o con type: set y component: sets.victory.'),
+                                   'En formato documentary termina con type: finale o con type: set y '
+                                   'component: sets.victory; en trailer el final es libre.'),
             'formats': list(REVIEW_FORMATS),
             'urban_street_plan': {
                 'contract': frontline_maps.public_contract(),
@@ -235,12 +272,53 @@ async def _run(*args, cwd=None):
     return stdout
 
 
-async def _prepare_audio(root, plan, staging):
+def _music_path(asset_id):
+    from src.core.library.asset_library import get_music_entry, resolve_music_path
+    try:
+        entry = get_music_entry(asset_id)
+        path = resolve_music_path(asset_id)
+    except Exception as exc:  # noqa: BLE001 - ID ausente o archivo no disponible
+        raise flow.StageError([{'campo': 'music.asset_id', 'problema': 'track unavailable; choose one from music_library'}]) from exc
+    if not Path(path).is_file():
+        raise flow.StageError([{'campo': 'music.asset_id', 'problema': 'track file unavailable'}])
+    return entry, Path(path)
+
+
+def _record_music(root, entry, music):
+    """La música elegida queda en licencias.json junto a las imágenes y los clips."""
+    path = root / 'licencias.json'
+    try:
+        known = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        known = {'medios': []}
+    row = {'id': f'music:{entry.asset_id}', 'archivo': 'assets/mix.mp3', 'tipo': 'musica',
+           'muestra': ' — '.join(part for part in (entry.track_name, entry.artist) if part) or entry.original_filename,
+           'licencia': entry.license_note, 'credito': entry.artist or entry.provider or 'library',
+           'proveedor': entry.provider, 'desde_s': music.start}
+    if entry.original_url:
+        row['url'] = entry.original_url
+    known['medios'] = [item for item in known.get('medios', []) if item.get('tipo') != 'musica'] + [row]
+    _write(path, known)
+
+
+async def _music_bed(plan, staging, path):
+    music = plan.music
+    duration = plan.duration
+    fade = min(music.fade_out, duration / 2)
+    chain = f'volume={music.gain_db}dB,apad'
+    if fade > 0:
+        chain += f',afade=t=out:st={max(0, duration - fade):.3f}:d={fade:.3f}'
+    await _run('ffmpeg', '-v', 'error', '-ss', f'{music.start:.3f}', '-i', path, '-af', chain,
+               '-ar', '48000', '-ac', '2', '-t', str(duration), staging / 'music.wav')
+    return staging / 'music.wav'
+
+
+async def _prepare_audio(root, plan, staging, music_path=None):
     duration = str(plan.duration)
     voice = root / 'work/frontline-narration.wav'
     if plan.narration and not voice.is_file():
         raise flow.StageError([{'campo': 'narration', 'problema': 'voice is unavailable; use narration=false or ask for a new job'}])
-    if not plan.narration and not plan.sound.cues:
+    if not plan.narration and not plan.sound.cues and plan.music is None:
         return None
     if plan.narration:
         metadata = json.loads((root / 'work/frontline-narration.json').read_text())
@@ -253,10 +331,22 @@ async def _prepare_audio(root, plan, staging):
         await _run('ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
                    '-t', duration, staging / 'base.wav')
     source = staging / 'base.wav'
+    if plan.music is not None:
+        bed = await _music_bed(plan, staging, music_path)
+        if plan.narration and plan.music.duck:
+            graph = ('[0:a]asplit=2[key][voice];'
+                     '[1:a][key]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=450:makeup=1[ducked];'
+                     '[ducked][voice]amix=inputs=2:normalize=0:duration=longest[out]')
+        else:
+            graph = '[1:a][0:a]amix=inputs=2:normalize=0:duration=longest[out]'
+        await _run('ffmpeg', '-v', 'error', '-i', source, '-i', bed, '-filter_complex', graph, '-map', '[out]',
+                   '-ar', '48000', '-ac', '2', '-t', duration, staging / 'bed.wav')
+        source = staging / 'bed.wav'
     if plan.sound.cues:
         from src.adapters.sound_effects.factory import build_service
-        source = staging / 'mixed.wav'
-        await build_service().mix(staging / 'base.wav', plan.sound, source)
+        mixed = staging / 'mixed.wav'
+        await build_service().mix(source, plan.sound, mixed)
+        source = mixed
     await _run('ffmpeg', '-v', 'error', '-i', source, '-c:a', 'libmp3lame', '-q:a', '2', staging / 'mix.mp3')
     return {'src': 'assets/mix.mp3', 'offset': 0}
 
@@ -279,6 +369,28 @@ async def deliver_scene(producer, rec, scene_in):
         raise flow.StageError([{'campo': 'locale', 'problema': 'match the locale selected at creation'}])
     if abs(plan.duration - rec['target_minutes'] * 60) > 15:
         raise flow.StageError([{'campo': 'shots', 'problema': 'timeline must be within 15 seconds of target_seconds'}])
+    available_sets = _set_demos()
+    unknown_sets = sorted({shot.component for shot in plan.shots if isinstance(shot, ReusableSet)
+                           and shot.component.removeprefix('sets.') not in available_sets})
+    if unknown_sets:
+        raise flow.StageError([{'campo': 'shots', 'problema': 'sets unavailable: ' + ', '.join(unknown_sets)[:160]}])
+    media = root / 'assets/media'
+    on_disk = {path.stem for path in media.iterdir()} if media.is_dir() else set()
+    referenced = set(_MEDIA_REF.findall(json.dumps(plan.model_dump(by_alias=True), ensure_ascii=False)))
+    missing_media = sorted(ref for ref in referenced if ref not in on_disk)
+    if missing_media:
+        raise flow.StageError([{'campo': 'shots', 'problema': 'media without file: ' + ', '.join(missing_media)[:160]}])
+    music_entry = music_path = None
+    snapped = 0
+    if plan.music is not None:
+        music_entry, music_path = await asyncio.to_thread(_music_path, plan.music.asset_id)
+        if plan.music.snap_cuts:
+            beats = await frontline_media.onsets(music_path, root / 'work/beats')
+            minimum = [0.25 if isinstance(shot, ReusableSet) else MIN_SHOT[plan.format] for shot in plan.shots]
+            seconds, snapped = frontline_media.snap_boundaries([shot.seconds for shot in plan.shots], beats,
+                                                               offset=plan.music.start, minimum=minimum)
+            for shot, value in zip(plan.shots, seconds):
+                shot.seconds = value
     package = _package(settings.templates_dir, DESIGN)
     country_ids = json.loads((package.root / 'country-codes.json').read_text(encoding='utf-8'))
     missing_countries = sorted({code for shot in plan.shots if isinstance(shot, Map)
@@ -292,6 +404,7 @@ async def deliver_scene(producer, rec, scene_in):
         staging = Path(tmp)
         (staging / 'media').symlink_to(assets / 'media', target_is_directory=True)
         try:
+            await asyncio.to_thread(frontline_media.write_art_index, root)
             street_maps, map_resources = await frontline_maps.prepare_for_scene(
                 plan, frontline_maps.map_library(settings), template, staging, _run,
             )
@@ -302,7 +415,7 @@ async def deliver_scene(producer, rec, scene_in):
             _write(staging / 'story.json', spec)
             compiler = template / '_engine/kit/build_scene.py'
             await _run(sys.executable, '-B', compiler, staging / 'story.json', '--check')
-            audio_config = await _prepare_audio(root, plan, staging)
+            audio_config = await _prepare_audio(root, plan, staging, music_path)
             if audio_config:
                 spec['audio'] = audio_config
                 _write(staging / 'story.json', spec)
@@ -322,7 +435,9 @@ async def deliver_scene(producer, rec, scene_in):
             raise flow.StageError([{'campo': 'escenas', 'problema': detail}]) from exc
 
         _write(staging / 'config.json', {'scene': 'assets/scene.json', 'audio': audio_config})
-        _write(staging / 'frontline-plan.json', plan.model_dump())
+        _write(staging / 'frontline-plan.json', {**plan.model_dump(), 'cuts_snapped_to_music': snapped})
+        if music_entry is not None:
+            _record_music(root, music_entry, plan.music)
         compiled = ['story.json', 'scene.json', 'frontline-plan.json', 'config.json']
         if map_resources or (assets / 'frontline-map-resources.json').is_file():
             _write(staging / 'frontline-map-resources.json', map_resources)

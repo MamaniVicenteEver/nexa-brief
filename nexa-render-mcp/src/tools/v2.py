@@ -6,6 +6,8 @@ content remain in the format defined by each design.
 """
 from __future__ import annotations
 
+import asyncio
+import base64
 import json
 import logging
 from typing import Annotated, Literal, get_args, get_origin
@@ -23,6 +25,7 @@ from ..schemas.v2 import Clip, FinalPublication, MediaImage, ScriptPublication, 
 from ..security.error_mask import ApiError, masked_v2, v2_error_field_path
 from ..security.leak_scan import leaks
 from ..security.validators import alias_ok, text_ok
+from ..store.uploads import UploadError
 from .admission import create_owned_job
 from .atlas_catalog import component_detail, search_components
 from .scene_translation import (
@@ -34,6 +37,7 @@ log = logging.getLogger("nexa_render_mcp")
 _READ = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
 _WRITE = {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False}
 _PRIVATE_ID_FIELDS = {"video_id", "production_id", "_design_key", "_category_key"}
+_UPLOADED_BYTES_PER_CALL = 40 * 1024 * 1024
 
 _FIELD_NAMES = {
     "job_id": "job_id",
@@ -231,8 +235,11 @@ def _to_backend_source(item: Source) -> dict:
     return BackendSource.model_validate(item.model_dump()).model_dump(by_alias=True)
 
 
-def _to_backend_image(item: MediaImage) -> dict:
-    return BackendMediaImage.model_validate(item.model_dump()).model_dump(by_alias=True)
+def _to_backend_image(item: MediaImage, data: bytes | None = None) -> dict:
+    values = item.model_dump(exclude={"upload_id", "generated"})
+    if data is not None:
+        values.update(url=None, data_base64=base64.b64encode(data).decode("ascii"), generated=item.generated)
+    return BackendMediaImage.model_validate(values).model_dump(by_alias=True)
 
 
 def _to_backend_clip(item: Clip) -> dict:
@@ -846,17 +853,51 @@ def register(mcp, ctx: RequestContext) -> None:
         images: Annotated[list[MediaImage] | None, Field(max_length=12)] = None,
         clips: Annotated[list[Clip] | None, Field(max_length=12)] = None,
     ) -> dict:
-        """Submit images or clips with direct URLs, licenses, and credits. Some designs prepare media in the background."""
+        """Submit images or clips with direct URLs or upload IDs, licenses, and credits. Some designs prepare media in the background."""
         if not images and not clips:
             owner = ctx.user("video:create")
             row = _validate_job_id(job_id, ctx, owner)
             instructions = await ctx.backend.json("GET", f"/jobs/{row['production_id']}/instrucciones")
             if instructions.get("_design_key") not in {"promo-silhouette", "sovereign-reel", "vida-en-escena"} or instructions.get("etapa") != "medios":
                 raise ApiError("ERR_INVALID_INPUT", [{"field": "media", "issue": "submit at least one image or clip"}])
+        uploaded: dict[int, bytes] = {}
+        if any(image.upload_id for image in (images or [])):
+            owner = ctx.user("video:create")
+            _validate_job_id(job_id, ctx, owner)
+            total = 0
+            for index, image in enumerate(images or []):
+                if not image.upload_id:
+                    continue
+                try:
+                    data = await asyncio.to_thread(ctx.uploads.take, owner, job_id, image.upload_id)
+                except UploadError as exc:
+                    raise ApiError("ERR_INVALID_INPUT", [{"field": f"images[{index}].upload_id", "issue": str(exc)}]) from None
+                total += len(data)
+                if total > _UPLOADED_BYTES_PER_CALL:
+                    raise ApiError("ERR_INVALID_INPUT", [{"field": "images", "issue": "uploaded images exceed 40 MB in one submission; split them into several calls"}])
+                uploaded[index] = data
         return await call_job_stage(job_id, "medios", {
-            "imagenes": [_to_backend_image(image) for image in (images or [])],
+            "imagenes": [_to_backend_image(image, uploaded.get(index)) for index, image in enumerate(images or [])],
             "clips": [_to_backend_clip(clip) for clip in (clips or [])],
         })
+
+    @mcp.tool(name="v2_request_media_upload", annotations=_WRITE)
+    @masked_v2
+    async def request_media_upload_v2(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        count: Annotated[int, Field(ge=1, le=12, description="Number of files to upload.")] = 1,
+    ) -> dict:
+        """Get upload URLs for images you generated or hold locally. PUT each file's bytes to its URL (PNG, JPEG or WebP, up to 10 MB; PNG keeps transparency for cut- cutouts), then call v2_submit_media with upload_id instead of url."""
+        owner = ctx.user("video:create")
+        _validate_job_id(job_id, ctx, owner)
+        try:
+            slots = await asyncio.to_thread(ctx.uploads.create, owner, job_id, count)
+        except UploadError as exc:
+            raise ApiError("ERR_INVALID_INPUT", [{"field": "count", "issue": str(exc)}]) from None
+        base = ctx.settings.public_url.rstrip("/")
+        return {"job_id": job_id, "uploads": [{**slot, "method": "PUT", "url": f"{base}/uploads/{slot['upload_id']}",
+                                               "max_bytes": ctx.uploads.max_bytes} for slot in slots],
+                "example": "curl --fail -T image.png <url>", "next_tool": "v2_submit_media"}
 
     @mcp.tool(name="v2_submit_scenes", annotations=_WRITE)
     @masked_v2

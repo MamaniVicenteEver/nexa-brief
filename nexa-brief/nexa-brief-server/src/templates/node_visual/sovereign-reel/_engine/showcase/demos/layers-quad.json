@@ -1,205 +1,205 @@
 {
-  "engine": "sovereign",
-  "version": 1,
-  "duration": 4,
-  "fps": 30,
-  "palette": "soviet",
-  "finish": {
-    "look": "clean"
-  },
-  "assets": {
-    "workers-bg": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/workers-bg.webp",
-    "workers-fg": "/api/v1/explainer/files/bundled/node_visual/sovereign-reel/assets/art/workers-fg.webp"
-  },
-  "textures": {
-    "poster-main": {
-      "type": "poster",
-      "width": 1100,
-      "height": 1500,
-      "frame": [
-        0.07,
-        0.05,
-        0.86,
-        0.73
-      ],
-      "paper": "@paperLight",
-      "age": 0.6,
-      "layers": [
-        {
-          "image": "workers-bg",
-          "ax": 0.32
-        },
-        {
-          "image": "workers-fg",
-          "ax": 0.32
-        }
-      ],
-      "emblems": [
-        {
-          "id": "hammer-sickle",
-          "x": 0.16,
-          "y": 0.14,
-          "size": 0.2,
-          "color": "@red"
-        }
-      ],
-      "headline": {
-        "text": "НИ ШАГУ НАЗАД!",
-        "size": 0.1,
-        "y": 0.885,
-        "rot": -2.5,
-        "color": "@red",
-        "letterSpacing": 0.02
-      }
-    }
-  },
-  "shots": [
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 4,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "clean"
+ },
+ "assets": {
+  "workers-bg": "../../../assets/art/workers-bg.webp",
+  "workers-fg": "../../../assets/art/workers-fg.webp"
+ },
+ "textures": {
+  "poster-main": {
+   "type": "poster",
+   "width": 1100,
+   "height": 1500,
+   "frame": [
+    0.07,
+    0.05,
+    0.86,
+    0.73
+   ],
+   "paper": "@paperLight",
+   "age": 0.6,
+   "layers": [
     {
-      "id": "demo",
-      "label": "demo",
-      "t0": 0,
-      "t1": 4,
-      "bg": "#f4efe4",
-      "camera": {
-        "keys": [
-          {
-            "t": 0,
-            "x": 0,
-            "y": 0,
-            "zoom": 1,
-            "rot": 0
-          }
-        ]
-      },
-      "layers": [
-        {
-          "type": "solid",
-          "top": "#5a4330",
-          "bottom": "#2a1d14"
-        },
-        {
-          "type": "quad",
-          "texture": "poster-main",
-          "shadow": {
-            "opacity": 0.55,
-            "offset": [
-              0.18,
-              0.12
-            ],
-            "soft": 0.08
-          },
-          "cornerKeys": [
-            {
-              "t": 0,
-              "c": [
-                [
-                  -2.6,
-                  0.6
-                ],
-                [
-                  1.6,
-                  0.9
-                ],
-                [
-                  3.2,
-                  4.2
-                ],
-                [
-                  -3.0,
-                  4.0
-                ]
-              ]
-            },
-            {
-              "t": 0.6,
-              "c": [
-                [
-                  -2.6,
-                  0.6
-                ],
-                [
-                  1.6,
-                  0.9
-                ],
-                [
-                  3.2,
-                  4.2
-                ],
-                [
-                  -3.0,
-                  4.0
-                ]
-              ]
-            },
-            {
-              "t": 2.0,
-              "c": [
-                [
-                  -2.7,
-                  -3.9
-                ],
-                [
-                  2.7,
-                  -3.9
-                ],
-                [
-                  2.9,
-                  3.9
-                ],
-                [
-                  -2.9,
-                  3.9
-                ]
-              ],
-              "ease": "inOutCubic"
-            },
-            {
-              "t": 3.2,
-              "c": [
-                [
-                  -2.7,
-                  -3.9
-                ],
-                [
-                  2.7,
-                  -3.9
-                ],
-                [
-                  2.9,
-                  3.9
-                ],
-                [
-                  -2.9,
-                  3.9
-                ]
-              ]
-            },
-            {
-              "t": 4.0,
-              "c": [
-                [
-                  -2.6,
-                  0.6
-                ],
-                [
-                  1.6,
-                  0.9
-                ],
-                [
-                  3.2,
-                  4.2
-                ],
-                [
-                  -3.0,
-                  4.0
-                ]
-              ],
-              "ease": "inOutCubic"
-            }
-          ]
-        }
-      ]
+     "image": "workers-bg",
+     "ax": 0.32
+    },
+    {
+     "image": "workers-fg",
+     "ax": 0.32
     }
-  ],
-  "transitions": []
+   ],
+   "emblems": [
+    {
+     "id": "hammer-sickle",
+     "x": 0.16,
+     "y": 0.14,
+     "size": 0.2,
+     "color": "@red"
+    }
+   ],
+   "headline": {
+    "text": "НИ ШАГУ НАЗАД!",
+    "size": 0.1,
+    "y": 0.885,
+    "rot": -2.5,
+    "color": "@red",
+    "letterSpacing": 0.02
+   }
+  }
+ },
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 4,
+   "bg": "#f4efe4",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "solid",
+     "top": "#5a4330",
+     "bottom": "#2a1d14"
+    },
+    {
+     "type": "quad",
+     "texture": "poster-main",
+     "shadow": {
+      "opacity": 0.55,
+      "offset": [
+       0.18,
+       0.12
+      ],
+      "soft": 0.08
+     },
+     "cornerKeys": [
+      {
+       "t": 0,
+       "c": [
+        [
+         -2.6,
+         0.6
+        ],
+        [
+         1.6,
+         0.9
+        ],
+        [
+         3.2,
+         4.2
+        ],
+        [
+         -3.0,
+         4.0
+        ]
+       ]
+      },
+      {
+       "t": 0.6,
+       "c": [
+        [
+         -2.6,
+         0.6
+        ],
+        [
+         1.6,
+         0.9
+        ],
+        [
+         3.2,
+         4.2
+        ],
+        [
+         -3.0,
+         4.0
+        ]
+       ]
+      },
+      {
+       "t": 2.0,
+       "c": [
+        [
+         -2.7,
+         -3.9
+        ],
+        [
+         2.7,
+         -3.9
+        ],
+        [
+         2.9,
+         3.9
+        ],
+        [
+         -2.9,
+         3.9
+        ]
+       ],
+       "ease": "inOutCubic"
+      },
+      {
+       "t": 3.2,
+       "c": [
+        [
+         -2.7,
+         -3.9
+        ],
+        [
+         2.7,
+         -3.9
+        ],
+        [
+         2.9,
+         3.9
+        ],
+        [
+         -2.9,
+         3.9
+        ]
+       ]
+      },
+      {
+       "t": 4.0,
+       "c": [
+        [
+         -2.6,
+         0.6
+        ],
+        [
+         1.6,
+         0.9
+        ],
+        [
+         3.2,
+         4.2
+        ],
+        [
+         -3.0,
+         4.0
+        ]
+       ],
+       "ease": "inOutCubic"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "transitions": []
 }

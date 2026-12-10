@@ -1,0 +1,83 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 3.5,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "cortometraje"
+ },
+ "assets": {
+  "binoc-officer": "/api/v1/explainer/files/productions/node_visual/sovereign-oriente/assets/art/binoc-officer.webp",
+  "coast-full": "/api/v1/explainer/files/productions/node_visual/sovereign-oriente/assets/art/coast-full.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 3.5,
+   "bg": "#f4efe4",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": -2.57,
+      "y": -1.06,
+      "zoom": 4.2
+     },
+     {
+      "t": 0.8,
+      "x": -2.57,
+      "y": -1.06,
+      "zoom": 3.8
+     },
+     {
+      "t": 2.6,
+      "x": 0,
+      "y": 0,
+      "zoom": 1.08,
+      "ease": "inOutCubic"
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "binoc-officer",
+     "fit": "cover"
+    },
+    {
+     "type": "lens",
+     "asset": "coast-full",
+     "zoom": 1.05,
+     "distort": 0.28,
+     "glare": 0.55,
+     "rim": 0.1,
+     "lenses": [
+      {
+       "x": -2.57,
+       "y": -1.06,
+       "r": 1.46,
+       "center": [
+        0.42,
+        0.5
+       ]
+      },
+      {
+       "x": 2.59,
+       "y": -1.06,
+       "r": 1.46,
+       "center": [
+        0.58,
+        0.5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

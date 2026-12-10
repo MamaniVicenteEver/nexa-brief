@@ -1,0 +1,107 @@
+{
+ "engine": "sovereign",
+ "version": 1,
+ "duration": 3,
+ "fps": 30,
+ "palette": "soviet",
+ "finish": {
+  "look": "cortometraje"
+ },
+ "assets": {
+  "tankfire-bg": "/api/v1/explainer/files/productions/node_visual/sovereign-oriente/assets/art/tankfire-bg.webp",
+  "tankfire-tank": "/api/v1/explainer/files/productions/node_visual/sovereign-oriente/assets/art/tankfire-tank.webp"
+ },
+ "textures": {},
+ "shots": [
+  {
+   "id": "demo",
+   "label": "demo",
+   "t0": 0,
+   "t1": 3,
+   "bg": "#f4efe4",
+   "camera": {
+    "keys": [
+     {
+      "t": 0,
+      "x": 0,
+      "y": 0,
+      "zoom": 1,
+      "rot": 0
+     }
+    ]
+   },
+   "layers": [
+    {
+     "type": "image",
+     "asset": "tankfire-bg",
+     "fit": "cover",
+     "overscan": 1.08
+    },
+    {
+     "type": "image",
+     "asset": "tankfire-tank",
+     "fit": "rect",
+     "x": 1.4,
+     "y": 1.1,
+     "h": 7.4
+    },
+    {
+     "type": "flames",
+     "sources": [
+      [
+       -2.4,
+       0.4,
+       2.2,
+       2.6
+      ],
+      [
+       -0.5,
+       -0.5,
+       2.8,
+       3.6
+      ],
+      [
+       1.5,
+       -0.1,
+       2.2,
+       3.0
+      ],
+      [
+       3.3,
+       0.5,
+       2.6,
+       2.8
+      ],
+      [
+       5.2,
+       1.1,
+       2.0,
+       2.2
+      ]
+     ],
+     "speed": 1.6,
+     "lick": 0.6
+    },
+    {
+     "type": "particles",
+     "preset": "embers",
+     "count": 80,
+     "size": 0.05,
+     "color": "#ffc070",
+     "color2": "#ff5a20",
+     "alpha": 0.9,
+     "speed": 1.6,
+     "blend": "add",
+     "region": [
+      -3,
+      -4,
+      9,
+      5
+     ],
+     "seed": 13
+    }
+   ]
+  }
+ ],
+ "transitions": []
+}

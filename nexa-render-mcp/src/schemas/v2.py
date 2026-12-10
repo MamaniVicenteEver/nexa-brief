@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class _Strict(BaseModel):
@@ -47,15 +47,26 @@ class ScriptPublication(_Strict):
 
 class MediaImage(_Strict):
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{2,39}$")
-    url: str = Field(min_length=8, max_length=800, description="Direct image URL (JPG, PNG, or WEBP).")
+    url: str | None = Field(None, min_length=8, max_length=800, description="Direct image URL (JPG, PNG, or WEBP).")
+    upload_id: str | None = Field(None, pattern=r"^up_[0-9a-f]{40}$",
+                                  description="Upload ID from v2_request_media_upload, instead of url.")
+    generated: bool = Field(False, description="True when the client generated the image (a reconstruction).")
     subject: str = Field(min_length=5, max_length=300)
     license: str = Field(min_length=2, max_length=300)
     credit: str = Field(min_length=2, max_length=300)
 
+    @model_validator(mode="after")
+    def one_source(self):
+        if (self.url is None) == (self.upload_id is None):
+            raise ValueError("send either url or upload_id")
+        return self
+
 
 class Clip(_Strict):
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{2,39}$")
-    url: str = Field(min_length=8, max_length=800, description="Direct MP4 clip URL.")
+    url: str = Field(min_length=8, max_length=800, description="Direct video URL (MP4, or WebM/Ogg from archives).")
+    start_seconds: float | None = Field(None, ge=0, le=14400, description="Start of the window to cut from a long film.")
+    end_seconds: float | None = Field(None, gt=0, le=14400, description="End of the window; at most 20 seconds after start.")
     subject: str = Field(min_length=5, max_length=300)
     license: str = Field(min_length=2, max_length=300)
     credit: str = Field(min_length=2, max_length=300)

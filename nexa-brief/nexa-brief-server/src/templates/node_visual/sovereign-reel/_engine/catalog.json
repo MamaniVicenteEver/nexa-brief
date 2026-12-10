@@ -55,6 +55,17 @@
    },
    "defaults": {}
   },
+  "forge-workers": {
+   "category": "base",
+   "label": "Forja secuencial",
+   "summary": "Obreros articulados que golpean el yunque por turnos, con cámara en avance y chispas en el contacto.",
+   "params": {
+    "body": "clave en scene.assets — recorte del obrero de perfil, con alfa, proporcionado para el rig",
+    "stations": "lista de estaciones — {x, y, height, impactAt, tempo?, seed?, tint?, bright?}; el impacto se mide desde el inicio del plano",
+    "sparkCount": "22 — chispas por contacto"
+   },
+   "defaults": {}
+  },
   "solid": {
    "category": "base",
    "label": "Fondo liso",
@@ -368,15 +379,158 @@
    },
    "defaults": {}
   },
-  "forge-workers": {
-   "category": "base",
-   "label": "Forja secuencial",
-   "summary": "Obreros articulados que golpean el yunque por turnos, con cámara en avance y chispas en el contacto.",
+  "extrude": {
+   "category": "front",
+   "label": "Titular 3D extruido",
+   "summary": "Letras de bloque con volumen (extrusión en una dirección), cara con degradado y desgaste de cartel, en perspectiva. Cirílico con SovereignDisplay y chino/japonés con SovereignCJK.",
    "params": {
-    "body": "clave en scene.assets — recorte del obrero de perfil, con alfa, proporcionado para el rig",
-    "stations": "lista de estaciones — {x, y, height, impactAt, tempo?, seed?, tint?, bright?}; el impacto se mide desde el inicio del plano",
-    "sparkCount": "22 — chispas por contacto"
-   }
+    "text": "texto (\\n = otra línea)",
+    "font": "SovereignDisplay | SovereignCJK",
+    "weight": "900",
+    "x": "0",
+    "y": "0",
+    "h": "1.6 — alto total del bloque en escenario",
+    "color": "@paper — cara",
+    "colorTop": "color de la cara arriba (degradado)",
+    "side": "@redDark — color del canto",
+    "sideDark": "color del canto al fondo (por defecto más oscuro)",
+    "depth": "0.16 — largo de la extrusión (fracción del alto de letra)",
+    "dir": "[0.5, 0.85] — hacia dónde sale el volumen",
+    "outline": "0 — trazo de la cara",
+    "outlineColor": "#000000",
+    "letterSpacing": "0",
+    "lineHeight": "1.12",
+    "align": "center | left | right",
+    "wear": "0.35 — desgaste (0 limpio)",
+    "seed": "3",
+    "taper": "1 — ancho del borde superior (<1 se aleja arriba)",
+    "skew": "0 — desplaza el borde superior",
+    "rot": "0",
+    "corners": "[[x,y] TL, TR, BR, BL] — perspectiva libre",
+    "bias": "0 — desenfoque (sesgo de mipmap, 0 nítido .. 4 muy borroso); animable con anim.bias",
+    "sat": "1 — saturación",
+    "contrast": "1",
+    "bright": "0 — brillo sumado (-1..1); animable con anim.bright",
+    "tint": "#ffffff — multiplicador de color (admite @paleta)",
+    "crop": "[x0, y0, x1, y1] en 0..1",
+    "ink": "{color, rough, dir, keep} — modo tinta: la figura se vuelve color plano y se revela por ruido (anim.reveal 0..1)",
+    "mask": "{cx, cy, rx, ry, soft} — máscara ovalada (retratos)"
+   },
+   "defaults": {}
+  },
+  "flames": {
+   "category": "front",
+   "label": "Llamas de cartel",
+   "summary": "Fuego en tres tintas planas (serigrafía) que sube y lame en lenguas, hasta 8 focos. Tanques ardiendo, ciudades, frentes.",
+   "params": {
+    "sources": "[[x, y, ancho, alto], ...] — base de cada foco",
+    "x": "0",
+    "y": "0",
+    "w": "16",
+    "h": "9 — rectángulo de dibujo",
+    "outer": "#c4461c",
+    "mid": "#e8a531",
+    "core": "#f6dc7a",
+    "alpha": "1",
+    "speed": "1.4",
+    "scale": "1",
+    "lick": "0.5 — vaivén de las lenguas",
+    "soft": "0.025 — borde de las tintas"
+   },
+   "defaults": {}
+  },
+  "bombs": {
+   "category": "front",
+   "label": "Bombas en caída",
+   "summary": "Rosarios de bombas que se sueltan desde un avión en vuelo y caen con gravedad, el morro siguiendo la velocidad. Sprite procedural o propio.",
+   "params": {
+    "emitters": "[{from, to, dur, delay, at, count, interval, offset:[x,y], size}] — mismo recorrido que el avión",
+    "at": "0 — s del primer lanzamiento",
+    "count": "6",
+    "interval": "0.14 — s entre bombas",
+    "gravity": "5",
+    "drop": "0.4 — velocidad inicial hacia abajo",
+    "inherit": "0.6 — velocidad horizontal heredada del avión",
+    "spread": "0.1",
+    "size": "0.45",
+    "life": "3",
+    "asset": "sprite propio (morro a la derecha)",
+    "tint": "#ffffff"
+   },
+   "defaults": {}
+  },
+  "water": {
+   "category": "front",
+   "label": "Agua con reflejos",
+   "summary": "Superficie de mar o puerto en perspectiva (horizonte en el borde superior del rectángulo) con oleaje, brillos alargados y franja de luz reflejada. Flotas nocturnas, bahías.",
+   "params": {
+    "x": "0",
+    "y": "2.5",
+    "w": "18",
+    "h": "5",
+    "color": "#0d0c0b — agua cerca",
+    "far": "#4a4438 — agua en el horizonte",
+    "glint": "#e8dcc2 — brillos",
+    "glints": "0.9",
+    "band": "0.35 — ancho de la franja de luz",
+    "bandX": "0.5 — posición de la franja (0..1)",
+    "speed": "0.35",
+    "scale": "1",
+    "perspective": "3",
+    "edge": "0.08 — fundido en el horizonte"
+   },
+   "defaults": {}
+  },
+  "lens": {
+   "category": "front",
+   "label": "Lente con vista",
+   "summary": "Cristales redondos (prismáticos, mira, catalejo) que muestran otro plano o imagen con distorsión de barril, aberración, viñeta y brillo de vidrio. Va encima de la figura que sostiene la óptica.",
+   "params": {
+    "lenses": "[{x, y, r, zoom, center:[u,v], opacity}] — un círculo por cristal",
+    "shot": "id del plano que se ve dentro",
+    "asset": "o imagen fija",
+    "time": "global | local",
+    "offset": "0",
+    "size": "[1280, 720]",
+    "zoom": "1",
+    "center": "[0.5, 0.5] — punto de la vista en el centro del cristal",
+    "distort": "0.25",
+    "aberration": "0.012",
+    "vignette": "0.6",
+    "rim": "0.12 — anillo oscuro",
+    "rimColor": "#050403",
+    "rimAlpha": "0.92",
+    "glare": "0.6 — brillo del cristal",
+    "tint": "#ffffff"
+   },
+   "defaults": {}
+  },
+  "crumble": {
+   "category": "front",
+   "label": "Derrumbe en trozos",
+   "summary": "Una imagen (estatua, muro, cartel) se parte en una rejilla de trozos que se sueltan en una dirección, giran y caen con gravedad. La zona fuera de region queda firme.",
+   "params": {
+    "asset": "medio con alfa",
+    "fit": "cover | contain | rect",
+    "x": "0",
+    "y": "0",
+    "w": "ancho",
+    "h": "alto",
+    "region": "[u0, v0, u1, v1] — parte que se derrumba (0..1 de la imagen)",
+    "grid": "[26, 30] — columnas y filas de trozos",
+    "at": "0.5 — s locales del primer trozo",
+    "dur": "2.5 — s que tarda en propagarse",
+    "dir": "[1, -0.4] — hacia dónde salen (empieza por el lado opuesto)",
+    "jitter": "0.35",
+    "speed": "2.2",
+    "gravity": "7",
+    "spin": "540 — grados por s",
+    "life": "1.8",
+    "overlap": "0.08",
+    "seed": "5",
+    "tint": "#ffffff"
+   },
+   "defaults": {}
   }
  },
  "transitions": {
@@ -472,10 +626,22 @@
     "switch": "0.5",
     "layers": "[]"
    }
+  },
+  "glitch": {
+   "label": "Fallo de señal",
+   "summary": "Franjas horizontales desplazadas, canales RGB separados y líneas de ruido; el corte se reparte entre franjas (usar ease: linear).",
+   "params": {
+    "slices": "18",
+    "shift": "0.12",
+    "split": "0.012",
+    "steps": "10 — cambios de patrón durante el corte",
+    "bars": "0.6 — líneas de ruido",
+    "seed": "1"
+   }
   }
  },
  "finish": {
-  "look": "trailer | poster | poster-rwb | red-black | noir | sepia | clean (presets/looks.json)",
+  "look": "trailer | poster | poster-rwb | red-black | noir | sepia | clean | cortometraje (presets/looks.json)",
   "grade": "none | sepia | redblack | bw | poster",
   "saturation": "1",
   "redKeep": "1 — cuánto rojo se salva en redblack/bw/poster",
@@ -497,7 +663,9 @@
   "weave": "1.2 — vaivén de proyector (px)",
   "letterbox": "0 — relación de bandas (ej. 2.39)",
   "aberration": "0",
-  "fade": "0"
+  "fade": "0",
+  "gate": "0 — ventanilla de proyector (esquinas oscuras que tiemblan)",
+  "leak": "0 — fuga de luz cálida que deriva"
  },
  "scene": {
   "engine": "sovereign",
@@ -520,6 +688,7 @@
  },
  "emblems": "presets/emblems.json (hammer-sickle, star-outline) + 'star' procedural",
  "fonts": {
-  "SovereignDisplay": "fonts/Oswald-700.ttf (OFL)"
+  "SovereignDisplay": "fonts/Oswald-700.ttf (OFL) — latín y cirílico",
+  "SovereignCJK": "fonts/NotoSerifTC-Black.subset.woff2 (OFL) — chino frecuente y kana; se carga solo si una capa la pide"
  }
 }

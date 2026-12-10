@@ -6,5 +6,6 @@ import { mapboard } from './mapboard.js';
 import { roundel, searchlight } from './nation.js';
 
 import { forgeWorkers } from './forge.js';
+import { extrude, flames, bombs, water, lens, crumble } from './front.js';
 
-export const LAYERS = { image, solid, quad, portal, text, pillar, flag, sunburst, rays, smoke, particles, flash, star, squadron, mapboard, roundel, searchlight, 'forge-workers': forgeWorkers };
+export const LAYERS = { image, solid, quad, portal, text, pillar, flag, sunburst, rays, smoke, particles, flash, star, squadron, mapboard, roundel, searchlight, 'forge-workers': forgeWorkers, extrude, flames, bombs, water, lens, crumble };

@@ -26,6 +26,12 @@ Regenerar tras cambios: `python3 tools/build_catalog.py` y
 | `roundel` | escarapela o insignia: anillos, estrella, barras, desgaste | `layers.roundel` |
 | `squadron` | formaciones de aviones (procedurales o sprite) | `layers.squadron` |
 | `mapboard` | tablero de estrategia con países, flechas y fichas que se rompen | `layers.mapboard` |
+| `extrude` | titular 3D en bloque con canto, degradado y desgaste; `font: SovereignCJK` para chino y japonés (Noto Serif TC 900, 6.200 glifos), `SovereignDisplay` para latín y cirílico | `layers.extrude`, `-cyrillic` |
+| `flames` | fuego de cartel en tres tintas planas, hasta 8 focos `[x, y, ancho, alto]` | `layers.flames` |
+| `bombs` | rosario de bombas que cae desde un avión (mismo `from`/`to`/`dur` que su `squadron`) | `layers.bombs` |
+| `water` | mar o puerto en perspectiva con oleaje, brillos y franja de luz | `layers.water` |
+| `lens` | prismáticos o mira: cristales que muestran otro plano (`shot`, `time: local`) o una imagen | `layers.lens` |
+| `crumble` | la pieza se parte en una rejilla de trozos que caen; `region` fija lo que se derrumba | `layers.crumble` |
 
 ## Transiciones (`transitions.*`)
 
@@ -33,11 +39,12 @@ Regenerar tras cambios: `python3 tools/build_catalog.py` y
 `zoomflash`, `startear` (desgarro en estrella), `blinds` (franjas de bandera), `iris` (noticiero),
 `cover` con capas: tela roja (`cover-cloth`), bandera nacional (`cover-flag`), pilar (`cover-pillar`),
 olas (`cover-waves`). Un `cover` admite cualquier capa con `fixed: true` y `anim`.
+`glitch` (fallo de señal: franjas desplazadas, RGB separado, ruido; `ease: linear`, 0,25–0,35 s) y `cut` (corte seco en `switch`; t0 y t1 a 0,02 s del golpe).
 
 ## Acabados (`finish.*`, `presets/looks.json`)
 
 `poster` (papel + rojo), `poster-rwb` (papel + rojo + azul: banderas tricolores), `red-black`, `noir`, `sepia`,
-`trailer`, `clean`. Por plano: `grade: none` para fotos y planos cálidos (medallas, habitación, submarino, noche).
+`trailer`, `clean`, `cortometraje` (película antigua: esquinas de ventanilla `gate`, fuga de luz `leak`, grano, polvo, rayas y temblor). Por plano: `grade: none` para fotos y planos cálidos (medallas, habitación, submarino, noche).
 
 ## Paletas y emblemas
 
@@ -96,3 +103,10 @@ y cambiar las láminas.
 En `sovereign-reel/assets/art/`: `room-bg`, `prop-radio`, `prop-frame`, `prop-lamp`, `prop-medallion`,
 `family-photo`, `eagle-bird`, `token-eagle`, `star-skyline`, `ocean-waves`. Lista de láminas por plano para una
 nación nueva: `kit/arte/LOTES.md`.
+
+## Producción sovereign-oriente (2026-12-10)
+
+Tercer video del diseño, réplica del montaje «Soviet Union Edit» (58,7 s, 25 planos, 27 transiciones): el frente del
+Este (URSS, Japón, China). Arte propio (24 láminas con Codex, `work/arte/specs.json`), los componentes del frente de
+arriba y acabado `cortometraje`. Sus planos están en la Showcase como `sets.sovereign-oriente.*`. Escena en
+`productions/node_visual/sovereign-oriente/work/build_scene.py`; cuadros de revisión con `tools/frames.py`.

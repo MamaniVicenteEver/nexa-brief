@@ -12,13 +12,22 @@ REEL = sys.argv[1]
 EXTRA = sys.argv[2:]
 D = E + '/showcase/demos'
 os.makedirs(D, exist_ok=True)
+# Filas y demos que no genera este script (títulos de entrada y salida): se conservan tal cual.
+KEEP_PREFIX = ('titles.',)
+_prev = json.load(open(E + '/showcase/components.json')) if os.path.isfile(E + '/showcase/components.json') else {'components': []}
+KEPT = [r for r in _prev.get('components', []) if r.get('name', '').startswith(KEEP_PREFIX)]
+KEPT_DEMOS = {os.path.basename(r.get('demo', {}).get('scene', '')) for r in KEPT}
 for f in os.listdir(D):
-    if f.endswith('.json'): os.remove(os.path.join(D, f))
+    if f.endswith('.json') and f not in KEPT_DEMOS: os.remove(os.path.join(D, f))
 cat = json.load(open(E + '/catalog.json'))
 reel = json.load(open(REEL))
-A = '../../../sovereign-reel/assets/'
+A = '../../../assets/'  # demos en _engine/showcase/demos: ../../../ es la carpeta del diseño
 def art(*names): return {n: A + ('media/leader-1942.webp' if n == 'leader' else f'art/{n}.webp') for n in names}
-AU = '../../../sovereign-usa/assets/'
+# Las producciones viven en el perfil (no junto al motor): se piden por su URL de producciones.
+PROD = '/api/v1/explainer/files/productions/node_visual/'
+AU = PROD + 'sovereign-usa/assets/'
+AO = PROD + 'sovereign-oriente/assets/'
+def art_or(*names): return {n: AO + f'art/{n}.webp' for n in names}
 def art_usa(*names): return {n: AU + f'art/{n}.webp' for n in names}
 LIGHT, PAPER, DARK = '#f4efe4', '#e9dcc0', '#0d0b0a'
 
@@ -161,6 +170,48 @@ row('layers.text-title', 'Rótulo final de varias líneas', 'Título de cierre e
                 {'type': 'text', 'text': '1941 · 1945', 'x': 0, 'y': 1.1, 'h': 0.55, 'color': '#f4efe4', 'stroke': '@ink', 'strokeWidth': 0.04, 'letterSpacing': 0.3, 't0': 1.2, 'fadeIn': 0.7}],
           art_usa('liberty-bg'), palette='usa', look='poster-rwb'), P('text'))
 
+# ---------------------------------------------------------------- piezas del frente (sovereign-oriente, 2026-12-10)
+CJK = {'font': 'SovereignCJK', 'weight': '900'}
+row('layers.extrude', 'Titular 3D extruido', 'Lema en letras de bloque con volumen, degradado y desgaste, que cae sobre el plano con sacudida. Chino y japonés con SovereignCJK; latín y cirílico con SovereignDisplay.', ['texto', 'titular', 'relieve'],
+    scene(3, [{'type': 'sunburst', 'x': 0, 'y': -1.2, 'size': 40, 'count': 30, 'colorA': '#8c8a7a', 'colorB': '#6e6c60', 'core': '#c9c4b0', 'coreAlpha': 0.4, 'glow': 0.1, 'spin': 0.005},
+              {'type': 'image', 'asset': 'parade-ground', 'fit': 'cover', 'overscan': 1.08, 'sat': 0.35, 'tint': '#e6dccb', 'mask': {'cx': 0.5, 'cy': 0.8, 'rx': 0.9, 'ry': 0.55, 'soft': 0.3}},
+              {'type': 'extrude', 'text': '大東亞新秩序', **CJK, 'x': 0, 'y': -2.0, 'h': 2.3, 'color': '#efe3c8', 'colorTop': '#fff6e2', 'side': '#6b1712', 'sideDark': '#2a0805', 'depth': 0.2, 'dir': [0.35, 0.9], 'seed': 7,
+               'anim': [{'t': 0, 's': 1.25, 'o': 0}, {'t': 0.35, 's': 1.0, 'o': 1, 'ease': 'outCubic'}, {'t': 3, 's': 0.94, 'o': 1}], 'portrait': {'h': 1.3}}],
+          art_or('parade-ground'), look='cortometraje'), P('extrude'))
+row('layers.extrude-cyrillic', 'Titular 3D en cirílico', 'El mismo titular en relieve en dos líneas con SovereignDisplay (latín y cirílico), sobre rayos de cartel.', ['texto', 'titular', 'relieve'],
+    scene(3, [{'type': 'sunburst', 'x': 0, 'y': 3.6, 'size': 42, 'count': 32, 'colorA': '#efd8a8', 'colorB': '#c9473a', 'core': '#fff4dc', 'coreAlpha': 0.6, 'glow': 0.2, 'spin': -0.005},
+              {'type': 'extrude', 'text': 'СОЛИДАРНОСТЬ С НАШИМИ\nКИТАЙСКИМИ ТОВАРИЩАМИ', 'x': 0, 'y': -2.6, 'h': 2.5, 'color': '#f6ecd2', 'side': '#7e110c', 'sideDark': '#300605', 'depth': 0.14, 'dir': [0.4, 0.9], 'letterSpacing': 0.02, 'seed': 11,
+               'anim': [{'t': 0, 'y': -1.0, 'o': 0}, {'t': 0.4, 'y': 0, 'o': 1, 'ease': 'outBack'}], 'portrait': {'h': 0.85}},
+              {'type': 'image', 'asset': 'solid-front', 'fit': 'rect', 'x': 0, 'y': 2.3, 'h': 6.6}],
+          art_or('solid-front'), look='cortometraje'), P('extrude'))
+row('layers.flames', 'Llamas de cartel', 'Fuego en tres tintas planas que sube en lenguas sobre la pieza que arde; hasta 8 focos [x, y, ancho, alto].', ['fuego', 'acción'],
+    scene(3, [{'type': 'image', 'asset': 'tankfire-bg', 'fit': 'cover', 'overscan': 1.08},
+              {'type': 'image', 'asset': 'tankfire-tank', 'fit': 'rect', 'x': 1.4, 'y': 1.1, 'h': 7.4},
+              {'type': 'flames', 'sources': [[-2.4, 0.4, 2.2, 2.6], [-0.5, -0.5, 2.8, 3.6], [1.5, -0.1, 2.2, 3.0], [3.3, 0.5, 2.6, 2.8], [5.2, 1.1, 2.0, 2.2]], 'speed': 1.6, 'lick': 0.6},
+              {'type': 'particles', 'preset': 'embers', 'count': 80, 'size': 0.05, 'color': '#ffc070', 'color2': '#ff5a20', 'alpha': 0.9, 'speed': 1.6, 'blend': 'add', 'region': [-3, -4, 9, 5], 'seed': 13}],
+          art_or('tankfire-bg', 'tankfire-tank'), look='cortometraje'), P('flames'))
+BOMBER = {'from': [8.6, -1.4], 'to': [-4.4, -2.4], 'dur': 2.6}
+row('layers.bombs', 'Bombas en caída', 'Un bombardero cruza sobre las nubes y suelta un rosario de bombas que caen con gravedad; el emisor sigue el mismo recorrido que el avión.', ['acción', 'aviación'],
+    scene(3, [{'type': 'image', 'asset': 'clouds-bg', 'fit': 'cover', 'overscan': 1.1},
+              {'type': 'bombs', 'emitters': [{**BOMBER, 'at': 0.45, 'count': 9, 'interval': 0.11, 'offset': [0.3, 0.8]}], 'size': 0.55, 'gravity': 5.5, 'inherit': 0.5},
+              {'type': 'squadron', 'asset': 'sprite-bomber', 'groups': [{'planes': [[0, 0, 1]], **BOMBER, 'size': 9.0, 'rot': 3}]}],
+          art_or('clouds-bg', 'sprite-bomber'), look='cortometraje'), P('bombs'))
+row('layers.water', 'Agua con reflejos', 'Mar nocturno en perspectiva con oleaje y brillos, bajo una flota que avanza en travelling lateral.', ['mar', 'noche'],
+    scene(4, [{'type': 'image', 'asset': 'fleet-bg', 'fit': 'cover', 'overscan': 1.2},
+              {'type': 'water', 'x': 0, 'y': 3.0, 'w': 24, 'h': 3.2, 'color': '#06080b', 'far': '#2b3440', 'glint': '#d8e4ff', 'glints': 0.9, 'band': 0.3, 'bandX': 0.4, 'anim': [{'t': 0, 'o': 0.6}]},
+              {'type': 'image', 'asset': 'ship-a', 'fit': 'rect', 'x': -1.0, 'y': 1.9, 'h': 4.4, 'tint': '#a8b2c6', 'bright': -0.2, 'anim': [{'t': 0, 'x': 1.4}, {'t': 4, 'x': -1.4}]}],
+          art_or('fleet-bg', 'ship-a'), bg=DARK, cam=[{'t': 0, 'x': -1.5, 'y': 0, 'zoom': 1.1}, {'t': 4, 'x': 1.5, 'y': -0.1, 'zoom': 1.1}], look='cortometraje'), P('water'))
+LENS = [-2.57, -1.06]
+row('layers.lens', 'Lente con vista (prismáticos)', 'Cristales que muestran otro plano o imagen con distorsión, aberración y brillo; la cámara empieza dentro del cristal y se abre a la cara.', ['óptica', 'cámara'],
+    scene(3.5, [{'type': 'image', 'asset': 'binoc-officer', 'fit': 'cover'},
+                {'type': 'lens', 'asset': 'coast-full', 'zoom': 1.05, 'distort': 0.28, 'glare': 0.55, 'rim': 0.1,
+                 'lenses': [{'x': LENS[0], 'y': LENS[1], 'r': 1.46, 'center': [0.42, 0.5]}, {'x': 2.59, 'y': -1.06, 'r': 1.46, 'center': [0.58, 0.5]}]}],
+          art_or('binoc-officer', 'coast-full'), cam=[{'t': 0, 'x': LENS[0], 'y': LENS[1], 'zoom': 4.2}, {'t': 0.8, 'x': LENS[0], 'y': LENS[1], 'zoom': 3.8}, {'t': 2.6, 'x': 0, 'y': 0, 'zoom': 1.08, 'ease': 'inOutCubic'}], look='cortometraje'), P('lens'))
+row('layers.crumble', 'Derrumbe en trozos', 'La estatua se parte en una rejilla de trozos que se sueltan en una dirección, giran y caen; el pedestal queda firme.', ['acción', 'símbolo'],
+    scene(3.4, [{'type': 'sunburst', 'x': 3.0, 'y': 2.0, 'size': 42, 'count': 28, 'colorA': '#d9e4d6', 'colorB': '#6f9c95', 'core': '#f4f2e6', 'coreAlpha': 0.5, 'glow': 0.14, 'spin': 0.004},
+                {'type': 'crumble', 'asset': 'statue-pair', 'fit': 'rect', 'x': 0, 'y': 0.4, 'h': 8.8, 'region': [0.0, 0.0, 1.0, 0.86], 'grid': [22, 26], 'at': 0.6, 'dur': 1.8, 'dir': [1, -0.35], 'speed': 2.4, 'seed': 5}],
+          art_or('statue-pair'), look='cortometraje'), P('crumble'))
+
 # ---------------------------------------------------------------- cámara
 ART = [{'type': 'image', 'asset': 'art-bg', 'fit': 'cover', 'overscan': 1.12, 'depth': -0.12}, {'type': 'image', 'asset': 'art-crew', 'fit': 'cover', 'overscan': 1.12, 'depth': 0.12},
        {'type': 'image', 'asset': 'art-sandbags', 'fit': 'cover', 'overscan': 1.12, 'depth': 0.32}]
@@ -191,6 +242,8 @@ TRS = [('crossfade', 'Fundido', {'type': 'crossfade'}), ('fade', 'Fundido a negr
        ('zoomflash', 'Zoom con destello', {'type': 'zoomflash', 'flash': 0.8, 'length': 0.6}), ('startear', 'Desgarro en estrella', {'type': 'startear', 'center': [0.45, 0.5], 'rotation': 0.25}),
        ('blinds', 'Franjas de bandera', {'type': 'blinds', 'count': 13, 'stagger': 0.5, 'ease': 'linear'}),
        ('iris', 'Iris de noticiero', {'type': 'iris', 'ease': 'inOutCubic'}),
+       ('glitch', 'Fallo de señal', {'type': 'glitch', 'ease': 'linear', 'seed': 2}),
+       ('cut', 'Corte seco', {'type': 'cut', 'switch': 0.5}),
        ('cover-cloth', 'Telón de tela roja', {'type': 'cover', 'switch': 0.5, 'layers': [cloth]}),
        ('cover-flag', 'Telón de bandera nacional', {'type': 'cover', 'switch': 0.5, 'layers': [{**cloth, 'cloth': US48}]}),
        ('cover-pillar', 'Telón de pilar', {'type': 'cover', 'switch': 0.5, 'layers': [{'type': 'pillar', 'x': 0, 'y': 0, 'w': 9, 'h': 13, 'fixed': True, 'soft': 0.1, 'anim': [{'t': 0, 'x': 14}, {'t': 0.8, 'x': -14, 'ease': 'inOutSine'}]}]}),
@@ -216,8 +269,9 @@ for path in EXTRA:
     proj = json.load(open(path)); pid = proj.get('id') or Path(path).resolve().parents[1].name
     for s in proj['shots']:
         row(f"sets.{pid}.{s['id']}", s['label'], f"Plano de {pid} ({s['t1'] - s['t0']:.2f} s): {', '.join(sorted({L['type'] for L in s['layers']}))}.", ['plano', pid],
-            None, {}, section='sets', ref=f"{pid}/{s['id']}", scene_ref=f'../{pid}/assets/scene.json', shot=s['id'])
+            None, {}, section='sets', ref=f"{pid}/{s['id']}", scene_ref=f'{PROD}{pid}/assets/scene.json', shot=s['id'])
 
+rows += [r for r in KEPT if r['name'] not in {x['name'] for x in rows}]
 out = {'engine': 'sovereign', 'version': 1, 'components': rows}
 json.dump(out, open(E + '/showcase/components.json', 'w'), ensure_ascii=False, indent=1)
 print(len(rows), 'filas;', len(os.listdir(D)), 'demos')

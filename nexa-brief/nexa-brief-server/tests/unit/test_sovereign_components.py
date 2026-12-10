@@ -752,3 +752,105 @@ def test_every_public_example_satisfies_its_advertised_schema():
     for ident in components.CONTRACTS:
         contract = components.public_contract(ident)
         Draft202012Validator(contract['data_schema']).validate(contract['example']['data'])
+
+
+# ---------------------------------------------------------------- componentes del frente (sovereign-oriente)
+import json as _json
+
+FIXTURE = Path(__file__).resolve().parents[1] / 'fixtures/sovereign/oriente-components.json'
+
+
+def _front():
+    prefix = components.PREFIX
+    return {
+        'component_schema': components.SCHEMA_ID, 'engine': 'sovereign', 'duration': 6,
+        'assets': {'bomber': 'bomber-a', 'statue': 'statue-a', 'token': 'token-a', 'view': 'view-a'},
+        'finish': {'component': prefix + 'finish.cortometraje', 'data': {'gate': 0.45, 'leak': 0.12}},
+        'shots': [
+            {'id': 'a', 't0': 0, 't1': 3.3, 'camera': {'keys': [{'t': 0, 'zoom': 4}, {'t': 3, 'zoom': 1}], 'shake': [{'at': 0.3, 'amp': 0.1, 'dur': 0.3}]},
+             'finish': {'warmth': 0.3}, 'drift': {'x': 0.04},
+             'layers': [
+                 {'component': prefix + 'layers.lens', 'data': {'shot': 'b', 'time': 'local', 'lenses': [{'x': -2.5, 'y': -1, 'r': 1.4}]}},
+                 {'component': prefix + 'layers.extrude', 'data': {'text': '大東亞新秩序', 'font': 'SovereignCJK', 'h': 2.2,
+                                                                  'anim': [{'t': 0, 'o': 0, 's': 1.2}, {'t': 0.4, 'o': 1, 's': 1}],
+                                                                  'portrait': {'h': 1.3}}},
+                 {'component': prefix + 'layers.squadron', 'data': {'asset': 'bomber', 'groups': [{'from': [9, -2], 'to': [-4, -3], 'dur': 2}]}},
+                 {'component': prefix + 'layers.bombs', 'data': {'emitters': [{'from': [9, -2], 'to': [-4, -3], 'dur': 2, 'at': 0.4}]}},
+             ]},
+            {'id': 'b', 't0': 3, 't1': 6, 'layers': [
+                {'component': prefix + 'layers.crumble', 'data': {'asset': 'statue', 'fit': 'rect', 'h': 8, 'region': [0, 0, 1, 0.8], 'at': 1}},
+                {'component': prefix + 'layers.flames', 'data': {'sources': [[0, 1, 2, 3]]}},
+                {'component': prefix + 'layers.water', 'data': {'y': 3, 'h': 3}},
+                {'component': prefix + 'layers.mapboard', 'data': {'bbox': [[104, 36], [144, 55]],
+                                                                   'tokens': [{'asset': 'token', 'at': [125.3, 43.9]}]}},
+            ]},
+        ],
+        'transitions': [
+            {'component': prefix + 'transitions.crossfade', 'data': {'from': None, 'to': 'a', 't0': 0, 't1': 0.4, 'color': '#000000'}},
+            {'component': prefix + 'transitions.glitch', 'data': {'from': 'a', 'to': 'b', 't0': 3, 't1': 3.3, 'ease': 'linear'}},
+        ],
+    }
+
+
+def test_front_components_materialize():
+    native = components.materialize(_front())
+    a, b = native['shots']
+    assert [layer['type'] for layer in a['layers']] == ['lens', 'extrude', 'squadron', 'bombs']
+    assert [layer['type'] for layer in b['layers']] == ['crumble', 'flames', 'water', 'mapboard']
+    assert a['layers'][1]['portrait'] == {'h': 1.3} and a['finish'] == {'warmth': 0.3}
+    assert native['finish'] == {'look': 'cortometraje', 'gate': 0.45, 'leak': 0.12}
+    assert native['transitions'][0]['from'] is None and native['transitions'][1]['type'] == 'glitch'
+
+
+@pytest.mark.parametrize('mutation,field', [
+    (lambda x: x['shots'][0]['layers'][2]['data'].update(asset='absent'), 'shots[0].layers[2].data.asset'),
+    (lambda x: x['shots'][1]['layers'][3]['data']['tokens'][0].update(asset='absent'), 'shots[1].layers[3].data.tokens[0].asset'),
+    (lambda x: x['shots'][0]['layers'][0]['data'].update(asset='view'), 'shots[0].layers[0].data'),
+    (lambda x: x['shots'][0]['layers'][0]['data'].update(shot='a'), 'shots[0].layers[0].data.shot'),
+    (lambda x: x['shots'][0]['layers'][0]['data'].update(shot='absent'), 'shots[0].layers[0].data.shot'),
+    (lambda x: x['shots'][0]['layers'][0]['data'].update(time='global'), 'shots[0].layers[0].data.shot'),
+    (lambda x: x['shots'][0]['layers'][1]['data']['anim'].reverse(), 'shots[0].layers[1].data.anim'),
+    (lambda x: x['shots'][0]['layers'][1]['data']['anim'][1].update(t=9), 'shots[0].layers[1].data.anim'),
+    (lambda x: x['shots'][0]['layers'][1]['data'].update(font='Arial'), 'shots[0].layers[1].data.font'),
+    (lambda x: x['transitions'][0]['data'].update(to=None), 'transitions[0].data'),
+])
+def test_front_components_report_location(mutation, field):
+    scene = _front()
+    mutation(scene)
+    with pytest.raises(components.ComponentError) as caught:
+        components.materialize(scene)
+    assert caught.value.field == field
+
+
+def test_front_contracts_are_public():
+    for name in ('layers.extrude', 'layers.flames', 'layers.bombs', 'layers.water', 'layers.lens', 'layers.crumble',
+                 'layers.mapboard', 'layers.squadron', 'layers.sunburst', 'transitions.glitch', 'transitions.cut', 'finish.cortometraje'):
+        contract = components.public_contract(components.PREFIX + name)
+        assert contract and contract['id'] == components.PREFIX + name
+        assert not list(__import__('jsonschema').Draft202012Validator(contract['data_schema']).iter_errors(contract['example']['data']))
+
+
+def test_full_reference_video_is_expressible():
+    """El video sovereign-oriente completo (25 planos, 27 transiciones) entra por el contrato de componentes."""
+    native = components.materialize(_json.loads(FIXTURE.read_text(encoding='utf-8')))
+    assert len(native['shots']) == 25 and len(native['transitions']) == 27
+    types = {layer['type'] for shot in native['shots'] for layer in shot['layers']}
+    assert {'extrude', 'flames', 'bombs', 'water', 'lens', 'crumble', 'mapboard', 'squadron'} <= types
+    assert {t['type'] for t in native['transitions']} >= {'glitch', 'cut', 'cover', 'whip', 'zoomflash'}
+
+
+def test_chroma_pieces_get_alpha_on_ingest(tmp_path):
+    """Las piezas generadas sobre verde #00FF00 se recortan al entrar por la etapa de medios."""
+    import io
+    from PIL import Image, ImageDraw
+    from src.core.agente.designs import sovereign_image
+    green = Image.new('RGB', (600, 500), (0, 255, 0))
+    ImageDraw.Draw(green).ellipse((150, 100, 450, 400), fill=(180, 40, 30))
+    plain = Image.new('RGB', (600, 500), (120, 140, 90))
+    assert sovereign_image.is_chroma(green) and not sovereign_image.is_chroma(plain)
+    buf = io.BytesIO(); green.save(buf, 'PNG')
+    assert sovereign_image._stage(buf.getvalue(), tmp_path) is True
+    keyed = Image.open(tmp_path / 'image.png')
+    assert keyed.getpixel((5, 5))[3] == 0 and keyed.getpixel((300, 250))[3] == 255
+    buf = io.BytesIO(); plain.save(buf, 'PNG')
+    assert sovereign_image._stage(buf.getvalue(), tmp_path / '..' / tmp_path.name) is False
