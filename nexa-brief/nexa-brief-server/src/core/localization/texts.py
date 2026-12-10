@@ -8,6 +8,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import mandarin
 
 class TextEntry(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -39,6 +40,8 @@ def normalized(text: str) -> str:
 def tokens(text: str) -> list[str]:
     # STT corrections may split "wouldn't" into "wouldn t". Compare those
     # orthographic forms equally without altering the archived words/timestamps.
+    if mandarin.contains_han(text):
+        return mandarin.tokens(text)
     return re.findall(r"[\w]+", normalized(text))
 
 
@@ -105,6 +108,8 @@ def _en_years(text: str) -> str:
 
 
 def numbers(text: str, locale: str) -> set[Decimal]:
+    if mandarin.is_mandarin(locale):
+        return mandarin.numbers(text)
     text = normalized(text)
     if locale.startswith("en"):
         text = _en_years(text)
@@ -214,14 +219,32 @@ def small_digits(text: str) -> set[Decimal]:
     return {Decimal(d) for d in re.findall(r"(?<![\d.,])\d(?![\d.,])", normalized(text))}
 
 
+_ES_MONTHS = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+              "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+_ES_DATED_MONTH = re.compile(
+    r"\b(" + "|".join(_ES_MONTHS) + r")\s+del?\s+(?=\d{4}\b|(?:mil|dos mil)\b)"
+)
+
+
+def _spanish_date_months(text: str, source_locale: str, target_locale: str) -> set[Decimal]:
+    if source_locale.split("-", 1)[0] != "es" or not mandarin.is_mandarin(target_locale):
+        return set()
+    return {Decimal(_ES_MONTHS.index(month) + 1) for month in _ES_DATED_MONTH.findall(normalized(text))}
+
+
 def same_figures(source: str, source_locale: str, target: str, locale: str) -> bool:
-    return (facts(source, source_locale) == facts(target, locale)
+    months = _spanish_date_months(source, source_locale, locale)
+    source_facts = facts(source, source_locale) | {month for month in months if month >= 10}
+    return (source_facts == facts(target, locale)
+            and (not months or months <= mandarin.date_months(target))
             and small_digits(source) <= numbers(target, locale)
-            and quantity_units(source) == quantity_units(target))
+            and quantity_units(source, source_locale) == quantity_units(target, locale))
 
 
-def quantity_units(text: str) -> set[str]:
+def quantity_units(text: str, locale: str = "") -> set[str]:
     """Conservative unit presence check; does not certify semantic attribution."""
+    if mandarin.is_mandarin(locale):
+        return mandarin.quantity_units(text)
     value = normalized(text)
     aliases = {
         "percent": r"%|\bpercent(?:age)?\b|\bpor (?:ciento|cento)\b",
@@ -291,6 +314,8 @@ def validate_table(table: TextTable, translated: dict[str, str], locale: str) ->
         fail(key, "unknown key")
     narration = [k for k, e in table.entries.items() if e.type == "narration" or k.startswith("seg.")]
     source_facts = set().union(*(facts(e.text, table.source_locale) for e in table.entries.values())) if table.entries else set()
+    source_facts.update(month for e in table.entries.values()
+                        for month in _spanish_date_months(e.text, table.source_locale, locale) if month >= 10)
     for key, entry in table.entries.items():
         value = translated.get(key)
         if not isinstance(value, str):
@@ -310,10 +335,12 @@ def validate_table(table: TextTable, translated: dict[str, str], locale: str) ->
             near = set().union(*(numbers(w, locale) for w in window))
             lost = facts(entry.text, table.source_locale) - near
             invented = facts(value, locale) - source_facts
-            if lost or invented or not small_digits(entry.text) <= near:
+            months = _spanish_date_months(entry.text, table.source_locale, locale)
+            changed_months = bool(months and not months <= mandarin.date_months(" ".join(window)))
+            if lost or invented or changed_months or not small_digits(entry.text) <= near:
                 fail(key, "figures changed")
-            source_units = quantity_units(entry.text)
-            near_units = set().union(*(quantity_units(w) for w in window))
+            source_units = quantity_units(entry.text, table.source_locale)
+            near_units = set().union(*(quantity_units(w, locale) for w in window))
             if source_units - near_units:
                 fail(key, "quantity units changed")
         elif entry.check_facts:

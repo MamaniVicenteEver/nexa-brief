@@ -620,7 +620,7 @@ def _localization_record(production_id: str, locale: str):
         market = get_market(locale)
     except ValueError:
         raise _fail(422, "ERR_INVALID_INPUT") from None
-    if market.locale not in {"en-US", "pt-BR"}:
+    if market.locale not in {"en-US", "pt-BR", "zh-CN"}:
         raise _fail(422, "ERR_INVALID_INPUT")
     record = _own(production_id)
     if record.get("agente_stage") != "listo":

@@ -433,13 +433,19 @@ class EditionService:
                 cfg["outro"] = read(stage / "config.json").get("outro", cfg.get("outro", {}))
                 cfg["title"] = output.publish.youtube.title
                 write(stage / "config.json", cfg)
-                publish = publication(output.publish.model_dump(), alignment, chapters=edition.format.structure.chapters)
+                publish = publication(output.publish.model_dump(exclude_none=True), alignment, chapters=edition.format.structure.chapters)
+                if bilibili := publish.get("bilibili"):
+                    bilibili["creator_declaration"] = "含有AI生成内容"
                 write(stage / "publish.json", publish)
                 if output.packaging:
                     from dataclasses import replace
                     from .packaging import prepare_package
                     from src.core.explainer.thumbnails import render
-                    prepare_package(video, stage, output.packaging, publish)
+                    package = prepare_package(video, stage, output.packaging, publish)
+                    if bilibili := publish.get("bilibili"):
+                        from .attribution import append_attribution
+                        bilibili["description"] = append_attribution(bilibili["description"], package, edition.locale)
+                        write(stage / "publish.json", publish)
                     await render(replace(video, locale=edition.locale, revision=edition.revision, edition_path=stage), only_missing=True)
                 write(stage / "review.json", {"source_revision": edition.source_revision, "identity_status": edition.identity_status,
                       "needs_review": True, "editorial_approval": "pending", "reused_steps": reused,

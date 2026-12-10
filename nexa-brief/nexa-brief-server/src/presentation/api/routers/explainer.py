@@ -169,6 +169,41 @@ class LocalizationRequest(BaseModel):
     locale: str = Field(min_length=2, max_length=20)
 
 
+class StudioEditionDelivery(BaseModel):
+    source_revision: str = Field(min_length=1, max_length=100)
+    source_hash: str = Field(min_length=1, max_length=128)
+    output: dict
+
+
+@router.get("/explainer/videos/{video_id}/localizations/{locale}/editorial-context",
+            dependencies=[Depends(require_internal)])
+async def studio_localization_context(video_id: str, locale: str):
+    """Operator access for a Studio production without an external MCP-owned job."""
+    from src.core.explainer.editions.external_editorial import editorial_context
+    from src.core.explainer.editions.service import EditionError
+
+    try:
+        video, _, _, edition = get_edition_service()._prepare(video_id, locale)
+        return editorial_context(video.path, edition)[0]
+    except EditionError as exc:
+        raise HTTPException(status_code=exc.status, detail=str(exc)) from exc
+
+
+@router.post("/explainer/videos/{video_id}/localizations/{locale}/editorial-delivery",
+             dependencies=[Depends(require_internal)])
+async def studio_localization_delivery(video_id: str, locale: str, body: StudioEditionDelivery):
+    from src.core.explainer.editions.external_submission import submit_external
+    from src.core.explainer.editions.service import EditionError
+
+    if len(json.dumps(body.output, ensure_ascii=False)) > 1_000_000:
+        raise HTTPException(status_code=413, detail="La entrega editorial excede un megabyte")
+    try:
+        return await submit_external(get_edition_service(), video_id, locale,
+                                     body.source_revision, body.source_hash, body.output)
+    except EditionError as exc:
+        raise HTTPException(status_code=exc.status, detail=str(exc)) from exc
+
+
 @router.get("/explainer/videos/{video_id}/localizations/{locale}/preflight")
 async def localization_preflight(video_id: str, locale: str):
     from src.core.explainer.editions.service import EditionError

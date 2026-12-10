@@ -1,0 +1,25 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "tags_minimal_v1",
+  "piece": "tags",
+  "locale": "zh-CN",
+  "status": "draft",
+  "intent": "优先使用可检索、与本篇直接相关的词。",
+  "templates": {
+    "series": "{技术名} {历史事件} NodeTech"
+  },
+  "examples": [
+    "万维网",
+    "科技史",
+    "CERN"
+  ],
+  "conventions": [
+    "品牌、人物、技术术语的不同写法应有明确用途。"
+  ],
+  "sounds_false": [
+    "与主题无关的热门话题"
+  ],
+  "overrides": {
+    "name": "精简的中文检索标签"
+  }
+}

@@ -41,11 +41,19 @@ class Tiktok(Closed):
     hashtags: list[str]
 
 
+class Bilibili(Closed):
+    title: str = Field(min_length=1, max_length=100)
+    description: str = Field(min_length=1)
+    category: str = Field(min_length=1, max_length=60)
+    tags: list[str] = Field(min_length=1)
+
+
 class Publish(Closed):
     youtube: Youtube
     instagram: Social
     facebook: Social
     tiktok: Tiktok
+    bilibili: Bilibili | None = None
 
 
 class EditionOutput(Closed):

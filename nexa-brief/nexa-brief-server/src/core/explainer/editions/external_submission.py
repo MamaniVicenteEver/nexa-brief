@@ -62,4 +62,4 @@ async def submit_external(service, video_id, locale, source_revision, source_has
         checkpoints.save('agent', source_hash, ['agent/edition.output.json'])
         await service.repository.update(row['job_id'], external_editorial=True, resumable=True)
     await service.resume(row['job_id'])
-    return {'accepted': True, 'locale': market.locale, 'status': 'queued'}
+    return {'accepted': True, 'locale': market.locale, 'status': 'queued', 'revision': row['revision']}

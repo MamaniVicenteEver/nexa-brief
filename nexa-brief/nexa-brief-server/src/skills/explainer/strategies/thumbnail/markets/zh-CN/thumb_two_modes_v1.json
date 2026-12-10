@@ -1,0 +1,28 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "thumb_two_modes_v1",
+  "piece": "thumbnail",
+  "locale": "zh-CN",
+  "status": "draft",
+  "intent": "让观众一眼看懂主题。用一两行能读清的短语。",
+  "templates": {
+    "A": "{关键细节}",
+    "B": "{画面能补充的事实}",
+    "C": "{具体问题}"
+  },
+  "examples": [
+    "万维网的起点",
+    "第一台网站服务器"
+  ],
+  "conventions": [
+    "用一个短语和一个重点；A、B、C 各讲同一故事的不同切面。",
+    "以实际显示宽度检查断行。"
+  ],
+  "sounds_false": [
+    "把整句标题抄到封面上",
+    "只有情绪没有信息"
+  ],
+  "overrides": {
+    "name": "简体中文封面与开场"
+  }
+}

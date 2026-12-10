@@ -120,7 +120,7 @@ def extract(production, edition, *, source_identity: dict | None = None) -> Extr
                                       preserve_names=[n for n in sorted(protected) if n in entry["text"]],
                                       check_facts=entry["type"] != "substring:text")
         pointers[key] = pointer
-    cues, _ = source_cues(script, storyboard, lyrics)
+    cues, _ = source_cues(script, storyboard, lyrics, visual_params=edition.locale == "zh-CN")
     for key, entry in table.entries.items():
         if entry.type.startswith("substring:") and entry.substring_of is None and key.startswith("scene."):
             scene = ".".join(key.split(".")[:2])

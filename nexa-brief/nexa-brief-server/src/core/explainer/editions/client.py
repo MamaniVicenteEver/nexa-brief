@@ -10,7 +10,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 DEFAULT_API_URL = "http://127.0.0.1:8000/api/v1"
 _IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}\Z")
 _LOCALE = re.compile(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*\Z")
-_ALIASES = {"es": "es-419", "en": "en-US", "pt": "pt-BR"}
+_ALIASES = {"es": "es-419", "en": "en-US", "pt": "pt-BR", "zh": "zh-CN", "zh-hans": "zh-CN", "cmn": "zh-CN", "cmn-cn": "zh-CN"}
 
 
 class APIClientError(RuntimeError):
@@ -30,7 +30,7 @@ def locale_code(value):
         raise ValueError("Idioma inválido")
     value = _ALIASES.get(value.lower(), value)
     if not _LOCALE.fullmatch(value) or len(value) > 20:
-        raise ValueError("Idioma inválido: usa es, en, pt o un código como en-US")
+        raise ValueError("Idioma inválido: usa es, en, pt, zh o un código como en-US")
     return value
 
 

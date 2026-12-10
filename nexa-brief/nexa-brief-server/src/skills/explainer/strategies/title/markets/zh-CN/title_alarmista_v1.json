@@ -1,0 +1,27 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "title_alarmista_v1",
+  "piece": "title",
+  "locale": "zh-CN",
+  "status": "draft",
+  "intent": "以一个可以核实的问题引出观众关心的技术变化。",
+  "templates": {
+    "A": "{thing} 是怎么开始的？",
+    "B": "{event} 之后，真正改变了什么？",
+    "C": "{detail} 背后的故事"
+  },
+  "examples": [
+    "一个还不够清楚的点子，怎么成了万维网？"
+  ],
+  "conventions": [
+    "标题要具体，和封面提供不同的信息。",
+    "用简体字、自然语序，保留事件主体。"
+  ],
+  "sounds_false": [
+    "未经证实的结论",
+    "夸张的流量标题"
+  ],
+  "overrides": {
+    "name": "从证据切入的三种标题"
+  }
+}

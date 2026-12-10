@@ -1,0 +1,31 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "pinned_fact_two_questions_v1",
+  "piece": "pinned",
+  "locale": "zh-CN",
+  "status": "draft",
+  "intent": "从一个能验证的细节出发，引导具体讨论。",
+  "templates": {
+    "comment": "有个细节值得留意：{事实}。{一个具体问题}？"
+  },
+  "examples": [
+    "你还记得自己第一次访问的网站吗？"
+  ],
+  "conventions": [
+    "提一个与本篇有关、容易回答的问题。"
+  ],
+  "sounds_false": [
+    "机械地要求点赞关注",
+    "把来源争议藏在评论里"
+  ],
+  "overrides": {
+    "opener": "再补充一个细节：",
+    "forbidden_openers": [
+      "震惊",
+      "点个关注再说"
+    ],
+    "tone": [
+      "用自然短句，给观众具体的讨论线索。"
+    ]
+  }
+}

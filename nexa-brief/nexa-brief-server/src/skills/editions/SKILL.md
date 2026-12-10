@@ -45,7 +45,7 @@ esquema y la revisión de la fuente antes de crear:
 ```
 
 `es-419` es el original; inicialmente las ediciones disponibles son `en-US` y
-`pt-BR`. Los alias `es`, `en` y `pt` se normalizan. Los mercados habilitados y la
+`pt-BR`, y `zh-CN` en Rough. Los alias `es`, `en`, `pt` y `zh` se normalizan. Los mercados habilitados y la
 identidad real se resuelven en el servidor, sin copiar configuración al CLI.
 El preflight verifica requisitos locales y disponibilidad del ejecutor sin
 llamar a modelos ni generar audio. `quota_verified: false` significa que no se

@@ -47,7 +47,8 @@ def editorial_context(production: Path, edition):
             "design": (definition / "agents/edition.md").read_text(encoding="utf-8"),
             "skill": (definition / "SKILL.md").read_text(encoding="utf-8") if (definition / "SKILL.md").is_file() else "",
             "task": (PROMPTS / "task.md").read_text(encoding="utf-8"),
-            "external_delivery": "The named files in the following guidance correspond to fields in this response, not server paths. Return the complete JSON through v2_submit_language_edition. Include adapted source and credit lines in the YouTube description, retaining every original URL, author and license. Do not access server files or execute an agent on the server.",
+            "external_delivery": ("The named files in the following guidance correspond to fields in this response, not server paths. Return the complete JSON through v2_submit_language_edition. Include adapted source and credit lines in the YouTube description, retaining every original URL, author and license. Do not access server files or execute an agent on the server."
+                                  + (" For zh-CN, also supply publish.bilibili with a native title, description, category label and search tags. The host adds the preserved credits and AI declaration to the Bilibili package." if edition.locale == "zh-CN" else "")),
         },
         "attribution": attribution,
         "strings": source.table.model_dump(),

@@ -3,7 +3,8 @@ from copy import deepcopy
 import re
 
 YOUTUBE_MAX_BYTES = 5000
-HEADINGS = {"en": ("SOURCES", "CREDITS"), "pt": ("FONTES", "CRÉDITOS"), "es": ("FUENTES", "CRÉDITOS")}
+HEADINGS = {"en": ("SOURCES", "CREDITS"), "pt": ("FONTES", "CRÉDITOS"), "es": ("FUENTES", "CRÉDITOS"),
+            "zh": ("信息来源", "素材与音乐署名")}
 
 
 def _normal(line):
@@ -47,7 +48,7 @@ def represented(entry, description, *, credit=False):
     return False
 
 
-def youtube_description(description, package, locale):
+def append_attribution(description, package, locale):
     """Append original attribution verbatim; never shorten legal text or links."""
     description = (description or "").strip()
     lines_seen = {_normal(line) for line in description.splitlines() if line.strip()}
@@ -69,12 +70,18 @@ def youtube_description(description, package, locale):
     return "\n\n".join(parts)
 
 
+def youtube_description(description, package, locale):
+    return append_attribution(description, package, locale)
+
+
 def publication_view(publish, package, locale):
     """Derive the same public text for the studio and the publishing adapter."""
     value = deepcopy(publish)
     if package is not None:
         youtube = value.setdefault("youtube", {})
         youtube["description"] = youtube_description(youtube.get("description", ""), package, locale)
+        if bilibili := value.get("bilibili"):
+            bilibili["description"] = append_attribution(bilibili["description"], package, locale)
     return value
 
 

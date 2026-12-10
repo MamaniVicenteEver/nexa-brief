@@ -1,0 +1,37 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "narrative_documental_v1",
+  "piece": "narrative",
+  "locale": "zh-CN",
+  "status": "draft",
+  "intent": "从可核实的细节切入，把缘由、转折和后果连成一个故事。",
+  "templates": {
+    "hook": "{事实}为什么重要？",
+    "turn": "{一条可核实的证据改变了什么}"
+  },
+  "examples": [
+    "要理解万维网的出现，得先看研究人员当时怎样共享资料。"
+  ],
+  "conventions": [
+    "保留原文证据和不确定性。",
+    "每一段只推进一个重点，把人名、数字和单位放在一起说。",
+    "同一意群连贯口播，段落之间自然换气。"
+  ],
+  "sounds_false": [
+    "机械地逐句翻译",
+    "每句话都停顿很久",
+    "用语气替代证据"
+  ],
+  "overrides": {
+    "name": "由事实推动的普通话科技叙事",
+    "description": "开头给一个真实细节，接着交代背景、转折和影响。",
+    "question": {
+      "delivery_note": "像和一个观众说话，把问题完整说完。"
+    }
+  },
+  "variants": {
+    "short": {
+      "note": "保留原视频的结构和已核实的事实，按目标格式重写口播。"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "platforms_v1",
+  "piece": "platforms",
+  "locale": "zh-CN",
+  "status": "draft",
+  "intent": "给 B 站观众写清主题、证据、画面信息和讨论点。",
+  "templates": {
+    "bilibili": "{具体问题}\n{背景与证据}\n{来源与素材署名}",
+    "facebook": "{主要事实与影响}",
+    "tiktok": "{主题}。{具体问题}？"
+  },
+  "examples": [
+    "网页为什么会从实验室走进日常？"
+  ],
+  "conventions": [
+    "记录 B 站分区、相关标签和 AI 生成声明。",
+    "保留原始链接、署名和许可证。"
+  ],
+  "sounds_false": [
+    "空泛标签",
+    "把别的平台号写成 B 站官方账号"
+  ],
+  "overrides": {
+    "name": "面向 B 站的技术纪录片文案"
+  }
+}

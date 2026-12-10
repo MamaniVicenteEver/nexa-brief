@@ -1,5 +1,43 @@
 {
   "$defs": {
+    "Bilibili": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "category": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "category",
+        "tags"
+      ],
+      "title": "Bilibili",
+      "type": "object"
+    },
     "Chapter": {
       "additionalProperties": false,
       "properties": {
@@ -174,6 +212,17 @@
         },
         "tiktok": {
           "$ref": "#/$defs/Tiktok"
+        },
+        "bilibili": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Bilibili"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [

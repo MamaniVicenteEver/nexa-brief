@@ -97,11 +97,14 @@ def validate_output(extracted, output, edition) -> dict[str, list[str]]:
             fail("publish.youtube.title", "must equal the selected native packaging title")
     if output.locale != edition.locale:
         fail("locale", "incorrect market")
+    if edition.locale == "zh-CN" and output.publish.bilibili is None:
+        fail("publish.bilibili", "return a Chinese title, description, category and tags for Bilibili")
     if [s.id for s in output.segments] != [s["id"] for s in extracted.script["segments"]]:
         fail("segments", "segment IDs and order must match source")
     if set(output.strings) != {k for k in extracted.table.entries if not k.startswith("seg.")}:
         fail("strings", "keys must match all non-narration source keys")
-    if set(output.cues) != set(extracted.cues):
+    required_cues = {key for key, cue in extracted.cues.items() if "param_path" not in cue}
+    if required_cues - output.cues.keys() or output.cues.keys() - extracted.cues.keys():
         fail("cues", "scene keys must match source")
     for key, cue in output.cues.items():
         expected = extracted.cues.get(key)
@@ -168,6 +171,22 @@ def normalize_media(value, production: Path):
     return value
 
 
+def _retime_visual_param(beat, start, length, cue, submitted, alignment, words):
+    when, reason = start + cue["scene_fraction"] * length, "no_target_phrase"
+    if submitted is not None:
+        found_at, issue = target_time({**cue, "segment_id": submitted.segment_id}, submitted.target_phrase, alignment, words)
+        if issue is None and start - .10 <= found_at < start + length:
+            when, reason = found_at, None
+        else:
+            reason = "target_outside_scene" if issue is None else "target_phrase_missing_or_ambiguous"
+    params = beat["params"]
+    for key in cue["param_path"][:-1]:
+        params = params[key]
+    elapsed = round(max(0, min(length - .04, when - start)), 3)
+    params[cue["param_path"][-1]] = elapsed
+    return reason, elapsed
+
+
 def storyboard(extracted, output, edition, alignment: dict, lyrics: dict, duration: float, min_dur: dict,
                layers: dict | None = None) -> tuple[dict, list[dict]]:
     if not math.isfinite(duration) or duration <= 0:
@@ -179,6 +198,7 @@ def storyboard(extracted, output, edition, alignment: dict, lyrics: dict, durati
     if closing_warning:
         warnings.append(closing_warning)
     words = words_of(lyrics)
+    visual_cues = {}
     for i, beat in enumerate(result["beats"]):
         key = f"scene.{i}"
         # The localized config appends the channel outro after all narration.
@@ -203,6 +223,8 @@ def storyboard(extracted, output, edition, alignment: dict, lyrics: dict, durati
             source_until = beat.pop("until")
             warnings.append({"kind": "end_anchor_replaced", "scene": key, "source_phrase": source_until})
         beat["offset"] = 0
+        visual_cues[id(beat)] = {name: cue for name, cue in extracted.cues.items()
+                                if name.startswith(f"{key}.params.") and "param_path" in cue}
     result["beats"] = [beat for beat in result["beats"]
                        if not re.search(r"\.outro(?:v\d+)?$", beat.get("use", ""))]
     layers = layers or {}
@@ -238,6 +260,11 @@ def storyboard(extracted, output, edition, alignment: dict, lyrics: dict, durati
             rate = float(params.get("rate", 1))
             if rate <= 0 or not math.isfinite(rate):
                 raise ValueError(f"Velocidad inválida en clip {i}")
+        for name, cue in visual_cues[id(beat)].items():
+            reason, elapsed = _retime_visual_param(beat, start, length, cue, output.cues.get(name), alignment, words)
+            if reason:
+                warnings.append({"kind": "visual_cue_proportional_fallback", "scene": name, "reason": reason,
+                                 "source_phrase": cue["source_phrase"], "seconds_into_scene": elapsed})
     if not beats or beats[0].get("t") != 0 or main_end < duration - .01:
         raise ValueError("La edición debe cubrir el audio desde t=0")
     return result, warnings
