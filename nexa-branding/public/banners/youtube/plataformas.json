@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "platforms": [
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "description": "Banner de canal: se sube un solo archivo. La zona segura de texto está calculada a partir de 1235 × 338 sobre el mínimo de 2048 × 1152; el recorte real varía según el dispositivo. El archivo debe pesar como máximo 6 MB; usa JPG si el PNG supera el límite.",
+      "sourceName": "Ayuda oficial de YouTube",
+      "sourceUrl": "https://support.google.com/youtube/answer/10456525?hl=es",
+      "assets": [
+        {
+          "id": "banner",
+          "label": "Banner de canal",
+          "width": 2560,
+          "height": 1440,
+          "source": {
+            "x": 0,
+            "y": 0,
+            "w": 2560,
+            "h": 1440
+          },
+          "maxJpegBytes": 6000000
+        }
+      ],
+      "views": [
+        {
+          "id": "tv",
+          "label": "Completo (TV)",
+          "asset": "banner",
+          "region": {
+            "x": 0,
+            "y": 0,
+            "w": 2560,
+            "h": 1440
+          }
+        },
+        {
+          "id": "desktop",
+          "label": "Escritorio (aproximado)",
+          "asset": "banner",
+          "region": {
+            "x": 0,
+            "y": 508.5,
+            "w": 2560,
+            "h": 423
+          }
+        },
+        {
+          "id": "mobile",
+          "label": "Móvil · zona segura",
+          "asset": "banner",
+          "region": {
+            "x": 508,
+            "y": 508.5,
+            "w": 1544,
+            "h": 423
+          }
+        }
+      ],
+      "guides": [
+        {
+          "label": "Zona segura de texto",
+          "region": {
+            "x": 508,
+            "y": 508.5,
+            "w": 1544,
+            "h": 423
+          }
+        }
+      ]
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "description": "Portada de página. Meta recomienda JPG sRGB de 851 × 315 y menos de 100 kB. La vista móvil es una simulación aproximada 16:9; el recorte puede cambiar.",
+      "sourceName": "Meta para empresas",
+      "sourceUrl": "https://en-gb.facebook.com/business/learn/lessons/facebook-creator-page",
+      "assets": [
+        {
+          "id": "portada",
+          "label": "Portada de página",
+          "width": 851,
+          "height": 315,
+          "source": {
+            "x": 0,
+            "y": 246.20446533490014,
+            "w": 2560,
+            "h": 947.5910693301997
+          },
+          "maxJpegBytes": 99999
+        }
+      ],
+      "views": [
+        {
+          "id": "archivo",
+          "label": "Completo (archivo)",
+          "asset": "portada",
+          "region": {
+            "x": 0,
+            "y": 246.20446533490014,
+            "w": 2560,
+            "h": 947.5910693301997
+          }
+        },
+        {
+          "id": "desktop",
+          "label": "Escritorio",
+          "asset": "portada",
+          "region": {
+            "x": 0,
+            "y": 246.20446533490014,
+            "w": 2560,
+            "h": 947.5910693301997
+          }
+        },
+        {
+          "id": "mobile",
+          "label": "Móvil (aproximado)",
+          "asset": "portada",
+          "region": {
+            "x": 437.69682726204474,
+            "y": 246.20446533490014,
+            "w": 1684.6063454759105,
+            "h": 947.5910693301997
+          }
+        }
+      ],
+      "guides": [
+        {
+          "label": "Recorte móvil aproximado",
+          "region": {
+            "x": 437.69682726204474,
+            "y": 246.20446533490014,
+            "w": 1684.6063454759105,
+            "h": 947.5910693301997
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "description": "Imagen de perfil, no portada de canal. El archivo cuadrado de 1080 × 1080 es una elección de trabajo; TikTok muestra el perfil recortado en círculo.",
+      "sourceName": "Ayuda de TikTok",
+      "sourceUrl": "https://support.tiktok.com/en/getting-started/setting-up-your-profile/adding-a-profile-photo-or-video",
+      "assets": [
+        {
+          "id": "perfil",
+          "label": "Foto de perfil",
+          "width": 1080,
+          "height": 1080,
+          "source": {
+            "x": 800,
+            "y": 240,
+            "w": 960,
+            "h": 960
+          }
+        }
+      ],
+      "views": [
+        {
+          "id": "archivo",
+          "label": "Archivo cuadrado",
+          "asset": "perfil",
+          "region": {
+            "x": 800,
+            "y": 240,
+            "w": 960,
+            "h": 960
+          }
+        },
+        {
+          "id": "perfil",
+          "label": "Perfil circular",
+          "asset": "perfil",
+          "region": {
+            "x": 800,
+            "y": 240,
+            "w": 960,
+            "h": 960
+          },
+          "circle": true
+        }
+      ],
+      "guides": []
+    },
+    {
+      "id": "bilibili",
+      "name": "Bilibili",
+      "description": "Portadas de espacio propuestas por separado para web y móvil. Estas medidas son orientativas: las fuentes difieren y la disponibilidad o el recorte pueden depender de la cuenta. Verifica la pantalla de carga.",
+      "sourceName": "Referencia de tamaños (no oficial)",
+      "sourceUrl": "https://toolun.com/tool/cheat-social-sizes",
+      "assets": [
+        {
+          "id": "escritorio",
+          "label": "Cabecera web orientativa",
+          "width": 1920,
+          "height": 300,
+          "source": {
+            "x": 0,
+            "y": 500,
+            "w": 2560,
+            "h": 400
+          }
+        },
+        {
+          "id": "movil",
+          "label": "Fondo móvil orientativo",
+          "width": 1125,
+          "height": 504,
+          "source": {
+            "x": 0,
+            "y": 146.55999999999995,
+            "w": 2560,
+            "h": 1146.88
+          }
+        }
+      ],
+      "views": [
+        {
+          "id": "desktop",
+          "label": "Escritorio · 1920 × 300",
+          "asset": "escritorio",
+          "region": {
+            "x": 0,
+            "y": 500,
+            "w": 2560,
+            "h": 400
+          }
+        },
+        {
+          "id": "mobile",
+          "label": "Móvil · 1125 × 504",
+          "asset": "movil",
+          "region": {
+            "x": 0,
+            "y": 146.55999999999995,
+            "w": 2560,
+            "h": 1146.88
+          }
+        }
+      ],
+      "guides": []
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "description": "Imagen de perfil, no portada de canal. El archivo cuadrado de 1080 × 1080 es una elección de trabajo y la foto de perfil se muestra en círculo.",
+      "sourceName": "Meta para empresas",
+      "sourceUrl": "https://en-gb.facebook.com/business/learn/lessons/setting-up-instagram-business-account",
+      "assets": [
+        {
+          "id": "perfil",
+          "label": "Foto de perfil",
+          "width": 1080,
+          "height": 1080,
+          "source": {
+            "x": 800,
+            "y": 240,
+            "w": 960,
+            "h": 960
+          }
+        }
+      ],
+      "views": [
+        {
+          "id": "archivo",
+          "label": "Archivo cuadrado",
+          "asset": "perfil",
+          "region": {
+            "x": 800,
+            "y": 240,
+            "w": 960,
+            "h": 960
+          }
+        },
+        {
+          "id": "perfil",
+          "label": "Perfil circular",
+          "asset": "perfil",
+          "region": {
+            "x": 800,
+            "y": 240,
+            "w": 960,
+            "h": 960
+          },
+          "circle": true
+        }
+      ],
+      "guides": []
+    }
+  ]
+}

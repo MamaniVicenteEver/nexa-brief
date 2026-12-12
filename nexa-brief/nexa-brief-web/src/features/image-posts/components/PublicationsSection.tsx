@@ -33,6 +33,7 @@ import {
 } from "../hooks/useImagePosts";
 import { ImagePostEditor, type ImageSourceOption } from "./ImagePostEditor";
 import { DeleteImagePostDialog } from "./DeleteImagePostDialog";
+import { McpImageDialog } from "./McpImageDialog";
 import { PublishedGallery } from "./PublishedGallery";
 import { PublishedPostModal } from "./PublishedPostModal";
 
@@ -54,6 +55,8 @@ export function PublicationsSection({
 	embedded?: boolean;
 }) {
 	const t = useTranslations("imagePosts");
+	const editorial = useTranslations("editorial");
+	const [mcpOpen, setMcpOpen] = useState(false);
 	const prep = useTranslations("templates.prep");
 	const view = usePreparationView();
 	const [tab, setTab] = useState<SectionTab>("posts");
@@ -200,6 +203,18 @@ export function PublicationsSection({
 					</button>
 				)}
 				<div className="flex flex-wrap items-center gap-4">
+					{tab === "posts" && (
+						<button type="button" onClick={() => setMcpOpen(true)} className="text-xs font-semibold underline">
+							{editorial("imageTitle")}
+						</button>
+					)}
+					<McpImageDialog key={category.id} category={category.id} open={mcpOpen}
+						onClose={() => setMcpOpen(false)} onReview={(postId) => {
+							setMcpOpen(false);
+							void postsQuery.refetch();
+							openEditor(postId);
+						}} />
+
 					{embedded && tab === "posts" && (
 						<button
 							type="button"

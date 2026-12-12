@@ -909,3 +909,37 @@ def test_channel_uploads_use_three_workers_and_fill_first_free_slot(videos_root,
         assert job.state == RecordState.done and len(job.publish_results) == 4
 
     asyncio.run(scenario())
+
+
+def test_legacy_publication_can_explicitly_include_source_and_media_credits(videos_root):
+    path = videos_root / "tech-1" / "publish.json"
+    data = json.loads(path.read_text())
+    source = "Cisco — https://www.cisco.com/example"
+    credit = "Router photo — Author Name — Pexels License — https://www.pexels.com/photo/123/"
+    data.update(include_attribution=True, sources=[source], credits=[credit])
+    path.write_text(json.dumps(data))
+    video = load_video(path.parent)
+    assert video.youtube_description.startswith("desc")
+    assert source in video.youtube_description
+    assert credit in video.youtube_description
+    data.pop("include_attribution")
+    path.write_text(json.dumps(data))
+    assert load_video(path.parent).youtube_description == "desc"
+
+
+def test_opted_in_legacy_publication_accepts_structured_sources_without_losing_them(videos_root):
+    path = videos_root / "tech-1" / "publish.json"
+    data = json.loads(path.read_text())
+    sources = [{"titulo": "NASA", "url": "https://example.org/nasa", "fecha": "2026-12-11"},
+               {"title": "Office", "url": "https://example.org/office"},
+               {"url": "https://example.org/untitled"}, {"titulo": "Missing URL"}, None]
+    credit = "Foto — Autora — Licencia — https://example.org/photo"
+    data.update(include_attribution=True, sources=sources, credits=[credit])
+    path.write_text(json.dumps(data))
+    description = load_video(path.parent).youtube_description
+    assert "NASA — https://example.org/nasa" in description
+    assert "Office — https://example.org/office" in description
+    assert "https://example.org/untitled" in description
+    assert "Missing URL" not in description
+    assert credit in description
+    assert json.loads(path.read_text())["sources"] == sources

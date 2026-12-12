@@ -39,11 +39,35 @@ export function imageMaterial(fog, map, o = {}) {
       uContrast: { value: o.contrast ?? 1 }, uGray: { value: o.gray ?? 0 }, uBorder: { value: o.border ?? 0 }, uBorderColor: { value: color(o.borderColor || '#e9e4dc') },
       uFlicker: { value: 0 }, uInk: { value: o.ink ?? 0 }, uTint: { value: color(o.tint || '#ffffff') }, uTintAmt: { value: o.tint ? (o.tintAmount ?? 1) : 0 },
       uAspect: { value: o.aspect ?? 1 }, uTime: { value: 0 }, uFeather: { value: o.feather ?? 0 }, uScan: { value: o.scan ?? 0 }, uDim: { value: 0 },
+      // Máscara de revelado (reveal = brush | ink | burn): uReveal es el avance 0..1; < 0 la desactiva.
+      uReveal: { value: -1 }, uRevealKind: { value: 0 }, uRevealSeed: { value: 0 }, uRevealSoft: { value: 0.12 },
+      uRevealDir: { value: new THREE.Vector2(1, 0) }, uRevealEdge: { value: color('#1a0605') },
     },
     vertexShader: `${FOG_PARS_VERT} varying vec2 vUv; void main(){ vUv = uv; vec4 mvPosition = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mvPosition; ${FOG_VERT} }`,
     fragmentShader: `${NOISE} ${FOG_PARS_FRAG}
       uniform sampler2D uMap; uniform float uHasMap, uOpacity, uBright, uContrast, uGray, uBorder, uFlicker, uInk, uTintAmt, uAspect, uTime, uFeather, uScan, uDim;
       uniform vec3 uColor, uBorderColor, uTint; uniform vec4 uUV; varying vec2 vUv;
+      uniform float uReveal, uRevealKind, uRevealSeed, uRevealSoft; uniform vec2 uRevealDir; uniform vec3 uRevealEdge;
+      // Campo de revelado: el punto aparece cuando el avance supera su valor (0..1).
+      float revealField(vec2 q){
+        vec2 sp = vec2(q.x * uAspect, q.y) + uRevealSeed * 7.31;
+        if (uRevealKind < 1.5) {
+          // brush: trazos de pincel en la dirección uRevealDir, con cerdas y bordes deshilachados
+          vec2 dir = normalize(uRevealDir); vec2 nrm = vec2(-dir.y, dir.x);
+          float along = dot(q - 0.5, dir) + 0.5, across = dot(q - 0.5, nrm);
+          float band = floor((across + 0.5) * 4.0);
+          float lag = fract(sin(band * 12.9898 + uRevealSeed) * 43758.5453) * 0.35;
+          float bristle = vnoise2(vec2(across * 90.0, band)) * 0.10 + fbm2(sp * 6.0) * 0.12;
+          return clamp(along * 0.62 + lag + bristle, 0.0, 1.0);
+        }
+        if (uRevealKind < 2.5) {
+          // ink: mancha que crece desde el centro con bordes de tinta
+          float r = length((q - 0.5) * vec2(uAspect, 1.0)) / max(0.5 * length(vec2(uAspect, 1.0)), 1e-3);
+          return clamp(r * 0.78 + (fbm2(sp * 3.2) - 0.5) * 0.45 + (vnoise2(sp * 26.0) - 0.5) * 0.08, 0.0, 1.0);
+        }
+        // burn: quemado irregular por toda la superficie
+        return clamp(fbm2(sp * 2.4) * 0.8 + vnoise2(sp * 18.0) * 0.2, 0.0, 1.0);
+      }
       void main(){
         vec2 uv = (vUv - 0.5) / uUV.xy + 0.5 + uUV.zw;
         vec4 c = uHasMap > 0.5 ? texture2D(uMap, uv) : vec4(1.0);
@@ -63,6 +87,12 @@ export function imageMaterial(fog, map, o = {}) {
         }
         if (uFeather > 0.0) { vec2 d = min(vUv, 1.0 - vUv); c.a *= smoothstep(0.0, uFeather, min(d.x * uAspect, d.y)); }
         if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) c.a *= (uBorder > 0.0 ? 1.0 : 0.0);
+        if (uReveal >= 0.0) {
+          float f = revealField(vUv), p = uReveal * (1.0 + uRevealSoft);
+          float m = smoothstep(f, f + uRevealSoft, p);
+          if (uRevealKind > 2.5) { float edge = smoothstep(f - 0.06, f, p) * (1.0 - m); c.rgb = mix(c.rgb, uRevealEdge, clamp(edge * 1.6, 0.0, 1.0)); m = max(m, edge * 0.9); }
+          c.a *= m;
+        }
         gl_FragColor = vec4(c.rgb, c.a * uOpacity);
         if (gl_FragColor.a < 0.003) discard;
         ${FOG_FRAG}

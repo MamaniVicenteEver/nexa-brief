@@ -1,9 +1,18 @@
 "use client";
 
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { AgentFields } from "@/features/editorial/AgentFields";
+import {
+  EMPTY_AGENT,
+  useEditorialCapabilities,
+  useRequestIdentity,
+  validAgent,
+} from "@/features/editorial/client";
+import { createWorkflow } from "@/features/schedule/api/workflow-service";
 import { useVisualStyles } from "@/features/showcase/hooks/useVisualStyles";
 import {
   Dialog,
@@ -47,6 +56,23 @@ export function CreateExplainerVideoModal({
   initialTopic?: string;
 }) {
   const t = useTranslations("explainer");
+  const editorialText = useTranslations("editorial");
+  const [mcp, setMcp] = useState(false);
+  const [allEditions, setAllEditions] = useState(false);
+  const [editorialAgent, setEditorialAgent] = useState(EMPTY_AGENT);
+  const capabilities = useEditorialCapabilities(categoryPath, open);
+  const agents = capabilities.data?.agents ?? [];
+  const requestIdentity = useRequestIdentity();
+  const queryClient = useQueryClient();
+  const createEditorial = useMutation({
+    mutationFn: createWorkflow,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["scheduleWorkflows"] });
+      void queryClient.invalidateQueries({ queryKey: ["plannerItems"] });
+      toast.success(editorialText("queuedVideo"));
+      onOpenChange(false);
+    },
+  });
   // Todas las plantillas del kit: primero las de esta categoría, debajo las de las demás.
   const { data: designGroups = [] } = useDesignGroups(categoryPath);
   const { data: options } = useExplainerOptions(categoryPath);
@@ -110,11 +136,26 @@ export function CreateExplainerVideoModal({
     ? (titleLevel ?? selectedNarrative.defaultTitleLevel ?? undefined)
     : undefined;
 
-  const busy = briefMutation.isPending || productionMutation.isPending;
+  const busy = briefMutation.isPending || productionMutation.isPending || createEditorial.isPending;
+  const mcpDesign = capabilities.data?.video_designs.find(
+    (entry) => entry.id === selectedDesign?.designId,
+  );
+  const mcpInputs =
+    topic.trim().length >= 5 &&
+    topic.trim().length <= 200 &&
+    minutes >= 5 &&
+    minutes <= 30 &&
+    !files.length &&
+    !autoRecord &&
+    !brief;
   const topicOk = topic.trim().length >= 3;
   const canBrief = topicOk && !busy;
   const canProduce =
-    topicOk && selectedDesign !== null && !busy && (!caraDesign || !!selectedCharacter);
+    topicOk &&
+    selectedDesign !== null &&
+    !busy &&
+    (!caraDesign || !!selectedCharacter) &&
+    (!mcp || (mcpInputs && mcpDesign?.mcp_cli && validAgent(editorialAgent, agents)));
 
   const addFiles = (list: FileList | null) => {
     if (!list) return;
@@ -144,6 +185,34 @@ export function CreateExplainerVideoModal({
 
   const handleProduce = () => {
     if (!canProduce || !selectedDesign) return;
+    if (mcp) {
+      const input = {
+        preparation: {
+          category_path: categoryPath,
+          design: selectedDesign.designId,
+          character_id: caraDesign ? selectedCharacter?.id : undefined,
+          estilo: estilo || undefined,
+          topic: topic.trim(),
+          description: description.trim(),
+          agent: editorialAgent.provider,
+          minutes,
+          short_test: false,
+        },
+        editorial_mode: "mcp_cli" as const,
+        agent_model: editorialAgent.model,
+        reasoning_effort: editorialAgent.effort,
+        editions:
+          allEditions && mcpDesign?.languages?.editions.length
+            ? ("all_supported" as const)
+            : undefined,
+        timezone: "America/La_Paz",
+        formats: ["9x16"],
+        targets: [],
+        privacy: "private",
+      };
+      createEditorial.mutate({ ...input, request_id: requestIdentity.forInput(input) });
+      return;
+    }
     productionMutation.mutate(
       {
         categoryPath,
@@ -172,7 +241,9 @@ export function CreateExplainerVideoModal({
   return (
     <Dialog
       open={open}
-      onOpenChange={(next) => !productionMutation.isPending && onOpenChange(next)}
+      onOpenChange={(next) =>
+        !(productionMutation.isPending || createEditorial.isPending) && onOpenChange(next)
+      }
     >
       <DialogContent className="max-h-[92vh] overflow-y-auto rounded-nb-sm bg-nb-surface text-nb-ink ring-nb-line sm:max-w-[1180px]">
         <DialogHeader>
@@ -484,11 +555,66 @@ export function CreateExplainerVideoModal({
               </label>
             </div>
 
+            <div className="space-y-2 rounded-xl border border-nb-line p-3">
+              <label className="flex items-center gap-2 text-sm font-semibold">
+                <input
+                  type="checkbox"
+                  checked={mcp}
+                  disabled={busy}
+                  onChange={(e) => setMcp(e.target.checked)}
+                />
+                {editorialText("mode")}
+              </label>
+              {capabilities.data && selectedDesign && !mcpDesign?.mcp_cli && (
+                <p className="text-xs">{editorialText("videoUnsupported")}</p>
+              )}
+              {mcp && (
+                <>
+                  {capabilities.isPending && <p className="text-xs">{editorialText("loading")}</p>}
+                  {capabilities.isError && (
+                    <p className="text-xs">
+                      {editorialText("checkError")}{" "}
+                      <button
+                        type="button"
+                        className="underline"
+                        onClick={() => void capabilities.refetch()}
+                      >
+                        {editorialText("tryAgain")}
+                      </button>
+                    </p>
+                  )}
+                  {mcpDesign?.mcp_cli &&
+                    (agents.some((agent) => agent.available) ? (
+                      <AgentFields
+                        agents={agents}
+                        value={editorialAgent}
+                        onChange={setEditorialAgent}
+                      />
+                    ) : (
+                      <p className="text-xs">{editorialText("unavailable")}</p>
+                    ))}
+                  {!!mcpDesign?.languages?.editions.length && (
+                    <label className="flex items-center gap-2 text-xs">
+                      <input
+                        type="checkbox"
+                        checked={allEditions}
+                        onChange={(e) => setAllEditions(e.target.checked)}
+                      />
+                      {editorialText("allEditions")}
+                    </label>
+                  )}
+                  {!mcpInputs && <p className="text-xs">{editorialText("videoInputs")}</p>}
+                  {createEditorial.error && (
+                    <p className="text-xs text-red-700">{createEditorial.error.message}</p>
+                  )}
+                </>
+              )}
+            </div>
             <div className="flex flex-wrap items-center gap-2 border-t border-nb-line pt-3.5">
               <button
                 type="button"
                 onClick={handleBrief}
-                disabled={!canBrief}
+                disabled={mcp || !canBrief}
                 className="rounded-full border border-nb-ink px-4 py-2 text-[12.5px] font-semibold text-nb-ink disabled:opacity-50"
               >
                 {briefMutation.isPending
@@ -503,7 +629,7 @@ export function CreateExplainerVideoModal({
                 disabled={!canProduce}
                 className="nb-btn-pill px-4 py-2 text-[12.5px] font-semibold disabled:opacity-50"
               >
-                {productionMutation.isPending
+                {productionMutation.isPending || createEditorial.isPending
                   ? t("create.producing")
                   : autoRecord && !nativeDesign
                     ? t("create.produceAndRecord")

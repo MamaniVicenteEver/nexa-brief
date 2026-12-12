@@ -136,6 +136,15 @@ def _poster(video) -> str | None:
 
 
 def _inventory(recorder, formats: list[RenderFormat]) -> list[RecordingCandidate]:
+    # The catalogue resolves the same design definitions for many videos.
+    # Share them only during this scan; the next request sees later changes.
+    from src.core.explainer.production_templates import catalog_definition_snapshot
+
+    with catalog_definition_snapshot():
+        return _inventory_snapshot(recorder, formats)
+
+
+def _inventory_snapshot(recorder, formats: list[RenderFormat]) -> list[RecordingCandidate]:
     active = {job.video_id for job in recorder.list_jobs(active=True)}
     reservations = {
         row["video_id"]: row["workflow_id"] for row in workflows.list_workflows()

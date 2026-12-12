@@ -36,10 +36,9 @@ def review_issues(production, folder, *, stale=False):
                     issues.append({"level": "error", "field": field,
                                    "message": f"Faltan {label} del original en esta edición; completa el paquete y vuelve a revisarlo."})
         if hasattr(package, "sources") and hasattr(package, "credits"):
-            from .attribution import description_issues, youtube_description
-            publish = read(safe(folder, "publish.json"))
+            from .attribution import description_issues, edition_publication
             locale = read(safe(folder, "edition.json")).get("locale", "")
-            description = youtube_description(publish.get("youtube", {}).get("description", ""), package, locale)
+            description = edition_publication(folder, package, locale)["youtube"]["description"]
             issues.extend({"level": "error", "field": "youtube_description", "message": message}
                           for message in description_issues(description))
     return issues

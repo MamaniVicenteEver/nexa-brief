@@ -152,6 +152,32 @@ class JsonRecordCollection:
 
         return await self._mutate(fn)
 
+    async def insert_many(self, records: list[Record]) -> list[Record]:
+        key = self._require_key()
+
+        def fn(data: list[Record]) -> tuple[list[Record], list[Record]]:
+            keys = {record[key] for record in data}
+            new_keys = {record[key] for record in records}
+            if len(new_keys) != len(records) or keys.intersection(new_keys):
+                raise ValueError("Duplicate record key")
+            return [*data, *records], records
+
+        return await self._mutate(fn)
+
+    async def update_many(self, changes: dict[str, tuple[Record, Where]]) -> list[Record]:
+        key = self._require_key()
+
+        def fn(data: list[Record]) -> tuple[list[Record], list[Record]]:
+            current = {record[key]: record for record in data if record.get(key) in changes}
+            if any(identity not in current or not _matches(current[identity], matches)
+                   for identity, (_, matches) in changes.items()):
+                return data, []
+            updated = {identity: {**current[identity], **patch}
+                       for identity, (patch, _) in changes.items()}
+            return [updated.get(record.get(key), record) for record in data], list(updated.values())
+
+        return await self._mutate(fn)
+
     async def update(self, key: str, patch: Record, *, only_if: Where | None = None) -> Record | None:
         key_field = self._require_key()
 
@@ -333,7 +359,7 @@ class JsonDataStore:
     def coordination(self, name: str) -> AsyncFileLock:
         if name == "queue_claim":
             path = data_directory() / "schedule/.queue-claim.lock"
-        elif name in {"render-batches", "render-batch-dispatch"}:
+        elif name in {"render-batches", "render-batch-dispatch", "video_series_build", "video_series_draft"}:
             path = data_directory() / "schedule" / f".{name}.lock"
         elif re.fullmatch(r"render-batch:[a-f0-9]{16}", name):
             path = data_directory() / "schedule" / f".{name.replace(':', '-')}.lock"

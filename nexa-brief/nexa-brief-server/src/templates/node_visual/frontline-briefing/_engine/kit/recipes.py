@@ -156,6 +156,10 @@ def footage(sc, ctx):
         z0, z1 = c.get('zoom', d.get('zoom', [1.08, 1.2])); p0, p1 = c.get('pan', [[0, 0], [0.015 * (1 if i % 2 else -1), -0.01]])
         lay = [{'type': 'image', 'image': c['image'], 'fit': 'cover', 'ink': c.get('ink', 0), 'contrast': c.get('contrast', 1.12), 'brightness': c.get('brightness', 1),
                 'flicker': c.get('flicker', 0.35), 'kb': keys((0, [z0, *p0]), (dur, [z1, *p1], c.get('ease', 'linear')))}]
+        # Clip vid-: segundo de entrada, velocidad y bucle opcional.
+        for key in ('videoStart', 'videoRate', 'videoLoop'):
+            if key in c:
+                lay[0][key] = c[key]
         lay += [shift_layer(l, -t0) for l in c.get('layers', [])]
         sh = {'world': 'screen', 'bg': '#000', 't0': t0, 't1': t1, 'label': c.get('label', c['image']), 'layers': lay,
               'camera': {'keys': [{'t': 0, 'rot': c.get('rot', [0, 0])[0]}, {'t': dur, 'rot': c.get('rot', [0, 0])[1]}], 'shake': c.get('shake', [{'at': 0, 'amp': 0.6, 'dur': dur, 'freq': 3}])},
@@ -282,9 +286,10 @@ def sunburst_title(sc, ctx):
     if d.get('cutout'): L.append({'type': 'sprite', 'image': d['cutout'], 'w': d.get('cutoutW', 760), 'at': d.get('cutoutAt', [-560, -540, 3]), 'pivot': 'bottom', 'gray': 1, 'contrast': 1.2})
     y = d.get('y', 120)
     for i, line in enumerate(d['lines']):
+        y = line.get('y', y)  # y por línea (opcional) para pilas de tamaños muy distintos
         L.append({'type': 'label', 'text': line['text'], 'font': line.get('font', 'heavy'), 'size': line.get('size', 140), 'color': line.get('color', WHITE), 'at': [d.get('x', 160) + line.get('dx', 0), y, 6],
                   'distress': 0.3, 'shadow': {'blur': 8, 'y': 3}, 'in': {'at': 0.1 + i * 0.18, 'dur': 0.25, 'ease': 'expoOut', 'from': {'opacity': 0, 'scale': 1.7}}})
-        y -= line.get('size', 140) * 0.98
+        y -= line.get('size', 140) * 0.98 + line.get('gap', 0)
     return [{'world': 'screen', 'bg': '#1a1a1a', 'camera': {'keys': [{'t': 0, 'zoom': 1.0}, {'t': dur, 'zoom': 1.08, 'ease': 'linear'}]}, 'layers': L}]
 
 
@@ -425,7 +430,11 @@ def _beats_common(k, b, t, rel, L, world):
                   'at': b.get('pos', [0, 0, 0]), 'innerRadius': b.get('inner', 0.08), 'opacity': b.get('opacity', 0.7), 't0': t, **u, 'roll': keys((t, 0), (t + 4, 8, 'linear')),
                   'in': {'at': t, 'dur': 0.4, 'ease': 'expoOut', 'from': {'scale': 0.2}}, 'depthTest': False})
     elif k == 'layers':
-        for l in b['layers']: L.append(shift_layer(l, t))
+        # las capas internas usan tiempo relativo al beat: nacen en t (salvo t0 propio) y mueren en until si se da
+        for l in b['layers']:
+            l = {'t0': 0, **l}
+            if t1 is not None and 't1' not in l: l['t1'] = t1 - t
+            L.append(shift_layer(l, t))
     elif k == 'streaks':
         # nubes que pasan rápido delante de la cámara (vuelo a través de nubes), en pantalla
         t1s = t1 if t1 is not None else t + 2.5
@@ -529,6 +538,7 @@ def globe_sequence(sc, ctx):
             raise ValueError(f'beat desconocido en globo: {k}')
     shot = {'world': 'globe', 'camera': {'keys': cam, 'spline': d.get('spline', False), 'shake': [dict(s, at=rel(s['at'])) for s in d.get('shake', [])]}, 'layers': _tags_after_panels(L)}
     if d.get('globe'): shot['globe'] = d['globe']
+    if d.get('bg'): shot['bg'] = d['bg']  # color del cielo/espacio de este plano (vuelos rasantes con horizonte)
     if d.get('finish'): shot['finish'] = d['finish']
     return [shot]
 
@@ -923,6 +933,32 @@ def _formation_offset(layers, offset, name):
             layer['at'] = translate(at)
 
 
+def _replace_texts(value, mapping):
+    """replace = {texto actual: texto nuevo}: cambia rótulos de un escenario sin reescribir sus capas."""
+    if isinstance(value, dict):
+        for key in ('text', 'word', 'kicker', 'caption', 'name', 'big', 'small'):
+            if isinstance(value.get(key), str) and value[key] in mapping:
+                value[key] = mapping[value[key]]
+        if isinstance(value.get('texts'), list):
+            value['texts'] = [[row[0], mapping.get(row[1], row[1])] if isinstance(row, list) and len(row) == 2 and isinstance(row[1], str) else row
+                              for row in value['texts']]
+        for child in value.values():
+            _replace_texts(child, mapping)
+    elif isinstance(value, list):
+        for child in value:
+            _replace_texts(child, mapping)
+
+
+def _set_replace(name, options, shots):
+    mapping = options.get('replace')
+    if mapping is None:
+        return shots
+    if not isinstance(mapping, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in mapping.items()):
+        raise ValueError(f'sets.{name}: replace debe ser un objeto {{texto actual: texto nuevo}}')
+    _replace_texts(shots, mapping)
+    return shots
+
+
 def reusable_screen_set(sc, ctx, preset, options):
     """Plantilla 2D: parámetros simples y, opcionalmente, capas/cámara completas."""
     name = sc['recipe'].removeprefix('sets.')
@@ -933,7 +969,7 @@ def reusable_screen_set(sc, ctx, preset, options):
     images = options.get('images', {})
     if not isinstance(images, dict) or any(not isinstance(k, str) or not isinstance(v, str) or not v for k, v in images.items()):
         raise ValueError(f'sets.{name}: images necesita claves y rutas de imagen')
-    special = {'images', 'layers', 'camera', 'finish', 'formationOffset'}
+    special = {'images', 'layers', 'camera', 'finish', 'formationOffset', 'replace'}
     if name == 'victory':
         special.add('texts')
     data = deepcopy(preset['data'])
@@ -1050,7 +1086,7 @@ def reusable_screen_set(sc, ctx, preset, options):
                 camera.setdefault(dest, preset['portrait'][source])
     if 'in' not in sc and preset.get('in'):
         shot['in'] = deepcopy(preset['in'])
-    return shots
+    return _set_replace(name, options, shots)
 
 
 def reusable_set(sc, ctx):
@@ -1212,7 +1248,7 @@ def reusable_set(sc, ctx):
                 camera.setdefault(dest, preset['portrait'][source])
     if 'in' not in sc and preset.get('in'):
         shots[0]['in'] = deepcopy(preset['in'])
-    return shots
+    return _set_replace(name, options, shots)
 
 
 

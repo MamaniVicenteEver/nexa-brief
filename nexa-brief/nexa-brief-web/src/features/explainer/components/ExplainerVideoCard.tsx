@@ -1,8 +1,10 @@
 "use client";
 
-import { ArrowLeft, Play } from "lucide-react";
+import { ArrowLeft, ChevronDown, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { EditionBatch } from "@/features/editorial/EditionBatch";
+import { EditionRequest } from "@/features/editorial/EditionRequest";
 import { useVisualStyles } from "@/features/showcase/hooks/useVisualStyles";
 import { isHumanReviewPending, isReviewDemo } from "@/features/templates/lib/preparation-items";
 import { resolveApiUrl } from "@/infrastructure/api/http-client";
@@ -17,6 +19,12 @@ import {
   DialogTrigger,
 } from "@/shared/components/ui/dialog";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/shared/components/ui/dropdown-menu";
+import {
   activeLocalization,
   useLocalizationPreflight,
   useLocalizations,
@@ -28,6 +36,9 @@ import { ThumbnailArtwork } from "./ThumbnailArtwork";
 // Segundo que se muestra quieto en la tarjeta (después del título de apertura).
 const POSTER_SECOND = 6;
 const PLAYER_VOLUME = 0.5;
+const CHINESE_PAIR = "zh-both";
+const ALL_EDITIONS = "all_supported";
+const isChineseEdition = (locale: string) => locale === "zh-CN" || locale === "zh-TW";
 
 function withParam(url: string, param: string): string {
   const [base, hash] = url.split("#", 2);
@@ -49,6 +60,7 @@ function playableComponentUrl(url: string): string {
 export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
   const t = useTranslations("templates");
   const tx = useTranslations("explainer");
+  const editorialText = useTranslations("editorial");
   const playerText = useTranslations("mediaPlayer");
   const narrativeLabel = video.narrativeLabel;
   const [open, setOpen] = useState(false);
@@ -64,9 +76,18 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
     (item) => item.locale === (selectedLocale ?? data.default_locale),
   );
   const translated = selected && !selected.is_original;
+  const chineseLocales = data?.locales.filter((item) => isChineseEdition(item.locale)) ?? [];
+  const hasChinesePair = chineseLocales.length === 2;
+  const selectingPair = hasChinesePair && selectedLocale === CHINESE_PAIR;
+  const selectingAll = selectedLocale === ALL_EDITIONS;
+  const selectingEditions = selectingPair || selectingAll;
+  function selectLocale(locale: string) {
+    setSelectedLocale(locale);
+    setThumbnailPreview(null);
+  }
   const job = localizations.jobs.find((item) => item.locale === selected?.locale);
   const status = job?.status === "running" ? "generating" : (job?.status ?? selected?.status);
-  const playable = !translated || Boolean(selected.preview_url);
+  const playable = !selectingEditions && (!translated || Boolean(selected.preview_url));
   const preflight = useLocalizationPreflight(
     video.videoId,
     translated ? selected.locale : undefined,
@@ -127,6 +148,7 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
     }
   };
   const languageName = (locale: string, name: string) => {
+    if (isChineseEdition(locale)) return name;
     try {
       return new Intl.DisplayNames(["es"], { type: "language" }).of(locale.split("-")[0]) ?? name;
     } catch {
@@ -272,11 +294,15 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
       title={
         thumbnailPreview
           ? `${video.title} · Miniatura ${thumbnailPreview.option}`
-          : translated && selected.title
-            ? selected.title
-            : translated
-              ? `Versión en ${languageName(selected.locale, selected.name)}`
-              : video.title
+          : selectingAll
+            ? editorialText("allEditions")
+            : selectingPair
+              ? editorialText("chinesePair")
+              : translated && selected.title
+                ? selected.title
+                : translated
+                  ? `Versión en ${languageName(selected.locale, selected.name)}`
+                  : video.title
       }
       description={`${video.designName || video.design} · ${video.categoryName}${narrativeLabel ? ` · ${tx("narratives.used", { label: narrativeLabel })}` : ""}${video.demo ? ` · ${t("prep.demoNote")}` : ""}`}
       source={
@@ -298,25 +324,76 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
       leftControls={
         data?.supported && data.locales.length > 1 ? (
           <fieldset aria-label="Idioma" className="flex gap-1">
-            {data.locales.map((item) => (
-              <button
-                key={item.locale}
-                type="button"
-                aria-pressed={item.locale === (selectedLocale ?? data.default_locale)}
-                onClick={() => {
-                  setSelectedLocale(item.locale);
-                  setThumbnailPreview(null);
-                }}
-                className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold aria-pressed:bg-white aria-pressed:text-black"
-              >
-                {item.label}
-              </button>
-            ))}
+            {data.locales
+              .filter((item) => !hasChinesePair || !isChineseEdition(item.locale))
+              .map((item) => (
+                <button
+                  key={item.locale}
+                  type="button"
+                  aria-pressed={item.locale === (selectedLocale ?? data.default_locale)}
+                  onClick={() => selectLocale(item.locale)}
+                  className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold aria-pressed:bg-white aria-pressed:text-black"
+                >
+                  {item.label}
+                </button>
+              ))}
+            {hasChinesePair && (
+              <DropdownMenu modal={false}>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label={editorialText("chineseMenu")}
+                    data-selected={
+                      selectingPair || Boolean(selected && isChineseEdition(selected.locale))
+                    }
+                    className="flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold data-[selected=true]:bg-white data-[selected=true]:text-black"
+                  >
+                    {selected && isChineseEdition(selected.locale) ? selected.label : "中文"}
+                    <ChevronDown className="size-3" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="min-w-52">
+                  {chineseLocales.map((item) => (
+                    <DropdownMenuItem key={item.locale} onSelect={() => selectLocale(item.locale)}>
+                      {item.label} · {item.name}
+                    </DropdownMenuItem>
+                  ))}
+                  <DropdownMenuItem onSelect={() => selectLocale(CHINESE_PAIR)}>
+                    {editorialText("chinesePair")}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
+            <button
+              type="button"
+              onClick={() => selectLocale(ALL_EDITIONS)}
+              aria-pressed={selectingAll}
+              className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold aria-pressed:bg-white aria-pressed:text-black"
+            >
+              {editorialText("allEditions")}
+            </button>
           </fieldset>
         ) : undefined
       }
       stageContent={
-        translated && !playable ? (
+        selectingAll ? (
+          <EditionBatch
+            videoId={video.videoId}
+            category={video.categoryPath}
+            locales={data?.locales.filter((entry) => !entry.is_original) ?? []}
+          />
+        ) : selectingPair ? (
+          <div className="mx-auto max-w-md px-4 text-center">
+            <p>{editorialText("chinesePairDescription")}</p>
+            <EditionRequest
+              key={CHINESE_PAIR}
+              category={video.categoryPath}
+              videoId={video.videoId}
+              locale={CHINESE_PAIR}
+              initiallyOpen
+            />
+          </div>
+        ) : translated && !playable ? (
           <div className="text-center" role="status">
             {status === "missing" || status === "failed" ? (
               <>
@@ -325,42 +402,54 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
                     ? (job?.error ?? selected.error ?? "No se pudo crear la versión.")
                     : `Esta versión aún no está disponible en ${languageName(selected.locale, selected.name)}.`}
                 </p>
-                <button
-                  type="button"
-                  disabled={
-                    localizations.create.isPending ||
-                    localizations.resume.isPending ||
-                    (!canCreate && !canResume)
-                  }
-                  onClick={resumeOrCreate}
-                  className="mt-3 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black disabled:opacity-50"
-                >
-                  {canResume
-                    ? "Reanudar versión"
-                    : status === "failed"
-                      ? "Reintentar"
-                      : `Crear versión en ${languageName(selected.locale, selected.name)}`}
-                </button>
-                {preflight?.isPending && (
-                  <p className="mt-2 text-sm">Comprobando que todo esté listo…</p>
-                )}
-                {preflight?.data?.issues.map((issue) => (
-                  <p key={`${issue.field}:${issue.message}`} className="mt-2 text-sm">
-                    {issue.message}
-                  </p>
-                ))}
-                {preflight?.data?.ready === false && !preflight.isFetching && (
+                {(!isChineseEdition(selected.locale) || canResume) && (
                   <button
                     type="button"
-                    onClick={() => {
-                      void preflight.refetch();
-                    }}
-                    className="mt-2 text-sm underline"
+                    disabled={
+                      localizations.create.isPending ||
+                      localizations.resume.isPending ||
+                      (!canCreate && !canResume)
+                    }
+                    onClick={resumeOrCreate}
+                    className="mt-3 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black disabled:opacity-50"
                   >
-                    Volver a comprobar
+                    {canResume
+                      ? "Reanudar versión"
+                      : status === "failed"
+                        ? "Reintentar"
+                        : `Crear versión en ${languageName(selected.locale, selected.name)}`}
                   </button>
                 )}
-                {preflight?.isError && (
+                <EditionRequest
+                  key={selected.locale}
+                  category={video.categoryPath}
+                  videoId={video.videoId}
+                  locale={selected.locale}
+                  initiallyOpen={isChineseEdition(selected.locale)}
+                />
+                {(!isChineseEdition(selected.locale) || canResume) && preflight?.isPending && (
+                  <p className="mt-2 text-sm">Comprobando que todo esté listo…</p>
+                )}
+                {(!isChineseEdition(selected.locale) || canResume) &&
+                  preflight?.data?.issues.map((issue) => (
+                    <p key={`${issue.field}:${issue.message}`} className="mt-2 text-sm">
+                      {issue.message}
+                    </p>
+                  ))}
+                {!isChineseEdition(selected.locale) &&
+                  preflight?.data?.ready === false &&
+                  !preflight.isFetching && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void preflight.refetch();
+                      }}
+                      className="mt-2 text-sm underline"
+                    >
+                      Volver a comprobar
+                    </button>
+                  )}
+                {!isChineseEdition(selected.locale) && preflight?.isError && (
                   <div className="mt-2 text-sm">
                     <p>No se pudo comprobar si la edición está lista para crearse.</p>
                     <button
@@ -414,33 +503,35 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
       defaultVolume={PLAYER_VOLUME}
       defaultViewport={video.previewMode ?? "desktop"}
       sidebar={
-        <ExplainerStudioSidebar
-          video={video}
-          edition={
-            translated && !playable
-              ? {
-                  ...selected,
-                  status:
-                    status === "failed"
-                      ? "failed"
-                      : activeLocalization(status ?? "") || status === "completed"
-                        ? "generating"
-                        : selected.status,
-                  progress: job
-                    ? {
-                        stage: job.status === "completed" ? "Finalizando edición" : job.stage,
-                        percent: job.percent,
-                      }
-                    : selected.progress,
-                  title: null,
-                  publish: null,
-                  studio: null,
-                }
-              : selected
-          }
-          thumbnailPreview={thumbnailPreview}
-          onThumbnailPreview={setThumbnailPreview}
-        />
+        selectingEditions ? undefined : (
+          <ExplainerStudioSidebar
+            video={video}
+            edition={
+              translated && !playable
+                ? {
+                    ...selected,
+                    status:
+                      status === "failed"
+                        ? "failed"
+                        : activeLocalization(status ?? "") || status === "completed"
+                          ? "generating"
+                          : selected.status,
+                    progress: job
+                      ? {
+                          stage: job.status === "completed" ? "Finalizando edición" : job.stage,
+                          percent: job.percent,
+                        }
+                      : selected.progress,
+                    title: null,
+                    publish: null,
+                    studio: null,
+                  }
+                : selected
+            }
+            thumbnailPreview={thumbnailPreview}
+            onThumbnailPreview={setThumbnailPreview}
+          />
+        )
       }
       sidebarToggleLabel={tx("studio.toggleSidebar")}
       stagePreview={

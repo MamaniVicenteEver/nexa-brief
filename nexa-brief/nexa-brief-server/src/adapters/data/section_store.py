@@ -99,6 +99,10 @@ class Section:
         path.parent.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=temporary_dir(path))
         try:
+            # Keep the current section's access mask when replacing it. The
+            # private temporary directory supplies the profile's default ACL.
+            if path.exists():
+                os.fchmod(fd, path.stat().st_mode & 0o777)
             with os.fdopen(fd, "w", encoding="utf-8") as stream:
                 json.dump(data, stream, ensure_ascii=False, indent=2)
                 stream.flush()

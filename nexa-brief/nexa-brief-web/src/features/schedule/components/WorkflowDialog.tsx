@@ -30,6 +30,7 @@ export function WorkflowDialog({
   initialMode?: "existing" | "new";
 }) {
   const t = useTranslations("schedule.workflow");
+  const editorialText = useTranslations("editorial");
   const client = useQueryClient();
   const { data: categories = [] } = useCategories();
   const capabilities = useQuery({
@@ -45,7 +46,12 @@ export function WorkflowDialog({
         }[];
         image_generation: { available?: boolean; designs?: string[] };
         editorial_categories?: { category_path: string; display_name: string }[];
-        editorial_designs?: { category_path: string; design_id: string; name: string }[];
+        editorial_designs?: {
+          category_path: string;
+          design_id: string;
+          name: string;
+          languages?: { editions: { locale: string }[] };
+        }[];
         accounts: {
           platform: string;
           account_alias: string;
@@ -58,6 +64,7 @@ export function WorkflowDialog({
   const [model, setModel] = useState("");
   const [effort, setEffort] = useState("");
   const [generateImages, setGenerateImages] = useState(false);
+  const [allEditions, setAllEditions] = useState(false);
   const providerInfo = capabilities.data?.agents.find((a) => a.provider === provider);
   const [category, setCategory] = useState("node_actualidad");
   const {
@@ -68,23 +75,33 @@ export function WorkflowDialog({
   const { data: legacyGroups = [] } = useDesignGroups(category);
   const [mode, setMode] = useState<"existing" | "new">(initialMode);
   const editorial = capabilities.data?.editorial_categories;
-  const categoryOptions = mode === "new" && editorial
-    ? editorial.map((item) => ({ path: item.category_path, displayName: item.display_name }))
-    : categories.filter((item) => item.engine === "explainer_kit");
-  const groups = mode === "new" && capabilities.data?.editorial_designs
-    ? categoryOptions.filter((item) => item.path === category).map((item) => ({
-        categoryPath: item.path, categoryName: item.displayName,
-        designs: (capabilities.data?.editorial_designs ?? [])
-          .filter((entry) => entry.category_path === item.path)
-          .map((entry) => ({ designId: entry.design_id, name: entry.name })),
-      }))
-    : legacyGroups;
+  const categoryOptions =
+    mode === "new" && editorial
+      ? editorial.map((item) => ({ path: item.category_path, displayName: item.display_name }))
+      : categories.filter((item) => item.engine === "explainer_kit");
+  const groups =
+    mode === "new" && capabilities.data?.editorial_designs
+      ? categoryOptions
+          .filter((item) => item.path === category)
+          .map((item) => ({
+            categoryPath: item.path,
+            categoryName: item.displayName,
+            designs: (capabilities.data?.editorial_designs ?? [])
+              .filter((entry) => entry.category_path === item.path)
+              .map((entry) => ({ designId: entry.design_id, name: entry.name })),
+          }))
+      : legacyGroups;
   const designs = groups.flatMap((g) => g.designs);
   const [selected, setSelected] = useState<string[]>([]);
   const [design, setDesign] = useState("cara-a-cara");
   const chosenDesign = designs.find((d) => d.designId === design) ?? designs[0];
-  const canGenerateImages = provider === "codex" && capabilities.data?.image_generation.available
-    && capabilities.data?.image_generation.designs?.includes(chosenDesign?.designId ?? "");
+  const supportsEditions = !!capabilities.data?.editorial_designs?.find(
+    (entry) => entry.category_path === category && entry.design_id === chosenDesign?.designId,
+  )?.languages?.editions.length;
+  const canGenerateImages =
+    provider === "codex" &&
+    capabilities.data?.image_generation.available &&
+    capabilities.data?.image_generation.designs?.includes(chosenDesign?.designId ?? "");
   const characters = useCaraCharacters(chosenDesign?.designId === "cara-a-cara");
   const [character, setCharacter] = useState("leo");
   const [topic, setTopic] = useState("");
@@ -172,6 +189,7 @@ export function WorkflowDialog({
                 agent_model: model,
                 reasoning_effort: effort,
                 generate_images: generateImages && !!canGenerateImages,
+                editions: allEditions && supportsEditions ? ("all_supported" as const) : undefined,
                 prepare_at: boliviaInstant(prepareAt),
               }),
           ...(record ? { record_at: boliviaInstant(recordAt) } : {}),
@@ -243,10 +261,10 @@ export function WorkflowDialog({
               }}
             >
               {categoryOptions.map((c) => (
-                  <option key={c.path} value={c.path}>
-                    {c.displayName}
-                  </option>
-                ))}
+                <option key={c.path} value={c.path}>
+                  {c.displayName}
+                </option>
+              ))}
             </select>
           </label>
           {mode === "existing" ? (
@@ -362,6 +380,16 @@ export function WorkflowDialog({
                   {t("generateImages")}
                 </label>
               </div>
+              {supportsEditions && (
+                <label className="flex items-center gap-2 text-xs">
+                  <input
+                    type="checkbox"
+                    checked={allEditions}
+                    onChange={(e) => setAllEditions(e.target.checked)}
+                  />
+                  {editorialText("allEditions")}
+                </label>
+              )}
               {capabilities.isError && (
                 <p role="alert" className="text-xs text-red-700">
                   {t("capabilitiesError")}

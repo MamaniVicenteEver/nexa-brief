@@ -37,6 +37,7 @@ import {
   shiftDay,
 } from "../lib/agenda";
 import { AgendaDetails } from "./AgendaDetails";
+import { VideoSeriesAgenda } from "./VideoSeriesAgenda";
 import { AgendaPhase, AgendaStatusBadge } from "./AgendaStatus";
 import { CategoryAutomationSection } from "./CategoryAutomationSection";
 import { PlannerSection } from "./PlannerSection";
@@ -748,6 +749,7 @@ export function ScheduleView() {
     <div className="schedule-v3">
       <ImageAgenda active={media === "img"} media={switchMedia} />
       <EpisodeAgenda active={media === "video"} media={switchMedia} showLegacy={() => setLegacy(true)} />
+      {media === "video" && <VideoSeriesAgenda />}
     </div>
   );
 }

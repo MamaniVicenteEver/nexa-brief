@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="es" class="guides-off">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NODE · Banners para redes</title>
+    <link rel="icon" href="data:," />
+    <style>
+      @font-face {
+        font-family: 'Manrope Variable';
+        font-display: block;
+        font-weight: 200 800;
+        src: url('fonts/manrope-latin-wght-normal.woff2') format('woff2-variations');
+      }
+      :root {
+        --page: #101b16;
+        --surface: #18261e;
+        --text: #eeeade;
+        --muted: #afb6a9;
+        --border: #37473b;
+        --action: #d9ddcd;
+        --focus: #526c9c;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--text);
+        font: 15px/1.65 'Manrope Variable', system-ui, sans-serif;
+      }
+
+      .control-group { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; width: 100%; }
+      .control-group > strong { width: 75px; color: var(--muted); font-size: 13px; }
+      .format-info { padding: 20px 24px 0; }
+      .format-info h2 { font-size: 16px; margin: 0 0 4px; }
+      .format-info p { margin: 4px 0; color: var(--muted); font-size: 13px; }
+      .format-info a { color: #d9ddcd; text-underline-offset: 3px; }
+      .downloads { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 10px; font-size: 14px; }
+      .frame.circular { border-radius: 50%; }
+      [data-error] { color: #ffb6a8; padding: 16px 24px; }
+      @media (max-width: 650px) { .control-group > strong { width: 100%; } }
+      /* ---------- Vista previa ---------- */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 32px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .toolbar h1 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+      .toolbar p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .controls .sep {
+        width: 1px;
+        height: 28px;
+        margin: 0 8px;
+        background: var(--border);
+      }
+      .controls button {
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: transparent;
+        color: var(--text);
+        font: 600 14px 'Manrope Variable', system-ui, sans-serif;
+        cursor: pointer;
+      }
+      .controls button:hover {
+        border-color: var(--action);
+      }
+      .controls button[aria-pressed='true'] {
+        background: var(--action);
+        border-color: var(--action);
+        color: var(--page);
+      }
+      .controls label {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .controls button:focus-visible,
+      .controls input:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 4px;
+      }
+      .viewport {
+        padding: 24px;
+      }
+      .frame {
+        position: relative;
+        margin: 0 auto;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      .components {
+        padding: 0 24px 48px;
+      }
+      .components h2 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .components > p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .components ol {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .components li {
+        padding: 12px 16px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--surface);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .components strong {
+        display: block;
+        font-size: 15px;
+      }
+      .components span {
+        color: var(--muted);
+      }
+
+      /* ---------- Componente del banner ---------- */
+      node-banner {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        width: 2560px;
+        height: 1440px;
+        transform-origin: 0 0;
+      }
+      node-banner[hidden] {
+        display: none;
+      }
+      banner-panel {
+        display: none;
+      }
+      .nb-stage {
+        position: relative;
+        width: 2560px;
+        height: 1440px;
+        overflow: hidden;
+        background: var(--nb-paper);
+      }
+      .nb-defs {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+      }
+      .nb-layer {
+        position: absolute;
+        inset: 0;
+        display: block;
+      }
+      .nb-panel {
+        position: absolute;
+        overflow: hidden;
+      }
+      .nb-panel img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .nb-print {
+        mix-blend-mode: multiply;
+        pointer-events: none;
+      }
+      .nb-tag {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: var(--nb-tag-h);
+        padding: 0 var(--nb-tag-pad);
+        border-radius: 2px;
+        background: var(--nb-tag-bg);
+        color: var(--nb-tag-fg);
+        font-family: var(--nb-tag-font);
+        font-size: var(--nb-tag-size);
+        font-weight: var(--nb-tag-weight);
+        line-height: 1;
+        white-space: nowrap;
+        transform: translate(-100%, -50%);
+      }
+      .nb-tag[data-anchor='left'] {
+        transform: translate(0, -50%);
+      }
+      .nb-topic {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--nb-box-bg);
+        color: var(--nb-box-fg);
+        font-family: var(--nb-topic-font);
+        font-weight: var(--nb-topic-weight);
+        line-height: 1;
+        letter-spacing: var(--nb-topic-spacing);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      html.guides-off .nb-guides {
+        display: none;
+      }
+      html.avatar-mode .nb-tag {
+        display: none;
+      }
+
+      /* ---------- Exportación (?export) ---------- */
+      html.export body {
+        overflow: hidden;
+        background: #000;
+      }
+      html.export .toolbar,
+      html.export .format-info,
+      html.export .components,
+      html.export .nb-guides {
+        display: none;
+      }
+      html.export .viewport {
+        padding: 0;
+      }
+      html.export .frame {
+        width: 2560px !important;
+        height: 1440px !important;
+        margin: 0;
+        border: 0;
+      }
+      html.export node-banner {
+        transform: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <div>
+        <h1>NODE · Banners para redes</h1>
+        <p>Selecciona una plantilla, una plataforma y una vista.</p>
+      </div>
+      <div class="control-group"><strong>Plantilla</strong><div class="controls" role="group" aria-label="Plantilla" data-version-buttons></div></div>
+      <div class="control-group"><strong>Plataforma</strong><div class="controls" role="group" aria-label="Plataforma" data-platform-buttons></div></div>
+      <div class="control-group"><strong>Vista</strong><div class="controls" role="group" aria-label="Vista" data-view-buttons></div><div class="controls"><label><input type="checkbox" data-guides /> Guías</label></div></div>
+    </header>
+    <p data-error hidden role="alert"></p>
+    <main>
+      <section class="format-info" aria-live="polite">
+        <h2 data-format-title></h2>
+        <p data-format-description></p>
+        <p><span data-format-size></span> <a data-format-source target="_blank" rel="noopener noreferrer">Fuente</a></p>
+        <div class="downloads"><a data-download-jpg download>Descargar JPG</a><a data-download-png download>Descargar PNG</a><a data-json-link>Datos JSON de la plantilla</a></div>
+        <p>Después de editar el JSON, vuelve a exportar para actualizar las descargas.</p>
+      </section>
+      <div class="viewport">
+        <div class="frame">
+        </div>
+      </div>
+
+      <section class="components" aria-labelledby="components-title">
+        <h2 id="components-title">Componentes del banner</h2>
+        <p data-component-title></p>
+        <ol data-component-list></ol>
+      </section>
+    </main>
+
+    <script>
+      (async () => {
+        const params = new URLSearchParams(location.search);
+        const exportMode = params.has('export');
+        if (exportMode) document.documentElement.classList.add('export');
+
+        // Lienzo maestro común; los formatos de salida se definen en plataformas.json.
+        const W = 2560;
+        const H = 1440;
+        const BAND_TOP = 508.5;
+        const BAND_H = 423;
+        const SVG = 'http://www.w3.org/2000/svg';
+        const OVER = 60; // lo que las franjas y separadores sobresalen del lienzo
+        const FAR = 1500;
+        const readJSON = async (url) => {
+          const response = await fetch(url);
+          if (!response.ok && response.status !== 0) throw new Error(`${url}: ${response.status}`);
+          return response.json();
+        };
+        const [manifest, platformData] = await Promise.all([
+          readJSON('plantillas/index.json'), readJSON('plataformas.json'),
+        ]);
+        let templates = await Promise.all(manifest.plantillas.map((name) => readJSON(`plantillas/${name}`)));
+        if (exportMode) {
+          const requestedId = `v${params.get('v') || '1'}`;
+          templates = templates.filter((template) => template.id === requestedId);
+          const topic = params.get('topic');
+          if (topic) {
+            if (!/^[A-Z0-9]{1,16}$/.test(topic)) throw new Error('Tema de canal inválido');
+            for (const template of templates) template.attributes.topic = topic;
+          }
+        }
+        const platforms = platformData.platforms;
+        if (!templates.length || !platforms.length) throw new Error('El catálogo está vacío');
+        const registeredFonts = new Set();
+        for (const config of templates) {
+          for (const font of config.fonts || []) {
+            const key = `${font.family}:${font.weight}:${font.src}`;
+            if (registeredFonts.has(key)) continue;
+            registeredFonts.add(key);
+            document.fonts.add(new FontFace(font.family, `url(${JSON.stringify(font.src)})`, { weight: String(font.weight) }));
+          }
+        }
+
+        const svg = (tag, attrs = {}, parent) => {
+          const node = document.createElementNS(SVG, tag);
+          for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+          if (parent) parent.append(node);
+          return node;
+        };
+
+        // Generador determinista: el papel sale igual en cada exportación.
+        const random = (seed) => () => {
+          seed = (seed + 0x6d2b79f5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+
+        // Medidas reales de la tipografía: altura de mayúscula y tinta horizontal.
+        const measureCtx = document.createElement('canvas').getContext('2d');
+        const metrics = (family, weight, text) => {
+          measureCtx.font = `${weight} 200px "${family}"`;
+          const cap = measureCtx.measureText('H');
+          const word = measureCtx.measureText(text);
+          return {
+            cap: cap.actualBoundingBoxAscent / 200,
+            ink: (word.actualBoundingBoxLeft + word.actualBoundingBoxRight) / 200,
+            left: word.actualBoundingBoxLeft / 200,
+          };
+        };
+
+        const parseLines = (value) =>
+          (value || '')
+            .split(',')
+            .map((item) => item.trim())
+            .filter(Boolean)
+            .map((item) => {
+              const [x, span] = item.split('@');
+              let top = null;
+              let bottom = null;
+              if (span !== undefined) {
+                const [a, b] = span.split('-');
+                if (a) top = parseFloat(a);
+                if (b) bottom = parseFloat(b);
+              }
+              return { x: parseFloat(x), top, bottom };
+            });
+
+        class BannerPanel extends HTMLElement {}
+
+        class NodeBanner extends HTMLElement {
+          connectedCallback() {
+            if (!this.stage) this.render();
+          }
+
+          num(name, fallback) {
+            const value = parseFloat(this.getAttribute(name));
+            return Number.isFinite(value) ? value : fallback;
+          }
+
+          str(name, fallback) {
+            return this.getAttribute(name) || fallback;
+          }
+
+          panels() {
+            return [...this.querySelectorAll(':scope > banner-panel')].map((node) => ({
+              node,
+              side: node.getAttribute('side') === 'right' ? 'right' : 'left',
+              src: node.getAttribute('src'),
+              year: node.getAttribute('year') || '',
+              label: node.getAttribute('label') || '',
+              focus: node.getAttribute('focus') || '50% 50%',
+              zoom: parseFloat(node.getAttribute('zoom')) || 1,
+              grade: node.getAttribute('grade'),
+              tagAt: parseFloat(node.getAttribute('tag-at')),
+              anchor: node.getAttribute('tag-anchor'),
+              connector: parseFloat(node.getAttribute('connector')),
+              washTop: parseFloat(node.getAttribute('wash-top')),
+              washBottom: parseFloat(node.getAttribute('wash-bottom')),
+              washLeft: parseFloat(node.getAttribute('wash-left')),
+              washRight: parseFloat(node.getAttribute('wash-right')),
+              shade: node.getAttribute('shade'),
+              imgH: parseFloat(node.getAttribute('img-h')),
+              pin: (node.getAttribute('pin') || '').split(',').map(parseFloat),
+              at: (node.getAttribute('at') || '').split(',').map(parseFloat),
+            }));
+          }
+
+          render() {
+            const id = this.id || `nb${Math.random().toString(36).slice(2, 7)}`;
+            const accent = params.get('accent') || this.str('accent', '#82694b');
+            const paper = this.str('paper', '#eee3cd');
+            const s = this.num('slant', 0.2109);
+            const ay = this.num('axis-y', 750.8);
+            const lw = this.num('line-width', 7);
+            const xAt = (x0, y) => x0 + s * (ay - y);
+
+            const L = parseLines(this.getAttribute('left-lines'));
+            const R = parseLines(this.getAttribute('right-lines'));
+            const panels = this.panels();
+            const left = panels.filter((p) => p.side === 'left');
+            const right = panels.filter((p) => p.side === 'right');
+            if (left.length !== L.length || right.length !== R.length)
+              console.warn(`${id}: el número de paneles y de separadores no coincide`);
+
+            // Cada panel ocupa el espacio entre dos separadores. Los exteriores se prolongan.
+            const ext = this.num('gap-extend', 40);
+            left.forEach((p, i) => {
+              p.xa = i === 0 ? -700 : L[i - 1].x;
+              p.xb = L[i].x + (i === left.length - 1 ? ext : 0);
+              p.line = L[i];
+            });
+            right.forEach((p, i) => {
+              p.xa = R[i].x - (i === 0 ? ext : 0);
+              p.xb = i === right.length - 1 ? W + 700 : R[i + 1].x;
+              p.line = i === right.length - 1 ? R[i] : R[i + 1];
+              p.lineOuter = i === right.length - 1;
+            });
+
+            const stage = document.createElement('div');
+            stage.className = 'nb-stage';
+            const css = (name, value) => stage.style.setProperty(name, value);
+            css('--nb-paper', paper);
+            css('--nb-tag-bg', this.str('tag-bg', accent));
+            css('--nb-tag-fg', this.str('tag-fg', '#ffffff'));
+            css('--nb-tag-h', `${this.num('tag-h', 24)}px`);
+            css('--nb-tag-size', `${this.num('tag-size', 20)}px`);
+            css('--nb-tag-pad', `${this.num('tag-pad', 12)}px`);
+            css('--nb-tag-font', `"${this.str('tag-font', 'Barlow Semi Condensed')}", system-ui, sans-serif`);
+            css('--nb-tag-weight', this.str('tag-weight', '700'));
+            css('--nb-box-bg', this.str('box-bg', accent));
+            css('--nb-box-fg', this.str('box-fg', paper));
+            const topicFont = this.str('topic-font', 'Barlow');
+            const topicWeight = this.str('topic-weight', '500');
+            css('--nb-topic-font', `"${topicFont}", system-ui, sans-serif`);
+            css('--nb-topic-weight', topicWeight);
+            css('--nb-topic-spacing', this.str('topic-spacing', '0.03em'));
+
+            // ---- Definiciones: papel, grano, manchas y borde rasgado ----
+            const defs = svg('svg', { class: 'nb-defs', 'aria-hidden': 'true' });
+            const d = svg('defs', {}, defs);
+            const region = { filterUnits: 'userSpaceOnUse', x: -300, y: -300, width: W + 600, height: H + 600 };
+            const rough = svg('filter', { id: `${id}-rough`, ...region }, d);
+            svg(
+              'feTurbulence',
+              { type: 'fractalNoise', baseFrequency: '0.02', numOctaves: 4, seed: 7, result: 'n' },
+              rough,
+            );
+            svg(
+              'feDisplacementMap',
+              {
+                in: 'SourceGraphic',
+                in2: 'n',
+                scale: this.num('rough', 34),
+                xChannelSelector: 'R',
+                yChannelSelector: 'G',
+              },
+              rough,
+            );
+            const grain = svg('filter', { id: `${id}-grain`, x: 0, y: 0, width: '100%', height: '100%' }, d);
+            svg(
+              'feTurbulence',
+              { type: 'fractalNoise', baseFrequency: '0.9', numOctaves: 2, seed: 4, stitchTiles: 'stitch' },
+              grain,
+            );
+            const gr = this.str('grain-rgb', '0.28 0.2 0.12').split(/\s+/);
+            svg(
+              'feColorMatrix',
+              {
+                type: 'matrix',
+                values: `0 0 0 0 ${gr[0]}  0 0 0 0 ${gr[1]}  0 0 0 0 ${gr[2]}  2.2 0 0 0 -0.95`,
+              },
+              grain,
+            );
+            const stain = svg('filter', { id: `${id}-stain`, x: 0, y: 0, width: '100%', height: '100%' }, d);
+            svg(
+              'feTurbulence',
+              { type: 'fractalNoise', baseFrequency: '0.0022 0.0036', numOctaves: 4, seed: 9 },
+              stain,
+            );
+            const sr = this.str('stain-rgb', '0.45 0.31 0.16').split(/\s+/);
+            svg(
+              'feColorMatrix',
+              {
+                type: 'matrix',
+                values: `0 0 0 0 ${sr[0]}  0 0 0 0 ${sr[1]}  0 0 0 0 ${sr[2]}  1.9 0 0 0 -0.8`,
+              },
+              stain,
+            );
+            const vignette = svg('radialGradient', { id: `${id}-vig`, cx: '50%', cy: '50%', r: '72%' }, d);
+            const vc = this.str('vignette-color', '#5a3e1e');
+            svg('stop', { offset: '55%', 'stop-color': vc, 'stop-opacity': 0 }, vignette);
+            svg('stop', { offset: '100%', 'stop-color': vc, 'stop-opacity': 0.3 }, vignette);
+
+            // Motas del papel, idénticas en cada dibujo.
+            const rand = random(this.num('seed', 1066));
+            const specks = Array.from({ length: 320 }, () => ({
+              cx: (rand() * W).toFixed(1),
+              cy: (rand() * H).toFixed(1),
+              r: (0.5 + Math.pow(rand(), 3) * 2.6).toFixed(2),
+              opacity: (0.2 + rand() * 0.55).toFixed(2),
+            }));
+            const drawPaper = (parent) => {
+              svg('rect', { width: W, height: H, fill: paper }, parent);
+              svg('rect', { width: W, height: H, filter: `url(#${id}-stain)`, opacity: 0.45 }, parent);
+              svg('rect', { width: W, height: H, filter: `url(#${id}-grain)`, opacity: 0.26 }, parent);
+              const g = svg('g', { fill: this.str('speck-color', '#3a2914') }, parent);
+              for (const speck of specks) svg('circle', speck, g);
+              svg('rect', { width: W, height: H, fill: `url(#${id}-vig)` }, parent);
+            };
+            const layer = (extra = {}) =>
+              svg('svg', {
+                class: 'nb-layer',
+                viewBox: `0 0 ${W} ${H}`,
+                width: W,
+                height: H,
+                'aria-hidden': 'true',
+                ...extra,
+              });
+
+            // ---- Capa 1: papel ----
+            const paperLayer = layer();
+            drawPaper(paperLayer);
+
+            // ---- Capa 2: paneles de imagen con corte recto ----
+            const panelLayer = document.createElement('div');
+            panelLayer.className = 'nb-layer';
+            const top = -OVER;
+            const bottom = FAR;
+            const stripTop = this.num('strip-top', 400);
+            const stripBottom = this.num('strip-bottom', 1050);
+            for (const p of panels) {
+              const pts = [
+                [xAt(p.xa, top), top],
+                [xAt(p.xb, top), top],
+                [xAt(p.xb, bottom), bottom],
+                [xAt(p.xa, bottom), bottom],
+              ];
+              const panel = document.createElement('div');
+              panel.className = 'nb-panel';
+              panel.style.inset = '0';
+              panel.style.clipPath = `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y}px`).join(', ')})`;
+              const img = document.createElement('img');
+              img.src = p.src;
+              img.alt = p.label;
+              img.style.filter = p.grade || this.str('grade', 'none');
+              if (p.imgH && p.pin.length === 2 && p.at.length === 2) {
+                // Colocación exacta: el punto "pin" de la imagen (0 a 1) cae en "at" del lienzo.
+                img.style.cssText += ';position:absolute;object-fit:fill;max-width:none';
+                p.place = () => {
+                  const ratio = img.naturalWidth / img.naturalHeight;
+                  const h = p.imgH;
+                  const w = h * ratio;
+                  img.style.height = `${h}px`;
+                  img.style.width = `${w}px`;
+                  img.style.left = `${p.at[0] - p.pin[0] * w}px`;
+                  img.style.top = `${p.at[1] - p.pin[1] * h}px`;
+                };
+                panel.append(img);
+              } else {
+                // Encuadre automático sobre la franja visible.
+                const xs = pts.map(([x]) => x);
+                const wrap = document.createElement('div');
+                const minX = Math.max(Math.min(...xs), 0);
+                wrap.style.cssText = `position:absolute;left:${minX}px;top:${stripTop}px;width:${
+                  Math.min(Math.max(...xs), W) - minX
+                }px;height:${stripBottom - stripTop}px`;
+                img.style.objectPosition = p.focus;
+                if (p.zoom !== 1) {
+                  img.style.transformOrigin = p.focus;
+                  img.style.transform = `scale(${p.zoom})`;
+                }
+                wrap.append(img);
+                panel.append(wrap);
+              }
+              if (p.shade) {
+                const shade = document.createElement('div');
+                shade.style.cssText = `position:absolute;inset:0;mix-blend-mode:multiply;background:${p.shade}`;
+                panel.append(shade);
+              }
+              panelLayer.append(panel);
+              p.img = img;
+            }
+
+            // ---- Capa 3: papel que se come las imágenes (bordes rasgados y lavados) ----
+            const mask = svg(
+              'mask',
+              { id: `${id}-mask`, maskUnits: 'userSpaceOnUse', x: -300, y: -300, width: W + 600, height: H + 600 },
+              d,
+            );
+            const shapes = svg('g', { filter: `url(#${id}-rough)`, fill: '#fff' }, mask);
+            svg('rect', { x: -400, y: -400, width: W + 800, height: stripTop + 400 }, shapes);
+            svg('rect', { x: -400, y: stripBottom, width: W + 800, height: H + 400 - stripBottom }, shapes);
+            const polygon = (xa, xb, ya, yb) =>
+              svg(
+                'polygon',
+                {
+                  points: [
+                    [xAt(xa, ya), ya],
+                    [xAt(xb, ya), ya],
+                    [xAt(xb, yb), yb],
+                    [xAt(xa, yb), yb],
+                  ]
+                    .map(([x, y]) => `${x.toFixed(1)},${y}`)
+                    .join(' '),
+                },
+                shapes,
+              );
+            if (L.length && R.length) polygon(L[L.length - 1].x, R[0].x, top, bottom);
+            const block = (x0, x1) =>
+              svg('rect', { x: x0, y: top, width: x1 - x0, height: bottom - top }, shapes);
+            for (const p of panels) {
+              if (Number.isFinite(p.washTop)) polygon(p.xa, p.xb, top, p.washTop);
+              if (Number.isFinite(p.washBottom)) polygon(p.xa, p.xb, p.washBottom, bottom);
+              if (Number.isFinite(p.washLeft)) block(-400, p.washLeft);
+              if (Number.isFinite(p.washRight)) block(p.washRight, W + 400);
+            }
+            const overlay = layer();
+            drawPaper(svg('g', { mask: `url(#${id}-mask)` }, overlay));
+
+            // ---- Capa 4: textura impresa sobre todo ----
+            const printLayer = layer({ class: 'nb-layer nb-print' });
+            printLayer.style.opacity = this.str('print-opacity', '0.3');
+            svg('rect', { width: W, height: H, filter: `url(#${id}-grain)` }, printLayer);
+
+            // ---- Capa 5: separadores, eje y marcas ----
+            const lineColor = this.str('line-color', accent);
+            const lines = layer({ stroke: lineColor });
+            const lineTop = stripTop - this.num('line-overhang', 70);
+            const lineBottom = stripBottom + this.num('line-overhang', 70);
+            for (const line of [...L, ...R]) {
+              const y1 = line.top ?? lineTop;
+              const y2 = line.bottom ?? lineBottom;
+              svg(
+                'line',
+                {
+                  x1: xAt(line.x, y1),
+                  y1,
+                  x2: xAt(line.x, y2),
+                  y2,
+                  'stroke-width': lw,
+                  'stroke-linecap': 'round',
+                },
+                lines,
+              );
+            }
+            if (L.length && R.length)
+              svg(
+                'line',
+                { x1: L[L.length - 1].x, y1: ay, x2: R[0].x, y2: ay, 'stroke-width': lw },
+                lines,
+              );
+            const tickTop = this.num('tick-top', ay - 14);
+            for (const item of (this.getAttribute('ticks') || '').split(',').filter(Boolean)) {
+              const [x, extra] = item.split(':');
+              svg(
+                'line',
+                {
+                  x1: parseFloat(x),
+                  y1: tickTop,
+                  x2: parseFloat(x),
+                  y2: ay + (extra ? parseFloat(extra) : 0),
+                  'stroke-width': this.num('tick-width', 5.5),
+                  'stroke-linecap': 'round',
+                },
+                lines,
+              );
+            }
+
+            // ---- Capa 6: etiquetas de fecha unidas a su separador ----
+            const tagLayer = document.createElement('div');
+            tagLayer.className = 'nb-layer';
+            const connector = this.num('connector', 27);
+            const gap = this.num('tag-gap', 7);
+            for (const p of panels) {
+              if (!p.year) continue;
+              const anchor = p.anchor || (p.lineOuter ? 'left' : 'right');
+              const y = Number.isFinite(p.tagAt) ? p.tagAt : BAND_TOP + BAND_H / 2;
+              const lx = xAt(p.line.x, y);
+              const dir = anchor === 'right' ? -1 : 1;
+              const x1 = lx + dir * (lw / 2 - 1);
+              const length = Number.isFinite(p.connector) ? p.connector : connector;
+              const x2 = lx + dir * (lw / 2 + length);
+              svg(
+                'line',
+                { x1, y1: y, x2, y2: y, 'stroke-width': this.num('connector-width', 4.5) },
+                lines,
+              );
+              const tag = document.createElement('div');
+              tag.className = 'nb-tag';
+              tag.dataset.anchor = anchor;
+              tag.textContent = p.year;
+              tag.style.left = `${x2 + dir * gap}px`;
+              tag.style.top = `${y}px`;
+              tagLayer.append(tag);
+            }
+
+            // ---- Capa 7: palabra grande y caja ----
+            const titleLayer = layer();
+            const titleFont = this.str('title-font', 'Barlow Condensed');
+            const titleWeight = this.str('title-weight', '800');
+            const box = document.createElement('div');
+            box.className = 'nb-topic';
+            box.textContent = this.str('topic', '');
+            stage.append(defs, paperLayer, panelLayer, overlay, printLayer, lines, tagLayer, titleLayer, box);
+            this.append(stage);
+            this.stage = stage;
+            this.layout = { panels };
+
+            const typeset = () => {
+              const word = this.str('brand', 'NODE');
+              const cap = this.num('title-cap', 107);
+              const m = metrics(titleFont, titleWeight, word);
+              const size = cap / m.cap;
+              const cx = this.num('title-center', 1280);
+              const sx = this.num('title-scale-x', 1);
+              const text = svg(
+                'text',
+                {
+                  x: cx - (m.ink * size) / 2 + m.left * size,
+                  y: this.num('title-base', 727),
+                  fill: this.str('title-color', accent),
+                  'font-family': `"${titleFont}", system-ui, sans-serif`,
+                  'font-weight': titleWeight,
+                  'font-size': size,
+                  transform: `translate(${cx} 0) scale(${sx} 1) translate(${-cx} 0)`,
+                },
+                titleLayer,
+              );
+              text.textContent = word;
+              const width = m.ink * size * sx;
+              box.style.left = `${cx - width / 2}px`;
+              box.style.top = `${this.num('box-top', 771)}px`;
+              box.style.width = `${width}px`;
+              box.style.height = `${this.num('box-h', 51.5)}px`;
+              const tm = metrics(topicFont, topicWeight, 'H');
+              box.style.fontSize = `${this.num('topic-cap', 35) / tm.cap}px`;
+              // Centrado óptico de las mayúsculas dentro de la caja.
+              box.style.paddingTop = `${this.num('topic-cap', 35) * 0.06}px`;
+            };
+
+            const fontLoads = [
+              document.fonts.load(`${titleWeight} 100px "${titleFont}"`),
+              document.fonts.load(`${topicWeight} 100px "${topicFont}"`),
+              document.fonts.load(`${this.str('tag-weight', '700')} 100px "${this.str('tag-font', 'Barlow Semi Condensed')}"`),
+            ];
+            // Fallar de forma visible si falta una fuente o imagen, sin dejar temporizadores activos.
+            const within = (promise, label) => new Promise((resolve, reject) => {
+              const timer = setTimeout(() => reject(new Error(`${id}: tiempo agotado en ${label}`)), 12000);
+              promise.then((value) => { clearTimeout(timer); resolve(value); }, (error) => {
+                clearTimeout(timer); reject(new Error(`${id}: no se pudo cargar ${label}: ${error}`));
+              });
+            });
+            this.ready = Promise.all([
+              ...fontLoads.map((load, i) => within(load, `tipografía ${i}`)),
+              ...panels.map((p) => within(p.img.decode(), p.src)),
+            ]).then(() => {
+              for (const p of panels) if (p.place) p.place();
+              typeset();
+            });
+          }
+        }
+
+        customElements.define('banner-panel', BannerPanel);
+        customElements.define('node-banner', NodeBanner);
+
+        const frame = document.querySelector('.frame');
+        for (const config of templates) {
+          const banner = document.createElement('node-banner');
+          banner.id = config.id;
+          banner.dataset.name = config.name;
+          banner.dataset.channel = config.channel;
+          for (const [key, value] of Object.entries(config.attributes)) banner.setAttribute(key, String(value));
+          for (const data of config.panels) {
+            const panel = document.createElement('banner-panel');
+            for (const [key, value] of Object.entries(data)) panel.setAttribute(key, String(value));
+            banner.append(panel);
+          }
+          frame.append(banner);
+        }
+        const banners = [...document.querySelectorAll('node-banner')];
+        let version = banners.some((b) => b.id === `v${params.get('v')}`) ? `v${params.get('v')}` : banners[0].id;
+        banners.forEach((b) => { b.hidden = b.id !== version; });
+        await Promise.all(banners.map((b) => b.ready));
+        if (exportMode) {
+          document.documentElement.dataset.ready = 'true';
+          return;
+        }
+
+        const platformButtons = document.querySelector('[data-platform-buttons]');
+        const versionButtons = document.querySelector('[data-version-buttons]');
+        const viewButtons = document.querySelector('[data-view-buttons]');
+        const list = document.querySelector('[data-component-list]');
+        const listTitle = document.querySelector('[data-component-title]');
+        const formatTitle = document.querySelector('[data-format-title]');
+        const formatDescription = document.querySelector('[data-format-description]');
+        const formatSource = document.querySelector('[data-format-source]');
+        const formatSize = document.querySelector('[data-format-size]');
+        const jsonLink = document.querySelector('[data-json-link]');
+        const jpgLink = document.querySelector('[data-download-jpg]');
+        const pngLink = document.querySelector('[data-download-png]');
+        const guideInput = document.querySelector('[data-guides]');
+        const requestedPlatform = params.get('plataforma') || params.get('red') || 'youtube';
+        let platform = platforms.find((p) => p.id === requestedPlatform) || platforms[0];
+        let view = platform.views.find((v) => v.id === params.get('vista')) || platform.views[0];
+
+        const makeButton = (text, dataName, value, onClick) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = text;
+          button.dataset[dataName] = value;
+          button.addEventListener('click', onClick);
+          return button;
+        };
+        for (const banner of banners) {
+          versionButtons.append(makeButton(banner.dataset.name, 'version', banner.id.slice(1), () => {
+            version = banner.id;
+            update();
+          }));
+        }
+        for (const item of platforms) {
+          platformButtons.append(makeButton(item.name, 'platform', item.id, () => {
+            platform = item;
+            view = item.views[0];
+            update();
+          }));
+        }
+        const guidesFor = (banner) => {
+          banner.stage.querySelector('.nb-guides')?.remove();
+          const guides = svg('svg', {
+            class: 'nb-layer nb-guides', viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true',
+          });
+          for (const guide of platform.guides || []) {
+            const r = guide.region;
+            svg('rect', {x: r.x + 2, y: r.y + 2, width: r.w - 4, height: r.h - 4,
+              fill: 'none', stroke: '#7fd1ff', 'stroke-width': 4, 'stroke-dasharray': '18 12'}, guides);
+            const label = svg('text', {x: r.x + 16, y: r.y + 34, fill: '#7fd1ff', stroke: '#101b16',
+              'stroke-width': 8, 'paint-order': 'stroke', 'font-size': 26, 'font-weight': 700,
+              'font-family': 'Manrope Variable, sans-serif'}, guides);
+            label.textContent = guide.label;
+          }
+          banner.stage.append(guides);
+        };
+        const fit = () => {
+          const r = view.region;
+          const available = Math.max(1, document.querySelector('.viewport').clientWidth - 48);
+          const maxHeight = window.innerHeight * 0.72;
+          const scale = Math.min(available / r.w, maxHeight / r.h, 1);
+          frame.style.width = `${r.w * scale}px`;
+          frame.style.height = `${r.h * scale}px`;
+          frame.classList.toggle('circular', Boolean(view.circle));
+          for (const b of banners) b.style.transform = `scale(${scale}) translate(${-r.x}px, ${-r.y}px)`;
+        };
+        const update = () => {
+          const banner = banners.find((b) => b.id === version);
+          const restoreViewFocus = viewButtons.contains(document.activeElement);
+          document.documentElement.classList.toggle('avatar-mode', ['tiktok', 'instagram'].includes(platform.id));
+          banners.forEach((b) => { b.hidden = b !== banner; });
+          versionButtons.querySelectorAll('button').forEach((b) =>
+            b.setAttribute('aria-pressed', String(`v${b.dataset.version}` === version)));
+          platformButtons.querySelectorAll('button').forEach((b) =>
+            b.setAttribute('aria-pressed', String(b.dataset.platform === platform.id)));
+          viewButtons.replaceChildren();
+          for (const item of platform.views) {
+            const button = makeButton(item.label, 'view', item.id, () => { view = item; update(); });
+            button.setAttribute('aria-pressed', String(item.id === view.id));
+            viewButtons.append(button);
+          }
+          if (restoreViewFocus) viewButtons.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+          const asset = platform.assets.find((a) => a.id === view.asset);
+          formatTitle.textContent = `${platform.name} · ${asset.label}`;
+          formatDescription.textContent = platform.description;
+          formatSource.textContent = platform.sourceName;
+          formatSource.href = platform.sourceUrl;
+          formatSize.textContent = `Archivo: ${asset.width} × ${asset.height} px. ${view.label}.`;
+          guideInput.disabled = !platform.guides?.length;
+          guideInput.parentElement.title = guideInput.disabled ? 'Esta vista no tiene una guía de recorte confirmada.' : '';
+          jsonLink.href = `plantillas/${version}.json`;
+          const base = `out/${banner.dataset.channel}-${version}-${platform.id}-${asset.id}-${asset.width}x${asset.height}`;
+          jpgLink.href = `${base}.jpg`;
+          pngLink.href = `${base}.png`;
+          listTitle.textContent = `${banner.dataset.name}: un componente por imagen, de izquierda a derecha.`;
+          list.replaceChildren();
+          for (const p of banner.layout.panels) {
+            const item = document.createElement('li');
+            const year = document.createElement('strong');
+            year.textContent = p.year;
+            const label = document.createElement('div');
+            label.textContent = p.label;
+            const meta = document.createElement('span');
+            meta.textContent = `${p.side === 'left' ? 'Izquierda' : 'Derecha'} · ${p.src}`;
+            item.append(year, label, meta);
+            list.append(item);
+          }
+          for (const b of banners) guidesFor(b);
+          fit();
+        };
+        guideInput.addEventListener('change', (event) => {
+          document.documentElement.classList.toggle('guides-off', !event.target.checked);
+        });
+        window.addEventListener('resize', fit);
+        update();
+        document.documentElement.dataset.ready = 'true';
+      })().catch((error) => {
+        document.documentElement.dataset.error = String((error && error.stack) || error);
+        const message = document.querySelector('[data-error]');
+        message.hidden = false;
+        message.textContent = `No se pudieron cargar las plantillas: ${error.message}. Abre la página mediante el servidor local indicado en README.md.`;
+        console.error(error);
+      });
+    </script>
+  </body>
+</html>

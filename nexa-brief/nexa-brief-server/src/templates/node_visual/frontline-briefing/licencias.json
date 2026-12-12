@@ -1,185 +1,449 @@
 {
- "version": 1,
- "project": "frontline-briefing",
- "checked_at": "2026-12-04",
- "items": [
-  {
-   "file": "assets/song.mp3",
-   "used_as": "música del demo",
-   "title": "Soviet March Extended (pista del video de referencia)",
-   "author": "terceros (banda sonora de videojuego)",
-   "source": "archivo local entregado con la referencia",
-   "license": "SIN LICENCIA: derechos de terceros. Solo demo interno por pedido expreso; no publicar con esta pista",
-   "attribution_required": false
-  },
-  {
-   "file": "assets/art/*.webp (39)",
-   "used_as": "archivo, recortes y maquetas",
-   "title": "Láminas generadas para este proyecto",
-   "author": "Codex image_gen (gpt-6.1-terra, xhigh)",
-   "source": "generado; estilos y lotes en _engine/kit/arte/",
-   "license": "propio (generado con IA para el proyecto)",
-   "attribution_required": false
-  },
-  {
-   "file": "assets/art/cut-bomb.png",
-   "used_as": "recorte animado para el plano bombers",
-   "title": "Recorte horizontal de la imagen adjunta",
-   "author": "no indicado",
-   "source": "imagen adjunta por el usuario; recortada, rotada y reflejada para el demo",
-   "license": "procedencia y licencia de la imagen original sin indicar"
-  },
-  {
-   "file": "_engine/presets/flag-motion.js y _engine/tools/bake_flag_motion.mjs",
-   "used_as": "movimiento de tela de layers.flag",
-   "title": "FlagWaver (movimiento precalculado)",
-   "author": "FlagWaver authors",
-   "source": "https://github.com/krikienoid/flagwaver",
-   "license": "MIT (_engine/tools/flagwaver.LICENSE)",
-   "attribution_required": true
-  },
-  {
-   "file": "_engine/flags/eeuu.svg",
-   "used_as": "bandera de catálogo reutilizable",
-   "title": "Flag of the United States",
-   "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States.svg",
-   "license": "dominio público, según la ficha de Wikimedia Commons",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/emblems/*.svg",
-   "used_as": "emblemas de bando (estrella, hoz y martillo, cruz de borde blanco, Cruz de Hierro, corona)",
-   "title": "Emblemas SVG",
-   "author": "propio",
-   "source": "dibujado para el motor",
-   "license": "propio, sin terceros",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/vendor/three.module.js, three.core.js, FontLoader.js, TextGeometry.js",
-   "used_as": "motor 3D",
-   "title": "three.js 0.187",
-   "author": "three.js authors",
-   "source": "https://github.com/mrdoob/three.js",
-   "license": "MIT (_engine/vendor/three.LICENSE)",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/vendor/topojson-client.min.js",
-   "used_as": "lectura de países",
-   "title": "topojson-client",
-   "author": "Mike Bostock",
-   "source": "https://github.com/topojson/topojson-client",
-   "license": "ISC",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/vendor/countries-50m.js",
-   "used_as": "países del globo y tinta de territorio",
-   "title": "world-atlas (Natural Earth 1:50m)",
-   "author": "Mike Bostock / Natural Earth",
-   "source": "https://github.com/topojson/world-atlas",
-   "license": "ISC; datos Natural Earth en dominio público",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/textures/earth-8k.jpg, earth-europe.jpg",
-   "used_as": "relieve del globo",
-   "title": "Gray Earth with Shaded Relief, Hypsography, Ocean Bottom and Drainages 1:10m",
-   "author": "Natural Earth",
-   "source": "https://www.naturalearthdata.com/downloads/10m-raster-data/10m-gray-earth/",
-   "license": "Dominio público",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/fonts/AlfaSlabOne-400.ttf",
-   "used_as": "rótulos y títulos",
-   "title": "Alfa Slab One",
-   "author": "JM Solé",
-   "source": "https://fonts.google.com/specimen/Alfa+Slab+One",
-   "license": "SIL Open Font License 1.1",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/fonts/BarlowCondensed-700.ttf",
-   "used_as": "rótulos y títulos",
-   "title": "Barlow Condensed",
-   "author": "Jeremy Tribby",
-   "source": "https://fonts.google.com/specimen/Barlow+Condensed",
-   "license": "SIL Open Font License 1.1",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/fonts/BigShoulders-900.ttf",
-   "used_as": "rótulos y títulos",
-   "title": "Big Shoulders",
-   "author": "Patric King",
-   "source": "https://fonts.google.com/specimen/Big+Shoulders",
-   "license": "SIL Open Font License 1.1",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/fonts/BlackOpsOne-400.ttf",
-   "used_as": "rótulos y títulos",
-   "title": "Black Ops One",
-   "author": "James Grieshaber, Eben Sorkin",
-   "source": "https://fonts.google.com/specimen/Black+Ops+One",
-   "license": "SIL Open Font License 1.1",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/fonts/OpenSans-700.ttf",
-   "used_as": "rótulos y títulos",
-   "title": "Open Sans",
-   "author": "Steve Matteson",
-   "source": "https://fonts.google.com/specimen/Open+Sans",
-   "license": "SIL Open Font License 1.1",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/fonts/Oswald-700.ttf",
-   "used_as": "rótulos y títulos",
-   "title": "Oswald",
-   "author": "Vernon Adams y colaboradores",
-   "source": "https://fonts.google.com/specimen/Oswald",
-   "license": "SIL Open Font License 1.1",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/fonts/PermanentMarker-400.ttf",
-   "used_as": "rótulos y títulos",
-   "title": "Permanent Marker",
-   "author": "Font Diner",
-   "source": "https://fonts.google.com/specimen/Permanent+Marker",
-   "license": "Apache License 2.0",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/fonts/SpecialElite-400.ttf",
-   "used_as": "rótulos y títulos",
-   "title": "Special Elite",
-   "author": "Astigmatic",
-   "source": "https://fonts.google.com/specimen/Special+Elite",
-   "license": "Apache License 2.0",
-   "attribution_required": false
-  },
-  {
-   "file": "_engine/showcase/street-maps/berlin-acercamiento.webp",
-   "used_as": "cartografía actual de apoyo para el acercamiento al Reichstag",
-   "title": "Sector del Reichstag, Berlín",
-   "author": "© OpenStreetMap contributors",
-   "source": "https://www.openstreetmap.org/copyright",
-   "license": "ODbL, mapa adaptado",
-   "attribution_required": true
-  },
-  {
-   "file": "_engine/showcase/street-maps/berlin-spree.webp",
-   "used_as": "plano urbano de apoyo en la transición 1941 — 1945",
-   "title": "Berlín y río Spree, mapa de referencia contemporáneo",
-   "author": "© OpenStreetMap contributors",
-   "source": "https://www.openstreetmap.org/copyright",
-   "license": "ODbL, mapa adaptado",
-   "attribution_required": true
-  }
- ]
+  "version": 1,
+  "project": "frontline-briefing",
+  "checked_at": "2026-12-04",
+  "items": [
+    {
+      "file": "assets/song.mp3",
+      "used_as": "música del demo",
+      "title": "Soviet March Extended (pista del video de referencia)",
+      "author": "terceros (banda sonora de videojuego)",
+      "source": "archivo local entregado con la referencia",
+      "license": "SIN LICENCIA: derechos de terceros. Solo demo interno por pedido expreso; no publicar con esta pista",
+      "attribution_required": false
+    },
+    {
+      "file": "assets/art/*.webp (39)",
+      "used_as": "archivo, recortes y maquetas",
+      "title": "Láminas generadas para este proyecto",
+      "author": "Codex image_gen (gpt-6.1-terra, xhigh)",
+      "source": "generado; estilos y lotes en _engine/kit/arte/",
+      "license": "propio (generado con IA para el proyecto)",
+      "attribution_required": false
+    },
+    {
+      "file": "assets/art/cut-bomb.png",
+      "used_as": "recorte animado para el plano bombers",
+      "title": "Recorte horizontal de la imagen adjunta",
+      "author": "no indicado",
+      "source": "imagen adjunta por el usuario; recortada, rotada y reflejada para el demo",
+      "license": "procedencia y licencia de la imagen original sin indicar"
+    },
+    {
+      "file": "_engine/presets/flag-motion.js y _engine/tools/bake_flag_motion.mjs",
+      "used_as": "movimiento de tela de layers.flag",
+      "title": "FlagWaver (movimiento precalculado)",
+      "author": "FlagWaver authors",
+      "source": "https://github.com/krikienoid/flagwaver",
+      "license": "MIT (_engine/tools/flagwaver.LICENSE)",
+      "attribution_required": true
+    },
+    {
+      "file": "_engine/flags/eeuu.svg",
+      "used_as": "bandera de catálogo reutilizable",
+      "title": "Flag of the United States",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States.svg",
+      "license": "dominio público, según la ficha de Wikimedia Commons",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/emblems/*.svg",
+      "used_as": "emblemas de bando (estrella, hoz y martillo, cruz de borde blanco, Cruz de Hierro, corona)",
+      "title": "Emblemas SVG",
+      "author": "propio",
+      "source": "dibujado para el motor",
+      "license": "propio, sin terceros",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/vendor/three.module.js, three.core.js, FontLoader.js, TextGeometry.js",
+      "used_as": "motor 3D",
+      "title": "three.js 0.187",
+      "author": "three.js authors",
+      "source": "https://github.com/mrdoob/three.js",
+      "license": "MIT (_engine/vendor/three.LICENSE)",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/vendor/topojson-client.min.js",
+      "used_as": "lectura de países",
+      "title": "topojson-client",
+      "author": "Mike Bostock",
+      "source": "https://github.com/topojson/topojson-client",
+      "license": "ISC",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/vendor/countries-50m.js",
+      "used_as": "países del globo y tinta de territorio",
+      "title": "world-atlas (Natural Earth 1:50m)",
+      "author": "Mike Bostock / Natural Earth",
+      "source": "https://github.com/topojson/world-atlas",
+      "license": "ISC; datos Natural Earth en dominio público",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/textures/earth-8k.jpg, earth-europe.jpg",
+      "used_as": "relieve del globo",
+      "title": "Gray Earth with Shaded Relief, Hypsography, Ocean Bottom and Drainages 1:10m",
+      "author": "Natural Earth",
+      "source": "https://www.naturalearthdata.com/downloads/10m-raster-data/10m-gray-earth/",
+      "license": "Dominio público",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/fonts/AlfaSlabOne-400.ttf",
+      "used_as": "rótulos y títulos",
+      "title": "Alfa Slab One",
+      "author": "JM Solé",
+      "source": "https://fonts.google.com/specimen/Alfa+Slab+One",
+      "license": "SIL Open Font License 1.1",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/fonts/BarlowCondensed-700.ttf",
+      "used_as": "rótulos y títulos",
+      "title": "Barlow Condensed",
+      "author": "Jeremy Tribby",
+      "source": "https://fonts.google.com/specimen/Barlow+Condensed",
+      "license": "SIL Open Font License 1.1",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/fonts/BigShoulders-900.ttf",
+      "used_as": "rótulos y títulos",
+      "title": "Big Shoulders",
+      "author": "Patric King",
+      "source": "https://fonts.google.com/specimen/Big+Shoulders",
+      "license": "SIL Open Font License 1.1",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/fonts/BlackOpsOne-400.ttf",
+      "used_as": "rótulos y títulos",
+      "title": "Black Ops One",
+      "author": "James Grieshaber, Eben Sorkin",
+      "source": "https://fonts.google.com/specimen/Black+Ops+One",
+      "license": "SIL Open Font License 1.1",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/fonts/OpenSans-700.ttf",
+      "used_as": "rótulos y títulos",
+      "title": "Open Sans",
+      "author": "Steve Matteson",
+      "source": "https://fonts.google.com/specimen/Open+Sans",
+      "license": "SIL Open Font License 1.1",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/fonts/Oswald-700.ttf",
+      "used_as": "rótulos y títulos",
+      "title": "Oswald",
+      "author": "Vernon Adams y colaboradores",
+      "source": "https://fonts.google.com/specimen/Oswald",
+      "license": "SIL Open Font License 1.1",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/fonts/PermanentMarker-400.ttf",
+      "used_as": "rótulos y títulos",
+      "title": "Permanent Marker",
+      "author": "Font Diner",
+      "source": "https://fonts.google.com/specimen/Permanent+Marker",
+      "license": "Apache License 2.0",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/fonts/SpecialElite-400.ttf",
+      "used_as": "rótulos y títulos",
+      "title": "Special Elite",
+      "author": "Astigmatic",
+      "source": "https://fonts.google.com/specimen/Special+Elite",
+      "license": "Apache License 2.0",
+      "attribution_required": false
+    },
+    {
+      "file": "_engine/showcase/street-maps/berlin-acercamiento.webp",
+      "used_as": "cartografía actual de apoyo para el acercamiento al Reichstag",
+      "title": "Sector del Reichstag, Berlín",
+      "author": "© OpenStreetMap contributors",
+      "source": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL, mapa adaptado",
+      "attribution_required": true
+    },
+    {
+      "file": "_engine/showcase/street-maps/berlin-spree.webp",
+      "used_as": "plano urbano de apoyo en la transición 1941 — 1945",
+      "title": "Berlín y río Spree, mapa de referencia contemporáneo",
+      "author": "© OpenStreetMap contributors",
+      "source": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL, mapa adaptado",
+      "attribution_required": true
+    },
+    {
+      "file": "assets/art/arc-akagi.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Japanese aircraft carrier seen from the air, 1930s.",
+      "author": "<a rel=\"nofollow\" class=\"external text\" href=\"http://collections.naval.aviation.museum/emuwebdoncoms/pages/doncoms/AdvQuery.php\">U.S. Navy National Museum of Naval Aviation</a> photo No. <a rel=\"nofollow\" class=\"external text\" href=\"http://collections.naval.aviation.museum/emuwebdoncoms/pages/doncom",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_aircraft_carrier_Akagi_01.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-arizona.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "USS Arizona burning after the Japanese attack, December 7, 1941.",
+      "author": "This tag does not indicate the copyright status of the attached work. <span style=\"white-space:nowrap\">A normal <a href=\"//commons.wikimedia.org/wiki/Special:MyLanguage/Commons:Copyright_tags\" title=\"Special:MyLanguage/Commons:Copyright tags\">copyright tag</a> is still required.</span> <span style=\"",
+      "source": "https://commons.wikimedia.org/wiki/File:The_USS_Arizona_(BB-39)_burning_after_the_Japanese_attack_on_Pearl_Harbor_-_NARA_195617_-_Edit.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-assembly-color.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Aircraft engine assembly line, United States, 1942 (color).",
+      "author": "This image  is available from the United States <a href=\"//commons.wikimedia.org/wiki/Library_of_Congress\" title=\"Library of Congress\">Library of Congress</a>'s <a rel=\"nofollow\" class=\"external text\" href=\"//www.loc.gov/rr/print/\">Prints and Photographs division</a><br> under the digital ID <a rel=",
+      "source": "https://commons.wikimedia.org/wiki/File:B-25_final_assembly_line_Inglewood_1942.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-banzai-wall.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Japanese soldiers cheering on a captured wall in China, late 1930s.",
+      "author": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+      "source": "https://commons.wikimedia.org/wiki/File:Asahigraph1937-9c.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-bombs-stack.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Workers beside stacks of aerial bombs, United States, 1942.",
+      "author": "This image  is available from the United States <a href=\"//commons.wikimedia.org/wiki/Library_of_Congress\" title=\"Library of Congress\">Library of Congress</a>'s <a rel=\"nofollow\" class=\"external text\" href=\"//www.loc.gov/rr/print/\">Prints and Photographs division</a><br> under the digital ID <a rel=",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_men_of_the_plant_protection_force_guard_the_stacks_8b08241v.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-carrier-deck.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Crew cheering an aircraft taking off from a Japanese carrier toward Pearl Harbor, December 7, 1941.",
+      "author": "This tag does not indicate the copyright status of the attached work. <span style=\"white-space:nowrap\">A normal <a href=\"//commons.wikimedia.org/wiki/Special:MyLanguage/Commons:Copyright_tags\" title=\"Special:MyLanguage/Commons:Copyright tags\">copyright tag</a> is still required.</span> <span style=\"",
+      "source": "https://commons.wikimedia.org/wiki/File:Aboard_a_Japanese_carrier_before_the_attack_on_Pearl_Harbor.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-engine-install.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Mujer y mecánico instalan un motor radial en la planta de Douglas Aircraft, Long Beach, 1942",
+      "author": "Alfred T. Palmer, Office of War Information (Library of Congress)",
+      "source": "https://commons.wikimedia.org/wiki/File:Women_are_trained_to_do_precise_and_vital_engine_installation_detail_in_Douglas_Aircraft_Company_plants,_Long_Beach,_Calif._LCCN2017878925.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-fdr.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Portrait of President Franklin D. Roosevelt.",
+      "author": "This image  is available from the United States <a href=\"//commons.wikimedia.org/wiki/Library_of_Congress\" title=\"Library of Congress\">Library of Congress</a>'s <a rel=\"nofollow\" class=\"external text\" href=\"//www.loc.gov/rr/print/\">Prints and Photographs division</a><br> under the digital ID <a rel=",
+      "source": "https://commons.wikimedia.org/wiki/File:FDR_in_1933.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-headline.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Front page of December 8, 1941: Japan declares war on the United States.",
+      "author": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.flickr.com/photos/north-carolina-state-archives/23511704466/\">https://www.flickr.com/photos/north-carolina-state-archives/23511704466/</a>",
+      "source": "https://commons.wikimedia.org/wiki/File:NO_41_395_Front_page_of_the_Raleigh_N_and_O-Japan_Declares_War_(23511704466).jpg",
+      "license": "No restrictions"
+    },
+    {
+      "file": "assets/art/arc-jp-march.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Imperial Japanese Army troops marching, late 1930s.",
+      "author": "Press photograph taken in 1937",
+      "source": "https://commons.wikimedia.org/wiki/File:1DLI_1937.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-pearl-fireball.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Fireball over Pearl Harbor during the attack, December 7, 1941 (color).",
+      "author": "Official U.S. Navy photograph <a rel=\"nofollow\" class=\"external text\" href=\"http://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/pearl-harbor-raid/battleship-row-during-the-pearl-harbor-attack/uss-arizona-during-the-pearl-harbor-attack/80-G-K-13512.html\">80-G-K-13512<",
+      "source": "https://commons.wikimedia.org/wiki/File:USS_Arizona_(BB-39)_burning_at_Pearl_Harbor_1941.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-riveters-color.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Women riveting a bomber fuselage, United States, 1942 (color).",
+      "author": "This image  is available from the United States <a href=\"//commons.wikimedia.org/wiki/Library_of_Congress\" title=\"Library of Congress\">Library of Congress</a>'s <a rel=\"nofollow\" class=\"external text\" href=\"//www.loc.gov/rr/print/\">Prints and Photographs division</a><br> under the digital ID <a rel=",
+      "source": "https://commons.wikimedia.org/wiki/File:North_American_B-25_bomber_is_prepared_for_painting_on_the_outside_assembly_line_(cropped).jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-sailors-fire.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Sailors fighting fires at Naval Air Station Pearl Harbor, December 7, 1941.",
+      "author": "<a rel=\"nofollow\" class=\"external text\" href=\"https://npgallery.nps.gov/\">NPGallery</a>",
+      "source": "https://commons.wikimedia.org/wiki/File:Kaneohe_Naval_Air_Station_(7987078d-1dd8-b71b-0b49-c58eb985ac87).jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-shaw.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Magazine explosion of USS Shaw, Pearl Harbor, December 7, 1941.",
+      "author": "<a href=\"https://en.wikipedia.org/wiki/U.S._National_Archives_and_Records_Administration\" class=\"extiw\" title=\"en:U.S. National Archives and Records Administration\">U.S. National Archives and Records Administration</a>",
+      "source": "https://commons.wikimedia.org/wiki/File:Naval_photograph_documenting_the_Japanese_attack_on_Pearl_Harbor,_Hawaii_which_initiated_US_participation_in_World..._-_NARA_-_295978.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-tanks-line.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "M4 Sherman tanks on the assembly line, United States, 1942.",
+      "author": "<a rel=\"nofollow\" class=\"external free\" href=\"http://www.tardec.info/GVSETNews/article.cfm?iID=0610&amp;aid=07\">http://www.tardec.info/GVSETNews/article.cfm?iID=0610&amp;aid=07</a>",
+      "source": "https://commons.wikimedia.org/wiki/File:US_Army_Detroit_Tank_Plant.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-welder.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Welder working inside a large steel section, war production, 1942.",
+      "author": "This image  is available from the United States <a href=\"//commons.wikimedia.org/wiki/Library_of_Congress\" title=\"Library of Congress\">Library of Congress</a>'s <a rel=\"nofollow\" class=\"external text\" href=\"//www.loc.gov/rr/print/\">Prints and Photographs division</a><br> under the digital ID <a rel=",
+      "source": "https://commons.wikimedia.org/wiki/File:Meet_an_American_soldier_of_Production._8b03973v.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-west-virginia.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "USS West Virginia burning at Pearl Harbor, December 7, 1941.",
+      "author": "This image  is available from the United States <a href=\"//commons.wikimedia.org/wiki/Library_of_Congress\" title=\"Library of Congress\">Library of Congress</a>'s <a rel=\"nofollow\" class=\"external text\" href=\"//www.loc.gov/rr/print/\">Prints and Photographs division</a><br> under the digital ID <a rel=",
+      "source": "https://commons.wikimedia.org/wiki/File:USS_West_Virginia2.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-worker-color.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Aircraft factory worker on the assembly line, United States, 1942 (color).",
+      "author": "This image  is available from the United States <a href=\"//commons.wikimedia.org/wiki/Library_of_Congress\" title=\"Library of Congress\">Library of Congress</a>'s <a rel=\"nofollow\" class=\"external text\" href=\"//www.loc.gov/rr/print/\">Prints and Photographs division</a><br> under the digital ID <a rel=",
+      "source": "https://commons.wikimedia.org/wiki/File:Wing_brace_assembly_for_a_B-25_bomber.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-yamato.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Japanese battleship Yamato on sea trials, 1941.",
+      "author": "U.S. Navy History and Heritage Command photo <a rel=\"nofollow\" class=\"external text\" href=\"https://www.history.navy.mil/content/history/nhhc/our-collections/photography/numerical-list-of-images/nara-series/80-g/80-G-700000/80-G-704702.html\">80-G-704702</a>, now in the collections of the U.S. Nationa",
+      "source": "https://commons.wikimedia.org/wiki/File:Japanese_battleship_Yamato_running_trials_in_Sukumo_Bay,_30_October_1941_(80-G-704702).jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/arc-zero-deck.jpg",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "A Zero fighter taking off from a Japanese carrier, December 7, 1941.",
+      "author": "<a rel=\"nofollow\" class=\"external text\" href=\"http://www.history.navy.mil/our-collections/photography/wars-and-events/world-war-ii/pearl-harbor-raid/japanese-forces-in-the-pearl-harbor-attack/miscellaneous-views-of-japanese-forces/80-G-182252.html\">Naval History and Heritage Command</a>",
+      "source": "https://commons.wikimedia.org/wiki/File:Zero_Akagi_Dec1941.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/bg-cloudbank.webp",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Reconstrucción generada con IA",
+      "author": "Codex image generation (reconstrucción)",
+      "source": "generada",
+      "license": "Generada para este video"
+    },
+    {
+      "file": "assets/art/bg-clouds.webp",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Reconstrucción generada con IA",
+      "author": "Codex image generation (reconstrucción)",
+      "source": "generada",
+      "license": "Generada para este video"
+    },
+    {
+      "file": "assets/art/cut-corsair.png",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Reconstrucción de un caza F4U Corsair azul (vista frontal)",
+      "author": "Codex image generation (reconstrucción)",
+      "source": "generada",
+      "license": "Generada para este video"
+    },
+    {
+      "file": "assets/art/cut-fdr.png",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Recorte de arc-fdr",
+      "author": "This image  is available from the United States <a href=\"//commons.wikimedia.org/wiki/Library_of_Congress\" title=\"Library of Congress\">Library of Congress</a>'s <a rel=\"nofollow\" class=\"external text\" href=\"//www.loc.gov/rr/print/\">Prints and Photographs division</a><br> under the digital ID <a rel=",
+      "source": "https://commons.wikimedia.org/wiki/File:FDR_in_1933.jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/cut-hirohito.png",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Recorte de arc-hirohito",
+      "author": "This image  is available from the United States <a href=\"//commons.wikimedia.org/wiki/Library_of_Congress\" title=\"Library of Congress\">Library of Congress</a>'s <a rel=\"nofollow\" class=\"external text\" href=\"//www.loc.gov/rr/print/\">Prints and Photographs division</a><br> under the digital ID <a rel=",
+      "source": "https://commons.wikimedia.org/wiki/File:Hirohito_in_dress_uniform_(cropped_2).jpg",
+      "license": "Public domain"
+    },
+    {
+      "file": "assets/art/cut-sherman.webp",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Reconstrucción generada con IA",
+      "author": "Codex image generation (reconstrucción)",
+      "source": "generada",
+      "license": "Generada para este video"
+    },
+    {
+      "file": "assets/art/cut-soldier-1.webp",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Reconstrucción generada con IA",
+      "author": "Codex image generation (reconstrucción)",
+      "source": "generada",
+      "license": "Generada para este video"
+    },
+    {
+      "file": "assets/art/cut-soldier-2.webp",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Reconstrucción generada con IA",
+      "author": "Codex image generation (reconstrucción)",
+      "source": "generada",
+      "license": "Generada para este video"
+    },
+    {
+      "file": "assets/art/cut-soldier-3.webp",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Reconstrucción generada con IA",
+      "author": "Codex image generation (reconstrucción)",
+      "source": "generada",
+      "license": "Generada para este video"
+    },
+    {
+      "file": "assets/art/cut-soldier-4.webp",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Reconstrucción generada con IA",
+      "author": "Codex image generation (reconstrucción)",
+      "source": "generada",
+      "license": "Generada para este video"
+    },
+    {
+      "file": "assets/art/cut-soldier-5.webp",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Reconstrucción generada con IA",
+      "author": "Codex image generation (reconstrucción)",
+      "source": "generada",
+      "license": "Generada para este video"
+    },
+    {
+      "file": "assets/art/cut-zero-34.webp",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Reconstrucción generada con IA",
+      "author": "Codex image generation (reconstrucción)",
+      "source": "generada",
+      "license": "Generada para este video"
+    },
+    {
+      "file": "assets/art/cut-zero-side.webp",
+      "used_as": "guion de muestra japan-1941 del Showcase",
+      "title": "Reconstrucción generada con IA",
+      "author": "Codex image generation (reconstrucción)",
+      "source": "generada",
+      "license": "Generada para este video"
+    }
+  ]
 }

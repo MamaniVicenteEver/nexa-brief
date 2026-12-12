@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/components/ui/dialog";
+import { LanguagePublicationPanel } from "./LanguagePublicationPanel";
 import { boliviaInstant, boliviaLocal } from "../api/workflow-service";
 
 type Account = {
@@ -32,6 +33,8 @@ const FIELD = "rounded-xl border border-nb-line bg-white px-3 py-2 text-sm";
 export function PublicationPlanner({ onClose, inline = false }: { onClose: () => void; inline?: boolean }) {
   const t = useTranslations("schedule.publicationPlanner");
   const client = useQueryClient();
+  const language = useTranslations("schedule.language");
+  const [byLanguage, setByLanguage] = useState(false);
   const [job, setJob] = useState("");
   const [jobOffset, setJobOffset] = useState(0);
   const [jobLabel, setJobLabel] = useState("");
@@ -107,7 +110,9 @@ export function PublicationPlanner({ onClose, inline = false }: { onClose: () =>
     },
     onError: (e) => setError(e instanceof Error ? e.message : t("error")),
   });
-  const content = (
+  const content = byLanguage && job ? (
+    <LanguagePublicationPanel jobId={job} onClose={() => setByLanguage(false)} />
+  ) : (
     <>
       <label className="text-sm font-semibold">
         {t("job")}
@@ -153,6 +158,8 @@ export function PublicationPlanner({ onClose, inline = false }: { onClose: () =>
           </button>
         </span>
       </label>
+      {job && <button type="button" className="sc-btn w-fit" onClick={() => setByLanguage(true)}>{language("plan")}</button>}
+
       <label className="text-sm font-semibold">
         {t("at")}
         <input

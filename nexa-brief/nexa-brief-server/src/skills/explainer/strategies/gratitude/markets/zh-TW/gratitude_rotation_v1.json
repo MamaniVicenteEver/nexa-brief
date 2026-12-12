@@ -1,0 +1,29 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "gratitude_rotation_v1",
+  "piece": "gratitude",
+  "locale": "zh-TW",
+  "status": "draft",
+  "intent": "用一句自然的話道謝。",
+  "templates": {
+    "base": "謝謝你看到這裡。"
+  },
+  "examples": [
+    "謝謝你和我們一起追問這些技術的來歷。"
+  ],
+  "conventions": [
+    "讓謝語和本集內容相連。"
+  ],
+  "sounds_false": [
+    "強迫點贊",
+    "反覆收尾"
+  ],
+  "overrides": {
+    "variants": {
+      "G1_identidad": "謝謝你看到這裡。好奇心是我們繼續做這些節目的理由。",
+      "G2_reciprocidad": "謝謝觀看。如果這期有用，可以分享給同樣關心{topic}的朋友。",
+      "G3_pertenencia": "謝謝你看到這裡。歡迎關注接下來的故事。",
+      "G4_impacto": "謝謝你花時間聽這個故事。你的支援能讓我們繼續查證這些細節。"
+    }
+  }
+}

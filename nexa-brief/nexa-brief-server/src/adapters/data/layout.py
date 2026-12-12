@@ -21,6 +21,8 @@ COLLECTIONS: dict[str, tuple[str, str | None]] = {
     "notifications": ("notifications/notifications.json", "notification_id"),
     "schedule_slots": ("schedule/slots.json", "slot_id"),
     "schedule_workflows": ("schedule/workflows.json", "workflow_id"),
+    "editorial_requests": ("editorial/requests.json", "id"),
+    "edition_batches": ("editorial/edition-batches.json", "id"),
     "schedule_episodes": ("schedule/episodes.json", "workflow_id"),
     "schedule_recording_batches": ("schedule/recording_batches.json", "batch_id"),
     "schedule_series": ("schedule/series.json", "series_id"),
@@ -59,6 +61,8 @@ COLLECTIONS: dict[str, tuple[str, str | None]] = {
 
 # name → carpeta relativa a data/ (un .json por clave)
 DOCUMENTS: dict[str, str] = {
+    "language_destinations": "channels/language-destinations",
+    "video_series": "schedule/video-series",
     "content_video_details": "content/video_details",
     "media_aliases": "content/media_aliases",
     "legacy_path_aliases": "content/legacy_path_aliases",

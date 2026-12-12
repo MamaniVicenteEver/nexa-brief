@@ -82,14 +82,14 @@ async def test_existing_and_component_inputs_share_existing_producer(tmp_path, m
     async def start_post(_producer, _rec, _root, duration):
         return {'duration': duration}
     monkeypatch.setattr(flow, 'start_post', start_post)
-    assert (await sovereign_external.deliver_scene(None, {}, composition))['duration'] == 8
+    assert (await sovereign_external.deliver_legacy_scene(None, {}, composition))['duration'] == 8
     assert calls[-1]['shots'][0]['layers'][1]['asset'] == 'image_a'
     import json
     saved = json.loads((tmp_path / 'assets' / 'scene.json').read_text())
     assert saved['assets'] == {'image_a': 'media/new-image-a.jpg', 'image_b': 'media/new-image-b.jpg'}
     assert saved['shots'][0]['layers'][1]['type'] == 'image'
     old_scene = components.materialize(composition)
-    assert (await sovereign_external.deliver_scene(None, {}, old_scene))['duration'] == 8
+    assert (await sovereign_external.deliver_legacy_scene(None, {}, old_scene))['duration'] == 8
     assert calls[-1]['shots'][0]['layers'][1]['asset'] == 'image_a'
 
 
@@ -98,18 +98,16 @@ async def test_invalid_opt_in_is_rejected_before_writing(tmp_path, monkeypatch, 
     monkeypatch.setattr(flow, 'root_of', lambda *_: tmp_path)
     composition['shots'][0]['layers'][1]['data']['asset'] = 'missing'
     with pytest.raises(flow.StageError) as caught:
-        await sovereign_external.deliver_scene(None, {}, composition)
+        await sovereign_external.deliver_legacy_scene(None, {}, composition)
     assert caught.value.fields[0]['campo'] == 'shots[0].layers[1].data.asset'
     assert not (tmp_path / 'assets' / 'scene.json').exists()
 
 
-def test_creator_receives_component_schema():
+def test_creator_receives_recipe_plan_contract():
+    # El asistente ya no recibe el esquema de componentes: elige recetas y el servidor arma la escena.
     context = sovereign_external.scene_context(None, {})
-    contract = context['component_contract']
-    assert contract['version'] == components.SCHEMA_ID
-    assert 'sovereign-reel.layers.image' in contract['components']
-    assert contract['schema']['properties']['component_schema']['const'] == components.SCHEMA_ID
-    assert context['esquema'] == 'sovereign-scene-v1'
+    assert context['esquema'] == 'sovereign-plan-v1'
+    assert 'component_contract' not in context
 
 
 def test_catalog_detail_accepts_qualified_or_existing_id():
@@ -191,7 +189,7 @@ async def test_new_composition_prepares_music_from_library(tmp_path, monkeypatch
         return {'duration': duration}
     monkeypatch.setattr(flow, 'start_post', start_post)
     composition['music'] = {'asset_id': 'track-01'}
-    await sovereign_external.deliver_scene(None, {}, composition)
+    await sovereign_external.deliver_legacy_scene(None, {}, composition)
     import json
     config = json.loads((assets / 'config.json').read_text())
     assert config['music_reference']['asset_id'] == 'track-01'
@@ -228,7 +226,7 @@ async def test_music_and_scene_are_rolled_back_on_post_failure(tmp_path, monkeyp
     monkeypatch.setattr(flow, 'start_post', start_post)
     composition['music'] = {'asset_id': 'track-01'}
     with pytest.raises(RuntimeError, match='review failed'):
-        await sovereign_external.deliver_scene(None, {}, composition)
+        await sovereign_external.deliver_legacy_scene(None, {}, composition)
     assert (assets / 'scene.json').read_text() == '{"previous":true}'
     assert (assets / 'config.json').read_text() == '{"audio":null}'
     assert (tmp_path / 'manifest.json').read_text() == '{"before":true}'
@@ -288,15 +286,11 @@ async def test_scene_submission_through_existing_api(tmp_path, monkeypatch, comp
     app.dependency_overrides[agente.require_agent] = lambda: None
     try:
         async with AsyncClient(transport=ASGITransport(app=app), base_url='http://test') as client:
-            response = await client.post('/api/v1/agente/jobs/qa-component/escenas', json=composition)
-            assert response.status_code == 200, response.text
-            assert response.json()['duration'] == 8
-            saved = (tmp_path / 'assets' / 'scene.json').read_bytes()
-            composition['shots'][0]['layers'][1]['data']['asset'] = 'missing'
+            # El asistente entrega planes por recetas; una composición cruda se rechaza sin escribir nada.
             response = await client.post('/api/v1/agente/jobs/qa-component/escenas', json=composition)
             assert response.status_code == 422, response.text
-            assert response.json()['detail']['campos'][0]['campo'] == 'shots[0].layers[1].data.asset'
-            assert (tmp_path / 'assets' / 'scene.json').read_bytes() == saved
+            assert response.json()['detail']['campos'][0]['campo'] == 'plan_schema'
+            assert not (tmp_path / 'assets' / 'scene.json').exists()
     finally:
         app.dependency_overrides.pop(agente.require_agent, None)
 
@@ -423,7 +417,7 @@ async def test_resubmitting_without_music_clears_managed_audio(tmp_path, monkeyp
     async def start_post(*_args, **_kwargs):
         return {'ok': True}
     monkeypatch.setattr(flow, 'start_post', start_post)
-    await sovereign_external.deliver_scene(None, {}, composition)
+    await sovereign_external.deliver_legacy_scene(None, {}, composition)
     saved = json.loads(config.read_text())
     assert saved['audio'] is None and 'music_reference' not in saved
     assert json.loads(licenses.read_text())['medios'] == [{'id': 'photo'}]
@@ -447,7 +441,8 @@ async def test_sovereign_media_preserves_transparency_and_license(tmp_path, monk
     import json
     from PIL import Image
     from src.core.agente.designs import sovereign_prepare
-    rec = {'production_id': 'qa-alpha', 'design': 'sovereign-reel'}
+    rec = {'production_id': 'qa-alpha', 'design': 'sovereign-reel',
+           'agente_recetas_vistas': list(range(1, sovereign_external.recipe_pages() + 1))}
     monkeypatch.setattr(flow, 'root_of', lambda *_: tmp_path)
     monkeypatch.setattr(flow, '_download', lambda _url: _image_bytes(True))
     row = {'id': 'new-image-a', 'url': 'https://example.com/image.png?secret=removed',
@@ -468,11 +463,11 @@ async def test_sovereign_media_preserves_transparency_and_license(tmp_path, monk
     async def start_post(*_args, **_kwargs):
         return {'ok': True}
     monkeypatch.setattr(flow, 'start_post', start_post)
-    await sovereign_external.deliver_scene(None, rec, composition)
+    await sovereign_external.deliver_legacy_scene(None, rec, composition)
     scene = json.loads((tmp_path / 'assets' / 'scene.json').read_text())
     assert scene['assets']['image_a'] == 'media/new-image-a.rgba.png'
     # Existing native scenes still point at the same JPEG as before.
-    await sovereign_external.deliver_scene(None, rec, components.materialize(composition))
+    await sovereign_external.deliver_legacy_scene(None, rec, components.materialize(composition))
     scene = json.loads((tmp_path / 'assets' / 'scene.json').read_text())
     assert scene['assets']['image_a'] == 'media/new-image-a.jpg'
     # Replacing this ID with an opaque image must not reuse stale alpha.
@@ -552,7 +547,7 @@ async def test_real_video_is_validated_before_scene_is_saved(tmp_path, monkeypat
         return {'ok': True}
     monkeypatch.setattr(flow, 'start_post', start_post)
     _with_video(composition)
-    assert (await sovereign_external.deliver_scene(None, {}, composition))['ok']
+    assert (await sovereign_external.deliver_legacy_scene(None, {}, composition))['ok']
     scene_path = root / 'assets/scene.json'
     saved = scene_path.read_bytes()
     scene = json.loads(saved)
@@ -560,12 +555,12 @@ async def test_real_video_is_validated_before_scene_is_saved(tmp_path, monkeypat
     assert scene['shots'][0]['layers'][-1]['video']['source_out'] == 2.5
     composition['shots'][0]['layers'][-1]['data']['source_out'] = 5
     with pytest.raises(flow.StageError) as caught:
-        await sovereign_external.deliver_scene(None, {}, composition)
+        await sovereign_external.deliver_legacy_scene(None, {}, composition)
     assert caught.value.fields[0]['campo'] == 'shots[0].layers[3].data.source_out'
     assert scene_path.read_bytes() == saved
     (media / 'new-clip-a.mp4').unlink()
     with pytest.raises(flow.StageError):
-        await sovereign_external.deliver_scene(None, {}, composition)
+        await sovereign_external.deliver_legacy_scene(None, {}, composition)
     assert scene_path.read_bytes() == saved
 
 
@@ -854,3 +849,13 @@ def test_chroma_pieces_get_alpha_on_ingest(tmp_path):
     assert keyed.getpixel((5, 5))[3] == 0 and keyed.getpixel((300, 250))[3] == 255
     buf = io.BytesIO(); plain.save(buf, 'PNG')
     assert sovereign_image._stage(buf.getvalue(), tmp_path / '..' / tmp_path.name) is False
+
+
+def test_full_reference_video_passes_native_scene_schema():
+    """El esquema nativo (preflight antes de compilar) acepta todas las capas y transiciones del contrato."""
+    from src.core.agente.designs.native_scene_preflight import validate
+    native = components.materialize(_json.loads(FIXTURE.read_text(encoding="utf-8")))
+    for alias in native["assets"]:
+        native["assets"][alias] = f"media/{alias}.png"
+    result = validate(Path.cwd() / "src/templates", "sovereign-reel", native)
+    assert result["valid"], result

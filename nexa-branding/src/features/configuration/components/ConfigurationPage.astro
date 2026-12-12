@@ -1,0 +1,307 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import { channels } from '@/features/channels/model/registry';
+import type { Locale } from '@/shared/lib/locale';
+import { text } from '@/shared/lib/locale';
+import v1 from '../../../../public/banners/youtube/plantillas/v1.json';
+import v2 from '../../../../public/banners/youtube/plantillas/v2.json';
+import v3 from '../../../../public/banners/youtube/plantillas/v3.json';
+import v4 from '../../../../public/banners/youtube/plantillas/v4.json';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const options = [v1, v2, v3, v4];
+---
+
+<SiteLayout
+  locale={locale}
+  title={text(locale, 'Configuración visual · NODE', 'Visual settings · NODE')}
+  description={text(
+    locale,
+    'Elige las portadas e imágenes de perfil de cada canal.',
+    'Choose covers and profile images for each channel.',
+  )}
+>
+  <section class="settings container" data-visual-settings data-locale={locale}>
+    <div class="settings__intro">
+      <span class="eyebrow">NODE / {text(locale, 'CONFIGURACIÓN', 'SETTINGS')}</span>
+      <h1>
+        {text(locale, 'La identidad de', 'The identity of')}{' '}
+        <em>{text(locale, 'cada canal.', 'each channel.')}</em>
+      </h1>
+      <p>
+        {text(
+          locale,
+          'Elige una portada y una imagen de perfil para cada canal. El diseño actual permanece como predeterminado.',
+          'Choose a cover and profile image for each channel. The current design remains the default.',
+        )}
+      </p>
+    </div>
+    <div class="settings__grid">
+      <form class="settings__form" data-settings-form>
+        <label for="settings-channel">{text(locale, 'Canal', 'Channel')}</label>
+        <select id="settings-channel" data-settings-channel>
+          {channels.map((channel) => (
+            <option
+              value={channel.id}
+              data-name={channel.name}
+              data-category={channel.category[locale]}
+              data-medallion={channel.medallion}
+              data-accent={channel.accent}
+            >
+              {channel.name} · {channel.category[locale]}
+            </option>
+          ))}
+        </select>
+        <label for="settings-banner">{text(locale, 'Portada', 'Cover')}</label>
+        <select id="settings-banner" data-settings-banner>
+          <option value="default">
+            {text(locale, 'Diseño actual (predeterminado)', 'Current design (default)')}
+          </option>
+          {options.map((option) => (
+            <option value={option.id}>{option.name}</option>
+          ))}
+        </select>
+        <label for="settings-profile">{text(locale, 'Imagen de perfil', 'Profile image')}</label>
+        <select id="settings-profile" data-settings-profile>
+          <option value="default">
+            {text(locale, 'Emblema actual (predeterminado)', 'Current emblem (default)')}
+          </option>
+          {options.map((option) => (
+            <option value={option.id}>{option.name}</option>
+          ))}
+        </select>
+        <p class="settings__hint">
+          {text(
+            locale,
+            'El nombre se adapta al canal. Las imágenes y los colores pertenecen al modelo elegido.',
+            'The name adapts to the channel. Images and colors belong to the selected model.',
+          )}
+        </p>
+        <div class="settings__actions">
+          <button type="submit" class="button button--primary" data-settings-save disabled>
+            {text(locale, 'Guardar cambios', 'Save changes')}
+          </button>
+          <button type="button" class="button button--secondary" data-settings-reset disabled>
+            {text(locale, 'Restablecer canal', 'Reset channel')}
+          </button>
+        </div>
+        <p class="settings__status" role="status" aria-live="polite" data-settings-status>
+          {text(locale, 'Cargando configuración…', 'Loading settings…')}
+        </p>
+        <p class="settings__hint">
+          {text(
+            locale,
+            'La configuración es compartida: cualquier persona con acceso a este sitio puede modificarla.',
+            'Settings are shared: anyone with access to this site can change them.',
+          )}
+        </p>
+      </form>
+      <div class="settings__preview">
+        <div class="settings__preview-top">
+          <strong>{text(locale, 'Vista previa', 'Preview')}</strong>
+          <span data-preview-name></span>
+        </div>
+        <div class="settings__cover" data-preview-cover-default>
+          <small>NODE MEDIA NETWORK</small>
+          <strong data-preview-cover-name></strong>
+          <span data-preview-category></span>
+        </div>
+        <img class="settings__cover-image" data-preview-cover-image alt="" hidden />
+        <div class="settings__identity">
+          <img data-preview-avatar alt="" width="72" height="72" />
+          <div>
+            <strong data-preview-identity></strong>
+            <span>{text(locale, 'Imagen de perfil', 'Profile image')}</span>
+          </div>
+        </div>
+        <p class="settings__hint">
+          {text(
+            locale,
+            'Los recortes varían según la red y el dispositivo.',
+            'Crops vary by platform and device.',
+          )}
+        </p>
+      </div>
+    </div>
+    <div class="settings__links">
+      <a data-open-selected href="/">
+        {text(locale, 'Ver el perfil del canal', 'View channel profile')} →
+      </a>
+      <a href="/banners/youtube/">
+        {text(locale, 'Explorar formatos y plantillas', 'Explore formats and templates')} →
+      </a>
+    </div>
+  </section>
+</SiteLayout>
+<script>
+  import { initializeSettings } from '../lib/configuration';
+  initializeSettings();
+</script>
+<style>
+  .settings {
+    padding-top: 72px;
+    padding-bottom: 96px;
+  }
+  .settings__intro {
+    max-width: 740px;
+    margin-bottom: 40px;
+  }
+  .settings__intro h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.04;
+    font-weight: 450;
+    margin: 14px 0 16px;
+  }
+  .settings__intro p {
+    color: var(--color-muted);
+    max-width: 620px;
+  }
+  .settings__grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .settings__form,
+  .settings__preview {
+    padding: 26px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    background: var(--color-surface);
+  }
+  .settings__form {
+    display: grid;
+    gap: 9px;
+  }
+  .settings__form label {
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-top: 10px;
+  }
+  .settings__form select {
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+  }
+  .settings__form select:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  .settings__hint,
+  .settings__status {
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin: 8px 0 0;
+  }
+  .settings__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .settings__actions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .settings__preview-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.82rem;
+    margin-bottom: 18px;
+  }
+  .settings__preview-top span {
+    color: var(--color-muted);
+  }
+  .settings__cover {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    color: #eee9dc;
+    background:
+      repeating-linear-gradient(135deg, transparent 0 44px, #ffffff08 44px 45px),
+      linear-gradient(110deg, #16251e, var(--preview-accent, #385d6b));
+  }
+  .settings__cover small {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+  }
+  .settings__cover strong {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    line-height: 1.1;
+  }
+  .settings__cover span {
+    font-size: 0.7rem;
+  }
+  .settings__cover-image {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    object-position: center;
+  }
+  .settings__cover[hidden],
+  .settings__cover-image[hidden] {
+    display: none;
+  }
+  .settings__identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+  }
+  .settings__identity img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #172a22;
+  }
+  .settings__identity strong,
+  .settings__identity span {
+    display: block;
+  }
+  .settings__identity span {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+  .settings__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 26px;
+  }
+  .settings__links a {
+    color: var(--color-ink);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 760px) {
+    .settings {
+      padding-top: 42px;
+    }
+    .settings__grid {
+      grid-template-columns: 1fr;
+    }
+    .settings__form,
+    .settings__preview {
+      padding: 20px;
+    }
+  }
+</style>

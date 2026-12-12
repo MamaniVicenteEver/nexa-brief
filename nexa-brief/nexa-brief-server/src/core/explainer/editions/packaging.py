@@ -48,7 +48,12 @@ def prepare_package(video, folder, packaging, publish):
     maximum = rules.get("max_chars", 100)
     if any(len(t.text) > maximum for t in package.titles.youtube):
         raise ValueError(f"Los títulos exceden la estrategia activa ({maximum} caracteres)")
-    if set(opening_specs(package, video.path, video.design)) != {"A", "B", "C"}:
+    from .adapters import for_design
+    from src.core.explainer.thumbnails import _atlas_package_specs
+
+    specs = (_atlas_package_specs(video, package) if for_design(video.design)
+             else opening_specs(package, video.path, video.design))
+    if set(specs) != {"A", "B", "C"}:
         raise ValueError("Se requieren las tres miniaturas y los medios originales aprobados")
     apply_package(video, folder, package)
     return package
@@ -56,6 +61,13 @@ def prepare_package(video, folder, packaging, publish):
 
 def apply_package(video, folder, package):
     """Update only publication sidecars, never ES or frozen adaptation inputs."""
+    from .adapters import for_design
+    if for_design(video.design):
+        config = read(safe(folder, "config.json"))
+        config["configs"][0]["title"] = package.titles.youtube_chosen.text
+        write(safe(folder, "config.publication.json"), config)
+        write(safe(folder, "publication.json"), package.model_dump())
+        return
     specs = opening_specs(package, video.path, video.design)
     spec = specs[CHOSEN_TO_OPTION[package.thumbnail.chosen]]
     board = deepcopy(read(safe(folder, "storyboard.json")))
@@ -77,6 +89,9 @@ def approval_token(folder):
     """Bind human approval to the exact frozen revision and approved audio."""
     paths = [safe(folder, name) for name in ("edition.json", "script.json", "song-with-outro.mp3", "publish.json",
                                            "config.json", "storyboard.json", "lyrics.json")]
+    correction = safe(folder, "publish.publication.json")
+    if correction.is_file():
+        paths.append(correction)
     package = safe(folder, "publication.json")
     stamp = (str(package), package.stat().st_mtime_ns, package.stat().st_size) if package.is_file() else None
     return _approval_token(tuple((str(p), p.stat().st_mtime_ns, p.stat().st_size) for p in paths), stamp)
@@ -101,13 +116,13 @@ def _approval_token(files, package_stamp):
     # public text when attribution changes the original description, invalidating
     # only approvals whose effective public metadata actually changed.
     if package_stamp:
-        from .attribution import youtube_description
+        from .attribution import edition_publication
         folder = Path(package_stamp[0]).parent
         package = load_native(folder)
         publish = read(folder / "publish.json")
         original = publish.get("youtube", {}).get("description", "")
         locale = read(folder / "edition.json").get("locale", "")
-        effective = youtube_description(original, package, locale)
+        effective = edition_publication(folder, package, locale).get("youtube", {}).get("description", "")
         if effective != original.strip():
             digest.update(b"native-attribution-v1:")
             digest.update(effective.encode("utf-8"))
@@ -146,10 +161,9 @@ def resolve_video(video, locale=None, revision=None, *, require_current=True):
     stale = identity.get("source_revision") != _source_revision(video.path)
     if require_current and stale:
         raise ValueError("El original cambió; revisa la edición antes de grabar")
-    publish = read(safe(folder, "publish.json"))
     package = load_native(folder)
-    from .attribution import publication_view
-    publish = publication_view(publish, package, locale)
+    from .attribution import edition_publication
+    publish = edition_publication(folder, package, locale)
     fields = {f"{platform}_{key}": publish.get(platform, {}).get(key, [] if key in ("tags", "hashtags") else "")
               for platform, keys in {"youtube": ("title", "description", "tags"), "instagram": ("title", "description"),
                                      "facebook": ("title", "description"), "tiktok": ("caption", "hashtags")}.items() for key in keys}

@@ -43,6 +43,13 @@
    "families": [
     "sets"
    ]
+  },
+  {
+   "id": "sets-pacific",
+   "label": "Planos de Japan 1941 (Pacífico)",
+   "families": [
+    "sets-pacific"
+   ]
   }
  ],
  "entries": [
@@ -3224,6 +3231,1485 @@
    }
   },
   {
+   "id": "layers.pumpjack",
+   "name": "layers.pumpjack",
+   "label": "Bomba de petróleo",
+   "kind": "component",
+   "summary": "Caballete en A con balancín, cabeza de caballo y manivela que se mueven; puede repetirse en filas y subir desde el suelo.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number",
+     "default": 1,
+     "summary": "tamaño (la máquina mide unos 5 de alto)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "speed": {
+     "type": "number",
+     "default": 0.35,
+     "summary": "ciclos por segundo"
+    },
+    "amp": {
+     "type": "number",
+     "default": 16,
+     "summary": "grados del balancín"
+    },
+    "phase": {
+     "type": "number",
+     "default": 0,
+     "summary": "fase 0..1"
+    },
+    "rows": {
+     "type": "object",
+     "default": "{count:1}",
+     "summary": "{count, dx, dz, jitter, yaw, phaseStep}: repetir en fila"
+    },
+    "progress": {
+     "type": "keys",
+     "default": 1,
+     "summary": "0 enterrada .. 1 arriba"
+    },
+    "color": {
+     "type": "color",
+     "default": "#0e0e0e",
+     "summary": "silueta"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-pumpjack.json"
+   }
+  },
+  {
+   "id": "layers.pipes",
+   "name": "layers.pipes",
+   "label": "Oleoductos",
+   "kind": "component",
+   "summary": "Tubos paralelos que se levantan desde franjas planas (franjas de bandera que se vuelven oleoductos).",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "count": {
+     "type": "number",
+     "default": 7,
+     "summary": ""
+    },
+    "spacing": {
+     "type": "number",
+     "default": 2.2,
+     "summary": "separación"
+    },
+    "length": {
+     "type": "number",
+     "default": 200,
+     "summary": "largo hacia el fondo (−Z)"
+    },
+    "radius": {
+     "type": "number",
+     "default": 0.7,
+     "summary": ""
+    },
+    "progress": {
+     "type": "keys",
+     "default": 1,
+     "summary": "0 franjas .. 1 tubos"
+    },
+    "color": {
+     "type": "color",
+     "default": "#2a2a2a",
+     "summary": "tubo"
+    },
+    "flatColor": {
+     "type": "color",
+     "default": "#8e1b24",
+     "summary": "franja"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-pipes.json"
+   }
+  },
+  {
+   "id": "layers.ordnance",
+   "name": "layers.ordnance",
+   "label": "Bomba, proyectil o fuselaje 3D",
+   "kind": "component",
+   "summary": "Pieza torneada con aletas (bomba, proyectil, fuselaje con alas) que puede girar sobre su eje.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "kind": {
+     "type": "string",
+     "default": "bomb",
+     "summary": "bomb | shell | fuselage"
+    },
+    "length": {
+     "type": "number",
+     "default": 4,
+     "summary": "largo"
+    },
+    "radius": {
+     "type": "number",
+     "default": "length × 0.13",
+     "summary": ""
+    },
+    "spin": {
+     "type": "number",
+     "default": 0,
+     "summary": "grados por segundo"
+    },
+    "color": {
+     "type": "color",
+     "default": "#8a8a87",
+     "summary": ""
+    },
+    "fins": {
+     "type": "number",
+     "default": "según kind",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-ordnance.json"
+   }
+  },
+  {
+   "id": "layers.flagplane",
+   "name": "layers.flagplane",
+   "label": "Bandera plana",
+   "kind": "component",
+   "summary": "Bandera sin tela (diseño del catálogo o propio) para suelos y telones; tilt −90 la tiende en el suelo.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "flag": {
+     "type": "string",
+     "default": "",
+     "summary": "presets/flags.json"
+    },
+    "design": {
+     "type": "object",
+     "default": "",
+     "summary": "{bg, stripes, disc, emblem...} si no hay flag"
+    },
+    "w": {
+     "type": "number",
+     "default": 40,
+     "summary": ""
+    },
+    "h": {
+     "type": "number",
+     "default": "w / proporción",
+     "summary": ""
+    },
+    "distress": {
+     "type": "number",
+     "default": 0,
+     "summary": "desgaste"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-flagplane.json"
+   }
+  },
+  {
+   "id": "layers.newspaper",
+   "name": "layers.newspaper",
+   "label": "Periódico",
+   "kind": "component",
+   "summary": "Portada compuesta: cabecera opcional, titular a lo ancho, dos subtítulos, columnas de texto y fotos.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "headline": {
+     "type": "string",
+     "default": "",
+     "summary": "titular"
+    },
+    "subheads": {
+     "type": "array",
+     "default": "[]",
+     "summary": "dos subtítulos"
+    },
+    "photos": {
+     "type": "array",
+     "default": "[]",
+     "summary": "[{image, x, y, w, h}] en fracciones de página"
+    },
+    "masthead": {
+     "type": "string",
+     "default": "",
+     "summary": "nombre del diario"
+    },
+    "dateline": {
+     "type": "string",
+     "default": "VOL. XVII",
+     "summary": ""
+    },
+    "w": {
+     "type": "number",
+     "default": 1400,
+     "summary": "ancho"
+    },
+    "ratio": {
+     "type": "number",
+     "default": 1.3,
+     "summary": "alto / ancho"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-newspaper.json"
+   }
+  },
+  {
+   "id": "layers.shards",
+   "name": "layers.shards",
+   "label": "Esquirlas con archivo",
+   "kind": "component",
+   "summary": "Polígonos de vidrio con una foto (o clip) dentro cada uno, que entran escalonados con filo claro.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "shards": {
+     "type": "array",
+     "default": "",
+     "summary": "[{points:[[x,y]...], image, t, from, zoom, pan, videoStart}] en px"
+    },
+    "tint": {
+     "type": "color",
+     "default": "",
+     "summary": "tono"
+    },
+    "gray": {
+     "type": "number",
+     "default": 1,
+     "summary": ""
+    },
+    "edge": {
+     "type": "bool",
+     "default": true,
+     "summary": "filo claro"
+    },
+    "dur": {
+     "type": "number",
+     "default": 0.45,
+     "summary": "entrada de cada esquirla"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-shards.json"
+   }
+  },
+  {
+   "id": "layers.shape-hatch",
+   "name": "layers.shape-hatch",
+   "label": "Rayado de taller",
+   "kind": "component",
+   "summary": "Líneas paralelas inclinadas (suelos de fábrica, fondos de estarcido).",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "kind": {
+     "type": "string",
+     "default": "hatch",
+     "summary": ""
+    },
+    "angle": {
+     "type": "number",
+     "default": 35,
+     "summary": "grados"
+    },
+    "gap": {
+     "type": "number",
+     "default": 26,
+     "summary": "px"
+    },
+    "line": {
+     "type": "number",
+     "default": 9,
+     "summary": "px"
+    },
+    "bg": {
+     "type": "color",
+     "default": "",
+     "summary": "fondo"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-shape-hatch.json"
+   }
+  },
+  {
+   "id": "layers.shape-gate",
+   "name": "layers.shape-gate",
+   "label": "Visor de proyector",
+   "kind": "component",
+   "summary": "Negro alrededor de una ventana de esquinas redondeadas (mirilla, visor de cámara).",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "kind": {
+     "type": "string",
+     "default": "gate",
+     "summary": ""
+    },
+    "margin": {
+     "type": "number",
+     "default": 0.06,
+     "summary": ""
+    },
+    "radius": {
+     "type": "number",
+     "default": 0.22,
+     "summary": ""
+    },
+    "soft": {
+     "type": "number",
+     "default": 0.03,
+     "summary": "borde suave"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-shape-gate.json"
+   }
+  },
+  {
+   "id": "layers.shape-dial",
+   "name": "layers.shape-dial",
+   "label": "Esfera de manómetro",
+   "kind": "component",
+   "summary": "Anillos y marcas finas detrás de contadores.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "kind": {
+     "type": "string",
+     "default": "dial",
+     "summary": ""
+    },
+    "ticks": {
+     "type": "number",
+     "default": 60,
+     "summary": ""
+    },
+    "line": {
+     "type": "number",
+     "default": 3,
+     "summary": "px"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-shape-dial.json"
+   }
+  },
+  {
+   "id": "layers.shape-line",
+   "name": "layers.shape-line",
+   "label": "Gráfica de línea",
+   "kind": "component",
+   "summary": "Línea con puntos en los extremos que se dibuja de izquierda a derecha (reveal wipe).",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "kind": {
+     "type": "string",
+     "default": "line",
+     "summary": ""
+    },
+    "points": {
+     "type": "array",
+     "default": "",
+     "summary": "[[x 0..1, y 0..1]]"
+    },
+    "line": {
+     "type": "number",
+     "default": 8,
+     "summary": "grosor"
+    },
+    "dots": {
+     "type": "array",
+     "default": "[0, último]",
+     "summary": "índices con punto"
+    },
+    "reveal": {
+     "type": "string",
+     "default": "wipe",
+     "summary": ""
+    },
+    "progress": {
+     "type": "keys",
+     "default": 1,
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-shape-line.json"
+   }
+  },
+  {
+   "id": "layers.shape-blots",
+   "name": "layers.shape-blots",
+   "label": "Manchas de tinta",
+   "kind": "component",
+   "summary": "Manchas altas en fila (siluetas de árbol) para cambios de fecha.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "kind": {
+     "type": "string",
+     "default": "blots",
+     "summary": ""
+    },
+    "count": {
+     "type": "number",
+     "default": 5,
+     "summary": ""
+    },
+    "seed": {
+     "type": "number",
+     "default": 5,
+     "summary": "forma"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-shape-blots.json"
+   }
+  },
+  {
+   "id": "layers.reveal-masks",
+   "name": "layers.reveal-masks",
+   "label": "Revelado a pincel, tinta y quemado",
+   "kind": "component",
+   "summary": "Cualquier imagen, rótulo, forma o emblema aparece con reveal brush | ink | burn guiado por progress.",
+   "family": "layers",
+   "section": "components",
+   "tags": [
+    "capa"
+   ],
+   "params": {
+    "at": {
+     "type": "array|object",
+     "default": "[0,0,0] | {lon,lat,alt}",
+     "summary": "posición: px en screen, unidades en stage, {lon,lat,alt} en globe"
+    },
+    "offset": {
+     "type": "array",
+     "default": "[0,0,0]",
+     "summary": "desplazamiento local (animable)"
+    },
+    "heading": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro sobre la vertical, grados"
+    },
+    "tilt": {
+     "type": "number",
+     "default": 0,
+     "summary": "inclinación; -90 la acuesta sobre el suelo con el borde superior al norte"
+    },
+    "roll": {
+     "type": "number",
+     "default": 0,
+     "summary": "giro en el plano, grados"
+    },
+    "scale": {
+     "type": "number|array",
+     "default": 1,
+     "summary": "escala (animable)"
+    },
+    "opacity": {
+     "type": "number",
+     "default": 1,
+     "summary": "opacidad (animable)"
+    },
+    "face": {
+     "type": "string",
+     "default": "none",
+     "summary": "'yaw' gira hacia la cámara sobre la vertical; 'camera' mira siempre a cámara"
+    },
+    "t0": {
+     "type": "number",
+     "default": "inicio del plano",
+     "summary": "aparece (segundos locales del plano)"
+    },
+    "t1": {
+     "type": "number",
+     "default": "fin del plano",
+     "summary": "desaparece"
+    },
+    "fadeIn": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de entrada, s"
+    },
+    "fadeOut": {
+     "type": "number",
+     "default": 0,
+     "summary": "fundido de salida, s"
+    },
+    "in": {
+     "type": "object",
+     "default": "{at,dur,ease,from}",
+     "summary": "animación de entrada: from = {opacity, scale, offset, tilt, roll}"
+    },
+    "out": {
+     "type": "object",
+     "default": "{at,dur,ease,to}",
+     "summary": "animación de salida"
+    },
+    "order": {
+     "type": "number",
+     "default": "orden de la capa",
+     "summary": "orden de dibujo"
+    },
+    "space": {
+     "type": "string",
+     "default": "world",
+     "summary": "'screen' dentro de un plano 3D = capa HUD en píxeles 1920x1080"
+    },
+    "reveal": {
+     "type": "string",
+     "default": "",
+     "summary": "brush | ink | burn"
+    },
+    "progress": {
+     "type": "keys",
+     "default": 1,
+     "summary": "avance 0..1"
+    },
+    "revealDir": {
+     "type": "array",
+     "default": "[1, 0]",
+     "summary": "dirección del pincel"
+    },
+    "revealSoft": {
+     "type": "number",
+     "default": "0.08 / 0.12",
+     "summary": "borde"
+    },
+    "revealSeed": {
+     "type": "number",
+     "default": 0,
+     "summary": "variación"
+    },
+    "revealEdge": {
+     "type": "color",
+     "default": "#1a0605",
+     "summary": "filo del quemado"
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/layers-reveal-masks.json"
+   }
+  },
+  {
    "id": "camera.globe",
    "name": "camera.globe",
    "label": "Cámara de globo",
@@ -4033,6 +5519,90 @@
    },
    "example": {
     "scene": "showcase/demos/finish-sepia.json"
+   }
+  },
+  {
+   "id": "finish.pacific",
+   "name": "finish.pacific",
+   "label": "Pacífico",
+   "kind": "component",
+   "summary": "Blanco y negro contrastado con carmesí, viñeta fuerte, grano y rayas (réplica Japan 1941). finish: {look} en la escena o en un plano.",
+   "family": "finish",
+   "section": "components",
+   "tags": [
+    "acabado"
+   ],
+   "params": {
+    "look": {
+     "type": "string",
+     "default": "pacific",
+     "summary": "presets/looks.json"
+    },
+    "grain": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "vignette": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "desat": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "tintAmount": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/finish-pacific.json"
+   }
+  },
+  {
+   "id": "finish.teal",
+   "name": "finish.teal",
+   "label": "Teal",
+   "kind": "component",
+   "summary": "Tono verde azulado claro para collages de producción y archivo en color. finish: {look} en la escena o en un plano.",
+   "family": "finish",
+   "section": "components",
+   "tags": [
+    "acabado"
+   ],
+   "params": {
+    "look": {
+     "type": "string",
+     "default": "teal",
+     "summary": "presets/looks.json"
+    },
+    "grain": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "vignette": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "desat": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    },
+    "tintAmount": {
+     "type": "number",
+     "default": "",
+     "summary": ""
+    }
+   },
+   "example": {
+    "scene": "showcase/demos/finish-teal.json"
    }
   },
   {
@@ -5349,6 +6919,762 @@
    "example": {
     "scene": "../assets/scene.json",
     "shot": "victory"
+   }
+  },
+  {
+   "id": "sets.paint-emblem",
+   "name": "sets.paint-emblem",
+   "label": "Emblema pintado a pincel",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Mapa en relieve oscuro: un emblema se pinta a pincel sobre el territorio, se cierra un aro de tinta y la tinta roja se expande. Se usa en story.json con recipe sets.paint-emblem y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "beats[layers].layers[0]: roundel con reveal brush (emblem, emblemColor, radius, revealDir); territory: countries y origin."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "paint-emblem"
+    ]
+   }
+  },
+  {
+   "id": "sets.axis-map",
+   "name": "sets.axis-map",
+   "label": "Mapa claro con bloque y águila",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Mapa claro (mares blancos, tierra gris) con un bloque de países en carmesí, insignia redonda y águila genérica encima. Se usa en story.json con recipe sets.axis-map y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "territory.countries: lista de países; layers: roundel (emblema) y sprite cut-eagle (image, w, at {lon,lat})."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "axis-europe"
+    ]
+   }
+  },
+  {
+   "id": "sets.flight-east",
+   "name": "sets.flight-east",
+   "label": "Vuelo rasante al horizonte",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Vuelo rápido hacia el este que baja hasta el horizonte curvo con neblina. Se usa en story.json con recipe sets.flight-east y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "camera: claves {t, lon, lat, dist, tilt, heading}; bg: color del cielo; globe.haze para la neblina."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "flight-east"
+    ]
+   }
+  },
+  {
+   "id": "sets.rising-sun",
+   "name": "sets.rising-sun",
+   "label": "Sol naciente y letras 3D",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "En el horizonte sale un sol rojo y se levantan letras 3D de pie sobre el terreno (JAPAN / TERRITORIAL EXPANSION). Se usa en story.json con recipe sets.rising-sun y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "beats title: text, at [lon, lat, alt], size, heading (−90 mira al oeste), font impact; layers roundel: sol (fill, radius, at con alt animada)."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "rising-sun"
+    ]
+   }
+  },
+  {
+   "id": "sets.bands",
+   "name": "sets.bands",
+   "label": "Bandas curvas convergentes",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Cinco bandas curvas oscuras y carmesí barren el mapa y convergen sobre un punto mientras la cámara pasa a vista cenital. Se usa en story.json con recipe sets.bands y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "arrows.items[].path: puntos [lon, lat] (último punto común); width; head {len: 0.001} sin punta."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "bands"
+    ]
+   }
+  },
+  {
+   "id": "sets.asia-ink",
+   "name": "sets.asia-ink",
+   "label": "Tinta sobre países, rayos y aviones",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "La tinta roja cubre países recortados por un recuadro; rayos del sol naciente y siluetas de aviones que salen del centro. Se usa en story.json con recipe sets.asia-ink y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "territory.countries + clip [oeste, sur, este, norte]; rays: pos, color, opacity; layers sprite: aviones con at animado."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "asia-ink"
+    ]
+   }
+  },
+  {
+   "id": "sets.leader-card",
+   "name": "sets.leader-card",
+   "label": "Tarjeta del dirigente",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Fondo rojo con rayos oscuros, recorte del retrato y bloque de texto (kanji, cargo, nombre, país); a mitad cambia a papel con texto carmesí y gris. Se usa en story.json con recipe sets.leader-card y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "layers label: text, font (jp para kanji, impact), size, color, at; sprite: image del retrato (cut-*); t1/t0 separan las dos fases."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "hirohito"
+    ]
+   }
+  },
+  {
+   "id": "sets.place-stamp",
+   "name": "sets.place-stamp",
+   "label": "Archivo con sello de lugar",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Montaje de archivo con sello carmesí abajo a la izquierda: año pequeño sobre el nombre del lugar. Se usa en story.json con recipe sets.place-stamp y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "clips[].image (arc-* o vid-* con videoStart); clips[].layers: label con lines [{año}, {lugar}]."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "china-1937"
+    ]
+   }
+  },
+  {
+   "id": "sets.year-blots",
+   "name": "sets.year-blots",
+   "label": "Fecha entre manchas de tinta",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Manchas de tinta en forma de árbol y un año que cambia a otro revelado con tinta. Se usa en story.json con recipe sets.year-blots y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "layers shape blots (count, seed, color); label 1935 y 1940 con reveal ink."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "years"
+    ]
+   }
+  },
+  {
+   "id": "sets.embargo-board",
+   "name": "sets.embargo-board",
+   "label": "Tablero con bandera y texto cinético",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Cielo nublado, bandera que flamea, retrato en tinta y frases que entran girando (exigencia y sanción); la cámara cae hacia el suelo al final. Se usa en story.json con recipe sets.embargo-board y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "layers flag (flag, w, h, windMps), sprite retrato (ink), labels con t0/t1 e in; camera pitch/rot al final."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "embargo"
+    ]
+   }
+  },
+  {
+   "id": "sets.oil-embargo",
+   "name": "sets.oil-embargo",
+   "label": "Bandera suelo, oleoductos y bombas de petróleo",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "La bandera se tiende como suelo, sus franjas se levantan como oleoductos, cifras en pantalla (L●SES, 90 % → 0) y filas de bombas de petróleo; pasan aviones. Se usa en story.json con recipe sets.oil-embargo y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "flagplane (flag/design), pipes (count, spacing, radius, progress), pumpjack (rows {count, dz, yaw}, scale, progress), labels space screen."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "oil-embargo"
+    ]
+   }
+  },
+  {
+   "id": "sets.zeros-attack",
+   "name": "sets.zeros-attack",
+   "label": "Cazas entre nubes y bomba",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Formación de cazas entre nubes, uno pasa cerca de la cámara y otro suelta una bomba. Se usa en story.json con recipe sets.zeros-attack y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "backdrop (nubes), sprites de aviones (image, w, at animado), sprite de bomba con caída."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "zeros"
+    ]
+   }
+  },
+  {
+   "id": "sets.newspaper",
+   "name": "sets.newspaper",
+   "label": "Periódico que entra girando",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Portada de periódico compuesta por JSON (titular, subtítulos, fotos) que entra girando sobre otra hoja. Se usa en story.json con recipe sets.newspaper y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "newspaper: headline, subheads [2], photos [{image, x, y, w, h}], at/roll/scale animados."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "newspaper"
+    ]
+   }
+  },
+  {
+   "id": "sets.film-gate",
+   "name": "sets.film-gate",
+   "label": "Visor de proyector",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Plano de archivo visto a través de un visor de esquinas redondeadas. Se usa en story.json con recipe sets.film-gate y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "clips[].layers: shape gate (margin, radius, soft, at)."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "gate"
+    ]
+   }
+  },
+  {
+   "id": "sets.production-drive",
+   "name": "sets.production-drive",
+   "label": "Collage de esquirlas con titular",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Fondo teal con motor de avión, esquirlas de vidrio con archivo dentro y titular pesado en cinco líneas. Se usa en story.json con recipe sets.production-drive y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "shards: [{points, image, t}]; labels con scale [1.5, 1, 1] para ensanchar; finish look teal."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "production-drive"
+    ]
+   }
+  },
+  {
+   "id": "sets.military-mfg",
+   "name": "sets.military-mfg",
+   "label": "Estarcido con bombas 3D",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Destello, rótulo estarcido que se quema sobre rayado de taller y bombas 3D que caen. Se usa en story.json con recipe sets.military-mfg y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "labels stencil con reveal burn; shape hatch; ordnance kind bomb (length, at animado, spin)."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "military"
+    ]
+   }
+  },
+  {
+   "id": "sets.ordnance-table",
+   "name": "sets.ordnance-table",
+   "label": "Mesa de armamento 3D",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Bombas, proyectiles y fuselaje 3D sobre un suelo rayado con texto pintado. Se usa en story.json con recipe sets.ordnance-table y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "ordnance (kind bomb|shell|fuselage, length, tilt, heading, spin); shape hatch; label tumbada (tilt −90)."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "ordnance-table"
+    ]
+   }
+  },
+  {
+   "id": "sets.aviation-counter",
+   "name": "sets.aviation-counter",
+   "label": "Contador con avión hacia cámara",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Avión recortado que se acerca a cámara, rótulo estarcido, esfera de manómetro, fila de iconos y contador que sube. Se usa en story.json con recipe sets.aviation-counter y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "sprite (cut-*) con scale animado; shape dial; label texts [[t, cifra]] para el contador; finish color conserva el azul."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "aviation"
+    ]
+   }
+  },
+  {
+   "id": "sets.production-levels",
+   "name": "sets.production-levels",
+   "label": "Niveles de producción",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Cadena de montaje con vehículos que avanzan y una cifra grande que sube. Se usa en story.json con recipe sets.production-levels y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "label texts [[t, valor]]; sprites con at animado; shape hatch y rect para la cinta."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "levels"
+    ]
+   }
+  },
+  {
+   "id": "sets.line-chart",
+   "name": "sets.line-chart",
+   "label": "Gráfica de línea",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Titular en tres líneas y una gráfica de línea que se dibuja con valores en los extremos. Se usa en story.json con recipe sets.line-chart y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "shape line: points [[x 0..1, y 0..1]], reveal wipe con progress; labels de valores."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "tanks-chart"
+    ]
+   }
+  },
+  {
+   "id": "sets.soldier-sheet",
+   "name": "sets.soldier-sheet",
+   "label": "Ficha del soldado",
+   "kind": "set",
+   "family": "sets-pacific",
+   "section": "components",
+   "summary": "Dibujo de soldado que gira en cinco poses, sello diagonal, estrellas, grado, nombre, unidad y número; acercamiento y fundido a blanco. Se usa en story.json con recipe sets.soldier-sheet y data con los mismos campos.",
+   "tags": [
+    "plano",
+    "japan-1941"
+   ],
+   "params": {
+    "data": {
+     "type": "object",
+     "default": "",
+     "summary": "sprites cut-soldier-1..5 con t0/t1; label en diagonal (roll); shape emblem star; rect blanco con opacity para el fundido."
+    },
+    "replace": {
+     "type": "object",
+     "default": "",
+     "summary": "{texto actual: texto nuevo} para cambiar rótulos"
+    },
+    "images": {
+     "type": "object",
+     "default": "",
+     "summary": "{id actual: id nuevo} para cambiar imágenes"
+    }
+   },
+   "example": {
+    "scene": "showcase/japan-1941.scene.json",
+    "shots": [
+     "soldier"
+    ]
    }
   }
  ]

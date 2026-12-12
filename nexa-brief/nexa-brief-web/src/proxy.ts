@@ -109,7 +109,10 @@ function proxyApiRequest(
   headers.delete("X-Nexa-Schedule-Scopes");
   headers.delete("X-Nexa-Schedule-User");
   headers.delete("X-Nexa-Schedule-Role");
-  if (request.nextUrl.pathname.startsWith("/api/v1/schedule/") && scheduleUser?.email) {
+  if (
+    scheduleUser?.email &&
+    ["/api/v1/schedule/", "/api/v1/editorial/"].some((prefix) => request.nextUrl.pathname.startsWith(prefix))
+  ) {
     headers.set("X-Nexa-Schedule-User", scheduleUser.email.trim().toLowerCase());
     headers.set("X-Nexa-Schedule-Role", scheduleUser.role === "admin" ? "admin" : "editor");
   }

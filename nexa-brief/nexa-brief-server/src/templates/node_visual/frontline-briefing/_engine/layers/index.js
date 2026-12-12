@@ -3,6 +3,7 @@ import { title3d, label, tag, panel, sprite, backdrop, roundel, flag } from './o
 import { territory, arrow, front } from './geo.js';
 import { particles } from './particles.js';
 import { image, shape, bars, city } from './screen.js';
+import { pumpjack, pipes, ordnance, flagplane, newspaper, shards, rig } from './props.js';
 
 export const LAYERS = {
   title3d, label, text: label, tag, panel, sprite, backdrop, roundel, flag,
@@ -10,6 +11,7 @@ export const LAYERS = {
   smoke: (d, w) => particles(d, w, d.preset || 'smoke'), clouds: (d, w) => particles(d, w, 'clouds'),
   rockets: (d, w) => particles(d, w, 'rockets'), snow: (d, w) => particles(d, w, 'snow'), embers: (d, w) => particles(d, w, 'embers'),
   image, shape, bars, city,
+  pumpjack, pipes, ordnance, flagplane, newspaper, shards, rig,
 };
 
 export async function createLayer(def, world) {

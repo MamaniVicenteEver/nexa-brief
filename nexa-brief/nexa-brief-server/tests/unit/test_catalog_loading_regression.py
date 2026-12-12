@@ -23,6 +23,32 @@ def test_catalog_definition_snapshot_reuses_reads_and_refreshes_next_request(mon
     assert calls == [tmp_path, tmp_path]
 
 
+def test_recording_inventory_shares_definitions_only_within_each_scan(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from src.schedule.application import recordings
+
+    calls = []
+
+    def load_definitions(root):
+        calls.append(root)
+        yield {"id": "demo"}, root / "demo"
+
+    def videos():
+        list(production_templates.definitions(tmp_path))
+        list(production_templates.definitions(tmp_path))
+        return []
+
+    monkeypatch.setattr(production_templates, "_read_definitions", load_definitions)
+    monkeypatch.setattr(recordings, "list_videos", videos)
+    monkeypatch.setattr(recordings.workflows, "list_workflows", lambda: [])
+    monkeypatch.setattr(recordings, "collection", lambda _: SimpleNamespace(list=lambda: []))
+    recorder = SimpleNamespace(list_jobs=lambda active: [])
+
+    assert recordings._inventory(recorder, ["9x16"]) == []
+    assert recordings._inventory(recorder, ["9x16"]) == []
+    assert calls == [tmp_path, tmp_path]
+
+
 def test_video_details_do_not_read_resources_or_logs(monkeypatch):
     class Videos:
         def get(self, video_id):

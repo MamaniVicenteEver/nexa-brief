@@ -14,8 +14,11 @@ from src.core.explainer.batches import PreparationItem
 from src.core.explainer.designs import designs_for
 from src.schedule.application import agenda, publications, recordings, series, workflows
 from src.schedule.image_api import router as image_router
+from src.schedule.language_api import build_router as language_router
+from src.presentation.api.routers.video_series import build_router as video_series_router
 from src.schedule.auth import require_editorial_operator, require_publication, require_schedule
-from src.schedule.adapters.agents import editorial_capabilities, executor_path
+from src.editorial.executor import editorial_capabilities, executor_path
+from src.editorial.capabilities import video_design, video_catalog
 
 if TYPE_CHECKING:
     from src.core.explainer.producer import ExplainerProducer
@@ -60,26 +63,24 @@ def _catalog() -> tuple[list[dict], list[dict]]:
 
 
 def _editorial_catalog() -> tuple[list[dict], list[dict]]:
-    from src.core.agente import catalog
-
-    categories, designs = [], []
-    for category in catalog.load()["categorias"]:
+    categories = []
+    designs = []
+    for category, entries in video_catalog():
         path = category["id"]
-        if path == "node_motion":
+        supported = [entry for entry in entries if entry["mcp_cli"]]
+        if not supported:
             continue
-        supported = category["disenos"]
         categories.append({"category_path": path, "display_name": category["nombre"],
-                           "design_ids": [design["id"] for design in supported]})
-        designs.extend({"design_id": design["id"], "name": design["nombre"], "category_path": path}
-                       for design in supported)
+                           "design_ids": [entry["id"] for entry in supported]})
+        designs.extend({"category_path": path, "design_id": entry["id"], "name": entry["name"], "languages": entry["languages"]}
+                       for entry in supported)
     return categories, designs
 
 
 def _check_preparation(preparation: PreparationItem, editorial_mode: str = "legacy") -> None:
     if editorial_mode == "mcp_cli":
-        from src.core.agente import catalog
-
-        if preparation.category_path == "node_motion" or not catalog.find(preparation.category_path, preparation.design):
+        design = video_design(preparation.category_path, preparation.design)
+        if not design or not design["mcp_cli"]:
             raise ValueError("El diseño no está disponible para la preparación editorial por CLI.")
         return
     category = get_category(preparation.category_path)
@@ -112,6 +113,8 @@ def build_workflow_router(get_producer: Callable[[], ExplainerProducer], get_rec
         from src.adapters.publishing.factory import get_publisher_facade as get_publisher
     router = APIRouter(dependencies=[Depends(require_schedule)])
     router.include_router(image_router)
+    router.include_router(language_router(get_publisher))
+    router.include_router(video_series_router(get_publisher))
 
     @router.get("/workflows")
     async def get_workflows() -> list[dict]:
@@ -161,12 +164,13 @@ def build_workflow_router(get_producer: Callable[[], ExplainerProducer], get_rec
         if from_at and until_at and from_at >= until_at:
             raise HTTPException(422, detail="El inicio del período debe ser anterior al final")
         return await asyncio.to_thread(agenda.list_agenda, query=query, status=status or None,
-            category=category or None, from_at=from_at, until_at=until_at, undated=undated, offset=offset, limit=limit)
+            category=category or None, from_at=from_at, until_at=until_at, undated=undated, offset=offset, limit=limit,
+            recorder=get_recorder())
 
     @router.get("/episodes/{episode_id}")
     async def read_episode(episode_id: str) -> agenda.Episode:
         try:
-            return await asyncio.to_thread(agenda.get_episode, episode_id)
+            return await asyncio.to_thread(agenda.get_episode, episode_id, recorder=get_recorder())
         except KeyError as exc:
             raise _not_found(exc) from exc
 

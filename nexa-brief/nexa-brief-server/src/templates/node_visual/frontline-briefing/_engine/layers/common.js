@@ -32,13 +32,30 @@ export function snapshot(d, lt, extra = {}) {
 }
 
 // Actualizador estándar: matriz + opacidad de los materiales.
+// reveal = brush | ink | burn: máscara del material de imagen guiada por progress (0..1).
+// revealDir [x, y] orienta el pincel; revealSoft suaviza el borde; revealSeed varía el dibujo.
+export const MASK_REVEALS = { brush: 1, ink: 2, burn: 3 };
+export function maskReveal(d, mats) {
+  const kind = MASK_REVEALS[d.reveal];
+  if (!kind) return null;
+  for (const m of mats) {
+    const u = m.uniforms; if (!u?.uReveal) continue;
+    u.uRevealKind.value = kind; u.uRevealSeed.value = d.revealSeed ?? 0; u.uRevealSoft.value = d.revealSoft ?? (kind === 1 ? 0.08 : 0.12);
+    if (d.revealDir) u.uRevealDir.value.set(d.revealDir[0], d.revealDir[1]);
+    if (d.revealEdge) u.uRevealEdge.value.set(d.revealEdge);
+  }
+  return s => { const p = Math.max(0, Math.min(1, s.progress ?? 1)); for (const m of mats) if (m.uniforms?.uReveal) m.uniforms.uReveal.value = p >= 1 ? -1 : p; };
+}
+
 export function standard(world, d, obj, mats = [], { face = d.face } = {}) {
+  const mask = maskReveal(d, mats);
   return lt => {
     const s = snapshot(d, lt);
     obj.visible = s.alpha > 0.002;
     if (!obj.visible) return s;
     layerMatrix(world, s, face, obj.matrix); obj.matrixWorldNeedsUpdate = true;
     for (const m of mats) if (m.uniforms?.uOpacity) m.uniforms.uOpacity.value = s.alpha * (m.userData.base ?? 1);
+    if (mask) mask(s);
     return s;
   };
 }

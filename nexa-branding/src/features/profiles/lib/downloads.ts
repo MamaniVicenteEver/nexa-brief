@@ -61,3 +61,66 @@ export async function downloadCover(channel: Channel, platform: Platform, locale
   downloadFile(url, `${channel.id}-${platform}-cover.png`);
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
+
+async function imageFor(url: string): Promise<HTMLImageElement> {
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+  return image;
+}
+
+async function saveCanvas(canvas: HTMLCanvasElement, filename: string, maxBytes?: number) {
+  let blob: Blob | null = null;
+  for (let quality = 0.92; quality >= 0.28; quality -= 0.07) {
+    blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, 'image/jpeg', quality),
+    );
+    if (blob && (!maxBytes || blob.size <= maxBytes)) break;
+  }
+  if (!blob || (maxBytes && blob.size > maxBytes)) throw new Error('Image too large');
+  const url = URL.createObjectURL(blob);
+  downloadFile(url, filename);
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+export async function downloadAssignedBanner(
+  channel: Channel,
+  platform: Platform,
+  template: import('@/features/configuration/lib/settings').TemplateId,
+) {
+  const { templateAsset } = await import('@/features/configuration/lib/settings');
+  const response = await fetch('/banners/youtube/plataformas.json');
+  if (!response.ok) throw new Error('Missing platform configuration');
+  const data = await response.json();
+  const selected = data.platforms.find((item: { id: string }) => item.id === platform);
+  const asset = selected?.assets[0];
+  if (!asset) throw new Error('Missing export format');
+  const image = await imageFor(templateAsset(channel.id, template, 'banner'));
+  const canvas = document.createElement('canvas');
+  canvas.width = asset.width;
+  canvas.height = asset.height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas unavailable');
+  const source = asset.source;
+  ctx.drawImage(image, source.x, source.y, source.w, source.h, 0, 0, canvas.width, canvas.height);
+  await saveCanvas(canvas, `${channel.id}-${platform}-${template}-portada.jpg`, asset.maxJpegBytes);
+}
+
+export async function downloadAssignedProfile(
+  channel: Channel,
+  template: import('@/features/configuration/lib/settings').TemplateId,
+) {
+  if (template === 'default') {
+    downloadFile(channel.medallion, `${channel.id}-perfil.png`);
+    return;
+  }
+  const { templateAsset } = await import('@/features/configuration/lib/settings');
+  const image = await imageFor(templateAsset(channel.id, template, 'perfil'));
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1080;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas unavailable');
+  ctx.drawImage(image, 0, 0, 1080, 1080);
+  await saveCanvas(canvas, `${channel.id}-${template}-perfil.jpg`);
+}

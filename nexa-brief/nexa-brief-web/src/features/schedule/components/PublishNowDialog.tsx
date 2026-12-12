@@ -23,6 +23,8 @@ import { usePublishNowMutation } from "../hooks/usePublishNowMutation";
 import { useQueueEntries } from "../hooks/useQueueEntries";
 import { finishPublishAttempt, publishAttempt } from "../lib/publish-attempt";
 import type { ChannelPlatform, QueueEntry, VideoFormat } from "../types";
+import { LanguagePublicationPanel } from "./LanguagePublicationPanel";
+import { VideoSeriesEditor } from "./VideoSeriesEditor";
 import { canPickFormat, DEFAULT_FORMAT } from "./PublishFormatPicker";
 
 type TargetKey = `${ChannelPlatform}:${string}`;
@@ -60,7 +62,7 @@ export function PublishNowDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="gap-5 rounded-nb-sm bg-nb-surface text-nb-ink ring-nb-line sm:max-w-[480px]">
+      <DialogContent className="gap-5 rounded-nb-sm bg-nb-surface text-nb-ink ring-nb-line sm:max-w-[640px]">
         {/* Montado solo con el modal abierto: selección y envíos se reinician. */}
         <PublishBody jobId={jobId} jobTitle={jobTitle} onClose={() => setOpen(false)} />
       </DialogContent>
@@ -79,6 +81,9 @@ function PublishBody({
 }) {
   const t = useTranslations("schedule.publishNow");
   const tSidebar = useTranslations("explainer.studio");
+  const ts = useTranslations("schedule.videoSeries");
+  const language = useTranslations("schedule.language");
+  const [languageMode, setLanguageMode] = useState(false);
   const { data: channels, isLoading } = useChannels();
   const { data: jobEntries } = useQueueEntries({ jobId });
   const publishMutation = usePublishNowMutation();
@@ -86,6 +91,7 @@ function PublishBody({
   // Con 16:9 y 9:16 grabados, cada cuenta elige cuál subir.
   const hasBothFormats = ["16x9", "9x16"].every((f) => job?.formats.includes(f));
 
+  const [seriesModes, setSeriesModes] = useState<Partial<Record<TargetKey, "split" | "full">>>({});
   const [selected, setSelected] = useState<Set<TargetKey>>(new Set());
   const [formats, setFormats] = useState<Map<TargetKey, VideoFormat>>(new Map());
   const formatFor = (key: TargetKey, platform: ChannelPlatform) =>
@@ -97,7 +103,7 @@ function PublishBody({
   const entries = jobEntries ?? [];
   const entryById = new Map(entries.map((e) => [e.entryId, e]));
   const entriesFor = (key: TargetKey) =>
-    entries.filter((e) => keyOf(e.platform, e.accountAlias) === key);
+    entries.filter((e) => keyOf(e.platform, e.accountAlias) === key && (e.seriesTotal ?? 1) === 1);
   const isBusy = (e?: QueueEntry) => e?.status === "queued" || e?.status === "publishing";
   // Cualquier intento cuenta: un reintento fallido no borra que ya salió publicado.
   const busyFor = (key: TargetKey) => entriesFor(key).some((e) => isBusy(e));
@@ -130,7 +136,7 @@ function PublishBody({
             ? formatFor(key, platform)
             : job?.formats.includes("16x9")
               ? "16x9"
-              : undefined,
+              : job?.formats.includes("9x16") ? "9x16" : undefined,
         });
         finishPublishAttempt(attemptScope);
         setSent((prev) => new Map(prev).set(key, entry.entryId));
@@ -253,8 +259,21 @@ function PublishBody({
     );
   }
 
+  if (languageMode) return (
+    <>
+      <DialogHeader>
+        <DialogTitle>{language("plan")}</DialogTitle>
+        <DialogDescription>{jobTitle}</DialogDescription>
+      </DialogHeader>
+      <div className="max-h-[68vh] overflow-y-auto">
+        <LanguagePublicationPanel jobId={jobId} onClose={() => setLanguageMode(false)} />
+      </div>
+    </>
+  );
+
   // ── Vista de selección ────────────────────────────────────────────────────
-  const count = selected.size;
+  const directTargets = [...selected].filter((key) => !seriesModes[key]);
+  const count = directTargets.length;
 
   return (
     <>
@@ -265,6 +284,10 @@ function PublishBody({
         </DialogDescription>
       </DialogHeader>
 
+      {!!job?.formats.length && (
+        <button type="button" className="w-fit rounded-md border border-nb-line px-2.5 py-1 text-[12px] font-semibold"
+          onClick={() => setLanguageMode(true)}>{language("plan")}</button>
+      )}
       {isLoading ? (
         <p className="flex items-center gap-2 text-[12.5px] text-nb-mute">
           <Loader2 className="size-3.5 animate-spin" />
@@ -308,20 +331,47 @@ function PublishBody({
             }}
             renderSelected={(account) => {
               const platform = account.platform as ChannelPlatform;
-              // Sin 9:16 grabado, todas las cuentas suben el 16:9 (no se pregunta).
-              if (!hasBothFormats || !canPickFormat(platform)) return null;
+              const key = account.selector as TargetKey;
+              const mode = seriesModes[key];
+              const format = hasBothFormats ? formatFor(key, platform)
+                : job?.formats.includes("9x16") ? "9x16" : "16x9";
+              const supportsSeries = (platform === "youtube" || platform === "tiktok") && job?.formats.length;
               return (
-                <AccountFormatChoice
-                  name={`publish-format-${account.selector}`}
-                  title={t("formatLabel")}
-                  allowed={["16x9", "9x16"]}
-                  value={formatFor(account.selector as TargetKey, platform)}
-                  labels={{ "16x9": t("formats.16x9"), "9x16": t("formats.9x16") }}
-                  emptyLabel=""
-                  onChange={(format) =>
-                    setFormats((prev) => new Map(prev).set(account.selector as TargetKey, format))
-                  }
-                />
+                <div>
+                  {hasBothFormats && canPickFormat(platform) && (
+                    <AccountFormatChoice
+                      name={`publish-format-${key}`} title={t("formatLabel")}
+                      allowed={["16x9", "9x16"]} value={format}
+                      labels={{ "16x9": t("formats.16x9"), "9x16": t("formats.9x16") }}
+                      emptyLabel=""
+                      onChange={(next) => setFormats((prev) => new Map(prev).set(key, next))}
+                    />
+                  )}
+                  {supportsSeries ? (
+                    <>
+                      <label className="mt-2 flex items-center gap-2 text-[12px]">
+                        <input type="checkbox" checked={mode === "split"}
+                          onChange={(event) => setSeriesModes((old) => ({
+                            ...old, [key]: event.target.checked ? "split" : undefined,
+                          }))} />
+                        {ts("toggle")}
+                      </label>
+                      {mode !== "split" && (
+                        <button type="button" className="mt-1 text-[12px] underline"
+                          onClick={() => setSeriesModes((old) => ({ ...old, [key]: mode === "full" ? undefined : "full" }))}>
+                          {mode === "full" ? ts("cancel") : ts("scheduleFull")}
+                        </button>
+                      )}
+                      {mode && (
+                        <VideoSeriesEditor key={`${key}-${format}-${mode}`}
+                          horizontalAvailable={Boolean(job?.formats.includes("16x9"))}
+                          draft={{ job_id: jobId, format, split: mode === "split",
+                            platform: platform as "youtube" | "tiktok",
+                            account_alias: key.slice(key.indexOf(":") + 1) }} />
+                      )}
+                    </>
+                  ) : null}
+                </div>
               );
             }}
           />
@@ -343,7 +393,7 @@ function PublishBody({
           <button
             type="button"
             disabled={count === 0}
-            onClick={() => send([...selected])}
+            onClick={() => send(directTargets)}
             className="nb-btn-pill inline-flex items-center gap-1.5 px-4 py-2 text-[12.5px] font-semibold disabled:opacity-50"
           >
             <Send className="size-3.5" />

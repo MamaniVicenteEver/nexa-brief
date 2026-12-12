@@ -1,0 +1,31 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "pinned_fact_two_questions_v1",
+  "piece": "pinned",
+  "locale": "zh-TW",
+  "status": "draft",
+  "intent": "從一個能驗證的細節出發，引導具體討論。",
+  "templates": {
+    "comment": "有個細節值得留意：{事實}。{一個具體問題}？"
+  },
+  "examples": [
+    "你還記得自己第一次訪問的網站嗎？"
+  ],
+  "conventions": [
+    "提一個與本篇有關、容易回答的問題。"
+  ],
+  "sounds_false": [
+    "機械地要求點贊關注",
+    "把來源爭議藏在評論裡"
+  ],
+  "overrides": {
+    "opener": "再補充一個細節：",
+    "forbidden_openers": [
+      "震驚",
+      "點個關注再說"
+    ],
+    "tone": [
+      "用自然短句，給觀眾具體的討論線索。"
+    ]
+  }
+}

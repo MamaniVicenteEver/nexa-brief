@@ -1,7 +1,18 @@
 import { channels } from '@/features/channels/model/registry';
 import { platforms, type Channel, type Platform } from '@/features/channels/model/types';
 import { channelPath, type Locale } from '@/shared/lib/locale';
-import { downloadFile, downloadCover } from './downloads';
+import {
+  downloadFile,
+  downloadCover,
+  downloadAssignedBanner,
+  downloadAssignedProfile,
+} from './downloads';
+import {
+  defaultChoice,
+  loadSettings,
+  templateAsset,
+  type VisualSettings,
+} from '@/features/configuration/lib/settings';
 import { getProfileDescription } from './description';
 
 export function initializePreview() {
@@ -11,6 +22,8 @@ export function initializePreview() {
   let current: Channel | undefined;
   let platform: Platform = 'youtube';
   let trigger: HTMLElement | null = null;
+  let visualSettings: VisualSettings = { version: 1, channels: {} };
+  let settingsAvailable = true;
   const status = dialog.querySelector<HTMLElement>('[data-preview-status]');
   const message = (es: string, en: string) => {
     if (status) status.textContent = locale === 'es' ? es : en;
@@ -35,6 +48,42 @@ export function initializePreview() {
   };
   const tabs = [...dialog.querySelectorAll<HTMLButtonElement>('[data-platform]')];
   const panels = [...dialog.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+  const applyVisualSettings = () => {
+    if (!current) return;
+    const channelId = current.id;
+    const choice = visualSettings.channels[channelId] || defaultChoice();
+    dialog.querySelectorAll<HTMLElement>('[data-profile-channel]').forEach((container) => {
+      if (container.dataset.profileChannel !== channelId) return;
+      const original = container.querySelector<HTMLElement>('[data-default-banner]');
+      const custom = container.querySelector<HTMLImageElement>('[data-custom-banner]');
+      if (original && custom) {
+        original.hidden = choice.banner !== 'default';
+        custom.hidden = choice.banner === 'default';
+        if (choice.banner !== 'default')
+          custom.src = templateAsset(channelId, choice.banner, 'banner');
+        else custom.removeAttribute('src');
+      }
+      const avatar = container.querySelector<HTMLImageElement>('.profile-preview__avatar');
+      if (avatar)
+        avatar.src =
+          choice.profile === 'default'
+            ? avatar.dataset.originalSrc || ''
+            : templateAsset(channelId, choice.profile, 'perfil');
+    });
+  };
+  loadSettings()
+    .then(({ settings }) => {
+      visualSettings = settings;
+      applyVisualSettings();
+    })
+    .catch(() => {
+      settingsAvailable = false;
+      if (dialog.open)
+        message(
+          'No se pudo cargar la configuración compartida; se muestra el diseño predeterminado.',
+          'Shared settings could not be loaded; the default is shown.',
+        );
+    });
   const syncUrl = () => {
     if (!current) return;
     const url = new URL(location.href);
@@ -62,6 +111,11 @@ export function initializePreview() {
       }
     }
     message('', '');
+    if (!settingsAvailable)
+      message(
+        'No se pudo cargar la configuración compartida; se muestra el diseño predeterminado.',
+        'Shared settings could not be loaded; the default is shown.',
+      );
     syncUrl();
   };
   const open = (id: string, source: HTMLElement | null = null) => {
@@ -80,6 +134,7 @@ export function initializePreview() {
     if (detail) detail.href = channelPath(id, locale);
     if (!dialog.open) dialog.showModal();
     document.documentElement.classList.add('dialog-open');
+    applyVisualSettings();
     selectPlatform(platform);
   };
   document
@@ -139,7 +194,9 @@ export function initializePreview() {
     if (!current) return;
     try {
       const { intro, invitation } = getProfileDescription(current, platform, locale);
-      const description = invitation ? `${intro}\n\n${invitation.title}\n${invitation.body}` : intro;
+      const description = invitation
+        ? `${intro}\n\n${invitation.title}\n${invitation.body}`
+        : intro;
       await copyText(description);
       message('Descripción copiada.', 'Description copied.');
     } catch {
@@ -163,12 +220,28 @@ export function initializePreview() {
   dialog.querySelector('[data-download-cover]')?.addEventListener('click', async () => {
     if (!current) return;
     try {
-      await downloadCover(current, platform, locale);
+      const choice = visualSettings.channels[current.id] || defaultChoice();
+      if (choice.banner !== 'default' && (platform === 'youtube' || platform === 'facebook'))
+        await downloadAssignedBanner(current, platform, choice.banner);
+      else await downloadCover(current, platform, locale);
       message('Portada descargada.', 'Cover downloaded.');
     } catch {
       message(
         'No se pudo crear la portada. Inténtalo de nuevo.',
         'Cover could not be created. Try again.',
+      );
+    }
+  });
+  dialog.querySelector('[data-download-profile]')?.addEventListener('click', async () => {
+    if (!current) return;
+    try {
+      const choice = visualSettings.channels[current.id] || defaultChoice();
+      await downloadAssignedProfile(current, choice.profile);
+      message('Imagen de perfil descargada.', 'Profile image downloaded.');
+    } catch {
+      message(
+        'No se pudo descargar la imagen de perfil.',
+        'Profile image could not be downloaded.',
       );
     }
   });

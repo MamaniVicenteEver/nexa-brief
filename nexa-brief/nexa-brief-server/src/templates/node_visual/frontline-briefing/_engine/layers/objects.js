@@ -281,7 +281,17 @@ export async function sprite(def, world) {
   geo.translate(pv.includes('left') ? w / 2 : pv.includes('right') ? -w / 2 : 0, pv.includes('bottom') ? h / 2 : pv.includes('top') ? -h / 2 : 0, 0);
   const group = new THREE.Group(); group.add(new THREE.Mesh(geo, mat));
   const upd = standard(world, d, group, [mat]);
-  return { obj: group, update(lt, t) { upd(lt); if (group.visible) { kbUniform(mat, d, lt); mat.uniforms.uTime.value = t; mat.uniforms.uFlicker.value = d.flicker ?? 0; } } };
+  const video = tex?.userData?.video;
+  return { obj: group, update(lt, t) {
+    upd(lt); if (!group.visible) return;
+    kbUniform(mat, d, lt); mat.uniforms.uTime.value = t; mat.uniforms.uFlicker.value = d.flicker ?? 0;
+    if (video) {
+      // videoStart: segundo del clip al entrar la capa; videoAt: instante local en que arranca; videoRate: velocidad.
+      const len = video.duration || 0; let at = (d.videoStart ?? 0) + Math.max(0, lt - (d.videoAt ?? d.t0 ?? 0)) * (d.videoRate ?? 1);
+      at = d.videoLoop && len ? at % len : Math.min(at, Math.max(0, len - 0.04));
+      world.engine.wantMedia(video, at); tex.needsUpdate = true;
+    }
+  } };
 }
 
 // ── backdrop: imagen que cubre la vista (mode camera) o telón fijo en el mundo (mode world).

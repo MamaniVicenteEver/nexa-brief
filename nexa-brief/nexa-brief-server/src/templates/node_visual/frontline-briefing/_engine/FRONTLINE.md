@@ -147,3 +147,16 @@ Se piden en el plano que entra: `"in": {"preset": "fog"}` o `{"type": "dip", "du
 - Cada capa se monta dentro de un grupo para que el orden de dibujo respete `order` (three.js ordena por el grupo padre).
 - El color de `fill` no admite alfa (THREE.Color la ignora): para una flecha solo de contorno usar `outline: true`.
 - La opacidad de partículas va en `style.opacity`; `opacity` de la capa es la propiedad animable común.
+
+## Componentes añadidos con la réplica «Japan 1941»
+
+- **Clips de video**: una imagen cuyo archivo es `.mp4`/`.webm` (IDs `vid-*`) se reproduce dentro del motor. En `image`/`sprite`: `videoStart` (segundo del clip al entrar la capa), `videoAt` (instante local en que arranca), `videoRate`, `videoLoop`. En `footage` los clips aceptan `videoStart`, `videoRate` y `videoLoop`. Antes de cada cuadro exacto (`?t=`, pausa, grabación) el motor lleva cada clip visible a su instante y espera la búsqueda (`engine.prepare(t)`); en reproducción los clips corren solos y se corrigen si se desvían más de 0,25 s. El compilador indexa `.mp4` y `.webm` del `art`.
+- **Máscaras de revelado** en cualquier imagen, rótulo, forma o emblema: `reveal: brush | ink | burn` con `progress` (0..1), `revealDir`, `revealSoft`, `revealSeed`, `revealEdge`.
+- **Capas nuevas** (`layers/props.js`): `pumpjack` (bomba de petróleo animada en filas), `pipes` (oleoductos que se levantan desde franjas), `ordnance` (bomba, proyectil o fuselaje torneado), `flagplane` (bandera plana para suelos), `newspaper` (portada compuesta) y `shards` (esquirlas con archivo dentro).
+- **Formas nuevas** (`shape kind`): `hatch` (rayado), `gate` (visor de proyector), `dial` (esfera), `line` (gráfica con `points`, se dibuja con `reveal: wipe`) y `blots` (manchas de tinta).
+- **Fuentes**: `impact` (Anton, grotesca pesada de cartel, también en 3D) y `jp` (subconjunto de Noto Sans JP Black para kanji y kana). Licencias OFL en `fonts/`.
+- **Emblema y bandera**: `sun-disc` (disco solar liso), `star` (estrella genérica) y bandera `japon`.
+- **Acabados**: `pacific` (blanco y negro contrastado con carmesí y viñeta fuerte) y `teal`.
+- **Globo**: `globe_sequence` acepta `bg` para el color del cielo en vuelos rasantes con horizonte.
+- **Escenarios**: cualquier `sets.<nombre>` registrado en `presets/set-demos.json` funciona sin tocar `RECIPES`; `data.replace` cambia textos. Los veintiún escenarios del Pacífico están en `BIBLIOTECA.md`.
+- **Orden de dibujo**: dentro de una capa, los contenedores intermedios deben ser `Object3D` y no `Group`; un `Group` anidado reinicia el orden de la capa y la dibuja detrás de las anteriores.

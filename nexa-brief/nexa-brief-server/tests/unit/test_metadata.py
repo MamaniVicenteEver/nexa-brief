@@ -109,6 +109,22 @@ def test_copy_for_platform_prefers_platform_copies():
     assert copy_for_platform(summary, "youtube").title == "YT"   # no copy for youtube → legacy fields
 
 
+def test_shorts_uses_youtube_copy_only_when_a_specific_copy_is_missing():
+    summary = {"language": "es-419", "platform_copies": {
+        "youtube": {"title": "Título", "description": "Fuentes y créditos", "tags": ["tema"]},
+    }}
+    fallback = copy_for_platform(summary, "youtube_shorts")
+    assert (fallback.title, fallback.description, fallback.tags, fallback.language) == (
+        "Título", "Fuentes y créditos", ["tema"], "es-419")
+    summary["platform_copies"]["youtube_shorts"] = {
+        "title": "Título corto", "description": "Descripción corta", "tags": ["shorts"],
+    }
+    specific = copy_for_platform(summary, "youtube_shorts")
+    assert (specific.title, specific.description, specific.tags) == ("Título corto", "Descripción corta", ["shorts"])
+    assert copy_for_platform(summary, "youtube").title == "Título"
+    assert copy_for_platform({"youtube_title": "Anterior"}, "youtube_shorts").title == "Anterior"
+
+
 # ── content_language (job-level resolution) ─────────────────────────────────
 
 def _job(tmp_path: Path, *, song_language=None, lyrics=None, music=True) -> Job:

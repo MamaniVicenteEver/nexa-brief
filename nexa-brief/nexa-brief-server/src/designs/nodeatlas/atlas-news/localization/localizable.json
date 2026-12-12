@@ -1,0 +1,140 @@
+{
+  "schema": "nexa.localizable/1",
+  "design_id": "sandbox-a476d9552a6cf43f01c78eb8",
+  "limit_policy": "atlas-news",
+  "components": {
+    "atlas.hud": {
+      "source": "assets/scene.json hud",
+      "fields": {
+        "text": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 145
+        },
+        "title": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 105
+        },
+        "subtitle": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 125
+        },
+        "caption": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 145
+        },
+        "meta": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 90
+        },
+        "name": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 80
+        },
+        "role": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 90
+        },
+        "label": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 90
+        },
+        "badge": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 32
+        },
+        "suffix": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 30
+        },
+        "leftLabel": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 55
+        },
+        "rightLabel": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 55
+        },
+        "unit": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 24
+        },
+        "items.*.label": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 65
+        },
+        "series.*.label": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 65
+        },
+        "labels.*": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 65
+        },
+        "lines.*.text": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 55
+        },
+        "bars.*.label": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 55
+        },
+        "steps.*.bars.*.label": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 55
+        },
+        "steps.*.title": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 105
+        },
+        "steps.*.note": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 90
+        }
+      }
+    },
+    "atlas.region": {
+      "source": "assets/scene.json regions",
+      "fields": {
+        "label": {
+          "type": "label",
+          "translate": true,
+          "max_chars": 80
+        }
+      }
+    }
+  },
+  "script": {
+    "title": {
+      "type": "title",
+      "translate": true,
+      "max_chars": 100
+    },
+    "segments.*.text": {
+      "type": "narration",
+      "translate": true,
+      "max_chars": 2400
+    }
+  },
+  "storyboard": {}
+}

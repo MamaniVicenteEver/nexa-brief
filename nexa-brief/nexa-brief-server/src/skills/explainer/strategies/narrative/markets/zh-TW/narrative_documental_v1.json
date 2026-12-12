@@ -1,0 +1,37 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "narrative_documental_v1",
+  "piece": "narrative",
+  "locale": "zh-TW",
+  "status": "draft",
+  "intent": "從可核實的細節切入，把緣由、轉折和後果連成一個故事。",
+  "templates": {
+    "hook": "{事實}為什麼重要？",
+    "turn": "{一條可核實的證據改變了什麼}"
+  },
+  "examples": [
+    "要理解全球資訊網的出現，得先看研究人員當時怎樣共享資料。"
+  ],
+  "conventions": [
+    "保留原文證據和不確定性。",
+    "每一段只推進一個重點，把人名、數字和單位放在一起說。",
+    "同一意群連貫口播，段落之間自然換氣。"
+  ],
+  "sounds_false": [
+    "機械地逐句翻譯",
+    "每句話都停頓很久",
+    "用語氣替代證據"
+  ],
+  "overrides": {
+    "name": "由事實推動的普通話科技敘事",
+    "description": "開頭給一個真實細節，接著交代背景、轉折和影響。",
+    "question": {
+      "delivery_note": "像和一個觀眾說話，把問題完整說完。"
+    }
+  },
+  "variants": {
+    "short": {
+      "note": "保留原影片的結構和已核實的事實，按目標格式重寫口播。"
+    }
+  }
+}

@@ -202,10 +202,20 @@ if (typeof window !== "undefined") (() => {
     const c = caps.find(c => t >= c.t0 && t < c.t1); if (!c) return;
     const land = st.W > st.H;
     const reduction = clamp(cfg.reductionPercent ?? 0, 0, 95);
-    const size = (cfg.size || 34) * (1 - reduction / 100) * st.U * (land ? 1.1 : 1);
+    let size = (cfg.size || 34) * (1 - reduction / 100) * st.U * (land ? 1.1 : 1);
     const y = st.H * (land ? cfg.yLandscape ?? 0.915 : cfg.y ?? 0.885) + (land ? cfg.yOffsetLandscape ?? 0 : 0) * st.U;
     const text = cfg.upper === false ? c.text : c.text.toUpperCase(), k = back((t - c.t0) / 0.18);
     g.save(); g.font = `${cfg.weight || 800} ${size}px ${cfg.font || "Montserrat, sans-serif"}`; g.textAlign = "center"; g.textBaseline = "middle";
+    // Opt-in only: keep long phrases inside the safe area, including the small
+    // overshoot of the entrance animation. Other Proto themes are unchanged.
+    if (Number.isFinite(cfg.fitWidth) && cfg.fitWidth > 0) {
+      const width = g.measureText(text).width;
+      const available = st.W * clamp(cfg.fitWidth, 0.1, 1) / 1.03;
+      if (width > available) {
+        size *= available / width;
+        g.font = `${cfg.weight || 800} ${size}px ${cfg.font || "Montserrat, sans-serif"}`;
+      }
+    }
     g.translate(st.W / 2, y); g.scale(lerp(0.85, 1, k), lerp(0.85, 1, k));
     if (cfg.stroke !== false) { g.lineJoin = "round"; g.lineWidth = size * 0.22; g.strokeStyle = cfg.strokeColor || "#000"; g.strokeText(text, 0, 0); }
     g.fillStyle = cfg.color || "#ffd21a"; g.fillText(text, 0, 0); g.restore();
@@ -588,9 +598,14 @@ if (typeof window !== "undefined") (() => {
   async function run(E) {
     const stage = document.getElementById("stage"), audio = document.getElementById("audio");
     const supplied = E.loadData ? await E.loadData() : null;
-    const cfgAll = supplied?.config || await getJSON(["config.json", "assets/config.json"]);
+    const edition = QS.get("edition"), revision = QS.get("revision");
+    const editionParams = edition ? new URLSearchParams({ edition, ...(revision ? { revision } : {}) }) : null;
+    const configUrls = editionParams ? [`assets/config.json?${editionParams}`] : ["config.json", "assets/config.json"];
+    const cfgAll = supplied?.config || await getJSON(configUrls);
+    if (edition && !cfgAll) throw new Error("[proto] Edition configuration is unavailable");
     const C = cfgAll?.configs?.[0] || {};
-    const loadedScene = supplied?.scene || await getJSON([(E.allowSceneQuery && QS.get("scene")) || C.sceneUrl || "assets/scene.json"]);
+    if (edition && C.locale) document.documentElement.lang = C.locale;
+    const loadedScene = supplied?.scene || await getJSON([(E.allowSceneQuery && !edition && QS.get("scene")) || C.sceneUrl || "assets/scene.json"]);
     let info = supplied?.info || null;
     if (!supplied) try { const response = await fetch("info.json"); if (response.ok) info = await response.json(); } catch (_) { /* info es opcional */ }
     let scene = loadedScene, components = null;

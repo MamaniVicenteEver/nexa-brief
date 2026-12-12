@@ -15,20 +15,18 @@ from pathlib import Path
 import structlog
 from fastapi import HTTPException
 
-from src.adapters.agent.factory import get_agent
 from src.config.profile_layout import layout_for_settings
-from src.config.settings import BASE_DIR, settings
+from src.config.settings import settings
 from src.core.data import collection
 from src.core.explainer.runtime import named_lock
-from src.core.ports.agent_port import AgentIsolationUnavailableError, AgentScope, AgentUnavailableError
+from src.core.ports.agent_port import AgentScope, AgentUnavailableError
 from src.core.task_ownership import TaskLease, task_is_owned
 from src.schedule.adapters.storage import episodes
-from src.schedule.execution import EFFORTS, IMAGE_DESIGNS, MAX_IMAGE_BYTES, EditorialTask, ExecutorRejected, ExecutorUnavailable, executor_call
+from src.schedule.execution import EFFORTS, IMAGE_DESIGNS, MAX_IMAGE_BYTES, EditorialTask, ExecutorRejected, ExecutorUnavailable
+from src.editorial.executor import _models, _remote, _verified_runner, editorial_capabilities as editorial_capabilities, executor_path
 
 logger = structlog.get_logger(__name__)
 _tasks: dict[str, asyncio.Task] = {}
-_model = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}$")
-_DEVELOPMENT_SOCKET = BASE_DIR / "src" / ".editorial" / "socket"
 
 
 class EditorialBlocked(ValueError):
@@ -41,72 +39,6 @@ class EditorialRetryable(EditorialBlocked):
 
 class EditorialBackgroundRetryable(EditorialRetryable):
     """A background production phase is waiting for an operator retry."""
-
-
-def executor_path() -> Path | None:
-    if settings.schedule_executor_socket is not None:
-        return settings.schedule_executor_socket
-    if _DEVELOPMENT_SOCKET.parent.is_dir():
-        return _DEVELOPMENT_SOCKET
-    return None
-
-
-async def _remote(path: Path, operation: str, **fields) -> dict:
-    return await executor_call(path, settings.schedule_executor_uid, operation,
-                               profile=settings.storage_profile_id, **fields)
-
-
-def _models(provider: str) -> list[str]:
-    configured = {
-        "codex": settings.schedule_editorial_models_codex,
-        "claude": settings.schedule_editorial_models_claude,
-    }.get(provider, "")
-    return list(dict.fromkeys(model for item in configured.split(",") if _model.fullmatch(model := item.strip())))
-
-
-def _verified_runner(provider: str):
-    if layout_for_settings(settings).schema_version < 2:
-        raise AgentIsolationUnavailableError("Schedule CLI preparation requires an isolated storage profile.")
-    runner = get_agent(provider)
-    if not runner.available():
-        raise AgentIsolationUnavailableError(f"The isolated {provider} CLI is unavailable on this host.")
-    return runner
-
-
-def _capability(provider: str) -> dict:
-    models = _models(provider)
-    reason = "The isolated CLI or its models are not enabled for Schedule."
-    if settings.schedule_editorial_enabled and models:
-        try:
-            _verified_runner(provider)
-        except AgentIsolationUnavailableError:
-            reason = "The isolated CLI has not been verified on the Schedule worker."
-        else:
-            reason = None
-    return {"provider": provider, "models": models, "reasoning_efforts": list(EFFORTS[provider]),
-            "available": reason is None, "reason": reason}
-
-
-async def editorial_capabilities(*, authorized: bool = True) -> dict:
-    path = executor_path()
-    if path and authorized:
-        try:
-            capabilities = await _remote(path, "capabilities")
-        except (ExecutorUnavailable, ExecutorRejected):
-            capabilities = {"agents": _unavailable_agents("executor_unavailable")}
-    elif path:
-        capabilities = {"agents": _unavailable_agents("operator_required")}
-    else:
-        capabilities = {"agents": await asyncio.to_thread(lambda: [_capability(provider) for provider in EFFORTS])}
-    images = capabilities.get("image_generation") or {
-        "available": False, "designs": [], "reason": "La generación de imágenes requiere el ejecutor local de Codex.",
-    }
-    return {**capabilities, "image_generation": images}
-
-
-def _unavailable_agents(reason: str) -> list[dict]:
-    return [{"provider": name, "models": [], "reasoning_efforts": list(efforts), "available": False, "reason": reason}
-            for name, efforts in EFFORTS.items()]
 
 
 def _options(row: dict) -> tuple[str, str, str | None]:

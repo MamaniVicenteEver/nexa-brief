@@ -53,6 +53,7 @@ function mapScheduleSlot(dto: ScheduleSlotDto): ScheduleSlot {
 
 export interface QueueEntryDto {
   entry_id: string;
+  series_total?: number | null;
   job_id: string;
   platform: string;
   account_alias: string;
@@ -72,6 +73,7 @@ export interface QueueEntryDto {
 export function mapQueueEntry(dto: QueueEntryDto): QueueEntry {
   return {
     entryId: dto.entry_id,
+    seriesTotal: dto.series_total,
     jobId: dto.job_id,
     platform: dto.platform as ChannelPlatform,
     accountAlias: dto.account_alias,

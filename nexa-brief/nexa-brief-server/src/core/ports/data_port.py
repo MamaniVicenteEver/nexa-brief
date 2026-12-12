@@ -50,6 +50,10 @@ class RecordCollection(Protocol):
 
     async def insert(self, record: Record) -> Record: ...
 
+    async def insert_many(self, records: list[Record]) -> list[Record]: ...
+
+    async def update_many(self, changes: dict[str, tuple[Record, Where]]) -> list[Record]: ...
+
     async def update(
         self, key: str, patch: Record, *, only_if: Where | None = None
     ) -> Record | None:

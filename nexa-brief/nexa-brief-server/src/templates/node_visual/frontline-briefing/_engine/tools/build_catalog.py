@@ -26,6 +26,16 @@ STREET_STORY = ENGINE / 'showcase/street-maps.story.json'
 BERLIN_GLOBE = ENGINE / 'showcase/berlin-globe.scene.json'
 
 
+def _write_replace(path, text):
+    """Escribe por renombrado atómico: sirve aunque el archivo anterior sea de otro usuario del directorio."""
+    import os, tempfile
+    fd, tmp = tempfile.mkstemp(prefix='.' + path.name + '.', dir=path.parent)
+    with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+        fh.write(text)
+    os.chmod(tmp, 0o664)
+    os.replace(tmp, path)
+
+
 def P(type_, default, summary):
     return {'type': type_, 'default': default, 'summary': summary}
 
@@ -224,6 +234,9 @@ LAYERS = [
                                               bg='#b5b5b1', pos0=(3, 30, 26), pos1=(3, 2, 16), target=(3, 1, 0))])),
 ]
 
+import extra_sets  # noqa: E402  componentes y escenarios de la réplica Japan 1941
+LAYERS += extra_sets.layers(P, scene, screen_shot, stage_shot, K)
+
 CAMERAS = [
     ('globe', 'Cámara de globo', 'Órbita geográfica: lon, lat, dist (o logDist), tilt (0 cenital .. 90 rasante), heading, roll, fov, oy/ox (desplaza el encuadre), clouds, dim; keys con ease o spline.', 'three-years'),
     ('stage', 'Cámara de maqueta', 'Posición y objetivo (pos, target) en unidades de la maqueta; roll, fov, shake.', 'street-assault'),
@@ -239,6 +252,7 @@ TRANSITIONS = [
 
 LOOKS = [('archive', 'Archivo', 'Blanco y negro con grano, viñeta y rayas de película.'), ('archive-heavy', 'Archivo intenso', 'Más grano y parpadeo.'),
          ('color', 'Color', 'Color apagado para estandartes y telas rojas.'), ('clean', 'Limpio', 'Sin efectos.'), ('sepia', 'Sepia', 'Tono cálido del final.')]
+LOOKS += extra_sets.LOOKS
 
 RECIPES = {
     'insignia': ('Apertura con insignia', 'Tela roja ondeando + insignia + nombre; empuje final.'),
@@ -427,6 +441,8 @@ def build(project, prefix, defs_dir=None):
     story = json.loads((project / 'assets/story.json').read_text())
     main = json.loads((project / 'assets/scene.json').read_text())
     set_presets = build_set_presets(project, story, main, prefix)
+    extra_entries = extra_sets.presets(prefix, P)
+    set_presets = json.loads((ENGINE / 'presets/set-demos.json').read_text())['sets']
     demos_dir = ENGINE / 'showcase/demos'; demos_dir.mkdir(parents=True, exist_ok=True)
     for f in demos_dir.glob('*.json'): f.unlink()
     main_rel = '../assets/scene.json'
@@ -485,9 +501,11 @@ def build(project, prefix, defs_dir=None):
             if shot_ids:
                 entries[-1]['example'] = {'scene': main_rel, 'shots': shot_ids}
 
+    entries += extra_entries
     groups = [{'id': 'layers', 'label': 'Capas', 'families': ['layers']}, {'id': 'camera', 'label': 'Cámaras', 'families': ['camera']},
               {'id': 'transitions', 'label': 'Transiciones', 'families': ['transitions']}, {'id': 'finish', 'label': 'Acabados', 'families': ['finish']},
-              {'id': 'recipes', 'label': 'Recetas (escenas completas)', 'families': ['recipes']}, {'id': 'sets', 'label': 'Planos del video demo', 'families': ['sets']}]
+              {'id': 'recipes', 'label': 'Recetas (escenas completas)', 'families': ['recipes']}, {'id': 'sets', 'label': 'Planos del video demo', 'families': ['sets']},
+              {'id': 'sets-pacific', 'label': 'Planos de Japan 1941 (Pacífico)', 'families': ['sets-pacific']}]
     comp = {'engine': 'frontline', 'design': 'frontline-briefing', 'groups': groups, 'entries': entries}
     (ENGINE / 'showcase/components.json').write_text(json.dumps(comp, ensure_ascii=False, indent=1))
 
@@ -990,6 +1008,7 @@ def build(project, prefix, defs_dir=None):
                 e['data']['ubicacion'] = ('target traslada la cámara y los elementos. Al cambiarlo, los territorios originales se retiran; '
                                           'usa territory para definir los países o polígonos del nuevo lugar. Si usas relocate: false, '
                                           'tus coordenadas ya deben pertenecer al destino.')
+        e.update(extra_sets.catalog_override(e['id'], set_presets))
         e['preview_url'] = f"{prefix}/_engine/showcase.html?only={e['id']}&aspect=16x9"; e['preview_kind'] = 'iframe'
         return e
 
@@ -1012,8 +1031,8 @@ def build(project, prefix, defs_dir=None):
                                     'title': info['title'], 'preview_url': f'{prefix}/index.html'},
             'legacy_revisions': [],
         }
-        (defs_dir / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=1))
-        (defs_dir / 'design.json').write_text(json.dumps(design, ensure_ascii=False, indent=1))
+        _write_replace(defs_dir / 'catalog.json', json.dumps(catalog, ensure_ascii=False, indent=1))
+        _write_replace(defs_dir / 'design.json', json.dumps(design, ensure_ascii=False, indent=1))
         (ENGINE / 'catalog.json').write_text(json.dumps({**catalog, 'entries': [dict(e) for e in catalog['entries']]}, ensure_ascii=False, indent=1))
         print('definiciones →', defs_dir, revision[:12])
 

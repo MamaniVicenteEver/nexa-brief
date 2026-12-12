@@ -25,6 +25,7 @@ import {
   UNASSIGNED_CATEGORY,
 } from "../lib/category-groups";
 import { groupByPlatform, matchesQuery } from "../lib/channels";
+import { LanguageDestinations } from "./LanguageDestinations";
 import type { ChannelPlatform } from "../types";
 import { CategoryChannelsView } from "./CategoryChannelsView";
 import { ChannelsSkeleton } from "./ChannelsSkeleton";
@@ -182,6 +183,8 @@ export function ChannelsView() {
           </ConnectAccountDialog>
         </div>
       </header>
+
+      <LanguageDestinations categories={(categoryQuery.data ?? []).map((item) => ({ id: item.path, label: item.displayName }))} />
 
       {isError && (
         <Banner tone="error" icon={WifiOff}>

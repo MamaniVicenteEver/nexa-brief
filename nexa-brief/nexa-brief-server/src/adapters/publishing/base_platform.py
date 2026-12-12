@@ -56,6 +56,8 @@ def with_retry(max_retries: int = 3, backoff_base: float = 2.0, retryable_status
     def decorator(fn: Callable) -> Callable:
         @functools.wraps(fn)
         async def wrapper(*args: Any, **kwargs: Any) -> Any:
+            if kwargs.get("series_delivery"):
+                return await fn(*args, **kwargs)
             platform = getattr(args[0], "PLATFORM", "unknown") if args else "unknown"
             for attempt in range(1, max_retries + 1):
                 try:

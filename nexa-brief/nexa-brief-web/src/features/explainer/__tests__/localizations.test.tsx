@@ -210,6 +210,71 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 describe("idiomas del video", () => {
+  it("elige cada escritura china y solicita ambas al MCP con un solo encargo", async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    vi.mocked(httpClient).mockImplementation(async (path, options) => {
+      if (path.includes("/editorial/capabilities"))
+        return { operator: true, shared_executor: false, agents: [] } as never;
+      if (path.includes("/preflight"))
+        return { ready: true, next_action: "create", issues: [] } as never;
+      if (path.includes("/editorial/jobs")) return null as never;
+      if (options?.method === "POST") return { code: "handoff-code" } as never;
+      return {
+        video_id: video.videoId,
+        supported: true,
+        default_locale: original.locale,
+        locales: [
+          original,
+          {
+            ...original,
+            locale: "zh-CN",
+            label: "简体",
+            name: "Chino simplificado",
+            is_original: false,
+            status: "missing",
+            preview_url: null,
+          },
+          {
+            ...original,
+            locale: "zh-TW",
+            label: "繁體",
+            name: "Chino tradicional",
+            is_original: false,
+            status: "missing",
+            preview_url: null,
+          },
+        ],
+      } as never;
+    });
+    render(
+      <QueryClientProvider client={client}>
+        <ExplainerVideoCard video={{ ...video, categoryPath: "node_tech" }} />
+      </QueryClientProvider>,
+    );
+    fireEvent.click(screen.getByText("Abrir"));
+    const menu = await screen.findByRole("button", { name: "chineseMenu" });
+    async function choose(name: string) {
+      fireEvent.keyDown(menu, { key: "Enter" });
+      fireEvent.click(await screen.findByRole("menuitem", { name }));
+      expect(screen.getByTestId("source").textContent).toBe("");
+    }
+    async function request(locale: string) {
+      fireEvent.click(await screen.findByText("handoff"));
+      await waitFor(() =>
+        expect(httpClient).toHaveBeenCalledWith(
+          "/api/v1/editorial/editions/handoff",
+          expect.objectContaining({ method: "POST", body: { video_id: "video", locale } }),
+        ),
+      );
+    }
+    await choose("简体 · Chino simplificado");
+    await request("zh-CN");
+    await choose("繁體 · Chino tradicional");
+    await request("zh-TW");
+    await choose("chinesePair");
+    await request("zh-both");
+    client.clear();
+  });
   it("carga la vista y datos de la versión lista, identificando los faltantes", async () => {
     const client = setup("ready");
     fireEvent.click(await screen.findByText("PT"));

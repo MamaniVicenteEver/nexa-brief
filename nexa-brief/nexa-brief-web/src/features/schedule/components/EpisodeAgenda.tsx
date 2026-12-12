@@ -19,6 +19,8 @@ import { ScheduleTimeline, SCHEDULE_ZONE, timelineStages, timelineWindow, type T
 import { PublicationPlanner } from "./PublicationPlanner";
 import { RecordingInventory } from "./RecordingInventory";
 import { SeriesPlanner } from "./SeriesPlanner";
+import { DeliveryDetails } from "./DeliveryDetails";
+import type { TimelineDelivery } from "../api/language-publications";
 import { WorkflowDetails } from "./WorkflowDetails";
 import { WorkflowDialog } from "./WorkflowDialog";
 
@@ -40,6 +42,7 @@ type Episode = {
   publish_at: string | null;
   stages: Record<string, Stage>;
   workflow: ScheduleWorkflow | null;
+  publication_events?: TimelineDelivery[];
 };
 type Page = {
   episodes: Episode[];
@@ -78,6 +81,12 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
   const [range, setRange] = useState<"today" | "week" | "history" | "all">("today");
   const [day, setDay] = useState(() => boliviaLocal().slice(0, 10));
   const [selected, setSelected] = useState<string | null>(null);
+  const [selectedDelivery, setSelectedDelivery] = useState<string>();
+  const language = useTranslations("schedule.language");
+  function openEpisode(id: string, delivery?: string) {
+    setSelectedDelivery(delivery);
+    setSelected(id);
+  }
   const [newOpen, setNewOpen] = useState(false);
   const [recordOpen, setRecordOpen] = useState(false);
   function applyStatus(next: string) {
@@ -169,7 +178,7 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
         />
       )}
       {recordOpen && <RecordingInventory onClose={() => setRecordOpen(false)} />}
-      {selected && detail.data?.workflow && (
+      {selected && detail.data?.workflow && !selectedDelivery && (
         <WorkflowDetails
           workflow={detail.data.workflow}
           version={detail.data.version}
@@ -180,7 +189,7 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
           }}
         />
       )}
-      {selected && detail.data && !detail.data.workflow && (
+      {selected && detail.data && (!detail.data.workflow || selectedDelivery) && (
         <Sheet open onOpenChange={(open) => !open && setSelected(null)}>
           <SheetContent className="schedule-v3-drawer">
             <SheetHeader>
@@ -209,6 +218,7 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
                 </div>
               ))}
             </div>
+            {detail.data.publication_events?.length ? <DeliveryDetails events={detail.data.publication_events} focus={selectedDelivery} /> : null}
             {["ready", "ready_record"].includes(detail.data.status) && (
               <button
                 type="button"
@@ -265,13 +275,20 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
         <>
           <ScheduleTimeline day={day} mode={timelineMode} stages={["prepare", "record", "publish"]}
             onChange={(date, mode) => { setDay(date); setTimelineMode(mode); setRange("today"); setOffset(0); }}
-            onItem={setSelected} truncated={(timeline.data?.total ?? 0) > 100}
+            onItem={openEpisode} truncated={(timeline.data?.total ?? 0) > 100}
             items={(timeline.data?.episodes ?? []).map((episode) => ({
               id: episode.episode_id, title: episode.title,
-              events: VIDEO_STAGES.flatMap(([, stage, key]) => {
-                const at = episode[key];
-                return at ? [{ stage, at }] : [];
-              }),
+              events: [
+                ...VIDEO_STAGES.flatMap(([, stage, key]) => {
+                  const at = episode[key];
+                  return at ? [{ stage, at }] : [];
+                }),
+                ...(episode.publication_events ?? []).map((event) => ({
+                  stage: "publish" as const, at: event.scheduled_at, id: event.entry_id,
+                  label: [event.locale, event.part ? language("part", { number: event.part, total: event.total ?? 1 }) : language("full"),
+                    event.platform, event.account_alias].filter(Boolean).join(" · "),
+                })),
+              ],
             }))} />
           {timeline.isError && <p role="alert" className="sc-meta my-2">{t("error")}</p>}
           <div className="sc-kpis">
@@ -317,7 +334,7 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
             {agenda.data?.episodes.map((episode) => {
               const upcoming = VIDEO_STAGES.find(([, , key]) => episode[key] && Date.parse(episode[key] ?? "") >= Date.now());
               return (
-                <button type="button" key={episode.episode_id} onClick={() => setSelected(episode.episode_id)} className="sc-entry">
+                <button type="button" key={episode.episode_id} onClick={() => openEpisode(episode.episode_id)} className="sc-entry">
                   <span className="sc-orb" aria-hidden="true"><Film size={17} /></span>
                   <span className="min-w-0"><strong className="sc-entry-title">{episode.title}</strong>
                     <span className="sc-meta">{episode.category} · {episode.design_id} · {episode.origin.toUpperCase()}</span></span>

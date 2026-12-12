@@ -757,7 +757,7 @@ class ExplainerProducer:
             if not topic.strip():
                 raise ValueError("el tema es obligatorio")
             # La del pedido, o la del brief, o la default de la categoría (None si no carga ninguna).
-            story = narrative.get_service().resolve(
+            story = None if (design in narrative.video.NARRATIVE_FREE_DESIGNS and not narrative_id) else narrative.get_service().resolve(
                 category_path.split("/", 1)[0], narrative_id or (brief.narrative_id if brief else None)
             )
             level = story.title_level(title_level or (brief.title_level if brief else None)) if story else None

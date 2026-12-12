@@ -448,6 +448,17 @@ def validate_package(root: Path, data: dict, *, category: str, duration: float |
     return package, warnings
 
 
+def description_size_errors(record: dict) -> list[dict]:
+    """La descripción de YouTube ya compuesta (con fuentes y créditos) mide bytes UTF-8, no caracteres."""
+    from src.core.explainer.catalog import get_video
+    from src.core.explainer.editions.attribution import description_issues
+    video = get_video(record["video_id"])
+    if video is None:
+        return []
+    hint = " El límite es en bytes UTF-8, no en caracteres: el japonés y el chino ocupan 3 por carácter, y el servidor añade fuentes y créditos al final."
+    return [{"campo": "descripcion", "problema": (issue + hint)[:420]} for issue in description_issues(video.youtube_description)]
+
+
 def validate_final_package(root: Path, record: dict, *, duration: float) -> None:
     """Comprueba el paquete guardado con las mismas reglas que usa la revisión de la app."""
     from src.core.explainer.catalog import get_video
@@ -463,7 +474,7 @@ def validate_final_package(root: Path, record: dict, *, duration: float) -> None
     except Exception as exc:
         raise StageError([{"campo": "publicacion", "problema": "could not validate the saved package"}]) from exc
     errors = [{"campo": map_mcp_field(i.field), "problema": i.message[:300]}
-              for i in issues if i.level == "error"]
+              for i in issues if i.level == "error"] + description_size_errors(record)
     if errors:
         raise StageError(errors[:40])
 
@@ -491,6 +502,8 @@ async def deliver(producer, record: dict, root: Path, body: dict, *, category: s
         strategies = strategies or active_strategies(category)
         package, warnings = validate_package(root, data, category=category, duration=duration, strategies=strategies)
         save_package(root, package, strategies)
+        if size_errors := description_size_errors(record):
+            raise StageError(size_errors)
         await flow.launch_owned_post(producer, record["production_id"], "publicacion", agente_stage="publicacion", agente_wait="running",
                                      agente_post="running", agente_post_kind="publicacion", state="incomplete",
                                      phase="miniaturas", error=None, agente_msg="")

@@ -140,3 +140,9 @@
 .sc-render-row > .sc-entry { border-bottom: 0; padding-left: 0; }
 .schedule-v3-modal[data-slot="dialog-content"] { background: #f7f4ed; border: 1px solid #dad6c9; border-radius: 26px; color: #0d0d10; }
 @media (min-width: 640px) { .schedule-v3-modal[data-slot="dialog-content"] { max-width: 570px; } }
+
+
+.sc-track-deliveries { grid-column: 2; padding: 0 8px 8px; display: flex; flex-wrap: wrap; gap: 5px; }
+.sc-delivery { display: inline-flex; gap: 5px; align-items: baseline; font-size: 11px; font-weight: 600; color: #e8f0e3; background: #233126; border: 1px solid #385341; padding: 3px 7px; border-radius: 6px; text-align: left; }
+.sc-delivery time { color: #aae1a0; font-variant-numeric: tabular-nums; }
+.sc-delivery:hover { background: #35483b; }

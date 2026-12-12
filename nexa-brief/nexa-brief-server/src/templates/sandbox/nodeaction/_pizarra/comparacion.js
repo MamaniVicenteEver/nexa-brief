@@ -17,7 +17,7 @@ const nexaComparisonProfileUrl = new URL("profiles/leo.json", document.currentSc
   layout.captionY = layout.avatarY - spec.caption_avatar_gap_mobile_px * mobileScale - layout.captionSize / 2;
   layout.cardY = layout.captionY - layout.captionSize / 2 - spec.card_caption_gap_mobile_px * mobileScale - layout.cardH - spec.card_raise_mobile_px * mobileScale;
   layout.cardW = (W - layout.side * 2 - layout.gap) / 2;
-  const captionStyle = { ...typography.captions, y: layout.captionY / H };
+  const captionStyle = { ...typography.captions, y: layout.captionY / H, fitWidth: 0.9 };
   const qs = new URLSearchParams(location.search);
   function nativeCanvas(c) {
     const canvas = c.g.canvas;

@@ -10,7 +10,7 @@ export type TimelineStage = "prepare" | "record" | "render" | "review" | "publis
 export type TimelineItem = {
   id: string;
   title: string;
-  events: { stage: TimelineStage; at: string }[];
+  events: { stage: TimelineStage; at: string; id?: string; label?: string }[];
 };
 export const timelineStages = {
   prepare: { icon: Sparkles, tone: "prep" },
@@ -34,7 +34,7 @@ export function ScheduleTimeline({ day, mode, onChange, items, stages, onItem, t
   onChange: (day: string, mode: TimelineMode) => void;
   items: TimelineItem[];
   stages: TimelineStage[];
-  onItem: (id: string) => void;
+  onItem: (id: string, deliveryId?: string) => void;
   truncated: boolean;
 }) {
   const t = useTranslations("schedule.v3");
@@ -80,15 +80,27 @@ export function ScheduleTimeline({ day, mode, onChange, items, stages, onItem, t
           {dayItems.map((item) => <div className="sc-track" key={item.id}>
             <button type="button" className="sc-track-title text-left" onClick={() => onItem(item.id)}>{item.title}</button>
             <div className="sc-lane">
-              {item.events.map(({ stage, at }) => {
+              {item.events.map(({ stage, at, id, label: caption }) => {
                 const clock = new Intl.DateTimeFormat("en-GB", { timeZone: SCHEDULE_ZONE, hour: "2-digit", minute: "2-digit" }).format(new Date(at));
                 const [hours, minutes] = clock.split(":").map(Number);
                 const { icon: Icon, tone } = timelineStages[stage];
-                const label = `${item.title} · ${t(`stages.${stage}`)} · ${clock}`;
-                return <button type="button" key={`${stage}-${at}`} onClick={() => onItem(item.id)} className={`sc-node sc-tone-${tone}`}
+                const label = `${item.title} · ${caption ?? t(`stages.${stage}`)} · ${clock}`;
+                return <button type="button" key={id ?? `${stage}-${at}`} onClick={() => onItem(item.id, id)} className={`sc-node sc-tone-${tone}`}
                   style={{ left: `clamp(14px, ${(hours * 60 + minutes) * 100 / 1440}%, calc(100% - 14px))` }} title={label} aria-label={label}><Icon size={12} /></button>;
               })}
             </div>
+            {item.events.some((event) => event.label) && (
+              <div className="sc-track-deliveries">
+                {item.events.filter((event) => event.label).map((event) => (
+                  <button key={event.id} type="button" className="sc-delivery"
+                    onClick={() => onItem(item.id, event.id)}>
+                    <time dateTime={event.at}>{new Intl.DateTimeFormat("en-GB", {
+                      timeZone: SCHEDULE_ZONE, hour: "2-digit", minute: "2-digit",
+                    }).format(new Date(event.at))}</time> {event.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>)}
           {!dayItems.length && <p className="sc-meta py-2">{t("emptyTimeline")}</p>}
         </div>

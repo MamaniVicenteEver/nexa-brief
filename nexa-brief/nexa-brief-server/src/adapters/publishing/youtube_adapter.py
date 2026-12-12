@@ -223,6 +223,10 @@ class YouTubeAdapter(BasePlatformAdapter, ChannelCatalogPort):
             category_id=kwargs.get("youtube_category_id"),
         )
 
+        checkpoint = kwargs.get("series_checkpoint")
+        if checkpoint:
+            await checkpoint()
+
         # ── Step 2: Upload chunks ─────────────────────────────────────────────
         video_id = await self._upload_chunks(
             session_uri=session_uri,
@@ -230,6 +234,9 @@ class YouTubeAdapter(BasePlatformAdapter, ChannelCatalogPort):
             file_size=file_size,
             account_alias=account_alias,
         )
+
+        if checkpoint:
+            await checkpoint(video_id)
 
         # ── Step 3: Poll for processing ───────────────────────────────────────
         await self._poll_processing(token=token, video_id=video_id, account_alias=account_alias)

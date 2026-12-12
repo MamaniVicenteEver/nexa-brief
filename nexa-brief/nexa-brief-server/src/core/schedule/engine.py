@@ -79,6 +79,22 @@ async def process_tick(facade: PublisherFacadeLike, now: datetime | None = None)
         return await _process_tick(facade, now)
 
 
+async def process_video_series_tick(facade: PublisherFacadeLike) -> None:
+    """Publish only manually approved series when general automation is off."""
+    if _tick_lock.locked():
+        return
+    async with _tick_lock:
+        await queue_repository.recover_stale_publishing(series_only=True)
+        due = queue_repository.find_due(datetime.now(timezone.utc).isoformat(), series_only=True)
+        capacity = asyncio.Semaphore(settings.publish_max_concurrent_uploads)
+
+        async def send(entry: QueueEntry) -> None:
+            async with capacity:
+                await publish_entry(facade, entry)
+
+        await asyncio.gather(*(send(entry) for entry in due))
+
+
 async def _process_tick(facade: PublisherFacadeLike, now: datetime | None) -> dict[str, Any]:
     global _last_publication_index_repair
     now = now or datetime.now(timezone.utc)
@@ -193,8 +209,30 @@ async def publish_entry(facade: PublisherFacadeLike, entry: QueueEntry) -> Queue
         video_path_str = file_paths.get("youtube") or file_paths.get("reels")
     else:
         video_path_str = file_paths.get("youtube")
-    is_youtube_short = entry.platform == "youtube" and entry.format == "9x16"
+    series = None
+    if entry.series_id:
+        from src.core.schedule import video_series
+        try:
+            series = video_series.get(entry.series_id)
+            if entry.series_target_id:
+                from src.schedule.application.language_publications import validate_delivery
+                validate_delivery(job_record, entry, facade)
+            video_path_str = str(video_series.media(series, entry.series_part))
+        except (LookupError, ValueError) as exc:
+            return await queue_repository.mark_failed(entry.entry_id, str(exc)) or updated
+    is_youtube_short = (series["short"] if series else entry.platform == "youtube" and entry.format == "9x16")
     copy = copy_for_platform(summary, "youtube_shorts" if is_youtube_short else entry.platform)
+    if series and series["split"]:
+        label = f"Parte {entry.series_part}/{entry.series_total}"
+        limit = 100 - (8 if is_youtube_short else 0) if entry.platform == "youtube" else 2200
+        lang = (copy.language or "").split("-")[0]
+        if lang == "en":
+            label = f"Part {entry.series_part}/{entry.series_total}"
+        elif lang == "zh":
+            label = f"第 {entry.series_part}/{entry.series_total} 部分"
+        separator = " · "
+        head = copy.title[:limit - len(label) - len(separator)].strip()
+        copy = replace(copy, title=f"{head}{separator}{label}" if head else label)
     if is_youtube_short and copy.title and "#shorts" not in copy.title.casefold():
         marker = " #Shorts"
         copy = replace(copy, title=copy.title[:100 - len(marker)].rstrip() + marker)
@@ -205,11 +243,22 @@ async def publish_entry(facade: PublisherFacadeLike, entry: QueueEntry) -> Queue
         # Retrying/recovering this queue entry must consult the original
         # service job, including when the HTTP response was lost after a click.
         extra_kwargs["idempotency_key"] = entry.idempotency_key or f"schedule:{entry.entry_id}"
+    remote_started = False
+
+    async def checkpoint(reference: str = "") -> None:
+        nonlocal remote_started
+        remote_started = True
+        if reference:
+            await queue_repository.save_series_checkpoint(entry.entry_id, reference)
+
+    if series:
+        extra_kwargs["series_delivery"] = True
+        extra_kwargs["series_checkpoint"] = checkpoint
     if entry.privacy is not None:
         extra_kwargs["privacy"] = entry.privacy
     # Solo el uploader existente de YouTube recibe portada. Los JPEG por destino
     # quedan en el paquete; no se envían automáticamente a TikTok/Instagram/Facebook.
-    if entry.platform == "youtube":
+    if entry.platform == "youtube" and not (series and series["split"]):
         prepared_thumbnails = job_record.get("thumbnail_paths_by_output", {}) or {}
         if is_youtube_short and prepared_thumbnails.get("youtube_shorts"):
             # Conservamos la captura específica de Shorts para revisión; el contrato
@@ -225,7 +274,7 @@ async def publish_entry(facade: PublisherFacadeLike, entry: QueueEntry) -> Queue
                 thumbnail = await ensure_for_job(file_paths)
         if thumbnail is not None:
             extra_kwargs["thumbnail_path"] = thumbnail
-    if entry.platform == "youtube" and summary.get("pinned_comment"):
+    if entry.platform == "youtube" and summary.get("pinned_comment") and not (series and series["split"]):
         extra_kwargs["comment_text"] = summary["pinned_comment"]
 
     if not video_path_str:
@@ -243,6 +292,14 @@ async def publish_entry(facade: PublisherFacadeLike, entry: QueueEntry) -> Queue
         return failed or updated
 
     account_selector = f"{entry.platform}:{entry.account_alias}"
+
+    async def keep_lease() -> None:
+        while True:
+            await asyncio.sleep(45)
+            if await queue_repository.heartbeat(entry.entry_id) is None:
+                return
+
+    lease = asyncio.create_task(keep_lease()) if series else None
     try:
         result = await facade.publish_video(
             video_path=video_path,
@@ -260,8 +317,14 @@ async def publish_entry(facade: PublisherFacadeLike, entry: QueueEntry) -> Queue
             platform=entry.platform,
             error=str(exc),
         )
-        failed = await queue_repository.mark_failed(entry.entry_id, str(exc))
+        safe_rejection = not remote_started and (isinstance(exc, ValueError) or getattr(exc, "status_code", None) in {400, 401, 403, 404, 429})
+        mark_error = queue_repository.mark_outcome_unknown if series and not safe_rejection else queue_repository.mark_failed
+        failed = await mark_error(entry.entry_id, str(exc))
         return failed or updated
+    finally:
+        if lease is not None:
+            lease.cancel()
+            await asyncio.gather(lease, return_exceptions=True)
 
     published = await queue_repository.mark_published(
         entry.entry_id, post_id=result.post_id, url=result.url
@@ -275,6 +338,9 @@ async def publish_entry(facade: PublisherFacadeLike, entry: QueueEntry) -> Queue
         url=result.url,
         title=copy.title,
         job_id=entry.job_id,
+        **({"extra": {"series_id": entry.series_id, "series_part": entry.series_part,
+                     "series_total": entry.series_total, "kind": "short" if is_youtube_short else "video"}}
+           if series else {}),
     )
     if entry.platform == "youtube" and extra_kwargs.get("comment_text") and result.raw_response.get("comment_posted") is False:
         try:

@@ -1,0 +1,121 @@
+{
+  "id": "v4",
+  "name": "V4 NODETECH · Rough",
+  "channel": "nodetech",
+  "attributes": {
+    "accent": "#c8ff2e",
+    "paper": "#0a0a0b",
+    "slant": "0.2109",
+    "axis-y": "750.8",
+    "line-width": "5",
+    "gap-extend": "44",
+    "tag-h": "24",
+    "tag-size": "20",
+    "tag-pad": "8",
+    "tag-font": "Barlow Semi Condensed",
+    "tag-weight": "700",
+    "topic-font": "Inter",
+    "topic-weight": "900",
+    "topic-spacing": "0.08em",
+    "rough": "18",
+    "grain-rgb": "0.35 0.35 0.34",
+    "stain-rgb": "0.07 0.07 0.07",
+    "speck-color": "#000000",
+    "vignette-color": "#000000",
+    "strip-top": "380",
+    "strip-bottom": "1070",
+    "grade": "grayscale(1) contrast(1.3) brightness(0.9)",
+    "print-opacity": "0.16",
+    "line-overhang": "70",
+    "tick-width": "5",
+    "connector": "26",
+    "tag-gap": "7",
+    "connector-width": "4.5",
+    "title-font": "Inter",
+    "title-weight": "900",
+    "brand": "NODE",
+    "topic": "TECH",
+    "title-cap": "104",
+    "title-center": "1280",
+    "title-scale-x": "1",
+    "title-base": "728",
+    "box-top": "772",
+    "box-h": "50",
+    "topic-cap": "34",
+    "seed": "2026",
+    "title-color": "#ededea",
+    "box-bg": "#c8ff2e",
+    "box-fg": "#10120b",
+    "tag-bg": "#c8ff2e",
+    "tag-fg": "#10120b",
+    "line-color": "#c8ff2e",
+    "left-lines": "607,812,1010@650-",
+    "right-lines": "1550@-840,1740,1940",
+    "ticks": "1196:+13,1248,1312,1364",
+    "tick-top": "738"
+  },
+  "panels": [
+    {
+      "side": "left",
+      "year": "INNOVACIÓN",
+      "label": "Un ingeniero desarrolla un prototipo electrónico",
+      "src": "img/nodetech/innovacion.png",
+      "focus": "50% 50%",
+      "tag-at": "525",
+      "connector": "10"
+    },
+    {
+      "side": "left",
+      "year": "TECNOLOGÍA",
+      "label": "Microprocesador y circuitos",
+      "src": "img/nodetech/tecnologia.png",
+      "focus": "50% 50%",
+      "tag-at": "706"
+    },
+    {
+      "side": "left",
+      "year": "IA",
+      "label": "Una red neuronal representa la inteligencia artificial",
+      "src": "img/nodetech/inteligencia-artificial.png",
+      "focus": "50% 50%",
+      "tag-at": "838"
+    },
+    {
+      "side": "right",
+      "year": "ROBÓTICA",
+      "label": "Brazo robótico industrial",
+      "src": "img/nodetech/robotica.png",
+      "focus": "50% 50%",
+      "tag-at": "842"
+    },
+    {
+      "side": "right",
+      "year": "VIDA DIGITAL",
+      "label": "Una persona usa un teléfono móvil",
+      "src": "img/nodetech/vida-digital.png",
+      "focus": "50% 50%",
+      "tag-at": "700"
+    },
+    {
+      "side": "right",
+      "year": "FUTURO",
+      "label": "Ciudad del futuro",
+      "src": "img/nodetech/futuro.png",
+      "focus": "50% 50%",
+      "tag-at": "755",
+      "connector": "10"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Barlow Semi Condensed",
+      "weight": "700",
+      "src": "fonts/barlow-semi-condensed-latin-700-normal.woff2"
+    },
+    {
+      "family": "Inter",
+      "weight": "900",
+      "src": "fonts/Inter-900.ttf"
+    }
+  ]
+}

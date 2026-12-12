@@ -2,6 +2,8 @@
 
 Cada entrada del catálogo representa un diseño; sus estilos son variantes del mismo diseño y sus personajes y voces son capacidades independientes. Los adaptadores declaran exclusivamente las capacidades que tienen implementadas y validadas. El backend debe validar cualquier selección y conservarla en la producción; nunca aceptar silenciosamente una opción desconocida. Agregar un estilo o voz a un motor existente debe reflejarse desde el catálogo fuente, sin duplicar la lista en el MCP. La ausencia de una función de capacidad significa que no se admiten selecciones explícitas de ese tipo.
 
+Para añadir un mercado a cualquier plantilla, usa [Incorporar un idioma a un diseño](create-new-idioma-diseno.md).
+
 Los contratos específicos y sus documentos de etapas están aquí:
 
 - [NodeAtlas: noticiero](nodeatlas-noticiero.md).

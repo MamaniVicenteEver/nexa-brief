@@ -45,11 +45,13 @@ INSTRUCTIONS = (
     "component index and retrieve each selected component contract first: use "
     "`v2_search_atlas_components` and `v2_get_atlas_component` in v2, or "
     "`buscar_componentes_atlas` and `consultar_componente_atlas` in the legacy workflow. "
-    "For a completed video, use `v2_get_language_edition` and `v2_create_language_edition` with its job ID and en-US or pt-BR. "
-    "To submit an image you generated or hold locally, call `v2_request_media_upload`, PUT the file to the "
-    "returned URL, and pass its `upload_id` to `v2_submit_media`. "
-    "Follow each design's human review requirement. Use Schedule tools to plan recording and publication "
-    "with the corresponding explicit permissions."
+    "For a durable original and all compatible editions use v2_create_video with editions=all_supported. "
+    "For an existing finished job use v2_prepare_all_language_editions. Follow both with v2_get_edition_batch_status. "
+    "For a completed video use v2_find_videos, v2_get_language_context, v2_submit_language_edition "
+    "and v2_get_language_edition. NodeTech Rough supports en-US, pt-BR and zh-CN. "
+    "For Mandarin use zh-CN (simplified), zh-TW (traditional) or zh-both (both) with the external language tools. For a Studio handoff code, use v2_get_studio_edition_context, v2_submit_studio_edition and v2_get_studio_edition_status. "
+    "To submit a local image use v2_request_media_upload and v2_submit_media. "
+    "Follow each design's review requirements. Schedule recording and publication separately with explicit permissions."
 )
 
 

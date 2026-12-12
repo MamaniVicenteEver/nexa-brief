@@ -10,7 +10,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 DEFAULT_API_URL = "http://127.0.0.1:8000/api/v1"
 _IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}\Z")
 _LOCALE = re.compile(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*\Z")
-_ALIASES = {"es": "es-419", "en": "en-US", "pt": "pt-BR", "zh": "zh-CN", "zh-hans": "zh-CN", "cmn": "zh-CN", "cmn-cn": "zh-CN"}
+_ALIASES = {"es": "es-419", "en": "en-US", "pt": "pt-BR", "zh": "zh-CN", "zh-hans": "zh-CN", "cmn": "zh-CN", "cmn-cn": "zh-CN", "zh-hans-cn": "zh-CN", "zh-hant": "zh-TW", "zh-hant-tw": "zh-TW", "cmn-tw": "zh-TW"}
 
 
 class APIClientError(RuntimeError):

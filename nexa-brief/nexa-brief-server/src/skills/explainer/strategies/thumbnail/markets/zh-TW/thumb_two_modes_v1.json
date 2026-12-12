@@ -1,0 +1,28 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "thumb_two_modes_v1",
+  "piece": "thumbnail",
+  "locale": "zh-TW",
+  "status": "draft",
+  "intent": "讓觀眾一眼看懂主題。用一兩行能讀清的短語。",
+  "templates": {
+    "A": "{關鍵細節}",
+    "B": "{畫面能補充的事實}",
+    "C": "{具體問題}"
+  },
+  "examples": [
+    "全球資訊網的起點",
+    "第一臺網站伺服器"
+  ],
+  "conventions": [
+    "用一個短語和一個重點；A、B、C 各講同一故事的不同切面。",
+    "以實際顯示寬度檢查斷行。"
+  ],
+  "sounds_false": [
+    "把整句標題抄到封面上",
+    "只有情緒沒有資訊"
+  ],
+  "overrides": {
+    "name": "簡體中文封面與開場"
+  }
+}

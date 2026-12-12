@@ -18,6 +18,7 @@ from src.core.heavy_work import heavy_work_slot
 from src.core.markets import get_market, markets
 from src.core.task_ownership import start_owned_task, task_can_recover, task_is_owned
 from src.core.localization.output import EditionOutput
+from .adapters import for_design
 from .agent import EditionAgent
 from .alignment import align
 from .application import localized_script, normalize_media, storyboard, validate_output
@@ -53,13 +54,19 @@ class EditionService:
 
     @staticmethod
     def _supported(video, locale=None):
-        if not re.fullmatch(r"[A-Za-z0-9_-]+", video.design):
-            return False
-        from src.core.agent.registry import localization_dir
-        definition = localization_dir(DEFINITIONS_DIR.parents[1], video.design)
-        if not (definition / "identity/persona.json").is_file():
-            return False
-        return locale is None or (definition / f"identity/markets/{locale}.json").is_file()
+        from src.core.agente.unified_catalog import video_languages
+
+        manifest = video_languages(video.design, DEFINITIONS_DIR.parents[1])
+        return any(locale is None or item["locale"] == locale for item in manifest["editions"])
+
+    def source_revision(self, video_id):
+        return _source_revision(self._video(video_id).path)
+
+    def supported_locales(self, video_id):
+        from src.core.agente.unified_catalog import video_languages
+
+        video = self._video(video_id)
+        return [item["locale"] for item in video_languages(video.design, DEFINITIONS_DIR.parents[1])["editions"]]
 
     def get_job(self, job_id):
         row = self.repository.job(job_id)
@@ -82,7 +89,8 @@ class EditionService:
 
     def list(self, video_id):
         video = self._video(video_id)
-        supported = self._supported(video)
+        supported_locales = set(self.supported_locales(video_id))
+        supported = bool(supported_locales)
         source = platform_publish(read(video.path / "publish.json")) if (video.path / "publish.json").is_file() else {}
         if source and "youtube" in source:
             source["youtube"]["description"] = video.youtube_description
@@ -93,16 +101,16 @@ class EditionService:
                  "job_id": None, "title": source.get("youtube", {}).get("title", video.title), "publish": source}]
         if supported:
             for market in markets():
-                if market.locale == original.locale or not self._supported(video, market.locale):
+                if market.locale not in supported_locales:
                     continue
                 folder = active_revision(video.path, market.locale)
                 jobs = sorted(self.repository.jobs(video_id, market.locale), key=lambda j: j["updated_at"])
                 job = jobs[-1] if jobs else None
-                publish = read(folder / "publish.json") if folder else {}
+                publish = {}
                 if folder:
-                    from .attribution import publication_view
+                    from .attribution import edition_publication
                     from .packaging import load_native
-                    publish = publication_view(publish, load_native(folder), market.locale)
+                    publish = edition_publication(folder, load_native(folder), market.locale)
                 status = "missing"
                 if folder:
                     status = "ready"
@@ -151,21 +159,28 @@ class EditionService:
             layout = profile_for(video.path)
             safe(video.path, "languages", market.locale, "revisions")
             safe(layout.runtime_dir, "localization")
-            edition = build_edition(video.path, market.locale, preserve_source_format=True)
+            edition = build_edition(video.path, market.locale, preserve_source_format=True, design_id=video.design)
             from src.core.explainer.thumbnails import intro_specs
             if set(intro_specs(video)) != {"A", "B", "C"}:
                 raise ValueError("Prepara primero las tres miniaturas A/B/C del original; la adaptación reutiliza sus imágenes")
             from .research_readiness import require_research
             require_research(video.path)
             source = extract(video.path, edition)
-            errors = validate_storyboard(source.storyboard, edition.format_id, edition.design_id, localizable=edition.localizable)
-            if errors:
-                raise ValueError("El original no cumple el contrato de escenas: " + "; ".join(errors)[:1000])
+            self._validate_scene(video.path, edition, source.storyboard)
             return video, market, layout, edition
         except (ValueError, OSError) as exc:
             raise EditionError(str(exc)) from exc
 
-    async def preflight(self, video_id, locale, *, for_creation=False):
+    @staticmethod
+    def _validate_scene(production, edition, source_storyboard):
+        if adapter := for_design(edition.design_id):
+            adapter.validate_source(production)
+            return
+        errors = validate_storyboard(source_storyboard, edition.format_id, edition.design_id, localizable=edition.localizable)
+        if errors:
+            raise ValueError("El original no cumple el contrato de escenas: " + "; ".join(errors)[:1000])
+
+    async def preflight(self, video_id, locale, *, for_creation=False, external_editorial=False):
         """Same prerequisites for both clients, without reserving jobs or calling models."""
         from src.config.storage_profile import load_profile
         try:
@@ -179,7 +194,8 @@ class EditionService:
         result = {"video_id": video_id, "locale": market.locale, "ready": True, "issues": [],
                   "profile": {"id": profile.get("id"), "schema_version": layout.schema_version},
                   "source_revision": edition.source_revision, "next_action": "create", "job_id": None, "revision": None,
-                  "provider": {"status": "not_needed", "quota_verified": False}}
+                  "provider": {"status": "not_needed", "quota_verified": False},
+                  "native_scene": bool(for_design(edition.design_id))}
         # Existing content/jobs can be inspected even if a provider is currently
         # unavailable. Neither client should pay to recreate already-good output.
         row = next(item for item in self.list(video_id)["locales"] if item["locale"] == market.locale)
@@ -193,15 +209,16 @@ class EditionService:
         if not for_creation and row.get("resumable"):
             result["next_action"] = "resume"
             return result  # resume verifies saved checkpoints; cached providers need not be available
-        try:
-            check = getattr(self.agent, "readiness", None)
-            if check:
-                result["provider"] = await asyncio.to_thread(check)
-                if result["provider"].get("status") != "available":
-                    raise RuntimeError("Editorial executor unavailable")
-        except Exception:
-            result["provider"] = {"status": "unavailable", "quota_verified": False}
-            result["issues"].append({"level": "error", "field": "agent", "message": "El agente editorial aislado no está disponible en el servidor."})
+        if not external_editorial:
+            try:
+                check = getattr(self.agent, "readiness", None)
+                if check:
+                    result["provider"] = await asyncio.to_thread(check)
+                    if result["provider"].get("status") != "available":
+                        raise RuntimeError("Editorial executor unavailable")
+            except Exception:
+                result["provider"] = {"status": "unavailable", "quota_verified": False}
+                result["issues"].append({"level": "error", "field": "agent", "message": "El agente editorial aislado no está disponible en el servidor."})
         check = getattr(self.tools, "readiness", None)
         if check:
             try:
@@ -350,10 +367,8 @@ class EditionService:
                 source_identity = {"texts": {"outro": active_config(video.path).get("outro", {})}}
                 extracted = extract(video.path, edition, source_identity=source_identity)
                 extracted.story["packaging_required"] = bool(row.get("packaging_required"))
-                format_errors = validate_storyboard(extracted.storyboard, edition.format_id, edition.design_id,
-                                                    localizable=edition.localizable)
-                if format_errors:
-                    raise ValueError("Storyboard incompatible con el formato: " + "; ".join(format_errors))
+                self._validate_scene(video.path, edition, extracted.storyboard)
+                adapter = for_design(edition.design_id)
                 write(stage / "strings.source.json", {**extracted.table.model_dump(), "hash": extracted.table.content_hash})
                 await self._progress(row, "agent", 18)
                 agent_inputs = extracted.table.content_hash
@@ -378,32 +393,46 @@ class EditionService:
                 # The kit's outro step needs a revision config and storyboard.
                 write(stage / "storyboard.json", extracted.storyboard)
                 write(stage / "config.json", self._config(video.path, edition))
-                await self._progress(row, "voice", 38)
-                voice_inputs = digest({"script": script, "voice": edition.voice.model_dump(), "lexicon": edition.lexicon})
-                if checkpoints.valid("voice", voice_inputs):
-                    reused.append("voice")
-                else:
-                    await self.tools.run("voice", video.path, stage, edition)
-                if not (stage / "song.mp3").is_file():
-                    raise ValueError("La voz no produjo song.mp3")
-                checkpoints.save("voice", voice_inputs, ["song.mp3"])
-                await self._progress(row, "transcribe", 54)
-                async with heavy_work_slot("transcription", row["job_id"]):
-                    transcript_inputs = {"voice": checkpoints.data["steps"]["voice"], "script": script,
-                                         "transcription": edition.transcription}
-                    if checkpoints.valid("transcribe", transcript_inputs):
-                        write(stage / "lyrics.json", read(stage / "lyrics.narration.json"))
-                        reused.append("transcribe")
+                from .mandarin_audio import localize_captions, shared_audio
+
+                async with shared_audio(video.path, stage, edition, script) as same_audio:
+                    if same_audio:
+                        reused.extend(["voice", "transcribe", "outro"])
+                        voice_inputs = digest({"script": script, "voice": edition.voice.model_dump(), "lexicon": edition.lexicon})
+                        checkpoints.save("voice", voice_inputs, ["song.mp3"])
+                        transcript_inputs = {"voice": checkpoints.data["steps"]["voice"], "script": script,
+                                             "transcription": edition.transcription}
+                        checkpoints.save("transcribe", transcript_inputs, ["transcript-raw.json", "lyrics.narration.json"])
                     else:
-                        await self.tools.run("transcribe", video.path, stage, edition)
-                        write(stage / "lyrics.narration.json", read(stage / "lyrics.json"))
-                    checkpoints.save("transcribe", transcript_inputs, ["transcript-raw.json", "lyrics.narration.json"])
-                    raw = read(stage / "transcript-raw.json")
-                    alignment, discrepancies = align(script, read(stage / "lyrics.json"))
-                    _, raw_discrepancies = align(script, raw)
-                    await self._progress(row, "outro", 66)
-                    async with named_lock(f"edition-outro:{edition.locale}:{edition.voice.voice}"):
-                        await self.tools.run("outro", video.path, stage, edition)
+                        await self._progress(row, "voice", 38)
+                        voice_inputs = digest({"script": script, "voice": edition.voice.model_dump(), "lexicon": edition.lexicon})
+                        if checkpoints.valid("voice", voice_inputs):
+                            reused.append("voice")
+                        else:
+                            await self.tools.run("voice", video.path, stage, edition)
+                        if not (stage / "song.mp3").is_file():
+                            raise ValueError("La voz no produjo song.mp3")
+                        checkpoints.save("voice", voice_inputs, ["song.mp3"])
+                        await self._progress(row, "transcribe", 54)
+                        async with heavy_work_slot("transcription", row["job_id"]):
+                            transcript_inputs = {"voice": checkpoints.data["steps"]["voice"], "script": script,
+                                                 "transcription": edition.transcription}
+                            if checkpoints.valid("transcribe", transcript_inputs):
+                                write(stage / "lyrics.json", read(stage / "lyrics.narration.json"))
+                                reused.append("transcribe")
+                            else:
+                                await self.tools.run("transcribe", video.path, stage, edition)
+                                write(stage / "lyrics.narration.json", read(stage / "lyrics.json"))
+                            checkpoints.save("transcribe", transcript_inputs, ["transcript-raw.json", "lyrics.narration.json"])
+                            await self._progress(row, "outro", 66)
+                            if adapter:
+                                shutil.copyfile(stage / "song.mp3", stage / "song-with-outro.mp3")
+                            else:
+                                async with named_lock(f"edition-outro:{edition.locale}:{edition.voice.voice}"):
+                                    await self.tools.run("outro", video.path, stage, edition)
+                localize_captions(stage, edition.locale)
+                alignment, discrepancies = align(script, read(stage / "lyrics.narration.json"))
+                _, raw_discrepancies = align(script, read(stage / "transcript-raw.json"))
                 if not (stage / "song-with-outro.mp3").is_file():
                     raise ValueError("Falta el audio con cierre del idioma")
                 write(stage / "alignment.json", alignment)
@@ -414,24 +443,31 @@ class EditionService:
                 if "audio" not in streams or abs(duration - actual_duration) > .5:
                     raise ValueError("La duración de la transcripción no coincide con el audio final")
                 duration = min(duration, actual_duration)
-                design = read(KIT_DIR / "designs" / edition.design_id / "design.json")
-                audio_config = read(stage / "config.json")
-                minimums = {**design.get("defaults", {}).get("minDur", {}), **audio_config.get("minDur", {})}
-                scene_end = float(audio_config.get("outro", {}).get("start", duration))
-                if not 0 < scene_end <= duration:
-                    raise ValueError("El cierre está fuera del audio")
-                layers = {item["name"]: item.get("layer", "main") for item in read(KIT_DIR / "catalog.json")["comps"]}
-                final_story, warnings = storyboard(extracted, output, edition, alignment, lyrics, scene_end, minimums, layers)
-                outro_meta = safe(KIT_DIR, edition.outro.audio).with_suffix(".json")
-                if outro_meta.is_file():
-                    warnings.extend(read(outro_meta).get("warnings", []))
-                final_story = normalize_media(final_story, video.path)
-                await validate_clips(video.path, final_story, scene_end, layers)
+                if adapter:
+                    final_story, warnings = adapter.render_scene(video.path, stage, extracted, output,
+                                                                 edition, alignment, duration)
+                else:
+                    design = read(KIT_DIR / "designs" / edition.design_id / "design.json")
+                    audio_config = read(stage / "config.json")
+                    minimums = {**design.get("defaults", {}).get("minDur", {}), **audio_config.get("minDur", {})}
+                    scene_end = float(audio_config.get("outro", {}).get("start", duration))
+                    if not 0 < scene_end <= duration:
+                        raise ValueError("El cierre está fuera del audio")
+                    layers = {item["name"]: item.get("layer", "main") for item in read(KIT_DIR / "catalog.json")["comps"]}
+                    final_story, warnings = storyboard(extracted, output, edition, alignment, lyrics, scene_end, minimums, layers)
+                    outro_meta = safe(KIT_DIR, edition.outro.audio).with_suffix(".json")
+                    if outro_meta.is_file():
+                        warnings.extend(read(outro_meta).get("warnings", []))
+                    final_story = normalize_media(final_story, video.path)
+                    await validate_clips(video.path, final_story, scene_end, layers)
                 write(stage / "storyboard.json", final_story)
                 await self._progress(row, "publish", 88)
                 cfg = self._config(video.path, edition)
-                cfg["outro"] = read(stage / "config.json").get("outro", cfg.get("outro", {}))
-                cfg["title"] = output.publish.youtube.title
+                if adapter:
+                    cfg["configs"][0]["title"] = output.publish.youtube.title
+                else:
+                    cfg["outro"] = read(stage / "config.json").get("outro", cfg.get("outro", {}))
+                    cfg["title"] = output.publish.youtube.title
                 write(stage / "config.json", cfg)
                 publish = publication(output.publish.model_dump(exclude_none=True), alignment, chapters=edition.format.structure.chapters)
                 if bilibili := publish.get("bilibili"):
@@ -455,8 +491,9 @@ class EditionService:
                       "thumbnails": "native A/B/C captured" if output.packaging else "historical edition without A/B/C package",
                       "recording": "shared recorder consumes selected edition; no recording requested"})
                 await self._progress(row, "activate", 96)
+                native_scene = ["scene.json"] if adapter else []
                 checkpoints.save("activate", edition.source_revision, ["edition.json", "storyboard.json", "config.json",
-                    "lyrics.json", "publish.json", "review.json", "alignment.json", "song-with-outro.mp3"])
+                    "lyrics.json", "publish.json", "review.json", "alignment.json", "song-with-outro.mp3", *native_scene])
                 await self._activate(video, stage, edition, row)
         except asyncio.CancelledError:
             await self.repository.update(row["job_id"], status="failed", resumable=(stage / "checkpoints.json").is_file(),
@@ -474,7 +511,8 @@ class EditionService:
         config = normalize_media(deepcopy(active_config(production)), production)
         config.update(locale=edition.locale, lyricsUrl=edition.paths.lyrics, storyboardUrl=edition.paths.storyboard)
         config["audio"] = {**config.get("audio", {}), "src": edition.paths.audio_with_outro}
-        return config
+        adapter = for_design(edition.design_id)
+        return adapter.edition_config(config, edition) if adapter else config
 
     async def _activate(self, video, stage, edition, row, *, already_active=False):
         if already_active and (active_revision(video.path, edition.locale) != stage

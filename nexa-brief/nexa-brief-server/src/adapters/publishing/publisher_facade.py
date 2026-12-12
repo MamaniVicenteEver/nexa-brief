@@ -107,6 +107,19 @@ class PublisherFacade:
             adapter = self._adapters[platform]
         return platform, alias, adapter
 
+    async def video_series_capabilities(self, platform: str, alias: str) -> dict:
+        account = next((value for value in self.list_accounts()
+                        if value["platform"] == platform and value["alias"] == alias), None)
+        if account is None or account["status"] != "ok":
+            raise ValueError("Selecciona una cuenta conectada y autorizada.")
+        if platform == "youtube":
+            return {"max_duration_ms": None, "privacy": ["public", "private", "unlisted"]}
+        _, _, adapter = self._resolve(f"{platform}:{alias}")
+        if isinstance(adapter, TikTokBusinessAdapter):
+            # The Business adapter does not expose an account-specific duration.
+            return {"max_duration_ms": 180_000, "privacy": ["public"], "provider": "tiktok_business"}
+        return await adapter.series_capabilities(alias)
+
     # ── CREATE ────────────────────────────────────────────────────────────────
 
     async def publish_video(
@@ -156,6 +169,15 @@ class PublisherFacade:
         """
         selector = account_selector or settings.active_account
         platform, alias, adapter = self._resolve(selector)
+
+        if platform == "tiktok" and kwargs.get("series_delivery"):
+            from src.adapters.publishing.video_clips import inspect_video
+
+            capabilities = await self.video_series_capabilities(platform, alias)
+            if privacy not in capabilities["privacy"]:
+                raise ValueError("TikTok ya no admite la visibilidad seleccionada.")
+            if (await inspect_video(video_path))["duration_ms"] > capabilities["max_duration_ms"]:
+                raise ValueError("La cuenta de TikTok ya no admite la duración de este video.")
 
         if platform in ("instagram", "facebook", "tiktok"):
             from src.core.social_caption import social_video_parts

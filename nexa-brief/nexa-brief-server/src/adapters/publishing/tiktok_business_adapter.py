@@ -61,7 +61,7 @@ class TikTokBusinessAdapter(TikTokAdapter, ChannelCatalogPort):
             video_url = create_signed_media_url(video_path, ttl_seconds=3600)
         except ValueError as exc:
             raise PlatformAPIError("No se pudo preparar una URL pública firmada para el video.", platform="tiktok") from exc
-        caption = " ".join([title.strip(), *(f"#{tag}" for tag in tags)]).strip()[:2200]
+        caption = " ".join([(description if kwargs.get("series_delivery") else title).strip(), *(f"#{tag}" for tag in tags)]).strip()[:2200]
         try:
             async with self._make_client() as http:
                 client = TikTokBusinessClient(http)
@@ -70,6 +70,8 @@ class TikTokBusinessAdapter(TikTokAdapter, ChannelCatalogPort):
                 task_id = result.get("share_id")
                 if not task_id:
                     raise TikTokBusinessError("TikTok no devolvió el identificador de publicación")
+                if checkpoint := kwargs.get("series_checkpoint"):
+                    await checkpoint(str(task_id))
                 deadline = time.monotonic() + 180
                 while time.monotonic() < deadline:
                     status = await client.publish_status(access_token=token, business_id=account.target_id,

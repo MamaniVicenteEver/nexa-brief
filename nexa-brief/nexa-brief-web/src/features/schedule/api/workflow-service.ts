@@ -35,6 +35,7 @@ export interface ScheduleWorkflow {
 export interface WorkflowInput {
   request_id: string;
   editorial_mode?: "mcp_cli";
+  editions?: "all_supported";
   agent_model?: string;
   reasoning_effort?: string;
   generate_images?: boolean;
@@ -43,6 +44,7 @@ export interface WorkflowInput {
     category_path: string;
     design: string;
     character_id?: string;
+    estilo?: string;
     topic: string;
     description: string;
     agent: string;

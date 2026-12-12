@@ -23,7 +23,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recipes import RECIPES  # noqa: E402
+from recipes import RECIPES, reusable_set
+SET_NAMES = set(json.loads((Path(__file__).resolve().parent.parent / "presets/set-demos.json").read_text()).get("sets", {}))  # noqa: E402
 
 DEFAULT_SIDES = {
     'own': {'name': 'OWN', 'emblem': 'hammer-sickle', 'roundelFill': '#1b1b1b', 'emblemColor': '#ece8e0', 'territory': '#8f171a',
@@ -49,7 +50,7 @@ def art_index(story_dir, art_dir):
         for k, v in json.loads(meta.read_text()).items(): idx[k] = {'file': f"{art_dir.rstrip('/')}/{v['file']}", 'size': v.get('size')}
     elif folder.exists():
         for f in sorted(folder.iterdir()):
-            if f.suffix.lower() in ('.webp', '.png', '.jpg', '.jpeg'): idx[f.stem] = {'file': f"{art_dir.rstrip('/')}/{f.name}", 'size': None}
+            if f.suffix.lower() in ('.webp', '.png', '.jpg', '.jpeg', '.mp4', '.webm'): idx[f.stem] = {'file': f"{art_dir.rstrip('/')}/{f.name}", 'size': None}
     return idx
 
 
@@ -113,6 +114,8 @@ def build(story, story_dir):
     for i, sc in enumerate(scenes):
         if i and abs(scenes[i - 1]['t1'] - sc['t0']) > 1e-6: problems.append(f"hueco/solape entre {scenes[i - 1]['id']} ({scenes[i - 1]['t1']}) y {sc['id']} ({sc['t0']})")
         fn = RECIPES.get(sc['recipe'])
+        if fn is None and sc['recipe'].startswith('sets.') and sc['recipe'][5:] in SET_NAMES:
+            fn = reusable_set  # todo escenario registrado en presets/set-demos.json se puede usar sin tocar RECIPES
         if not fn: problems.append(f"receta desconocida: {sc['recipe']} ({sc['id']})"); continue
         if sc['recipe'] == 'city_plan':
             issue = street_map_problem(sc.get('data', {}), story_dir)
@@ -145,7 +148,7 @@ def build(story, story_dir):
     used = {k: v['file'] for k, v in available_art.items() if f'"{k}"' in text}
     for alias, src in story.get('aliases', {'badge': 'cut-badge', 'eagle': 'cut-eagle'}).items():
         if src in available_art: used[alias] = available_art[src]['file']
-    missing = sorted({w for w in re.findall(r'"((?:arc|cut|dio|bg)-[a-z0-9-]+)"', text) if w not in available_art})
+    missing = sorted({w for w in re.findall(r'"((?:arc|cut|dio|bg|vid)-[a-z0-9-]+)"', text) if w not in available_art})
     problems += [f'imagen sin archivo: {m}' for m in missing]
     scene = {
         'engine': 'frontline', 'version': 1, 'id': story['id'], 'title': story.get('title'), 'duration': story.get('duration', scenes[-1]['t1']),

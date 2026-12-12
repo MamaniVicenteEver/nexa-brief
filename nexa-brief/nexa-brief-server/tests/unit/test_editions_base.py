@@ -49,7 +49,7 @@ def test_unknown_market_is_explicit(bad):
 
 
 def test_legacy_song_language_contract_is_unchanged():
-    assert [m.locale for m in markets()] == ["es-419", "en-US", "pt-BR"]
+    assert [m.locale for m in markets()] == ["es-419", "en-US", "pt-BR", "zh-CN", "zh-TW"]
     assert SUPPORTED_LANGUAGES == ("es", "en")
     assert normalize_language("pt-BR") is None
     assert normalize_language("es-ES") == "es"

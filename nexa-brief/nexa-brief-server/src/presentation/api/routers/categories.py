@@ -28,6 +28,11 @@ from src.presentation.api.security import require_internal
 router = APIRouter(tags=["categories"])
 
 
+class CategoryEditorial(BaseModel):
+    video: bool
+    image: bool
+
+
 class CategoryResponse(BaseModel):
     id: str
     path: str
@@ -38,6 +43,7 @@ class CategoryResponse(BaseModel):
     niches: list[str] = Field(default_factory=list)
     designs: list[str] = Field(default_factory=list)
     strategy: dict | None = None
+    editorial: CategoryEditorial | None = None
     children: list["CategoryResponse"] = Field(default_factory=list)
 
 
@@ -110,7 +116,18 @@ def create_category_endpoint(body: CategoryCreateRequest) -> CategoryResponse:
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=str(exc),
         ) from exc
-    return _to_response(created.category_id, created.category)
+    from src.editorial.capabilities import image_catalog, video_catalog
+
+    response = _to_response(created.category_id, created.category)
+    try:
+        response.editorial = CategoryEditorial(
+            video=any(cat["id"] == created.category_id and designs for cat, designs in video_catalog()),
+            image=bool(image_catalog(created.category_id)),
+        )
+    except (ValueError, OSError):
+        # Category provisioning already succeeded. A catalog failure must not make its response ambiguous.
+        pass
+    return response
 
 
 @router.get('/categories/{category_id}', response_model=CategoryResponse)

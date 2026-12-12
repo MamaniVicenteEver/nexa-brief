@@ -13,7 +13,7 @@ def public_edition_file(parts):
         return False
     return (parts[3] == "languages" and locale == parts[4] and locale != "es-419"
             and parts[5] == "revisions" and bool(re.fullmatch(r"rev-\d{3,}", parts[6]))
-            and (parts[7] in {"config.json", "config.publication.json", "lyrics.json", "storyboard.json", "storyboard.publication.json", "song.mp3", "song-with-outro.mp3", "publish.json"}
+            and (parts[7] in {"config.json", "config.publication.json", "lyrics.json", "scene.json", "storyboard.json", "storyboard.publication.json", "song.mp3", "song-with-outro.mp3", "publish.json"}
                  or bool(re.fullmatch(r"thumbnail-[ABC](?:-9x16)?\.(?:jpg|webp)", parts[7]))))
 
 

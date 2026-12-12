@@ -81,6 +81,7 @@ class IdentityMarket(Layer):
     persona_id: str
     market: str
     status: Literal["draft", "approved"]
+    transcription_prompt: str | None = Field(default=None, min_length=1)
     voice: Voice
     channel: Brand
     expression: Expression

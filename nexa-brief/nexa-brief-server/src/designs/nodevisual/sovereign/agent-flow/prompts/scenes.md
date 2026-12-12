@@ -1,29 +1,31 @@
 # Escenas · Sovereign
 
-Entrega la escena con el contrato de componentes (`component_schema: sovereign-components-v1`): el servidor la valida, la convierte a la escena nativa y la compila. Consulta el detalle y el ejemplo de cada componente antes de usarlo; si falta uno que necesitas, informa la brecha.
+No escribes el JSON de la escena. Entregas un plan por recetas (`plan_schema: sovereign-plan-v1`) y el servidor arma la escena con la cámara, las capas, los efectos y las transiciones de cada receta, ajusta su velocidad a la duración del plano y comprueba los mínimos de calidad. Cada error vuelve con su campo exacto: corrígelo y entrega otra vez.
 
-## Escenario y tiempos
+## El plan
 
-- Escenario de 16 x 9 unidades, origen en el centro, y hacia abajo. En vertical (9:16) se ve una franja de unas 5 unidades de ancho: ajusta `portrait` por plano (`x`, `zoom`) y por capa (`x`, `y`, `h`) para que titulares y figuras entren.
-- Plano: `t0`/`t1` globales; capas, `anim`, cámara y efectos en segundos locales del plano. Los planos se solapan durante su transición.
-- Cámara: `camera.keys` con `x`, `y` (punto mirado), `zoom`, `rot`; `camera.shake` para golpes; `drift` para el vaivén de mano. Cada plano se mueve siempre (empuje lento de 1,03 a 1,12, o travelling).
-- `anim` en cualquier capa: claves con `t` y las mismas propiedades en todas (`x`, `y`, `s`, `r`, `o`, `bias`, `bright`, `reveal`). `sway` para vaivén. `depth` da parallax: fondo negativo, figuras positivo.
+- `duracion`: segundos del video (de 40 a 130; si usas música, la duración de la pista o del tramo elegido).
+- `titulo`, `acabado` (look: cortometraje, poster, poster-rwb, trailer, red-black, noir, sepia, clean), `paleta` (soviet, usa, empire, mono, default) y `colores` opcionales para corregir tonos de la paleta (red, gold, paper, ink... en #rrggbb).
+- `bandera`: la bandera del país para los huecos de bandera y el telón (`field`, `stripes`, `stripesDir`, `canton` con estrellas, `emblems` hammer-sickle o star-outline, `ratio`, o `image` con el id de una imagen propia de la bandera).
+- `musica` (obligatoria): `asset_id` de una pista de la lista de esta etapa, `desde` (segundo de la pista donde empieza el video) y `volumen` opcional (0,2 a 1,5). La pista tiene que cubrir todo el video.
+- `final`: fade para fundir a negro al final.
+- `planos`: lista en orden. Cada plano: `id` (p01, p02...), `receta`, `inicio` y `fin` (contiguos: cada plano empieza donde termina el anterior y el último termina en duracion), `imagenes` (hueco a id de tu imagen), `textos` (todos los huecos de texto de la receta; cadena vacía lo oculta), `banderas` (opcional, si un hueco lleva otra bandera), `planos` (para recetas de lente o portal: qué otro plano se ve dentro), `transicion` de entrada.
+- Ajustes después de mirar la revisión: `vertical` (x, y, zoom del encuadre 9:16), `capas` (índice de capa de la receta a parámetros: x, y, h, s, color, anim...), `camara` (reemplaza la cámara), `titular` (añade un titular: texto, estilo relieve o plano, y, alto, color).
 
-## Componentes por función
+La velocidad de cada receta se ajusta sola: un plano puede durar entre 0,4 y 2,5 veces la duración de su receta. Si te sales, el error dice el rango.
 
-- Base: `layers.image` (fit cover para fondos; fit rect con x, y, h para piezas recortadas; mask, flipX, tint, sat), `layers.image-portrait` (foto de archivo con viñeta), `layers.solid`, `layers.flag` (cloth con emblems hammer-sickle o star-outline), `layers.text`, `layers.text-title`.
-- Titulares en relieve: `layers.extrude` (text con \n para dos líneas, font SovereignCJK para chino y japonés, SovereignDisplay para latín y cirílico; color, side, depth, dir, wear). Entrada típica: anim de s 1.25 y o 0 a s 1 y o 1 en 0,35 s, con sacudida de cámara.
-- Atmósfera: `layers.sunburst` (fondo de rayos de cartel, x, y en el foco), `layers.rays` (haces de luz), `layers.smoke` (columnas), `layers.particles` (dust, embers con blend add, debris, sparks, bubbles, fireworks), `layers.flash` (fogonazos en instantes), `layers.searchlight`, `layers.water` (mar o puerto con brillos, horizonte en el borde superior del rectángulo).
-- Acción: `layers.squadron` (formaciones con asset de avión; groups con from, to, dur, size; planes [[0, 0, 1]] para un solo avión grande), `layers.bombs` (mismos from, to y dur que el avión, con at y count), `layers.flames` (hasta 8 focos [x, y, ancho, alto] sobre la pieza que arde), `layers.crumble` (la pieza se parte en trozos desde at, con region y dir).
-- Óptica: `layers.lens` con `shot` (otro plano, `time: local`) o `asset`; lenses con x, y, r del cristal medidos sobre la imagen. Empieza con zoom 4 en el cristal y abre a 1,1.
-- Mapa: `layers.mapboard` con bbox en longitud y latitud, groups por nombre de país de Natural Earth (Russia, China, Japan, North Korea...), arrows con path en lon/lat y t0/t1 (pinza: dos o tres flechas hacia el mismo punto), tokens con asset, at, rise y break, y corners para inclinar el tablero.
-- Transiciones: `crossfade` (con from o to en null funde desde o hacia un color), `fade` (destello blanco), `whip`, `zoomflash`, `ink`, `startear`, `blinds`, `iris`, `glitch` (fallo de señal, ease linear, 0,25–0,35 s), `cut` (corte seco: t0 y t1 a 0,02 s del golpe), `cover-flag` y `cover-cloth` (telón rojo).
-- Acabado: `finish.cortometraje` (película antigua: esquinas de ventanilla, grano, polvo, rayas, temblor y fuga de luz) o `poster`, `noir`, `sepia`; un plano puede corregir su acabado con `finish` (saturation, warmth, contrast, vignette).
+## Ritmo y música
 
-## Ritmo
+La herramienta de música da el pulso y los golpes de una pista, medidos por el servidor en segundos de la pista (resta `desde`). Pon los cortes en los golpes: planos de 2 a 6 s en los bloques de poderío y de 0,5 s en el montaje rápido. Entre bloques usa glitch o zoomflash; varía las transiciones (no tres iguales seguidas).
 
-Corta en los golpes de la música. Planos de 2 a 6 s en la parte narrativa y de 0,5 s en el montaje final; entre bloques usa fallo de señal o destello. Varía las transiciones; no repitas la misma dos veces seguidas.
+## Mínimos que exige el servidor
 
-## Revisión
+Se calculan con la duración y vienen en `minimos` de esta etapa: planos, recetas distintas, imágenes propias distintas, recortes con transparencia, tipos de capa, capas de poderío (escuadrillas, bombas, llamas, relieve, lente, mapa, derrumbe, agua, bandera, reflectores, humo, rayos, estrella...), tipos de transición y planos con texto. El ejemplo de esta etapa es el video del Lejano Oriente completo escrito como plan: úsalo como medida del nivel, no como contenido.
 
-Valida tiempos, solapes y recursos. Inspecciona el centro de cada plano y cada transición en 16:9 y 9:16: titulares completos, piezas sin cortar, ningún texto encima de rostros. Revisa símbolos, banderas y licencias; escucha la música. Personas reales solo con fotografías de archivo de dominio público; sin símbolos extremistas ni banderas del enemigo.
+## Textos
+
+Un solo idioma. Lemas cortos y fuertes, nunca más largos que el límite de su hueco. Ningún texto sobre rostros.
+
+## Después de entregar
+
+El servidor revisa el video en el navegador y arma hojas de contacto con un cuadro por plano en 16:9 y en 9:16. Tendrás que mirarlas todas antes de aprobar o corregir.

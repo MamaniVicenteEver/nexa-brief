@@ -47,9 +47,12 @@
   const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ñ\s]+/g, "").replace(/\s+/g, " ").trim();
   const hasHan = s => /\p{Script=Han}/u.test(s);
   const isChinese = locale => /^zh(?:-|$)/i.test(locale || "");
-  const chineseFont = '"Nexa CJK SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei"';
+  const isTraditional = locale => /^zh-(?:TW|Hant)(?:-|$)/i.test(locale || "");
+  const chineseFont = locale => isTraditional(locale)
+    ? '"Nexa CJK TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei"'
+    : '"Nexa CJK SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei"';
   const chineseKey = s => String(s).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-  let chineseWords;
+  const chineseWords = new Map();
 
   function chineseBreaks(text, words = false) {
     const parts = [...text.matchAll(/\p{Script=Han}|[\u3000-\u303f\uff01-\uff65]|[^\s\p{Script=Han}\u3000-\u303f\uff01-\uff65]+/gu)];
@@ -59,8 +62,9 @@
       opening.test(part[0]) || closing.test(parts[i + 1][0]) ? [] : [part.index + part[0].length]
     ));
     if (words && hasHan(text) && typeof Intl.Segmenter === "function") {
-      chineseWords ||= new Intl.Segmenter("zh-CN", { granularity: "word" });
-      const boundaries = new Set(Array.from(chineseWords.segment(text), part => part.index));
+      const locale = isTraditional(document.documentElement.lang) ? "zh-TW" : "zh-CN";
+      if (!chineseWords.has(locale)) chineseWords.set(locale, new Intl.Segmenter(locale, { granularity: "word" }));
+      const boundaries = new Set(Array.from(chineseWords.get(locale).segment(text), part => part.index));
       return [0, ...breaks.filter(at => boundaries.has(at)), text.length];
     }
     return [0, ...breaks, text.length];
@@ -405,9 +409,13 @@
        un fallback que cambia en pleno plano produce un salto de tamaño y de glifos. */
     const fontWaitMs = 10000;
     const fontLoads = [...new Set([...(C.fonts?.load || []), ...fonts])].map(f => wait(doc.fonts.load(f).catch(() => {}), fontWaitMs));
-    if (chinese) fontLoads.push(doc.fonts.load('700 40px "Nexa CJK SC"', "万维网字幕").then(faces => {
-      if (!faces.length) throw new Error("[kit] No se pudo cargar la fuente de chino simplificado");
-    }));
+    if (chinese) {
+      const traditional = isTraditional(C.locale);
+      const font = traditional ? "Nexa CJK TC" : "Nexa CJK SC";
+      fontLoads.push(doc.fonts.load(`700 40px "${font}"`, traditional ? "全球資訊網字幕" : "万维网字幕").then(faces => {
+        if (!faces.length) throw new Error(`[kit] No se pudo cargar la fuente ${font}`);
+      }));
+    }
     const imgs = new Set();
     const firstFrameImgs = new Set();
     const vids = new Set();
@@ -696,5 +704,5 @@
 
   window.Kit = { register, family, registry, fonts, catalog, resolveParams, boot, el, image, loaded, video, loadedVideos, makeStage, deepMerge,
                  clamp, lerp, inv, ease, prog, rng, hash, norm, wordsOf, findAnchor, captionChunks,
-                 hasHan, chineseFont, chineseKey, chineseBreaks, wrapChinese };
+                 hasHan, get chineseFont() { return chineseFont(document.documentElement.lang); }, chineseKey, chineseBreaks, wrapChinese };
 })();

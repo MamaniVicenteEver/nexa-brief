@@ -1,0 +1,26 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "platforms_v1",
+  "piece": "platforms",
+  "locale": "zh-TW",
+  "status": "draft",
+  "intent": "為臺灣與海外繁體中文觀眾撰寫在地化的影片資訊。",
+  "templates": {
+    "facebook": "{主要事實與影響}",
+    "tiktok": "{主題}。{具體問題}？"
+  },
+  "examples": [
+    "全球資訊網如何從實驗室走進日常生活？"
+  ],
+  "conventions": [
+    "用臺灣常見的詞彙寫標題、說明及搜尋標籤。",
+    "保留原始連結、作者署名及授權資訊。"
+  ],
+  "sounds_false": [
+    "與內容無關的標籤",
+    "逐字照搬其他地區的文案"
+  ],
+  "overrides": {
+    "name": "繁體中文科技紀錄片文案"
+  }
+}

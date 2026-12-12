@@ -96,3 +96,33 @@ En ambos mundos, `flags` elige una bandera por su ID (`flag: "eeuu"`, `"urss"` o
 - Generación: `kit/arte/gen.sh <id>` usa Codex local (`gpt-6.1-terra`, esfuerzo xhigh, image_gen nativo), una imagen por sesión; después `tools/prep_art.py` pasa PNG → WebP y escribe `_art.json`. En el servidor el image_gen de Codex está bloqueado: generar en la máquina local.
 - Reglas del arte: personas inventadas, sin texto ni marcas de agua, sin esvásticas, runas SS, águilas ni símbolos extremistas reales; las banderas de las maquetas son rojas lisas. Los emblemas de bando salen de `emblems/` (SVG propios).
 - Las 39 láminas del demo sirven para cualquier video del frente oriental 1941-1945. Para otras guerras: nuevos lotes con los mismos estilos.
+
+## Escenarios del Pacífico (réplica «Japan 1941»)
+
+Veintiún escenarios reutilizables salen del guion de muestra `showcase/japan-1941.story.json`, una copia del video `japan-1941` hecha solo con arte de la plantilla. Se usan como cualquier escenario: `{"recipe": "sets.<nombre>", "t0", "t1", "data": {}}`. Con `data` vacío se reproduce el plano. `data.replace` (`{texto actual: texto nuevo}`) cambia rótulos, `data.images` (`{id actual: id nuevo}`) cambia fotos y recortes, y cualquier clave de su `data` (`camera`, `beats`, `layers`, `clips`, `bg`…) se sustituye entera. Los tiempos internos son relativos al inicio del plano y se escalan con su duración.
+
+| escenario | mundo | qué hace |
+|---|---|---|
+| `paint-emblem` | globo | relieve oscuro, emblema pintado a pincel, aro de tinta y tinta roja que se expande |
+| `axis-map` | globo | mapa claro con bloque de países en carmesí, insignia y águila |
+| `flight-east` | globo | vuelo rasante hasta el horizonte curvo con neblina (`bg` = cielo) |
+| `rising-sun` | globo | sol rojo que sale en el horizonte y letras 3D de pie sobre el terreno |
+| `bands` | globo | cinco bandas curvas que convergen sobre un punto; la cámara pasa a cenital |
+| `asia-ink` | globo | tinta sobre países recortados (`clip`), rayos del sol naciente y aviones que salen |
+| `leader-card` | pantalla | tarjeta del dirigente: rojo con rayos y luego papel, kanji, cargo, nombre y país |
+| `place-stamp` | archivo | montaje de archivo con sello carmesí «año / LUGAR» abajo a la izquierda |
+| `year-blots` | pantalla | manchas de tinta en forma de árbol y un año que cambia a otro |
+| `embargo-board` | pantalla | cielo, bandera que flamea, retrato en tinta, frases que entran girando y caída de cámara |
+| `oil-embargo` | maqueta | bandera que se tiende como suelo, franjas que se vuelven oleoductos, «L●SES», 90 % → 0, filas de bombas de petróleo y aviones |
+| `zeros-attack` | maqueta | cazas entre nubes, pasada cercana y suelta de una bomba |
+| `newspaper` | pantalla | periódico compuesto que entra girando sobre otra hoja |
+| `film-gate` | archivo | plano visto a través de un visor de esquinas redondeadas |
+| `production-drive` | pantalla | fondo teal con motor de avión, esquirlas con archivo y titular de cinco líneas |
+| `military-mfg` | pantalla | destello, estarcido que se quema sobre rayado y bombas 3D que caen |
+| `ordnance-table` | maqueta | bombas, proyectiles y fuselaje 3D sobre suelo rayado |
+| `aviation-counter` | pantalla | avión que se acerca, rótulo estarcido, esfera, iconos y contador |
+| `production-levels` | pantalla | cadena de montaje con vehículos y cifra que sube |
+| `line-chart` | pantalla | titular en tres líneas y gráfica de línea que se dibuja |
+| `soldier-sheet` | pantalla | soldado dibujado que gira en cinco poses, sello diagonal, ficha y fundido a blanco |
+
+Arte que trae la plantilla para estos escenarios: `cut-zero-side`, `cut-zero-34`, `cut-corsair`, `cut-sherman`, `cut-soldier-1` a `cut-soldier-5`, `cut-hirohito`, `cut-fdr`, `bg-clouds`, `bg-cloudbank` y fotos de archivo de dominio público (`arc-*`), con su licencia en `licencias.json`.

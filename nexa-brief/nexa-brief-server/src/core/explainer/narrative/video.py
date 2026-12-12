@@ -13,6 +13,11 @@ from pathlib import Path
 from src.core.explainer.narrative.models import NarrativeStrategy
 
 
+# Diseños que cuentan poderío, no una historia: no llevan arco narrativo ni sus reglas
+# (acto «pregunta», cifra roja/amarilla, miniatura C). Aunque un video viejo la traiga grabada, no se aplica.
+NARRATIVE_FREE_DESIGNS = frozenset({"sovereign-reel"})
+
+
 @dataclass(frozen=True)
 class RecordedNarrative:
     narrative_id: str | None = None
@@ -35,6 +40,8 @@ def _active_config(config: dict) -> dict:
 
 def recorded(video_dir: Path) -> RecordedNarrative:
     config = _active_config(_read(video_dir / "assets" / "config.json"))
+    if config.get("design") in NARRATIVE_FREE_DESIGNS:
+        return RecordedNarrative()
     manifest = _read(video_dir / "manifest.json")
     pick = lambda key: config.get(key) or manifest.get(key) or None  # noqa: E731
     return RecordedNarrative(pick("narrative_id"), pick("narrative_label"), pick("title_level"))

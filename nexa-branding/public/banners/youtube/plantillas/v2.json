@@ -1,0 +1,143 @@
+{
+  "id": "v2",
+  "name": "V2 Bronce",
+  "channel": "nodehistory",
+  "attributes": {
+    "accent": "#82694b",
+    "paper": "#eee3cd",
+    "slant": "0.2109",
+    "axis-y": "750.8",
+    "line-width": "7",
+    "gap-extend": "40",
+    "tag-h": "26",
+    "tag-size": "23",
+    "tag-pad": "9",
+    "tag-font": "Barlow Semi Condensed",
+    "tag-weight": "700",
+    "topic-font": "Barlow",
+    "topic-weight": "500",
+    "topic-spacing": "0.04em",
+    "rough": "30",
+    "grain-rgb": "0.28 0.2 0.12",
+    "stain-rgb": "0.45 0.31 0.16",
+    "speck-color": "#3a2914",
+    "vignette-color": "#5a3e1e",
+    "strip-top": "400",
+    "strip-bottom": "1050",
+    "grade": "sepia(0.16) saturate(0.92) contrast(1.04)",
+    "print-opacity": "0.3",
+    "line-overhang": "70",
+    "tick-width": "5.5",
+    "connector": "26",
+    "tag-gap": "7",
+    "connector-width": "4.5",
+    "title-font": "Barlow Condensed",
+    "title-weight": "800",
+    "brand": "NODE",
+    "topic": "HISTORY",
+    "title-cap": "118",
+    "title-center": "1280",
+    "title-scale-x": "1",
+    "title-base": "725",
+    "box-top": "772",
+    "box-h": "56",
+    "topic-cap": "38",
+    "seed": "1453",
+    "box-fg": "#f6ecd6",
+    "tag-fg": "#fffaf0",
+    "left-lines": "507,720,890,1060",
+    "right-lines": "1500,1670,1850,2053",
+    "ticks": "1190:+13,1243,1317,1370",
+    "tick-top": "734",
+    "tag-bg": "#82694b",
+    "box-bg": "#82694b",
+    "line-color": "#82694b",
+    "title-color": "#82694b"
+  },
+  "panels": [
+    {
+      "side": "left",
+      "year": "2560 BC",
+      "label": "Pirámides y Esfinge de Guiza · David Roberts",
+      "src": "img/nodehistory/2560ac-piramides.jpg",
+      "focus": "34% 50%",
+      "tag-at": "838"
+    },
+    {
+      "side": "left",
+      "year": "44 BC",
+      "label": "La muerte de César · Vincenzo Camuccini",
+      "src": "img/nodehistory/44ac-cesar.jpg",
+      "focus": "40% 74%",
+      "zoom": "1.35",
+      "tag-at": "722"
+    },
+    {
+      "side": "left",
+      "year": "1066",
+      "label": "Tapiz de Bayeux, muerte de Haroldo",
+      "src": "img/nodehistory/1066-bayeux.jpg",
+      "focus": "14% 50%",
+      "tag-at": "842"
+    },
+    {
+      "side": "left",
+      "year": "1453",
+      "label": "Entrada de Mehmed II en Constantinopla · Fausto Zonaro",
+      "src": "img/nodehistory/1453-constantinopla.jpg",
+      "focus": "52% 50%",
+      "tag-at": "684"
+    },
+    {
+      "side": "right",
+      "year": "1789",
+      "label": "Toma de la Bastilla · Jean-Pierre Houël",
+      "src": "img/nodehistory/1789-bastilla.jpg",
+      "focus": "30% 45%",
+      "tag-at": "792"
+    },
+    {
+      "side": "right",
+      "year": "1824",
+      "label": "Batalla de Ayacucho · Martín Tovar y Tovar",
+      "src": "img/nodehistory/1824-ayacucho.jpg",
+      "focus": "66% 45%",
+      "tag-at": "850"
+    },
+    {
+      "side": "right",
+      "year": "1916",
+      "label": "Trinchera en el Somme · John Warwick Brooke",
+      "src": "img/nodehistory/1916-somme.jpg",
+      "focus": "72% 40%",
+      "grade": "grayscale(1) sepia(0.5) contrast(1.08)",
+      "tag-at": "662"
+    },
+    {
+      "side": "right",
+      "year": "1969",
+      "label": "Buzz Aldrin en la Luna · Neil Armstrong, NASA",
+      "src": "img/nodehistory/1969-luna.jpg",
+      "focus": "40% 22%",
+      "grade": "grayscale(1) sepia(0.45) contrast(1.05)",
+      "tag-at": "652"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Barlow",
+      "weight": "500",
+      "src": "fonts/barlow-latin-500-normal.woff2"
+    },
+    {
+      "family": "Barlow Condensed",
+      "weight": "800",
+      "src": "fonts/barlow-condensed-latin-800-normal.woff2"
+    },
+    {
+      "family": "Barlow Semi Condensed",
+      "weight": "700",
+      "src": "fonts/barlow-semi-condensed-latin-700-normal.woff2"
+    }
+  ]
+}

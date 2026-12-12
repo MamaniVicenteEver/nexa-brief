@@ -6,7 +6,10 @@ export function useCreateCategory() {
   return useMutation({
     mutationFn: createCategory,
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["categories"] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["categories"] }),
+        queryClient.invalidateQueries({ queryKey: ["editorial-capabilities"] }),
+      ]);
     },
   });
 }

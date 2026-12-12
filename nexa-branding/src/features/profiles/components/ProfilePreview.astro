@@ -27,16 +27,20 @@ const name = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook',
     <small>{text(locale, 'Vista de identidad', 'Identity preview')}</small>
   </div>
   {(platform === 'youtube' || platform === 'facebook') && (
-    <div class="profile-preview__banner">
-      <span>NODE MEDIA NETWORK</span>
-      <strong>{channel.name}</strong>
-      <p>{channel.category[locale]}</p>
-    </div>
+    <>
+      <div class="profile-preview__banner" data-default-banner>
+        <span>NODE MEDIA NETWORK</span>
+        <strong>{channel.name}</strong>
+        <p>{channel.category[locale]}</p>
+      </div>
+      <img class="profile-preview__banner-image" data-custom-banner alt="" hidden />
+    </>
   )}
   <div class="profile-preview__head">
     <img
       class="profile-preview__avatar"
       src={medallionUrl(channel.id)}
+      data-original-src={medallionUrl(channel.id)}
       alt=""
       width="96"
       height="96"
@@ -47,15 +51,13 @@ const name = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook',
         {social.handle || text(locale, 'Perfil en preparación', 'Profile in preparation')}
       </p>
       <p class="profile-preview__bio">{intro}</p>
-      {
-        invitation && (
-          <p class="profile-preview__bio">
-            <strong>{invitation.title}</strong>
-            <br />
-            {invitation.body}
-          </p>
-        )
-      }
+      {invitation && (
+        <p class="profile-preview__bio">
+          <strong>{invitation.title}</strong>
+          <br />
+          {invitation.body}
+        </p>
+      )}
     </div>
   </div>
   <div class="profile-preview__nav" aria-hidden="true">

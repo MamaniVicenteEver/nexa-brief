@@ -9,7 +9,7 @@ PREFIX = 'frontline-briefing.'
 DEFAULT_DURATIONS = {'crossfade': 0.6, 'dip': 0.6, 'whip': 0.5, 'flash': 0.35,
                      'zoom': 0.5, 'ink': 0.9, 'fog': 1.8, 'fog-quick': 1.0,
                      'clouds': 1.4, 'bars': 1.0, 'cloth': 0.7, 'blood': 2.4}
-LOOKS = ('clean', 'sepia', 'color', 'archive', 'archive-heavy')
+LOOKS = ('clean', 'sepia', 'color', 'archive', 'archive-heavy', 'pacific', 'teal')
 COLOR = {'type': 'string', 'pattern': r'^#[0-9a-fA-F]{6}$'}
 NUMBER = {'type': 'number'}
 

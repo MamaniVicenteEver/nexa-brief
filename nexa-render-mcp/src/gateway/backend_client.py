@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from typing import Literal, get_args
 
 import httpx
 
@@ -13,15 +14,23 @@ _COMPONENT_TYPE = r"[a-z][a-z0-9_.-]{1,79}"
 _DESIGN_CONTEXT_PATH = re.compile(r"^/design-context/(?:vida-en-escena|promo-silhouette|sovereign-reel|frontline-briefing)/(?:stages/(?:research|script|media|scenes|publication)|components(?:/[A-Za-z0-9][A-Za-z0-9_.-]{0,127})?)$")
 _DESIGN_CONTEXT_PAGE = re.compile(r"^/design-context/(?:vida-en-escena|promo-silhouette|sovereign-reel|frontline-briefing)/components$")
 _GET_JOB_PATH = re.compile(
-    rf"^/jobs/{_JOB_ID}(?:/(?:instrucciones|resultado|avance|catalogo-piezas(?:/{_COMPONENT_TYPE})?))?$"
+    rf"^/jobs/{_JOB_ID}(?:/(?:instrucciones|resultado|avance|catalogo-piezas(?:/{_COMPONENT_TYPE})?"
+    rf"|recetas/[0-9]{{1,2}}|musica/[A-Za-z0-9_-]{{4,64}}|revision/(?:16x9|9x16)/[0-9]{{1,2}}))?$"
 )
-_POST_JOB_PATH = re.compile(rf"^/jobs/{_JOB_ID}/(?:investigacion|guion|medios|escenas|publicacion|reanudar)$")
+_POST_JOB_PATH = re.compile(rf"^/jobs/{_JOB_ID}/(?:investigacion|guion|medios|escenas|revision|publicacion|reanudar)$")
 _MOTION_CORRECTION_PATH = re.compile(r"^/jobs/motion-p-[a-f0-9]{32}/correccion$")
 _MOTION_PUBLICATION_PATH = re.compile(r"^/jobs/motion-l-[a-f0-9]{12}/motion-publication$")
 _MOTION_CONTEXT_PATH = re.compile(r"^/motion/context/[a-z][a-z0-9-]{1,63}/(?:audio|brief|research|script|media|publication)$")
-_LOCALIZATION_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/(?:en-US|pt-BR)$")
-_LOCALIZATION_CONTEXT_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/(?:en-US|pt-BR)/contexto$")
-_LOCALIZATION_SUBMISSION_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/(?:en-US|pt-BR)/entrega$")
+EditionLocale = Literal["en-US", "pt-BR", "zh-CN", "zh-TW"]
+ExternalEditionScope = Literal["en-US", "pt-BR", "zh-CN", "zh-TW", "zh-both"]
+EDITION_LOCALES = get_args(EditionLocale)
+_EDITION_LOCALE_PATH = r"[a-z]{2}-[A-Z]{2}"
+_LOCALIZATION_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/{_EDITION_LOCALE_PATH}$")
+_EDITION_BATCH_PATH = re.compile(rf"^/jobs/{_JOB_ID}/edition-batch$")
+_EDITION_SCOPE_PATH = rf"(?:{_EDITION_LOCALE_PATH}|zh-both)"
+_LOCALIZATION_CONTEXT_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/{_EDITION_SCOPE_PATH}/contexto$")
+_LOCALIZATION_STATUS_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/{_EDITION_SCOPE_PATH}$")
+_LOCALIZATION_SUBMISSION_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/{_EDITION_SCOPE_PATH}/entrega$")
 _COMPONENT_PAGE_PATH = re.compile(rf"^/jobs/{_JOB_ID}/catalogo-piezas$")
 _IMAGE_STAGE_PATH = re.compile(r"^/images/designs/[a-z][a-z0-9_-]{0,127}/stages/[a-z][a-z0-9_]{0,63}$")
 _IMAGE_JOB = r"ijob_[a-f0-9]{32}"
@@ -48,10 +57,15 @@ class Backend:
         allowed = (
             method == "GET" and path in {"/catalogo", "/catalog-unified", "/capabilities", "/images/catalog", "/images/capabilities"}
             or method == "POST" and path in {"/jobs", "/creation-status", "/images/jobs", "/images/creation-status"}
+            or method == "POST" and path in {
+                "/studio-editions/context", "/studio-editions/deliver", "/studio-editions/status",
+            }
             or method == "GET" and bool(_GET_JOB_PATH.fullmatch(path) or _MOTION_CONTEXT_PATH.fullmatch(path) or _DESIGN_CONTEXT_PATH.fullmatch(path))
             or method == "POST" and bool(_POST_JOB_PATH.fullmatch(path) or _MOTION_CORRECTION_PATH.fullmatch(path)
                                          or _MOTION_PUBLICATION_PATH.fullmatch(path))
-            or method in {"GET", "POST"} and bool(_LOCALIZATION_PATH.fullmatch(path))
+            or method in {"GET", "POST"} and bool(_EDITION_BATCH_PATH.fullmatch(path))
+            or method == "GET" and bool(_LOCALIZATION_STATUS_PATH.fullmatch(path))
+            or method == "POST" and bool(_LOCALIZATION_PATH.fullmatch(path))
             or method == "GET" and bool(_LOCALIZATION_CONTEXT_PATH.fullmatch(path))
             or method == "POST" and bool(_LOCALIZATION_SUBMISSION_PATH.fullmatch(path))
             or method == "GET" and bool(_IMAGE_STAGE_PATH.fullmatch(path))

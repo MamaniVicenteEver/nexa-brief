@@ -1,0 +1,127 @@
+{
+  "id": "v3",
+  "name": "V3 Bosque",
+  "channel": "nodehistory",
+  "attributes": {
+    "accent": "#c3a67e",
+    "paper": "#172a22",
+    "slant": "0.2109",
+    "axis-y": "750.8",
+    "line-width": "6",
+    "gap-extend": "44",
+    "tag-h": "24",
+    "tag-size": "22",
+    "tag-pad": "8",
+    "tag-font": "Barlow Semi Condensed",
+    "tag-weight": "700",
+    "topic-font": "Barlow",
+    "topic-weight": "500",
+    "topic-spacing": "0.05em",
+    "rough": "32",
+    "grain-rgb": "0.75 0.66 0.45",
+    "stain-rgb": "0.16 0.3 0.22",
+    "speck-color": "#0a1410",
+    "vignette-color": "#050b08",
+    "strip-top": "380",
+    "strip-bottom": "1070",
+    "grade": "grayscale(0.25) sepia(0.35) contrast(1.1) brightness(0.8)",
+    "print-opacity": "0.3",
+    "line-overhang": "70",
+    "tick-width": "5",
+    "connector": "26",
+    "tag-gap": "7",
+    "connector-width": "4.5",
+    "title-font": "Barlow Condensed",
+    "title-weight": "800",
+    "brand": "NODE",
+    "topic": "HISTORY",
+    "title-cap": "104",
+    "title-center": "1280",
+    "title-scale-x": "1",
+    "title-base": "728",
+    "box-top": "772",
+    "box-h": "50",
+    "topic-cap": "34",
+    "seed": "1789",
+    "title-color": "#f3f0e8",
+    "box-bg": "#c3a67e",
+    "box-fg": "#172a22",
+    "tag-bg": "#c3a67e",
+    "tag-fg": "#172a22",
+    "line-color": "#c3a67e",
+    "left-lines": "607,812,1010@650-",
+    "right-lines": "1550@-840,1740,1940",
+    "ticks": "1196:+13,1248,1312,1364",
+    "tick-top": "738"
+  },
+  "panels": [
+    {
+      "side": "left",
+      "year": "2560 BC",
+      "label": "Pirámides y Esfinge de Guiza · David Roberts",
+      "src": "img/nodehistory/2560ac-piramides.jpg",
+      "focus": "34% 50%",
+      "tag-at": "650",
+      "connector": "10"
+    },
+    {
+      "side": "left",
+      "year": "547",
+      "label": "Justiniano y su corte, mosaico de San Vital, Rávena",
+      "src": "img/nodehistory/547-justiniano.jpg",
+      "focus": "48% 50%",
+      "tag-at": "706"
+    },
+    {
+      "side": "left",
+      "year": "1066",
+      "label": "Tapiz de Bayeux, muerte de Haroldo",
+      "src": "img/nodehistory/1066-bayeux.jpg",
+      "focus": "14% 50%",
+      "tag-at": "838"
+    },
+    {
+      "side": "right",
+      "year": "1789",
+      "label": "Toma de la Bastilla · Jean-Pierre Houël",
+      "src": "img/nodehistory/1789-bastilla.jpg",
+      "focus": "30% 45%",
+      "tag-at": "842"
+    },
+    {
+      "side": "right",
+      "year": "1800",
+      "label": "Napoleón cruzando los Alpes · Jacques-Louis David",
+      "src": "img/nodehistory/1800-napoleon.jpg",
+      "focus": "48% 28%",
+      "tag-at": "700"
+    },
+    {
+      "side": "right",
+      "year": "1969",
+      "label": "Buzz Aldrin en la Luna · Neil Armstrong, NASA",
+      "src": "img/nodehistory/1969-luna.jpg",
+      "focus": "40% 22%",
+      "grade": "grayscale(0.7) sepia(0.4) contrast(1.05) brightness(0.95)",
+      "tag-at": "640",
+      "connector": "10"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Barlow",
+      "weight": "500",
+      "src": "fonts/barlow-latin-500-normal.woff2"
+    },
+    {
+      "family": "Barlow Condensed",
+      "weight": "800",
+      "src": "fonts/barlow-condensed-latin-800-normal.woff2"
+    },
+    {
+      "family": "Barlow Semi Condensed",
+      "weight": "700",
+      "src": "fonts/barlow-semi-condensed-latin-700-normal.woff2"
+    }
+  ]
+}

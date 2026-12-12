@@ -1,7 +1,7 @@
 // Frontline · capas de composición: imagen (cover/contain), formas (rect, rayos, cruz-marco, disco, mancha, chevrón), barras diagonales y ciudad low-poly.
 import * as THREE from '../vendor/three.module.js';
 import { imageMaterial, color, BARS_OPACITY } from '../core/materials.js';
-import { distress } from '../core/text.js';
+import { distress, roundRect } from '../core/text.js';
 import { FOG_PARS_VERT, FOG_VERT, FOG_PARS_FRAG, FOG_FRAG } from '../core/glsl.js';
 import { sample, ease, rng, DEG, lerp } from '../core/anim.js';
 import { prep, standard, snapshot, aspectOf } from './common.js';
@@ -104,6 +104,54 @@ async function drawShape(A, d, S) {
       break;
     }
     case 'emblem': { const em = await emblemTinted(A, d.emblem, Math.min(W, H), d.color); g.drawImage(em, (W - Math.min(W, H)) / 2, (H - Math.min(W, H)) / 2); break; }
+    case 'hatch': {
+      // rayado de suelo de taller: líneas paralelas inclinadas (angle en grados, gap y line en px de diseño)
+      const a = (d.angle ?? 35) * Math.PI / 180, gap = (d.gap ?? 26) * k, lw = (d.line ?? 9) * k, R = Math.hypot(W, H);
+      if (d.bg) { g.fillStyle = d.bg; g.fillRect(0, 0, W, H); }
+      g.save(); g.translate(W / 2, H / 2); g.rotate(a); g.fillStyle = col;
+      for (let x = -R; x < R; x += gap) g.fillRect(x, -R, lw, 2 * R);
+      g.restore(); break;
+    }
+    case 'gate': {
+      // visor de proyector o mirilla: negro alrededor de una ventana de esquinas redondeadas con borde suave
+      const m = (d.margin ?? 0.06) * Math.min(W, H), r = (d.radius ?? 0.22) * Math.min(W, H), soft = (d.soft ?? 0.03) * Math.min(W, H);
+      g.fillStyle = col; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'destination-out';
+      g.filter = `blur(${Math.max(0, soft)}px)`; g.fillStyle = '#000'; roundRect(g, m, m, W - 2 * m, H - 2 * m, r); g.fill();
+      g.filter = 'none'; g.globalCompositeOperation = 'source-over'; break;
+    }
+    case 'dial': {
+      // esfera de manómetro: anillos y marcas finas (fondo de contadores)
+      const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 4; g.strokeStyle = col; g.lineWidth = (d.line ?? 3) * k;
+      for (const f of [1, 0.93, 0.62]) { g.beginPath(); g.arc(cx, cy, R * f, 0, Math.PI * 2); g.stroke(); }
+      const n = d.ticks ?? 60;
+      for (let i = 0; i <= n; i++) {
+        const a = Math.PI * (0.75 + 1.5 * i / n), long = i % 5 === 0, r0 = R * (long ? 0.74 : 0.8);
+        g.lineWidth = (long ? 5 : 2) * k; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * R * 0.9, cy + Math.sin(a) * R * 0.9); g.stroke();
+      }
+      break;
+    }
+    case 'line': {
+      // gráfica de línea: points [[x 0..1, y 0..1], ...] (y hacia arriba), punto en cada extremo
+      const pts = (d.points || [[0, 0.5], [1, 0.5]]).map(([x, y]) => [x * W, (1 - y) * H]);
+      const lw = (d.line ?? 8) * k; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = col;
+      const pad = lw * 1.6; g.save(); g.translate(pad, pad); g.scale((W - 2 * pad) / W, (H - 2 * pad) / H);
+      g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
+      for (const i of d.dots ?? [0, pts.length - 1]) { const [x, y] = pts[i] || []; if (x === undefined) continue; g.beginPath(); g.arc(x, y, lw * 1.2, 0, Math.PI * 2); g.fill(); }
+      g.restore(); break;
+    }
+    case 'blots': {
+      // manchas de tinta altas (siluetas de árbol) en fila: transiciones de fecha
+      const r = rng(d.seed ?? 5), n = d.count ?? 5;
+      for (let i = 0; i < n; i++) {
+        const cx = W * (i + 0.5) / n + (r() - 0.5) * W * 0.04, top = H * (0.08 + r() * 0.12), bw = W / n * (0.7 + r() * 0.25);
+        for (let j = 0; j < 90; j++) {
+          const yy = top + r() ** 0.7 * H * 0.62, spread = bw * 0.5 * Math.sin(Math.PI * Math.min(1, (yy - top) / (H * 0.6))) ** 0.6;
+          const rad = bw * (0.05 + r() * 0.1); g.beginPath(); g.arc(cx + (r() - 0.5) * 2 * spread, yy, rad, 0, Math.PI * 2); g.fill();
+        }
+        g.fillRect(cx - bw * 0.02, top + H * 0.55, bw * 0.04, H * 0.3);
+      }
+      break;
+    }
     default: g.fillRect(0, 0, W, H);
   }
   if (d.distress) distress(g, W, H, d.distress, d.seed ?? 13);

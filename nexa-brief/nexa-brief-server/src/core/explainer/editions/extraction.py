@@ -6,6 +6,7 @@ import re
 
 from src.core.editions.strings import extract_strings
 from src.core.localization.texts import TextEntry, TextMemory, TextTable, names
+from .adapters import for_design
 from .alignment import align, source_cues
 from .io import read, safe
 from .text_defaults import materialize
@@ -70,7 +71,12 @@ def chapter_segment_ids(script, lyrics, chapters):
 
 def extract(production, edition, *, source_identity: dict | None = None) -> Extracted:
     script = read(safe(production, "assets/script.json"))
-    storyboard, materialized = materialize(read(safe(production, "assets/storyboard.json")), edition.localizable, production=production)
+    adapter = for_design(edition.design_id)
+    if adapter:
+        storyboard, materialized = adapter.source_storyboard(production), {}
+    else:
+        storyboard, materialized = materialize(read(safe(production, "assets/storyboard.json")),
+                                               edition.localizable, production=production)
     lyrics = read(safe(production, "assets/lyrics.json"))
     raw = extract_strings(script, storyboard, edition.localizable)
     table = TextTable(source_locale=edition.source_locale, source_revision=edition.source_revision, entries={})
@@ -120,7 +126,10 @@ def extract(production, edition, *, source_identity: dict | None = None) -> Extr
                                       preserve_names=[n for n in sorted(protected) if n in entry["text"]],
                                       check_facts=entry["type"] != "substring:text")
         pointers[key] = pointer
-    cues, _ = source_cues(script, storyboard, lyrics, visual_params=edition.locale == "zh-CN")
+    if adapter:
+        cues = {}
+    else:
+        cues, _ = source_cues(script, storyboard, lyrics, visual_params=edition.locale in {"zh-CN", "zh-TW"})
     for key, entry in table.entries.items():
         if entry.type.startswith("substring:") and entry.substring_of is None and key.startswith("scene."):
             scene = ".".join(key.split(".")[:2])

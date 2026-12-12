@@ -26,7 +26,7 @@ logger = structlog.get_logger(__name__)
 STAGES = ["investigacion", "guion", "medios", "escenas", "publicacion", "listo"]
 TOOL_FOR = {"investigacion": "entregar_investigacion", "guion": "entregar_guion",
             "medios": "entregar_medios", "escenas": "entregar_escenas",
-            "publicacion": "entregar_publicacion"}
+            "revision": "entregar_revision", "publicacion": "entregar_publicacion"}
 FAR_FUTURE = "2099-01-01T00:00:00+00:00"
 _BAD = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f<>]")
 _TASKS: dict[str, asyncio.Task] = {}
@@ -114,7 +114,7 @@ async def open_record(producer, rec: dict) -> dict:
 
 def public_status(rec: dict) -> dict:
     stage, wait, audio = rec.get("agente_stage"), rec.get("agente_wait"), rec.get("agente_audio", "none")
-    progress = {"investigacion": 5, "guion": 20, "medios": 45, "escenas": 70, "publicacion": 90, "listo": 100}.get(stage, 0)
+    progress = {"investigacion": 5, "guion": 20, "medios": 45, "escenas": 70, "revision": 85, "publicacion": 90, "listo": 100}.get(stage, 0)
     out = {"etapa": stage, "progreso": progress}
     if rec.get("agente_msg"):
         out["mensaje"] = rec["agente_msg"]
@@ -441,6 +441,9 @@ async def deliver_media(producer, rec, items: list[dict], clips: list[dict] | No
 async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[dict] | None = None, *,
                                 finalize: bool = True, generated_images: dict[str, bytes] | None = None) -> dict:
     design_adapter = adapter(rec)
+    guard = getattr(design_adapter, "before_media", None)
+    if guard is not None:
+        guard(rec)  # p. ej. Sovereign: el asistente mira todas las hojas de recetas antes de pedir arte
     limits = design_adapter.media_limits()
     root = root_of(producer, rec)
     media_dir = root / "assets/media"

@@ -26,7 +26,12 @@ def copy_for_platform(summary: VideoSummary | Mapping[str, Any], platform: str) 
     data = summary.model_dump() if isinstance(summary, VideoSummary) else dict(summary)
     language = data.get("language") or None
 
-    copy = (data.get("platform_copies") or {}).get(platform)
+    copies = data.get("platform_copies") or {}
+    copy = copies.get(platform)
+    if not copy and platform == "youtube_shorts":
+        # Older explainer packages have a YouTube copy but no separate Shorts
+        # entry. Keep an explicit Shorts copy when present.
+        copy = copies.get("youtube")
     if copy:
         return PlatformCopy(copy.get("title") or "", copy.get("description") or "", list(copy.get("tags") or []), language)
 

@@ -41,6 +41,15 @@ class CodexBuild:
 # workspace writes, private paths, symlinks, environment and network denial.
 # A different binary, kernel or policy fails closed until separately reviewed.
 APPROVED_BUILDS: tuple[CodexBuild, ...] = (
+    # Native synthetic tool and process tests, 2026-12-11; prompt-only queries.
+    CodexBuild(
+        executable=Path("/home/alfred/.local/lib/node_modules/@openai/codex/bin/codex.js"),
+        executable_sha256="61b0194f3bb6534439c8d26a3ed57d0805f84b884588b761795323eeb92fcf70",
+        native_binary=Path("/home/alfred/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"),
+        native_sha256="b93f6811d3f653f0fb83be4050d857fb9abbb111dfa2ce160563327daff7f306",
+        kernel_release="7.0.0-44-generic",
+        policy_sha256="4e928044aa32bbca7745a1a66e175fde558635005df9e9724640d2b7b8cf9706",
+    ),
     # Native matrix and independent replay, 2026-11-13; prompt-only queries.
     CodexBuild(
         executable=Path("/home/alfred/.local/lib/node_modules/@openai/codex/bin/codex.js"),

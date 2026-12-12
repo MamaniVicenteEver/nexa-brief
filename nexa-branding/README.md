@@ -46,3 +46,9 @@ Los siete perfiles de YouTube proceden de la captura y el texto suministrados po
 - [Verificación](docs/verification.md)
 
 Los archivos históricos y exploraciones gráficas se conservan como recursos; la fuente activa de los canales es `src/features/channels/data/channels.json`. El código de la aplicación antigua se respalda fuera del proyecto antes de retirarlo.
+
+## Configuración visual
+
+La página `/configuracion/` permite elegir, por canal, una portada y una imagen de perfil. El diseño y el emblema actuales son los valores predeterminados. El nombre del canal se adapta a la plantilla; los colores y las imágenes siguen correspondiendo al modelo elegido. Los cambios se guardan en `data/visual-settings.json` y se comparten con quienes acceden al sitio. Esta instalación no dispone de autenticación de edición: cualquier persona con acceso al sitio puede cambiar la configuración.
+
+La aplicación se sirve con `npm start`, que ofrece el sitio compilado y la API de configuración. Después de modificar JSON de plantilla o el catálogo de canales, `npm run render:banners` regenera las imágenes por canal con Chrome/Chromium; después ejecuta `npm run build` para actualizar los archivos públicos. El laboratorio de formatos está en `/banners/youtube/`. Con `npm run dev` solo se ejecuta Astro y la API compartida no está disponible.

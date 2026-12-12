@@ -1,0 +1,45 @@
+{
+  "schema": "nexa.design-formats/1",
+  "design_id": "sandbox-a476d9552a6cf43f01c78eb8",
+  "supports": {
+    "documental-existente": {
+      "status": "draft",
+      "components": [
+        "atlas.hud",
+        "atlas.region"
+      ],
+      "visual_rhythm": {
+        "scene_seconds": [
+          1,
+          25
+        ]
+      }
+    },
+    "animado-corto": {
+      "status": "draft",
+      "components": [
+        "atlas.hud",
+        "atlas.region"
+      ],
+      "visual_rhythm": {
+        "scene_seconds": [
+          1,
+          25
+        ]
+      }
+    },
+    "documental-largo": {
+      "status": "draft",
+      "components": [
+        "atlas.hud",
+        "atlas.region"
+      ],
+      "visual_rhythm": {
+        "scene_seconds": [
+          1,
+          25
+        ]
+      }
+    }
+  }
+}

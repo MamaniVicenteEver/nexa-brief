@@ -1,0 +1,27 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "title_alarmista_v1",
+  "piece": "title",
+  "locale": "zh-TW",
+  "status": "draft",
+  "intent": "以一個可以核實的問題引出觀眾關心的技術變化。",
+  "templates": {
+    "A": "{thing} 是怎麼開始的？",
+    "B": "{event} 之後，真正改變了什麼？",
+    "C": "{detail} 背後的故事"
+  },
+  "examples": [
+    "一個還不夠清楚的點子，怎麼成了全球資訊網？"
+  ],
+  "conventions": [
+    "標題要具體，和封面提供不同的資訊。",
+    "用簡體字、自然語序，保留事件主體。"
+  ],
+  "sounds_false": [
+    "未經證實的結論",
+    "誇張的流量標題"
+  ],
+  "overrides": {
+    "name": "從證據切入的三種標題"
+  }
+}

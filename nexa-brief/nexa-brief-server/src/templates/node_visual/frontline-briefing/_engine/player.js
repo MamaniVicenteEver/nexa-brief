@@ -60,7 +60,7 @@ async function boot() {
   let wall = null;
   const now = () => (forced != null ? forced : hasAudio ? audio.currentTime - offset : wall ? Math.min(total, (performance.now() - wall.start) / 1000 + wall.from) : 0);
   const draw = t => render(Math.max(0, Math.min(total, t)));
-  const seek = async t => { forced = Math.max(0, Math.min(total, Number(t) || 0)); draw(forced); };
+  const seek = async t => { forced = Math.max(0, Math.min(total, Number(t) || 0)); engine.realtime = false; await engine.prepare(forced); draw(forced); };
   const playing = () => (hasAudio ? !audio.paused : !!wall);
   const play = async () => {
     let from = forced ?? now(); if (from >= total - 0.03) from = 0;
@@ -71,11 +71,11 @@ async function boot() {
   };
   const pause = () => { const t = now(); if (hasAudio) audio.pause(); wall = null; return seek(t); };
   const endListeners = new Set();
-  const finish = () => { wall = null; forced = total; draw(total); if (qs.get('controls') !== '1') button.hidden = false; for (const l of endListeners) l(); };
+  const finish = () => { wall = null; forced = total; engine.realtime = false; draw(total); if (qs.get('controls') !== '1') button.hidden = false; for (const l of endListeners) l(); };
   const cuts = scene.shots.map(s => ({ t0: s.t0, t1: s.t1, type: 'shot', seg: { text: s.label || s.id } }));
   window.__promo = { total, scenes: () => cuts.concat([{ t0: total, t1: total, type: 'end', seg: { text: '' } }]), prepare: async () => true, seek, release() { forced = null; }, missingAnchors: () => [], missingAssets: () => [...engine.assets.missing], play, pause };
   window.__nexaProtoControl = { setTime: (t, freeze = true) => (freeze ? seek(t) : (forced = null, draw(t))), release() { forced = null; } };
-  window.__frontline = { engine, scene, render: draw, warnings: engine.warnings, get time() { return now(); } };
+  window.__frontline = { engine, scene, render: draw, warnings: engine.warnings, layout: t => engine.labelBoxes(t), get time() { return now(); } };
   if (qs.get('controls') === '1') {
     await new Promise((ok, no) => { const s = document.createElement('script'); s.src = new URL('../../../_tools/player/bridge.js', engineBase); s.onload = ok; s.onerror = no; document.head.append(s); });
     window.NexaPlayerBridge.attach({
@@ -85,14 +85,15 @@ async function boot() {
     });
   }
   function loop() {
-    if (forced == null && playing()) { const t = now(); if (t >= total) finish(); else draw(t); }
+    const live = forced == null && playing(); engine.realtime = live;
+    if (live) { const t = now(); if (t >= total) finish(); else draw(t); }
     requestAnimationFrame(loop);
   }
   button.addEventListener('click', () => play().catch(() => { button.hidden = false; }));
   canvas.addEventListener('click', () => (playing() ? pause() : play().catch(() => { button.hidden = false; })));
   addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); playing() ? pause() : play().catch(() => {}); } });
   if (audioSrc !== null) audio.addEventListener('ended', finish);
-  draw(forced ?? 0); document.documentElement.dataset.ready = 'true'; requestAnimationFrame(loop);
+  await engine.prepare(forced ?? 0); draw(forced ?? 0); document.documentElement.dataset.ready = 'true'; requestAnimationFrame(loop);
   if (forced == null && !qs.has('paused') && qs.get('controls') !== '1') play().catch(() => { button.hidden = false; });
 }
 

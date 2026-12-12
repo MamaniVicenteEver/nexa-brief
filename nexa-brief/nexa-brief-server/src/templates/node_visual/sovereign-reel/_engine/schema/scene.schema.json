@@ -175,10 +175,15 @@
    "properties": {
     "type": {
      "enum": [
+      "bombs",
+      "crumble",
+      "extrude",
       "flag",
+      "flames",
       "flash",
       "forge-workers",
       "image",
+      "lens",
       "mapboard",
       "particles",
       "pillar",
@@ -192,7 +197,8 @@
       "squadron",
       "star",
       "sunburst",
-      "text"
+      "text",
+      "water"
      ]
     },
     "id": {
@@ -346,6 +352,12 @@
      "items": {
       "$ref": "#/$defs/layer"
      }
+    },
+    "speed": {
+     "type": "number",
+     "minimum": 0.2,
+     "maximum": 4,
+     "description": "Velocidad del tiempo local del plano: 1 normal; 0,5 la mitad de rápido. Sirve para ajustar una receta a la duración del plano."
     }
    },
    "additionalProperties": true
@@ -365,6 +377,7 @@
       "crossfade",
       "cut",
       "fade",
+      "glitch",
       "ink",
       "iris",
       "startear",

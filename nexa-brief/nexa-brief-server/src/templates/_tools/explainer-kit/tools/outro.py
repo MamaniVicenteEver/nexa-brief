@@ -202,6 +202,9 @@ def _synthesize(ctx, spoken, dest):
     if ctx.whisper_language == "zh":
         style = "自然亲切的普通话。像和朋友道别，语气轻松，句意连贯。"
     text = ctx.speakable(spoken["text"])
+    if ctx.whisper_language == "zh":
+        from src.core.localization.mandarin import simplified
+        text = simplified(text)
     voice = ctx.voice["voice"]
     for model in ctx.voice.get("models") or ["gemini-3.8-flash-tts"]:
         try:

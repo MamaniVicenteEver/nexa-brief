@@ -2,6 +2,8 @@
 from copy import deepcopy
 import re
 
+from .io import read, safe
+
 YOUTUBE_MAX_BYTES = 5000
 HEADINGS = {"en": ("SOURCES", "CREDITS"), "pt": ("FONTES", "CRÉDITOS"), "es": ("FUENTES", "CRÉDITOS"),
             "zh": ("信息来源", "素材与音乐署名")}
@@ -83,6 +85,18 @@ def publication_view(publish, package, locale):
         if bilibili := value.get("bilibili"):
             bilibili["description"] = append_attribution(bilibili["description"], package, locale)
     return value
+
+
+def edition_publication(folder, package, locale):
+    """Read the frozen publication and any subsequent YouTube copy correction."""
+    publish = read(safe(folder, "publish.json"))
+    correction = safe(folder, "publish.publication.json")
+    if package is not None and correction.is_file():
+        description = read(correction)["youtube_description"]
+        if not isinstance(description, str) or not description.strip():
+            raise ValueError("La descripción corregida de YouTube está vacía o es inválida.")
+        publish["youtube"]["description"] = description
+    return publication_view(publish, package, locale)
 
 
 def description_issues(description):

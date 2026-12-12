@@ -2,6 +2,7 @@
 
 from bisect import bisect_right
 from decimal import Decimal
+from functools import lru_cache
 import re
 import unicodedata
 
@@ -99,6 +100,8 @@ def _comparison(text: str):
             token = f"{_numeric_value(percent).normalize():f}%"
         elif match["number"]:
             token = format(_numeric_value(token).normalize(), "f")
+        elif re.fullmatch(HAN, token):
+            token = simplified(token)
         yield token, match.start()
 
 
@@ -121,3 +124,18 @@ def timed_tokens(words: list[dict]) -> tuple[list[str], list[int]]:
 def spoken_units(text: str) -> int:
     """Han characters and Latin runs as a practical size estimate for TTS."""
     return len(re.findall(rf"{HAN}|(?:(?!{HAN})\w)+", text))
+
+
+@lru_cache(maxsize=3)
+def _converter(preset):
+    from opencc import OpenCC
+
+    return OpenCC(preset)
+
+
+def simplified(text: str) -> str:
+    return _converter("t2s").convert(text)
+
+
+def traditional(text: str, *, editorial=False) -> str:
+    return _converter("s2twp" if editorial else "s2tw").convert(text)

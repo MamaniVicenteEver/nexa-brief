@@ -201,7 +201,11 @@ async def _review_production(producer, production_id: str, *, prepare=None) -> N
         if catalog.thumbnail_enabled(record["design"]):
             poster_at = POSTER_TIME if POSTER_TIME in captured_frames else sampled_times[len(sampled_times) // 2]
             write_poster(root, captured_frames[poster_at])
-        if flow.publishes_by_stage(record):
+        after_review = getattr(module, "after_review", None)
+        if after_review is not None:
+            # El diseño pide que el asistente mire su video (hojas de contacto) antes de publicar.
+            await after_review(producer, record, root, duration)
+        elif flow.publishes_by_stage(record):
             await _wait_for_publication(producer, production_id, root, duration)
         else:
             await flow.finish(producer, record, root, duration=duration)

@@ -229,9 +229,20 @@ def start_token_refresh_scheduler(
     facade: "PublisherFacade",
     loop: asyncio.AbstractEventLoop,
 ) -> BackgroundScheduler:
-    """Keep refreshable OAuth tokens current without enabling auto-publishing."""
+    """Refresh tokens and dispatch expressly approved video-series deliveries."""
     scheduler = BackgroundScheduler(daemon=True)
     _register_token_refresh(scheduler, facade, loop)
+    def tick_series() -> None:
+        pending = asyncio.run_coroutine_threadsafe(engine.process_video_series_tick(facade), loop)
+        try:
+            pending.result(timeout=180)
+        except Exception as exc:
+            logger.warning("video_series_tick_error", error=str(exc))
+
+    scheduler.add_job(
+        tick_series, trigger="interval", seconds=settings.schedule_tick_interval_seconds,
+        id="video_series_tick", max_instances=1, coalesce=True,
+    )
     scheduler.start()
 
     logger.info(

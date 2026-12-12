@@ -96,8 +96,10 @@ def chunks_edition(script: dict, ctx) -> list[dict]:
     """Bloques con dirección de voz de la edición (en inglés para el TTS; la nota de interpretación
     de cada segmento viene escrita en el idioma de la edición)."""
     if ctx.whisper_language == "zh":
+        from src.core.localization.mandarin import simplified
+
         style = ctx.direction or "自然、亲切，像和朋友讲一个科技故事。句意连贯，停顿随标点。"
-        return [{"id": s["id"], "text": ctx.speakable(s["text"].strip()), "style": style}
+        return [{"id": s["id"], "text": ctx.speakable(simplified(s["text"].strip())), "style": style}
                 for s in script["segments"]]
     base = f"{ctx.direction} Language: {ctx.language_name} ({ctx.locale}). Target pace: about {ctx.target_wpm} words per minute."
     out, prev = [], None

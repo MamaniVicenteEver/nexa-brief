@@ -12,6 +12,7 @@ from src.core.ports.agent_port import AgentIsolationUnavailableError
 from src.config.logging_config import setup_logging
 from src.config.settings import settings
 from src.presentation.api.routers import sound_design, promos
+from src.editorial.api import router as editorial_router
 from src.presentation.api.routers import (
     catalog,
     categories,
@@ -136,11 +137,15 @@ async def lifespan(app: FastAPI):
 
     from src.adapters.publishing.factory import get_publisher_facade
     from src.schedule.worker import workflow_loop
+    from src.editorial.requests import worker_loop as editorial_loop
     workflow_worker = asyncio.create_task(workflow_loop(
         preparation_producer, explainer.get_recorder(), get_publisher_facade))
+    editorial_worker = asyncio.create_task(editorial_loop())
 
     yield
 
+    editorial_worker.cancel()
+    await asyncio.gather(editorial_worker, return_exceptions=True)
     workflow_worker.cancel()
     try:
         await workflow_worker
@@ -268,6 +273,7 @@ app.include_router(templates.router, prefix="/api/v1")
 app.include_router(history.router, prefix="/api/v1")
 app.include_router(notifications.router, prefix="/api/v1")
 app.include_router(schedule.router, prefix="/api/v1")
+app.include_router(editorial_router, prefix="/api/v1")
 app.include_router(build_workflow_router(explainer.get_producer), prefix="/api/v1/schedule", tags=["schedule"])
 app.include_router(realtime.router, prefix="/api/v1")
 app.include_router(stats.router, prefix="/api/v1")

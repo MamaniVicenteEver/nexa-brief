@@ -14,7 +14,10 @@ from typing import Annotated, Literal, get_args, get_origin
 
 from pydantic import BaseModel, Field, ValidationError
 
+from mcp.server.fastmcp import Image
+
 from ..context import RequestContext
+from ..gateway.backend_client import EDITION_LOCALES
 from ..schemas.stages import Clip as BackendClip
 from ..schemas.stages import FinalPublication as BackendFinalPublication
 from ..schemas.stages import MediaImage as BackendMediaImage
@@ -150,6 +153,10 @@ _NEXT_TOOLS = {
     "entregar_medios": "v2_submit_media",
     "entregar_escenas": "v2_submit_scenes",
     "entregar_publicacion": "v2_submit_publication",
+    "entregar_revision": "v2_submit_review",
+    "ver_recetas": "v2_get_recipe_sheet",
+    "ver_hojas_revision": "v2_get_review_sheet",
+    "ver_musica": "v2_get_music_track",
     "entregar_editorial_motion": "v2_submit_motion_publication",
     "consultar_trabajo": "v2_get_job_status",
     "reintentar_trabajo": "v2_retry_job",
@@ -207,6 +214,8 @@ def _catalog_design(item: dict) -> dict:
         "duration": _duration_info(item.get("duracion")),
         "characters": [_catalog_character(character) for character in item["personajes"]],
     }
+    if "languages" in item:
+        result["languages"] = item["languages"]
     if "estilos" in item:
         result["styles"] = [
             {key: style[source] for source, key in (("id", "id"), ("nombre", "name"), ("descripcion", "description")) if source in style}
@@ -573,6 +582,11 @@ def _validate_job_id(job_id: str, ctx: RequestContext, owner: str) -> dict:
     return row
 
 
+class ReviewIssue(BaseModel):
+    shot: Annotated[str, Field(pattern=r"^(p[0-9]{2,3}|general)$", description="Shot id (p01...) or general.")]
+    issue: Annotated[str, Field(min_length=3, max_length=400)]
+
+
 def register(mcp, ctx: RequestContext) -> None:
     async def fetch_catalog() -> dict:
         data = await ctx.backend.json("GET", "/catalogo")
@@ -679,6 +693,8 @@ def register(mcp, ctx: RequestContext) -> None:
                     for person in design["personajes"]
                 ],
             }
+            if "languages" in design:
+                item["languages"] = design["languages"]
             if "estilos" in design:
                 item["estilos"] = [
                     {key: style[key] for key in ("id", "nombre", "descripcion") if key in style}
@@ -734,6 +750,7 @@ def register(mcp, ctx: RequestContext) -> None:
         image_asset_id: Annotated[str | None, Field(description="Optional selected NodeMotion image.", pattern=r"^[A-Za-z0-9_-]{1,128}$")] = None,
         video_asset_id: Annotated[str | None, Field(description="Optional selected NodeMotion background video.", pattern=r"^[A-Za-z0-9_-]{1,128}$")] = None,
         locale: Annotated[Literal["en-US", "es-419"] | None, Field(description="Frontline production language. Default: en-US.")] = None,
+        editions: Annotated[Literal["all_supported"] | None, Field(description="Persist original preparation and all compatible language editions using Nexa's background executor.")] = None,
         promo_plan: Annotated[dict | None, Field(description="For a packaged NodeMotion Promo. Provide brief, research, guion, media_plan, sources, publication and reply using its stage contracts.")] = None,
     ) -> dict:
         """Start a video in the English v2 workflow. Follow the returned design instructions; this does not record or publish."""
@@ -776,8 +793,13 @@ def register(mcp, ctx: RequestContext) -> None:
             if category != "node_motion" or not design.startswith("promo-"):
                 raise ApiError("ERR_INVALID_INPUT")
             body["promo_plan"] = promo_plan
+        if editions is not None:
+            body.update(editions=editions, edition_actor=owner)
         job_id, data = await create_owned_job(ctx, owner, body)
-        return _translate_job_response(data, job_id)
+        result = _translate_job_response(data, job_id, field_overrides={"edition_batch": "edition_batch"})
+        if data.get("edition_batch"):
+            result["next_tool"] = "v2_get_edition_batch_status"
+        return result
 
     @mcp.tool(name="v2_get_design_context", annotations=_READ)
     @masked_v2
@@ -910,6 +932,68 @@ def register(mcp, ctx: RequestContext) -> None:
             raise ApiError("ERR_INVALID_INPUT", [{"field": "scenes", "issue": "payload is too large"}])
         return await call_job_stage(job_id, "escenas", scenes, translate_scene=True)
 
+    async def job_get(job_id: str, path: str) -> dict:
+        owner = ctx.user("video:read")
+        row = _validate_job_id(job_id, ctx, owner)
+        return await ctx.backend.json("GET", f"/jobs/{row['production_id']}/{path}")
+
+    def with_sheet(job_id: str, data: dict) -> list:
+        raw = data.pop("imagen_jpeg_base64", None)
+        image = base64.b64decode(raw) if isinstance(raw, str) else b""
+        if not image.startswith(b"\xff\xd8"):
+            raise ApiError("ERR_UNAVAILABLE")
+        meta = {k: v for k, v in data.items() if k not in _PRIVATE_ID_FIELDS}
+        meta["job_id"] = job_id
+        text = json.dumps(meta, ensure_ascii=False)
+        found = leaks(text)
+        if found:
+            log.warning("response may contain a leak job=%s patterns=%s", job_id, found)
+        return [text, Image(data=image, format="jpeg")]
+
+    @mcp.tool(name="v2_get_recipe_sheet", annotations=_READ, structured_output=False)
+    @masked_v2
+    async def get_recipe_sheet_v2(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        page: Annotated[int, Field(ge=1, le=30, description="Recipe sheet page, from 1 to the number of pages in the stage instructions.")],
+    ) -> list:
+        """Sovereign: view one recipe sheet (real shots of the finished template videos) and the image, text, flag and shot slots of each recipe. You must view every page before the script, media and scene stages."""
+        return with_sheet(job_id, await job_get(job_id, f"recetas/{page}"))
+
+    @mcp.tool(name="v2_get_music_track", annotations=_READ)
+    @masked_v2
+    async def get_music_track_v2(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        asset_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9_-]{4,64}$", description="Track asset_id from the scene-stage music list.")],
+    ) -> dict:
+        """Sovereign: one library track with its license, tempo and beat times measured by the server (seconds of the track). Cut shots on these beats."""
+        data = await job_get(job_id, f"musica/{asset_id}")
+        data["job_id"] = job_id
+        return data
+
+    @mcp.tool(name="v2_get_review_sheet", annotations=_READ, structured_output=False)
+    @masked_v2
+    async def get_review_sheet_v2(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        format: Annotated[Literal["16x9", "9x16"], Field(description="Video format of the contact sheet.")],
+        page: Annotated[int, Field(ge=1, le=20)],
+    ) -> list:
+        """Review stage: view one contact sheet of your assembled video (one frame per shot, numbered, with recipe and time). View every page of both formats before v2_submit_review."""
+        return with_sheet(job_id, await job_get(job_id, f"revision/{format}/{page}"))
+
+    @mcp.tool(name="v2_submit_review", annotations=_WRITE)
+    @masked_v2
+    async def submit_review_v2(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        approved: Annotated[bool, Field(description="true only when every shot is correct in both formats.")],
+        notes: Annotated[str, Field(min_length=40, max_length=4000, description="What you checked and what you saw.")],
+        issues: Annotated[list[ReviewIssue], Field(max_length=120, description="Problems per shot; empty when approved.")] = [],  # noqa: B006
+    ) -> dict:
+        """Review stage: approve the contact sheets (the video moves to publication) or reject them with issues per shot (back to the scene stage to fix the plan; media can be added)."""
+        return await call_job_stage(job_id, "revision", {
+            "aprobado": approved, "notas": notes,
+            "problemas": [{"plano": item.shot, "problema": item.issue} for item in issues],
+        })
+
     @mcp.tool(name="v2_submit_publication", annotations=_WRITE)
     @masked_v2
     async def submit_publication_v2(
@@ -947,7 +1031,9 @@ def register(mcp, ctx: RequestContext) -> None:
             category = categories.get(data.get("_category_key"), {})
             design = next((d for d in category.get("disenos", []) if d["id"] == data.get("_design_key")), {})
             languages = [{"locale": "es-419", "status": "ready"}]
-            for locale in ("en-US", "pt-BR"):
+            declared = design.get("languages")
+            candidates = [entry["locale"] for entry in declared["editions"]] if declared else EDITION_LOCALES
+            for locale in candidates:
                 try:
                     language = await ctx.backend.json("GET", f"/jobs/{row['production_id']}/localizaciones/{locale}")
                 except ApiError as exc:
@@ -956,23 +1042,49 @@ def register(mcp, ctx: RequestContext) -> None:
                     raise
                 state = "generating" if language.get("job_status") in {"queued", "running"} else language["status"]
                 languages.append({"locale": locale, "status": state})
+            mandarin = [entry["locale"] for entry in languages if entry["locale"] in {"zh-CN", "zh-TW"}]
+            if len(mandarin) == 2:
+                mandarin.append("zh-both")
             videos.append({
                 "job_id": row["job_id"], "title": title,
                 "category": {"name": category.get("nombre", ""), "category_id": ctx.store.alias_for("category", category["id"], "cat")} if category else None,
                 "design": {"name": design.get("nombre", ""), "design_id": ctx.store.alias_for("design", design["id"], "des")} if design else None,
                 "original_locale": "es-419", "languages": languages,
+                "mandarin_options": mandarin,
                 "next_tool": "v2_get_language_context",
             })
         return {"videos": videos, "scanned": min(limit, len(rows)),
                 "next_offset": offset + limit if len(rows) > limit else None}
 
+    @mcp.tool(name="v2_prepare_all_language_editions", annotations=_WRITE)
+    @masked_v2
+    async def prepare_all_language_editions(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+    ) -> dict:
+        """Queue all declared editions of your completed video. Nexa continues after this session closes."""
+        owner = ctx.user("video:create")
+        row = _validate_job_id(job_id, ctx, owner)
+        batch = await ctx.backend.json("POST", f"/jobs/{row['production_id']}/edition-batch", {"actor": owner})
+        return {"job_id": job_id, "edition_batch": batch, "next_tool": "v2_get_edition_batch_status"}
+
+    @mcp.tool(name="v2_get_edition_batch_status", annotations=_READ)
+    @masked_v2
+    async def get_edition_batch_status(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+    ) -> dict:
+        """Check persisted original and edition status for your video, including results per language."""
+        owner = ctx.user("video:read")
+        row = _validate_job_id(job_id, ctx, owner)
+        batch = await ctx.backend.json("GET", f"/jobs/{row['production_id']}/edition-batch")
+        return {"job_id": job_id, "edition_batch": batch}
+
     @mcp.tool(name="v2_get_language_context", annotations=_READ)
     @masked_v2
     async def get_language_context_v2(
         job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
-        locale: Literal["en-US", "pt-BR"],
+        locale: Annotated[str, Field(pattern=r"^(?:[a-z]{2}-[A-Z]{2}|zh-both)$", description="Mandarin: zh-CN for simplified, zh-TW for traditional, zh-both for both writing systems.")],
     ) -> dict:
-        """Get original research, narration, scenes, packaging and language instructions. Adapt externally and submit with v2_submit_language_edition; do not run an editorial agent on the server."""
+        """Get original research, narration, scenes, packaging and language instructions. Use zh-both for one adaptation request covering simplified and traditional scripts. Adapt externally and submit with v2_submit_language_edition."""
         owner = ctx.user("video:read")
         row = _validate_job_id(job_id, ctx, owner)
         data = await ctx.backend.json("GET", f"/jobs/{row['production_id']}/localizaciones/{locale}/contexto")
@@ -982,10 +1094,10 @@ def register(mcp, ctx: RequestContext) -> None:
     @masked_v2
     async def submit_language_edition_v2(
         job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
-        locale: Literal["en-US", "pt-BR"],
+        locale: Annotated[str, Field(pattern=r"^(?:[a-z]{2}-[A-Z]{2}|zh-both)$", description="Mandarin: zh-CN for simplified, zh-TW for traditional, zh-both for both writing systems.")],
         source_revision: Annotated[str, Field(min_length=1, max_length=100)],
         source_hash: Annotated[str, Field(min_length=1, max_length=128)],
-        output: Annotated[dict, Field(description="Complete adapted editorial JSON following the schema returned by v2_get_language_context.")],
+        output: Annotated[dict, Field(description="Complete JSON following the context. For zh-both send an editions object keyed by the requested locales.")],
     ) -> dict:
         """Validate the external adaptation, then resume voice, timing, scenes and review without recording or publishing."""
         if len(json.dumps(output, ensure_ascii=False)) > 1_000_000:
@@ -1001,7 +1113,7 @@ def register(mcp, ctx: RequestContext) -> None:
     @masked_v2
     async def get_language_edition_v2(
         job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
-        locale: Literal["en-US", "pt-BR"],
+        locale: Annotated[str, Field(pattern=r"^(?:[a-z]{2}-[A-Z]{2}|zh-both)$", description="Mandarin: zh-CN for simplified, zh-TW for traditional, zh-both for both writing systems.")],
     ) -> dict:
         """Inspect the requested language edition of your completed video."""
         owner = ctx.user("video:read")
@@ -1009,11 +1121,40 @@ def register(mcp, ctx: RequestContext) -> None:
         data = await ctx.backend.json("GET", f"/jobs/{row['production_id']}/localizaciones/{locale}")
         return {"job_id": job_id, **data}
 
+    @mcp.tool(name="v2_get_studio_edition_context", annotations=_WRITE)
+    @masked_v2
+    async def studio_edition_context(code: Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{32}$")]) -> dict:
+        """Claim a Studio handoff for one episode and its requested edition or Mandarin pair. Use the code supplied by the operator."""
+        return await ctx.backend.json("POST", "/studio-editions/context",
+                                      {"code": code, "actor": ctx.user("video:read")})
+
+    @mcp.tool(name="v2_submit_studio_edition", annotations=_WRITE)
+    @masked_v2
+    async def studio_edition_submit(
+        code: Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{32}$")],
+        source_revision: Annotated[str, Field(min_length=1, max_length=100)],
+        source_hash: Annotated[str, Field(min_length=1, max_length=128)],
+        output: dict,
+    ) -> dict:
+        """Deliver the adapted editorial package from a claimed Studio handoff."""
+        if len(json.dumps(output, ensure_ascii=False).encode()) > 1_000_000:
+            raise ApiError("ERR_INVALID_INPUT")
+        return await ctx.backend.json("POST", "/studio-editions/deliver",
+                                      {"code": code, "actor": ctx.user("video:create"),
+                                       "source_revision": source_revision, "source_hash": source_hash, "output": output})
+
+    @mcp.tool(name="v2_get_studio_edition_status", annotations=_READ)
+    @masked_v2
+    async def studio_edition_status(code: Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{32}$")]) -> dict:
+        """Check review and production status for a Studio handoff claimed by this account."""
+        return await ctx.backend.json("POST", "/studio-editions/status",
+                                      {"code": code, "actor": ctx.user("video:read")})
+
     @mcp.tool(name="v2_create_language_edition", annotations=_WRITE)
     @masked_v2
     async def create_language_edition_v2(
         job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
-        locale: Literal["en-US", "pt-BR"],
+        locale: Annotated[str, Field(pattern=r"^[a-z]{2}-[A-Z]{2}$")],
     ) -> dict:
         """Legacy server-agent workflow. For external editorial adaptation use v2_get_language_context and v2_submit_language_edition; these do not require a server agent."""
         owner = ctx.user("video:create")

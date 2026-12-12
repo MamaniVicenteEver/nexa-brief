@@ -93,7 +93,7 @@ export class Renderer {
     const shots = transition ? [this.scene.shotsById[transition.from], this.scene.shotsById[transition.to]] : [this.activeShot(T)];
     const pending = [];
     for (const shot of shots.filter(Boolean)) {
-      const lt = T - shot.t0;
+      const lt = (T - shot.t0) * (shot.speed ?? 1);
       for (const layer of shot.layers) {
         if (!layer.video || layer.enabled === false) continue;
         const start = layer.t0 ?? 0, end = layer.t1 ?? shot.dur;
@@ -148,7 +148,7 @@ export class Renderer {
     const [W, H] = size || [this.canvas.width, this.canvas.height];
     const tgt = g.target(targetName, W, H);
     this.current = tgt; g.bind(tgt, this.rgba(shot.bg || '#000000'));
-    const lt = T - shot.t0, aspect = W / H;
+    const lt = (T - shot.t0) * (shot.speed ?? 1), aspect = W / H; // speed: la receta se ajusta a la duración del plano
     const cam = this.camera(shot, lt, aspect); if (opts.zoom) cam.zoom *= opts.zoom;
     this.drawLayers(shot.layers, lt, T, cam, aspect, H);
     this.current = prev; if (prev) g.bind(prev);

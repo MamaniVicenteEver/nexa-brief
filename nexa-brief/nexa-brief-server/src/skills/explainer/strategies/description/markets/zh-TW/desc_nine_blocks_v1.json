@@ -1,0 +1,35 @@
+{
+  "schema": "nexa.strategy-market/1",
+  "strategy_id": "desc_nine_blocks_v1",
+  "piece": "description",
+  "locale": "zh-TW",
+  "status": "draft",
+  "intent": "先說影片要回答的問題，再交代證據、來源和署名。",
+  "templates": {
+    "hook": "{故事中的事實和問題}",
+    "context": "{必要背景與範圍}"
+  },
+  "examples": [
+    "一個團隊如何讓不同電腦互相查閱資料？"
+  ],
+  "conventions": [
+    "保留原連結、作者和許可證。",
+    "本期結論、背景與人物的觀點要分清。"
+  ],
+  "sounds_false": [
+    "用一堆標籤代替簡介",
+    "省略原來源"
+  ],
+  "overrides": {
+    "headings": {
+      "chapters": "章節",
+      "sources": "資訊來源",
+      "credits": "素材與音樂署名"
+    }
+  },
+  "variants": {
+    "short": {
+      "note": "保留原影片的結構和已核實的事實，按目標格式重寫口播。"
+    }
+  }
+}

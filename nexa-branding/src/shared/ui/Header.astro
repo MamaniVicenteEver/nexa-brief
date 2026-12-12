@@ -18,6 +18,9 @@ const home = homePath(locale);
       <a href={`${home}#red`}>{text(locale, 'La red', 'The network')}</a>
       <a href={`${home}#canales`}>{text(locale, 'Nuestros canales', 'Our channels')}</a>
       <a href={`${home}#mirada`}>{text(locale, 'Nuestra mirada', 'Our perspective')}</a>
+      <a href={locale === 'es' ? '/configuracion/' : '/en/settings/'}>
+        {text(locale, 'Configuración', 'Settings')}
+      </a>
     </nav>
     <div class="header-tools">
       <a
@@ -59,6 +62,9 @@ const home = homePath(locale);
     <a href={`${home}#red`}>{text(locale, 'La red', 'The network')}</a>
     <a href={`${home}#canales`}>{text(locale, 'Nuestros canales', 'Our channels')}</a>
     <a href={`${home}#mirada`}>{text(locale, 'Nuestra mirada', 'Our perspective')}</a>
+    <a href={locale === 'es' ? '/configuracion/' : '/en/settings/'}>
+      {text(locale, 'Configuración', 'Settings')}
+    </a>
   </nav>
 </header>
 <script>

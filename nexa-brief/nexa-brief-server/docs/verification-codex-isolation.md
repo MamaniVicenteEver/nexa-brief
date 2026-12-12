@@ -72,3 +72,19 @@ acceso a un modelo ni inferencia real. La red se ensayó con localhost, no con
 tráfico externo. El seguimiento periódico evita las fugas PTY demostradas, pero
 no certifica daemons hostiles que se desprendan entre observaciones ni sustituye
 contención de recursos. La muestra de recursos fue breve.
+
+## Revalidación del 11 de diciembre de 2026
+
+En el kernel 7.0.0-44-generic se verificaron los mismos hashes del wrapper,
+binario nativo y política que el build del 13 de noviembre. Dos ejecuciones con
+proveedor HTTP local y HOME sintéticos probaron el inventario de herramientas,
+lectura de archivos y sesión privados, enlaces, escritura en workspace,
+protección de .agents y .codex, ausencia de secretos del entorno, denegación
+de sockets locales, apply_patch, imágenes privadas y del workspace y sesión
+PTY con write_stdin. Una prueba separada comprobó seguimiento y terminación de
+un hijo y preservación de un proceso ajeno mediante pidfd.
+
+La prueba usa datos sintéticos y no verifica cuota ni una inferencia real.
+El servicio app-server de bajo nivel puede leer rutas del host cuando se invoca
+directamente; el runner probado desactiva aplicaciones, navegador y plugins,
+y no expone ese servicio entre las herramientas del modelo.

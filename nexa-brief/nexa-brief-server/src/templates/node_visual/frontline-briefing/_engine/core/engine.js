@@ -126,6 +126,53 @@ export class Engine {
     const f = shot?.finish; if (!f) return this.baseLook;
     return (shot._look ??= { ...this.baseLook, ...(f.look ? this.presets.looks?.[f.look] || {} : {}), ...f });
   }
+  // Cajas en pantalla (px del lienzo) de los rótulos visibles en t: para auditar solapes y cortes.
+  labelBoxes(t) {
+    const out = [], v = new THREE.Vector3(), box = new THREE.Box3(), W = this.W, H = this.H;
+    for (const i of this.activeWorlds(t)) {
+      const w = this.worlds[i]; if (!w) continue;
+      w.update(t - w.shot.t0, t);
+      for (const world of [w, w.overlay].filter(Boolean)) {
+        world.scene.updateMatrixWorld(true);
+        for (const L of world.layers) {
+          if (!['label', 'title3d', 'text'].includes(L.def.type) || !L.obj?.visible) continue;
+          box.setFromObject(L.obj); if (box.isEmpty()) continue;
+          let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+          for (const cx of [box.min.x, box.max.x]) for (const cy of [box.min.y, box.max.y]) for (const cz of [box.min.z, box.max.z]) {
+            v.set(cx, cy, cz).project(world.camera);
+            const px = (v.x + 1) / 2 * W, py = (1 - v.y) / 2 * H;
+            x0 = Math.min(x0, px); y0 = Math.min(y0, py); x1 = Math.max(x1, px); y1 = Math.max(y1, py);
+          }
+          const text = L.def.text ?? (L.def.lines || []).map(l => l.text).join(' / ');
+          out.push({ shot: w.shot.id, text, box: [x0, y0, x1, y1].map(n => Math.round(n)), offscreen: x0 < 0 || y0 < 0 || x1 > W || y1 > H });
+        }
+      }
+    }
+    return out;
+  }
+  wantMedia(video, at) { this.mediaWant?.set(video, at); }
+  activeWorlds(t) {
+    const tr = this.sceneDef.transitions.find(x => t >= x.start && t < x.end);
+    return tr ? [tr.a, tr.b] : [this.activeShot(t)];
+  }
+  // Antes de un cuadro exacto (grabación, ?t=, pausa): calcula qué clips se ven y espera su búsqueda.
+  async prepare(t) {
+    if (!this.assets.videos.length) return;
+    this.mediaWant = new Map();
+    for (const i of this.activeWorlds(t)) { const w = this.worlds[i]; if (w) w.update(t - w.shot.t0, t); }
+    const want = this.mediaWant; this.mediaWant = null;
+    await Promise.all([...want].map(([video, at]) => seekVideo(video, at)));
+    for (const video of this.assets.videos) if (!want.has(video) && !video.paused) video.pause();
+  }
+  // Reproducción en vivo: los clips visibles corren solos y se corrigen si se desvían más de 0,25 s.
+  syncMedia(want) {
+    for (const video of this.assets.videos) {
+      const at = want.get(video);
+      if (at === undefined) { if (!video.paused) video.pause(); continue; }
+      if (Math.abs(video.currentTime - at) > 0.25) video.currentTime = at;
+      if (video.paused && this.realtime) video.play().catch(() => {});
+    }
+  }
   activeShot(t) { const S = this.sceneDef.shots; for (let i = S.length - 1; i >= 0; i--) if (t >= S[i].t0) return i; return 0; }
   renderShot(i, t, target) {
     const w = this.worlds[i]; if (!w) return;
@@ -135,6 +182,7 @@ export class Engine {
   }
   frame(t) {
     const r = this.renderer, S = this.sceneDef;
+    const want = this.assets.videos.length ? (this.mediaWant = new Map()) : null;
     const tr = S.transitions.find(x => t >= x.start && t < x.end);
     let look;
     if (tr) {
@@ -168,6 +216,17 @@ export class Engine {
       r.autoClear = false; r.render(this.creditScene, this.creditCamera); r.autoClear = true;
       this.creditScene.remove(credit);
     }
+    if (want) { this.mediaWant = null; if (this.realtime) this.syncMedia(want); }
     return { t };
   }
+}
+
+function seekVideo(video, at) {
+  if (!video.paused) video.pause();
+  if (Math.abs(video.currentTime - at) < 0.002 && video.readyState >= 2 && !video.seeking) return Promise.resolve();
+  return new Promise(done => {
+    const timer = setTimeout(done, 4000);
+    video.addEventListener('seeked', () => { clearTimeout(timer); done(); }, { once: true });
+    video.currentTime = at;
+  });
 }

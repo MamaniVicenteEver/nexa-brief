@@ -86,4 +86,14 @@ class QueueEntry(BaseModel):
     content_id: str | None = None
     delivery_id: str | None = None
     idempotency_key: str | None = None
-    privacy: Literal["private", "unlisted", "public"] | None = None
+    privacy: Literal["private", "unlisted", "public", "friends_only"] | None = None
+    series_id: str | None = None
+    series_part: int | None = None
+    series_total: int | None = None
+    series_manual_time: bool = False
+    series_timezone: str | None = None
+    series_interval_minutes: int | None = None
+    series_request: str | None = None
+    series_previous: str | None = None
+    series_target_id: str | None = None
+    series_provider_ref: str | None = None

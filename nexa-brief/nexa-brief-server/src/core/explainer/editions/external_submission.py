@@ -13,7 +13,7 @@ from src.core.explainer.editions.resolver import _source_revision
 from src.core.task_ownership import task_is_owned
 
 
-async def submit_external(service, video_id, locale, source_revision, source_hash, payload):
+async def submit_external(service, video_id, locale, source_revision, source_hash, payload, *, reuse_existing=False):
     """Store one validated output under the edition lock before queuing work."""
     from src.core.explainer.editions.service import EditionError
 
@@ -23,6 +23,12 @@ async def submit_external(service, video_id, locale, source_revision, source_has
         return {"accepted": False, "errors": errors}
     key = service.repository.key(video_id, market.locale)
     async with service.repository.store.coordination('localization-' + key):
+        if reuse_existing:
+            from .io import active_revision
+
+            active = active_revision(video.path, market.locale)
+            if active and read(safe(active, "edition.json"))["source_revision"] == source_revision:
+                return {"accepted": True, "locale": market.locale, "status": "ready", "revision": active.name}
         jobs = sorted(service.repository.jobs(video_id, market.locale), key=lambda row: row['updated_at'])
         if any(row['status'] in ACTIVE for row in jobs):
             raise EditionError('Ya hay una edición activa para este video e idioma', 409)

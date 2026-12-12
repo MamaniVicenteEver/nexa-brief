@@ -22,6 +22,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from src.core.agente import catalog, flow
+from src.editorial.handoff import router as handoff_router
 from src.core.agente import designs as design_adapters
 from src.core.agente.designs import atlas_en_mov_catalog as atlas_motion_catalog
 from src.core.agente.designs import docs as design_docs
@@ -58,6 +59,7 @@ def require_agent(x_nexa_agent: str | None = Header(default=None, alias="X-Nexa-
 require_agente = require_agent
 _agente_token = _agent_token
 router = APIRouter(prefix="/agente", tags=["agente"], dependencies=[Depends(require_agent)])
+router.include_router(handoff_router)
 
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _FRAME = re.compile(r"^frame-(\d+)-t([0-9.]+)\.png$")
@@ -87,6 +89,8 @@ class JobRequest(BaseModel):
     image_asset_id: str | None = Field(None, pattern=r"^[A-Za-z0-9_-]{1,128}$")
     video_asset_id: str | None = Field(None, pattern=r"^[A-Za-z0-9_-]{1,128}$")
     promo_plan: AuthoredPromoPlan | None = None
+    editions: Literal["all_supported"] | None = None
+    edition_actor: str | None = Field(None, pattern=r"^[A-Za-z0-9_.+@:-]{1,200}$")
 
     @field_validator("topic", "details")
     @classmethod
@@ -154,8 +158,11 @@ async def list_catalog() -> dict:
             item["voz_predeterminada"] = voices["default"]
             designs.append(item)
         result.append({"id": category["id"], "nombre": category["nombre"], "disenos": designs})
-    payload = {"categorias": result,
-            "duraciones": {"prueba_corta_min": [2, 2], "normal_min": [5, 30]}}
+    from src.config.settings import BASE_DIR
+    from src.core.agente.unified_catalog import add_video_languages
+
+    payload = add_video_languages({"categorias": result,
+            "duraciones": {"prueba_corta_min": [2, 2], "normal_min": [5, 30]}}, BASE_DIR / "src/templates")
     motion = agent_motion.catalog()
     if motion["disenos"]:
         payload["motion_category"] = motion
@@ -331,13 +338,32 @@ async def agent_creation_status(body: CreationStatusRequest) -> dict:
         return {"state": "ready" if rows[0].get("mcp_creation_complete") else "incomplete"}
 
 
+async def _persistent_editions(body, producer, record, agent):
+    from src.editorial import requests
+    from src.schedule.application.workflows import WorkflowRequest, create_workflow
+
+    workflow = await create_workflow(WorkflowRequest(
+        request_id=f"mcp-all-editions:{record['production_id']}", editorial_mode="mcp_cli",
+        agent_model=agent.model, reasoning_effort=agent.effort, editions="all_supported",
+        preparation={"category_path": body.category, "design": body.design, "topic": body.topic,
+                     "description": body.details, "agent": agent.provider, "minutes": body.duration_minutes,
+                     "estilo": body.style, "character_id": body.character},
+    ), producer, actor=body.edition_actor, origin="mcp", editorial_production=record)
+    batch = requests.batches().get(workflow["edition_batch_id"])
+    return workflow, batch
+
+
 @router.post("/jobs", status_code=202, name="crear")
 async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key")] = None) -> dict:
     if idempotency_key is not None and not re.fullmatch(r"[0-9a-f]{48}", idempotency_key):
         raise _fail(422, "ERR_INVALID_INPUT")
     if body.locale is not None and body.design != "frontline-briefing":
         raise _fail(422, "ERR_INVALID_INPUT", [{"campo": "locale", "problema": "locale is available for Frontline"}])
+    if bool(body.editions) != bool(body.edition_actor):
+        raise _fail(422, "ERR_INVALID_INPUT")
     if body.category == agent_motion.CATEGORY:
+        if body.editions:
+            raise _fail(422, "ERR_INVALID_INPUT")
         return await _run_stage(agent_motion.create(body, idempotency_key))
     if any((body.music_asset_id, body.use_template_audio, body.image_asset_id, body.video_asset_id, body.promo_plan)):
         raise _fail(422, "ERR_INVALID_INPUT")
@@ -367,6 +393,19 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
     if fields:
         raise _fail(422, "ERR_INVALID_INPUT", fields)
     producer = get_producer()
+    agent = None
+    if body.editions:
+        from src.config.settings import BASE_DIR
+        from src.core.agente.unified_catalog import video_languages
+        from src.editorial.edition_batches import default_agent
+        from src.schedule.execution import ExecutorUnavailable
+
+        if idempotency_key is None or not video_languages(body.design, BASE_DIR / "src/templates")["editions"]:
+            raise _fail(422, "ERR_INVALID_INPUT")
+        try:
+            agent = await default_agent()
+        except ExecutorUnavailable:
+            raise _fail(503, "ERR_UNAVAILABLE") from None
 
     async def go():
         await producer.recover_interrupted()
@@ -378,7 +417,9 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
         return await flow.create(producer, category=body.category, design=body.design, topic=body.topic,
                                  description=body.details, minutes=minutes, short=short, character=character,
                                  style=body.style, voice=body.voice, **options)
-    digest_payload = body.model_dump(by_alias=True, exclude={"locale"} if body.locale is None else None)
+    optional = {key for key in ("locale", "editions", "edition_actor") if getattr(body, key) is None}
+    digest_payload = body.model_dump(by_alias=True, exclude=optional)
+    background = {}
     digest = hashlib.sha256(json.dumps(digest_payload, sort_keys=True,
                                        separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
     try:
@@ -402,6 +443,9 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
                         record = await recover(producer, record)
                 else:
                     record = await go()
+                if agent:
+                    _, batch = await _persistent_editions(body, producer, record, agent)
+                    background = {"edition_batch": {"id": batch["id"], "state": batch["state"]}}
                 if not record.get("mcp_creation_complete"):
                     await producer._update(record["production_id"], mcp_creation_complete=True)
                     record = producer.get(record["production_id"])
@@ -415,8 +459,9 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
     except Exception as exc:  # noqa: BLE001
         logger.error("agente_crear_fallo", error=repr(exc)[:300])
         raise _fail(503, "ERR_UNAVAILABLE") from exc
-    return {"job_id": record["production_id"], "estado": "needs_input", "etapa": "investigacion",
-            "siguiente": "entregar_investigacion", **flow.brief(record, "investigacion")}
+    return {"job_id": record["production_id"], "estado": "processing" if background else "needs_input", "etapa": "investigacion",
+            "siguiente": "consultar_trabajo" if background else "entregar_investigacion",
+            **flow.brief(record, "investigacion"), **background}
 
 
 @router.get("/jobs/{production_id}", name="estado")
@@ -544,6 +589,63 @@ async def submit_scenes(production_id: str, body: dict = Body(...)) -> dict:
     return {"job_id": production_id, **data}
 
 
+def _design_hook(record: dict, name: str):
+    hook = getattr(flow.adapter(record), name, None)
+    if hook is None:
+        raise _fail(404, "ERR_NOT_FOUND")
+    return hook
+
+
+def _with_image(data: dict) -> dict:
+    import base64
+    out = dict(data)
+    out["imagen_jpeg_base64"] = base64.b64encode(out.pop("imagen_jpeg")).decode("ascii")
+    return out
+
+
+@router.get("/jobs/{production_id}/recetas/{pagina}", name="ver_recetas")
+async def get_recipe_sheet(production_id: str, pagina: int) -> dict:
+    """Hoja de recetas (planos de los videos terminados del diseño), con la ficha de cada receta."""
+    record = _own(production_id)
+    if record.get("agente_stage") not in {"guion", "medios", "escenas", "revision"} or record.get("agente_wait") != "input":
+        raise _fail(409, "ERR_WRONG_STAGE")
+    hook = _design_hook(record, "recipe_sheet")
+    return {"job_id": production_id, **_with_image(await _run_stage(hook(get_producer(), record, pagina)))}
+
+
+@router.get("/jobs/{production_id}/musica/{asset_id}", name="ver_musica")
+async def get_music_track(production_id: str, asset_id: str) -> dict:
+    """Pista de la biblioteca con su licencia, pulso y golpes medidos por el servidor."""
+    record = _own(production_id)
+    if record.get("agente_stage") not in {"guion", "medios", "escenas", "revision"} or record.get("agente_wait") != "input":
+        raise _fail(409, "ERR_WRONG_STAGE")
+    hook = _design_hook(record, "music_track")
+
+    async def read():
+        import asyncio
+        return await asyncio.to_thread(hook, asset_id)
+    return {"job_id": production_id, **await _run_stage(read())}
+
+
+@router.get("/jobs/{production_id}/revision/{formato}/{pagina}", name="ver_hojas_revision")
+async def get_review_sheet(production_id: str, formato: Literal["16x9", "9x16"], pagina: int) -> dict:
+    """Hoja de contacto del video armado: un cuadro por plano, numerado."""
+    record = _own(production_id)
+    _stage_guard(record, "revision")
+    hook = _design_hook(record, "review_sheet")
+    return {"job_id": production_id, **_with_image(await _run_stage(hook(get_producer(), record, formato, pagina)))}
+
+
+@router.post("/jobs/{production_id}/revision", name="entregar_revision")
+async def submit_review(production_id: str, body: dict = Body(...)) -> dict:
+    record = _own(production_id)
+    _stage_guard(record, "revision")
+    hook = _design_hook(record, "deliver_review")
+    data = await _run_stage(hook(get_producer(), record, body))
+    fresh = get_producer().get(production_id)
+    return {"job_id": production_id, **data, **flow.brief(fresh, data["etapa"], root=flow.root_of(get_producer(), fresh))}
+
+
 @router.post("/jobs/{production_id}/publicacion", name="publicacion")
 async def submit_publication(production_id: str, body: dict = Body(...)) -> dict:
     record = _own(production_id)
@@ -620,7 +722,7 @@ def _localization_record(production_id: str, locale: str):
         market = get_market(locale)
     except ValueError:
         raise _fail(422, "ERR_INVALID_INPUT") from None
-    if market.locale not in {"en-US", "pt-BR", "zh-CN"}:
+    if market.locale == "es-419":
         raise _fail(422, "ERR_INVALID_INPUT")
     record = _own(production_id)
     if record.get("agente_stage") != "listo":
@@ -664,19 +766,53 @@ async def _localization_status(production_id: str, locale: str) -> dict:
 
 @router.get("/jobs/{production_id}/localizaciones/{locale}/contexto", name="contexto_idioma")
 async def localization_context(production_id: str, locale: str) -> dict:
-    from src.core.explainer.editions.external_editorial import editorial_context
+    from src.editorial import edition_scope
     from src.core.explainer.editions.service import EditionError
     from src.presentation.api.routers.explainer import get_edition_service
-    record, locale = _localization_record(production_id, locale)
+    record, canonical = _localization_record(production_id, "zh-CN" if locale == edition_scope.BOTH else locale)
+    locale = edition_scope.BOTH if locale == edition_scope.BOTH else canonical
     try:
-        video, _, _, edition = get_edition_service()._prepare(record["video_id"], locale)
-        context, _ = editorial_context(video.path, edition)
-        return context
+        return await edition_scope.context(get_edition_service(), record["video_id"], locale)
     except EditionError as exc:
         raise _fail(404 if exc.status == 404 else 422,
                     "ERR_NOT_FOUND" if exc.status == 404 else "ERR_INVALID_INPUT") from None
     except (ValueError, OSError):
         raise _fail(422, "ERR_INVALID_INPUT") from None
+
+
+class AllEditionsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    actor: str = Field(pattern=r"^[A-Za-z0-9_.+@:-]{1,200}$")
+
+
+@router.post("/jobs/{production_id}/edition-batch", status_code=202)
+async def create_all_editions(production_id: str, body: AllEditionsRequest) -> dict:
+    from src.core.explainer.editions.service import EditionError
+    from src.editorial import edition_batches
+    from src.presentation.api.routers.explainer import get_edition_service
+    from src.schedule.execution import ExecutorUnavailable
+
+    record = _own(production_id)
+    if record.get("agente_stage") != "listo":
+        raise _fail(409, "ERR_WRONG_STAGE")
+    try:
+        service = get_edition_service()
+        revision = service.source_revision(record["video_id"])
+        row = edition_batches.find(record["video_id"], revision)
+        if row is None:
+            agent = await edition_batches.default_agent()
+            row = await edition_batches.create(service, record["video_id"], body.actor, agent)
+        return edition_batches.status(row, external=True)
+    except EditionError as exc:
+        raise _fail(exc.status, "ERR_INVALID_INPUT") from None
+    except ExecutorUnavailable:
+        raise _fail(503, "ERR_UNAVAILABLE") from None
+
+
+@router.get("/jobs/{production_id}/edition-batch")
+async def all_editions_status(production_id: str) -> dict | None:
+    from src.editorial import edition_batches
+    return edition_batches.status(edition_batches.find(_own(production_id)["video_id"]), external=True)
 
 
 class ExternalEditionRequest(BaseModel):
@@ -688,14 +824,15 @@ class ExternalEditionRequest(BaseModel):
 
 @router.post("/jobs/{production_id}/localizaciones/{locale}/entrega", name="entregar_idioma")
 async def submit_localization_editorial(production_id: str, locale: str, body: ExternalEditionRequest) -> dict:
-    from src.core.explainer.editions.external_submission import submit_external
+    from src.editorial import edition_scope
     from src.core.explainer.editions.service import EditionError
     from src.presentation.api.routers.explainer import get_edition_service
-    record, locale = _localization_record(production_id, locale)
+    record, canonical = _localization_record(production_id, "zh-CN" if locale == edition_scope.BOTH else locale)
+    locale = edition_scope.BOTH if locale == edition_scope.BOTH else canonical
     if len(json.dumps(body.output, ensure_ascii=False)) > 1_000_000:
         raise _fail(422, "ERR_INVALID_INPUT")
     try:
-        return await submit_external(get_edition_service(), record["video_id"], locale,
+        return await edition_scope.submit(get_edition_service(), record["video_id"], locale,
                                      body.source_revision, body.source_hash, body.output)
     except EditionError as exc:
         raise _fail(409 if exc.status == 409 else 422,
@@ -704,6 +841,10 @@ async def submit_localization_editorial(production_id: str, locale: str, body: E
 
 @router.get("/jobs/{production_id}/localizaciones/{locale}", name="estado_idioma")
 async def localization_status(production_id: str, locale: str) -> dict:
+    from src.editorial import edition_scope
+    if locale == edition_scope.BOTH:
+        return {"locale": locale, "editions": [await _localization_status(production_id, target)
+                                             for target in edition_scope.CHINESE]}
     return await _localization_status(production_id, locale)
 
 

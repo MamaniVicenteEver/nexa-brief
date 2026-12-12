@@ -48,6 +48,7 @@ export type QueueSource = "manual" | "auto" | "immediate";
 
 export interface QueueEntry {
   entryId: string;
+  seriesTotal?: number | null;
   jobId: string;
   platform: ChannelPlatform;
   accountAlias: string;

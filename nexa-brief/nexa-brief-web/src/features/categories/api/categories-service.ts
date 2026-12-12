@@ -23,6 +23,7 @@ export interface CategoryNode {
   engine: "pipeline" | "explainer_kit";
   niches: string[];
   designs: string[];
+  editorial?: { video: boolean; image: boolean } | null;
   strategy: CategoryStrategy | null;
   children: CategoryNode[];
 }
@@ -42,6 +43,7 @@ interface CategoryDto {
   engine: CategoryNode["engine"];
   niches: string[];
   designs: string[];
+  editorial?: { video: boolean; image: boolean } | null;
   strategy?: {
     audience?: string;
     angle?: string;
@@ -83,6 +85,7 @@ function mapCategory(dto: CategoryDto): CategoryNode {
     engine: dto.engine,
     niches: dto.niches,
     designs: dto.designs,
+    editorial: dto.editorial,
     strategy: mapStrategy(dto.strategy),
     children: dto.children.map(mapCategory),
   };

@@ -39,6 +39,10 @@ def _source_revision(production):
         path = _source_file(production, relative)
         digest.update(relative.encode())
         digest.update(path.read_bytes() if path.exists() else b"missing")
+    scene = _source_file(production, "assets/scene.json")
+    if scene.is_file():
+        digest.update(b"\0atlas-scene-v1\0")
+        digest.update(scene.read_bytes())
     # Preserve legacy hashes when no additional research documents are used.
     try:
         _, research_files = documents(production)
@@ -75,7 +79,7 @@ def _recorded_duration(production: Path, cfg: dict, script: dict) -> tuple[float
 
 def build_edition(production: str | Path, locale="es-419", *, revision="rev-001", format_id=None,
                   duration_seconds=None, account: dict | None = None, episode: dict | None = None,
-                  preserve_source_format: bool = False) -> Edition:
+                  preserve_source_format: bool = False, design_id=None) -> Edition:
     production = Path(production).resolve()
     market = get_market(locale)
     if not re.fullmatch(r"rev-[A-Za-z0-9_-]+", revision):
@@ -84,7 +88,7 @@ def build_edition(production: str | Path, locale="es-419", *, revision="rev-001"
     configs = raw.get("configs")
     cfg = next((c for c in configs if c.get("id") == raw.get("activeId")), configs[0]) if configs else raw
     script = read_json(_source_file(production, "assets/script.json"))
-    design_id = cfg.get("design", script.get("design", "binary"))
+    design_id = design_id or cfg.get("design", script.get("design", "binary"))
     if not isinstance(design_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", design_id):
         raise ValueError("Invalid design id")
     from src.core.agent.registry import localization_dir
@@ -101,7 +105,8 @@ def build_edition(production: str | Path, locale="es-419", *, revision="rev-001"
         raise ValueError("Design layer identity mismatch")
     from src.core.agent.registry import definition_file
     design = read_json(definition_file(SRC / "templates", design_id))
-    visual_outro = read_json(KIT / "designs" / design_id / "design.json").get("defaults", {}).get("outro", {})
+    kit_design = KIT / "designs" / design_id / "design.json"
+    visual_outro = read_json(kit_design).get("defaults", {}).get("outro", {}) if kit_design.is_file() else {}
     category_candidates = [path for path in (SRC / "skills/explainer/categories").glob("*.json")
                            if path.stem.replace("_", "") == design["category"]]
     category_rules = {}
@@ -145,8 +150,9 @@ def build_edition(production: str | Path, locale="es-419", *, revision="rev-001"
               "revision": revision, "persona_id": persona.persona_id, "persona": persona.model_dump(by_alias=True),
               "identity_status": identity.status, "expression": identity.expression.model_dump(by_alias=True),
               "channel": identity.channel.model_dump(exclude_none=True), "voice": identity.voice.model_dump(exclude_none=True),
-              "transcription": {"language": market.whisper, "tts_language": market.tts, "initial_prompt": market.transcription_prompt},
-              "lexicon": {}, "outro": {**identity.texts.outro.model_dump(), "use": visual_outro["use"], "audio": "", "audio_scope": "kit"}}
+              "transcription": {"language": market.whisper, "tts_language": market.tts,
+                                "initial_prompt": identity.transcription_prompt or market.transcription_prompt},
+              "lexicon": {}, "outro": {**identity.texts.outro.model_dump(), "use": visual_outro.get("use", ""), "audio": "", "audio_scope": "kit"}}
     provenance = {}
     _provenance(result, "core defaults", "", provenance)
     for key in ("persona", "persona_id"):
@@ -157,6 +163,8 @@ def build_edition(production: str | Path, locale="es-419", *, revision="rev-001"
     provenance["outro.use"] = f"explainer-kit/designs/{design_id}/design.json:defaults.outro.use"
     provenance["outro.audio_scope"] = "core audio convention"
     _provenance(result["transcription"], "core/markets/markets.json", "transcription", provenance)
+    if identity.transcription_prompt:
+        provenance["transcription.initial_prompt"] = identity_source
     provenance["category"] = "design.json"
     if category_source:
         _provenance(category_rules, str(category_source.relative_to(SRC)), "category_rules", provenance)

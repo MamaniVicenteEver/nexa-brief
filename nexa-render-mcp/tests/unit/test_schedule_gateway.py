@@ -222,6 +222,17 @@ def test_tool_registration_contains_contract(tmp_path, monkeypatch):
         "schedule_list_publication_candidates",
         "schedule_preview_publication",
         "schedule_create_publication",
+        "schedule_get_language_recordings",
+        "schedule_preview_languages",
+        "schedule_prepare_languages",
+        "schedule_publish_languages",
+        "schedule_preview_video_parts",
+        "schedule_prepare_video_parts",
+        "schedule_get_video_parts",
+        "schedule_preview_video_parts_calendar",
+        "schedule_publish_video_parts",
+        "schedule_move_video_part",
+        "schedule_retry_video_part",
         "schedule_list_series",
         "schedule_get_series",
         "schedule_create_series",
@@ -267,3 +278,17 @@ async def test_image_schedule_shares_agenda_and_requires_publication_scope(tmp_p
     cancelled = await tools["schedule_cancel_image_delivery"](result["deliveries"][0]["delivery_id"])
     assert cancelled["status"] == "cancelled"
     assert backend.json.await_args.args[1] == "/image-posts/deliveries/del_internal/cancel"
+
+@pytest.mark.asyncio
+async def test_language_schedule_resolves_recording_ids_and_needs_publish_scope(tmp_path, monkeypatch):
+    tools, backend, store = setup(tmp_path, monkeypatch, ["schedule:read", "schedule:write"])
+    source = store.alias_for("schedule_packaged_job", "original-recording", "rec")
+    edition = store.alias_for("schedule_packaged_job", "english-recording", "rec")
+    request = {"job_id": source, "deliveries": [{"job_id": edition, "platform": "youtube",
+                                               "target_id": "english-channel"}]}
+    await tools["schedule_preview_languages"](request)
+    assert backend.json.await_args.kwargs["body"]["job_id"] == "original-recording"
+    assert backend.json.await_args.kwargs["body"]["deliveries"][0]["job_id"] == "english-recording"
+    with pytest.raises(ToolError):
+        await tools["schedule_publish_languages"](request)
+    assert backend.json.await_count == 1

@@ -4,8 +4,9 @@ import uuid
 
 import pytest
 
-from src.core.explainer.editions.io import write
-from src.core.explainer.editions.packaging import approve
+from src.core.explainer.editions.attribution import edition_publication
+from src.core.explainer.editions.io import read, write
+from src.core.explainer.editions.packaging import approve, approved
 from src.core.explainer.editions.studio import editorial_usage, studio_summary
 
 
@@ -45,6 +46,38 @@ def test_approved_revision_has_no_editorial_warning(tmp_path, monkeypatch):
     result = studio_summary(SimpleNamespace(path=tmp_path), tmp_path)
     assert result["issues"] == [] and result["opening"] is None
     assert result["capabilities"] == {"record": True, "publish": True}
+
+
+def test_youtube_correction_keeps_frozen_publication_and_requires_review(tmp_path, monkeypatch):
+    folder = tmp_path / "rev-002"
+    video = SimpleNamespace(path=tmp_path / "atlas")
+    monkeypatch.setattr("src.core.explainer.editions.studio.content_key", lambda path: "productions/nodeatlas/atlas")
+    source = "Jornal — Notícias da Bolívia · https://example.test/article"
+    credit = "capa.jpg — Autor / Wikimedia Commons · CC BY 4.0 · https://example.test/cover"
+    package = SimpleNamespace(sources=[source], credits=[credit])
+    monkeypatch.setattr("src.core.explainer.editions.packaging.load_native", lambda folder: package)
+
+    for name in ("config", "edition", "storyboard", "script", "lyrics"):
+        write(folder / f"{name}.json", {"locale": "pt-BR"} if name == "edition" else {})
+    (folder / "song-with-outro.mp3").write_bytes(b"narration")
+    original = {"youtube": {"title": "Notícias da Bolívia", "description": "é" * 2600},
+                "facebook": {"description": "Resumo"}}
+    write(folder / "publish.json", original)
+    write(folder / "publication.json", {"sources": [source], "credits": [credit]})
+    approve(folder, note="Before the copy correction")
+    assert {issue["field"] for issue in studio_summary(video, folder)["issues"]} == {"youtube_description"}
+
+    corrected = f"Resumo do dia.\n\nFONTES\nJornal https://example.test/article\n\nCRÉDITOS\n{credit}"
+    write(folder / "publish.publication.json", {"youtube_description": corrected})
+    assert not approved(folder)
+    result = edition_publication(folder, package, "pt-BR")
+    assert result["youtube"]["description"] == corrected
+    assert result["facebook"] == original["facebook"]
+    assert read(folder / "publish.json") == original
+    approve(folder, note="After reviewing the corrected copy")
+    summary = studio_summary(video, folder)
+    assert summary["issues"] == []
+    assert summary["publish_ready"] is True
 
 
 def test_usage_counts_failed_attempts_without_inventing_a_combined_token_total(tmp_path):

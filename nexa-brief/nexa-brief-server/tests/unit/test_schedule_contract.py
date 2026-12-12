@@ -35,6 +35,15 @@ def future(hours=1):
     return (datetime.now(timezone.utc) + timedelta(hours=hours)).isoformat()
 
 
+def test_direct_mcp_episode_shows_recording_complete_when_rendered(monkeypatch):
+    from src.schedule.application import agenda
+
+    monkeypatch.setattr(agenda, "get_video", lambda _: SimpleNamespace(ready=True, rendered=["9x16"]))
+    episode = agenda._direct_episode({"production_id": "p1", "video_id": "v1", "state": "ready"})
+    assert episode.status == "rendered"
+    assert episode.stages["recording"].state == "done"
+
+
 @pytest.mark.asyncio
 async def test_preview_batch_is_read_only_and_replay_preserves_each_workflow(schedule_api):
     api = schedule_api
@@ -77,6 +86,7 @@ async def test_video_ready_filters_include_mcp_and_workflows_across_all_dates(sc
     from src.schedule.application import agenda
 
     monkeypatch.setattr(agenda, "get_video", lambda _: SimpleNamespace(ready=True, rendered=False))
+    monkeypatch.setattr(recordings, "list_videos", lambda: [])
     await collection("explainer_productions").insert({
         "production_id": "mcp-ready", "mcp_creation_complete": True, "topic": "MCP ready",
         "category_path": "node_atlas", "state": "ready", "video_id": "mcp-only-video",
@@ -141,6 +151,24 @@ async def test_packaged_file_is_revalidated_before_due_and_privacy_is_saved(sche
     assert workflows._rows().get(response["episode_id"])["state"] == "attention"
 
 
+@pytest.mark.asyncio
+async def test_shorts_preview_accepts_an_explainer_youtube_copy(schedule_api, monkeypatch, tmp_path):
+    video = tmp_path / "short.mp4"
+    video.write_bytes(b"test video metadata")
+    await collection("jobs").insert({"job_id": "short-copy", "stage": "packaged", "title": "Vertical",
+                                     "format_paths": {"9x16": str(video)}})
+    monkeypatch.setattr(publications.job_tracker, "get_summary", lambda _: {
+        "platform_copies": {"youtube": {"title": "Título", "description": "Fuentes", "tags": []}},
+    })
+    response = await schedule_api.post("publications/preview", json={
+        "job_id": "short-copy", "publish_at": future(),
+        "targets": [{"platform": "youtube", "account_alias": "test", "format": "9x16"}],
+    })
+    assert response.status_code == 200
+    assert response.json()["eligible"] is True
+    assert collection("queue_entries").list() == []
+
+
 async def test_explicit_delivery_uses_the_chosen_account_once_and_skips_legacy_dispatch(schedule_api, monkeypatch, tmp_path):
     video = tmp_path / "fake-export.mp4"
     thumb = tmp_path / "fake-thumbnail.jpg"
@@ -196,3 +224,26 @@ async def test_series_materializes_local_days_once_and_pause_reuses_version(monk
     assert paused.status == "paused" and paused.version == 2
     await series.materialize_series(None, now + timedelta(days=7))
     assert len(collection("schedule_episodes").list()) == 1
+
+
+@pytest.mark.asyncio
+async def test_agenda_includes_ready_catalog_videos_once_and_keeps_cancelled_history(schedule_api):
+    await collection("schedule_workflows").insert({
+        "workflow_id": "old-cancelled", "video_id": "one", "state": "cancelled",
+        "topic": "Old cancelled", "category_path": "node_atlas",
+    })
+    first = (await schedule_api.get("agenda", params={"category": "node_atlas"})).json()
+    assert first["total"] == 2
+    ready, = [episode for episode in first["episodes"] if episode["status"] == "ready"]
+    assert ready["video_id"] == "one"
+    assert first["status_counts"]["ready_record"] == 1
+    assert (await schedule_api.get(f"episodes/{ready['episode_id']}")).json() == ready
+
+    await collection("schedule_episodes").insert({
+        "workflow_id": "active-recording", "video_id": "one", "state": "ready",
+        "topic": "Current episode", "category_path": "node_atlas",
+    })
+    second = (await schedule_api.get("agenda", params={"category": "node_atlas"})).json()
+    assert second["total"] == 2
+    assert second["status_counts"]["ready_record"] == 1
+    assert [row["episode_id"] for row in second["episodes"] if row["status"] == "ready"] == ["active-recording"]

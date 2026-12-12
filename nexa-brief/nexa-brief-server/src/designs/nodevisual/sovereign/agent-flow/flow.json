@@ -36,7 +36,8 @@
       "id": "review",
       "depends_on": [
         "scenes"
-      ]
+      ],
+      "prompt": "review.md"
     },
     {
       "id": "publication",
@@ -47,8 +48,8 @@
     }
   ],
   "fixed_duration_seconds": [
-    55,
-    90
+    40,
+    130
   ],
   "research_limits": {
     "markdown_min_chars": 600,
@@ -57,7 +58,7 @@
     "fuentes_max": 25
   },
   "media_limits": {
-    "imagenes_min": 0,
+    "imagenes_min": 16,
     "imagenes_max": 48,
     "imagenes_por_llamada": 12,
     "clips_max": 0,

@@ -25,6 +25,10 @@ function globeMaterial(base, patches, P) {
     uB0: { value: new THREE.Vector4(...(patches[0]?.bounds || [0, 0, 0, 0])) }, uB1: { value: new THREE.Vector4(...(patches[1]?.bounds || [0, 0, 0, 0])) },
     uHas: { value: new THREE.Vector2(patches[0]?.tex ? 1 : 0, patches[1]?.tex ? 1 : 0) },
     uLevels: { value: new THREE.Vector2(...P.levels) }, uOcean: { value: new THREE.Color(P.ocean) }, uLand: { value: new THREE.Color(P.land) },
+    // paletas sucesivas (globe.palettes) que la cámara mezcla con la clave map: 0 = base, 1 = primera, 2 = segunda
+    uOcean1: { value: new THREE.Color(P.palettes?.[0]?.ocean ?? P.ocean) }, uLand1: { value: new THREE.Color(P.palettes?.[0]?.land ?? P.land) },
+    uOcean2: { value: new THREE.Color(P.palettes?.[1]?.ocean ?? P.palettes?.[0]?.ocean ?? P.ocean) }, uLand2: { value: new THREE.Color(P.palettes?.[1]?.land ?? P.palettes?.[0]?.land ?? P.land) },
+    uMapMix: { value: 0 },
     uDetail: { value: P.detail }, uSun: { value: new THREE.Vector3(...P.sun).normalize() }, uAmbient: { value: P.ambient },
     uHaze: { value: new THREE.Color(P.haze.color) }, uHazePow: { value: P.haze.power }, uHazeAmt: { value: P.haze.amount }, uDim: { value: 0 },
   };
@@ -33,7 +37,7 @@ function globeMaterial(base, patches, P) {
     vertexShader: `varying vec3 vObj; varying vec3 vWorldN; varying vec3 vWorldP;
       void main(){ vObj = position; vWorldN = normalize(position); vec4 w = modelMatrix * vec4(position,1.0); vWorldP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: `${NOISE}
-      uniform sampler2D uTex, uP0, uP1; uniform vec4 uB0, uB1; uniform vec2 uHas, uLevels; uniform vec3 uOcean, uLand, uSun, uHaze;
+      uniform sampler2D uTex, uP0, uP1; uniform vec4 uB0, uB1; uniform vec2 uHas, uLevels; uniform vec3 uOcean, uLand, uSun, uHaze, uOcean1, uLand1, uOcean2, uLand2; uniform float uMapMix;
       uniform float uDetail, uAmbient, uHazePow, uHazeAmt, uDim;
       varying vec3 vObj; varying vec3 vWorldN; varying vec3 vWorldP;
       float samplePatch(sampler2D t, vec4 b, vec2 ll, out float w){
@@ -54,7 +58,9 @@ function globeMaterial(base, patches, P) {
         if (uHas.y > 0.5) { float p = samplePatch(uP1, uB1, ll, w); g = mix(g, p, w); }
         float k = smoothstep(uLevels.x, uLevels.y, g);
         float det = (fbm2(ll * 9.0) - 0.5) + (vnoise2(ll * 55.0) - 0.5) * 0.6;
-        vec3 col = mix(uOcean, uLand, k) * (0.62 + 0.38 * g / max(uLevels.y, 0.01));
+        vec3 oc = uMapMix < 1.0 ? mix(uOcean, uOcean1, uMapMix) : mix(uOcean1, uOcean2, clamp(uMapMix - 1.0, 0.0, 1.0));
+        vec3 la = uMapMix < 1.0 ? mix(uLand, uLand1, uMapMix) : mix(uLand1, uLand2, clamp(uMapMix - 1.0, 0.0, 1.0));
+        vec3 col = mix(oc, la, k) * (0.62 + 0.38 * g / max(uLevels.y, 0.01));
         col *= 1.0 + det * uDetail * (0.4 + k);
         float lam = max(dot(vWorldN, uSun), 0.0);
         col *= uAmbient + (1.0 - uAmbient) * lam;
@@ -204,7 +210,7 @@ export class World {
   update(lt, t) {
     this.updateCamera(lt);
     if (this.cloudMat) { this.cloudMat.uniforms.uT.value = t; const fade = this.camProp('clouds', lt, 1); this.cloudMat.uniforms.uFade.value = fade; }
-    if (this.globeMat) this.globeMat.uniforms.uDim.value = this.camProp('dim', lt, 0);
+    if (this.globeMat) { this.globeMat.uniforms.uDim.value = this.camProp('dim', lt, 0); this.globeMat.uniforms.uMapMix.value = this.camProp('map', lt, 0); }
     for (const L of this.layers) L.update(lt, t);
     if (this.overlay) this.overlay.update(lt, t);
   }

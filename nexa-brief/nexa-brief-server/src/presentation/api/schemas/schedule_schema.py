@@ -124,6 +124,12 @@ class QueueEntryResponse(BaseModel):
     content_kind: Literal["video", "image", "carousel", "reel"] = "video"
     content_id: str | None = None
     delivery_id: str | None = None
+    series_id: str | None = None
+    series_part: int | None = None
+    series_total: int | None = None
+    series_manual_time: bool = False
+    series_timezone: str | None = None
+    series_provider_ref: str | None = None
 
 
 class QueueListResponse(BaseModel):

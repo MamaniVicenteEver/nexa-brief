@@ -28,6 +28,7 @@ export function CreateCategoryDialog({
 }) {
   const t = useTranslations("templates.windows.categoryCreate");
   const locale = useLocale();
+  const editorial = useTranslations("editorial");
   const [displayName, setDisplayName] = useState("");
   const [topic, setTopic] = useState("");
   const [language, setLanguage] = useState<"en" | "es-419">(locale === "en" ? "en" : "es-419");
@@ -53,7 +54,11 @@ export function CreateCategoryDialog({
         topic: topic.trim(),
         language,
       });
-      toast.success(t("created", { name: category.displayName }));
+      toast.success(t("created", { name: category.displayName }), {
+        description: category.editorial && !category.editorial.video && !category.editorial.image
+          ? editorial("noDesigns")
+          : undefined,
+      });
       onCreated(category);
       onOpenChange(false);
       setDisplayName("");
@@ -110,6 +115,7 @@ export function CreateCategoryDialog({
             </select>
           </label>
           <p className="text-xs text-nb-mute">{t("folderNote")}</p>
+          <p className="text-xs text-nb-mute">{editorial("categorySupport")}</p>
           <DialogFooter className="flex-row justify-end gap-2 bg-transparent">
             <Button type="button" variant="outline" disabled={busy} onClick={() => close(false)}>
               {t("cancel")}

@@ -82,6 +82,28 @@ class TikTokAdapter(BasePlatformAdapter):
 
     PLATFORM = "tiktok"
 
+    async def series_capabilities(self, alias: str) -> dict:
+        token = await self._token_manager.get_valid_token(self.PLATFORM, alias)
+        async with self._make_client() as client:
+            response = await client.post(f"{_BASE_URL}/post/publish/creator_info/query/",
+                                         headers={"Authorization": f"Bearer {token}"})
+        if response.status_code != 200:
+            self._handle_api_error(response, "TikTok creator info")
+        payload = response.json()
+        info = payload.get("data") or {}
+        maximum = info.get("max_video_post_duration_sec")
+        if payload.get("error", {}).get("code") != "ok" or type(maximum) is not int or maximum <= 0:
+            raise ValueError("TikTok no confirmó los permisos ni la duración de esta cuenta.")
+        choices = {"PUBLIC_TO_EVERYONE": "public", "SELF_ONLY": "private",
+                   "MUTUAL_FOLLOW_FRIENDS": "friends_only"}
+        privacy = [choices[key] for key in info.get("privacy_level_options", []) if key in choices]
+        if not settings.tiktok_app_audited:
+            privacy = [value for value in privacy if value == "private"]
+        if not privacy:
+            raise ValueError("TikTok no permite publicar con esta conexión.")
+        return {"max_duration_ms": maximum * 1000, "privacy": privacy, "provider": "direct_post",
+                "account_name": info.get("creator_nickname")}
+
     # ── CREATE ────────────────────────────────────────────────────────────────
 
     @with_retry(max_retries=3)
@@ -115,7 +137,8 @@ class TikTokAdapter(BasePlatformAdapter):
 
         file_size = video_path.stat().st_size
         hashtag_str = " ".join(f"#{t}" for t in tags)
-        full_title = f"{title} {hashtag_str}".strip()[:2200]
+        caption = description if kwargs.get("series_delivery") else title
+        full_title = f"{caption} {hashtag_str}".strip()[:2200]
 
         privacy_map = {
             "public": "PUBLIC_TO_EVERYONE",
@@ -145,9 +168,9 @@ class TikTokAdapter(BasePlatformAdapter):
             "post_info": {
                 "title": full_title,
                 "privacy_level": tiktok_privacy,
-                "disable_comment": False,
-                "disable_duet": False,
-                "disable_stitch": False,
+                "disable_comment": bool(kwargs.get("series_delivery")),
+                "disable_duet": bool(kwargs.get("series_delivery")),
+                "disable_stitch": bool(kwargs.get("series_delivery")),
                 "video_cover_timestamp_ms": 1000,
             },
             "source_info": {
@@ -187,6 +210,9 @@ class TikTokAdapter(BasePlatformAdapter):
             account=account_alias,
             publish_id=publish_id,
         )
+
+        if checkpoint := kwargs.get("series_checkpoint"):
+            await checkpoint(publish_id)
 
         # ── Step 2: Upload video chunks ───────────────────────────────────────
         await self._upload_chunks(video_path, upload_url, file_size, account_alias, publish_id)

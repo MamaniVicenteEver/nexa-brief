@@ -62,11 +62,19 @@ class WorkflowRequest(BaseModel):
     agent_model: str | None = Field(default=None, pattern=r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}$")
     reasoning_effort: Literal["low", "medium", "high", "xhigh", "max"] | None = None
     generate_images: bool = False
+    editions: Literal["all_supported"] | None = None
 
     @model_validator(mode="after")
     def validate_stages(self):
         if bool(self.video_id) == bool(self.preparation):
             raise ValueError("Elige un video existente o los datos de uno nuevo")
+        if self.editions:
+            from src.config.settings import BASE_DIR
+            from src.core.agente.unified_catalog import video_languages
+
+            if (self.editorial_mode != "mcp_cli" or self.preparation is None
+                    or not video_languages(self.preparation.design, BASE_DIR / "src/templates")["editions"]):
+                raise ValueError("Todas las ediciones requieren un diseño compatible y preparación por MCP.")
         if self.editorial_mode == "mcp_cli":
             if self.preparation is None:
                 raise ValueError("MCP preparation requires a new video brief.")
@@ -136,9 +144,11 @@ async def _update(key: str, **patch) -> dict:
 
 async def create_workflow(body: WorkflowRequest, producer, *, origin: str = "web",
                           actor: str | None = None, metadata: dict | None = None,
-                          episode_id: str | None = None) -> dict:
+                          episode_id: str | None = None, editorial_production: dict | None = None) -> dict:
     cli_fields = {"editorial_mode", "agent_model", "reasoning_effort", "generate_images"}
     payload = body.model_dump(exclude=cli_fields if body.editorial_mode == "legacy" else None)
+    if payload.get("editions") is None:
+        payload.pop("editions", None)
     if payload.get("grace_minutes") is None:
         payload.pop("grace_minutes", None)
     for target in payload["targets"]:
@@ -151,6 +161,7 @@ async def create_workflow(body: WorkflowRequest, producer, *, origin: str = "web
         if old:
             if old.get("request_hash") != fingerprint:
                 raise ValueError("request_id ya pertenece a otro pedido")
+            old = await _attach_editions(old)
             return await _ensure_preparation(old, producer) if old.get("preparation") and not old.get("production_id") else old
         if body.video_id:
             video = get_video(body.video_id)
@@ -167,14 +178,32 @@ async def create_workflow(body: WorkflowRequest, producer, *, origin: str = "web
                "state": "scheduled", "record_state": "scheduled" if body.record_at else "none",
                "publish_state": ("pending_channels" if not body.targets else "waiting_render") if body.publish_at else "none",
                "error": None, "created_at": _now(), "updated_at": _now()}
+        if editorial_production:
+            production_id = editorial_production["production_id"]
+            row.update(production_id=production_id, editorial_production_id=production_id,
+                       video_id=editorial_production["video_id"])
         # Persist before batch admission. An interrupted POST can safely re-use
         # its batch request ID without creating a second production.
         await _rows().insert(row)
         try:
-            return await _ensure_preparation(row, producer)
+            return await _ensure_preparation(await _attach_editions(row), producer)
         except BaseException:
             await _update(key, state="attention", error="No se pudo registrar la preparación; reintenta con el mismo pedido")
             raise
+
+
+async def _attach_editions(row: dict) -> dict:
+    if not row.get("editions") or row.get("edition_batch_id"):
+        return row
+    from src.editorial import edition_batches, requests
+    from src.schedule.adapters.agents import _options
+
+    provider, model, effort = _options(row)
+    agent = requests.AgentOptions(provider=provider, model=model, effort=effort or "high")
+    batch = await edition_batches.create(None, row.get("video_id"), row["actor"], agent,
+                                         production_id=row.get("editorial_production_id"),
+                                         workflow_id=row["workflow_id"])
+    return await _update(row["workflow_id"], edition_batch_id=batch["id"])
 
 
 async def _ensure_preparation(row: dict, producer) -> dict:

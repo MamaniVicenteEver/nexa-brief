@@ -350,6 +350,84 @@ def register(mcp, ctx, backend):
             publication=True,
         )
 
+    def language_request(request):
+        body = publication_request(request)
+        if not isinstance(body.get("deliveries"), list):
+            raise ApiError("ERR_INVALID_INPUT")
+        body["deliveries"] = [publication_request(row) for row in body["deliveries"]]
+        return body
+
+    @mcp.tool(name="schedule_get_language_recordings", annotations=_READ)
+    @masked_v2
+    async def language_recordings(job_id: str) -> dict:
+        """List recordings by locale and assigned accounts for a recording alias from schedule_list_publication_candidates."""
+        real = publication_request({"job_id": job_id})["job_id"]
+        return await call("schedule:read", "GET", f"/language-publications/{real}")
+
+    @mcp.tool(name="schedule_preview_languages", annotations=_READ)
+    @masked_v2
+    async def preview_languages(request: dict[str, Any]) -> list:
+        """Preview a job_id and deliveries. Each delivery uses a recording alias job_id, platform, target_id, format, first and privacy. Optional split, count, target_seconds, timezone, interval_minutes and overrides apply per account."""
+        return await call("schedule:read", "POST", "/language-publications/preview", body=language_request(request))
+
+    @mcp.tool(name="schedule_prepare_languages", annotations=_WRITE)
+    @masked_v2
+    async def prepare_languages(request: dict[str, Any]) -> list:
+        """Prepare files for the reviewed calendar. Use schedule_get_video_parts on each returned draft id to check readiness."""
+        return await call("schedule:write", "POST", "/language-publications/prepare", body=language_request(request))
+
+    @mcp.tool(name="schedule_publish_languages", annotations=_WRITE)
+    @masked_v2
+    async def publish_languages(request: dict[str, Any]) -> list:
+        """Schedule reviewed deliveries after explicit user approval. Include the prepared series_id in each delivery."""
+        return await call("schedule:write", "POST", "/language-publications", body=language_request(request),
+                          publication=True)
+
+    @mcp.tool(name="schedule_preview_video_parts", annotations=_READ)
+    @masked_v2
+    async def preview_video_parts(request: dict[str, Any]) -> dict:
+        """Preview a recording from schedule_list_publication_candidates. Set job_id, platform, account_alias and format. Use split=false for the full recording, or choose count, target_seconds, or boundaries_ms."""
+        return await call("schedule:read", "POST", "/video-series/preview", body=publication_request(request))
+
+    @mcp.tool(name="schedule_prepare_video_parts", annotations=_WRITE)
+    @masked_v2
+    async def prepare_video_parts(request: dict[str, Any]) -> dict:
+        """Prepare a recording or its clips using the preview request. Returns an id and state. Poll schedule_get_video_parts until ready."""
+        return await call("schedule:write", "POST", "/video-series", body=publication_request(request))
+
+    @mcp.tool(name="schedule_get_video_parts", annotations=_READ)
+    @masked_v2
+    async def get_video_parts(series_id: str) -> dict:
+        """Read the preparation status, cuts and scheduled delivery states."""
+        return await call("schedule:read", "GET", f"/video-series/{series_id}")
+
+    @mcp.tool(name="schedule_preview_video_parts_calendar", annotations=_READ)
+    @masked_v2
+    async def preview_video_parts_calendar(series_id: str, request: dict[str, Any]) -> list:
+        """Preview dates given first, timezone, interval_minutes and overrides such as {"4": "2026-12-13T18:30"}. The first date is local to timezone unless it includes a UTC offset."""
+        return await call("schedule:read", "POST", f"/video-series/{series_id}/calendar/preview", body=request)
+
+    @mcp.tool(name="schedule_publish_video_parts", annotations=_WRITE)
+    @masked_v2
+    async def publish_video_parts(series_id: str, request: dict[str, Any]) -> list:
+        """With explicit approval, queue a ready series using the previewed dates and an explicit privacy. Omit first only to start now. Request requires the schedule publishing scope."""
+        return await call("schedule:write", "POST", f"/video-series/{series_id}/deliveries", body=request,
+                          publication=True)
+
+    @mcp.tool(name="schedule_move_video_part", annotations=_WRITE)
+    @masked_v2
+    async def move_video_part(series_id: str, part: int, at: str | None) -> list:
+        """Move one pending part to a local date/time or reset it to the interval with null."""
+        return await call("schedule:write", "PATCH", f"/video-series/{series_id}/parts/{part}",
+                          body={"at": at}, publication=True)
+
+    @mcp.tool(name="schedule_retry_video_part", annotations=_WRITE)
+    @masked_v2
+    async def retry_video_part(series_id: str, part: int) -> dict:
+        """Retry a confirmed failure in a previously approved series."""
+        return await call("schedule:write", "POST", f"/video-series/{series_id}/parts/{part}/retry",
+                          publication=True)
+
     @mcp.tool(name="schedule_list_series", annotations=_READ)
     @masked_v2
     async def list_series() -> dict:

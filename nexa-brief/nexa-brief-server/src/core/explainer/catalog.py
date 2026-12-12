@@ -138,6 +138,18 @@ def _read_json(path: Path) -> dict:
         return {}
 
 
+def _attribution_source(value: object) -> str:
+    """Accept legacy research entries without changing their stored format."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict) and isinstance(value.get("url"), str):
+        url = value["url"].strip()
+        title = value.get("titulo") or value.get("title")
+        if url:
+            return f"{title.strip()} — {url}" if isinstance(title, str) and title.strip() else url
+    return ""
+
+
 def load_video(video_dir: Path) -> ExplainerVideo | None:
     manifest = _read_json(video_dir / "manifest.json")
     if not manifest:
@@ -156,13 +168,13 @@ def load_video(video_dir: Path) -> ExplainerVideo | None:
                 manifest[key] = overlay_manifest[key]
         publish = _read_json(editorial / "publish.json") or publish
     youtube_description = publish.get("youtube_description", "") or ""
-    if publish.get("schema_version") == 2:
+    if publish.get("schema_version") == 2 or publish.get("include_attribution") is True:
         from types import SimpleNamespace
         from src.core.explainer.editions.attribution import youtube_description as compose_description
         sources = publish.get("sources", [])
         credits = publish.get("credits", [])
         if isinstance(sources, list) and isinstance(credits, list):
-            package = SimpleNamespace(sources=[s for s in sources if isinstance(s, str)],
+            package = SimpleNamespace(sources=[text for s in sources if (text := _attribution_source(s))],
                                       credits=[s for s in credits if isinstance(s, str)])
             youtube_description = compose_description(youtube_description, package, "es-419")
     story = narrative.recorded(video_dir)

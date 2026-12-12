@@ -86,7 +86,14 @@ def _inspect(job_id: str, targets: list[workflows.WorkflowTarget], publisher_get
     revision = None
     if video_id:
         video = get_video(video_id)
-        if not video or not video.publish_ready:
+        if job.get("locale", "es-419") != "es-419":
+            from src.schedule.application.language_publications import validate_recording
+            try:
+                validate_recording(job)
+            except ValueError as exc:
+                reasons.append(str(exc))
+            revision = job.get("revision")
+        elif not video or not video.publish_ready:
             reasons.append("El video necesita completar la revisión editorial.")
         elif job.get("locale", "es-419") != video.locale or job.get("revision") != video.revision:
             reasons.append("La revisión del render ya no coincide con el video aprobado.")
@@ -237,7 +244,13 @@ def list_candidates(*, query: str | None, category: str | None, include_blocked:
             reason = "El paquete editorial del render no está disponible."
         elif video_id:
             video = get_video(video_id)
-            if not video or not video.publish_ready or not video.rendered or record.get("revision") != video.revision:
+            if record.get("locale", "es-419") != "es-419":
+                from src.schedule.application.language_publications import validate_recording
+                try:
+                    validate_recording(record)
+                except ValueError as exc:
+                    reason = str(exc)
+            elif not video or not video.publish_ready or not video.rendered or record.get("revision") != video.revision:
                 reason = "La revisión del video o de sus textos requiere atención."
         if not reason or include_blocked:
             rows.append(PublicationCandidate(job_id=record["job_id"], video_id=video_id, title=title,

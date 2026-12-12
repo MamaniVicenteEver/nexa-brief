@@ -10,6 +10,10 @@ _ID = r"[A-Za-z0-9_-]{1,128}"
 _ALLOWED = {
     "GET": (
         r"/agenda",
+        rf"/language-publications/{_ID}",
+        rf"/language-destinations/{_ID}",
+        r"/video-series",
+        r"/video-series/[a-f0-9]{40}",
         r"/capabilities",
         r"/image-posts",
         rf"/image-posts/{_ID}/accounts",
@@ -22,6 +26,9 @@ _ALLOWED = {
     ),
     "POST": (
         r"/requests/preview",
+        r"/language-publications(?:/preview|/prepare)?",
+        r"/video-series(?:/preview)?",
+        r"/video-series/[a-f0-9]{40}/(?:calendar/preview|deliveries|parts/[0-9]{1,2}/retry)",
         r"/episodes",
         rf"/episodes/{_ID}/preview",
         rf"/episodes/{_ID}/actions",
@@ -36,7 +43,7 @@ _ALLOWED = {
         rf"/series/{_ID}/preview",
         rf"/series/{_ID}/actions",
     ),
-    "PATCH": (rf"/episodes/{_ID}", rf"/series/{_ID}"),
+    "PATCH": (rf"/episodes/{_ID}", rf"/series/{_ID}", r"/video-series/[a-f0-9]{40}/parts/[0-9]{1,2}"),
 }
 _SCOPES = {"schedule:read", "schedule:write", "schedule:publish", "schedule:image:read", "schedule:image:publish"}
 
@@ -100,7 +107,15 @@ class ScheduleBackend:
                 429: "ERR_RATE_LIMIT",
                 503: "ERR_UNAVAILABLE",
             }.get(response.status_code, "ERR_UNAVAILABLE")
-            raise ApiError(code)
+            fields = None
+            if path.startswith(("/video-series", "/language-publications")) and response.status_code in {409, 422}:
+                try:
+                    message = response.json().get("detail")
+                except ValueError:
+                    message = None
+                if isinstance(message, str) and not re.search(r"/(?:home|root|tmp|var|app)/", message):
+                    fields = [{"field": "series", "issue": message[:300]}]
+            raise ApiError(code, fields)
         try:
             return response.json()
         except ValueError:

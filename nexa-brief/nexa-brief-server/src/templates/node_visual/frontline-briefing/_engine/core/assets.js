@@ -8,7 +8,7 @@ const fetchJSON = async url => { const r = await fetch(url); if (!r.ok) throw ne
 export class Assets {
   constructor(engineBase, sceneBase, renderer) {
     this.engineBase = engineBase; this.sceneBase = sceneBase; this.renderer = renderer;
-    this.images = new Map(); this.textures = new Map(); this.typefaces = new Map(); this.fonts = {}; this.emblems = {};
+    this.images = new Map(); this.textures = new Map(); this.videos = []; this.typefaces = new Map(); this.fonts = {}; this.emblems = {};
     this.missing = [];
   }
   url(src) {
@@ -24,9 +24,33 @@ export class Assets {
     }));
     return this.images.get(u);
   }
+  // Clip de video: un <video> silencioso por capa; el motor lo lleva al instante exacto antes de dibujar.
+  isVideo(ref) { return /\.(mp4|webm|m4v|mov)(\?|#|$)/i.test(this.resolve(ref || '')); }
+  async videoTexture(ref) {
+    const src = this.resolve(ref);
+    const video = document.createElement('video');
+    Object.assign(video, { muted: true, playsInline: true, preload: 'metadata', crossOrigin: 'anonymous', loop: false });
+    video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
+    const ok = await new Promise(done => {
+      const timer = setTimeout(() => done(video.readyState >= 1), 8000);
+      // solo metadatos: decenas de <video> con preload auto saturan al navegador; el cuadro se pide con la búsqueda exacta
+      video.addEventListener('loadedmetadata', () => { clearTimeout(timer); done(true); }, { once: true });
+      video.addEventListener('error', () => { clearTimeout(timer); done(false); }, { once: true });
+      video.src = this.url(src); video.load();
+    });
+    if (!ok) { this.missing.push(ref); return null; }
+    // three.js toma el tamaño de image.width/height: en un <video> valen 0 si no se fijan.
+    video.width = video.videoWidth; video.height = video.videoHeight;
+    const tex = new THREE.Texture(video);
+    tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+    tex.needsUpdate = true; tex.userData.aspect = video.videoWidth / video.videoHeight; tex.userData.video = video;
+    this.videos.push(video);
+    return tex;
+  }
   // Textura a partir de un id de scene.assets, una ruta, o "emblem:<id>".
   async texture(ref, { repeat = false } = {}) {
     if (!ref) return null;
+    if (!ref.startsWith('emblem:') && this.isVideo(ref)) return this.videoTexture(ref);
     const key = `${ref}|${repeat}`;
     if (this.textures.has(key)) return this.textures.get(key);
     const p = (async () => {

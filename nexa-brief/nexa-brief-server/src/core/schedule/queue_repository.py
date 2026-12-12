@@ -232,6 +232,8 @@ async def mark_publishing(entry_id: str) -> QueueEntry | None:
     async with coordination("queue_claim"):
         now = datetime.now(timezone.utc)
         current = _entries().get(entry_id)
+        if current and current.get("series_id") and not _series_due(current, now):
+            return None
         expires_at = current.get("expires_at") if current else None
         if expires_at and datetime.fromisoformat(expires_at.replace("Z", "+00:00")) < now:
             await _update_status(entry_id, QueueStatus.CANCELLED,
@@ -358,13 +360,15 @@ async def delete_for_delivery(delivery_id: str) -> int:
     return len(removed)
 
 
-async def recover_stale_publishing(older_than_seconds: int = 600) -> int:
+async def recover_stale_publishing(older_than_seconds: int = 600, *, series_only: bool = False) -> int:
     """Recuperación ante crash: entries atascadas en `publishing` (el proceso
     murió a mitad de un upload) se marcan `failed` para no bloquear la cola
     para siempre. Devuelve cuántas entries se recuperaron."""
     now_dt = datetime.now(timezone.utc)
     recovered = 0
     for record in _entries().list({"status": QueueStatus.PUBLISHING.value}):
+        if series_only and not record.get("series_id"):
+            continue
         if record["entry_id"] in _in_flight:
             continue  # sigue subiéndose (p. ej. esperando la HD de YouTube): no está atascada
         expected_lease = record.get("lease_until")
@@ -382,9 +386,9 @@ async def recover_stale_publishing(older_than_seconds: int = 600) -> int:
         if updated_dt is not None and (now_dt - updated_dt).total_seconds() < older_than_seconds:
             continue
         now_iso = now_dt.isoformat()
-        status = QueueStatus.OUTCOME_UNKNOWN if record.get("content_kind", "video") != "video" else QueueStatus.FAILED
+        status = QueueStatus.OUTCOME_UNKNOWN if record.get("content_kind", "video") != "video" or record.get("series_id") else QueueStatus.FAILED
         error = (
-            "Image delivery requires remote reconciliation after worker interruption."
+            "La entrega interrumpida requiere comprobar su estado en la plataforma."
             if status == QueueStatus.OUTCOME_UNKNOWN
             else "Recovered from crash: stuck in 'publishing' state."
         )
@@ -437,11 +441,13 @@ def find_pending_for_slot_occurrence(slot_id: str, scheduled_at: str) -> QueueEn
     return QueueEntry(**record) if record else None
 
 
-def find_due(now_iso: str) -> list[QueueEntry]:
+def find_due(now_iso: str, *, series_only: bool = False) -> list[QueueEntry]:
     """Entries `queued` con `scheduled_at` ya vencido (<= now), listas para publicar."""
     now_dt = datetime.fromisoformat(now_iso.replace("Z", "+00:00"))
     due: list[QueueEntry] = []
     for record in _entries().list({"status": QueueStatus.QUEUED.value}):
+        if series_only and not record.get("series_id"):
+            continue
         scheduled_at = record.get("scheduled_at")
         if not scheduled_at:
             continue
@@ -449,7 +455,7 @@ def find_due(now_iso: str) -> list[QueueEntry]:
             scheduled_dt = datetime.fromisoformat(scheduled_at.replace("Z", "+00:00"))
         except ValueError:
             continue
-        if scheduled_dt <= now_dt:
+        if scheduled_dt <= now_dt and (not record.get("series_id") or _series_due(record, now_dt)):
             due.append(QueueEntry(**record))
     return due
 
@@ -459,4 +465,142 @@ def has_any_entry_for_target(job_id: str, platform: str, account_alias: str) -> 
     esta plataforma+cuenta — evita que el auto-fill reintente infinitamente un
     job que ya falló para esa cuenta; un fallo requiere re-encolar a mano."""
     where = {"job_id": job_id, "platform": platform, "account_alias": account_alias}
-    return _entries().first(where) is not None
+    return any(not row.get("series_id") or row.get("series_total") == 1 for row in _entries().list(where))
+
+
+def series_entries(series_id: str) -> list[QueueEntry]:
+    return sorted(
+        (QueueEntry(**row) for row in _entries().list({"series_id": series_id})),
+        key=lambda row: row.series_part,
+    )
+
+
+def _series_due(record: dict, now: datetime) -> bool:
+    scheduled = datetime.fromisoformat(record["scheduled_at"])
+    if scheduled > now:
+        return False
+    if not record.get("series_previous"):
+        return True
+    previous = _entries().get(record["series_previous"])
+    if not previous or previous["status"] != QueueStatus.PUBLISHED.value or not previous.get("processed_at"):
+        return False
+    confirmed = datetime.fromisoformat(previous["processed_at"])
+    if record["series_manual_time"]:
+        return confirmed <= scheduled
+    return confirmed + timedelta(minutes=record["series_interval_minutes"]) <= now
+
+
+async def enqueue_series(draft: dict, rows: list[dict], schedule: dict, request_key: str) -> list[QueueEntry]:
+    return await enqueue_series_batch([(draft, rows, schedule, request_key)])
+
+
+async def enqueue_series_batch(plans: list[tuple[dict, list[dict], dict, str]]) -> list[QueueEntry]:
+    async with coordination("queue_claim"):
+        new, result = [], []
+        now = _now_iso()
+        for draft, rows, schedule, request_key in plans:
+            existing = series_entries(draft["id"])
+            if existing:
+                if existing[0].series_request != request_key:
+                    raise ValueError("La serie ya tiene una programación.")
+                result.extend(existing)
+                continue
+            if not rows:
+                raise ValueError("La serie cambió. Revisa el calendario antes de guardar.")
+            entries = []
+            if draft.get("target_id"):
+                duplicate = any(
+                    row["platform"] == draft["platform"] and row.get("format") == draft["format"]
+                    and (row.get("series_target_id") or row["account_alias"]) in {draft["target_id"], draft["account_alias"]}
+                    and ((row.get("series_total") or 1) > 1) == bool(draft["split"])
+                    and row["status"] not in {"cancelled", "removed"}
+                    for row in _entries().list({"job_id": draft["job_id"]})
+                )
+                if duplicate:
+                    raise ValueError("La grabación ya tiene una entrega de este tipo para la cuenta.")
+            for row in rows:
+                number = row["number"]
+                identity = hashlib.sha256(f'{draft["id"]}:{number}'.encode()).hexdigest()[:32]
+                entries.append(QueueEntry(
+                    entry_id=identity, idempotency_key=f"series:{identity}", job_id=draft["job_id"],
+                    platform=draft["platform"], account_alias=draft["account_alias"], format=draft["format"],
+                    privacy=schedule["privacy"], source=QueueSource.MANUAL,
+                    scheduled_at=row["at"], created_at=now, updated_at=now,
+                    series_id=draft["id"], series_part=number, series_total=len(rows),
+                    series_manual_time=row["manual"], series_interval_minutes=schedule["interval_minutes"],
+                    series_timezone=schedule["timezone"], series_request=request_key,
+                    series_previous=entries[-1].entry_id if entries else None,
+                    series_target_id=draft.get("target_id"),
+                ))
+            new.extend(entries)
+            result.extend(entries)
+        if new:
+            await _entries().insert_many([_dump(entry) for entry in new])
+    for entry in new:
+        await _publish_event(entry)
+    return result
+
+
+async def adjust_series(entries: list[QueueEntry], part: int, stamp: datetime | None) -> list[QueueEntry]:
+    async with coordination("queue_claim"):
+        entries = series_entries(entries[0].series_id)
+        previous = None
+        changes = {}
+        now = datetime.now(timezone.utc)
+        for entry in entries:
+            current = datetime.fromisoformat(entry.scheduled_at)
+            if entry.series_part == part:
+                if entry.status != QueueStatus.QUEUED:
+                    raise ValueError("Solo se pueden mover las partes pendientes.")
+                manual = stamp is not None
+                if not manual and previous is None:
+                    raise ValueError("La primera parte requiere una fecha.")
+                chosen = stamp if manual else previous + timedelta(minutes=entry.series_interval_minutes)
+                if chosen < now:
+                    raise ValueError("Introduce una fecha futura.")
+            elif entry.series_part > part and not entry.series_manual_time and entry.status == QueueStatus.QUEUED:
+                manual = False
+                chosen = previous + timedelta(minutes=entry.series_interval_minutes)
+            else:
+                manual = entry.series_manual_time
+                chosen = current
+            if previous is not None and chosen <= previous:
+                raise ValueError(f"La parte {entry.series_part} debe quedar después de la anterior.")
+            if entry.series_part >= part and (chosen != current or manual != entry.series_manual_time):
+                changes[entry.entry_id] = (
+                    {"scheduled_at": chosen.isoformat(), "series_manual_time": manual, "updated_at": now.isoformat()},
+                    {"status": QueueStatus.QUEUED.value, "updated_at": entry.updated_at},
+                )
+            previous = max(chosen, datetime.fromisoformat(entry.processed_at)) if (
+                entry.status == QueueStatus.PUBLISHED and entry.processed_at
+            ) else chosen
+        if changes and not await _entries().update_many(changes):
+            raise ValueError("La cola cambió mientras se editaba. Vuelve a intentarlo.")
+        result = series_entries(entries[0].series_id)
+    for entry in result:
+        if entry.entry_id in changes:
+            await _publish_event(entry)
+    return result
+
+
+async def retry_series_entry(series_id: str, part: int) -> QueueEntry:
+    async with coordination("queue_claim"):
+        entry = next((row for row in series_entries(series_id) if row.series_part == part), None)
+        if not entry:
+            raise LookupError("Parte programada no encontrada.")
+        updated = await _update_status(entry.entry_id, QueueStatus.QUEUED,
+                                       only_if={"status": QueueStatus.FAILED.value},
+                                       error=None, processed_at=None, lease_until=None)
+    if updated is None:
+        raise ValueError("Solo se puede reintentar un fallo confirmado.")
+    return updated
+
+
+def list_series_entries() -> list[QueueEntry]:
+    rows = [QueueEntry(**row) for row in _entries().list() if row.get("series_id")]
+    return sorted(rows, key=lambda row: row.created_at, reverse=True)
+
+
+async def save_series_checkpoint(entry_id: str, reference: str) -> None:
+    await _entries().update(entry_id, {"series_provider_ref": reference},
+                            only_if={"status": QueueStatus.PUBLISHING.value})

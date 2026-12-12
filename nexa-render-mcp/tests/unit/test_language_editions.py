@@ -44,6 +44,7 @@ def test_backend_allowlist_rejects_paths_outside_exact_language_contract():
     for method in ('GET', 'POST'):
         backend._check(method, '/jobs/abc/localizaciones/en-US')
         backend._check(method, '/jobs/abc/localizaciones/pt-BR')
+        backend._check(method, '/jobs/abc/localizaciones/zh-CN')
     for path in ('/jobs/abc/localizaciones/es-419', '/jobs/abc/localizaciones/../../foo',
                  '/jobs/abc/localizaciones/en-US/approve', '/jobs/abc/localizaciones/en-US?x=1'):
         with pytest.raises(ApiError):
@@ -84,13 +85,14 @@ async def test_external_editorial_is_owned_and_delivered_without_internal_agent(
 
 def test_external_editorial_allowlist_limits_method_and_locale():
     backend = object.__new__(Backend)
-    for locale in ('en-US', 'pt-BR'):
+    for locale in ('en-US', 'pt-BR', 'zh-CN', 'zh-TW', 'zh-both'):
         backend._check('GET', f'/jobs/abc/localizaciones/{locale}/contexto')
         backend._check('POST', f'/jobs/abc/localizaciones/{locale}/entrega')
     for method, path in (
         ('POST', '/jobs/abc/localizaciones/en-US/contexto'),
         ('GET', '/jobs/abc/localizaciones/en-US/entrega'),
         ('GET', '/jobs/abc/localizaciones/es-419/contexto'),
+        ('POST', '/jobs/abc/localizaciones/zh-both'),
         ('POST', '/jobs/abc/localizaciones/en-US/entrega/other'),
     ):
         with pytest.raises(ApiError):
@@ -113,6 +115,8 @@ async def test_find_videos_searches_only_owned_jobs_and_hides_private_keys(tmp_p
             return {'status': 'needs_review'}
         if path.endswith('/localizaciones/pt-BR'):
             return {'status': 'missing'}
+        if path.endswith(('/localizaciones/zh-CN', '/localizaciones/zh-TW')):
+            return {'status': 'missing'}
         if path == '/jobs/private-draft/resultado':
             return {'estado': 'needs_review', 'listo_para_grabar': False, 'titulo': 'Un código QR en revisión'}
         assert path == '/jobs/private-alice/resultado'
@@ -128,7 +132,7 @@ async def test_find_videos_searches_only_owned_jobs_and_hides_private_keys(tmp_p
     assert result['videos'][0]['design']['name'] == 'Prototipo'
     assert result['videos'][0]['languages'] == [
         {'locale': 'es-419', 'status': 'ready'}, {'locale': 'en-US', 'status': 'needs_review'},
-        {'locale': 'pt-BR', 'status': 'missing'},
+        {'locale': 'pt-BR', 'status': 'missing'}, {'locale': 'zh-CN', 'status': 'missing'}, {'locale': 'zh-TW', 'status': 'missing'},
     ]
     assert 'private-' not in json.dumps(result)
     assert all('private-bob' not in path for path in calls)
@@ -137,3 +141,69 @@ async def test_find_videos_searches_only_owned_jobs_and_hides_private_keys(tmp_p
     assert result['videos'][0]['job_id'] == own
     result = await call(server, 'v2_find_videos', {'query': 'unmatched'})
     assert result['videos'] == []
+
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('locale', ('zh-CN', 'zh-TW', 'zh-both'))
+async def test_mcp_accepts_all_three_mandarin_scopes(tmp_path, locale):
+    store = Store(tmp_path / 'mcp.db')
+    job_id = store.new_job('alice', 'backend-job')
+    calls = []
+
+    async def backend(method, path, body=None):
+        calls.append((method, path))
+        return {'locale': locale, 'source_hash': 'hash', 'accepted': method == 'POST'}
+
+    server = FastMCP('mandarin-test')
+    v2.register(server, SimpleNamespace(user=lambda _: 'alice', store=store, backend=SimpleNamespace(json=backend)))
+    selection = {'job_id': job_id, 'locale': locale}
+    assert (await call(server, 'v2_get_language_context', selection))['locale'] == locale
+    output = {'editions': {'zh-CN': {}, 'zh-TW': {}}} if locale == 'zh-both' else {'locale': locale}
+    assert (await call(server, 'v2_submit_language_edition',
+                       {**selection, 'source_revision': 'rev', 'source_hash': 'hash', 'output': output}))['accepted']
+    assert (await call(server, 'v2_get_language_edition', selection))['locale'] == locale
+    assert calls == [('GET', f'/jobs/backend-job/localizaciones/{locale}/contexto'),
+                     ('POST', f'/jobs/backend-job/localizaciones/{locale}/entrega'),
+                     ('GET', f'/jobs/backend-job/localizaciones/{locale}')]
+
+
+@pytest.mark.asyncio
+async def test_batch_tools_persist_via_owned_video(tmp_path):
+    store = Store(tmp_path / "mcp.db")
+    owned = store.new_job("alice", "original-private")
+    other = store.new_job("bob", "other-private")
+    calls = []
+
+    async def backend(method, path, body=None):
+        calls.append((method, path, body))
+        return {"id": "batch", "state": "queued"}
+
+    server = FastMCP("all-editions")
+    v2.register(server, SimpleNamespace(user=lambda _: "alice", store=store, backend=SimpleNamespace(json=backend)))
+    assert (await call(server, "v2_prepare_all_language_editions", {"job_id": owned}))["edition_batch"]["id"] == "batch"
+    assert (await call(server, "v2_get_edition_batch_status", {"job_id": owned}))["job_id"] == owned
+    with pytest.raises(ToolError):
+        await server.call_tool("v2_prepare_all_language_editions", {"job_id": other})
+    assert calls == [("POST", "/jobs/original-private/edition-batch", {"actor": "alice"}),
+                     ("GET", "/jobs/original-private/edition-batch", None)]
+
+
+@pytest.mark.asyncio
+async def test_new_video_can_request_durable_all_editions(tmp_path, monkeypatch):
+    store = Store(tmp_path / "mcp.db")
+    category = store.alias_for("category", "node_tech", "cat")
+    design = store.alias_for("design", "node_tech/rough", "tpl")
+    submitted = []
+
+    async def create(ctx, owner, body):
+        submitted.append(body)
+        return "job_1234567890", {"estado": "processing", "edition_batch": {"id": "batch", "state": "queued"}}
+
+    monkeypatch.setattr(v2, "create_owned_job", create)
+    server = FastMCP("all-editions-creation")
+    v2.register(server, SimpleNamespace(user=lambda _: "alice", store=store))
+    result = await call(server, "v2_create_video", {"category_id": category, "design_id": design,
+                                                   "topic": "How QR codes work", "editions": "all_supported"})
+    assert submitted[0]["edition_actor"] == "alice" and submitted[0]["editions"] == "all_supported"
+    assert result["next_tool"] == "v2_get_edition_batch_status"
