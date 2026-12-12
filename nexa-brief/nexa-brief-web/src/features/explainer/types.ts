@@ -55,10 +55,11 @@ export interface TitleOption {
 }
 
 /** Una de las composiciones de miniatura que se puede previsualizar en el reproductor. */
-export type ThumbnailPreview =
+export type ThumbnailPreview = (
   | { option: "A"; lines: string[]; highlight: string; componentPreviewUrl?: string }
   | { option: "B"; text: string; imageUrl: string | null; componentPreviewUrl?: string }
-  | { option: "C"; text: string; imageUrl: string | null; componentPreviewUrl?: string };
+  | { option: "C"; text: string; imageUrl: string | null; componentPreviewUrl?: string }
+) & { coverPreviewUrl?: string; relatedIntro?: boolean };
 
 export interface PublishIssue {
   level: "error" | "warning";
@@ -173,6 +174,8 @@ export interface VideoThumbnail {
   params: Record<string, unknown>;
   /** Captura render/thumbnail-<opción>.jpg; null si todavía no se capturó. */
   url: string | null;
+  previewUrl?: string;
+  introRef?: string;
 }
 
 export interface VideoThumbnails {
@@ -368,6 +371,7 @@ export interface Production {
   planItemId: string | null;
   createdAt: string;
   updatedAt: string;
+  historyClearedAt?: string | null;
   logTail: string | null;
 }
 

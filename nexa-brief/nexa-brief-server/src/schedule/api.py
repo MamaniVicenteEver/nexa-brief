@@ -12,7 +12,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 from src.core.categories import _walk, get_category, list_categories
 from src.core.explainer.batches import PreparationItem
 from src.core.explainer.designs import designs_for
-from src.schedule.application import agenda, publications, recordings, series, workflows
+from src.schedule.application import agenda, inventory, publications, recordings, series, timeline, workflows
 from src.schedule.image_api import router as image_router
 from src.schedule.language_api import build_router as language_router
 from src.presentation.api.routers.video_series import build_router as video_series_router
@@ -158,14 +158,30 @@ def build_workflow_router(get_producer: Callable[[], ExplainerProducer], get_rec
     async def list_agenda(query: str | None = None, status: str | None = None, category: str | None = None,
                           from_at: Annotated[AwareDatetime | None, Query(alias="from")] = None,
                           until_at: Annotated[AwareDatetime | None, Query(alias="to")] = None,
-                          undated: bool = False,
+                          undated: bool = False, actionable: bool = False, demo: bool | None = None,
                           offset: Annotated[int, Query(ge=0)] = 0,
                           limit: Annotated[int, Query(ge=1, le=200)] = 50) -> agenda.Agenda:
         if from_at and until_at and from_at >= until_at:
             raise HTTPException(422, detail="El inicio del período debe ser anterior al final")
         return await asyncio.to_thread(agenda.list_agenda, query=query, status=status or None,
             category=category or None, from_at=from_at, until_at=until_at, undated=undated, offset=offset, limit=limit,
-            recorder=get_recorder())
+            recorder=get_recorder(), actionable=actionable, demo=demo)
+
+    @router.get("/category-counts")
+    async def category_counts() -> inventory.CategoryCounts:
+        return await asyncio.to_thread(inventory.category_counts, get_recorder())
+
+    @router.get("/timeline")
+    async def read_timeline(
+        from_at: Annotated[AwareDatetime, Query(alias="from")],
+        until_at: Annotated[AwareDatetime, Query(alias="to")],
+        query: str | None = None, category: str | None = None,
+        limit: Annotated[int, Query(ge=1, le=200)] = 100,
+    ) -> timeline.Timeline:
+        if from_at >= until_at:
+            raise HTTPException(422, detail="El inicio del período debe ser anterior al final")
+        return await asyncio.to_thread(timeline.list_timeline, from_at, until_at, query=query,
+                                       category=category or None, limit=limit)
 
     @router.get("/episodes/{episode_id}")
     async def read_episode(episode_id: str) -> agenda.Episode:
@@ -238,11 +254,11 @@ def build_workflow_router(get_producer: Callable[[], ExplainerProducer], get_rec
 
     @router.get("/render-candidates")
     async def list_render_candidates(query: str | None = None, category: str | None = None,
-                                     include_blocked: bool = False,
+                                     include_blocked: bool = False, ready_only: bool = False,
                                      offset: Annotated[int, Query(ge=0)] = 0,
                                      limit: Annotated[int, Query(ge=1, le=200)] = 50) -> recordings.CandidatePage:
         return await asyncio.to_thread(recordings.list_candidates, get_recorder(), query=query,
-            category=category or None, include_blocked=include_blocked, offset=offset, limit=limit)
+            category=category or None, include_blocked=include_blocked, offset=offset, limit=limit, ready_only=ready_only)
 
     @router.post("/render-batches/preview")
     async def preview_recording(body: recordings.RecordingRequest) -> recordings.RecordingPreview:
@@ -265,11 +281,11 @@ def build_workflow_router(get_producer: Callable[[], ExplainerProducer], get_rec
 
     @router.get("/publication-candidates")
     async def list_publication_candidates(query: str | None = None, category: str | None = None,
-                                          include_blocked: bool = False,
+                                          include_blocked: bool = False, pending_only: bool = False,
                                           offset: Annotated[int, Query(ge=0)] = 0,
                                           limit: Annotated[int, Query(ge=1, le=200)] = 50) -> publications.PublicationCandidatePage:
         return await asyncio.to_thread(publications.list_candidates, query=query, category=category or None,
-            include_blocked=include_blocked, offset=offset, limit=limit)
+            include_blocked=include_blocked, offset=offset, limit=limit, pending_only=pending_only)
 
     @router.post("/publications/preview")
     async def preview_publication(body: publications.PublicationRequest, request: Request) -> publications.PublicationPreview:

@@ -64,6 +64,7 @@ DOCUMENTS: dict[str, str] = {
     "language_destinations": "channels/language-destinations",
     "video_series": "schedule/video-series",
     "content_video_details": "content/video_details",
+    "prepared_video_deletions": "content/prepared_video_deletions",
     "media_aliases": "content/media_aliases",
     "legacy_path_aliases": "content/legacy_path_aliases",
     "content_catalog_snapshots": "catalog/snapshots",

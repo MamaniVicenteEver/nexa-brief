@@ -2264,7 +2264,30 @@
     "channelsTitle": "Canales en piloto automático",
     "channelVideos": "{count, plural, one {# video} other {# videos}}"
   },
+  "preparedVideoDeletion": {
+    "trigger": "Eliminar proyecto: {name}",
+    "title": "¿Eliminar «{name}»?",
+    "description": "Se eliminarán el proyecto y sus archivos, incluidas sus previsualizaciones. Se conservarán el diseño y los recursos de la biblioteca.",
+    "checking": "Comprobando el proyecto…",
+    "confirm": "Eliminar proyecto",
+    "cancel": "Cancelar",
+    "working": "Eliminando…",
+    "resume": "Completar eliminación",
+    "project": "Proyecto de video"
+  },
   "explainer": {
+    "productionHistory": {
+      "details": "Ver detalles",
+      "action": "Limpiar log",
+      "trigger": "Limpiar historial y log de {name}",
+      "title": "¿Limpiar el historial y el log?",
+      "description": "Se eliminarán los logs de preparación y los detalles de error de «{name}». Su tarjeta quedará en Intentos limpiados y se conservarán el video y sus archivos.",
+      "cancel": "Cancelar",
+      "confirm": "Limpiar historial y log",
+      "working": "Limpiando…",
+      "cleaned": "Log eliminado",
+      "clearedAttempts": "Intentos limpiados ({count})"
+    },
     "preview": {
       "hint": "Página en vivo del video. Hacé clic dentro si no arranca solo."
     },
@@ -2443,6 +2466,13 @@
         "strategy": "{number} · {name}",
         "chars": "{count}/{max}",
         "thumbnails": "Miniatura y apertura del video",
+        "youtubeCovers": "Miniaturas de YouTube",
+        "chooseYoutubeCover": "Usar {option} en YouTube",
+        "youtubeCoverSelected": "Elegida para YouTube · {option}",
+        "relatedIntro": "Ver intro relacionada",
+        "relatedIntroOption": "Ver intro relacionada de {option}",
+        "introUnavailable": "La intro relacionada no está disponible.",
+        "youtubeCoverHint": "Toca una miniatura para ampliarla. La grabación guarda los JPG para publicar. La apertura se controla por separado.",
         "textOnly": "A · Solo texto",
         "withImage": "B · Texto + imagen",
         "tabloid": "C · Tabloide",
@@ -2491,7 +2521,8 @@
         "openStudio": "Establecer prueba en Studio",
         "copyError": "No se pudo copiar. Puedes seleccionar los títulos manualmente.",
         "invalidTitles": "Prepara dos o tres títulos distintos, de hasta 100 caracteres cada uno.",
-        "missingImages": "Necesitas al menos dos capturas. Genéralas desde el selector de miniaturas antes de preparar la prueba."
+        "missingImages": "Necesitas al menos dos capturas. Genéralas desde el selector de miniaturas antes de preparar la prueba.",
+        "missingCoverExports": "Los JPG para esta prueba se generan al grabar el video completo."
       }
     },
     "tray": {

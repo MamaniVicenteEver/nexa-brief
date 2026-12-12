@@ -1,0 +1,25 @@
+{
+  "A": {
+    "id": "common.thumbnailV1",
+    "label": "Miniatura V1 · Solo texto",
+    "text_box": [90, 180, 1100, 430],
+    "max_size": 142,
+    "max_lines": 4
+  },
+  "B": {
+    "id": "common.thumbnailV2",
+    "label": "Miniatura V2 · Texto + imagen",
+    "text_box": [72, 160, 595, 430],
+    "max_size": 112,
+    "max_lines": 5
+  },
+  "C": {
+    "id": "common.thumbnailTabloid",
+    "label": "Miniatura Tabloide · Impacto",
+    "text_box": [58, 152, 756, 488],
+    "max_size": 112,
+    "max_lines": 5,
+    "badge_box": [898, 33, 340, 154],
+    "badge_color": "#d00900"
+  }
+}

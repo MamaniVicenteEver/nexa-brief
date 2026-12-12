@@ -54,6 +54,7 @@ class ThumbnailSet(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     fingerprint: str
+    option_fingerprints: dict[Option, str] = Field(default_factory=dict)
     renderer_version: int = 0
     # Legacy manifests omit this and remain landscape unless migrated by the
     # output-aware draft contract.
@@ -73,11 +74,12 @@ def directory(job: Job) -> Path:
 
 def image_path(job: Job, thumbs: ThumbnailSet, option: Option) -> Path:
     # Fingerprints are persisted data; validate before using them in a path.
-    if len(thumbs.fingerprint) != 20 or any(c not in "0123456789abcdef" for c in thumbs.fingerprint):
+    version = thumbs.option_fingerprints.get(option, thumbs.fingerprint)
+    if len(version) != 20 or any(c not in "0123456789abcdef" for c in version):
         raise ValueError("Identificador de miniatura inválido")
     if option not in ("A", "B"):
         raise ValueError("Opción de miniatura inválida")
-    return directory(job) / f"{thumbs.fingerprint}-{option}.jpg"
+    return directory(job) / f"{version}-{option}.jpg"
 
 
 def title_of(job: Job, details: DraftDetails) -> str:
@@ -566,10 +568,12 @@ def _normalize_options(job: Job, details: DraftDetails, options: Any = None, raw
 
 def fingerprint(
     job: Job, details: DraftDetails, options: Any = None,
-    output_format: ThumbnailFormat = "16x9",
+    output_format: ThumbnailFormat = "16x9", *, option: Option | None = None,
 ) -> str:
     raw = _read_config(job)
     normalized = _normalize_options(job, details, options, raw)
+    if option is not None:
+        normalized = {option: normalized[option]}
     content = job.artifacts.content_dir
     digest = hashlib.sha256(json.dumps(
         [VERSION, output_format, title_of(job, details), details.artist.strip(), normalized],
@@ -617,10 +621,53 @@ def fingerprint(
                 digest.update(path.read_bytes())
         except OSError:
             continue
+    if option is not None:
+        from src.core.draft_thumbnail_assets import background_source, font_path
+        design = normalized[option]["design"]
+        bg = design.get("background", {})
+        resources = []
+        if bg.get("kind") == "image":
+            asset = str(bg.get("asset", ""))
+            if re.fullmatch(r"[a-f0-9]{24}", asset):
+                resources.append(directory(job) / "backgrounds" / f"{asset}.jpg")
+        elif bg.get("kind") != "solid":
+            resources.append(background_source(job, bg.get("mediaSource", "auto")))
+        for font in design.get("typography", {}).values():
+            if isinstance(font, dict) and font.get("url"):
+                resources.append(font_path(font["url"].rsplit("/", 1)[-1]))
+        for resource in resources:
+            if resource is not None:
+                digest.update(_resource_digest(Path(resource)).encode())
     return digest.hexdigest()[:20]
 
 
-def preview_manifest(
+def _resource_digest(path: Path) -> str:
+    if not path.is_file():
+        return "missing:" + str(path)
+    stat = path.stat()
+    return _resource_digest_cached(str(path), stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+
+
+@lru_cache(maxsize=128)
+def _resource_digest_cached(path: str, size: int, mtime: int, ctime: int) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def preview_manifest(job: Job, details: DraftDetails, options: Any = None,
+                     output_format: ThumbnailFormat = "16x9") -> dict[str, Any]:
+    from src.core.draft_thumbnail_assets import background_sources_snapshot
+    from src.core.nodemotion.shared.resources import library_resolution_snapshot, _LIBRARY_SNAPSHOT
+    from contextlib import nullcontext
+    scope = nullcontext() if _LIBRARY_SNAPSHOT.get() is not None else library_resolution_snapshot()
+    with scope, background_sources_snapshot():
+        return _preview_manifest(job, details, options, output_format)
+
+
+def _preview_manifest(
     job: Job, details: DraftDetails, options: Any = None,
     output_format: ThumbnailFormat = "16x9",
 ) -> dict[str, Any]:
@@ -632,6 +679,7 @@ def preview_manifest(
         "format": output_format,
         "templateId": _template_id(job),
         "fingerprint": fingerprint(job, details, normalized, output_format),
+        "option_fingerprints": {o: fingerprint(job, details, normalized, output_format, option=o) for o in ("A", "B")},
         "selected": "A",
         "artist": details.artist.strip()[:160],
         "options": normalized,
@@ -664,6 +712,7 @@ async def prepare(
     fingerprint_value = manifest["fingerprint"]
     return ThumbnailSet(
         fingerprint=fingerprint_value,
+        option_fingerprints=manifest["option_fingerprints"],
         format=manifest["format"],
         selected=selected,
         # No image URL is published before capture; the editor renders `options` locally.
@@ -798,7 +847,7 @@ async def capture_selected_batch(
             raise ValueError(f"La opción seleccionada para {output} no tiene texto")
         manifest = preview_manifest(job, details, thumbs.options, thumbs.format)
         captured_manifest = ThumbnailSet(
-            fingerprint=manifest["fingerprint"], format=thumbs.format,
+            fingerprint=manifest["fingerprint"], option_fingerprints=manifest["option_fingerprints"], format=thumbs.format,
             selected=selected, options=manifest["options"], artist=manifest["artist"],
             templateId=manifest["templateId"],
         )
@@ -809,7 +858,7 @@ async def capture_selected_batch(
                 _validate(destination, thumbs.format)
                 continue
             except (OSError, ValueError):
-                destination.unlink(missing_ok=True)
+                pass  # Keep old bytes until an atomic, validated replacement is ready.
         to_capture.setdefault(destination, (manifest, selected))
 
     from src.core.heavy_work import heavy_work_slot
@@ -872,7 +921,7 @@ async def capture_selected(
         raise ValueError("El prototipo no tiene una vista previa disponible")
     manifest = preview_manifest(job, details, options, output_format)
     thumbs = ThumbnailSet(
-        fingerprint=manifest["fingerprint"],
+        fingerprint=manifest["fingerprint"], option_fingerprints=manifest["option_fingerprints"],
         format=output_format,
         selected=option,
         options=manifest["options"],
@@ -880,21 +929,29 @@ async def capture_selected(
         templateId=manifest["templateId"],
     )
     destination = image_path(job, thumbs, option)
-    if destination.is_file():
+    from src.core.data import coordination
+    key = hashlib.sha256(str(destination.resolve()).encode()).hexdigest()
+    async with coordination("thumbnail-" + key):
+        if destination.is_file():
+            try:
+                _validate(destination, output_format)
+                logger.info("draft_thumbnail_reused", draft_id=draft_id, option=option, version=thumbs.option_fingerprints[option])
+                return destination
+            except (OSError, ValueError):
+                pass
+
+        from src.core.heavy_work import heavy_work_slot
+
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        temporary = destination.with_suffix(".pending.jpg")
+        async with heavy_work_slot("thumbnail_capture", draft_id):
+            try:
+                from src.core.draft_thumbnail_assets import embedded_assets
+                manifest["embeddedAssets"] = await embedded_assets(job, manifest["options"][option]["design"], str(manifest["options"][option].get("text") or ""))
+                await asyncio.wait_for(_capture_svg(manifest, option, temporary), timeout=35)
+                _validate(temporary, output_format)
+                os.replace(temporary, destination)
+                logger.info("draft_thumbnail_captured", draft_id=draft_id, option=option, version=thumbs.option_fingerprints[option])
+            finally:
+                temporary.unlink(missing_ok=True)
         return destination
-
-    from src.core.heavy_work import heavy_work_slot
-
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    temporary = destination.with_suffix(".pending.jpg")
-    async with heavy_work_slot("thumbnail_capture", draft_id):
-        try:
-            from src.core.draft_thumbnail_assets import embedded_assets
-            manifest["embeddedAssets"] = await embedded_assets(job, manifest["options"][option]["design"], str(manifest["options"][option].get("text") or ""))
-            await asyncio.wait_for(_capture_svg(manifest, option, temporary), timeout=35)
-            _validate(temporary, output_format)
-            os.replace(temporary, destination)
-        finally:
-            temporary.unlink(missing_ok=True)
-    return destination
-

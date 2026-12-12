@@ -23,6 +23,7 @@ export function YouTubeABPreparation({
     variants.every((v) => v.text.trim().length > 0 && v.text.length <= 100) &&
     new Set(variants.map((v) => v.text.trim())).size === variants.length;
   const images = thumbnails.options.filter((option) => option.url);
+  const liveCovers = thumbnails.options.some((option) => option.previewUrl);
   return (
     <section className="flex flex-col gap-3 rounded-xl border border-nb-line p-3">
       <h3 className="text-sm font-bold">{t("title")}</h3>
@@ -75,7 +76,9 @@ export function YouTubeABPreparation({
         <p className="text-[12px] text-amber-800">{t("invalidTitles")}</p>
       )}
       {mode !== "title" && images.length < 2 && (
-        <p className="text-[12px] text-amber-800">{t("missingImages")}</p>
+        <p className="text-[12px] text-amber-800">
+          {t(liveCovers ? "missingCoverExports" : "missingImages")}
+        </p>
       )}
       <p className="text-[11.5px] text-nb-mute">{t("eligibility")}</p>
       <div className="flex flex-wrap gap-3 text-[12px] font-semibold">

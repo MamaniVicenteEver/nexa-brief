@@ -163,7 +163,13 @@ async def create_workflow(body: WorkflowRequest, producer, *, origin: str = "web
                 raise ValueError("request_id ya pertenece a otro pedido")
             old = await _attach_editions(old)
             return await _ensure_preparation(old, producer) if old.get("preparation") and not old.get("production_id") else old
-        if body.video_id:
+        if (metadata or {}).get("motion_draft_id"):
+            from src.schedule.adapters import nodemotion
+
+            motion = nodemotion.require_revision(body.video_id, metadata["motion_revision"])
+            title, category, design = (motion.get("name") or motion["template_id"],
+                                       nodemotion.draft_category(motion), motion["template_id"])
+        elif body.video_id:
             video = get_video(body.video_id)
             if video is None or not video.ready:
                 raise ValueError("El video no existe o todavía no está listo para grabar")
@@ -325,6 +331,43 @@ async def process_workflows(producer, recorder, now: datetime | None = None, pub
                 await _update(initial["workflow_id"], state="attention", error=str(exc)[:1500])
 
 
+async def _process_motion_recording(row: dict, now: datetime) -> dict:
+    from src.schedule.adapters import nodemotion
+    from src.core.task_ownership import task_is_owned
+
+    key = row["workflow_id"]
+    draft_id = row["motion_draft_id"]
+    state = row["record_state"]
+    if state in {"scheduled", "waiting_preparation"} and _due(row.get("record_at"), now):
+        from src.core import drafts
+
+        draft_job = drafts.load_job(draft_id)
+        if draft_job is None:
+            raise ValueError("El proyecto de NodeMotion ya no tiene vista previa")
+        # Save identity before dispatch so a restart cannot start a duplicate.
+        row = await _update(key, record_state="dispatching", state="recording",
+                            record_job_id=draft_job.job_id, record_started_at=_now())
+        try:
+            job_id = await nodemotion.start_recording(draft_id, row["motion_revision"], row["formats"])
+        except (ValueError, OSError) as exc:
+            return await _update(key, record_state="failed", state="attention", error=str(exc)[:1500])
+        return await _update(key, record_state="recording", record_job_id=job_id)
+    if state not in {"dispatching", "recording"}:
+        return row
+    job = collection("jobs").get(row.get("record_job_id")) or {}
+    stage = job.get("stage")
+    if stage in {"packaged", "published"}:
+        return await _update(key, record_state="done", state="rendered", scheduled_job_id=job["job_id"],
+                             record_finished_at=_now())
+    if stage == "failed":
+        return await _update(key, record_state="failed", state="attention",
+                             error="; ".join(job.get("errors") or []) or "Falló la grabación de NodeMotion")
+    if not task_is_owned("schedule-motion-recording", draft_id):
+        return await _update(key, record_state="interrupted", state="attention",
+                             error="La grabación de NodeMotion se interrumpió. Revisa el proyecto antes de reintentar.")
+    return row
+
+
 async def _process_one(row: dict, recorder, now: datetime, publisher_getter) -> None:
     key = row["workflow_id"]
     if row.get("production_id"):
@@ -339,7 +382,10 @@ async def _process_one(row: dict, recorder, now: datetime, publisher_getter) -> 
         if not row.get("record_at"):
             await _update(key, state="ready")
             return
-    if row["record_state"] in {"scheduled", "waiting_preparation"}:
+    motion_recording = row.get("motion_draft_id")
+    if motion_recording:
+        row = await _process_motion_recording(row, now)
+    if not motion_recording and row["record_state"] in {"scheduled", "waiting_preparation"}:
         if not _due(row.get("record_at"), now):
             return
         video = get_video(row["video_id"])
@@ -365,7 +411,7 @@ async def _process_one(row: dict, recorder, now: datetime, publisher_getter) -> 
             row = await _update(key, record_state="dispatching", record_started_at=now.isoformat(), state="recording")
             job = recorder.submit(video, duration="full", publish=False, formats=row["formats"], publication_hold=True)
             row = await _update(key, record_state="recording", record_job_id=job.job_id)
-    if row["record_state"] in {"dispatching", "recording"}:
+    if not motion_recording and row["record_state"] in {"dispatching", "recording"}:
         job = recorder.get_job(row.get("record_job_id"))
         if job is None:
             await _update(key, state="attention", record_state="interrupted",

@@ -110,7 +110,9 @@ async def _mark_nodemotion_ready(draft_id: str, tmp_path: Path) -> None:
     job = drafts.load_job(draft_id)
     content = tmp_path / "ready-content"
     content.mkdir(parents=True, exist_ok=True)
-    job = job.model_copy(update={"artifacts": job.artifacts.model_copy(update={"content_dir": content})})
+    html = content / "index.html"
+    html.write_text("<!doctype html><title>Prepared preview</title>")
+    job = job.model_copy(update={"artifacts": job.artifacts.model_copy(update={"content_dir": content, "html_path": html})})
     from src.core.draft_thumbnails import preview_manifest
     raw = preview_manifest(job, DraftDetails(song_name="Tema"))
     raw["selected"] = "A"

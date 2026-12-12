@@ -25,7 +25,7 @@ import { finishPublishAttempt, publishAttempt } from "../lib/publish-attempt";
 import type { ChannelPlatform, QueueEntry, VideoFormat } from "../types";
 import { LanguagePublicationPanel } from "./LanguagePublicationPanel";
 import { VideoSeriesEditor } from "./VideoSeriesEditor";
-import { canPickFormat, DEFAULT_FORMAT } from "./PublishFormatPicker";
+import { DEFAULT_FORMAT } from "./PublishFormatPicker";
 
 type TargetKey = `${ChannelPlatform}:${string}`;
 const keyOf = (platform: ChannelPlatform, alias: string): TargetKey => `${platform}:${alias}`;
@@ -338,7 +338,7 @@ function PublishBody({
               const supportsSeries = (platform === "youtube" || platform === "tiktok") && job?.formats.length;
               return (
                 <div>
-                  {hasBothFormats && canPickFormat(platform) && (
+                  {hasBothFormats && (
                     <AccountFormatChoice
                       name={`publish-format-${key}`} title={t("formatLabel")}
                       allowed={["16x9", "9x16"]} value={format}
@@ -351,9 +351,13 @@ function PublishBody({
                     <>
                       <label className="mt-2 flex items-center gap-2 text-[12px]">
                         <input type="checkbox" checked={mode === "split"}
-                          onChange={(event) => setSeriesModes((old) => ({
-                            ...old, [key]: event.target.checked ? "split" : undefined,
-                          }))} />
+                          onChange={(event) => {
+                            const split = event.target.checked;
+                            if (split && platform === "youtube" && hasBothFormats) {
+                              setFormats((old) => new Map(old).set(key, "9x16"));
+                            }
+                            setSeriesModes((old) => ({ ...old, [key]: split ? "split" : undefined }));
+                          }} />
                         {ts("toggle")}
                       </label>
                       {mode !== "split" && (

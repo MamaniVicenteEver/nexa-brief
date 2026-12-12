@@ -523,6 +523,7 @@ export function ShowcaseView() {
                   key={`${design.id}:${format}`}
                   design={design}
                   entries={entries}
+                  catalogEntries={all}
                   format={format}
                 />
               </ShowcaseStyleControlsContext.Provider>

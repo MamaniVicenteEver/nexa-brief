@@ -605,7 +605,24 @@
         "ready_render": "Ready to render",
         "rendering": "Rendering"
       },
+      "categoryReadiness": {
+        "subcategories": "Subcategories",
+        "label": "Categories",
+        "all": "All",
+        "unavailable": "Counts could not be refreshed."
+      },
+      "demo": "Demo",
+      "motionFilter": {
+        "label": "NodeMotion project type",
+        "all": "All videos",
+        "projects": "Projects",
+        "demos": "Demos"
+      },
       "videoStates": {
+        "pending_preparation": "Pending",
+        "awaiting_review": "Needs review",
+        "recorded": "Recorded",
+        "rendered": "Recorded",
         "scheduled": "Scheduled",
         "ready_record": "Ready to record",
         "ready_publish": "Ready to publish",
@@ -772,6 +789,7 @@
       }
     },
     "publicationPlanner": {
+    "accountOptions": "Full video or split into parts",
       "title": "Schedule publication",
       "description": "Choose a completed render and destinations. Review the conditions before saving.",
       "job": "Recorded video",

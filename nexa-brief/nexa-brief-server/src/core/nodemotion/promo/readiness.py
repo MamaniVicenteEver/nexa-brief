@@ -311,7 +311,7 @@ def approved_for_recording(draft) -> bool:
         return draft.details is not None and draft.status in ("prepared", "failed")
     from src.core.data import collection
 
-    raw = draft.model_dump(mode="json")
+    raw = collection("drafts").get(draft.draft_id) or draft.model_dump(mode="json")
     for row in collection("promo_chat_sessions").list(where={"template_id": draft.template_id}):
         if row.get("draft_id") == draft.draft_id:
             if row.get("archived_at"):

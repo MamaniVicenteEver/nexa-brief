@@ -213,6 +213,26 @@ describe("estudio compartido por idioma", () => {
     expect(record).not.toHaveBeenCalled();
     client.clear();
   });
+  it("Rough muestra y elige una portada en el reproductor sin solicitar una captura", () => {
+    const { client, container, onPreview } = setup(undefined, undefined, {
+      ...video,
+      design: "rough",
+      thumbnails: {
+        chosen: "A",
+        options: [{
+          option: "B", component: "rough.thumbnailV2", introRef: "rough.introv2",
+          params: { text: "NO ERA PRIVADO" }, previewUrl: "/api/v1/cover/B", url: null,
+        }],
+      },
+    });
+    expect(screen.getByAltText("NO ERA PRIVADO").getAttribute("src")).toBe("/api/v1/cover/B");
+    expect(container.querySelectorAll("iframe")).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "chooseYoutubeCover" }));
+    expect(onPreview).toHaveBeenCalledWith(expect.objectContaining({ option: "B", coverPreviewUrl: "/api/v1/cover/B" }));
+    expect(choose).toHaveBeenCalledWith({ videoId: "demo", option: "B" });
+    expect(capture).not.toHaveBeenCalled();
+    client.clear();
+  });
   it("EN aprobado muestra A/B/C y permite elegir sin capturar al abrir", () => {
     const { client, container } = setup(readyEnglish);
     expect(container.querySelectorAll('img[src^="/en-"]')).toHaveLength(3);

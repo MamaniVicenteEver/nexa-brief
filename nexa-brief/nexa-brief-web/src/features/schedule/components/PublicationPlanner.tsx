@@ -1,8 +1,11 @@
 "use client";
+import { newScheduleRequestId } from "../lib/request-id";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { httpClient } from "@/infrastructure/api/http-client";
+import { CategoryReadinessRow } from "./CategoryReadinessRow";
+import { categoryReadinessKey } from "../hooks/useCategoryReadiness";
 import {
   Dialog,
   DialogContent,
@@ -10,6 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/components/ui/dialog";
+import { PublishNowDialog } from "./PublishNowDialog";
 import { LanguagePublicationPanel } from "./LanguagePublicationPanel";
 import { boliviaInstant, boliviaLocal } from "../api/workflow-service";
 
@@ -36,6 +40,7 @@ export function PublicationPlanner({ onClose, inline = false }: { onClose: () =>
   const language = useTranslations("schedule.language");
   const [byLanguage, setByLanguage] = useState(false);
   const [job, setJob] = useState("");
+  const [category, setCategory] = useState("");
   const [jobOffset, setJobOffset] = useState(0);
   const [jobLabel, setJobLabel] = useState("");
   const [grace, setGrace] = useState("");
@@ -49,7 +54,7 @@ export function PublicationPlanner({ onClose, inline = false }: { onClose: () =>
   const [error, setError] = useState("");
   const attempt = useRef<{ fingerprint: string; id: string } | null>(null);
   const jobs = useQuery({
-    queryKey: ["schedulePublishJobs", jobOffset],
+    queryKey: ["schedulePublishJobs", category, jobOffset],
     queryFn: ({ signal }) =>
       httpClient<{
         candidates: {
@@ -60,7 +65,7 @@ export function PublicationPlanner({ onClose, inline = false }: { onClose: () =>
           reason: string | null;
         }[];
         total: number;
-      }>(`/api/v1/schedule/publication-candidates?offset=${jobOffset}&limit=50`, { signal }),
+      }>(`/api/v1/schedule/publication-candidates?offset=${jobOffset}&limit=50&pending_only=true&category=${encodeURIComponent(category)}`, { signal }),
   });
   const capabilities = useQuery({
     queryKey: ["scheduleCapabilities"],
@@ -81,7 +86,7 @@ export function PublicationPlanner({ onClose, inline = false }: { onClose: () =>
     const body = payload();
     const fingerprint = JSON.stringify(body);
     if (attempt.current?.fingerprint !== fingerprint)
-      attempt.current = { fingerprint, id: crypto.randomUUID() };
+      attempt.current = { fingerprint, id: newScheduleRequestId() };
     return { ...body, request_id: attempt.current.id };
   };
   const preview = useMutation({
@@ -105,7 +110,9 @@ export function PublicationPlanner({ onClose, inline = false }: { onClose: () =>
         timeoutMs: 30000,
       }),
     onSuccess: async () => {
-      await client.invalidateQueries({ queryKey: ["scheduleAgenda"] });
+      await Promise.all([client.invalidateQueries({ queryKey: ["scheduleAgenda"] }),
+                         client.invalidateQueries({ queryKey: categoryReadinessKey }),
+                         client.invalidateQueries({ queryKey: ["schedulePublishJobs"] })]);
       onClose();
     },
     onError: (e) => setError(e instanceof Error ? e.message : t("error")),
@@ -114,6 +121,13 @@ export function PublicationPlanner({ onClose, inline = false }: { onClose: () =>
     <LanguagePublicationPanel jobId={job} onClose={() => setByLanguage(false)} />
   ) : (
     <>
+      <CategoryReadinessRow mode="ready_publish" category={category} onSelect={(value) => {
+        setCategory(value);
+        setJobOffset(0);
+        setJob("");
+        setJobLabel("");
+        setReview(null);
+      }} />
       <label className="text-sm font-semibold">
         {t("job")}
         <select
@@ -158,7 +172,16 @@ export function PublicationPlanner({ onClose, inline = false }: { onClose: () =>
           </button>
         </span>
       </label>
-      {job && <button type="button" className="sc-btn w-fit" onClick={() => setByLanguage(true)}>{language("plan")}</button>}
+      {job && (
+        <div className="flex flex-wrap gap-2">
+          <PublishNowDialog jobId={job} jobTitle={jobLabel}>
+            <button type="button" className="sc-btn">{t("accountOptions")}</button>
+          </PublishNowDialog>
+          <button type="button" className="sc-btn" onClick={() => setByLanguage(true)}>
+            {language("plan")}
+          </button>
+        </div>
+      )}
 
       <label className="text-sm font-semibold">
         {t("at")}

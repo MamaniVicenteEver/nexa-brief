@@ -1,9 +1,12 @@
 "use client";
+import { newScheduleRequestId } from "../lib/request-id";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { httpClient } from "@/infrastructure/api/http-client";
+import { CategoryReadinessRow } from "./CategoryReadinessRow";
+import { categoryReadinessKey } from "../hooks/useCategoryReadiness";
 import {
   Dialog,
   DialogContent,
@@ -20,6 +23,7 @@ type Candidate = {
   category: string;
   design_id: string;
   eligible: boolean;
+  demo?: boolean;
   reason: string | null;
   formats: string[];
 };
@@ -52,10 +56,12 @@ const BASE = "/api/v1/schedule";
 const FIELD = "rounded-xl border border-nb-line bg-white px-3 py-2 text-sm";
 
 export function RecordingInventory({ onClose, inline = false }: { onClose: () => void; inline?: boolean }) {
+  const v = useTranslations("schedule.v3");
   const t = useTranslations("schedule.recordInventory");
   const client = useQueryClient();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
+  const [readyOnly, setReadyOnly] = useState(false);
   const [offset, setOffset] = useState(0);
   const [selected, setSelected] = useState<Record<string, Candidate>>({});
   const [at, setAt] = useState(() => boliviaLocal(Date.now() + 3600_000));
@@ -75,10 +81,11 @@ export function RecordingInventory({ onClose, inline = false }: { onClose: () =>
     });
     if (query.trim()) value.set("query", query.trim());
     if (category.trim()) value.set("category", category.trim());
+    if (readyOnly) value.set("ready_only", "true");
     return value;
   };
   const results = useQuery({
-    queryKey: ["scheduleCandidates", query, category, offset],
+    queryKey: ["scheduleCandidates", query, category, offset, readyOnly],
     queryFn: ({ signal }) =>
       httpClient<Page>(`${BASE}/render-candidates?${params(offset)}`, {
         signal,
@@ -95,7 +102,7 @@ export function RecordingInventory({ onClose, inline = false }: { onClose: () =>
     };
     const fingerprint = JSON.stringify(payload);
     if (attempt.current?.fingerprint !== fingerprint)
-      attempt.current = { fingerprint, id: crypto.randomUUID() };
+      attempt.current = { fingerprint, id: newScheduleRequestId() };
     return { ...payload, request_id: attempt.current.id };
   };
   const previewMutation = useMutation({
@@ -129,6 +136,7 @@ export function RecordingInventory({ onClose, inline = false }: { onClose: () =>
       await Promise.all([
         client.invalidateQueries({ queryKey: ["scheduleCandidates"] }),
         client.invalidateQueries({ queryKey: ["scheduleAgenda"] }),
+        client.invalidateQueries({ queryKey: categoryReadinessKey }),
         client.invalidateQueries({ queryKey: ["scheduleWorkflows"] }),
       ]);
       onClose();
@@ -164,6 +172,12 @@ export function RecordingInventory({ onClose, inline = false }: { onClose: () =>
   };
   const content = (
     <>
+      <CategoryReadinessRow mode="ready_record" category={category} onSelect={(value) => {
+        setCategory(value);
+        setReadyOnly(Boolean(value));
+        setQuery("");
+        setOffset(0);
+      }} />
       <div className="flex flex-wrap gap-2">
         <label className="grow">
           <span className="sr-only">{t("search")}</span>
@@ -185,6 +199,7 @@ export function RecordingInventory({ onClose, inline = false }: { onClose: () =>
             placeholder={t("category")}
             onChange={(e) => {
               setCategory(e.target.value);
+              setReadyOnly(false);
               setOffset(0);
             }}
           />
@@ -256,7 +271,7 @@ export function RecordingInventory({ onClose, inline = false }: { onClose: () =>
             <span>
               <strong className="block text-sm">{c.title}</strong>
               <span className="text-xs text-stone-500">
-                {c.category} · {c.design_id}
+                {c.category} · {c.design_id}{c.demo ? ` · ${v("demo")}` : ""}
               </span>
               {!c.eligible && (
                 <span className="block text-xs text-amber-800">

@@ -10,9 +10,11 @@ from src.core.explainer.editions.external_editorial import validate_external_out
 from src.core.explainer.editions.io import read, safe, write
 from src.core.explainer.editions.repository import ACTIVE, now
 from src.core.explainer.editions.resolver import _source_revision
+from src.core.prepared_video_deletion import guards_project
 from src.core.task_ownership import task_is_owned
 
 
+@guards_project('video_id')
 async def submit_external(service, video_id, locale, source_revision, source_hash, payload, *, reuse_existing=False):
     """Store one validated output under the edition lock before queuing work."""
     from src.core.explainer.editions.service import EditionError

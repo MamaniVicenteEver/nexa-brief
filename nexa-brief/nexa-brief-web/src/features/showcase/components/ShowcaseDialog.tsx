@@ -112,7 +112,7 @@ export function ShowcaseModalToolbar({
 }: {
   title: string;
   format: string;
-  onFormat(value: string): void;
+  onFormat?: (value: string) => void;
   children?: ReactNode;
 }) {
   return (
@@ -123,12 +123,13 @@ export function ShowcaseModalToolbar({
             ["9x16", "Móvil (9:16)"],
             ["16x9", "Desktop (16:9)"],
           ] as const
-        ).map(([value, label]) => (
+        ).filter(([value]) => onFormat || value === format).map(([value, label]) => (
           <button
             key={value}
             type="button"
             aria-pressed={format === value}
-            onClick={() => onFormat(value)}
+            disabled={!onFormat}
+            onClick={() => onFormat?.(value)}
             className={cn(
               "rounded-full px-3 py-1.5 text-xs font-semibold transition-colors",
               format === value

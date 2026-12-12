@@ -14,9 +14,6 @@ export const DEFAULT_FORMAT: Record<ChannelPlatform, VideoFormat> = {
   tiktok: "9x16",
 };
 
-/** YouTube recibe siempre el horizontal: no se le ofrece elegir. */
-export const canPickFormat = (platform: ChannelPlatform) => platform !== "youtube";
-
 /** Selector 16:9 / 9:16 de UNA cuenta: un solo formato por publicación. */
 export function PublishFormatPicker({
   value,

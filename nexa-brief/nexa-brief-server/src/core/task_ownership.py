@@ -10,12 +10,13 @@ from src.config.profile_layout import layout_for_settings
 
 
 class TaskLease:
-    def __init__(self, kind: str, task_id: str):
+    def __init__(self, kind: str, task_id: str, *, exclusive: bool = True):
         digest = hashlib.sha256(f"{kind}:{task_id}".encode()).hexdigest()
         layout = layout_for_settings(settings)
         runtime = layout.runtime_dir if layout.schema_version >= 2 else settings.data_dir / "runtime"
         self.path = runtime / "task-leases" / (digest + ".lock")
         self.fd: int | None = None
+        self.mode = fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH
 
     def acquire(self) -> bool:
         if self.fd is not None:
@@ -23,7 +24,7 @@ class TaskLease:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         fd = os.open(self.path, os.O_CREAT | os.O_RDWR, 0o600)
         try:
-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(fd, self.mode | fcntl.LOCK_NB)
         except BlockingIOError:
             os.close(fd)
             return False

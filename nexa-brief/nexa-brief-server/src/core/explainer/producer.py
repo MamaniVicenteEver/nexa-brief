@@ -876,15 +876,18 @@ class ExplainerProducer:
         rec = self.get(production_id)
         if rec is None:
             raise KeyError(production_id)
-        if rec["state"] in {s.value for s in ACTIVE_STATES}:
-            raise ValueError("la producción sigue en curso")
-        if rec.get("agent") == "assistant":
-            raise ValueError("Reanuda la preparación externa desde el asistente")
-        if rec["state"] in (ProductionState.ready.value, ProductionState.done.value):
-            raise ValueError("la producción ya terminó")
-        await self._update(production_id, state=ProductionState.queued.value, error=None)
-        self._start(production_id, resume=(self._root(rec) / rec["video_id"]).exists())
-        return self.get(production_id)
+        from src.core.prepared_video_deletion import writing
+
+        with writing(rec["video_id"]):
+            if rec["state"] in {s.value for s in ACTIVE_STATES}:
+                raise ValueError("la producción sigue en curso")
+            if rec.get("agent") == "assistant":
+                raise ValueError("Reanuda la preparación externa desde el asistente")
+            if rec["state"] in (ProductionState.ready.value, ProductionState.done.value):
+                raise ValueError("la producción ya terminó")
+            await self._update(production_id, state=ProductionState.queued.value, error=None)
+            self._start(production_id, resume=(self._root(rec) / rec["video_id"]).exists())
+            return self.get(production_id)
 
     def _start(self, production_id: str, resume: bool = False) -> None:
         task = start_owned_task("explainer", production_id, lambda: self._run(production_id, resume))
@@ -919,6 +922,9 @@ class ExplainerProducer:
         async with runtime.production_slot(rec.get("batch_id"), rec.get("batch_parallel")):
             await self._update(production_id, started_at=_now())
             try:
+                from src.core.explainer.production_history import reopen_history
+
+                await reopen_history(rec)
                 await self._run_locked(production_id, resume)
             except asyncio.CancelledError:
                 await self._update(production_id, state=ProductionState.failed.value,

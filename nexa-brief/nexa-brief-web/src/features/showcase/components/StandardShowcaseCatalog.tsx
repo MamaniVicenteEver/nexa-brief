@@ -28,19 +28,26 @@ function isExample(entry: ShowcaseEntry) {
 }
 
 function entryTitle(entry: ShowcaseEntry) {
+  if (isStaticCover(entry)) return entry.label;
   if (entryType(entry) === "sketch") return entry.name;
   const isLayerPreview = entry.family === "capas" && (entry.kind === "character" || entry.kind === "set");
   const isEditorialComponent = entry.family === "titanes" && entry.tags?.includes("editorial");
   return isExample(entry) || isLayerPreview || isEditorialComponent ? entry.label : entry.name;
 }
 
+function isStaticCover(entry?: ShowcaseEntry) {
+  return !!(entry?.data && typeof entry.data === "object" && "static_cover" in entry.data);
+}
+
 export function StandardShowcaseCatalog({
   design,
   entries,
+  catalogEntries = entries,
   format,
 }: {
   design: ShowcaseDesign;
   entries: ShowcaseEntry[];
+  catalogEntries?: ShowcaseEntry[];
   format: "9x16" | "16x9";
 }) {
   const styleControls = useContext(ShowcaseStyleControlsContext);
@@ -52,7 +59,7 @@ export function StandardShowcaseCatalog({
   const visibleCount = pagination.key === pageKey ? pagination.count : 32;
   const containsSketches = entries.some((entry) => entryType(entry) === "sketch");
   const shown = containsSketches ? entries.slice(0, visibleCount) : entries;
-  const baseActive = entries.find((entry) => entry.id === activeId);
+  const baseActive = catalogEntries.find((entry) => entry.id === activeId);
   const appearanceQuery = useQuery({
     queryKey: ["showcase-standard", "entry", design.id, activeId, styleControls.value, modalFormat],
     queryFn: ({ signal }) =>
@@ -60,9 +67,13 @@ export function StandardShowcaseCatalog({
         `/api/v1/showcase/designs/${encodeURIComponent(design.id)}/catalog/${encodeURIComponent(activeId ?? "")}?${new URLSearchParams({ estilo: styleControls.value, format: modalFormat })}`,
         { signal },
       ),
-    enabled: !!baseActive && !!styleControls.value,
+    enabled: !!baseActive && !isStaticCover(baseActive) && !!styleControls.value,
   });
   const active = appearanceQuery.data ?? baseActive;
+  const introRef = active?.data && typeof active.data === "object" && "intro_ref" in active.data
+    ? active.data.intro_ref : null;
+  const related = catalogEntries.find((entry) => entry.id === introRef);
+  const displayFormat = active && isStaticCover(active) ? "16x9" : modalFormat;
   return (
     <>
       {entries.length ? (
@@ -87,7 +98,7 @@ export function StandardShowcaseCatalog({
                     : kinds[entry.kind],
                 ...(entry.tags ?? []),
               ]}
-              format={format}
+              format={isStaticCover(entry) ? "16x9" : format}
               onOpen={() => {
                 setModalFormat(format);
                 setCopied("");
@@ -98,7 +109,7 @@ export function StandardShowcaseCatalog({
                   key={`${design.id}:${design.revision}:${entry.id}:${format}`}
                   design={design}
                   entry={entry}
-                  format={format}
+                  format={isStaticCover(entry) ? "16x9" : format}
                   suspended={!!active}
                 />
               }
@@ -127,10 +138,10 @@ export function StandardShowcaseCatalog({
           <>
             <ShowcaseModalToolbar
               title={entryTitle(active)}
-              format={modalFormat}
-              onFormat={(value) => setModalFormat(value as "9x16" | "16x9")}
+              format={displayFormat}
+              onFormat={isStaticCover(active) ? undefined : (value) => setModalFormat(value as "9x16" | "16x9")}
             >
-              {styleControls.styles.length > 0 && (
+              {!isStaticCover(active) && styleControls.styles.length > 0 && (
                 <select
                   aria-label="Estilo visual del componente"
                   value={styleControls.value}
@@ -147,11 +158,11 @@ export function StandardShowcaseCatalog({
             </ShowcaseModalToolbar>
             <div className="flex min-w-0 flex-col gap-2 md:flex-row">
               <div className="min-w-0 flex-1">
-                <ShowcaseViewport format={modalFormat}>
+                <ShowcaseViewport format={displayFormat}>
                   <StandardShowcasePreview
-                    key={modalFormat}
+                    key={`${active.id}:${displayFormat}`}
                     entry={active}
-                    format={modalFormat}
+                    format={displayFormat}
                     modal
                   />
                 </ShowcaseViewport>
@@ -179,6 +190,18 @@ export function StandardShowcaseCatalog({
                   )}
                   <p className="mt-2 text-sm text-nb-ink-soft">{active.summary}</p>
                 </div>
+                {related && (
+                  <button
+                    type="button"
+                    className="rounded-full border border-nb-line px-3 py-2 text-xs"
+                    onClick={() => {
+                      setCopied("");
+                      setActiveId(related.id);
+                    }}
+                  >
+                    Ver intro relacionada · {related.name}
+                  </button>
+                )}
                 <StandardCharacterDetails key={active.id} entry={active} />
                 <button
                   type="button"

@@ -386,3 +386,18 @@ export async function producePlanItem(input: {
   );
   return { itemId: dto.item_id, productionId: dto.production_id, videoId: dto.video_id };
 }
+
+export type ScheduleReadiness = "ready_record" | "ready_publish" | "pending_preparation";
+
+export type ScheduleCategoryCount = {
+  category: string;
+  name: string;
+  ready_record: number;
+  ready_publish: number;
+  pending_preparation?: number;
+  children?: ScheduleCategoryCount[];
+};
+
+export function getScheduleCategoryCounts(signal?: AbortSignal) {
+  return httpClient<{ categories: ScheduleCategoryCount[] }>("/api/v1/schedule/category-counts", { signal });
+}

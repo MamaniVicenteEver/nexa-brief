@@ -54,7 +54,7 @@ export function DraftThumbnailPicker({
   });
   const running = isDraftRunning(draft);
   const preparing = running || prepare.isPending;
-  const locked = disabled || preparing || draft.status === "rendered";
+  const locked = disabled || preparing;
   const error = prepare.error?.message || editor.error || draft.thumbnailError;
   const editorial = draft.templateId === "promo-editorial";
   const hasManifest = editor.hasManifest;
@@ -210,6 +210,13 @@ export function DraftThumbnailPicker({
             </button>
           )}
         </div>
+      )}
+      {hasManifest && (
+        <button type="button" disabled={locked || editor.isSaving || editor.isSelecting || !editor.hasLocalChanges}
+          onClick={() => void editor.flush().catch(() => undefined)}
+          className="self-start rounded-full border border-nb-line px-3 py-1.5 text-[11.5px] font-semibold disabled:opacity-50">
+          {editor.isSaving || editor.isSelecting ? "Guardando…" : "Guardar selección A/B"}
+        </button>
       )}
       {!hasManifest && (
         <button

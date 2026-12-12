@@ -17,5 +17,10 @@
   "agent_profiles": {
     "narration": "profiles/narration.json"
   },
-  "localization_dir": "localization"
+  "localization_dir": "localization",
+  "youtube_thumbnails": {
+    "A": {"component": "rough.thumbnailV1", "intro_ref": "rough.introv1"},
+    "B": {"component": "rough.thumbnailV2", "intro_ref": "rough.introv2"},
+    "C": {"component": "rough.thumbnailTabloid", "intro_ref": "common.tabloid"}
+  }
 }

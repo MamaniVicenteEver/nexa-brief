@@ -10,6 +10,7 @@ _ID = r"[A-Za-z0-9_-]{1,128}"
 _ALLOWED = {
     "GET": (
         r"/agenda",
+        r"/category-counts",
         rf"/language-publications/{_ID}",
         rf"/language-destinations/{_ID}",
         r"/video-series",

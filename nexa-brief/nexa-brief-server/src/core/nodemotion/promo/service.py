@@ -12,6 +12,7 @@ from pathlib import Path
 from contextlib import AsyncExitStack
 from datetime import datetime, timezone
 
+from src.core.prepared_video_deletion import guards_project
 from src.config.content_paths import sandbox_root
 from src.config.settings import settings
 from src.core.data import collection, coordination
@@ -133,6 +134,7 @@ class PromoChatService:
                        if row.get("archived_at")
                        for draft_id in [row.get("draft_id"), *(row.get("draft_history") or [])] if draft_id})
 
+    @guards_project('session_id')
     async def archive(self, session_id):
         from src.core import drafts
 
@@ -236,6 +238,7 @@ class PromoChatService:
             self._start(sid)
         return row
 
+    @guards_project('session_id')
     async def send(self, session_id, text):
         if not isinstance(text, str) or not text.strip() or len(text) > 12000:
             raise ValueError("Mensaje inválido")
@@ -279,6 +282,7 @@ class PromoChatService:
             self._start(session_id)
             return row
 
+    @guards_project('session_id')
     async def replace_media(self, session_id, revision, scene, slot, asset_id):
         if not isinstance(session_id, str) or not re.fullmatch(r"[0-9a-f]{32}", session_id):
             raise ValueError("Identificador de sesión inválido")
@@ -457,6 +461,7 @@ class PromoChatService:
             self._start(session_id)
             return queued
 
+    @guards_project('session_id')
     async def retry(self, session_id):
         """Reanuda el host con la propuesta persistida, sin volver a inferirla."""
         async with coordination("promo-chat-" + session_id):
@@ -508,6 +513,7 @@ class PromoChatService:
             self._start(session_id)
             return row
 
+    @guards_project('session_id')
     async def approve(self, session_id, revision):
         async with coordination("promo-chat-" + session_id):
             row = self.get(session_id)
@@ -553,6 +559,7 @@ class PromoChatService:
             self._report(result)
             return result
 
+    @guards_project('draft_id')
     async def import_legacy(self, draft_id):
         async with coordination("promo-chat-import-" + draft_id):
             draft = collection("drafts").get(draft_id)

@@ -17,6 +17,8 @@ from src.core.explainer.catalog import get_video
 from src.core.explainer.runtime import named_lock
 from src.core.metadata import copy_for_platform
 from src.schedule.application import workflows
+from src.schedule.adapters import nodemotion
+from src.schedule.application.inventory import canonical_category
 from src.schedule.application.recordings import recording_revision
 
 Privacy = Literal["private", "unlisted", "public"]
@@ -82,9 +84,14 @@ def _inspect(job_id: str, targets: list[workflows.WorkflowTarget], publisher_get
     summary = job_tracker.get_summary(job_id)
     if summary is None:
         reasons.append("El paquete editorial del render no está disponible.")
-    video_id = job.get("video_id") or (summary or {}).get("video_id")
+    motion = nodemotion.is_motion_job(job)
+    motion_links, motion_excluded = nodemotion.job_index() if motion else ({}, set())
+    video_id = (job.get("draft_id") or motion_links.get(job_id)) if motion else (
+        job.get("video_id") or (summary or {}).get("video_id"))
     revision = None
-    if video_id:
+    if job_id in motion_excluded:
+        reasons.append("La grabación corresponde a una revisión anterior de NodeMotion.")
+    if video_id and not motion:
         video = get_video(video_id)
         if job.get("locale", "es-419") != "es-419":
             from src.schedule.application.language_publications import validate_recording
@@ -192,7 +199,7 @@ async def create_publication(body: PublicationRequest, publisher_getter, *, orig
         now = datetime.now(timezone.utc).isoformat()
         key = hashlib.sha256(f"publication:{body.request_id}".encode()).hexdigest()[:20]
         row = {**patch, "workflow_id": key, "origin": origin, "actor": actor, "version": 1, "dispatch_version": 2,
-               "topic": job.get("title") or body.job_id, "category_path": job.get("category"), "design": job.get("design"),
+               "topic": job.get("title") or body.job_id, "category_path": canonical_category(job.get("category")), "design": job.get("design"),
                "video_id": snapshot.get("video_id"), "record_state": "done", "scheduled_job_id": body.job_id,
                "timezone": body.timezone, "queue_entry_ids": [], "created_at": now, "updated_at": now}
         await rows.insert(row)
@@ -218,18 +225,30 @@ class PublicationCandidatePage(BaseModel):
     limit: int
 
 
-def list_candidates(*, query: str | None, category: str | None, include_blocked: bool,
-                    offset: int, limit: int) -> PublicationCandidatePage:
+def candidate_rows(*, query: str | None = None, category: str | None = None,
+                   include_blocked: bool = False, pending_only: bool = False) -> list[PublicationCandidate]:
     from src.schedule.application.agenda import matches_category
 
     rows = []
     term = (query or "").strip().casefold()
     records = sorted(collection("jobs").list(), key=lambda row: row.get("updated_at") or row.get("created_at") or "", reverse=True)
+    used = set()
+    if pending_only:
+        used.update(row.get("scheduled_job_id") for row in workflows.list_workflows()
+                    if row.get("state") != "cancelled" and row.get("publish_at") and row.get("targets"))
+        used.update(row.get("job_id") for row in collection("queue_entries").list()
+                    if row.get("status") in {"queued", "publishing", "published", "failed", "outcome_unknown"})
+    seen = set()
+    motion_links = None
+    motion_excluded = None
+    videos = {}
     for record in records:
+        if pending_only and (record.get("stage") != "packaged" or record["job_id"] in used):
+            continue
         if record.get("stage") not in {"packaged", "published"}:
             continue
         title = record.get("title") or record["job_id"]
-        record_category = record.get("category")
+        record_category = canonical_category(record.get("category"))
         if not matches_category(record_category, category):
             continue
         if term and term not in " ".join((title, record_category or "", record.get("design") or "")).casefold():
@@ -237,13 +256,25 @@ def list_candidates(*, query: str | None, category: str | None, include_blocked:
         files = job_tracker.format_paths(record)
         formats = [fmt for fmt, path in files.items() if fmt in {"16x9", "9x16"} and path and Path(path).is_file()]
         reason = None
-        video_id = record.get("video_id")
+        motion = record_category in {"node_motion/letras", "node_motion/promos"}
+        if record_category == "node_motion/fondos":
+            continue
+        if motion:
+            if motion_links is None:
+                motion_links, motion_excluded = nodemotion.job_index()
+            if record["job_id"] in motion_excluded:
+                continue
+            video_id = record.get("draft_id") or motion_links.get(record["job_id"])
+        else:
+            video_id = record.get("video_id")
         if not formats:
             reason = "El video no tiene un archivo vigente."
         elif job_tracker.get_summary(record["job_id"]) is None:
             reason = "El paquete editorial del render no está disponible."
-        elif video_id:
-            video = get_video(video_id)
+        elif video_id and not motion:
+            if video_id not in videos:
+                videos[video_id] = get_video(video_id)
+            video = videos[video_id]
             if record.get("locale", "es-419") != "es-419":
                 from src.schedule.application.language_publications import validate_recording
                 try:
@@ -252,8 +283,22 @@ def list_candidates(*, query: str | None, category: str | None, include_blocked:
                     reason = str(exc)
             elif not video or not video.publish_ready or not video.rendered or record.get("revision") != video.revision:
                 reason = "La revisión del video o de sus textos requiere atención."
+        identity = video_id or record["job_id"]
+        if pending_only and (reason or identity in seen):
+            continue
         if not reason or include_blocked:
+            seen.add(identity)
             rows.append(PublicationCandidate(job_id=record["job_id"], video_id=video_id, title=title,
                 category=record_category, design_id=record.get("design"), formats=formats,
                 eligible=reason is None, reason=reason, updated_at=record.get("updated_at") or record.get("created_at")))
+    return rows
+
+
+def list_candidates(*, query: str | None, category: str | None, include_blocked: bool,
+                    offset: int, limit: int, pending_only: bool = False) -> PublicationCandidatePage:
+    from src.core.content_registry import recording_catalog_snapshot
+    from src.core.explainer.production_templates import catalog_definition_snapshot
+
+    with catalog_definition_snapshot(), recording_catalog_snapshot():
+        rows = candidate_rows(query=query, category=category, include_blocked=include_blocked, pending_only=pending_only)
     return PublicationCandidatePage(candidates=rows[offset:offset + limit], total=len(rows), offset=offset, limit=limit)

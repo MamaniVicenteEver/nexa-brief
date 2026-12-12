@@ -57,7 +57,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
     () =>
       new QueryClient({
         queryCache: new QueryCache({ onError: handleGlobalError }),
-        mutationCache: new MutationCache({ onError: handleGlobalError }),
+        mutationCache: new MutationCache({
+          onError: (error, _variables, _context, mutation) => {
+            if (!mutation.meta?.inlineError) handleGlobalError(error);
+          },
+        }),
         defaultOptions: { queries: { retry: 1, staleTime: 60_000 } },
       }),
   );

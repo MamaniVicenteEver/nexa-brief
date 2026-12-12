@@ -1,7 +1,13 @@
 """Chat de preparación de promociones; no inicia render."""
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Depends
 from src.core.nodemotion.promo.models import CreateSession, SendMessage, ApproveSession, ReplacePromoMediaRequest
 from src.core.nodemotion.promo.service import PromoChatService
+
+from src.presentation.api import prepared_video_deletion as project_deletion
+from src.presentation.api.prepared_video_deletion import (
+    PreparedVideoDeletionPreview, PreparedVideoDeletionRequest,
+)
+from fastapi.responses import Response
 
 router = APIRouter(prefix='/promos', tags=['promos'])
 service = PromoChatService()
@@ -94,3 +100,16 @@ async def retry_session(session_id: str):
         return await service.retry(session_id)
     except (ValueError, LookupError) as exc:
         _error(exc)
+
+
+@router.get("/sessions/{session_id}/project/deletion-preview", response_model=PreparedVideoDeletionPreview,
+            dependencies=[Depends(project_deletion.require_deletion_access)])
+async def preview_project_deletion(session_id: str):
+    return await project_deletion.preview("promo", session_id)
+
+
+@router.delete("/sessions/{session_id}/project", status_code=204, response_class=Response,
+               dependencies=[Depends(project_deletion.require_deletion_access)])
+async def delete_project(session_id: str, body: PreparedVideoDeletionRequest):
+    await project_deletion.delete("promo", session_id, body)
+    return Response(status_code=204)

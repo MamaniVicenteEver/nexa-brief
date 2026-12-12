@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import hashlib
-import threading
-import time
 from collections import Counter
 from datetime import datetime
 from typing import Literal
@@ -60,6 +58,8 @@ class Episode(BaseModel):
     recording_batch_id: str | None = None
     series_id: str | None = None
     publication_events: list[PublicationEvent] = Field(default_factory=list)
+    library_job_id: str | None = None
+    demo: bool = False
 
 
 class Agenda(BaseModel):
@@ -74,28 +74,10 @@ class Agenda(BaseModel):
 
 
 STATUS_GROUPS = {
+    "pending_preparation": {"preparing", "awaiting_review", "needs_review", "needs_input", "waiting_preparation"},
     "ready_record": {"ready", "ready_record"},
     "ready_publish": {"rendered", "pending_channels", "ready_publish"},
 }
-
-_inventory_lock = threading.Lock()
-_inventory_recorder = None
-_inventory_until = 0.0
-_inventory_snapshot = []
-
-
-def _recording_inventory(recorder):
-    """Share a short-lived catalog scan between the agenda and its timeline."""
-    global _inventory_recorder, _inventory_until, _inventory_snapshot
-    from src.schedule.application.recordings import _inventory
-
-    with _inventory_lock:
-        if _inventory_recorder is not recorder or time.monotonic() >= _inventory_until:
-            _inventory_snapshot = _inventory(recorder, ["9x16"])
-            _inventory_recorder = recorder
-            _inventory_until = time.monotonic() + 5
-        return _inventory_snapshot
-
 
 def _production_stage(production: dict, scheduled_at: str | None = None) -> EpisodeStage:
     state = production.get("state") or "none"
@@ -143,6 +125,9 @@ def from_workflow(row: dict, production: dict | None = None) -> Episode:
         state, publish_state = "attention", "failed"
     elif state != "cancelled" and "publishing" in delivery_states:
         state, publish_state = "publishing", "publishing"
+    demo = bool(row.get("motion_demo"))
+    if demo and state == "rendered":
+        state = "recorded"
     record_state = row.get("record_state", "none")
     actions = []
     if state not in {"cancelled", "done"}:
@@ -154,7 +139,7 @@ def from_workflow(row: dict, production: dict | None = None) -> Episode:
         episode_id=row["workflow_id"], workflow_id=row["workflow_id"],
         title=row.get("topic") or "Untitled episode",
         category=row.get("category_path"), design_id=row.get("design"), video_id=row.get("video_id"),
-        origin=row.get("origin", "legacy"), status=state, version=row.get("version", 1),
+        origin=row.get("origin", "legacy"), status=state, version=row.get("version", 1), demo=demo,
         updated_at=row.get("updated_at"), prepare_at=row.get("prepare_at"),
         record_at=row.get("record_at"), publish_at=row.get("publish_at"),
         stages={
@@ -170,14 +155,16 @@ def from_workflow(row: dict, production: dict | None = None) -> Episode:
     )
 
 
-def _direct_episode(production: dict) -> Episode:
+def _direct_episode(production: dict, candidate=None, *, inspect_video=True) -> Episode:
     production_id = production["production_id"]
     episode_id = hashlib.sha256(f"editorial:{production_id}".encode()).hexdigest()[:20]
     preparation = _production_stage(production)
-    video = get_video(production["video_id"]) if production.get("video_id") else None
+    video = get_video(production["video_id"]) if inspect_video and candidate is None and production.get("video_id") else None
     status = "preparing"
     if preparation.state in {"failed", "incomplete"}:
         status = "attention"
+    elif candidate and candidate.status in {"ready", "reusable"}:
+        status = "rendered" if candidate.status == "reusable" else "ready"
     elif video and video.ready:
         status = "rendered" if video.rendered else "ready"
     elif preparation.state in {"ready", "done", "needs_review"}:
@@ -192,7 +179,13 @@ def _direct_episode(production: dict) -> Episode:
     )
 
 
-def _episodes(recorder=None) -> list[Episode]:
+def _episodes(recorder=None, *, dated_only=False) -> list[Episode]:
+    from src.schedule.application.inventory import canonical_category, pending_publications, recording_candidates
+    from src.core.content_registry import recording_catalog_snapshot
+    from src.core.explainer.production_templates import catalog_definition_snapshot
+
+    candidates = recording_candidates(recorder) if recorder is not None else ()
+    by_video = {candidate.video_id: candidate for candidate in candidates}
     workflows = list_workflows()
     linked_productions = {row.get("production_id") for row in workflows}
     linked_videos = {row["video_id"] for row in workflows if row.get("video_id")}
@@ -201,33 +194,73 @@ def _episodes(recorder=None) -> list[Episode]:
     by_id = {row["production_id"]: row for row in productions}
     episodes = [from_workflow(row, by_id.get(row.get("production_id"))) for row in workflows]
     episodes.extend(
-        _direct_episode(row)
+        _direct_episode(row, by_video.get(row.get("video_id")), inspect_video=not dated_only)
         for row in productions
-        if (row.get("mcp_creation_complete") or row.get("origin") == "agente") and row["production_id"] not in linked_productions
+        if (not dated_only or row.get("not_before"))
+        and (row.get("mcp_creation_complete") or row.get("origin") == "agente") and row["production_id"] not in linked_productions
         and row.get("video_id") not in linked_videos
     )
-    _attach_scheduled_deliveries(episodes)
     if recorder is not None:
         represented = {episode.video_id for episode in episodes
                        if episode.video_id and episode.status != "cancelled"}
-        for candidate in _recording_inventory(recorder):
-            if candidate.video_id in represented or candidate.status not in {"ready", "reusable"}:
+        for candidate in candidates:
+            if candidate.video_id in represented:
                 continue
+            status = {"ready": "ready", "reusable": "rendered", "needs_review": "awaiting_review"}.get(candidate.status)
+            if candidate.motion_revision or candidate.demo:
+                status = {
+                    "rendered": "recorded", "in_progress": "recording",
+                }.get(candidate.status, status)
+            if status is None:
+                continue
+            preparation = EpisodeStage(
+                state="needs_review" if status == "awaiting_review" else "ready",
+                error=candidate.reason if status == "awaiting_review" else None,
+            )
+            recording = EpisodeStage(
+                state={"rendered": "done", "recorded": "done", "recording": "recording"}.get(status, "none"),
+            )
             episode_id = hashlib.sha256(f"catalog:{candidate.video_id}".encode()).hexdigest()[:20]
             episodes.append(Episode(
                 episode_id=episode_id, title=candidate.title, category=candidate.category,
                 design_id=candidate.design_id, video_id=candidate.video_id,
-                origin="legacy", status="rendered" if candidate.status == "reusable" else "ready", version=1,
-                stages={"preparation": EpisodeStage(state="ready"),
-                        "recording": EpisodeStage(state="done" if candidate.status == "reusable" else "none"),
-                        "publication": EpisodeStage(state="none")},
+                origin="legacy", status=status, version=1, demo=candidate.demo,
+                stages={"preparation": preparation, "recording": recording, "publication": EpisodeStage(state="none")},
             ))
             represented.add(candidate.video_id)
+    if recorder is not None:
+        by_identity = {item.video_id: item for item in episodes if item.video_id and item.status != "cancelled"}
+        by_job = {(item.workflow or {}).get("scheduled_job_id"): item for item in episodes if item.status != "cancelled"}
+        with catalog_definition_snapshot(), recording_catalog_snapshot():
+            publications = pending_publications()
+        for item in publications:
+            identity = item.video_id or item.job_id
+            represented = by_job.get(item.job_id) or by_identity.get(identity)
+            if represented is not None:
+                represented.library_job_id = item.job_id
+                if represented.status == "recorded":
+                    represented.status = "rendered"
+                continue
+            episodes.append(Episode(
+                episode_id=publication_episode_id(identity), title=item.title, category=item.category,
+                design_id=item.design_id, video_id=item.video_id, origin="legacy", status="rendered", version=1,
+                stages={"preparation": EpisodeStage(state="ready"), "recording": EpisodeStage(state="done"),
+                        "publication": EpisodeStage(state="none")}, library_job_id=item.job_id,
+            ))
+    for episode in episodes:
+        episode.category = canonical_category(episode.category)
+    _attach_scheduled_deliveries(episodes)
     return sorted(episodes, key=lambda item: (item.updated_at or "", item.episode_id), reverse=True)
+
+
+def publication_episode_id(identity: str) -> str:
+    return hashlib.sha256(f"pending-publication:{identity}".encode()).hexdigest()[:20]
 
 
 def _attach_scheduled_deliveries(episodes: list[Episode]) -> None:
     """Read the existing queue. A publication marker is never a second delivery."""
+    from src.schedule.application.inventory import canonical_category
+
     queued = queue_repository.list_series_entries()
     if not queued:
         return
@@ -235,7 +268,7 @@ def _attach_scheduled_deliveries(episodes: list[Episode]) -> None:
     by_job: dict[str, Episode] = {}
     by_video: dict[str, list[Episode]] = {}
     for episode in episodes:
-        job_id = (episode.workflow or {}).get("scheduled_job_id")
+        job_id = (episode.workflow or {}).get("scheduled_job_id") or episode.library_job_id
         if job_id and episode.status != "cancelled":
             by_job.setdefault(job_id, episode)
         if episode.video_id and episode.status != "cancelled":
@@ -246,7 +279,7 @@ def _attach_scheduled_deliveries(episodes: list[Episode]) -> None:
         if not row.scheduled_at or not row.series_id or row.status.value == "cancelled":
             continue
         job = jobs.get(row.job_id, {})
-        video_id = job.get("video_id")
+        video_id = job.get("video_id") or job.get("draft_id")
         related = by_video.get(video_id, [])
         parent = by_job.get(row.job_id) or (related[0] if len(related) == 1 else None)
         if parent is None:
@@ -255,7 +288,7 @@ def _attach_scheduled_deliveries(episodes: list[Episode]) -> None:
                 standalone[identity] = Episode(
                     episode_id=hashlib.sha256(f"queued-video:{identity}".encode()).hexdigest()[:20],
                     title=job.get("title") or row.job_id or "Video",
-                    category=job.get("category"), design_id=job.get("design"), video_id=video_id,
+                    category=canonical_category(job.get("category")), design_id=job.get("design"), video_id=video_id,
                     origin="web", version=1, status="scheduled", updated_at=row.updated_at,
                     stages={name: EpisodeStage(state="none") for name in ("preparation", "recording", "publication")},
                 )
@@ -289,15 +322,28 @@ def matches_category(value: str | None, category: str | None) -> bool:
     return category is None or bool(value and (value == category or value.startswith(category + "/")))
 
 
+def in_range(value: str | None, start: datetime | None, end: datetime | None) -> bool:
+    if not value:
+        return False
+    try:
+        stamp = scheduled_time(value)
+    except ValueError:
+        # A historical malformed stamp should not hide valid calendar entries.
+        return False
+    return (start is None or stamp >= start) and (end is None or stamp < end)
+
+
 def list_agenda(*, query: str | None = None, status: str | None = None, category: str | None = None,
                 from_at: datetime | None = None, until_at: datetime | None = None,
-                undated: bool = False, offset: int = 0, limit: int = 50, recorder=None) -> Agenda:
+                undated: bool = False, offset: int = 0, limit: int = 50, recorder=None, dated_only=False,
+                actionable=False, demo: bool | None = None) -> Agenda:
     term = (query or "").strip().casefold()
     status_filter = STATUS_GROUPS.get(status, {status}) if status else None
     counts: Counter[str] = Counter()
+    publishable = set()
     selected = []
-    for episode in _episodes(recorder):
-        if not matches_category(episode.category, category):
+    for episode in _episodes(recorder, dated_only=dated_only):
+        if not matches_category(episode.category, category) or (demo is not None and episode.demo != demo):
             continue
         if term and term not in " ".join((episode.title, episode.category or "", episode.design_id or "", *(event.locale or "" for event in episode.publication_events))).casefold():
             continue
@@ -305,16 +351,20 @@ def list_agenda(*, query: str | None = None, status: str | None = None, category
         if undated and any(times):
             continue
         counts[episode.status] += 1
+        if episode.status in STATUS_GROUPS["ready_publish"] and episode.library_job_id:
+            identity = episode.video_id or episode.library_job_id or (episode.workflow or {}).get("scheduled_job_id") or episode.episode_id
+            publishable.add(identity)
+        if actionable and status == "ready_publish" and not episode.library_job_id:
+            continue
         if status_filter is not None and episode.status not in status_filter:
             continue
         if from_at or until_at:
-            if not any(stamp and (from_at is None or scheduled_time(stamp) >= from_at)
-                       and (until_at is None or scheduled_time(stamp) < until_at) for stamp in times):
+            if not any(in_range(stamp, from_at, until_at) for stamp in times):
                 continue
         selected.append(episode)
     status_counts = dict(counts)
     for key, states in STATUS_GROUPS.items():
-        status_counts[key] = sum(counts[state] for state in states)
+        status_counts[key] = len(publishable) if key == "ready_publish" else sum(counts[state] for state in states)
     return Agenda(episodes=selected[offset:offset + limit], total=len(selected),
                   offset=offset, limit=limit, status_counts=status_counts)
 

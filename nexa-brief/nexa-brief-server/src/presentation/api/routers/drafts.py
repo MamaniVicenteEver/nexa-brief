@@ -23,11 +23,11 @@ import mimetypes
 from pathlib import Path
 
 import structlog
-from fastapi import APIRouter, HTTPException, Request, UploadFile, File, Query
+from fastapi import APIRouter, HTTPException, Request, UploadFile, File, Query, Depends
 from starlette.responses import Response
 
 from src.config.niche_config import NicheConfig, find_niche_by_template_id, get_niche_config
-from src.core import draft_publishing, drafts, job_tracker, template_original
+from src.core import draft_publishing, draft_recording, drafts, template_original
 from src.modules.copy_writer import copy_profile
 from src.core.drafts import Draft, DraftInputs, RecordOutput, RenderOptions, effective_record_formats
 from src.core.job import DurationConfig, DurationMode, Job, JobPublishingConfig, JobStage, SongInfo
@@ -57,6 +57,11 @@ from src.presentation.api.schemas.draft_schema import (
     DraftUpdateRequest,
     DraftThumbnailRequest,
     DraftThumbnailOptionUpdateRequest,
+)
+
+from src.presentation.api import prepared_video_deletion as project_deletion
+from src.presentation.api.prepared_video_deletion import (
+    PreparedVideoDeletionPreview, PreparedVideoDeletionRequest,
 )
 
 router = APIRouter(tags=["drafts"])
@@ -206,16 +211,10 @@ async def _start_render(draft: Draft, job: Job, options: RenderOptions) -> str:
     """Registra el job en job_tracker (así aparece en Biblioteca con
     generation_seconds, historial y notificación igual que /videos) y lanza
     el grabado en background. Devuelve el job_id."""
-    niche_cfg = get_niche_config(draft.niche_id)
-    job = drafts.load_job(draft.draft_id) or job
-    job = drafts.apply_render_options(job, options, draft.details)
-    from src.core.nodemotion.lyrics.appearance import prepare_render_appearance
-    job = prepare_render_appearance(job, draft.template_id, options.background_opacity)
-    # Un reintento tras un fallo reusa el registro existente (mismo job_id).
-    if job_tracker.get(job.job_id) is None:
-        await job_tracker.create(job, niche_cfg)
-    if await drafts.start_render(draft.draft_id, job) is None:
-        raise HTTPException(status_code=404, detail=f"Draft '{draft.draft_id}' not found")
+    try:
+        job = await draft_recording.admit(draft, job, options)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     _spawn(_render_then_publish(draft.draft_id, job, options))
     return job.job_id
 
@@ -537,12 +536,15 @@ async def prepare_thumbnails(draft_id: str) -> DraftResponse:
 @router.put("/drafts/{draft_id}/thumbnails", response_model=DraftResponse)
 async def choose_thumbnail(draft_id: str, request: DraftThumbnailRequest) -> DraftResponse:
     draft = await _get_or_404(draft_id)
-    if draft.status not in ("preview_ready", "prepared"):
+    if draft.status not in ("preview_ready", "prepared", "rendered"):
         raise HTTPException(status_code=409, detail="No se puede cambiar la miniatura en este estado")
     try:
         updated = await drafts.select_thumbnail(
             draft, request.option, output=request.output,
         )
+        if draft.status == "rendered":
+            await drafts._capture_selected_thumbnail(draft.draft_id, drafts.load_job(draft.draft_id))
+            updated = await drafts.get(draft.draft_id)
         _export_original(updated)
         return updated
     except ValueError as exc:
@@ -554,14 +556,17 @@ async def update_thumbnail_option(
     draft_id: str, option: str, request: DraftThumbnailOptionUpdateRequest,
     output: RecordOutput | None = Query(None),
 ) -> DraftResponse:
-    """Edita texto/diseño de A o B. La captura se hace solamente dentro de Grabar."""
+    """Edita A/B; la demo renueva su portada A y un video grabado prepara la selección para publicar."""
     draft = await _get_or_404(draft_id)
-    if draft.status not in ("preview_ready", "prepared"):
+    if draft.status not in ("preview_ready", "prepared", "rendered"):
         raise HTTPException(status_code=409, detail="No se puede editar la miniatura en este estado")
     try:
         updated = await drafts.update_thumbnail_option(
             draft, option, text=request.text, design=request.design, output=output,
         )
+        if draft.status == "rendered":
+            await drafts._capture_selected_thumbnail(draft.draft_id, drafts.load_job(draft.draft_id))
+            updated = await drafts.get(draft.draft_id)
         _export_original(updated)
         return updated
     except ValueError as exc:
@@ -576,7 +581,7 @@ async def thumbnail_image(
     draft = await _get_or_404(draft_id)
     job = drafts.load_job(draft_id)
     manifest = None  # una sola miniatura A/B para todos los destinos
-    manifest = manifest or draft.thumbnails
+    manifest = drafts.thumbnail_manifest(draft, job) or draft.thumbnails
     if option not in ("A", "B") or manifest is None or job is None:
         raise HTTPException(status_code=404, detail="Miniatura no disponible")
     path = image_path(job, manifest, option)
@@ -663,3 +668,16 @@ async def get_draft_preview_file(draft_id: str, file_path: str, request: Request
     if path.suffix.lower() in {".js", ".css"}:
         response.headers.update(no_cache)
     return response
+
+
+@router.get("/drafts/{draft_id}/project/deletion-preview", response_model=PreparedVideoDeletionPreview,
+            dependencies=[Depends(project_deletion.require_deletion_access)])
+async def preview_project_deletion(draft_id: str):
+    return await project_deletion.preview("draft", draft_id)
+
+
+@router.delete("/drafts/{draft_id}/project", status_code=204, response_class=Response,
+               dependencies=[Depends(project_deletion.require_deletion_access)])
+async def delete_project(draft_id: str, body: PreparedVideoDeletionRequest):
+    await project_deletion.delete("draft", draft_id, body)
+    return Response(status_code=204)

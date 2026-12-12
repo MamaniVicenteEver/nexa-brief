@@ -103,7 +103,7 @@ def _build_template_response(template_id: str, niche: NicheConfig | None) -> Tem
         relative_path = get_template_asset_relative_path(template_id, path)
         # ?v=<mtime>: si se regenera la portada (p. ej. cambia el nombre de la canción en la intro),
         # el navegador no sigue mostrando la vieja desde su caché.
-        return f"/api/v1/templates/{template_id}/asset/{relative_path}?v={int(path.stat().st_mtime)}"
+        return f"/api/v1/templates/{template_id}/asset/{relative_path}?v={path.stat().st_mtime_ns}"
 
     return TemplateResponse(
         template_id=template_id,
@@ -543,7 +543,8 @@ async def get_template_requirements(template_id: str) -> TemplateRequirementsRes
     requirements = _requirements_or_none(template_id)
     if requirements is None:
         raise HTTPException(status_code=404, detail=f"Template '{template_id}' not found")
-    return _with_defaults(requirements, _read_only_defaults(template_id, requirements))
+    defaults = await asyncio.to_thread(_read_only_defaults, template_id, requirements)
+    return _with_defaults(requirements, defaults)
 
 
 @router.post("/templates/{template_id}/requirements", response_model=TemplateRequirementsResponse)
@@ -578,7 +579,11 @@ async def get_template_asset(template_id: str, asset_path: str, request: Request
         shared = resolve_demo_resource(template_id, "assets/" + asset_path)
         if shared is not None:
             path = shared
-    if (shared is None and not path.is_relative_to(root)) or path not in allowed_paths or not path.exists():
+    from src.core.draft_thumbnail_delivery import card_path
+    card = card_path(template_id) if asset_path == "card-poster.webp" else None
+    if card is not None:
+        path = card
+    if (shared is None and card is None and not path.is_relative_to(root)) or path not in allowed_paths or not path.exists():
         raise HTTPException(status_code=404, detail="Preview asset not available")
 
     path = media_for_request(path, request, always_preview=True)

@@ -98,7 +98,7 @@ export function ExplainerPrepSection({
       )}
       <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-2">
         {productions.map((video) => (
-          <ExplainerVideoCard key={video.videoId} video={video} />
+          <ExplainerVideoCard key={video.videoId} video={video} canRequestDeletion={view === "preparation"} />
         ))}
       </div>
       {demos.length > 0 && (

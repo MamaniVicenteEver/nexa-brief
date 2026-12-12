@@ -239,7 +239,7 @@ async def test_capture_selected_creates_only_the_chosen_jpeg_for_recording(tmp_p
     captured = await thumbs.capture_selected("capture-test", job, details, "B", options=options)
 
     manifest = thumbs.preview_manifest(job, details, options=options)
-    persisted = thumbs.ThumbnailSet(fingerprint=manifest["fingerprint"], selected="B")
+    persisted = thumbs.ThumbnailSet.model_validate({**manifest, "selected": "B"})
     assert captured == thumbs.image_path(job, persisted, "B")
     assert calls == [("B", "La voz que quedó")]
     assert captured.is_file()

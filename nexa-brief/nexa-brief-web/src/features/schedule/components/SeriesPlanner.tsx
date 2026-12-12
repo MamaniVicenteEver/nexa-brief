@@ -1,4 +1,5 @@
 "use client";
+import { newScheduleRequestId } from "../lib/request-id";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
@@ -163,7 +164,7 @@ export function SeriesPlanner({ onClose, inline = false }: { onClose: () => void
     const data = payload(),
       fingerprint = JSON.stringify(data);
     if (attempt.current?.fingerprint !== fingerprint)
-      attempt.current = { fingerprint, id: crypto.randomUUID() };
+      attempt.current = { fingerprint, id: newScheduleRequestId() };
     return { ...data, request_id: editing?.request_id || attempt.current.id };
   };
   const review = useMutation({

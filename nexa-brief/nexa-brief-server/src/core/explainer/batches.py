@@ -43,7 +43,7 @@ def scheduled_time(value: str | None, zone: str = "America/La_Paz") -> datetime:
     tz = ZoneInfo(zone)
     if not value:
         return datetime.now(timezone.utc)
-    stamp = datetime.fromisoformat(value)
+    stamp = datetime.fromisoformat(value.removesuffix("Z") + "+00:00" if value.endswith("Z") else value)
     if stamp.tzinfo is None:
         # Reject nonexistent/ambiguous local times rather than silently shifting a request.
         a, b = stamp.replace(tzinfo=tz, fold=0), stamp.replace(tzinfo=tz, fold=1)

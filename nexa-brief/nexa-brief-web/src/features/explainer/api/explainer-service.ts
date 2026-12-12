@@ -167,6 +167,8 @@ export interface ThumbnailsDto {
     component: string;
     params: Record<string, unknown>;
     url: string | null;
+    preview_url?: string | null;
+    intro_ref?: string | null;
   }[];
 }
 
@@ -177,7 +179,9 @@ export function mapThumbnails(dto: ThumbnailsDto | undefined): VideoThumbnails {
       option: o.option,
       component: o.component,
       params: o.params ?? {},
-      url: o.url ? explainerAssetUrl(o.url) : null,
+      url: o.url && !o.preview_url ? explainerAssetUrl(o.url) : o.url,
+      ...(o.preview_url ? { previewUrl: o.preview_url } : {}),
+      ...(o.intro_ref ? { introRef: o.intro_ref } : {}),
     })),
   };
 }
@@ -611,6 +615,7 @@ interface ProductionDto {
   plan_item_id?: string | null;
   created_at: string;
   updated_at: string;
+  history_cleared_at?: string | null;
   log_tail?: string | null;
 }
 
@@ -637,6 +642,7 @@ function mapProduction(dto: ProductionDto): Production {
     planItemId: dto.plan_item_id ?? null,
     createdAt: dto.created_at,
     updatedAt: dto.updated_at,
+    historyClearedAt: dto.history_cleared_at ?? null,
     logTail: dto.log_tail ?? null,
   };
 }
@@ -672,6 +678,15 @@ export async function createProduction(input: CreateProductionInput): Promise<Pr
     timeoutMs: UPLOAD_TIMEOUT_MS,
   });
   return mapProduction(dto);
+}
+
+export function clearProductionHistory(productionId: string, updatedAt: string) {
+  return httpClient<void>(`/api/explainer/productions/${encodeURIComponent(productionId)}/history`, {
+    method: "DELETE",
+    body: { updated_at: updatedAt },
+    timeoutMs: 30_000,
+    sameOrigin: true,
+  });
 }
 
 export async function getProductions(

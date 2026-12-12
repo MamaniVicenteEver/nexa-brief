@@ -5,6 +5,7 @@ import { RecordingInventory } from "../components/RecordingInventory";
 
 const api = vi.hoisted(() => vi.fn());
 vi.mock("@/infrastructure/api/http-client", () => ({ httpClient: api }));
+vi.mock("@/features/realtime", () => ({ useRealtimeEvent: () => {} }));
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string, vars?: Record<string, number>) =>
     vars ? `${key}:${Object.values(vars).join(",")}` : key,
@@ -15,6 +16,9 @@ beforeEach(() => {
 });
 it("keeps selection across category searches and previews before scheduling", async () => {
   api.mockImplementation(async (url: string, options?: { body?: { candidate_ids: string[] } }) => {
+    if (url.includes("category-counts")) {
+      return { categories: [{ category: "b", name: "Second category", ready_record: 1, ready_publish: 0 }] };
+    }
     if (url.includes("render-candidates")) {
       const cat = new URL(url, "http://local").searchParams.get("category");
       const candidate =
@@ -54,7 +58,7 @@ it("keeps selection across category searches and previews before scheduling", as
     </QueryClientProvider>,
   );
   fireEvent.click(await screen.findByText("First"));
-  fireEvent.change(screen.getByPlaceholderText("category"), { target: { value: "b" } });
+  fireEvent.click(await screen.findByRole("button", { name: "Second category, 1 videoStates.ready_record" }));
   fireEvent.click(await screen.findByText("Second"));
   expect(screen.getByText("selected:2")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "preview" }));

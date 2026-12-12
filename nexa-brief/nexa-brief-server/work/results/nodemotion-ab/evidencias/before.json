@@ -1,0 +1,4844 @@
+{
+  "demos": [
+    {
+      "template": "promo-breaking",
+      "draft_id": "65163c438637",
+      "row": {
+        "draft_id": "65163c438637",
+        "template_id": "promo-breaking",
+        "niche_id": "promo_video_breaking",
+        "name": "Video original",
+        "original": true,
+        "song_notes": "",
+        "status": "prepared",
+        "stage": "html_generated",
+        "errors": [],
+        "inputs": {
+          "music_asset_id": "af512179",
+          "image_asset_id": null,
+          "video_asset_id": null,
+          "template_inputs": null,
+          "song_info": null,
+          "user_context": null
+        },
+        "preview_url": "/api/v1/drafts/65163c438637/preview/index.html",
+        "job_id": null,
+        "recoverable": false,
+        "auto_render": null,
+        "details": {
+          "song_name": "",
+          "artist": "",
+          "language": "es",
+          "copies": {
+            "youtube": {
+              "title": "Nexa Brief: promo de noticias con titulares animados | Titulares y cortes al ritmo",
+              "description": "Nexa Brief presenta noticias con titulares animados y cortes al ritmo. ¿Para qué noticiero editarías este diseño?\n\nNos tomó tiempo cuadrar cada texto con la música. ¿Con qué evento, promo o equipo quieres ver este diseño? Te leemos en los comentarios.\n\nSuscríbete para ver el próximo diseño que editemos.\n\n#PromoDeNoticias #EdicionDeVideo #Noticias",
+              "tags": [
+                "promo de noticias",
+                "promo de noticiero",
+                "video promocional",
+                "edicion de video",
+                "motion graphics",
+                "intro de noticias",
+                "titulares animados",
+                "video para noticiero",
+                "promo informativa"
+              ],
+              "strategy": "yt_commercial_v1",
+              "pinned_comment": "¿Qué editamos para el próximo video?\n¿Para qué evento, marca o equipo te gustaría ver este diseño? Te leemos."
+            },
+            "tiktok": {
+              "title": "Noticias en pantalla, titulares en movimiento. ¿Para qué noticiero editarías este diseño?",
+              "description": "Noticias en pantalla, titulares en movimiento. ¿Para qué noticiero editarías este diseño?",
+              "tags": [
+                "promodenoticias",
+                "ediciondevideo",
+                "motiongraphics",
+                "noticias"
+              ],
+              "strategy": "tiktok_commercial_v1",
+              "pinned_comment": ""
+            },
+            "facebook": {
+              "title": "Así se presenta Nexa Brief en esta promo.",
+              "description": "¿Qué programa de noticias mostrarías así? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoDeNoticias",
+                "EdicionDeVideo",
+                "Noticiero"
+              ],
+              "strategy": "facebook_commercial_v1",
+              "pinned_comment": ""
+            },
+            "instagram": {
+              "title": "Una promo de noticias contada con titulares.",
+              "description": "¿Para qué medio de noticias harías este diseño? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoInformativa",
+                "EdicionDeVideo",
+                "Noticias"
+              ],
+              "strategy": "instagram_commercial_v1",
+              "pinned_comment": ""
+            },
+            "youtube_shorts": {
+              "title": "Nexa Brief: promo de noticias con titulares animados | Titulares y cortes al ritmo #Shorts",
+              "description": "Nexa Brief presenta noticias con titulares animados y cortes al ritmo. ¿Para qué noticiero editarías este diseño?\n\nNos tomó tiempo cuadrar cada texto con la música. ¿Con qué evento, promo o equipo quieres ver este diseño? Te leemos en los comentarios.\n\nSuscríbete para ver el próximo diseño que editemos.\n\n#PromoDeNoticias #EdicionDeVideo #Noticias",
+              "tags": [
+                "promo de noticias",
+                "promo de noticiero",
+                "video promocional",
+                "edicion de video",
+                "motion graphics",
+                "intro de noticias",
+                "titulares animados",
+                "video para noticiero",
+                "promo informativa",
+                "Shorts"
+              ],
+              "strategy": "yt_commercial_v1",
+              "pinned_comment": "¿Qué editamos para el próximo video?\n¿Para qué evento, marca o equipo te gustaría ver este diseño? Te leemos."
+            }
+          },
+          "generated_at": "2026-11-17T10:05:12.315107+00:00",
+          "research": "",
+          "edited": false,
+          "promo_prompt_reference": {
+            "version": "v5",
+            "hashes": {
+              "base.md": "f224b747d5f0da3df90f8cda7d9dc9b5dbdab08fbab416089d13740046dfb7ea",
+              "contexto.md": "c690115ad4afa2dc0d93b9455ac3d2c0d74c3ad795cf841836bd5244ded79c14",
+              "escribir.md": "82cd33e522f859b9bb7e983bb900ba81377a7fb12a0660b798436f22f019c3c1",
+              "investigar.md": "ad86adf3d2e7f62e76872e6f93a4da1ca1cb680247313b217f30aac8100c582a",
+              "medios.md": "bad8343083f1e7441ea8d1eca0d09fb70dbd1e57fbb7d373a5637c7bf8a75411",
+              "miniaturas.md": "c4485139e35241a2d374ca453ad8adb2f18af8a0ba44ac0a712f6dc41ed73dd9",
+              "publicar.md": "e34dff12216acaed5a2ce6a5639f886f71c43d05463f2c827a151c5ab100ca69",
+              "revisar.md": "53869b15c5c7fa7645123ccf9f72495a593ea1808ebdd05133b3829010855bed",
+              "ritmo.md": "27ad15bade4577c063a7f6d2f689c834a4fd7598a76c2c5006a782047e73ef13"
+            }
+          }
+        },
+        "thumbnails": {
+          "fingerprint": "fc2d086ea00b8351cafb",
+          "renderer_version": 31,
+          "format": "16x9",
+          "selected": "A",
+          "urls": {
+            "A": "/api/v1/drafts/65163c438637/thumbnails/A"
+          },
+          "options": {
+            "A": {
+              "text": "ÚLTIMA HORA",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-breaking",
+                "layout": "breaking",
+                "style": "promo-breaking",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#0A0A0A",
+                  "foreground": "#FFFFFF",
+                  "accent": "#F2070F",
+                  "subtitle": "#FFFFFF",
+                  "deep": "#6E0006",
+                  "secondary": "#FFFFFF",
+                  "panel": "#0A0A0A",
+                  "brand": "#FFFFFF"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#0A0A0A",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video"
+                  ],
+                  "mediaVersion": "c685b79eb5cbfd389ba4",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Poppins",
+                  "mono": "Poppins",
+                  "weight": 800,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Poppins",
+                    "weight": 800,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/poppins-normal-800"
+                  },
+                  "outlineDisplay": "Poppins",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Poppins",
+                  "subtitleWeight": 800,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "kicker": "NOTICIAS DEL MUNDO",
+                "tagline": "",
+                "side": "right",
+                "vertical": "",
+                "maxWords": 5
+              }
+            },
+            "B": {
+              "text": "EN DIRECTO",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-breaking",
+                "layout": "breaking",
+                "style": "promo-breaking",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#0A0A0A",
+                  "foreground": "#FFFFFF",
+                  "accent": "#F2070F",
+                  "subtitle": "#FFFFFF",
+                  "deep": "#6E0006",
+                  "secondary": "#FFFFFF",
+                  "panel": "#0A0A0A",
+                  "brand": "#FFFFFF"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#0A0A0A",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video"
+                  ],
+                  "mediaVersion": "c685b79eb5cbfd389ba4",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Poppins",
+                  "mono": "Poppins",
+                  "weight": 800,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Poppins",
+                    "weight": 800,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/poppins-normal-800"
+                  },
+                  "outlineDisplay": "Poppins",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Poppins",
+                  "subtitleWeight": 800,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "kicker": "NOTICIAS DEL MUNDO",
+                "tagline": "",
+                "side": "right",
+                "vertical": "",
+                "maxWords": 2
+              }
+            }
+          },
+          "artist": "",
+          "template_id": "promo-breaking"
+        },
+        "thumbnail_error": null,
+        "pending": [],
+        "created_at": "2026-11-16T19:20:51.144359+00:00",
+        "updated_at": "2026-11-18T18:40:21.916339+00:00",
+        "thumbnails_by_output": {}
+      },
+      "source_files": {
+        "promo-prompts-version.json": "2f8cd7c17e07eb2eb54c8796135e6b3261bec9e40578f3d610b5766d9e0ee943",
+        "project.json": "f36c0e220b283be806de18b40519546c4336d70a4d7ae1767ccbcad8c0cf552d",
+        "assets/config.json": "e44d4cbc0987eb90327c6b0895ba51c5e7cd8420f9bfe8dc1e44ef7890639a32",
+        "assets/timeline.json": "7bf6efd1d087025bd98cddc50105a18782e5a69d90445ae00a245a895aeaa2ed"
+      },
+      "old_paths": {
+        "tiktok": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/a0e1a4ed/assets/thumbnails/4b65b2174a2bbc7747d3-A.jpg",
+        "instagram": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/a0e1a4ed/assets/thumbnails/4b65b2174a2bbc7747d3-A.jpg",
+        "facebook": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/a0e1a4ed/assets/thumbnails/4b65b2174a2bbc7747d3-A.jpg",
+        "youtube": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/a0e1a4ed/assets/thumbnails/4b65b2174a2bbc7747d3-A.jpg",
+        "youtube_shorts": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/a0e1a4ed/assets/thumbnails/4b65b2174a2bbc7747d3-A.jpg"
+      },
+      "old_thumbnail": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/a0e1a4ed/assets/thumbnails/4b65b2174a2bbc7747d3-A.jpg",
+      "captures": {
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/a0e1a4ed/assets/thumbnails/a77dbd0bd66c2d19cba5-A.jpg": "7450f930adaf061a33613896d87ff8f428701a09750b6ec6514b7593950678e1",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/a0e1a4ed/assets/thumbnails/db72ce8ecddfbae5e824-A.jpg": "e0d00966a51f034b9fe0d80892821ef145c790010c17c77a60ff764d09b3cbbb",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/a0e1a4ed/assets/thumbnails/394662c92b3e4815bead-A.jpg": "40304cfa72ac2016034b239be28043b365637cfa6bd907ef077b16f3a5f4e709",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/a0e1a4ed/assets/thumbnails/6b02ca94420fd140282a-A.jpg": "e47792eaa21b7b7e71bddbe5ce29e30216eda0020b14cd24a0f550c38183a4e5",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/a0e1a4ed/assets/thumbnails/4b65b2174a2bbc7747d3-A.jpg": "5bc24e94cf75d062d027395adae26930cd4116b2d7dffbe218bf6c1f97626400",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/a0e1a4ed/assets/thumbnails/8c2d97b9049c3222f433-A.jpg": "fc366d130f0c0b890a6f0bcce03c5034413dec740ee68ae4566dd969f89f9120"
+      }
+    },
+    {
+      "template": "promo-mono",
+      "draft_id": "c9f205e5c004",
+      "row": {
+        "draft_id": "c9f205e5c004",
+        "template_id": "promo-mono",
+        "niche_id": "promo_video_mono",
+        "name": "Video original",
+        "original": true,
+        "song_notes": "",
+        "status": "prepared",
+        "stage": "html_generated",
+        "errors": [],
+        "inputs": {
+          "music_asset_id": "dddcd8b0",
+          "image_asset_id": null,
+          "video_asset_id": null,
+          "template_inputs": null,
+          "song_info": null,
+          "user_context": null
+        },
+        "preview_url": "/api/v1/drafts/c9f205e5c004/preview/index.html",
+        "job_id": null,
+        "recoverable": false,
+        "auto_render": null,
+        "details": {
+          "song_name": "",
+          "artist": "",
+          "language": "es",
+          "copies": {
+            "youtube": {
+              "title": "Promo de Rutalia con mensajes en movimiento | Textos y cortes al ritmo",
+              "description": "Rutalia pasa de series y planes a un chat y un código promocional, con textos animados.\n\nEditamos cada corte al ritmo de la música para que se sienta como un evento grande. ¿Con qué evento, promo o equipo te gustaría ver este diseño? Déjalo en los comentarios y lo trabajamos para un próximo video.\n\nSi te gustan estas ediciones, suscríbete: cada semana subimos un diseño nuevo.\n\n#PromoDeMarca #EdicionDeVideo #MotionGraphics",
+              "tags": [
+                "promo de marca",
+                "promo de servicios",
+                "video promocional",
+                "edicion de video",
+                "motion graphics",
+                "textos animados",
+                "video para marca",
+                "publicidad para redes",
+                "promo con chat"
+              ],
+              "strategy": "yt_commercial_v1",
+              "pinned_comment": "¿Qué te gustaría que editemos en el próximo video?\n¿Con qué evento, promo o equipo te gustaría ver este diseño? Te leemos y elegimos de sus comentarios."
+            },
+            "tiktok": {
+              "title": "Rutalia presenta sus planes en movimiento. ¿Para qué marca editarías este diseño?",
+              "description": "Rutalia presenta sus planes en movimiento. ¿Para qué marca editarías este diseño?",
+              "tags": [
+                "promodemarca",
+                "ediciondevideo",
+                "textosanimados",
+                "publicidad"
+              ],
+              "strategy": "tiktok_commercial_v1",
+              "pinned_comment": ""
+            },
+            "facebook": {
+              "title": "Una promo de Rutalia entre planes y mensajes.",
+              "description": "¿Qué servicio presentarías con este diseño? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoDeServicios",
+                "EdicionDeVideo",
+                "Publicidad"
+              ],
+              "strategy": "facebook_commercial_v1",
+              "pinned_comment": ""
+            },
+            "instagram": {
+              "title": "Rutalia conecta planes, chat y código promocional.",
+              "description": "¿Para qué promo pedirías una edición así? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoDeMarca",
+                "EdicionDeVideo",
+                "TextosAnimados"
+              ],
+              "strategy": "instagram_commercial_v1",
+              "pinned_comment": ""
+            },
+            "youtube_shorts": {
+              "title": "Promo de Rutalia con mensajes en movimiento | Textos y cortes al ritmo #Shorts",
+              "description": "Rutalia pasa de series y planes a un chat y un código promocional, con textos animados.\n\nEditamos cada corte al ritmo de la música para que se sienta como un evento grande. ¿Con qué evento, promo o equipo te gustaría ver este diseño? Déjalo en los comentarios y lo trabajamos para un próximo video.\n\nSi te gustan estas ediciones, suscríbete: cada semana subimos un diseño nuevo.\n\n#PromoDeMarca #EdicionDeVideo #MotionGraphics",
+              "tags": [
+                "promo de marca",
+                "promo de servicios",
+                "video promocional",
+                "edicion de video",
+                "motion graphics",
+                "textos animados",
+                "video para marca",
+                "publicidad para redes",
+                "promo con chat",
+                "Shorts"
+              ],
+              "strategy": "yt_commercial_v1",
+              "pinned_comment": "¿Qué te gustaría que editemos en el próximo video?\n¿Con qué evento, promo o equipo te gustaría ver este diseño? Te leemos y elegimos de sus comentarios."
+            }
+          },
+          "generated_at": "2026-11-17T10:06:08.242503+00:00",
+          "research": "",
+          "edited": false,
+          "promo_prompt_reference": {
+            "version": "v5",
+            "hashes": {
+              "base.md": "f224b747d5f0da3df90f8cda7d9dc9b5dbdab08fbab416089d13740046dfb7ea",
+              "contexto.md": "c690115ad4afa2dc0d93b9455ac3d2c0d74c3ad795cf841836bd5244ded79c14",
+              "escribir.md": "82cd33e522f859b9bb7e983bb900ba81377a7fb12a0660b798436f22f019c3c1",
+              "investigar.md": "ad86adf3d2e7f62e76872e6f93a4da1ca1cb680247313b217f30aac8100c582a",
+              "medios.md": "bad8343083f1e7441ea8d1eca0d09fb70dbd1e57fbb7d373a5637c7bf8a75411",
+              "miniaturas.md": "c4485139e35241a2d374ca453ad8adb2f18af8a0ba44ac0a712f6dc41ed73dd9",
+              "publicar.md": "e34dff12216acaed5a2ce6a5639f886f71c43d05463f2c827a151c5ab100ca69",
+              "revisar.md": "53869b15c5c7fa7645123ccf9f72495a593ea1808ebdd05133b3829010855bed",
+              "ritmo.md": "27ad15bade4577c063a7f6d2f689c834a4fd7598a76c2c5006a782047e73ef13"
+            }
+          }
+        },
+        "thumbnails": {
+          "fingerprint": "7d16fdffd85c74f047fa",
+          "renderer_version": 31,
+          "format": "16x9",
+          "selected": "A",
+          "urls": {
+            "A": "/api/v1/drafts/c9f205e5c004/thumbnails/A"
+          },
+          "options": {
+            "A": {
+              "text": "Dale play",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-mono",
+                "layout": "poster",
+                "style": "promo-mono",
+                "rowTreatments": [
+                  "solid",
+                  "solid"
+                ],
+                "outlineWidth": 0.016,
+                "composition": "center",
+                "palette": {
+                  "background": "#000000",
+                  "foreground": "#FFFFFF",
+                  "accent": "#FFFFFF",
+                  "subtitle": "#8A8A8A",
+                  "deep": "#FFFFFF",
+                  "secondary": "#FFFFFF",
+                  "panel": "#000000",
+                  "brand": "#8A8A8A"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#000000",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "none",
+                  "availableSources": [],
+                  "mediaVersion": "4f53cda18c2baa0c0354",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Inter Tight",
+                  "mono": "Inter Tight",
+                  "weight": 800,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Inter Tight",
+                    "weight": 800,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/inter-tight-normal-800"
+                  },
+                  "outlineDisplay": "Inter Tight",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Inter Tight",
+                  "subtitleWeight": 800,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "maxWords": 5
+              }
+            },
+            "B": {
+              "text": "Planéalo",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-mono",
+                "layout": "poster",
+                "style": "promo-mono",
+                "rowTreatments": [
+                  "solid",
+                  "outline",
+                  "solid",
+                  "outline"
+                ],
+                "outlineWidth": 0.016,
+                "composition": "center",
+                "palette": {
+                  "background": "#000000",
+                  "foreground": "#FFFFFF",
+                  "accent": "#FFFFFF",
+                  "subtitle": "#8A8A8A",
+                  "deep": "#FFFFFF",
+                  "secondary": "#FFFFFF",
+                  "panel": "#000000",
+                  "brand": "#8A8A8A"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#000000",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "none",
+                  "availableSources": [],
+                  "mediaVersion": "4f53cda18c2baa0c0354",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Inter Tight",
+                  "mono": "Inter Tight",
+                  "weight": 800,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Inter Tight",
+                    "weight": 800,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/inter-tight-normal-800"
+                  },
+                  "outlineDisplay": "Inter Tight",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Inter Tight",
+                  "subtitleWeight": 800,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "maxWords": 2
+              }
+            }
+          },
+          "artist": "",
+          "template_id": "promo-mono"
+        },
+        "thumbnail_error": null,
+        "pending": [],
+        "created_at": "2026-11-16T19:14:45.756281+00:00",
+        "updated_at": "2026-11-18T18:40:24.017064+00:00",
+        "thumbnails_by_output": {}
+      },
+      "source_files": {
+        "promo-prompts-version.json": "2f8cd7c17e07eb2eb54c8796135e6b3261bec9e40578f3d610b5766d9e0ee943",
+        "project.json": "9e8e44ccdf8ad502b186dd4de3deea989030bf2c2b361a02c7795e217c8b527f",
+        "assets/config.json": "8befdd803cac0c21505e9b5283de594b0393ab31b0f9f904228e41de0c147a84",
+        "assets/timeline.json": "604125c6eafa91bb2edea3d29030d47bdec5ceafca73215a77f69b594db87f14"
+      },
+      "old_paths": {
+        "tiktok": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/40139e04/assets/thumbnails/abfc8b36daff283b3cbb-A.jpg",
+        "instagram": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/40139e04/assets/thumbnails/abfc8b36daff283b3cbb-A.jpg",
+        "facebook": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/40139e04/assets/thumbnails/abfc8b36daff283b3cbb-A.jpg",
+        "youtube": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/40139e04/assets/thumbnails/abfc8b36daff283b3cbb-A.jpg",
+        "youtube_shorts": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/40139e04/assets/thumbnails/abfc8b36daff283b3cbb-A.jpg"
+      },
+      "old_thumbnail": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/40139e04/assets/thumbnails/abfc8b36daff283b3cbb-A.jpg",
+      "captures": {
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/40139e04/assets/thumbnails/b9ec0c87a7a542389a1e-A.jpg": "f6159cd43355ec2ce6f331832a75c52a5f54b524dda8de8ac1d756099b2f142b",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/40139e04/assets/thumbnails/e92257564d07d204a29a-A.jpg": "3cef1de7b58b26fa095e89bc9c3e37c52009a4a8bacc930b07f0ff5bc2580974",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/40139e04/assets/thumbnails/9cbbfde6a5e58c1da16d-A.jpg": "3769791738b6e9b5f7e57679cb92dbb66ba3e260bb399db13216aab596305c55",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/40139e04/assets/thumbnails/abfc8b36daff283b3cbb-A.jpg": "cfcd4620e1cab31908b021351dd0df2e5d3036b4f4d352084e28de8edf4c74f5",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/40139e04/assets/thumbnails/333b594c80ff568e6ceb-A.jpg": "2eee2c42386b2ec752329bf0729a4cb78a81b19f87c17bf734b56cf0a4c909c5",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/40139e04/assets/thumbnails/b4179bfb13660deca650-A.jpg": "36dd34850b7f64ca73d965bb40a96863de08dff88831ff443b6cccd04eb38158"
+      }
+    },
+    {
+      "template": "promo-pulse",
+      "draft_id": "c0d1c1a6ca2c",
+      "row": {
+        "draft_id": "c0d1c1a6ca2c",
+        "template_id": "promo-pulse",
+        "niche_id": "promo_video_pulse",
+        "name": "Video original",
+        "original": true,
+        "song_notes": "",
+        "status": "prepared",
+        "stage": "html_generated",
+        "errors": [],
+        "inputs": {
+          "music_asset_id": "18ca534e",
+          "image_asset_id": null,
+          "video_asset_id": null,
+          "template_inputs": null,
+          "song_info": null,
+          "user_context": null
+        },
+        "preview_url": "/api/v1/drafts/c0d1c1a6ca2c/preview/index.html",
+        "job_id": null,
+        "recoverable": false,
+        "auto_render": null,
+        "details": {
+          "song_name": "",
+          "artist": "",
+          "language": "es",
+          "copies": {
+            "youtube": {
+              "title": "Promo deportiva de Nexa Brief con textos al ritmo | Cortes y textos al ritmo",
+              "description": "Nexa Brief presenta deporte y motivación con textos al ritmo. ¿Para qué equipo editarías este diseño?\n\nNos tomó tiempo cuadrar cada texto con la música. ¿Con qué evento, promo o equipo quieres ver este diseño? Te leemos en los comentarios.\n\nSi te gustan estas ediciones, suscríbete: cada semana subimos un diseño nuevo.\n\n#PromoDeportiva #EdicionDeVideo #MotionGraphics",
+              "tags": [
+                "promo deportiva",
+                "video promocional",
+                "edicion de video",
+                "motion graphics",
+                "promo de entrenamiento",
+                "video de motivacion deportiva",
+                "promo para equipo",
+                "video deportivo",
+                "intro para evento"
+              ],
+              "strategy": "yt_commercial_v1",
+              "pinned_comment": "¿Qué te gustaría que editemos en el próximo video?\n¿Con qué evento, promo o equipo te gustaría ver este diseño? Te leemos y elegimos de sus comentarios."
+            },
+            "tiktok": {
+              "title": "Deporte y motivación en movimiento. ¿Para qué equipo editarías este diseño?",
+              "description": "Deporte y motivación en movimiento. ¿Para qué equipo editarías este diseño?",
+              "tags": [
+                "promodeportiva",
+                "ediciondevideo",
+                "motiongraphics",
+                "deportes"
+              ],
+              "strategy": "tiktok_commercial_v1",
+              "pinned_comment": ""
+            },
+            "facebook": {
+              "title": "Una promo para seguir adelante.",
+              "description": "¿Qué evento deportivo contarías así? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoDeportiva",
+                "EdicionDeVideo",
+                "Deportes"
+              ],
+              "strategy": "facebook_commercial_v1",
+              "pinned_comment": ""
+            },
+            "instagram": {
+              "title": "Entrena, resiste y sigue adelante.",
+              "description": "¿Para qué marca deportiva pedirías este video? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoDeportiva",
+                "EdicionDeVideo",
+                "MotionGraphics"
+              ],
+              "strategy": "instagram_commercial_v1",
+              "pinned_comment": ""
+            },
+            "youtube_shorts": {
+              "title": "Promo deportiva de Nexa Brief con textos al ritmo | Cortes y textos al ritmo #Shorts",
+              "description": "Nexa Brief presenta deporte y motivación con textos al ritmo. ¿Para qué equipo editarías este diseño?\n\nNos tomó tiempo cuadrar cada texto con la música. ¿Con qué evento, promo o equipo quieres ver este diseño? Te leemos en los comentarios.\n\nSi te gustan estas ediciones, suscríbete: cada semana subimos un diseño nuevo.\n\n#PromoDeportiva #EdicionDeVideo #MotionGraphics",
+              "tags": [
+                "promo deportiva",
+                "video promocional",
+                "edicion de video",
+                "motion graphics",
+                "promo de entrenamiento",
+                "video de motivacion deportiva",
+                "promo para equipo",
+                "video deportivo",
+                "intro para evento",
+                "Shorts"
+              ],
+              "strategy": "yt_commercial_v1",
+              "pinned_comment": "¿Qué te gustaría que editemos en el próximo video?\n¿Con qué evento, promo o equipo te gustaría ver este diseño? Te leemos y elegimos de sus comentarios."
+            }
+          },
+          "generated_at": "2026-11-17T17:38:08.276643+00:00",
+          "research": "",
+          "edited": false,
+          "promo_prompt_reference": {
+            "version": "v5",
+            "hashes": {
+              "base.md": "f224b747d5f0da3df90f8cda7d9dc9b5dbdab08fbab416089d13740046dfb7ea",
+              "contexto.md": "c690115ad4afa2dc0d93b9455ac3d2c0d74c3ad795cf841836bd5244ded79c14",
+              "escribir.md": "82cd33e522f859b9bb7e983bb900ba81377a7fb12a0660b798436f22f019c3c1",
+              "investigar.md": "ad86adf3d2e7f62e76872e6f93a4da1ca1cb680247313b217f30aac8100c582a",
+              "medios.md": "bad8343083f1e7441ea8d1eca0d09fb70dbd1e57fbb7d373a5637c7bf8a75411",
+              "miniaturas.md": "c4485139e35241a2d374ca453ad8adb2f18af8a0ba44ac0a712f6dc41ed73dd9",
+              "publicar.md": "e34dff12216acaed5a2ce6a5639f886f71c43d05463f2c827a151c5ab100ca69",
+              "revisar.md": "53869b15c5c7fa7645123ccf9f72495a593ea1808ebdd05133b3829010855bed",
+              "ritmo.md": "27ad15bade4577c063a7f6d2f689c834a4fd7598a76c2c5006a782047e73ef13"
+            }
+          }
+        },
+        "thumbnails": {
+          "fingerprint": "ced9d0fae6a89876a2f6",
+          "renderer_version": 31,
+          "format": "16x9",
+          "selected": "A",
+          "urls": {
+            "A": "/api/v1/drafts/c0d1c1a6ca2c/thumbnails/A"
+          },
+          "options": {
+            "A": {
+              "text": "Siempre adelante",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-pulse",
+                "layout": "pulse",
+                "style": "promo-pulse",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#0B0C0B",
+                  "foreground": "#E3DDCB",
+                  "accent": "#2BF51A",
+                  "subtitle": "#E3DDCB",
+                  "deep": "#2BF51A",
+                  "secondary": "#E3DDCB",
+                  "panel": "#0B0C0B",
+                  "brand": "#E3DDCB"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12.0,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#0B0C0B",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video"
+                  ],
+                  "mediaVersion": "17938c52404d773313e3",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Anton",
+                  "mono": "Anton",
+                  "weight": 400,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Anton",
+                    "weight": 400,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/anton-normal-400"
+                  },
+                  "outlineDisplay": "Anton",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Anton",
+                  "subtitleWeight": 400,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "kicker": "Siempre adelante",
+                "tagline": "",
+                "side": "right",
+                "vertical": "NEXA BRIEF",
+                "maxWords": 5
+              }
+            },
+            "B": {
+              "text": "No pares",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-pulse",
+                "layout": "pulse",
+                "style": "promo-pulse",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#0B0C0B",
+                  "foreground": "#E3DDCB",
+                  "accent": "#2BF51A",
+                  "subtitle": "#E3DDCB",
+                  "deep": "#2BF51A",
+                  "secondary": "#E3DDCB",
+                  "panel": "#0B0C0B",
+                  "brand": "#E3DDCB"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12.0,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#0B0C0B",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video"
+                  ],
+                  "mediaVersion": "17938c52404d773313e3",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Anton",
+                  "mono": "Anton",
+                  "weight": 400,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Anton",
+                    "weight": 400,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/anton-normal-400"
+                  },
+                  "outlineDisplay": "Anton",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Anton",
+                  "subtitleWeight": 400,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "kicker": "Siempre adelante",
+                "tagline": "",
+                "side": "right",
+                "vertical": "NEXA BRIEF",
+                "maxWords": 2
+              }
+            }
+          },
+          "artist": "",
+          "template_id": "promo-pulse"
+        },
+        "thumbnail_error": null,
+        "pending": [],
+        "created_at": "2026-11-16T19:14:43.202557+00:00",
+        "updated_at": "2026-11-18T18:40:30.019494+00:00",
+        "thumbnails_by_output": {}
+      },
+      "source_files": {
+        "promo-prompts-version.json": "2f8cd7c17e07eb2eb54c8796135e6b3261bec9e40578f3d610b5766d9e0ee943",
+        "project.json": "aa91480df8f3d85c3c5e72a242005ddc4145b106f9882a5c32e1c94ea733c9a8",
+        "assets/config.json": "7837157e6ab5a3271d1f3450a7a57a03ddb617cb374d2df0b1871e9da4c7bcaf",
+        "assets/timeline.json": "adaea164941720f1671791018a1d298cbca33e47a60984645ac17c3953d5fd3d"
+      },
+      "old_paths": {
+        "tiktok": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/53f8126d83979611c162-A.jpg",
+        "instagram": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/53f8126d83979611c162-A.jpg",
+        "facebook": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/53f8126d83979611c162-A.jpg",
+        "youtube": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/53f8126d83979611c162-A.jpg",
+        "youtube_shorts": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/53f8126d83979611c162-A.jpg"
+      },
+      "old_thumbnail": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/53f8126d83979611c162-A.jpg",
+      "captures": {
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/7718274fc78ed798d187-A.jpg": "0ffacfa861570c2804d6913172d5fbd9fb5191efe519f2e1cdd7bb1d59da4fcc",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/c1c3ca01a303aec1842a-A.jpg": "d64621c44c2c6ba784f6e87b0ddda1e08929a730bf4e24cf4e57dcb9a1f57786",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/7c8d3fbc6ae20b8fbca3-A.jpg": "0b15656f2b9d6e0c21604ea6dba5fede7cad5603ab2c51212ac2b88e16c75645",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/b050f8104631421674a7-A.jpg": "982c1af6dbaaa44e802af927ad5fc643a158c29fbf4e0ac4410b5b909d2da7d0",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/53f8126d83979611c162-A.jpg": "5e8e946e1ddf5d5399e1d8d4a30f08836a7c7003d0ffe8e8f22e6c5b4065c818",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/45d817a6381abd9191a0-A.jpg": "4f4f547dbede34379a8bb369bd3275dc110146881ceebfa25ced454b93b701f5",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/36effe19abfdae1c5aa3-A.jpg": "982c1af6dbaaa44e802af927ad5fc643a158c29fbf4e0ac4410b5b909d2da7d0",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/a9de8f4d4c79abe624a4-A.jpg": "0eed9212c89303b76ddda1a683ea6c29cbd22877b46303364a422df0b002f47d",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/deb67ac72e8a5d8472b0-A.jpg": "c0c146361bdf2ac5327b00e7b5be8d6f3899190a9613d8acdfc20d5f9d622922",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/2d2720267b99014ecf06-A.jpg": "8ddea62f16420ffd79fb52a788a2254937d4807880211455f323493cbb7ba1cd",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/1140e79b/assets/thumbnails/1f1b2e3e75a33e7eb47f-A.jpg": "0ffacfa861570c2804d6913172d5fbd9fb5191efe519f2e1cdd7bb1d59da4fcc"
+      }
+    },
+    {
+      "template": "promo-sports",
+      "draft_id": "ba3eb69534c2",
+      "row": {
+        "draft_id": "ba3eb69534c2",
+        "template_id": "promo-sports",
+        "niche_id": "promo_video_sports",
+        "name": "Video original",
+        "original": true,
+        "song_notes": "",
+        "status": "prepared",
+        "stage": "html_generated",
+        "errors": [],
+        "inputs": {
+          "music_asset_id": "7af42690",
+          "image_asset_id": null,
+          "video_asset_id": null,
+          "template_inputs": null,
+          "song_info": null,
+          "user_context": null
+        },
+        "preview_url": "/api/v1/drafts/ba3eb69534c2/preview/index.html",
+        "job_id": null,
+        "recoverable": false,
+        "auto_render": null,
+        "details": {
+          "song_name": "",
+          "artist": "",
+          "language": "es",
+          "copies": {
+            "youtube": {
+              "title": "Promo deportiva: para todo atleta, sin miedo | Cortes rápidos y textos al ritmo",
+              "description": "Promo deportiva con metraje oscuro y textos que se barajan al ritmo: DEPORTE, EVENTOS y frases como NO PARES, MÁS FUERTE y SIN MIEDO para todo atleta.\n\nNos tomó tiempo cuadrar cada texto con la música. ¿Con qué evento, promo o equipo quieres ver este diseño? Te leemos en los comentarios.\n\nSi te gustan estas ediciones, suscríbete: cada semana subimos un diseño nuevo.\n\n#PromoDeportiva #EdicionDeVideo #MotionGraphics",
+              "tags": [
+                "promo deportiva",
+                "video promocional",
+                "edicion de video",
+                "motion graphics",
+                "intro para evento",
+                "promo para gimnasio",
+                "video motivacional deportivo",
+                "textos animados",
+                "publicidad deportiva",
+                "marca deportiva"
+              ],
+              "strategy": "yt_commercial_v1",
+              "pinned_comment": "¿Qué te gustaría que editemos en el próximo video?\n¿Con qué evento, promo o equipo te gustaría ver este diseño? Te leemos y elegimos de sus comentarios."
+            },
+            "tiktok": {
+              "title": "Así se anuncia el deporte: sin miedo. ¿Para qué evento o equipo editarías este diseño?",
+              "description": "Así se anuncia el deporte: sin miedo. ¿Para qué evento o equipo editarías este diseño?",
+              "tags": [
+                "promo",
+                "edicion",
+                "motiongraphics",
+                "deportes"
+              ],
+              "strategy": "tiktok_commercial_v1",
+              "pinned_comment": ""
+            },
+            "facebook": {
+              "title": "No pares, más alto, más fuerte.",
+              "description": "¿Qué promo o marca deportiva editarías así? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoDeportiva",
+                "EdicionDeVideo",
+                "MotionGraphics"
+              ],
+              "strategy": "facebook_commercial_v1",
+              "pinned_comment": ""
+            },
+            "instagram": {
+              "title": "Energía a tope en cada corte.",
+              "description": "¿Para qué equipo armarías una promo así? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoDeportiva",
+                "EdicionDeVideo",
+                "Deportes"
+              ],
+              "strategy": "instagram_commercial_v1",
+              "pinned_comment": ""
+            }
+          },
+          "generated_at": "2026-10-19T20:13:42.247391+00:00",
+          "research": "",
+          "edited": false
+        },
+        "created_at": "2026-10-19T20:13:32.551050+00:00",
+        "updated_at": "2026-11-17T03:22:42.612322+00:00",
+        "thumbnails": {
+          "fingerprint": "88f8f073655f0233a462",
+          "selected": "A",
+          "urls": {},
+          "options": {
+            "A": {
+              "text": "DEPORTE",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-sports",
+                "layout": "sports",
+                "style": "promo-sports",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#050607",
+                  "foreground": "#F3F3F1",
+                  "accent": "#EBE609",
+                  "subtitle": "#F3F3F1",
+                  "deep": "#EBE609",
+                  "secondary": "#F3F3F1",
+                  "panel": "#050607",
+                  "brand": "#F3F3F1"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#050607",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video",
+                    "image"
+                  ],
+                  "mediaVersion": "a9a0534bceeae8c2ccf7",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Roboto",
+                  "mono": "Roboto",
+                  "weight": 900,
+                  "slant": "italic",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Roboto",
+                    "weight": 900,
+                    "style": "italic",
+                    "url": "/api/v1/drafts/thumbnail-fonts/roboto-italic-900"
+                  },
+                  "outlineDisplay": "Roboto",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Roboto",
+                  "subtitleWeight": 900,
+                  "subtitleSlant": "italic",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "maxWords": 5
+              }
+            },
+            "B": {
+              "text": "DEPORTE",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-sports",
+                "layout": "sports",
+                "style": "promo-sports",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#050607",
+                  "foreground": "#F3F3F1",
+                  "accent": "#EBE609",
+                  "subtitle": "#F3F3F1",
+                  "deep": "#EBE609",
+                  "secondary": "#F3F3F1",
+                  "panel": "#050607",
+                  "brand": "#F3F3F1"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#050607",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video",
+                    "image"
+                  ],
+                  "mediaVersion": "a9a0534bceeae8c2ccf7",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Roboto",
+                  "mono": "Roboto",
+                  "weight": 900,
+                  "slant": "italic",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Roboto",
+                    "weight": 900,
+                    "style": "italic",
+                    "url": "/api/v1/drafts/thumbnail-fonts/roboto-italic-900"
+                  },
+                  "outlineDisplay": "Roboto",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Roboto",
+                  "subtitleWeight": 900,
+                  "subtitleSlant": "italic",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "maxWords": 1
+              }
+            }
+          },
+          "artist": "",
+          "template_id": "promo-sports"
+        },
+        "thumbnails_by_output": {},
+        "thumbnail_error": null
+      },
+      "source_files": {
+        ".nodemotion-review-compatibility.json": "29d8b5212db592ff99d5c9c994f7cd4463ace65b840bd8f8162e971243aa34df",
+        "config.json": "2b8853f4232e6cd643c2fcebda38760427bb2a1462074d72f5dcad0f33a58c14",
+        "timeline.json": "cb02fa5810cc4f28962b56bff0e0ed260c7a9d727b7d7d44d0a4130fd6cc828b",
+        "project.json": "de6c9b03480b89a67d8e0cd3ed346e8966ee7e6438bfa793877cd3c297dcfcf3"
+      },
+      "old_paths": {
+        "tiktok": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/1e28303862f326c5a7bb-A.jpg",
+        "instagram": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/50da337286cc06c35620-A.jpg",
+        "facebook": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/7b15d063980d0a1fbcc3-A.jpg",
+        "youtube": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/5b4f3d8ce85ae7e26746-A.jpg",
+        "youtube_shorts": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/09ee16215624351cdab5-A.jpg"
+      },
+      "old_thumbnail": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/5b4f3d8ce85ae7e26746-A.jpg",
+      "captures": {
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/35d7be0f04a7fbf7217b-A.jpg": "c33e9a30bc4566a460393617e21967e90970945b260216a284c41339400fdabf",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/5b4f3d8ce85ae7e26746-A.jpg": "b300b7d2772a1068a01f92fbbfc59a3608442b138ad41ca6f48225fe774c9e29",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/c7d849cfcdc8528b8d0f-A.jpg": "9a7dc96d1324c455ddfa73f3c90544a36e6dcf3c64b7cc4d1d0f5483bdf0a75b",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/09ee16215624351cdab5-A.jpg": "04c9dca8532e32a68786c243afaf1270ab5222be948989cf72e024024767c1dd",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/d1659face0a79497576d-A.jpg": "f0646e2a1bcec8e49e6d47ba7818c876fab9f5384ee74a8a9dd0ba8da1500aec",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/f9136917facae584353e-A.jpg": "b300b7d2772a1068a01f92fbbfc59a3608442b138ad41ca6f48225fe774c9e29",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/b1392d25a9b30666a6b1-A.jpg": "cad837ebc107044975bc36371f89c2b9c77d25ffe16bc970c2f01fedf4dcacae",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/7b15d063980d0a1fbcc3-A.jpg": "cad837ebc107044975bc36371f89c2b9c77d25ffe16bc970c2f01fedf4dcacae",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/1e28303862f326c5a7bb-A.jpg": "672cd1e834300e0e3ea4f8e51490cb12564cfb8f1320aea63bc961865b373ac6",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e5a8c7f3/thumbnails/50da337286cc06c35620-A.jpg": "7970801f7988a1336d5faf00592ebcb2bc80c4dea1f5836fa603d37ab7cdb24c"
+      }
+    },
+    {
+      "template": "promo-urban",
+      "draft_id": "4971a4c6f1d4",
+      "row": {
+        "draft_id": "4971a4c6f1d4",
+        "template_id": "promo-urban",
+        "niche_id": "promo_video_urban",
+        "name": "Video original",
+        "original": true,
+        "song_notes": "",
+        "status": "prepared",
+        "stage": "html_generated",
+        "errors": [],
+        "inputs": {
+          "music_asset_id": "96c56461",
+          "image_asset_id": null,
+          "video_asset_id": null,
+          "template_inputs": null,
+          "song_info": null,
+          "user_context": null
+        },
+        "preview_url": "/api/v1/drafts/4971a4c6f1d4/preview/index.html",
+        "job_id": null,
+        "recoverable": false,
+        "auto_render": null,
+        "details": {
+          "song_name": "",
+          "artist": "",
+          "language": "es",
+          "copies": {
+            "youtube": {
+              "title": "Pura Calle: promo de actitud, fuerza y movimiento | Cortes rápidos y texto en escalera",
+              "description": "La calle como manifiesto: frases de actitud, fuerza y juego limpio entran al ritmo, con el año marcado en grande y un cierre que invita a suscribirse.\n\nEditamos cada corte al ritmo de la música para que se sienta como un evento grande. ¿Con qué evento, promo o equipo te gustaría ver este diseño? Déjalo en los comentarios y lo trabajamos para un próximo video.\n\nSi te gustan estas ediciones, suscríbete: cada semana subimos un diseño nuevo.\n\n#PromoUrbana #EdicionDeVideo #MotionGraphics",
+              "tags": [
+                "promo urbana",
+                "video promocional",
+                "edicion de video",
+                "motion graphics",
+                "textos animados",
+                "intro para evento",
+                "promo de marca",
+                "cultura urbana",
+                "promo para redes",
+                "video de lanzamiento"
+              ],
+              "strategy": "yt_commercial_v1",
+              "pinned_comment": "¿Qué editamos para el próximo video?\n¿Para qué evento, marca o equipo te gustaría ver este diseño? Te leemos."
+            },
+            "tiktok": {
+              "title": "Así se presenta una marca de calle. ¿Para qué evento o marca editarías este diseño?",
+              "description": "Así se presenta una marca de calle. ¿Para qué evento o marca editarías este diseño?",
+              "tags": [
+                "promo",
+                "edicion",
+                "motiongraphics",
+                "urbano"
+              ],
+              "strategy": "tiktok_commercial_v1",
+              "pinned_comment": ""
+            },
+            "facebook": {
+              "title": "Actitud y movimiento en pantalla.",
+              "description": "¿Qué promo o equipo editarías con este diseño? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoUrbana",
+                "EdicionDeVideo",
+                "CulturaUrbana"
+              ],
+              "strategy": "facebook_commercial_v1",
+              "pinned_comment": ""
+            },
+            "instagram": {
+              "title": "Una promo que va directo al grano.",
+              "description": "¿Para qué marca harías una promo así? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoUrbana",
+                "MotionGraphics",
+                "EdicionDeVideo"
+              ],
+              "strategy": "instagram_commercial_v1",
+              "pinned_comment": ""
+            }
+          },
+          "generated_at": "2026-10-19T20:13:21.788358+00:00",
+          "research": "",
+          "edited": false
+        },
+        "created_at": "2026-10-19T20:13:10.849349+00:00",
+        "updated_at": "2026-11-17T03:21:46.787349+00:00",
+        "thumbnails": {
+          "fingerprint": "3cfd623d83685de26c87",
+          "selected": "A",
+          "urls": {},
+          "options": {
+            "A": {
+              "text": "PURA CALLE",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-urban",
+                "layout": "urban",
+                "style": "promo-urban",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#140102",
+                  "foreground": "#F4F4F2",
+                  "accent": "#F2681A",
+                  "subtitle": "#E4261C",
+                  "deep": "#F2681A",
+                  "secondary": "#F4F4F2",
+                  "panel": "#140102",
+                  "brand": "#F4F4F2"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#140102",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video",
+                    "image"
+                  ],
+                  "mediaVersion": "a9a0534bceeae8c2ccf7",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Inter Tight",
+                  "mono": "Inter Tight",
+                  "weight": 800,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Inter Tight",
+                    "weight": 800,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/inter-tight-normal-800"
+                  },
+                  "outlineDisplay": "Inter Tight",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Inter Tight",
+                  "subtitleWeight": 800,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "kicker": "",
+                "tagline": "STREET SERIES",
+                "side": "right",
+                "vertical": "",
+                "corner": "NEXA BRIEF\nSPORT GROUP",
+                "year": "2026",
+                "blurb": "ENTRENAMOS CADA DÍA EN LA CALLE, EN LA CANCHA\nY EN LA PISTA. DEPORTE URBANO SIN FILTROS,\nHECHO POR ATLETAS PARA ATLETAS.",
+                "maxWords": 5
+              }
+            },
+            "B": {
+              "text": "PURA CALLE",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-urban",
+                "layout": "urban",
+                "style": "promo-urban",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#140102",
+                  "foreground": "#F4F4F2",
+                  "accent": "#F2681A",
+                  "subtitle": "#E4261C",
+                  "deep": "#F2681A",
+                  "secondary": "#F4F4F2",
+                  "panel": "#140102",
+                  "brand": "#F4F4F2"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#140102",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video",
+                    "image"
+                  ],
+                  "mediaVersion": "a9a0534bceeae8c2ccf7",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Inter Tight",
+                  "mono": "Inter Tight",
+                  "weight": 800,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Inter Tight",
+                    "weight": 800,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/inter-tight-normal-800"
+                  },
+                  "outlineDisplay": "Inter Tight",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Inter Tight",
+                  "subtitleWeight": 800,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "kicker": "",
+                "tagline": "STREET SERIES",
+                "side": "right",
+                "vertical": "",
+                "corner": "NEXA BRIEF\nSPORT GROUP",
+                "year": "2026",
+                "blurb": "ENTRENAMOS CADA DÍA EN LA CALLE, EN LA CANCHA\nY EN LA PISTA. DEPORTE URBANO SIN FILTROS,\nHECHO POR ATLETAS PARA ATLETAS.",
+                "maxWords": 2
+              }
+            }
+          },
+          "artist": "",
+          "template_id": "promo-urban"
+        },
+        "thumbnails_by_output": {},
+        "thumbnail_error": null
+      },
+      "source_files": {
+        ".nodemotion-review-compatibility.json": "6f1af893112b6ca2b02316fbbfc86eea992505ae5cbe4a684fa465144970971e",
+        "config.json": "2b12fe703b6b525528ac475528e8d30b233d3de62940c8648053d7c801115a54",
+        "timeline.json": "0f66229a21004887e059dd77a486d05b1850d536fc8df52951cb1c3ec63965ec",
+        "project.json": "86d7866c63662176fd2b9f68c0d348297393c81fde551dfd2c748b0d888f6bee"
+      },
+      "old_paths": {
+        "tiktok": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/a3ddabf558dcf8d0c7cf-A.jpg",
+        "instagram": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/fe237c29577a08019748-A.jpg",
+        "facebook": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/61eb643588a60102ee64-A.jpg",
+        "youtube": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/26a9711d46849644d825-A.jpg",
+        "youtube_shorts": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/c143749e842ccc2b86d2-A.jpg"
+      },
+      "old_thumbnail": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/26a9711d46849644d825-A.jpg",
+      "captures": {
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/26a9711d46849644d825-A.jpg": "251c94184a23bc1c50a8c9115e8401817605de52930d3b4f39ca1d0fe679107c",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/61f6aef208bb86d06fc5-A.jpg": "db2674d0a8ed02da16b904fef5e593561ea1fbf2f24730bdb20d299c685791a1",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/c143749e842ccc2b86d2-A.jpg": "83d0f1afa5c31d5f975fe8b5e2165df60870d8f02b633d1b8067ad6315e1075c",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/814fc82c17c9ca869d23-A.jpg": "251c94184a23bc1c50a8c9115e8401817605de52930d3b4f39ca1d0fe679107c",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/7918f55325867600fbab-A.jpg": "2c1ed7fc37b2e53977b2abf6764659351f5f17c199ec68780ddb18ba24391ef1",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/bb737893b7c8351a27a6-A.jpg": "1c489de48ff183216f67b91e1733a69ea5f5352db41d90bf2ee5e91474134bb9",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/61eb643588a60102ee64-A.jpg": "2c1ed7fc37b2e53977b2abf6764659351f5f17c199ec68780ddb18ba24391ef1",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/a3ddabf558dcf8d0c7cf-A.jpg": "5d874a5780b0f3e0e0dcabb16fcfc00cd561955d4d0f4a2ab106b75556b198f0",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/fe237c29577a08019748-A.jpg": "3aa5cbf2ff0ed33004a17433e08313aee2c50e467052414aaee2c37c504bdbca",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e63bc779/thumbnails/2c50463b4c73a48ddd2c-A.jpg": "09773fafc5e911bafc3cc46f8f125cc8a7b63cb2b893fe888e3d1dc4b30ff5da"
+      }
+    },
+    {
+      "template": "promo-dynamic",
+      "draft_id": "ac702cc85287",
+      "row": {
+        "draft_id": "ac702cc85287",
+        "template_id": "promo-dynamic",
+        "niche_id": "promo_video_dynamic",
+        "name": "Video original",
+        "original": true,
+        "song_notes": "",
+        "status": "prepared",
+        "stage": "html_generated",
+        "errors": [],
+        "inputs": {
+          "music_asset_id": "b5a97ac0",
+          "image_asset_id": null,
+          "video_asset_id": null,
+          "template_inputs": null,
+          "song_info": null,
+          "user_context": null
+        },
+        "preview_url": "/api/v1/drafts/ac702cc85287/preview/index.html",
+        "job_id": null,
+        "recoverable": false,
+        "auto_render": null,
+        "details": {
+          "song_name": "",
+          "artist": "",
+          "language": "es",
+          "copies": {
+            "youtube": {
+              "title": "Barrio Mayo: promo de fuerza y juego limpio para 2026 | Letras gigantes y cortes al ritmo",
+              "description": "Promo de Barrio Mayo rumbo a 2026: palabras gigantes que barren la pantalla, atletas recortados con borde pixelado y un HUD técnico que marca fuerza, equipo y juego limpio.\n\nNos tomó tiempo cuadrar cada texto con la música. ¿Con qué evento, promo o equipo quieres ver este diseño? Te leemos en los comentarios.\n\nSuscríbete para ver el próximo diseño que editemos.\n\n#PromoDeportiva #EdicionDeVideo #MotionGraphics",
+              "tags": [
+                "promo deportiva",
+                "video promocional",
+                "edicion de video",
+                "motion graphics",
+                "intro para evento",
+                "promo para equipo",
+                "barrio mayo",
+                "deporte 2026",
+                "tipografia animada",
+                "promo de fuerza"
+              ],
+              "strategy": "yt_commercial_v1",
+              "pinned_comment": "¿Qué te gustaría que editemos en el próximo video?\n¿Con qué evento, promo o equipo te gustaría ver este diseño? Te leemos y elegimos de sus comentarios."
+            },
+            "tiktok": {
+              "title": "Así se anuncia fuerza, equipo y juego limpio. ¿Para qué equipo editarías una promo así?",
+              "description": "Así se anuncia fuerza, equipo y juego limpio. ¿Para qué equipo editarías una promo así?",
+              "tags": [
+                "promo",
+                "edicion",
+                "motiongraphics",
+                "deportes"
+              ],
+              "strategy": "tiktok_commercial_v1",
+              "pinned_comment": ""
+            },
+            "facebook": {
+              "title": "Fuerza pura en pantalla para arrancar 2026.",
+              "description": "¿Qué evento o marca editarías con este diseño? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoDeportiva",
+                "EdicionDeVideo",
+                "MotionGraphics"
+              ],
+              "strategy": "facebook_commercial_v1",
+              "pinned_comment": ""
+            },
+            "instagram": {
+              "title": "Palabras gigantes, atletas y juego limpio.",
+              "description": "¿Qué torneo merece una promo así? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoDeportiva",
+                "Edicion",
+                "DisenoDeportivo"
+              ],
+              "strategy": "instagram_commercial_v1",
+              "pinned_comment": ""
+            }
+          },
+          "generated_at": "2026-10-19T20:12:59.604950+00:00",
+          "research": "",
+          "edited": false
+        },
+        "created_at": "2026-10-19T20:12:48.517506+00:00",
+        "updated_at": "2026-11-17T03:20:50.387516+00:00",
+        "thumbnails": {
+          "fingerprint": "b286df8bcde7bce18662",
+          "selected": "A",
+          "urls": {},
+          "options": {
+            "A": {
+              "text": "FUERZA PURA",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-dynamic",
+                "layout": "dynamic",
+                "style": "promo-dynamic",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#C9FF1F",
+                  "foreground": "#1E1E1E",
+                  "accent": "#C9FF1F",
+                  "subtitle": "#1E1E1E",
+                  "deep": "#C9FF1F",
+                  "secondary": "#1E1E1E",
+                  "panel": "#C9FF1F",
+                  "brand": "#1E1E1E"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#C9FF1F",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video",
+                    "image"
+                  ],
+                  "mediaVersion": "a9a0534bceeae8c2ccf7",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Archivo",
+                  "mono": "Archivo",
+                  "weight": 900,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Archivo",
+                    "weight": 900,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/archivo-normal-900"
+                  },
+                  "outlineDisplay": "Archivo",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Archivo",
+                  "subtitleWeight": 900,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "kicker": "NEXA BRIEF SPORT SERIES",
+                "tagline": "",
+                "side": "right",
+                "vertical": "NEXA BRIEF",
+                "maxWords": 5
+              }
+            },
+            "B": {
+              "text": "FUERZA PURA",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-dynamic",
+                "layout": "dynamic",
+                "style": "promo-dynamic",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#C9FF1F",
+                  "foreground": "#1E1E1E",
+                  "accent": "#C9FF1F",
+                  "subtitle": "#1E1E1E",
+                  "deep": "#C9FF1F",
+                  "secondary": "#1E1E1E",
+                  "panel": "#C9FF1F",
+                  "brand": "#1E1E1E"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#C9FF1F",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video",
+                    "image"
+                  ],
+                  "mediaVersion": "a9a0534bceeae8c2ccf7",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Archivo",
+                  "mono": "Archivo",
+                  "weight": 900,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Archivo",
+                    "weight": 900,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/archivo-normal-900"
+                  },
+                  "outlineDisplay": "Archivo",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Archivo",
+                  "subtitleWeight": 900,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "kicker": "NEXA BRIEF SPORT SERIES",
+                "tagline": "",
+                "side": "right",
+                "vertical": "NEXA BRIEF",
+                "maxWords": 2
+              }
+            }
+          },
+          "artist": "",
+          "template_id": "promo-dynamic"
+        },
+        "thumbnails_by_output": {},
+        "thumbnail_error": null
+      },
+      "source_files": {
+        ".nodemotion-review-compatibility.json": "22a27f14a8a4d903423243fd143ff5e2ba8d495e65bfa93a2b16bd714168cb0d",
+        "config.json": "deb346c0bf07e594bc8e5682b408bd0af33af50e3f38c9d36f6bf743fa32e04d",
+        "timeline.json": "25b1e401e5a10ca0ea9cbca564221b7b8c0e01f05f0ee95f1f708cb912213e9d",
+        "project.json": "220bebdd5e0ff9220c15093be458ae6da92a4f98c1b6a9f5e2120e28368a34ec"
+      },
+      "old_paths": {
+        "tiktok": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/2c460a3a2befd86cf8eb-A.jpg",
+        "instagram": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/c107c31a856d4abf3848-A.jpg",
+        "facebook": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/8e90291be77002d13d1e-A.jpg",
+        "youtube": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/1ffd41bca80545a46a63-A.jpg",
+        "youtube_shorts": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/1769b6c1716a8926b457-A.jpg"
+      },
+      "old_thumbnail": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/1ffd41bca80545a46a63-A.jpg",
+      "captures": {
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/e11808b301bc1516be57-A.jpg": "8f0768c423623e24a7ea2602014acf61d42bd4d67dfd6e29b308a07584f7dfc2",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/7ba6f3284a5ee629f353-A.jpg": "550c18510f350e1d79aaf92004cda61982af1cf23a9ff168455c48e14dfd8df7",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/05c0693cbf83fdcd7b65-A.jpg": "46a79d673c7a88368e9bf983ced9d0bf4ca6bd39edc7674713c67d6466901187",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/1ffd41bca80545a46a63-A.jpg": "46a79d673c7a88368e9bf983ced9d0bf4ca6bd39edc7674713c67d6466901187",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/1769b6c1716a8926b457-A.jpg": "41fa7815607e69a430ebd40e96038ea8673791065ab35b572b43c9ce228582fe",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/c107c31a856d4abf3848-A.jpg": "059529782837ac5f62302d341c8faa4da3c3d4b092a69b6f0e7c6f1104fe54f5",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/9ea0355bac1f209f0a95-A.jpg": "7a929734e37bc3ab98ad27fdcdd8abbf38016b2f6d3b109db862c84a200d1d2b",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/8e90291be77002d13d1e-A.jpg": "8f0768c423623e24a7ea2602014acf61d42bd4d67dfd6e29b308a07584f7dfc2",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/e15f4ab2150c3e01f132-A.jpg": "192d7e74bae4d80ebbe219b9a5cac3f9cedac6d92f193a3d41ac93782afdc1dd",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/e270a551/thumbnails/2c460a3a2befd86cf8eb-A.jpg": "b1aa4aee678a77bd94a3b8c2ecb7bcc2b408a0d05a82ae5f35865d6875a11a72"
+      }
+    },
+    {
+      "template": "promo-trendy",
+      "draft_id": "1e54192dd9a2",
+      "row": {
+        "draft_id": "1e54192dd9a2",
+        "template_id": "promo-trendy",
+        "niche_id": "promo_video_trendy",
+        "name": "Video original",
+        "original": true,
+        "song_notes": "",
+        "status": "prepared",
+        "stage": "html_generated",
+        "errors": [],
+        "inputs": {
+          "music_asset_id": "1f819c22",
+          "image_asset_id": null,
+          "video_asset_id": null,
+          "template_inputs": null,
+          "song_info": null,
+          "user_context": null
+        },
+        "preview_url": "/api/v1/drafts/1e54192dd9a2/preview/index.html",
+        "job_id": null,
+        "recoverable": false,
+        "auto_render": null,
+        "details": {
+          "song_name": "",
+          "artist": "",
+          "language": "es",
+          "copies": {
+            "youtube": {
+              "title": "Promo de entrenamiento: sin límites, cada día | Cortes rápidos y textos al ritmo",
+              "description": "Atletas en acción contados con cortes al ritmo y frases que se suceden: entrenar, fuerza, ritmo, élite. El mensaje cierra claro: sin límites, cada día.\n\nEste video lo armamos corte por corte. ¿Para qué evento, marca o equipo te gustaría ver este diseño? Escríbelo en los comentarios y lo editamos para un próximo video.\n\nSuscríbete para ver el próximo diseño que editemos.\n\n#PromoDeportiva #EdicionDeVideo #MotionGraphics",
+              "tags": [
+                "promo deportiva",
+                "video promocional",
+                "entrenamiento",
+                "atletas",
+                "edicion de video",
+                "motion graphics",
+                "intro para evento",
+                "promo de gimnasio",
+                "motivacion deportiva",
+                "textos animados"
+              ],
+              "strategy": "yt_commercial_v1",
+              "pinned_comment": "¿Qué editamos para el próximo video?\n¿Para qué evento, marca o equipo te gustaría ver este diseño? Te leemos."
+            },
+            "tiktok": {
+              "title": "Así se anuncia el entrenamiento sin límites. ¿Para qué equipo o gimnasio editarías este video?",
+              "description": "Así se anuncia el entrenamiento sin límites. ¿Para qué equipo o gimnasio editarías este video?",
+              "tags": [
+                "promo",
+                "edicion",
+                "motiongraphics",
+                "entrenamiento"
+              ],
+              "strategy": "tiktok_commercial_v1",
+              "pinned_comment": ""
+            },
+            "facebook": {
+              "title": "Fuerza, ritmo y acción en un mismo video.",
+              "description": "¿Qué evento deportivo editarías con este ritmo? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoEntrenamiento",
+                "EdicionDeVideo",
+                "Deportes"
+              ],
+              "strategy": "facebook_commercial_v1",
+              "pinned_comment": ""
+            },
+            "instagram": {
+              "title": "Cada día, una toma más rápida que la anterior.",
+              "description": "¿Para qué marca o promo lo harías así? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoDeportiva",
+                "CortesAlRitmo",
+                "Fitness"
+              ],
+              "strategy": "instagram_commercial_v1",
+              "pinned_comment": ""
+            }
+          },
+          "generated_at": "2026-10-19T20:12:45.563566+00:00",
+          "research": "",
+          "edited": false
+        },
+        "created_at": "2026-10-19T20:12:25.906290+00:00",
+        "updated_at": "2026-11-17T03:19:55.401612+00:00",
+        "thumbnails": {
+          "fingerprint": "9df91825c78f80e15bee",
+          "selected": "A",
+          "urls": {},
+          "options": {
+            "A": {
+              "text": "SIN LÍMITES",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-trendy",
+                "layout": "trendy",
+                "style": "promo-trendy",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#0E1A06",
+                  "foreground": "#101114",
+                  "accent": "#A6EB35",
+                  "subtitle": "#F2EFE6",
+                  "deep": "#A6EB35",
+                  "secondary": "#101114",
+                  "panel": "#0E1A06",
+                  "brand": "#101114"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#0E1A06",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video",
+                    "image"
+                  ],
+                  "mediaVersion": "a9a0534bceeae8c2ccf7",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Montserrat",
+                  "mono": "Montserrat",
+                  "weight": 900,
+                  "slant": "italic",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Montserrat",
+                    "weight": 900,
+                    "style": "italic",
+                    "url": "/api/v1/drafts/thumbnail-fonts/montserrat-italic-900"
+                  },
+                  "outlineDisplay": "Montserrat",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Montserrat",
+                  "subtitleWeight": 900,
+                  "subtitleSlant": "italic",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "kicker": "",
+                "tagline": "",
+                "side": "right",
+                "vertical": "",
+                "maxWords": 5
+              }
+            },
+            "B": {
+              "text": "SIN LÍMITES",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-trendy",
+                "layout": "trendy",
+                "style": "promo-trendy",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#0E1A06",
+                  "foreground": "#101114",
+                  "accent": "#A6EB35",
+                  "subtitle": "#F2EFE6",
+                  "deep": "#A6EB35",
+                  "secondary": "#101114",
+                  "panel": "#0E1A06",
+                  "brand": "#101114"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#0E1A06",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video",
+                    "image"
+                  ],
+                  "mediaVersion": "a9a0534bceeae8c2ccf7",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Montserrat",
+                  "mono": "Montserrat",
+                  "weight": 900,
+                  "slant": "italic",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Montserrat",
+                    "weight": 900,
+                    "style": "italic",
+                    "url": "/api/v1/drafts/thumbnail-fonts/montserrat-italic-900"
+                  },
+                  "outlineDisplay": "Montserrat",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Montserrat",
+                  "subtitleWeight": 900,
+                  "subtitleSlant": "italic",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "kicker": "",
+                "tagline": "",
+                "side": "right",
+                "vertical": "",
+                "maxWords": 2
+              }
+            }
+          },
+          "artist": "",
+          "template_id": "promo-trendy"
+        },
+        "thumbnails_by_output": {},
+        "thumbnail_error": null
+      },
+      "source_files": {
+        ".nodemotion-review-compatibility.json": "8ac6295cfbbe781909ef475efff6f2d31d65724f2a83435f15eed8b6a4838f8d",
+        "config.json": "2279822e926b4ed5d2ab9a70552c946f90ff2610151729b5c37b99a88c6c438b",
+        "timeline.json": "c67d567584f3b4fa0a1773d622653d494143923377423e87dea61010ff4d45d9",
+        "project.json": "df877a6a8a19f738673ae090a34c4364529ade5387efbe4533c0f8bbad4c8b8b"
+      },
+      "old_paths": {
+        "tiktok": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/7d14c5af57dbb51efce4-A.jpg",
+        "instagram": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/03e70aef0af774c2ab8a-A.jpg",
+        "facebook": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/81a88b6764293869f858-A.jpg",
+        "youtube": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/2bee367f935fc47284e0-A.jpg",
+        "youtube_shorts": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/e3815827511bc3e8a0bc-A.jpg"
+      },
+      "old_thumbnail": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/2bee367f935fc47284e0-A.jpg",
+      "captures": {
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/7d14c5af57dbb51efce4-A.jpg": "661ba8e149507aaca5c415000e207190feb7897b6714fe4686293cf94f44c68f",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/d5ceef17c0a9f40cfaff-A.jpg": "68a5e793037e54410624fea6fd03b823906ac8f3ab2b9e0b7795793b973308fd",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/e3815827511bc3e8a0bc-A.jpg": "0d7d18e95d5a2c3a18e02870ad9736d268b8f5ebdfe19af05da57df0945641b6",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/eba4e1c2e941c68cf6e8-A.jpg": "9977d4e6bd4d71ede43f344e0d4a843c70f3170e1f31b687f777b6e7226a5c72",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/03e70aef0af774c2ab8a-A.jpg": "e17fbed194f05283aee20933b891a9b51c1473e5d5b23bf31c76284d26273f84",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/2299aa94e7c6f860e949-A.jpg": "2ae37f9aaf1f1b34944a041f0cf2f05ab0825fb4566912da8707bd6b95cf3861",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/2bee367f935fc47284e0-A.jpg": "701786717d37bcd85f31a6c2949b66a3cb4ebf780aeca8aa8fe4f0883f69fd99",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/9ae416b7190591e64e4a-A.jpg": "70996af2c9b56146f8efd85f55cca73cd1161f22e4f57df8077cbf9de172a196",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/81a88b6764293869f858-A.jpg": "68a5e793037e54410624fea6fd03b823906ac8f3ab2b9e0b7795793b973308fd",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/c47870cf/thumbnails/5efd5f3fc01caf98eaaf-A.jpg": "701786717d37bcd85f31a6c2949b66a3cb4ebf780aeca8aa8fe4f0883f69fd99"
+      }
+    },
+    {
+      "template": "promo-kinetic",
+      "draft_id": "93c8c868d545",
+      "row": {
+        "draft_id": "93c8c868d545",
+        "template_id": "promo-kinetic",
+        "niche_id": "promo_video_kinetic",
+        "name": "Video original",
+        "original": true,
+        "song_notes": "",
+        "status": "prepared",
+        "stage": "html_generated",
+        "errors": [],
+        "inputs": {
+          "music_asset_id": "198fba34",
+          "image_asset_id": null,
+          "video_asset_id": null,
+          "template_inputs": null,
+          "song_info": null,
+          "user_context": null
+        },
+        "preview_url": "/api/v1/drafts/93c8c868d545/preview/index.html",
+        "job_id": null,
+        "recoverable": false,
+        "auto_render": null,
+        "details": {
+          "song_name": "",
+          "artist": "",
+          "language": "es",
+          "copies": {
+            "youtube": {
+              "title": "Anuncio con frases que entran al ritmo del corte | Frases animadas al ritmo",
+              "description": "Un anuncio que se cuenta solo con palabras: saludos, fechas y frases de atención aparecen una por una, cada una con su propio movimiento, siguiendo el pulso de los cortes.\n\nEditamos cada corte al ritmo de la música para que se sienta como un evento grande. ¿Con qué evento, promo o equipo te gustaría ver este diseño? Déjalo en los comentarios y lo trabajamos para un próximo video.\n\nSuscríbete para ver el próximo diseño que editemos.\n\n#PromoTexto #EdicionDeVideo #MotionGraphics",
+              "tags": [
+                "promo con texto",
+                "video promocional",
+                "edicion de video",
+                "motion graphics",
+                "intro para evento",
+                "texto animado",
+                "animacion de texto",
+                "anuncio corto",
+                "promo para marcas",
+                "intro para video"
+              ],
+              "strategy": "yt_commercial_v1",
+              "pinned_comment": "¿Qué te gustaría que editemos en el próximo video?\n¿Con qué evento, promo o equipo te gustaría ver este diseño? Te leemos y elegimos de sus comentarios."
+            },
+            "tiktok": {
+              "title": "Así se anuncia un lanzamiento. ¿Para qué marca editarías este anuncio?",
+              "description": "Así se anuncia un lanzamiento. ¿Para qué marca editarías este anuncio?",
+              "tags": [
+                "promo",
+                "edicion",
+                "motiongraphics",
+                "publicidad"
+              ],
+              "strategy": "tiktok_commercial_v1",
+              "pinned_comment": ""
+            },
+            "facebook": {
+              "title": "Palabras que entran con fuerza.",
+              "description": "¿Qué evento anunciarías con este diseño? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoTexto",
+                "EdicionDeVideo",
+                "MotionGraphics"
+              ],
+              "strategy": "facebook_commercial_v1",
+              "pinned_comment": ""
+            },
+            "instagram": {
+              "title": "Una intro que se arma palabra por palabra.",
+              "description": "¿Para qué promo usarías este diseño? Cuéntanos en los comentarios.",
+              "tags": [
+                "Promo",
+                "Edicion",
+                "MotionGraphics"
+              ],
+              "strategy": "instagram_commercial_v1",
+              "pinned_comment": ""
+            }
+          },
+          "generated_at": "2026-10-19T20:12:13.010297+00:00",
+          "research": "",
+          "edited": false
+        },
+        "created_at": "2026-10-19T20:12:01.384792+00:00",
+        "updated_at": "2026-11-17T03:18:59.609481+00:00",
+        "thumbnails": {
+          "fingerprint": "a1afd98278152b3d4699",
+          "selected": "A",
+          "urls": {},
+          "options": {
+            "A": {
+              "text": "DESDE EL CENTRO",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-kinetic",
+                "layout": "kinetic",
+                "style": "promo-kinetic",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#1C1C1D",
+                  "foreground": "#BDBDB8",
+                  "accent": "#A23A12",
+                  "subtitle": "#BDBDB8",
+                  "deep": "#A23A12",
+                  "secondary": "#BDBDB8",
+                  "panel": "#1C1C1D",
+                  "brand": "#BDBDB8"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#1C1C1D",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "none",
+                  "availableSources": [],
+                  "mediaVersion": "4f53cda18c2baa0c0354",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Montserrat",
+                  "mono": "Montserrat",
+                  "weight": 900,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Montserrat",
+                    "weight": 900,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/montserrat-normal-900"
+                  },
+                  "outlineDisplay": "Montserrat",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Montserrat",
+                  "subtitleWeight": 900,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "maxWords": 5
+              }
+            },
+            "B": {
+              "text": "DESDE EL CENTRO",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-kinetic",
+                "layout": "kinetic",
+                "style": "promo-kinetic",
+                "rowTreatments": [],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#1C1C1D",
+                  "foreground": "#BDBDB8",
+                  "accent": "#A23A12",
+                  "subtitle": "#BDBDB8",
+                  "deep": "#A23A12",
+                  "secondary": "#BDBDB8",
+                  "panel": "#1C1C1D",
+                  "brand": "#BDBDB8"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#1C1C1D",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "none",
+                  "availableSources": [],
+                  "mediaVersion": "4f53cda18c2baa0c0354",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Montserrat",
+                  "mono": "Montserrat",
+                  "weight": 900,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Montserrat",
+                    "weight": 900,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/montserrat-normal-900"
+                  },
+                  "outlineDisplay": "Montserrat",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Montserrat",
+                  "subtitleWeight": 900,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "maxWords": 3
+              }
+            }
+          },
+          "artist": "",
+          "template_id": "promo-kinetic"
+        },
+        "thumbnails_by_output": {},
+        "thumbnail_error": null
+      },
+      "source_files": {
+        ".nodemotion-review-compatibility.json": "cfa31a446824edd707c3d6a5a3ed6fa11370d509dcb0eb746906bd33ee463047",
+        "config.json": "71a2c786dd51b41f5ab6eea53541b179bf17dd5e39faea73b8ccef5711aebd8d",
+        "timeline.json": "f9dca90bb31405adfd71296b072808ede426b1097ae9d97da09d17421af24f6c",
+        "project.json": "91bda313e07a1851c9c895add30c4c9538d3582c5a36822ffad0762fefd17574"
+      },
+      "old_paths": {
+        "tiktok": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/e377770b4dfd349045f4-A.jpg",
+        "instagram": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/7d398eddafbaee904080-A.jpg",
+        "facebook": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/73b74a4f95135ac2ede9-A.jpg",
+        "youtube": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/63c4bac889d40a6b3ad1-A.jpg",
+        "youtube_shorts": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/208017922c0c27e89a44-A.jpg"
+      },
+      "old_thumbnail": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/63c4bac889d40a6b3ad1-A.jpg",
+      "captures": {
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/a96f85ec5343f1385ec7-A.jpg": "d1dbcb74d2561b55907fce72643e842731e7da335fbb5b016724a8287ec5aefb",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/2bdf51227f2057c44cf9-A.jpg": "60d5c44bbd4c7ed9fd2e9af1d978e867f27a127a860dc585aaea333fc8b9150f",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/73b74a4f95135ac2ede9-A.jpg": "3d35b49e0ff8cc0e24c8d529296bcd275eceff6f044a1cee6c1c15313e5f27a8",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/9135b69130c747f4e086-A.jpg": "f81ac68ef6dde73118bb7830913921776f8127f5c6140b30ef234a2f41f1ed8f",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/e377770b4dfd349045f4-A.jpg": "6a35a97245ca667ee68ca7aad8c23ae8958623ab1a35c8b595a698a80fcc0cbe",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/cd1d2a0aa22558f72067-A.jpg": "3d35b49e0ff8cc0e24c8d529296bcd275eceff6f044a1cee6c1c15313e5f27a8",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/208017922c0c27e89a44-A.jpg": "08dff0481826429d5249814501b484e10783ff9b4ee1baf42253464aeffff94f",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/7d398eddafbaee904080-A.jpg": "82839974349cf4be1f88e95478965bac1556ce48163ece36aabc96bb89e32d20",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/077716ba51ec87f4d92f-A.jpg": "9270e1e03bc15b95e1da5b96de500ff3709ad086e227c04c8f8a587fe5cf5889",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/d789e553/thumbnails/63c4bac889d40a6b3ad1-A.jpg": "9270e1e03bc15b95e1da5b96de500ff3709ad086e227c04c8f8a587fe5cf5889"
+      }
+    },
+    {
+      "template": "promo-editorial",
+      "draft_id": "8f55dc1f704b",
+      "row": {
+        "draft_id": "8f55dc1f704b",
+        "template_id": "promo-editorial",
+        "niche_id": "promo_video_editorial",
+        "name": "Video original",
+        "original": true,
+        "song_notes": "",
+        "status": "prepared",
+        "stage": "html_generated",
+        "errors": [],
+        "inputs": {
+          "music_asset_id": "b48897ef",
+          "image_asset_id": null,
+          "video_asset_id": null,
+          "template_inputs": null,
+          "song_info": null,
+          "user_context": null
+        },
+        "preview_url": "/api/v1/drafts/8f55dc1f704b/preview/index.html",
+        "job_id": null,
+        "recoverable": false,
+        "auto_render": null,
+        "details": {
+          "song_name": "",
+          "artist": "",
+          "language": "es",
+          "copies": {
+            "youtube": {
+              "title": "Promo de la final Leones vs Halcones: Liga Nexa | Edición tipo revista deportiva",
+              "description": "La final de la Liga Nexa contada como portada de revista: Leones y Halcones con nombres gigantes, bloques que barren la pantalla y el cierre con la fecha del partido.\n\nEste video lo armamos corte por corte. ¿Para qué evento, marca o equipo te gustaría ver este diseño? Escríbelo en los comentarios y lo editamos para un próximo video.\n\nSuscríbete para ver el próximo diseño que editemos.\n\n#PromoDeportiva #EdicionDeVideo #MotionGraphics",
+              "tags": [
+                "promo deportiva",
+                "video promocional",
+                "edicion de video",
+                "motion graphics",
+                "intro para evento",
+                "final deportiva",
+                "liga nexa",
+                "promo de equipos",
+                "textos animados",
+                "diseno editorial",
+                "video para redes"
+              ],
+              "strategy": "yt_commercial_v1",
+              "pinned_comment": "¿Qué editamos para el próximo video?\n¿Para qué evento, marca o equipo te gustaría ver este diseño? Te leemos."
+            },
+            "tiktok": {
+              "title": "Así se anuncia una final de liga. ¿Para qué equipo editarías esta final?",
+              "description": "Así se anuncia una final de liga. ¿Para qué equipo editarías esta final?",
+              "tags": [
+                "promo",
+                "edicion",
+                "motiongraphics",
+                "deportes"
+              ],
+              "strategy": "tiktok_commercial_v1",
+              "pinned_comment": ""
+            },
+            "facebook": {
+              "title": "Leones y Halcones, listos para la final.",
+              "description": "¿Qué evento deportivo editarías con este diseño? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoDeportiva",
+                "EdicionDeVideo",
+                "MotionGraphics"
+              ],
+              "strategy": "facebook_commercial_v1",
+              "pinned_comment": ""
+            },
+            "instagram": {
+              "title": "Una final que se lee como portada.",
+              "description": "¿Para qué marca o equipo harías una promo así? Cuéntanos en los comentarios.",
+              "tags": [
+                "PromoDeportiva",
+                "EdicionDeVideo",
+                "Deportes"
+              ],
+              "strategy": "instagram_commercial_v1",
+              "pinned_comment": ""
+            }
+          },
+          "generated_at": "2026-10-19T20:11:48.698715+00:00",
+          "research": "",
+          "edited": false
+        },
+        "created_at": "2026-10-19T20:11:36.452099+00:00",
+        "updated_at": "2026-11-17T03:18:54.071320+00:00",
+        "thumbnails": {
+          "fingerprint": "8fa47c6bf28b6a225a55",
+          "selected": "A",
+          "urls": {},
+          "options": {
+            "A": {
+              "text": "Gran Final",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-editorial",
+                "layout": "editorial",
+                "style": "promo-editorial",
+                "rowTreatments": [
+                  "solid"
+                ],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#ECECEA",
+                  "foreground": "#050505",
+                  "accent": "#FBFBFB",
+                  "subtitle": "#050505",
+                  "deep": "#FBFBFB",
+                  "secondary": "#050505",
+                  "panel": "#ECECEA",
+                  "brand": "#050505"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#ECECEA",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video",
+                    "image"
+                  ],
+                  "mediaVersion": "df005159695f16235379",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Archivo",
+                  "mono": "Archivo",
+                  "weight": 900,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Archivo",
+                    "weight": 900,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/archivo-normal-900"
+                  },
+                  "outlineDisplay": "Archivo",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Archivo",
+                  "subtitleWeight": 900,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "kicker": "Liga Nexa",
+                "tagline": "Leones vs Halcones",
+                "side": "right",
+                "maxWords": 5
+              }
+            },
+            "B": {
+              "text": "Gran Final",
+              "design": {
+                "styleVersion": 5,
+                "templateId": "promo-editorial",
+                "layout": "editorial",
+                "style": "promo-editorial",
+                "rowTreatments": [
+                  "solid"
+                ],
+                "outlineWidth": 0.013,
+                "composition": "center",
+                "palette": {
+                  "background": "#ECECEA",
+                  "foreground": "#050505",
+                  "accent": "#FBFBFB",
+                  "subtitle": "#050505",
+                  "deep": "#FBFBFB",
+                  "secondary": "#050505",
+                  "panel": "#ECECEA",
+                  "brand": "#050505"
+                },
+                "background": {
+                  "kind": "frame",
+                  "time": 12,
+                  "asset": "",
+                  "x": 0.5,
+                  "y": 0.5,
+                  "color": "#ECECEA",
+                  "pattern": "none",
+                  "overlay": 0.2,
+                  "edgeDarkening": 0,
+                  "filter": "",
+                  "overlayMode": "template",
+                  "sourceKind": "video",
+                  "availableSources": [
+                    "video",
+                    "image"
+                  ],
+                  "mediaVersion": "df005159695f16235379",
+                  "mediaSource": "auto"
+                },
+                "typography": {
+                  "display": "Archivo",
+                  "mono": "Archivo",
+                  "weight": 900,
+                  "slant": "normal",
+                  "tracking": -1.5,
+                  "transform": "uppercase",
+                  "font": {
+                    "family": "Archivo",
+                    "weight": 900,
+                    "style": "normal",
+                    "url": "/api/v1/drafts/thumbnail-fonts/archivo-normal-900"
+                  },
+                  "outlineDisplay": "Archivo",
+                  "outlineFont": null,
+                  "subtitleDisplay": "Archivo",
+                  "subtitleWeight": 900,
+                  "subtitleSlant": "normal",
+                  "subtitleFont": null
+                },
+                "subtitle": "",
+                "badges": [],
+                "kicker": "Liga Nexa",
+                "tagline": "Leones vs Halcones",
+                "side": "right",
+                "maxWords": 2
+              }
+            }
+          },
+          "artist": "",
+          "template_id": "promo-editorial"
+        },
+        "thumbnails_by_output": {},
+        "thumbnail_error": null
+      },
+      "source_files": {
+        ".nodemotion-review-compatibility.json": "d926623bd4a1138d0c0e794e233adc9c1cebd1d4fe7f073bd5c948021fb6e5ad",
+        "config.json": "719ba5e106e44518dc0830fefbe8e3c0dba54e6a9dba66daea45b929a0b79c84",
+        "timeline.json": "618dc2cb4a07f93abfa0bdb52086f6aff7d4a8b96f087ede996743d075f82ff3",
+        "project.json": "558437f6a8e3f7951593d12c86d23da4166ab11143170f3d4b6d983630bd202e"
+      },
+      "old_paths": {
+        "tiktok": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/7d1ccf259d9bf547a882-A.jpg",
+        "instagram": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/4f50a3e81bfbb51b1ada-A.jpg",
+        "facebook": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/247be7d3bf49487000cd-A.jpg",
+        "youtube": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/0b3de141be317ebaabf3-A.jpg",
+        "youtube_shorts": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/da6a10751a0bc3203f04-A.jpg"
+      },
+      "old_thumbnail": "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/0b3de141be317ebaabf3-A.jpg",
+      "captures": {
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/d4b50adac738bc45ad38-A.jpg": "f1761043c97d7a08c9af404dff750234b93333fffad43b12ed57aef1268c859c",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/b3c20c8227c363e04086-A.jpg": "a5b2f84a35c0d8ed44d389fae481e7ff2ca16f7961de0a17732cc07a781d4ba2",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/672243215c7347b9fac6-A.jpg": "3aba124a4ff7bf580a4505236311613605471e7c8e75172ef86ad8a0fbf9cfc1",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/da6a10751a0bc3203f04-A.jpg": "0a4b3eaf884aa5d0961b8b7869e5cb3a2a0f53132db3736e8c3e8492affd85cf",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/7cf83f5d2824482abed4-A.jpg": "28835734f6b6fdca69cbb2c906758f181cc027c7d1b4de1414dac34ef21e84ed",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/7d1ccf259d9bf547a882-A.jpg": "182bddaf5e2e3e4e272528198cbc118c3564658e063bef79efb9ee422ce6e26f",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/247be7d3bf49487000cd-A.jpg": "1c7fe0b5cadf078ffce213c2805aa203bc71cd032d9a896574fdface9381174e",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/4f50a3e81bfbb51b1ada-A.jpg": "56b86a4061e8e53a75650ebab23340d02536d2c9031583fd8dc41df32adf792c",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/0b3de141be317ebaabf3-A.jpg": "3aba124a4ff7bf580a4505236311613605471e7c8e75172ef86ad8a0fbf9cfc1",
+        "/home/alfred/.local/share/nexa-brief/profiles/profesional/productions/nodemotion/7d1405d7/thumbnails/415241da111fc4ab0fac-A.jpg": "1c7fe0b5cadf078ffce213c2805aa203bc71cd032d9a896574fdface9381174e"
+      }
+    }
+  ],
+  "commercial_reviews": [
+    {
+      "session_id": "7848b68de89c426893f72b51e2337300",
+      "draft_id": "a371ada40ee6",
+      "state": "review",
+      "revision": 2,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "1ffc8e3c8ff07135970594810575c15aa02430ed01e17a03dbaa92fec8bc609c",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 29,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 6,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "be9f53d84cfc449b804d210fe3bfc8a6",
+      "draft_id": "e90f854af225",
+      "state": "review",
+      "revision": 2,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "6ebbc1ca0611ba9b7628a04794565b269a1e974a07d5624d0daf1fd200db820b",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 38,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 3,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "48c027aeff6c459d9eeb5e94a8cf1a32",
+      "draft_id": "97a6f48e835d",
+      "state": "ready",
+      "revision": 1,
+      "approved_revision": 1,
+      "reviewed_fingerprint": "b6d0c6d08646aa6d0e99ee1b144e9d73c5d314d9993436b1c9396e0d758f0772",
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "b6d0c6d08646aa6d0e99ee1b144e9d73c5d314d9993436b1c9396e0d758f0772",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 30,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 7,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "89043dd387b34025bbb7821241567bc9",
+      "draft_id": "326884c51862",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "8476e98f3525c0ac5fcc9bea9ef2941f29e155f148726a601b000409a415a464",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 42,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 3,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "0be936794af94576ad967565cccfcff4",
+      "draft_id": "56ed75097e92",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": false,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [
+          "Prueba histórica v3: incluyó afirmaciones descartadas sin respaldo; no apta para grabar."
+        ],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "dea227aaf08c65bce8cbb551f451282fe06f8a74a3d12973a86a87b791133ddd",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 29,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 2,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "79bd852f998c4515a5342f2f685043fa",
+      "draft_id": null,
+      "state": "failed",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": false,
+        "checks": [],
+        "errors": [],
+        "warnings": []
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "346d417ad0bb436b9158986805cd5acb",
+      "draft_id": "efe3c6b59306",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": false,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          },
+          {
+            "id": "orchestrator-editorial",
+            "label": "Revisión editorial del ensayo: observaciones pendientes",
+            "passed": false
+          }
+        ],
+        "errors": [
+          "Ensayo de tema único: revisar matiz de 100 km, legibilidad móvil, marca y correspondencia A/B antes de aprobar."
+        ],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "90c26c7df8227d95aac4e2b9c4aaa28a7986107606221c90c8ddec717e8d5538",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 29,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 5,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "3a7568d052114421a3a2a819c5012e72",
+      "draft_id": "99da933a5ee2",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "2dc30ed5c1ac2439774a1981ffbc9cd163612206a5efc3a54c671290179c368a"
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "5ca5acde149c4bfbabf4144c357a22b6",
+      "draft_id": "b869c5f8148a",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "2fc6867dc2c1dc6ecc3ecc67a23af3e39d26d5df4db47a3b3f378d3e859cdecd"
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "2a705f2f29c54463a1d32564ef940db7",
+      "draft_id": "5ead93f9aced",
+      "state": "review",
+      "revision": 2,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "a43c415dda39b8e4e1002537a57e9578dc01cfd10bcf65be009a321040ffc311",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 34,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 3,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "ee78b049f9bc457c9c7e375c82f52d2f",
+      "draft_id": "6fd74797fb5c",
+      "state": "review",
+      "revision": 2,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "66a8b09b57f158bb4f9354669d334568471dfd1d180e3a423f305fab2d019a38",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 36,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 3,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "211c541d82f74a57bfe4fd156b991084",
+      "draft_id": "788308637b0f",
+      "state": "review",
+      "revision": 2,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "a7ff36def6217240d603a2742dba7ed74125e479965f8582185c943eb9711ae4",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 30,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 3,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "8e9b0c307ae04dc9aa6b8a65c02ef434",
+      "draft_id": "b27737cc25c9",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "7b37545378a272e31084ea7451f816a9d08351a41b6a4a7712431c41efb49800",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 38,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 3,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "b292de43f65341c890997599785b8e5c",
+      "draft_id": "cf782fb6b5e5",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "cc10bfbe8e6bca150052b333b160fc73dfcba3ca1d63ca054535e560817feebb",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 29,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 3,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "db5dd8482a8c4fea86292e1a457bf12b",
+      "draft_id": "9816a8a04d4e",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "d3b3968145f388828ef63d9ec42a1ce80469f9be8ad5eaec05b78c062c18c6b5",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 28,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 3,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "ebbdb3f8554648ac9ae615dca33af2dd",
+      "draft_id": null,
+      "state": "failed",
+      "revision": 4,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": false,
+        "checks": [],
+        "errors": [],
+        "warnings": []
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "e2099750dbcd43f8a28a6d8188f3f609",
+      "draft_id": "10997b9576ef",
+      "state": "review",
+      "revision": 3,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "6ef0b0d7f87d6f170ffb98a20d92d120db56b4a68353d501e785b1e68da919df",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 46,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 2,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "f10dc08f450c4aee82d3ff703c89b5ab",
+      "draft_id": "815e938b80c8",
+      "state": "review",
+      "revision": 2,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "5c41a7de37de72955c3060d0fec7e2cff94a046dcf4d6c93fc883386e8e8f20f",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 44,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 2,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "d0931c370d5f42f2bee69f12ab134dd6",
+      "draft_id": "19dfc944298b",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "bed9f0f720514bc209571d0035c62365ffb8e9c5b18367a2551fccbef598b70c",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 46,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 5,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "ad98c86d3a824fb19390019240a8df17",
+      "draft_id": "f95ee8f6893c",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [],
+        "errors": [],
+        "warnings": []
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "893358c2501b4f56a234b490727940be",
+      "draft_id": "07c26aee3ea1",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "8ed0be85bc3efdc76dfe262ad0cec5b86d0b6ecbde332373600e65cdfced9622"
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "d2faf0ac28634401bf88bce504e17ffe",
+      "draft_id": "3ee172ae0798",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones de miniatura A y B",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "017266782d5ad53a9cfc9179f1ff7a7fe1d620d14b7edd454cd904e613aafdf7"
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "057f44bb292949af8a1d4717a062260a",
+      "draft_id": "42e560eceb05",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "0cdc4ba7b63e0fa74740b90960083d853af01c079a0cea714f0269288cdfb0af"
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "a11fc2e5ec80486b9873bd530bace8ed",
+      "draft_id": "d95fbef06ff2",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "89c7ff582d9f0dca6584bfd8da77fb5a4ed14d57b45056317f96a4716ecf74ef"
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "b1e144d94c9146c4b576cf56a4cdd5d4",
+      "draft_id": "7ea0b4f8a498",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "aec3e6cb3fe8992776a0f4756265d96ccf3db7dcc26416fec058eb0148128c15"
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "bd3330049d2e49d299ac11b61fbae5a1",
+      "draft_id": "3acfcccb686f",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "4ff58a0978c6a8748b7841c9a86779e0626115c7a9d83c07cbb5a97dc940017e"
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "53dffc271335e19a86770d29bb488370",
+      "draft_id": "5b49993a0250",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "64a180ab7020e1132db0b30bc8132b7ae6ec86e36827f448d98e5a63f77550a3",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 34,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 3,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "b25ded6aef783fdb1188ea999c94d56f",
+      "draft_id": "6c849251dd6f",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "cab7833568a4b519195a6fb6707bde96957a98c3d87f69900d4f9af5ba3de78c",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 29,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 2,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "3901b546dbbc9caca57349130953315c",
+      "draft_id": "3c94e84996b3",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "356334711d8f4196da1368880f5193ea58db136f88b296200fef96825a492d58",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 38,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 2,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "d0b0c79b7323a564465740369678af50",
+      "draft_id": "30b8f7671fad",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "34a80c9b35b2cf5c297138ef8c6f8ae86c8e239f9ebd2c38fcd12099165c1e6e",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 30,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 2,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "d7a2fb29199edf773f20c79b2d4d79c7",
+      "draft_id": "27d478c0e11b",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "a3399aa0fb9ec931c40543ca5eb1abede019d54869f7f4ee6b9444631e7220ae",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 42,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 2,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "bdca7c08072630aeacd2ef2eb813b6d4",
+      "draft_id": "12a36256d82b",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "b9bfde63bda8a6c305913b9ac6cdc2af553b4ea0009eaddb302f1733af94b4b4",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 36,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 2,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "ebb9f6cc20f991959239ad969ceecfed",
+      "draft_id": "cf2dcb8a9150",
+      "state": "review",
+      "revision": 1,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "bc3b64edd18c78851da760a775d9dda90a4b1c822f33e1ec43ed1331b6d692b4",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 44,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 4,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "ed81da42a54dea9b63e5757435bd8c49",
+      "draft_id": "84df01afda2c",
+      "state": "review",
+      "revision": 2,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "7c7a4a520de2f8570f58d23f698b90cc8343535da43cf324cddf59be2029ca94",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 46,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 2,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    },
+    {
+      "session_id": "9f9530590eb82cc55cf86fd4bd6dcead",
+      "draft_id": "7ec16189ed51",
+      "state": "review",
+      "revision": 2,
+      "approved_revision": null,
+      "reviewed_fingerprint": null,
+      "quality": {
+        "passed": true,
+        "checks": [
+          {
+            "id": "promo",
+            "label": "Plantilla comercial reconocida",
+            "passed": true
+          },
+          {
+            "id": "prepared",
+            "label": "Preview y Detalles preparados",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "label": "Preview persistido disponible",
+            "passed": true
+          },
+          {
+            "id": "config",
+            "label": "Configuración y guion disponibles",
+            "passed": true
+          },
+          {
+            "id": "publication",
+            "label": "Textos de las cuatro redes",
+            "passed": true
+          },
+          {
+            "id": "thumbnails",
+            "label": "Opciones A/B y capturas elegidas por destino",
+            "passed": true
+          },
+          {
+            "id": "preview-check",
+            "label": "Capturas y comprobaciones de ambos formatos",
+            "passed": true
+          }
+        ],
+        "errors": [],
+        "warnings": [],
+        "human_review_required": true,
+        "review_checklist": [
+          "Texto y continuidad sin relleno",
+          "Hechos, fuentes y fechas",
+          "Medios reales y licencias",
+          "Lectura en móvil y escritorio",
+          "Miniaturas A/B a 320 px"
+        ],
+        "fingerprint": "ad9a6b7c336772465ed2de70e1e3cf7c3ccb3e39752d2dfa03b17b0b28161d87",
+        "visual_report": {
+          "ready": true,
+          "errors": [],
+          "warnings": [],
+          "coverage": {
+            "full": true,
+            "moments_per_scene": 3,
+            "scene_count": 42,
+            "formats": [
+              "16x9",
+              "9x16"
+            ]
+          }
+        },
+        "evidence_report": {
+          "documents": 2,
+          "factual_review": "requires-human-confirmation"
+        }
+      },
+      "archived_at": null
+    }
+  ]
+}

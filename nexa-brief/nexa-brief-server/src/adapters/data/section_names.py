@@ -19,6 +19,7 @@ COLLECTION_SECTIONS = {
     "content_plan": "schedule", "channels": "channels", "channel_categories": "channels",
 }
 DOCUMENT_SECTIONS = {
+    "prepared_video_deletions": "videos",
     "language_destinations": "channels",
     "video_series": "schedule",
     "media_aliases": "resources",

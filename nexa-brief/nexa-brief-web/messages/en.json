@@ -2264,7 +2264,30 @@
     "channelsTitle": "Channels on autopilot",
     "channelVideos": "{count, plural, one {# video} other {# videos}}"
   },
+  "preparedVideoDeletion": {
+    "trigger": "Delete project: {name}",
+    "title": "Delete “{name}”?",
+    "description": "This deletes the project, its files, and its previews. The design and library resources will be kept.",
+    "checking": "Checking the project…",
+    "confirm": "Delete project",
+    "cancel": "Cancel",
+    "working": "Deleting…",
+    "resume": "Finish deleting",
+    "project": "Video project"
+  },
   "explainer": {
+    "productionHistory": {
+      "details": "View details",
+      "action": "Clear log",
+      "trigger": "Clear history and log for {name}",
+      "title": "Clear the history and log?",
+      "description": "This removes the preparation logs and error details for “{name}”. Its card moves to Cleared attempts. The video and its files are kept.",
+      "cancel": "Cancel",
+      "confirm": "Clear history and log",
+      "working": "Clearing…",
+      "cleaned": "Log cleared",
+      "clearedAttempts": "Cleared attempts ({count})"
+    },
     "preview": {
       "hint": "Live page of the video. Click inside if it doesn't start on its own."
     },
@@ -2443,6 +2466,13 @@
         "strategy": "{number} · {name}",
         "chars": "{count}/{max}",
         "thumbnails": "Thumbnail and video opening",
+        "youtubeCovers": "YouTube thumbnails",
+        "chooseYoutubeCover": "Use {option} on YouTube",
+        "youtubeCoverSelected": "Selected for YouTube · {option}",
+        "relatedIntro": "View related intro",
+        "relatedIntroOption": "View intro related to {option}",
+        "introUnavailable": "The related intro is unavailable.",
+        "youtubeCoverHint": "Click a thumbnail to enlarge it. Recording saves the JPGs for publication. The video opening is controlled separately.",
         "textOnly": "A · Text only",
         "withImage": "B · Text + image",
         "tabloid": "C · Tabloid",
@@ -2491,7 +2521,8 @@
         "openStudio": "Set up test in Studio",
         "copyError": "Could not copy. Select the titles manually.",
         "invalidTitles": "Prepare two or three different titles, up to 100 characters each.",
-        "missingImages": "You need at least two captures. Generate them from the thumbnail selector before preparing the test."
+        "missingImages": "You need at least two captures. Generate them from the thumbnail selector before preparing the test.",
+        "missingCoverExports": "The JPGs for this test are generated when you record the full video."
       }
     },
     "tray": {

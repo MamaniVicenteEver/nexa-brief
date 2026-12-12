@@ -9,6 +9,14 @@ export function ThumbnailArtwork({
   preview: ThumbnailPreview;
   imagePendingLabel: string;
 }) {
+  if (preview.coverPreviewUrl) {
+    return (
+      <div className="relative aspect-video w-full overflow-hidden bg-black">
+        {/* biome-ignore lint/performance/noImgElement: imagen compuesta por la API con la sesión del usuario */}
+        <img src={preview.coverPreviewUrl} alt={preview.option === "A" ? preview.lines.join(" ") : preview.text} className="size-full object-contain" />
+      </div>
+    );
+  }
   if (preview.componentPreviewUrl) {
     return (
       <div className="relative aspect-video w-full overflow-hidden bg-black">

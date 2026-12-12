@@ -40,6 +40,7 @@ from typing import Any, Literal
 import structlog
 from pydantic import BaseModel, Field
 
+from src.core.prepared_video_deletion import guards_project
 from src.core import pipeline
 from src.core.data import collection, documents
 from src.core.draft_details import DraftDetails, to_summary
@@ -204,25 +205,24 @@ def can_render(draft: Draft, job: Job | None) -> bool:
     if draft.status not in ("preview_ready", "prepared") and not (draft.status == "failed" and draft.recoverable):
         return False
     if draft.template_id.startswith(("lyrics-", "promo-")):
-        # En NodeMotion «listo» significa textos y capturas reales para los
-        # cinco destinos, no solo que el preview haya terminado.
-        if draft.status != "prepared" or draft.details is None or draft.thumbnail_error:
+        from src.core.nodemotion.service import load_project
+        if not draft.preview_url or not (
+            (job.artifacts.output_dir and load_project(Path(job.artifacts.output_dir)))
+            or (job.artifacts.html_path and Path(job.artifacts.html_path).is_file())
+        ):
             return False
-        from src.core.draft_thumbnails import image_path
-        paths = job.artifacts.thumbnail_paths_by_output or {}
+        if draft.status != "prepared" or draft.details is None:
+            return False
         for output in DEFAULT_RECORD_OUTPUTS:
             copy = draft.details.copies.get(output)
-            manifest = draft.thumbnails
-            if (copy is None or not copy.title.strip() or not copy.description.strip()
-                    or manifest is None or not manifest.urls.get(manifest.selected)):
+            if copy is None or not copy.title.strip() or not copy.description.strip():
                 return False
-            try:
-                expected = image_path(job, manifest, manifest.selected)
-                actual = paths.get(output)
-                if actual is None or Path(actual).resolve() != expected.resolve() or not expected.is_file():
-                    return False
-            except (OSError, ValueError):
-                return False
+        manifest = draft.thumbnails
+        if manifest is None or manifest.selected not in ("A", "B"):
+            return False
+        option = manifest.options.get(manifest.selected)
+        if option is None or not option.text.strip():
+            return False
     from src.core.nodemotion.promo.readiness import approved_for_recording
     return approved_for_recording(draft)
 
@@ -418,12 +418,21 @@ def thumbnail_manifest(
     if (existing is not None and existing.format == expected_format and not generated_texts and not force_refresh and not stale_promo_copy and not stale_design
             and {"A", "B"} <= set(existing.options)
             and (output is None or specific is not None) and not stale_promo_portrait and not stale_mono):
-        return existing
+        from src.core.draft_thumbnails import preview_manifest, image_path
+        raw = preview_manifest(job, draft.details or _fallback_thumbnail_details(job), existing.options, existing.format)
+        raw["selected"] = existing.selected
+        fresh = ThumbnailSet.model_validate(raw)
+        fresh.urls = {o: f"/api/v1/drafts/{draft.draft_id}/thumbnails/{o}?v={fresh.option_fingerprints[o]}"
+                      for o in ("A", "B") if image_path(job, fresh, o).is_file()}
+        return fresh
     if output is None and not generated_texts and job.artifacts.output_dir:
         from src.core.nodemotion.promo.approval_compatibility import compatible_thumbnail_manifest
         legacy = compatible_thumbnail_manifest(Path(job.artifacts.output_dir), draft.model_dump(mode="json"))
         if legacy is not None:
-            return ThumbnailSet.model_validate(legacy)
+            from src.core import draft_thumbnails
+            raw = draft_thumbnails.preview_manifest(job, draft.details or _fallback_thumbnail_details(job), legacy.get("options"), expected_format)
+            raw["selected"] = legacy.get("selected", "A")
+            return ThumbnailSet.model_validate(raw)
     from src.core import draft_thumbnails
 
     details = draft.details or _fallback_thumbnail_details(job)
@@ -495,10 +504,12 @@ async def _ensure_name(draft: Draft) -> Draft:
 
 async def _persist_refreshed(draft: Draft, manifest: ThumbnailSet | None) -> None:
     """Guarda en silencio la miniatura renovada por un cambio de diseño, para no rehacerla en cada consulta."""
-    if manifest is None or draft.thumbnails is None or draft.thumbnails.fingerprint == manifest.fingerprint:
+    if not draft.original or manifest is None or draft.thumbnails is None or draft.thumbnails.model_dump() == manifest.model_dump():
         return
     try:
-        await _drafts().update(draft.draft_id, {"thumbnails": manifest.model_dump(mode="json")})
+        stored = (_drafts().get(draft.draft_id) or {}).get("thumbnails") or {}
+        derived = manifest.model_dump(mode="json")
+        await _drafts().update(draft.draft_id, {"thumbnails": {**derived, "options": stored.get("options", derived["options"]), "selected": stored.get("selected", manifest.selected)}})
     except Exception:
         logger.exception("draft_thumbnail_refresh_not_saved", draft_id=draft.draft_id)
 
@@ -509,8 +520,7 @@ async def get(draft_id: str) -> Draft | None:
         return None
     draft = await _ensure_name(_hide_missing_preview(await _recover_if_orphaned(Draft.model_validate(record), agent_creation=bool(record.get("mcp_creation")))))
     job = load_job(draft_id)
-    manifest = thumbnail_manifest(draft, job)
-    await _persist_refreshed(draft, manifest)
+    manifest = await asyncio.to_thread(thumbnail_manifest, draft, job)
     return draft.model_copy(update={"thumbnails": manifest}) if manifest is not None else draft
 
 
@@ -522,16 +532,38 @@ async def list_drafts(template_id: str | None = None) -> list[Draft]:
     records.sort(key=lambda r: r.get("created_at", ""), reverse=True)
     jobs = await _draft_jobs().aall_documents()
     items = []
+    parsed_jobs = {}
     for record in records:
         raw_job = jobs.get(record.get("draft_id"))
         job = Job.model_validate(raw_job) if raw_job is not None else None
         draft = await _ensure_name(_hide_missing_preview(await _recover_if_orphaned(Draft.model_validate(record), agent_creation=bool(record.get("mcp_creation"))), job))
-        manifest = thumbnail_manifest(draft, job)
-        await _persist_refreshed(draft, manifest)
-        items.append(draft.model_copy(update={"thumbnails": manifest}) if manifest is not None else draft)
-    return items
+        items.append(draft)
+        parsed_jobs[draft.draft_id] = job
+
+    def hydrate():
+        from src.core.nodemotion.shared.resources import library_resolution_snapshot
+        with library_resolution_snapshot():
+            result = []
+            for draft in items:
+                if not draft.original and draft.thumbnails is not None:
+                    result.append(draft.thumbnails)
+                    continue
+                try:
+                    result.append(thumbnail_manifest(draft, parsed_jobs[draft.draft_id]))
+                except (OSError, ValueError) as exc:
+                    logger.warning("draft_thumbnail_unavailable", draft_id=draft.draft_id, error=str(exc))
+                    result.append(draft.thumbnails)
+            return result
+
+    manifests = await asyncio.to_thread(hydrate)
+    result = []
+    for draft, manifest in zip(items, manifests):
+        result.append(draft.model_copy(update={"thumbnails": manifest}) if manifest is not None else draft)
+    return result
 
 
+
+@guards_project('draft_id')
 async def delete(draft_id: str) -> Draft | None:
     """Borra el registro y el Job guardado. No toca output/<job_id>/: si el
     draft se grabó, ese directorio es el video de Biblioteca."""
@@ -546,6 +578,7 @@ def is_running(draft_id: str) -> bool:
     return draft_id in _running
 
 
+@guards_project('draft_id')
 async def rename(draft_id: str, name: str) -> Draft | None:
     return await _patch(draft_id, {"name": name.strip()})
 
@@ -561,6 +594,7 @@ def _sync_intro(draft: Draft, details: DraftDetails | None, *, job: Job | None =
         draft_details.apply_to_intro(job.artifacts.content_dir, details)
 
 
+@guards_project('draft_id')
 async def save_details(draft_id: str, details: DraftDetails, *, edited: bool = True, capture_thumbnails: bool = False) -> Draft | None:
     """Guarda los detalles y asegura el manifest JSON, sin capturar miniaturas."""
     draft = await get(draft_id)
@@ -580,7 +614,14 @@ async def save_details(draft_id: str, details: DraftDetails, *, edited: bool = T
         selected = getattr(details, "_thumbnail_selected", None)
         if thumbnails is not None and selected in ("A", "B"):
             thumbnails = thumbnails.model_copy(update={"selected": selected})
-        await _clear_selected_thumbnail(draft_id)
+        if draft.original and thumbnails is not None and job is not None:
+            choice = thumbnails.selected
+            a = thumbnails.model_copy(update={"selected": "A"})
+            a, job = await _capture_shared_thumbnail(draft_id, job, details, a)
+            from src.core.draft_thumbnail_delivery import update_card
+            from src.core.draft_thumbnails import image_path
+            await asyncio.to_thread(update_card, draft.template_id, draft_id, a, image_path(job, a, "A"))
+            thumbnails = a.model_copy(update={"selected": choice})
         return await _patch(draft_id, {
             "details": details.model_copy(update={"edited": edited or details.edited}).model_dump(mode="json"),
             "thumbnails": thumbnails.model_dump(mode="json") if thumbnails else None,
@@ -591,6 +632,7 @@ async def save_details(draft_id: str, details: DraftDetails, *, edited: bool = T
         _running.discard(draft_id)
 
 
+@guards_project('draft_id')
 async def start_prepare(draft_id: str, song_notes: str | None = None) -> Draft | None:
     """Pasa a `preparing`; `song_notes` (si viene) reemplaza la información de la canción guardada."""
     _running.add(draft_id)
@@ -603,6 +645,7 @@ async def start_prepare(draft_id: str, song_notes: str | None = None) -> Draft |
     return draft
 
 
+@guards_project('draft', field='draft_id')
 async def run_prepare(draft: Draft, job: Job) -> None:
     """Genera los detalles (draft_details.generate). Nunca lanza: si falla, el preview sigue
     listo y el error queda en el draft."""
@@ -633,7 +676,15 @@ async def run_prepare(draft: Draft, job: Job) -> None:
         thumbnail_error = None
         if thumbnails is not None:
             try:
-                thumbnails, job = await _capture_shared_thumbnail(draft.draft_id, job, details, thumbnails)
+                if draft.original:
+                    chosen = thumbnails.selected
+                    a, job = await _capture_shared_thumbnail(draft.draft_id, job, details, thumbnails.model_copy(update={"selected": "A"}))
+                    from src.core.draft_thumbnail_delivery import update_card
+                    from src.core.draft_thumbnails import image_path
+                    await asyncio.to_thread(update_card, draft.template_id, draft.draft_id, a, image_path(job, a, "A"))
+                    thumbnails = a.model_copy(update={"selected": chosen})
+                else:
+                    thumbnails, job = await _capture_shared_thumbnail(draft.draft_id, job, details, thumbnails)
             except Exception as exc:
                 thumbnail_error = f"No se pudieron capturar miniaturas: {exc}"[:500]
                 logger.exception("draft_prepare_thumbnail_capture_failed", draft_id=draft.draft_id)
@@ -684,6 +735,7 @@ async def ensure_thumbnail_pair(draft: Draft, job: Job) -> None:
     await draft_thumbnails.capture_selected_batch(draft.draft_id, job, draft.details, manifests)
 
 
+@guards_project('draft', field='draft_id')
 async def run_thumbnails(draft: Draft, job: Job) -> None:
     """Prepara previews A/B por destino y captura una sola opción elegida por salida."""
     try:
@@ -718,6 +770,7 @@ async def run_thumbnails(draft: Draft, job: Job) -> None:
         _running.discard(draft.draft_id)
 
 
+@guards_project('draft', field='draft_id')
 async def select_thumbnail(
     draft: Draft, option: str, *, output: RecordOutput | None = None,
 ) -> Draft:
@@ -728,13 +781,14 @@ async def select_thumbnail(
     if not manifest.options[option].text.strip():
         raise ValueError("La opción elegida no tiene texto")
     thumbnails = manifest.model_copy(update={"selected": option})
-    await _clear_selected_thumbnail(draft.draft_id)
-    updated = await _patch(draft.draft_id, {"thumbnails": thumbnails.model_dump(mode="json")})
+    stored = (_drafts().get(draft.draft_id) or {}).get("thumbnails") or thumbnails.model_dump(mode="json")
+    updated = await _patch(draft.draft_id, {"thumbnails": {**stored, "selected": option}})
     if updated is None:
         raise ValueError("El prototipo ya no existe")
     return updated
 
 
+@guards_project('draft', field='draft_id')
 async def update_thumbnail_option(
     draft: Draft, option: str, *, text: str, design: dict[str, Any],
     output: RecordOutput | None = None,
@@ -763,7 +817,9 @@ async def update_thumbnail_option(
     raw = dict(raw)
     raw["selected"] = manifest.selected
     updated_manifest = ThumbnailSet.model_validate(raw)
-    await _clear_selected_thumbnail(draft.draft_id)
+    if draft.original and option == "A":
+        from src.core.draft_thumbnail_delivery import refresh_original_card
+        updated_manifest = await refresh_original_card(draft.model_copy(update={"thumbnails": updated_manifest}), job)
     updated = await _patch(draft.draft_id, {"thumbnails": updated_manifest.model_dump(mode="json")})
     if updated is None:
         raise ValueError("El prototipo ya no existe")
@@ -782,6 +838,7 @@ async def _on_preview_stage(draft_id: str, job: Job) -> None:
     await _patch(draft_id, _stage_patch(job))
 
 
+@guards_project('draft_id')
 async def run_preview(draft_id: str, job: Job) -> Job:
     """Corre el Job del draft hasta HTML_GENERATED (igual que el preview de
     plantillas, sin cola: no graba). Nunca lanza — un error queda en el draft."""
@@ -810,6 +867,7 @@ async def run_preview(draft_id: str, job: Job) -> Job:
         _running.discard(draft_id)
 
 
+@guards_project('draft_id')
 async def restart_preview(draft_id: str) -> None:
     """Resume an existing preparation-only preview after it failed or was interrupted."""
     _running.add(draft_id)
@@ -849,6 +907,7 @@ def apply_render_options(job: Job, options: RenderOptions, details: DraftDetails
     return job
 
 
+@guards_project('draft_id')
 async def start_render(draft_id: str, job: Job) -> Draft | None:
     """Pasa el draft a `rendering` con el job_id que va a aparecer en
     Biblioteca. El caller lanza `run_render` enseguida."""
@@ -897,8 +956,11 @@ async def _capture_shared_thumbnail(draft_id: str, job: Job, details: DraftDetai
     )
     selected = manifest.selected
     # La huella guardada debe ser la de la imagen capturada, o el sistema no la reconoce.
-    fingerprint = draft_thumbnails.preview_manifest(job, details, manifest.model_dump(mode="json").get("options"), manifest.format)["fingerprint"]
-    shared = manifest.model_copy(update={"fingerprint": fingerprint, "urls": {**manifest.urls, selected: f"/api/v1/drafts/{draft_id}/thumbnails/{selected}"}})
+    raw = draft_thumbnails.preview_manifest(job, details, manifest.options, manifest.format)
+    raw["selected"] = selected
+    shared = ThumbnailSet.model_validate(raw)
+    shared.urls = {o: f"/api/v1/drafts/{draft_id}/thumbnails/{o}?v={shared.option_fingerprints[o]}"
+                   for o in ("A", "B") if draft_thumbnails.image_path(job, shared, o).is_file()}
     primary = paths.get("youtube") or job.artifacts.thumbnail_path
     job = job.model_copy(update={"artifacts": job.artifacts.model_copy(update={
         "thumbnail_path": primary,
@@ -934,9 +996,6 @@ async def _capture_selected_thumbnail(
     option = manifest.options.get(selected)
     if option is None or not option.text.strip():
         raise ValueError(f"No se pudo obtener el texto de la opción {selected}")
-    # B puede ser una frase de la letra; conserva el nombre real en la intro.
-    intro_details = details if selected == "B" or draft.template_id == "lyrics-impact" else details.model_copy(update={"song_name": option.text})
-    _sync_intro(draft, intro_details, job=job)
     try:
         image = await draft_thumbnails.capture_selected(
             draft_id, job, details, selected, options=manifest.model_dump(mode="json").get("options"),
@@ -951,12 +1010,20 @@ async def _capture_selected_thumbnail(
     })})
     await _save_job_async(draft_id, job)
     selected = manifest.selected or "A"
-    fingerprint = draft_thumbnails.preview_manifest(job, details, manifest.model_dump(mode="json").get("options"), manifest.format)["fingerprint"]
-    shared = manifest.model_copy(update={"fingerprint": fingerprint, "urls": {**manifest.urls, selected: f"/api/v1/drafts/{draft_id}/thumbnails/{selected}"}})
-    await _patch(draft_id, {"thumbnails": shared.model_dump(mode="json")})
+    raw = draft_thumbnails.preview_manifest(job, details, manifest.options, manifest.format)
+    raw["selected"] = selected
+    shared = ThumbnailSet.model_validate(raw)
+    shared.urls = {o: f"/api/v1/drafts/{draft_id}/thumbnails/{o}?v={shared.option_fingerprints[o]}"
+                   for o in ("A", "B") if draft_thumbnails.image_path(job, shared, o).is_file()}
+    if draft.original:
+        await _patch(draft_id, {"thumbnails": shared.model_dump(mode="json"), "thumbnail_error": None})
+        if selected == "A":
+            from src.core.draft_thumbnail_delivery import update_card
+            await asyncio.to_thread(update_card, draft.template_id, draft_id, shared, Path(image))
     return job
 
 
+@guards_project('draft_id')
 async def run_render(
     draft_id: str,
     job: Job,

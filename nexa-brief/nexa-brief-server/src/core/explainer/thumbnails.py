@@ -258,6 +258,37 @@ def chosen_option(video: ExplainerVideo) -> Option:
     return "A"
 
 
+def youtube_specs(video: ExplainerVideo) -> dict[str, dict]:
+    if video.design != "rough" and not (video.category_path == "node_tech" and video.design == "binary"):
+        return {}
+    from src.core.explainer import static_thumbnails
+
+    intros = intro_specs(video)
+    if video.design == "binary" and "C" not in intros and "A" in intros:
+        params = dict(intros["A"]["params"])
+        if "B" in intros and intros["B"]["params"].get("src"):
+            params["src"] = intros["B"]["params"]["src"]
+        intros["C"] = {"component": "common.tabloid", "params": params}
+    return static_thumbnails.specs(video, intros)
+
+
+def chosen_youtube_option(video: ExplainerVideo, variants: dict[str, dict]) -> Option | None:
+    from src.core.explainer import static_thumbnails
+
+    return static_thumbnails.chosen(video, variants, _package(video))
+
+
+def choose_youtube(video: ExplainerVideo, option: Option, variants: dict[str, dict]) -> None:
+    from src.core.explainer import static_thumbnails
+
+    if option not in variants:
+        raise ThumbnailError(f"{video.video_id}: la miniatura {option} no está disponible")
+    try:
+        static_thumbnails.choose(video, option)
+    except (OSError, ValueError) as exc:
+        raise ThumbnailError(f"No se pudo guardar la miniatura elegida: {exc}") from exc
+
+
 def _validate_c(video: ExplainerVideo) -> None:
     package = _package(video)
     if package is not None:

@@ -193,7 +193,7 @@ export async function getTemplateRequirements(
   try {
     dto = await httpClient<TemplateRequirementsDto>(
       `/api/v1/templates/${templateId}/requirements`,
-      { method: "POST", signal },
+      { method: "POST", signal, timeoutMs: 60_000 },
     );
   } catch (error) {
     // Older servers expose the read-only GET contract until the explicit
@@ -201,7 +201,7 @@ export async function getTemplateRequirements(
     if (!(error instanceof ApiError) || (error.status !== 404 && error.status !== 405)) throw error;
     dto = await httpClient<TemplateRequirementsDto>(
       `/api/v1/templates/${templateId}/requirements`,
-      { signal },
+      { signal, timeoutMs: 60_000 },
     );
   }
   return {

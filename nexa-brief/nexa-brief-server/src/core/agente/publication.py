@@ -540,14 +540,19 @@ async def _render_thumbnails(producer, production_id: str) -> None:
             video = get_video(record["video_id"])
             if video is None:
                 raise RuntimeError("video not found in the catalog")
-            files = await thumbnails.render(video, options=options, orientation="16x9")
-            specs = thumbnails.intro_specs(video)
-            missing_options = [
-                option for option in options
-                if option not in files or option not in specs or not thumbnails.capture_current(video, option, specs[option])
-            ]
-            if missing_options:
-                raise RuntimeError(f"thumbnails were not rendered: {missing_options}")
+            if variants := thumbnails.youtube_specs(video):
+                from src.core.explainer import static_thumbnails
+
+                await asyncio.to_thread(static_thumbnails.validate, video, variants, options)
+            else:
+                files = await thumbnails.render(video, options=options, orientation="16x9")
+                specs = thumbnails.intro_specs(video)
+                missing_options = [
+                    option for option in options
+                    if option not in files or option not in specs or not thumbnails.capture_current(video, option, specs[option])
+                ]
+                if missing_options:
+                    raise RuntimeError(f"thumbnails were not rendered: {missing_options}")
             manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
             await flow.finish(producer, record, root, duration=float(manifest.get("duration_seconds") or 0))
     except StageError as exc:

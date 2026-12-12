@@ -4,6 +4,7 @@ import { httpClient } from "@/infrastructure/api/http-client";
 import {
   captureThumbnails,
   chooseThumbnail,
+  clearProductionHistory,
   createProduction,
   type EditionRequest,
   generateBrief,
@@ -42,6 +43,20 @@ export { VIDEOS_KEY as EXPLAINER_VIDEOS_QUERY_KEY };
 
 const PRODUCTIONS_KEY = ["explainer-productions"] as const;
 export const RECORDING_JOBS_QUERY_KEY = ["explainer-recordings"] as const;
+
+export function useInvalidateDeletedExplainer() {
+  const queryClient = useQueryClient();
+  return (videoId: string) => {
+    queryClient.setQueriesData<ExplainerVideo[]>({ queryKey: VIDEOS_KEY }, (videos) =>
+      videos?.filter((video) => video.videoId !== videoId),
+    );
+    void queryClient.invalidateQueries({ queryKey: VIDEOS_KEY });
+    void queryClient.invalidateQueries({ queryKey: VIDEO_COUNTS_KEY });
+    void queryClient.invalidateQueries({ queryKey: PRODUCTIONS_KEY });
+    void queryClient.invalidateQueries({ queryKey: RECORDING_JOBS_QUERY_KEY });
+    queryClient.removeQueries({ queryKey: ["explainer-localizations", videoId] });
+  };
+}
 
 /** Sin `categoryPath` trae todos los videos; con él, solo los de esa categoría. */
 export function useExplainerVideos(categoryPath?: string) {
@@ -289,6 +304,34 @@ export function useProduction(productionId: string, enabled: boolean) {
       return state && ACTIVE_PRODUCTION_STATES.includes(state) ? POLL_MS : false;
     },
     refetchOnWindowFocus: false,
+  });
+}
+
+export function useClearProductionHistory() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    meta: { inlineError: true },
+    mutationFn: ({ productionId, updatedAt }: { productionId: string; updatedAt: string }) =>
+      clearProductionHistory(productionId, updatedAt),
+    onSuccess: (_, { productionId }) => {
+      const historyClearedAt = new Date().toISOString();
+      const clear = (row: Production) =>
+        row.productionId === productionId
+          ? { ...row, historyClearedAt, error: null, agentReport: null, logTail: null }
+          : row;
+      queryClient.setQueriesData<Production[]>(
+        {
+          queryKey: PRODUCTIONS_KEY,
+          predicate: (query) => query.queryKey[1] !== "detail",
+        },
+        (rows) => rows?.map(clear),
+      );
+      queryClient.setQueryData<Production>(
+        [...PRODUCTIONS_KEY, "detail", productionId],
+        (row) => row && clear(row),
+      );
+      void queryClient.invalidateQueries({ queryKey: PRODUCTIONS_KEY });
+    },
   });
 }
 

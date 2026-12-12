@@ -18,6 +18,7 @@ import type {
   VideoThumbnails,
 } from "../types";
 import { ThumbnailArtwork } from "./ThumbnailArtwork";
+import { StaticThumbnailPicker } from "./StaticThumbnailPicker";
 import { YouTubeABPreparation } from "./YouTubeABPreparation";
 
 function Section({ label, children }: { label: string; children: ReactNode }) {
@@ -345,6 +346,7 @@ export function PublishPackagePanel({
   const native = edition && !edition.is_original ? edition : undefined;
   const approve = useApproveLocalization(videoId);
   const needsApproval = native?.studio?.issues.some((issue) => issue.field === "review");
+  const liveCovers = thumbnails.options.some((option) => option.previewUrl);
   return (
     <div className="flex flex-col gap-2.5">
       <Section label={t("beforePublishing")}>
@@ -379,16 +381,28 @@ export function PublishPackagePanel({
         )}
       </Section>
       {native && !pkg && <EditionPackage edition={native} onPreview={onPreview} />}
+      {liveCovers && (
+        <Section label={t("youtubeCovers")}>
+          <StaticThumbnailPicker
+            videoId={videoId}
+            thumbnails={thumbnails}
+            preview={preview}
+            onPreview={onPreview}
+            edition={native}
+            packageThumbnail={pkg?.thumbnail}
+          />
+        </Section>
+      )}
       {pkg && (
         <>
-          <Thumbnails
+          {!liveCovers && <Thumbnails
             pkg={pkg}
             videoId={videoId}
             thumbnails={thumbnails}
             preview={preview}
             onPreview={onPreview}
             edition={native}
-          />
+          />}
           <YouTubeABPreparation pkg={pkg} thumbnails={thumbnails}>
             <Titles pkg={pkg} maxChars={review.titleMaxChars} />
           </YouTubeABPreparation>

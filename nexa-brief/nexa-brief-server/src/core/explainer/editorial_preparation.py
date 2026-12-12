@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Protocol
 from dataclasses import asdict
 
+from src.core.prepared_video_deletion import guards_project
 from src.config.settings import settings
 from src.config.content_paths import content_key, sandbox_root, preview_directory
 from src.core.data import collection, coordination
@@ -125,6 +126,7 @@ class EditorialPreparationService:
         return {k: v for k, v in (row or {'video_id': video_id, 'state': 'pending', 'issues': []}).items()
                 if k not in {'log_path','strategy_snapshot'}}
 
+    @guards_project('video_id')
     async def submit(self, video_id, regenerate=False, *, reuse_only=False):
         if regenerate and reuse_only:
             raise ValueError("No se puede regenerar sin modelo")
@@ -212,12 +214,17 @@ class EditorialPreparationService:
                 # Host validates before writing; the agent cannot write here.
                 save_effective_package(video, package, rules)
                 current = load_video(video.path)
-                for orientation in ('16x9','9x16'):
-                    rendered = await self.capture(current, orientation) if self.capture else await thumbnails.render(current, orientation=orientation, only_missing=True)
-                    if set(rendered) != {'A','B','C'}:
-                        raise ValueError('Faltan capturas A/B/C')
-                    for option, path in rendered.items():
-                        _check_thumbnail(path, option, orientation)
+                if variants := thumbnails.youtube_specs(current):
+                    from src.core.explainer import static_thumbnails
+
+                    await asyncio.to_thread(static_thumbnails.validate, current, variants, ('A', 'B', 'C'))
+                else:
+                    for orientation in ('16x9','9x16'):
+                        rendered = await self.capture(current, orientation) if self.capture else await thumbnails.render(current, orientation=orientation, only_missing=True)
+                        if set(rendered) != {'A','B','C'}:
+                            raise ValueError('Faltan capturas A/B/C')
+                        for option, path in rendered.items():
+                            _check_thumbnail(path, option, orientation)
                 required = ['index.html']
                 if video.design.startswith('sandbox-') or video.design == 'atlas-en-movimiento':
                     required += ['assets/scene.json','assets/script.json','assets/lyrics.json','assets/song.mp3']

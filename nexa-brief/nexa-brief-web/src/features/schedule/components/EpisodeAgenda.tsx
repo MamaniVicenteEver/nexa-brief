@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { CalendarPlus, ChevronRight, CircleAlert, Film, Search } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { httpClient } from "@/infrastructure/api/http-client";
+import { CategoryReadinessRow } from "./CategoryReadinessRow";
+import { categoryReadinessKey } from "../hooks/useCategoryReadiness";
 import {
   Sheet,
   SheetContent,
@@ -35,6 +37,7 @@ type Episode = {
   category: string;
   design_id: string;
   status: string;
+  demo?: boolean;
   origin: string;
   version: number;
   prepare_at: string | null;
@@ -76,6 +79,8 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
   const client = useQueryClient();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
+  const [motionFilter, setMotionFilter] = useState<"all" | "projects" | "demos">("all");
+  const isMotion = category === "node_motion" || category.startsWith("node_motion/");
   const [status, setStatus] = useState("");
   const [offset, setOffset] = useState(0);
   const [range, setRange] = useState<"today" | "week" | "history" | "all">("today");
@@ -92,12 +97,14 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
   function applyStatus(next: string) {
     setStatus(next);
     setOffset(0);
-    if (next === "ready_record" || next === "ready_publish") setRange("all");
+    if (next === "ready_record" || next === "ready_publish" || next === "pending_preparation") setRange("all");
   }
   const params = new URLSearchParams({ offset: String(offset), limit: "50" });
   if (query.trim()) params.set("query", query.trim());
   if (category.trim()) params.set("category", category.trim());
   if (status) params.set("status", status);
+  if (isMotion && motionFilter !== "all") params.set("demo", String(motionFilter === "demos"));
+  if (status === "ready_publish") params.set("actionable", "true");
   if (range !== "all") {
     if (range !== "history") params.set("from", `${day}T00:00:00-04:00`);
     params.set(
@@ -106,7 +113,7 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
     );
   }
   const agenda = useQuery({
-    queryKey: ["scheduleAgenda", query, category, status, offset, range, day],
+    queryKey: ["scheduleAgenda", query, category, status, offset, range, day, motionFilter],
     enabled: active && tab === "agenda",
     queryFn: ({ signal }) => httpClient<Page>(`${BASE}/agenda?${params}`, { signal }),
     refetchInterval: (q) =>
@@ -129,7 +136,7 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
       });
       if (query.trim()) search.set("query", query.trim());
       if (category.trim()) search.set("category", category.trim());
-      return httpClient<Page>(`${BASE}/agenda?${search}`, { signal });
+      return httpClient<Pick<Page, "episodes" | "total">>(`${BASE}/timeline?${search}`, { signal });
     },
     refetchInterval: 15000,
     refetchIntervalInBackground: false,
@@ -252,7 +259,7 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
             </button>
           ))}
         </nav>
-        {tab === "agenda" && <button type="button" className={FIELD} onClick={() => { void agenda.refetch(); void timeline.refetch(); }}>{t("refresh")}</button>}
+        {tab === "agenda" && <button type="button" className={FIELD} onClick={() => { void agenda.refetch(); void timeline.refetch(); void client.invalidateQueries({ queryKey: categoryReadinessKey }); }}>{t("refresh")}</button>}
       </div>
       {active && tab === "recording" && <RecordingInventory inline onClose={() => setTab("agenda")} />}
       {active && tab === "publication" && <PublicationPlanner inline onClose={() => setTab("agenda")} />}
@@ -315,6 +322,28 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
                   onChange={(event) => { setQuery(event.target.value); setOffset(0); }} />
               </label>
             </div>
+            <div className="px-4 pt-2">
+              <CategoryReadinessRow mode="agenda" category={category} status={status}
+                onSelect={(value, readiness) => {
+                  setCategory(value);
+                  if (readiness) {
+                    setQuery("");
+                    setMotionFilter("all");
+                  }
+                  if (value) setRange("all");
+                  applyStatus(readiness ?? "");
+                }} />
+            </div>
+            {isMotion && (
+              <div className="sc-row px-4 pt-2" role="group" aria-label={v("motionFilter.label")}>
+                {(["all", "projects", "demos"] as const).map((value) => (
+                  <button key={value} type="button" className="sc-chip" aria-pressed={motionFilter === value}
+                    onClick={() => { setMotionFilter(value); setRange("all"); applyStatus(""); }}>
+                    {v(`motionFilter.${value}`)}
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="sc-row px-4 py-2">
               <input type="date" className="sc-field !h-8 !w-auto" aria-label={t("date")} value={day}
                 onChange={(event) => { if (event.target.value) { setDay(event.target.value); setOffset(0); } }} />
@@ -323,7 +352,7 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
               <select className="sc-field !h-8 !w-auto" aria-label={t("status")} value={status}
                 onChange={(event) => applyStatus(event.target.value)}>
                 <option value="">{t("allStatuses")}</option>
-                {["scheduled", "ready_record", "ready_publish", "attention", "done", "cancelled"].map((value) => (
+                {["scheduled", "ready_record", "ready_publish", "pending_preparation", "awaiting_review", "attention", "done", "cancelled"].map((value) => (
                   <option key={value} value={value}>{v.has(`videoStates.${value}`) ? v(`videoStates.${value}`) : t(`states.${value}`)}</option>
                 ))}
               </select>
@@ -337,7 +366,11 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
                 <button type="button" key={episode.episode_id} onClick={() => openEpisode(episode.episode_id)} className="sc-entry">
                   <span className="sc-orb" aria-hidden="true"><Film size={17} /></span>
                   <span className="min-w-0"><strong className="sc-entry-title">{episode.title}</strong>
-                    <span className="sc-meta">{episode.category} · {episode.design_id} · {episode.origin.toUpperCase()}</span></span>
+                    <span className="sc-meta">{episode.category} · {episode.design_id} · {episode.demo ? v("demo") : episode.origin.toUpperCase()}</span>
+                    {episode.status === "awaiting_review" && episode.stages?.preparation?.error && (
+                      <span className="sc-meta block">{episode.stages.preparation.error}</span>
+                    )}
+                  </span>
                   <span className="sc-steps">
                     {VIDEO_STAGES.map(([key, stage, field]) => {
                       const { icon: Icon, tone } = timelineStages[stage];

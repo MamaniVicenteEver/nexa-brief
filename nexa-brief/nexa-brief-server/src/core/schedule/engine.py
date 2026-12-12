@@ -256,9 +256,22 @@ async def publish_entry(facade: PublisherFacadeLike, entry: QueueEntry) -> Queue
         extra_kwargs["series_checkpoint"] = checkpoint
     if entry.privacy is not None:
         extra_kwargs["privacy"] = entry.privacy
-    # Solo el uploader existente de YouTube recibe portada. Los JPEG por destino
-    # quedan en el paquete; no se envían automáticamente a TikTok/Instagram/Facebook.
-    if entry.platform == "youtube" and not (series and series["split"]):
+    from src.core.draft_thumbnail_delivery import prepare_delivery
+    try:
+        cover_format = entry.format or ("9x16" if video_path_str and video_path_str == file_paths.get("reels") else "16x9")
+        snapshot = updated.thumbnail_snapshot or (await prepare_delivery(entry.job_id, entry.platform, cover_format) if not series else None)
+        if snapshot and updated.thumbnail_snapshot is None:
+            from src.core.data import collection
+            await collection("queue_entries").update(entry.entry_id, {"thumbnail_snapshot": snapshot})
+        if snapshot and snapshot.get("sent"):
+            import hashlib
+            if hashlib.sha256(Path(snapshot["path"]).read_bytes()).hexdigest() != snapshot["sha256"]:
+                raise ValueError("La captura guardada de esta entrega cambió")
+            extra_kwargs["thumbnail_path"] = snapshot["path"]
+    except (ValueError, OSError) as exc:
+        return await queue_repository.mark_failed(entry.entry_id, f"Miniatura de publicación: {exc}") or updated
+    # Legacy non-NodeMotion jobs keep their existing cover fallback.
+    if not snapshot and entry.platform == "youtube" and not (series and series["split"]):
         prepared_thumbnails = job_record.get("thumbnail_paths_by_output", {}) or {}
         if is_youtube_short and prepared_thumbnails.get("youtube_shorts"):
             # Conservamos la captura específica de Shorts para revisión; el contrato

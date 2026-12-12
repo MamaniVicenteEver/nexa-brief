@@ -87,6 +87,7 @@ class QueueEntry(BaseModel):
     delivery_id: str | None = None
     idempotency_key: str | None = None
     privacy: Literal["private", "unlisted", "public", "friends_only"] | None = None
+    thumbnail_snapshot: dict | None = None
     series_id: str | None = None
     series_part: int | None = None
     series_total: int | None = None

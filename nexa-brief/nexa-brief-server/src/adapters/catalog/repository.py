@@ -102,12 +102,16 @@ class FilesystemCatalogRepository:
             assets = folder / "assets"
             poster = next((assets / name for name in ("card-poster.webp", "poster.jpg", "bg.png", "bg.jpg", "cover.jpg")
                            if (assets / name).is_file()), None)
+            from src.core.draft_thumbnail_delivery import card_path
+            profile_card = card_path(ident)
+            poster_url = (f"/api/v1/templates/{ident}/asset/card-poster.webp?v={profile_card.stat().st_mtime_ns}"
+                          if profile_card else self._url(poster))
             # Background clips are not complete demo movies. Only explicit demo_video fields qualify.
             video = self._url(folder / entry["demo_video"]) if entry.get("demo_video") else None
             portrait = self._url(folder / entry["demo_video_portrait"]) if entry.get("demo_video_portrait") else None
             items.append(CatalogItem(id=f"template:{ident}", source_id=ident, kind="template",
                 title=entry.get("display_name") or ident, category_ids=[category],
-                poster_url=self._url(poster), orientation=entry.get("native_orientation", "any"),
+                poster_url=poster_url, orientation=entry.get("native_orientation", "any"),
                 playback=Playback(engine="template", engine_url=f"/api/v1/templates/{ident}/showcase/index.html",
                                   desktop_video_url=video, mobile_video_url=portrait)))
 

@@ -106,7 +106,7 @@ async def test_video_ready_filters_include_mcp_and_workflows_across_all_dates(sc
     })).json()
     assert daily["episodes"] == []
     assert daily["status_counts"]["ready_record"] == 2
-    assert daily["status_counts"]["ready_publish"] == 2
+    assert daily["status_counts"]["ready_publish"] == 0  # Neither synthetic workflow has a publishable library job.
 
     record = (await schedule_api.get("agenda", params={"category": "node_atlas", "status": "ready_record"})).json()
     assert {row["origin"] for row in record["episodes"]} == {"mcp", "legacy"}
@@ -247,3 +247,111 @@ async def test_agenda_includes_ready_catalog_videos_once_and_keeps_cancelled_his
     assert second["total"] == 2
     assert second["status_counts"]["ready_record"] == 1
     assert [row["episode_id"] for row in second["episodes"] if row["status"] == "ready"] == ["active-recording"]
+
+
+@pytest.mark.asyncio
+async def test_category_counts_and_recording_filter_use_same_inventory(schedule_api):
+    counts = await schedule_api.get("category-counts")
+    assert counts.status_code == 200
+    rows = {row["category"]: row for row in counts.json()["categories"]}
+    atlas = await schedule_api.get("render-candidates", params={"category": "node_atlas", "ready_only": True})
+    assert rows["node_atlas"]["ready_record"] == atlas.json()["total"] == 1
+    assert rows["node_atlas"]["ready_publish"] == 0
+
+
+@pytest.mark.asyncio
+async def test_timeline_uses_only_dated_episodes_and_accepts_utc_z(schedule_api, monkeypatch):
+    from src.core.explainer.batches import scheduled_time
+
+    await collection("schedule_workflows").insert({
+        "workflow_id": "dated", "state": "scheduled", "category_path": "node_atlas",
+        "record_at": "2026-12-12T15:00:00Z",
+    })
+    await collection("schedule_workflows").insert({
+        "workflow_id": "next-day", "state": "scheduled", "category_path": "node_atlas",
+        "record_at": "2026-12-13T04:00:00Z",
+    })
+    def unexpected_catalog_scan():
+        pytest.fail("The timeline must not read the recording inventory")
+
+    monkeypatch.setattr(recordings, "list_videos", unexpected_catalog_scan)
+    result = await schedule_api.get("timeline", params={
+        "from": "2026-12-12T00:00:00-04:00", "to": "2026-12-13T00:00:00-04:00",
+    })
+    assert result.status_code == 200, result.text
+    assert result.json()["total"] == 1
+    assert result.json()["episodes"][0]["episode_id"] == "dated"
+    assert scheduled_time("2026-12-12T15:00:00Z") == datetime(2026, 12, 12, 15, tzinfo=timezone.utc)
+
+
+@pytest.mark.asyncio
+async def test_motion_subcategories_show_review_and_recorded_without_counting_them_as_ready(schedule_api, monkeypatch):
+    from src.schedule.adapters import nodemotion
+    from src.schedule.application import inventory
+
+    monkeypatch.setattr(nodemotion, "list_drafts", lambda: [
+        nodemotion.MotionDraft("letter", "Neon", "node_motion/letras", "lyrics-neon", "ready",
+                              "r1", ("9x16",), None),
+        nodemotion.MotionDraft("promo", "Commercial", "node_motion/promos", "promo-urban", "needs_review",
+                              "r2", ("9x16",), None, "Falta aprobación."),
+        nodemotion.MotionDraft("archival", "Recorded", "node_motion/letras", "lyrics-neon", "rendered",
+                              "r3", ("9x16",), "job"),
+    ])
+    inventory.invalidate_recordings()
+    counts = (await schedule_api.get("category-counts")).json()["categories"]
+    motion = next(item for item in counts if item["category"] == "node_motion")
+    assert motion["ready_record"] == 1
+    children = {row["category"]: (row["ready_record"], row["ready_publish"]) for row in motion["children"]}
+    assert children == {"node_motion/letras": (1, 0), "node_motion/promos": (0, 0)}
+
+    episode, = (await schedule_api.get("agenda", params={"category": "node_motion/promos"})).json()["episodes"]
+    assert episode["status"] == "awaiting_review"
+    assert episode["stages"]["preparation"]["error"] == "Falta aprobación."
+    assert (await schedule_api.get(f"episodes/{episode['episode_id']}")).json() == episode
+    rows = (await schedule_api.get("agenda", params={"category": "node_motion/letras"})).json()["episodes"]
+    assert {row["status"] for row in rows} == {"ready", "recorded"}
+    ready = await schedule_api.get("render-candidates", params={
+        "category": "node_motion/promos", "include_blocked": "true", "ready_only": "true",
+    })
+    assert ready.json()["total"] == 0
+
+
+@pytest.mark.asyncio
+async def test_motion_originals_are_visible_and_ready_demo_can_be_reserved(schedule_api, monkeypatch):
+    from src.config.niche_config import find_niche_by_template_id
+    from src.schedule.adapters import nodemotion
+    from src.schedule.application import inventory
+
+    neon = find_niche_by_template_id("lyrics-neon")
+    promo = find_niche_by_template_id("promo-urban")
+    monkeypatch.setattr(nodemotion, "list_all_niches", lambda: [neon, promo])
+    monkeypatch.setattr(nodemotion, "_readiness", lambda row, job, session: ("ready", None))
+    for draft_id, state, stamp in (
+        ("older-original", "rendered", "2026-01-01T00:00:00Z"),
+        ("current-original", "prepared", "2026-02-01T00:00:00Z"),
+    ):
+        await collection("drafts").insert({
+            "draft_id": draft_id, "template_id": "lyrics-neon", "niche_id": neon.id,
+            "original": True, "status": state, "created_at": stamp,
+        })
+
+    inventory.invalidate_recordings()
+    counts = (await schedule_api.get("category-counts")).json()["categories"]
+    motion = next(item for item in counts if item["category"] == "node_motion")
+    assert (motion["ready_record"], motion["ready_publish"], motion["pending_preparation"]) == (1, 0, 1)
+    agenda = (await schedule_api.get("agenda", params={"category": "node_motion", "demo": "true"})).json()
+    assert {row["status"] for row in agenda["episodes"]} == {"ready", "awaiting_review"}
+    assert all(row["demo"] for row in agenda["episodes"])
+    assert (await schedule_api.get("agenda", params={
+        "category": "node_motion", "status": "pending_preparation",
+    })).json()["total"] == 1
+    ready = (await schedule_api.get("render-candidates", params={"category": "node_motion", "ready_only": "true"})).json()
+    row, = ready["candidates"]
+    assert row["demo"] and row["video_id"] == "current-original"
+    batch = await schedule_api.post("render-batches", json={
+        "request_id": "demo-test", "candidate_ids": [row["candidate_id"]], "record_at": future(), "formats": ["9x16"],
+    })
+    assert batch.status_code == 202, batch.text
+    item, = batch.json()["items"]
+    assert item["status"] == "scheduled"
+    assert workflows._rows().get(item["workflow_id"])["motion_demo"]

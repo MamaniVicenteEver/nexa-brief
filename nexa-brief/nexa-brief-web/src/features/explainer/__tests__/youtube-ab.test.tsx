@@ -21,10 +21,10 @@ const thumbnails = {
     { option: "B", url: "/thumbnail-B.jpg" },
   ],
 } as VideoThumbnails;
-function show(value = pkg) {
+function show(value = pkg, covers = thumbnails) {
   return render(
     <NextIntlClientProvider locale="es" messages={messages}>
-      <YouTubeABPreparation pkg={value} thumbnails={thumbnails} />
+      <YouTubeABPreparation pkg={value} thumbnails={covers} />
     </NextIntlClientProvider>,
   );
 }
@@ -56,4 +56,14 @@ it("no permite copiar títulos repetidos como variantes distintas", () => {
   expect(
     screen.getByText("Prepara dos o tres títulos distintos, de hasta 100 caracteres cada uno."),
   ).toBeTruthy();
+});
+
+it("indica que las composiciones de Rough se exportan al grabar", () => {
+  show(pkg, {
+    ...thumbnails,
+    options: thumbnails.options.map((option) => ({ ...option, url: null, previewUrl: "/preview" })),
+  });
+  fireEvent.change(screen.getByRole("combobox"), { target: { value: "thumbnail" } });
+  expect(screen.getByText("Los JPG para esta prueba se generan al grabar el video completo.")).toBeTruthy();
+  expect(screen.getAllByRole("link")).toHaveLength(1);
 });

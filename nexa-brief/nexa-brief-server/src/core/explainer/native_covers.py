@@ -1,10 +1,12 @@
 """Native editorial cover renderer; pure Pillow, no video capture."""
 
 import argparse
+import io
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps
 
 from src.core.explainer.publishing.store import load_package
 
@@ -182,3 +184,136 @@ def render_one(video, spec, destination, orientation):
                   p['image'], p['option'], orientation == '9x16')
     image.save(destination, 'JPEG', quality=92, optimize=True)
     image.save(destination.with_suffix('.webp'), 'WEBP', quality=84, method=5)
+
+
+def _fit_cover_text(text, fonts, box, max_size, max_lines, *, typeface="Inter-900.ttf"):
+    _, _, width, height = box
+    chinese = bool(re.search(r"[\u3400-\u9fff]", text))
+    font_path = fonts / ("Nexa-CJK-SC-700.woff2" if chinese else typeface)
+    if not font_path.is_file():
+        font_path = fonts / typeface
+    low, high, best = 14, max_size, None
+    while low <= high:
+        size = (low + high) // 2
+        font = ImageFont.truetype(str(font_path), size)
+        if chinese:
+            # Chinese headlines can wrap without spaces. Keep manual line breaks.
+            lines = []
+            for part in text.splitlines():
+                line = ""
+                for char in part.strip():
+                    if line and font.getlength(line + char) > width:
+                        lines.append(line.rstrip())
+                        line = ""
+                    line += char
+                if line:
+                    lines.append(line.rstrip())
+        else:
+            lines = line_wrap(text, font, width)
+        step = round(size * 1.09)
+        if lines and len(lines) <= max_lines and step * len(lines) <= height and all(
+            font.getlength(line) <= width for line in lines
+        ):
+            best = font, lines, step
+            low = size + 1
+        else:
+            high = size - 1
+    if best is None:
+        raise ValueError("El texto no cabe en la miniatura")
+    return best
+
+
+def _draw_cover_text(draw, text, fonts, box, max_size, max_lines, ink, *,
+                     accent="", accent_ink="", centered=False, typeface="Inter-900.ttf"):
+    font, lines, step = _fit_cover_text(text, fonts, box, max_size, max_lines, typeface=typeface)
+    left, top, width, height = box
+    y = top + (height - len(lines) * step) // 2 + round(font.size * 0.83)
+    for line in lines:
+        x = left + (width - font.getlength(line)) / 2 if centered else left
+        before, highlighted, after = line.partition(accent) if accent else (line, "", "")
+        draw.text((x, y), before, font=font, fill=ink, anchor="ls")
+        if highlighted:
+            x += font.getlength(before)
+            draw.text((x, y), highlighted, font=font, fill=accent_ink, anchor="ls")
+            draw.text((x + font.getlength(highlighted), y), after, font=font, fill=ink, anchor="ls")
+        y += step
+
+
+def compose_youtube_cover(folder, fonts, spec):
+    """Compose the 16:9 cover directly. Preview and export use this same canvas."""
+    layout, params = spec["layout"], spec["params"]
+    width, height = 1280, 720
+    bg, ink, accent = (layout["colors"][key] for key in ("bg", "ink", "accent"))
+    image = Image.new("RGB", (width, height), bg)
+    text_box = layout["text_box"].copy()
+    left_photo = params.get("imageSide") == "left"
+    if params.get("image"):
+        media = photo(folder, params["image"])
+        if params.get("imageAfter"):
+            after = photo(folder, params["imageAfter"])
+            media = ImageOps.fit(media, (768, 720))
+            media.paste(ImageOps.fit(after, (384, 720)), (384, 0))
+        focus = params.get("focus") or [0.5, 0.42]
+        photo_width = 804 if "badge_box" in layout else 760
+        media = ImageOps.fit(media, (photo_width, height), centering=tuple(focus[:2]))
+        if layout.get("monochrome"):
+            media = ImageOps.grayscale(media).convert("RGB")
+        image.paste(media, (0 if left_photo else width - photo_width, 0))
+        # Blend the photograph into the text region at the inside edge.
+        ramp = Image.frombytes(
+            "L", (photo_width, 1),
+            bytes(round(255 * (1 - min(1, x / 500)) ** 1.35) for x in range(photo_width)),
+        ).resize((photo_width, height))
+        if left_photo:
+            ramp = ImageOps.mirror(ramp)
+            text_box[0] = width - text_box[0] - text_box[2]
+        image.paste(bg, (0 if left_photo else width - photo_width, 0), ramp)
+
+    draw = ImageDraw.Draw(image)
+    x, top, text_width, text_height = text_box
+    if layout.get("decoration") == "hand":
+        tint = tuple(round(a * 0.19 + b * 0.81)
+                     for a, b in zip(ImageColor.getrgb(accent), ImageColor.getrgb(bg)))
+        draw.line([(x, 63), (x + 107, 58), (x + 254, 68)], fill=tint, width=3)
+        draw.line([(x, top + text_height + 10), (x + text_width // 3, top + text_height + 5),
+                   (x + text_width - 16, top + text_height + 14)], fill=accent, width=3)
+
+    badge = params.get("bullet", "").strip().upper()
+    if badge and "badge_box" in layout:
+        bx, by, bw, bh = layout["badge_box"]
+        if left_photo:
+            bx = width - bx - bw
+        if (x < bx + bw and bx < x + text_width and top < by + bh):
+            bottom = top + text_height
+            text_box[1] = by + bh + 25
+            text_box[3] = bottom - text_box[1]
+        draw.rectangle((bx, by, bx + bw, by + bh), fill=layout["badge_color"], outline="#ffc628", width=4)
+        badge_size = round(95 * params.get("bulletScale", 1))
+        if match := re.fullmatch(r"([0-9][0-9.,]*) (.+)", badge):
+            amount, label = match.groups()
+            amount_height = round(bh * 0.58)
+            _draw_cover_text(draw, amount, fonts, (bx + 12, by + 6, bw - 24, amount_height),
+                             badge_size, 1, "#ffffff", centered=True, typeface="Anton-Regular.ttf")
+            _draw_cover_text(draw, label, fonts, (bx + 12, by + amount_height, bw - 24, bh - amount_height - 8),
+                             round(badge_size * 0.57), 1, "#ffffff", centered=True, typeface="Anton-Regular.ttf")
+        else:
+            _draw_cover_text(draw, badge, fonts, (bx + 12, by + 6, bw - 24, bh - 12),
+                             badge_size, 2, "#ffffff", centered=True, typeface="Anton-Regular.ttf")
+
+    label = (params.get("strap") or params.get("kicker") or "").strip().upper()
+    if label:
+        label_y = max(20, text_box[1] - 45)
+        color = layout["colors"].get("accentInk", bg)
+        label_width = min(text_width, 485)
+        draw.rectangle((x, label_y, x + label_width, label_y + 28), fill=accent)
+        _draw_cover_text(draw, label, fonts, (x + 8, label_y, label_width - 16, 27), 23, 1, color)
+    _draw_cover_text(draw, params["text"].upper(), fonts, text_box, layout["max_size"],
+                     layout["max_lines"], ink, accent=(params.get("accent") or "").upper(),
+                     accent_ink=accent)
+    return image
+
+
+def youtube_cover_jpeg(folder, fonts, spec):
+    with compose_youtube_cover(folder, fonts, spec) as image, io.BytesIO() as output:
+        image.save(output, "JPEG", quality=92, optimize=True)
+        return output.getvalue()

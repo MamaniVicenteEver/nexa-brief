@@ -65,6 +65,8 @@ class ThumbnailOptionResponse(BaseModel):
     # params del componente tal como abren el video (mismos que la captura): la web los usa para la vista previa
     params: dict = Field(default_factory=dict)
     url: str | None = None         # captura render/thumbnail-<opción>.jpg (None = todavía no se capturó)
+    preview_url: str | None = None  # composición en memoria, independiente de una grabación
+    intro_ref: str | None = None
 
 
 class ThumbnailsResponse(BaseModel):
@@ -417,3 +419,4 @@ class ProductionResponse(BaseModel):
     created_at: str
     updated_at: str
     log_tail: str | None = None
+    history_cleared_at: str | None = None

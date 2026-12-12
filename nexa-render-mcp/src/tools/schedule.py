@@ -180,6 +180,7 @@ def register(mcp, ctx, backend):
         from_at: str | None = None,
         until_at: str | None = None,
         undated: bool | None = None,
+        actionable: bool | None = None,
     ) -> dict:
         """List episodes in the active profile. Paginate with offset and limit; query filters text."""
         params = {"offset": offset, "limit": limit}
@@ -190,10 +191,17 @@ def register(mcp, ctx, backend):
             ("from", from_at),
             ("to", until_at),
             ("undated", undated),
+            ("actionable", actionable),
         ):
             if value is not None:
                 params[key] = value
         return await call("schedule:read", "GET", "/agenda", params=params)
+
+    @mcp.tool(name="schedule_category_counts", annotations=_READ)
+    @masked_v2
+    async def category_counts() -> dict:
+        """Get unpaginated ready-to-record and ready-to-publish totals by category."""
+        return await call("schedule:read", "GET", "/category-counts")
 
     @mcp.tool(name="schedule_get_episode", annotations=_READ)
     @masked_v2
@@ -270,8 +278,9 @@ def register(mcp, ctx, backend):
         query: str | None = None,
         category: str | None = None,
         include_blocked: bool = False,
+        ready_only: bool = False,
     ) -> dict:
-        params = {"offset": offset, "limit": limit, "include_blocked": include_blocked}
+        params = {"offset": offset, "limit": limit, "include_blocked": include_blocked, "ready_only": ready_only}
         if query is not None:
             params["query"] = query
         if category is not None:
@@ -316,9 +325,10 @@ def register(mcp, ctx, backend):
         query: str | None = None,
         category: str | None = None,
         include_blocked: bool = False,
+        pending_only: bool = False,
     ) -> dict:
-        """Discover finished packaged renders, including those produced outside Schedule."""
-        params = {"offset": offset, "limit": limit, "include_blocked": include_blocked}
+        """Discover finished packaged renders. Use pending_only to match the category counters."""
+        params = {"offset": offset, "limit": limit, "include_blocked": include_blocked, "pending_only": pending_only}
         if query is not None:
             params["query"] = query
         if category is not None:

@@ -293,6 +293,7 @@ export async function chooseDraftThumbnail(
     await httpClient<DraftDto>(`/api/v1/drafts/${draftId}/thumbnails`, {
       method: "PUT",
       body: { option },
+      timeoutMs: SLOW_TIMEOUT_MS,
     }),
   );
 }

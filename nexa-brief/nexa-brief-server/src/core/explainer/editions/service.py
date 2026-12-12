@@ -8,6 +8,7 @@ import shutil
 import uuid
 from urllib.parse import urlencode
 
+from src.core.prepared_video_deletion import guards_project, writing
 from src.config.content_paths import content_key
 from src.core.explainer.editions.resolver import build_edition, _source_revision
 from src.core.editions.formats import DEFINITIONS_DIR, validate_storyboard
@@ -269,45 +270,47 @@ class EditionService:
         if row is None:
             raise EditionError("Trabajo de idioma no encontrado", 404)
         await self.reconcile(job_id=job_id)
-        key = self.repository.key(row["video_id"], row["locale"])
-        async with self.repository.store.coordination("localization-" + key):
-            row = self.repository.job(job_id)
-            if (row["status"] != "failed" or task_is_owned("localization", job_id)
-                    or any(j["status"] in ACTIVE for j in self.repository.jobs(row["video_id"], row["locale"]))):
-                raise EditionError("El trabajo no puede reanudarse en su estado actual", 409)
-            video = self._video(row["video_id"])
-            stage = self._stage(video, row)
-            if not (stage / "checkpoints.json").is_file():
-                raise EditionError("El intento antiguo requiere verificar sus artefactos antes de reanudar", 409)
-            edition = Edition.model_validate(read(safe(stage, "edition.json")))
-            if (edition.production_id != video.path.name or edition.locale != row["locale"] or edition.revision != row["revision"]
-                    or edition.source_revision != _source_revision(video.path)):
-                raise EditionError("El original cambió o no coincide con el intento; genera una nueva versión", 409)
-            checkpoints = Checkpoints(stage, edition)
-            try:
-                checkpoints.verify()
-            except ValueError as exc:
-                raise EditionError(str(exc), 409) from exc
-            destination = safe(video.path, "languages", edition.locale, "revisions", edition.revision)
-            final = stage == destination
-            if final and not checkpoints.valid("activate", edition.source_revision):
-                raise EditionError("Revisión final incompleta; no puede activarse", 409)
-            if not (stage / "usage-context.json").exists():
-                # Attribute future retries without pretending that legacy calls
-                # had a ledger or moving usage out of the original video.
-                write(safe(stage, "usage-context.json"), {"schema_version": 1, "locale": edition.locale,
-                      "revision": edition.revision, "historical_usage_unattributed": True})
-            if require_codex:
-                row["require_codex"] = True
-            await self.repository.update(job_id, status="queued", error=None, resumable=True,
-                                         **({"require_codex": True} if require_codex else {}))
-            task = start_owned_task("localization", job_id, lambda: self._run(video, stage, edition, row, final=final))
-            if task is None:
-                raise EditionError("Ya hay un ejecutor para este intento", 409)
-            self.tasks[job_id] = task
-            task.add_done_callback(lambda finished: self.tasks.pop(job_id, None))
-        return {"job_id": job_id, "locale": row["locale"], "status": "queued"}
+        with writing(row["video_id"]):
+            key = self.repository.key(row["video_id"], row["locale"])
+            async with self.repository.store.coordination("localization-" + key):
+                row = self.repository.job(job_id)
+                if (row["status"] != "failed" or task_is_owned("localization", job_id)
+                        or any(j["status"] in ACTIVE for j in self.repository.jobs(row["video_id"], row["locale"]))):
+                    raise EditionError("El trabajo no puede reanudarse en su estado actual", 409)
+                video = self._video(row["video_id"])
+                stage = self._stage(video, row)
+                if not (stage / "checkpoints.json").is_file():
+                    raise EditionError("El intento antiguo requiere verificar sus artefactos antes de reanudar", 409)
+                edition = Edition.model_validate(read(safe(stage, "edition.json")))
+                if (edition.production_id != video.path.name or edition.locale != row["locale"] or edition.revision != row["revision"]
+                        or edition.source_revision != _source_revision(video.path)):
+                    raise EditionError("El original cambió o no coincide con el intento; genera una nueva versión", 409)
+                checkpoints = Checkpoints(stage, edition)
+                try:
+                    checkpoints.verify()
+                except ValueError as exc:
+                    raise EditionError(str(exc), 409) from exc
+                destination = safe(video.path, "languages", edition.locale, "revisions", edition.revision)
+                final = stage == destination
+                if final and not checkpoints.valid("activate", edition.source_revision):
+                    raise EditionError("Revisión final incompleta; no puede activarse", 409)
+                if not (stage / "usage-context.json").exists():
+                    # Attribute future retries without pretending that legacy calls
+                    # had a ledger or moving usage out of the original video.
+                    write(safe(stage, "usage-context.json"), {"schema_version": 1, "locale": edition.locale,
+                          "revision": edition.revision, "historical_usage_unattributed": True})
+                if require_codex:
+                    row["require_codex"] = True
+                await self.repository.update(job_id, status="queued", error=None, resumable=True,
+                                             **({"require_codex": True} if require_codex else {}))
+                task = start_owned_task("localization", job_id, lambda: self._run(video, stage, edition, row, final=final))
+                if task is None:
+                    raise EditionError("Ya hay un ejecutor para este intento", 409)
+                self.tasks[job_id] = task
+                task.add_done_callback(lambda finished: self.tasks.pop(job_id, None))
+            return {"job_id": job_id, "locale": row["locale"], "status": "queued"}
 
+    @guards_project('video_id')
     async def submit(self, video_id, locale, *, require_codex=False):
         video, market, layout, edition = self._prepare(video_id, locale)
         requirements = await self.preflight(video_id, market.locale, for_creation=True)

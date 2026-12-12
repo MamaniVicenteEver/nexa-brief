@@ -92,6 +92,11 @@ from src.presentation.api.schemas.explainer_schema import (
     ThumbnailsResponse,
 )
 
+from src.presentation.api import prepared_video_deletion as project_deletion
+from src.presentation.api.prepared_video_deletion import (
+    PreparedVideoDeletionPreview, PreparedVideoDeletionRequest,
+)
+
 router = APIRouter(tags=["explainer"])
 logger = structlog.get_logger(__name__)
 
@@ -375,6 +380,25 @@ def _thumbnails(video: ExplainerVideo) -> ThumbnailsResponse:
 
 
 def _valid_thumbnails(video: ExplainerVideo) -> ThumbnailsResponse:
+    variants = thumbnails.youtube_specs(video)
+    if variants:
+        from src.core.explainer import static_thumbnails
+
+        options = []
+        for option, spec in variants.items():
+            version = static_thumbnails.fingerprint(video, spec)
+            exported = static_thumbnails.exported_path(video, option, version).is_file()
+            params = {
+                key: f"{FILES_PREFIX}{value}" if key in ("src", "srcAfter") and isinstance(value, str)
+                and value.startswith("/") else value
+                for key, value in spec["intro_params"].items()
+            }
+            options.append(ThumbnailOptionResponse(
+                option=option, component=spec["component"], params=params, intro_ref=spec["intro_ref"],
+                preview_url=static_thumbnails.url(video, option, version),
+                url=static_thumbnails.url(video, option, version, exported=True) if exported else None,
+            ))
+        return ThumbnailsResponse(chosen=thumbnails.chosen_youtube_option(video, variants), options=options)
     specs = thumbnails.intro_specs(video)
     if not specs:
         return ThumbnailsResponse()
@@ -676,8 +700,10 @@ def native_cover(video_id: str, option: Literal["A", "B", "C"], orientation: Lit
 
 @router.post("/explainer/videos/{video_id}/thumbnails", response_model=ThumbnailsResponse)
 async def capture_thumbnails(video_id: str, only_missing: bool = False, locale: str = "es-419", revision: str | None = None) -> ThumbnailsResponse:
-    """Captura las miniaturas A/B del diseño y C (common.tabloid), si están disponibles."""
+    """Actualiza las vistas de Rough o captura las miniaturas de los demás diseños."""
     video = _selected_video(video_id, locale, revision)
+    if thumbnails.youtube_specs(video):
+        return _thumbnails(video)
     if not thumbnails.intro_specs(video):
         raise HTTPException(status_code=409, detail=f"el diseño {video.design} no tiene intros para miniaturas")
     try:
@@ -692,17 +718,46 @@ async def capture_thumbnails(video_id: str, only_missing: bool = False, locale: 
 
 @router.put("/explainer/videos/{video_id}/thumbnail", response_model=ThumbnailsResponse)
 async def choose_thumbnail(video_id: str, body: ThumbnailChoiceRequest, locale: str = "es-419", revision: str | None = None) -> ThumbnailsResponse:
-    """Elige la miniatura que se sube a YouTube (queda en publish.json)."""
+    """Guarda la opción para YouTube. En Rough la apertura se conserva por separado."""
     video = _selected_video(video_id, locale, revision)
     active_job = get_recorder().latest_for_video(video_id, video.locale, video.revision)
     if active_job and active_job.state.value in {"queued", "rendering", "publishing"}:
-        raise HTTPException(status_code=409, detail="Espera a que termine la grabación antes de cambiar su apertura")
+        raise HTTPException(status_code=409, detail="Espera a que termine la grabación antes de cambiar la miniatura")
     try:
-        thumbnails.choose(video, body.option)
-        await thumbnails.ensure(video, body.option)
+        if variants := thumbnails.youtube_specs(video):
+            thumbnails.choose_youtube(video, body.option, variants)
+        else:
+            thumbnails.choose(video, body.option)
+            await thumbnails.ensure(video, body.option)
     except thumbnails.ThumbnailError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return _thumbnails(video)
+
+
+@router.get("/explainer/videos/{video_id}/youtube-covers/{option}", dependencies=[Depends(require_internal)])
+@router.get("/explainer/videos/{video_id}/youtube-covers/{option}/jpg", dependencies=[Depends(require_internal)])
+def youtube_cover(request: Request, video_id: str, option: Literal["A", "B", "C"], v: str,
+                  locale: str = "es-419", revision: str | None = None):
+    from src.core.explainer import static_thumbnails
+    from src.core.explainer.editions.packaging import resolve_video
+
+    try:
+        video = resolve_video(_video_or_404(video_id), locale, revision, require_current=False)
+        spec = thumbnails.youtube_specs(video).get(option)
+        if spec is not None and static_thumbnails.fingerprint(video, spec) == v:
+            if request.url.path.endswith("/jpg"):
+                path = static_thumbnails.exported_path(video, option, v)
+                if path.is_file():
+                    return FileResponse(path, media_type="image/jpeg", filename=f"thumbnail-{option}.jpg")
+            else:
+                etag = f'"{v}"'
+                headers = {"Cache-Control": "private, no-cache", "ETag": etag}
+                if request.headers.get("if-none-match") == etag:
+                    return Response(status_code=304, headers=headers)
+                return Response(static_thumbnails.jpeg(video, spec), media_type="image/jpeg", headers=headers)
+    except (OSError, ValueError):
+        pass
+    raise HTTPException(404, "Miniatura no disponible")
 
 
 def _selected_video(video_id, locale, revision):
@@ -954,6 +1009,23 @@ async def get_production(production_id: str) -> ProductionResponse:
     return _production_response(rec, with_log=True)
 
 
+class ClearProductionHistoryRequest(BaseModel):
+    updated_at: str = Field(min_length=1, max_length=128)
+
+
+@router.delete("/explainer/productions/{production_id}/history", status_code=204, response_class=Response,
+               dependencies=[Depends(project_deletion.require_deletion_access)])
+async def clear_production_history(production_id: str, body: ClearProductionHistoryRequest):
+    from src.core.explainer.production_history import clear_history
+    from src.core.prepared_video_deletion import DeletionError
+
+    try:
+        await clear_history(production_id, body.updated_at)
+    except DeletionError as exc:
+        raise HTTPException(exc.status, str(exc)) from exc
+    return Response(status_code=204)
+
+
 @router.post("/explainer/productions/{production_id}/resume", response_model=ProductionResponse, status_code=202)
 async def resume_production(production_id: str) -> ProductionResponse:
     try:
@@ -1153,3 +1225,17 @@ async def get_explainer_file(file_path: str, request: Request) -> Response:
         headers.update({"content-encoding": "gzip", "etag": etag, "content-length": str(len(compressed))})
         return Response(compressed, headers=headers)
     return response
+
+
+@router.get("/explainer/videos/{video_id}/deletion-preview", response_model=PreparedVideoDeletionPreview,
+            dependencies=[Depends(project_deletion.require_deletion_access)])
+async def preview_project_deletion(video_id: str):
+    return await project_deletion.preview("explainer", video_id)
+
+
+@router.delete("/explainer/videos/{video_id}", status_code=204, response_class=Response,
+               dependencies=[Depends(project_deletion.require_deletion_access)])
+async def delete_project(video_id: str, body: PreparedVideoDeletionRequest):
+    await project_deletion.delete("explainer", video_id, body)
+    get_recorder().forget_jobs_for_video(video_id)
+    return Response(status_code=204)

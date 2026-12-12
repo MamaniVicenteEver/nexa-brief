@@ -1,0 +1,78 @@
+[
+  {
+    "template": "lyrics-caution",
+    "engine_revision": "1322b402fe131b1273b9bf98288ef532cd47a20dcbf21e4a858cd7243b9f0cee",
+    "captures": [
+      {
+        "option": "A",
+        "path": "/tmp/nexa-ab-real/lyrics-caution/source/assets/thumbnails/32f5b0f32c4972242850-A.jpg",
+        "mtime_ns": 1797106914645212966,
+        "sha256": "a8908dd4dca14a1bc62f40a3199d3cc5fb1df8d1de5c103d2b2bbe0a8520a19a",
+        "seconds": 3.72
+      },
+      {
+        "option": "A",
+        "path": "/tmp/nexa-ab-real/lyrics-caution/source/assets/thumbnails/32f5b0f32c4972242850-A.jpg",
+        "mtime_ns": 1797106914645212966,
+        "sha256": "a8908dd4dca14a1bc62f40a3199d3cc5fb1df8d1de5c103d2b2bbe0a8520a19a",
+        "seconds": 0.023
+      },
+      {
+        "option": "B",
+        "path": "/tmp/nexa-ab-real/lyrics-caution/source/assets/thumbnails/b4a8b544d1a726c0c587-B.jpg",
+        "mtime_ns": 1797106918292640474,
+        "sha256": "ef6f156d0441c72c499432d25668dff3f9210830ec30c053d563e4affe4393c3",
+        "seconds": 3.62
+      },
+      {
+        "option": "B",
+        "path": "/tmp/nexa-ab-real/lyrics-caution/source/assets/thumbnails/b4a8b544d1a726c0c587-B.jpg",
+        "mtime_ns": 1797106918292640474,
+        "sha256": "ef6f156d0441c72c499432d25668dff3f9210830ec30c053d563e4affe4393c3",
+        "seconds": 0.021
+      }
+    ],
+    "recording": {
+      "ok": true,
+      "result": "RecordingResult(youtube_path=PosixPath('/tmp/nexa-ab-real/lyrics-caution/recording/youtube_video.mp4'), reels_path=PosixPath('/tmp/nexa-ab-real/lyrics-caution/recording/reels_video.mp4'), tiktok_path=None, stats={'engine': 'hyperframes', 'engine_target': 'local', 'composition_dir': 'None', 'duration_seconds': 2, 'passes': ['1920x1080@1x', '1080x1920@2x'], 'pass_seconds': [12.6, 12.4]})"
+    }
+  },
+  {
+    "template": "promo-editorial",
+    "engine_revision": "2bdf9aa79c0aa607d6bec9739c8caefb56abaff1824047f193a44c1320e3ffad",
+    "captures": [
+      {
+        "option": "A",
+        "path": "/tmp/nexa-ab-real/promo-editorial/source/assets/thumbnails/56b1769e5cb617f25cbf-A.jpg",
+        "mtime_ns": 1797106944568500015,
+        "sha256": "0153225fe5a43819b71a8ba6562765af9f244e8252352bff433ca731a494cf4d",
+        "seconds": 1.173
+      },
+      {
+        "option": "A",
+        "path": "/tmp/nexa-ab-real/promo-editorial/source/assets/thumbnails/56b1769e5cb617f25cbf-A.jpg",
+        "mtime_ns": 1797106944568500015,
+        "sha256": "0153225fe5a43819b71a8ba6562765af9f244e8252352bff433ca731a494cf4d",
+        "seconds": 0.215
+      },
+      {
+        "option": "B",
+        "path": "/tmp/nexa-ab-real/promo-editorial/source/assets/thumbnails/cb6cbe180922e0a7c9c8-B.jpg",
+        "mtime_ns": 1797106945789997437,
+        "sha256": "cfe759e3e576a369f2fc12e14fd7b5d02f27d4f2e0e490658d0e861e2d8042f6",
+        "seconds": 0.998
+      },
+      {
+        "option": "B",
+        "path": "/tmp/nexa-ab-real/promo-editorial/source/assets/thumbnails/cb6cbe180922e0a7c9c8-B.jpg",
+        "mtime_ns": 1797106945789997437,
+        "sha256": "cfe759e3e576a369f2fc12e14fd7b5d02f27d4f2e0e490658d0e861e2d8042f6",
+        "seconds": 0.215
+      }
+    ],
+    "recording": {
+      "ok": true,
+      "result": "RecordingResult(youtube_path=PosixPath('/tmp/nexa-ab-real/promo-editorial/recording/youtube_video.mp4'), reels_path=PosixPath('/tmp/nexa-ab-real/promo-editorial/recording/reels_video.mp4'), tiktok_path=None, stats={'engine': 'hyperframes', 'engine_target': 'local', 'composition_dir': 'None', 'duration_seconds': 2, 'passes': ['1920x1080@1x', '1080x1920@2x'], 'pass_seconds': [13.5, 11.9]})"
+    }
+  }
+]

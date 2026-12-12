@@ -6,7 +6,7 @@ from urllib.parse import parse_qsl, quote, urlencode, urljoin, urlsplit
 
 from pydantic import ValidationError
 
-from .models import Catalog, Design, DesignList, Entry, SandboxShowcaseState
+from .models import Catalog, CatalogGroup, Design, DesignList, Entry, SandboxShowcaseState
 from .ports import ShowcaseConflict, ShowcaseInvalid, ShowcaseNotFound, ShowcaseRepository
 
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$")
@@ -149,6 +149,27 @@ class ShowcaseService:
             if item.preview_url:
                 _safe_destination(item.preview_url, design_id)
                 item.preview_url = _preview_url(design_id, item.id)
+        if design_id == "rough" and design.engine_id == "explainer-kit":
+            from src.core.explainer.static_thumbnails import showcase_covers
+
+            _, covers = showcase_covers()
+            for component, spec in covers.items():
+                family, _ = component.split(".", 1)
+                catalog.entries.append(Entry(
+                    id=component, name=component, label=spec["layout"]["label"], kind="component",
+                    family=family, summary="Composición estática 16:9 para YouTube.",
+                    tags=["Miniaturas 16:9", "Compartido" if family == "common" else "Propio de Rough"],
+                    params={"text": "Titular", "image": "Imagen", "accent": "Texto destacado",
+                            "colors": "Fondo, texto y acento"},
+                    example={"component": component, "params": spec["params"]},
+                    preview_kind="image",
+                    preview_url=f"{_BASE}/rough/cover-samples/{component}",
+                    data={"static_cover": True, "intro_ref": spec["intro_ref"]},
+                ))
+            catalog.groups[:0] = [
+                CatalogGroup(id="youtube-covers", label="Miniaturas 16:9", components=list(covers)),
+                CatalogGroup(id="shared-components", label="Compartidos", families=["common"]),
+            ]
         if estilo:
             from src.core.showcase.style_contract import styled_entry
             from urllib.parse import quote
@@ -156,7 +177,7 @@ class ShowcaseService:
             unavailable = set(style.get("unavailable_components", []))
             catalog.entries = [styled_entry(item, style) for item in catalog.entries if item.name not in unavailable]
             for item in catalog.entries:
-                if item.preview_url:
+                if item.preview_url and not item.preview_url.startswith(f"{_BASE}/rough/cover-samples/"):
                     item.preview_url += "&estilo=" + quote(estilo, safe="")
             catalog.estilo, catalog.estilo_revision = estilo, style["revision"]
         return catalog
@@ -167,8 +188,12 @@ class ShowcaseService:
             raise ShowcaseInvalid("Formato de vista previa inválido")
         if entry_id is not None:
             _id(entry_id, entry=True)
-            if not any(item.id == entry_id for item in self.catalog(design_id).entries):
+            entry = next((item for item in self.catalog(design_id).entries if item.id == entry_id), None)
+            if entry is None:
                 raise ShowcaseNotFound("Entrada no encontrada")
+            sample = f"{_BASE}/rough/cover-samples/{entry_id}"
+            if design_id == "rough" and entry.preview_url == sample and entry.preview_kind == "image":
+                return sample
         target = self.repository.preview(design_id, entry_id, format)
         if target is None:
             raise ShowcaseNotFound("Vista previa no disponible")

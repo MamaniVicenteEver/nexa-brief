@@ -102,6 +102,8 @@ async def test_native_recording_routes_copy_audio_thumbnail_and_provenance(profi
 
     monkeypatch.setattr(recorder_mod.thumbnails, "chosen_option", lambda _: "C")
     monkeypatch.setattr(recorder_mod.thumbnails, "intro_specs", lambda _: {"C": object()})
+    # This fixture supplies a legacy capture rather than an editorial package.
+    monkeypatch.setattr(recorder_mod.thumbnails, "youtube_specs", lambda _: {})
     monkeypatch.setattr(recorder_mod.thumbnails, "thumbnail_file", lambda episode, option: episode.edition_path / f"thumbnail-{option}.jpg")
     recorder = ExplainerRecorder(render_runner=encode, publisher_getter=lambda: SimpleNamespace(publish_video=publish),
                                  thumbnail_renderer=thumbnail)
@@ -246,6 +248,49 @@ async def test_second_native_submission_cannot_change_opening_during_recording(p
     assert not choices
     await recorder.wait(job.job_id)
     assert job.state == RecordState.done, job.error
+
+
+async def test_rough_full_recording_queues_selected_cover_and_keeps_the_animated_opening(profile, monkeypatch):
+    from src.core.explainer import static_thumbnails, thumbnails
+
+    async def inline(func, *args):
+        return func(*args)
+
+    monkeypatch.setattr(recorder_mod.asyncio, "to_thread", inline)
+    video = native_video(profile)
+    opening = video.edition_path / "config.publication.json"
+    original_opening = opening.read_bytes()
+    monkeypatch.setattr(thumbnails, "_package", lambda _: SimpleNamespace(thumbnail=SimpleNamespace(chosen="tabloid")))
+    monkeypatch.setattr(thumbnails, "intro_specs", lambda _: {
+        "B": {"component": "rough.introv2", "params": {"text": "THE SELECTED COVER"}},
+        "C": {"component": "common.tabloid", "params": {"text": "THE ANIMATED OPENING"}},
+    })
+    variants = thumbnails.youtube_specs(video)
+    preview = static_thumbnails.jpeg(video, variants["B"])
+
+    async def encode(identifier, seconds, formats, *, output_dir, **kwargs):
+        assert opening.read_bytes() == original_opening
+        assert not list(static_thumbnails.storage(video).glob("*.jpg"))
+        if not seconds:
+            thumbnails.choose_youtube(video, "C", variants)
+        for fmt in formats:
+            (output_dir / render_filename(identifier, fmt, seconds)).write_bytes(b"FAKE ENCODER")
+
+    recorder = ExplainerRecorder(render_runner=encode)
+    quick = recorder.submit(video, duration="10", formats=["16x9"])
+    await recorder.wait(quick.job_id)
+    assert quick.state == RecordState.done, quick.error
+    assert not list(static_thumbnails.storage(video).glob("*.jpg"))
+
+    full = recorder.submit(video, duration="full", thumbnail="B", formats=["16x9"])
+    await recorder.wait(full.job_id)
+    assert full.state == RecordState.done, full.error
+    packaged = collection("jobs").get(full.scheduled_job_id)
+    cover = Path(packaged["file_paths"]["thumbnail"])
+    assert cover.parent == Path(full.outputs[0]).parent
+    assert cover.read_bytes() == preview
+    assert thumbnails.chosen_youtube_option(video, variants) == "C"
+    assert opening.read_bytes() == original_opening
 
 
 async def test_native_revision_is_revalidated_after_waiting_for_render_slot(profile, monkeypatch):

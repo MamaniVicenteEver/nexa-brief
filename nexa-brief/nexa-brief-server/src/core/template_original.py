@@ -223,7 +223,7 @@ async def ensure_assets(template_id: str, niche_cfg: NicheConfig) -> OriginalAss
                                                        filename=f"{template_id}{path.suffix}", label=f"{name} (fondo)")
         assets.image_asset_id = image.asset_id
 
-    _store().put(template_id, assets.model_dump())
+    _store().put(template_id, {**(saved or {}), **assets.model_dump()})
     logger.info("template_original_assets", template_id=template_id, **assets.model_dump())
     return assets
 
@@ -235,13 +235,23 @@ def publish_path(template_id: str) -> Path | None:
     return root / PUBLISH_FILE if root else None
 
 
+def _publication_body(template_id: str) -> dict[str, Any]:
+    saved = _store().get(template_id) or {}
+    if isinstance(saved.get("publication"), dict):
+        return saved["publication"]
+    path = publish_path(template_id)
+    if path is None or not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def read_publish(template_id: str) -> DraftDetails | None:
     """Los textos guardados de la plantilla, o None si todavía no tiene (o el archivo no es válido)."""
     path = publish_path(template_id)
-    if path is None or not path.is_file():
-        return None
     try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw = _publication_body(template_id)
+        if not raw:
+            return None
         return DraftDetails.model_validate({
             k: v for k, v in raw.items()
             if k not in ("schema", "template_id", "profile", "thumbnail_texts", "thumbnail_selected")
@@ -254,10 +264,8 @@ def read_publish(template_id: str) -> DraftDetails | None:
 def read_thumbnail_texts(template_id: str) -> dict[str, str]:
     """Thumbnail copy from newer publish.json files; old files simply return {}."""
     path = publish_path(template_id)
-    if path is None or not path.is_file():
-        return {}
     try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw = _publication_body(template_id)
         values = raw.get("thumbnail_texts") or {}
         if not isinstance(values, dict):
             return {}
@@ -275,10 +283,8 @@ def read_thumbnail_texts(template_id: str) -> dict[str, str]:
 def read_thumbnail_selection(template_id: str) -> str:
     """Selected A/B option from newer publish.json files; legacy files default to A."""
     path = publish_path(template_id)
-    if path is None or not path.is_file():
-        return "A"
     try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw = _publication_body(template_id)
         selected = raw.get("thumbnail_selected")
         return selected if selected in ("A", "B") else "A"
     except Exception:
@@ -324,6 +330,12 @@ def write_publish(
         body["thumbnail_texts"] = texts
     if thumbnail_selected in ("A", "B"):
         body["thumbnail_selected"] = thumbnail_selected
+    from src.config.settings import settings
+    from src.config.profile_layout import layout_for_settings
+    if layout_for_settings(settings).schema_version >= 2:
+        saved = _store().get(template_id) or {}
+        _store().put(template_id, {**saved, "publication": body})
+        return None
     path.write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return path
 

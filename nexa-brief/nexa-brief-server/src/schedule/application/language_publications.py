@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from src.core import job_tracker, publication_destinations as destinations
+from src.core.categories import category_path_for
 from src.core.data import collection
 from src.core.explainer.catalog import get_video
 from src.core.explainer.editions.packaging import approved, resolve_video
@@ -41,9 +42,14 @@ def _anchor(job_id: str) -> dict:
     return record
 
 
+def _category(job: dict) -> str:
+    raw = job.get("category") or ""
+    return destinations.category_key(category_path_for(raw) or raw)
+
+
 def candidates(job_id: str, facade) -> dict:
     anchor = _anchor(job_id)
-    category = destinations.category_key(anchor.get("category") or "")
+    category = _category(anchor)
     assignments = destinations.options(category, facade.list_accounts())
     recordings = []
     for job in sorted(_records(anchor), key=lambda row: row.get("updated_at", ""), reverse=True):
@@ -69,7 +75,7 @@ def candidates(job_id: str, facade) -> dict:
 
 def validate_delivery(job: dict, entry, facade) -> None:
     locale = validate_recording(job)
-    selection = destinations.read(job.get("category") or "").get(locale, [])
+    selection = destinations.read(_category(job)).get(locale, [])
     if {"platform": entry.platform, "target_id": entry.series_target_id} not in selection:
         raise ValueError("El destino dejó de estar asignado al idioma de esta grabación.")
     account = destinations.account_identity(facade.list_accounts(), entry.platform, entry.series_target_id)
@@ -81,7 +87,7 @@ async def prepare_plan(anchor_job_id: str, deliveries: list[dict], facade, *, bu
     anchor = _anchor(anchor_job_id)
     eligible = {job["job_id"]: job for job in _records(anchor)}
     accounts = facade.list_accounts()
-    assigned = destinations.read(anchor.get("category") or "")
+    assigned = destinations.read(_category(anchor))
     admitted = []
     identities = set()
     for item in deliveries:
@@ -89,7 +95,7 @@ async def prepare_plan(anchor_job_id: str, deliveries: list[dict], facade, *, bu
         if not job:
             raise ValueError("Cada grabación debe pertenecer al mismo episodio.")
         locale = validate_recording(job)
-        if destinations.category_key(job.get("category") or "") != destinations.category_key(anchor.get("category") or ""):
+        if _category(job) != _category(anchor):
             raise ValueError("La grabación pertenece a otra categoría.")
         platform, target_id = item["platform"], item["target_id"]
         if {"platform": platform, "target_id": target_id} not in assigned.get(locale, []):

@@ -302,7 +302,7 @@ class RecordJob:
     publish_result: dict[str, Any] | None = None            # el primero (compatibilidad)
     publish_results: list[dict[str, Any]] = field(default_factory=list)
     render_seconds: float | None = None   # cuánto tardó la grabación (render + copia)
-    thumbnail: str | None = None          # miniatura elegida ("A" introv1 / "B" introv2); None = la del paquete
+    thumbnail: str | None = None          # opción guardada para esta grabación
     progress: float = 0.0                  # fracción global de los formatos solicitados
     progress_format: str | None = None
     progress_phase: str | None = None      # capturing | encoding
@@ -433,9 +433,6 @@ class ExplainerRecorder:
             for job in self._jobs.values()
         ):
             raise ValueError("Espera a que termine la grabación de esta edición antes de crear otra")
-        if thumbnail is not None:
-            thumbnails.choose(video, thumbnail)   # ThumbnailError (ValueError) si no está disponible
-
         job = RecordJob(
             job_id=uuid.uuid4().hex[:12],
             video_id=video.video_id,
@@ -454,11 +451,32 @@ class ExplainerRecorder:
             publication_hold=publication_hold,
             cards=cards,
         )
+        from src.core.prepared_video_deletion import writing
+
+        # Keep the lease from submission through completion, across API/worker processes.
+        lease = writing(video.video_id)
+        lease.__enter__()
+        try:
+            variants = thumbnails.youtube_specs(video) if duration == "full" or thumbnail is not None else {}
+            if variants:
+                if thumbnail is not None:
+                    thumbnails.choose_youtube(video, thumbnail, variants)
+                job.thumbnail = thumbnails.chosen_youtube_option(video, variants)
+            elif thumbnail is not None:
+                thumbnails.choose(video, thumbnail)
+            task = asyncio.create_task(self._run(job, video))
+        except BaseException:
+            lease.__exit__(None, None, None)
+            raise
         self._jobs[job.job_id] = job
-        task = asyncio.create_task(self._run(job, video))
         self._tasks.add(task)
         task.add_done_callback(self._tasks.discard)
+        task.add_done_callback(lambda _: lease.__exit__(None, None, None))
         return job
+
+    def forget_jobs_for_video(self, video_id: str) -> None:
+        for job_id in [job.job_id for job in self._jobs.values() if job.video_id == video_id]:
+            self._jobs.pop(job_id, None)
 
     async def wait(self, job_id: str) -> RecordJob:
         """Espera a que un job termine (útil en tests y scripts)."""
@@ -648,7 +666,10 @@ class ExplainerRecorder:
                                      log_id=job.log_id, duration=job.duration, locale=video.locale,
                                      revision=video.revision, title=video.youtube_title or video.title)
 
-        if managed_v3 and (bundled or video.design in RECORDING_FORMATS):
+        variants = thumbnails.youtube_specs(video)
+        if variants and profile_layout.schema_version >= 3:
+            thumbnail_dir = next(iter(format_paths.values())).parent
+        elif managed_v3 and (bundled or video.design in RECORDING_FORMATS):
             thumbnail_dir = out_dir
         elif profile_layout.schema_version >= 3 and video.edition_path is not None:
             # A later A/B/C choice must not replace a thumbnail already queued
@@ -657,7 +678,17 @@ class ExplainerRecorder:
         else:
             thumbnail_dir = preview_directory(video.path) if profile_layout.schema_version >= 3 else out_dir
         thumbnail_dir.mkdir(parents=True, exist_ok=True)
-        thumbnail = await self._thumbnail(video, thumbnail_dir, job.formats)
+        if variants:
+            from src.core.explainer import static_thumbnails
+
+            selection = job.thumbnail or thumbnails.chosen_youtube_option(video, variants)
+            thumbnail = await asyncio.to_thread(static_thumbnails.export, video, variants, selection, thumbnail_dir)
+            if thumbnail is None:
+                raise RenderError("No se pudo exportar la miniatura de YouTube elegida")
+            if "9x16" in job.formats:
+                await self._portrait_thumbnail(video, thumbnail_dir, job.formats, thumbnails.chosen_option(video))
+        else:
+            thumbnail = await self._thumbnail(video, thumbnail_dir, job.formats)
         job.scheduled_job_id = await self._register_for_scheduling(
             video, out_dir, job.formats, job.render_seconds, thumbnail, recording_id=recording_id,
             format_paths=format_paths if profile_layout.schema_version >= 3 else None,
@@ -767,7 +798,13 @@ class ExplainerRecorder:
         dest = out_dir / "thumbnail.jpg"
         shutil.copy2(thumbnails.thumbnail_file(video, option), dest)
         shutil.copy2(dest, out_dir / "thumbnail-16x9.jpg")
-        if "9x16" in formats and "orientation" in inspect.signature(self._render_thumbnail).parameters:
+        await self._portrait_thumbnail(video, out_dir, formats, option)
+        return dest
+
+    async def _portrait_thumbnail(self, video, out_dir, formats, option):
+        if ("9x16" in formats and self._render_thumbnail is not None
+                and "orientation" in inspect.signature(self._render_thumbnail).parameters
+                and option in thumbnails.intro_specs(video)):
             try:
                 await self._render_thumbnail(video, (option,), orientation="9x16")
                 shutil.copy2(
@@ -776,7 +813,6 @@ class ExplainerRecorder:
             except thumbnails.ThumbnailError as exc:
                 # La publicación obtiene un cuadro de la intro del MP4 si falla esta captura.
                 logger.warning("explainer_portrait_thumbnail_failed", video_id=video.video_id, error=str(exc))
-        return dest
 
     async def _register_for_scheduling(
         self, video: ExplainerVideo, out_dir: Path, formats: tuple[str, ...], render_seconds: float,

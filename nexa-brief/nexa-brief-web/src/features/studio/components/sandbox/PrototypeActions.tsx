@@ -25,7 +25,7 @@ export function PrototypeActions({
   const { editor } = studio;
   const req = studio.requirements.data;
   const draft = editor.draft;
-  const missingThumbnails = !!draft && (!!draft.thumbnailError || !draft.thumbnails?.urls?.[draft.thumbnails.selected]);
+  const missingThumbnails = !!draft && !draft.thumbnails?.options?.[draft.thumbnails.selected]?.text?.trim();
 
   if (editor.step === "busy") {
     return (
@@ -95,7 +95,7 @@ export function PrototypeActions({
         )}
       </div>
       {editor.step === "prepared" && missingThumbnails && (
-        <p role="status" className="text-[11.5px] text-nb-mute">Prepara las miniaturas de los cinco destinos para habilitar la grabación.</p>
+        <p role="status" className="text-[11.5px] text-nb-mute">Elige una miniatura con texto antes de grabar.</p>
       )}
       {editor.step === "prepared" && (
         <SongNotesField value={editor.songNotes} onChange={editor.setSongNotes} />

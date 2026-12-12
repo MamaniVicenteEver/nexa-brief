@@ -7,6 +7,7 @@ import { EditionBatch } from "@/features/editorial/EditionBatch";
 import { EditionRequest } from "@/features/editorial/EditionRequest";
 import { useVisualStyles } from "@/features/showcase/hooks/useVisualStyles";
 import { isHumanReviewPending, isReviewDemo } from "@/features/templates/lib/preparation-items";
+import { DeletePreparedVideoDialog } from "@/features/video-projects/components/DeletePreparedVideoDialog";
 import { resolveApiUrl } from "@/infrastructure/api/http-client";
 import { cn } from "@/lib/utils";
 import { MediaPlayerModal } from "@/shared/components/media/MediaPlayerModal";
@@ -29,6 +30,7 @@ import {
   useLocalizationPreflight,
   useLocalizations,
 } from "../hooks/useLocalizations";
+import { useInvalidateDeletedExplainer } from "../hooks/useExplainer";
 import type { ExplainerVideo, ThumbnailPreview } from "../types";
 import { ExplainerStudioSidebar } from "./ExplainerStudioSidebar";
 import { ThumbnailArtwork } from "./ThumbnailArtwork";
@@ -57,7 +59,13 @@ function playableComponentUrl(url: string): string {
 
 /** Tarjeta de un video del explainer, como las plantillas de NodeMotion: cuadro
  * portada y, al hacer clic, el modal con el reproductor, los textos y las acciones. */
-export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
+export function ExplainerVideoCard({
+  video,
+  canRequestDeletion = false,
+}: {
+  video: ExplainerVideo;
+  canRequestDeletion?: boolean;
+}) {
   const t = useTranslations("templates");
   const tx = useTranslations("explainer");
   const editorialText = useTranslations("editorial");
@@ -163,6 +171,24 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
     video.videoId,
   );
   const recorded = video.rendered.length > 0;
+  const invalidateDeleted = useInvalidateDeletedExplainer();
+  const showDeletion = canRequestDeletion && !recorded && !video.demo;
+  const withDeletion = (player: React.ReactNode) => (
+    <div className="group relative h-full min-w-0">
+      {player}
+      {showDeletion && (
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex aspect-[1.65] items-center justify-center">
+          <DeletePreparedVideoDialog
+            kind="explainer"
+            projectId={video.videoId}
+            name={video.youtubeTitle || video.title}
+            className="pointer-events-auto ml-14 flex size-12 items-center justify-center rounded-full bg-black/80 text-xl text-white opacity-0 backdrop-blur-sm transition-opacity hover:bg-red-700 focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"
+            onDeleted={() => invalidateDeleted(video.videoId)}
+          />
+        </div>
+      )}
+    </div>
+  );
   const badge = video.scriptReviewRequired
     ? tx("studio.scriptReview")
     : isReviewDemo(video) || isHumanReviewPending(video.status)
@@ -175,6 +201,9 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
             ? t("prep.statusRendered")
             : t("prep.statusReady");
 
+  const poster = video.thumbnails?.options.find(
+    (option) => option.option === video.thumbnails.chosen,
+  )?.previewUrl ?? video.posterUrl;
   const trigger = (
     <button
       type="button"
@@ -188,10 +217,10 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
         {/* La portada (imagen liviana). El video se reproduce con sonido en el modal:
             cargar el motor en vivo en cada tarjeta es pesado y el navegador puede
             bloquear su autoplay dentro de un iframe de otro origen. */}
-        {video.posterUrl ? (
+        {poster ? (
           // biome-ignore lint/performance/noImgElement: portada servida por el backend, sin optimizar
           <img
-            src={video.posterUrl}
+            src={poster}
             alt={video.title}
             loading="lazy"
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -206,8 +235,13 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
             className="pointer-events-none size-full border-0"
           />
         )}
-        <span className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-          <span className="flex size-12 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm">
+        <span className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
+          <span
+            className={cn(
+              "flex size-12 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm",
+              showDeletion && "-translate-x-7",
+            )}
+          >
             <Play className="size-5 fill-current" />
           </span>
         </span>
@@ -257,7 +291,7 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
   );
 
   if (video.scriptReviewRequired) {
-    return (
+    return withDeletion(
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>{trigger}</DialogTrigger>
         <DialogContent className="flex max-h-[90dvh] w-[96vw] max-w-[96vw] flex-col overflow-hidden p-5 sm:max-w-6xl">
@@ -276,14 +310,14 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
             />
           </div>
         </DialogContent>
-      </Dialog>
+      </Dialog>,
     );
   }
 
   // El mismo reproductor que NodeMotion (play/pausa, barra de tiempo, ±5 s, volumen,
   // pantalla completa, móvil/desktop). Los controles los implementa el motor del kit
   // (engine/player.js) con ?controls=1, para todos los diseños por igual.
-  return (
+  return withDeletion(
     <MediaPlayerModal
       open={open}
       onOpenChange={(next) => {
@@ -293,7 +327,9 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
       trigger={trigger}
       title={
         thumbnailPreview
-          ? `${video.title} · Miniatura ${thumbnailPreview.option}`
+          ? `${video.title} · ${thumbnailPreview.relatedIntro
+            ? tx("studio.package.relatedIntro")
+            : `Miniatura ${thumbnailPreview.option}`}`
           : selectingAll
             ? editorialText("allEditions")
             : selectingPair
@@ -543,6 +579,6 @@ export function ExplainerVideoCard({ video }: { video: ExplainerVideo }) {
         ) : null
       }
       onCloseStagePreview={() => setThumbnailPreview(null)}
-    />
+    />,
   );
 }

@@ -249,8 +249,9 @@ def get_template_preview_assets(template_id: str) -> dict[str, Path | None]:
             None,
         )
 
+    from src.core.draft_thumbnail_delivery import card_path
     return {
-        "image": first_existing(
+        "image": card_path(template_id) or first_existing(
             ("card-poster.webp", "bg.png", "bg.jpg", "cover.jpg", "angel.jpg"),
             _IMAGE_SUFFIXES,
         ),
@@ -384,6 +385,9 @@ def resolve_template_content(path: Path) -> bytes | Path | None:
 
 def get_template_asset_relative_path(template_id: str, path: Path) -> str:
     """Keep public demo URLs stable when the physical resource is shared."""
+    from src.core.draft_thumbnail_delivery import card_path
+    if card_path(template_id) == path:
+        return "card-poster.webp"
     root = get_template_asset_dir(template_id)
     if root is not None and path.is_relative_to(root):
         return path.relative_to(root).as_posix()

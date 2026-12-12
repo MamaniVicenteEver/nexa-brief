@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import re
 import uuid
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +15,36 @@ from src.config.settings import settings
 from src.core.data import collection, documents
 
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$")
+
+
+_catalog_read: ContextVar[dict | None] = ContextVar("content_catalog_read", default=None)
+
+
+@contextmanager
+def recording_catalog_snapshot():
+    """Share registry reads during a synchronous catalog scan."""
+    if _catalog_read.get() is not None or layout_for_settings(settings).schema_version < 3:
+        yield
+        return
+    token = _catalog_read.set({})
+    try:
+        yield
+    finally:
+        _catalog_read.reset(token)
+
+
+def _catalog_get(name, key, *, document=False):
+    snapshot = _catalog_read.get()
+    store = documents(name) if document else collection(name)
+    if snapshot is None:
+        return store.get(key)
+    if name not in snapshot:
+        if document:
+            snapshot[name] = store.all_documents()
+        else:
+            key_field = {"content_videos": "video_id", "content_resources": "asset_id"}[name]
+            snapshot[name] = {row[key_field]: row for row in store.list() if key_field in row}
+    return snapshot[name].get(key)
 
 
 def _id(value: str, name: str) -> str:
@@ -124,7 +156,7 @@ def resolve_resource(asset_id: str) -> Path | None:
     """Resuelve exclusivamente recursos registrados en el perfil seleccionado."""
     _layout()
     _id(asset_id, "asset_id")
-    record = collection("content_resources").get(asset_id)
+    record = _catalog_get("content_resources", asset_id)
     if record is None:
         return None
     key, path = _resource_path(record["storage_key"])
@@ -132,7 +164,7 @@ def resolve_resource(asset_id: str) -> Path | None:
         return path
     # Older migrations retained some registered resource keys after moving the
     # corresponding media. Resolve only an exact, profile-local recorded alias.
-    alias = documents("legacy_path_aliases").get(hashlib.sha256(key.encode()).hexdigest())
+    alias = _catalog_get("legacy_path_aliases", hashlib.sha256(key.encode()).hexdigest(), document=True)
     if alias is None:
         return path
     if not isinstance(alias, dict) or alias.get("legacy_key") != key:
@@ -153,9 +185,9 @@ def get_video_details(video_id: str) -> dict | None:
     """Read only a registered video's details, without resources or logs."""
     _layout()
     _id(video_id, "video_id")
-    if collection("content_videos").get(video_id) is None:
+    if _catalog_get("content_videos", video_id) is None:
         return None
-    return documents("content_video_details").get(video_id)
+    return _catalog_get("content_video_details", video_id, document=True)
 
 
 def get_video(video_id: str) -> dict | None:

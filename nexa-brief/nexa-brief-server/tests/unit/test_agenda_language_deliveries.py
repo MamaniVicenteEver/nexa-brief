@@ -78,6 +78,8 @@ async def test_multilingual_api_queues_a_full_video_and_shorts_with_independent_
     for job_id, locale, fmt, size in (
         ("render-es", "es-419", "16x9", "160x90"),
         ("render-en", "en-US", "9x16", "90x160"),
+        ("render-pt", "pt-BR", "9x16", "90x160"),
+        ("render-zh", "zh-CN", "16x9", "160x90"),
     ):
         recording = settings.renders_dir / f"{job_id}.mp4"
         process = await asyncio.create_subprocess_exec(
@@ -104,6 +106,8 @@ async def test_multilingual_api_queues_a_full_video_and_shorts_with_independent_
         {"platform": "youtube", "target_id": "yt-es", "alias": "spanish", "status": "ok"},
         {"platform": "youtube", "target_id": "yt-en", "alias": "english", "status": "ok"},
         {"platform": "tiktok", "target_id": "tt-en", "alias": "english-tt", "status": "ok"},
+        {"platform": "tiktok", "target_id": "tt-pt", "alias": "portuguese", "status": "ok"},
+        {"platform": "youtube", "target_id": "yt-zh", "alias": "mandarin", "status": "ok"},
     ]
     facade = SimpleNamespace(list_accounts=lambda: accounts, video_series_capabilities=AsyncMock(
         return_value={"max_duration_ms": 180000, "privacy": ["private"]},
@@ -116,17 +120,23 @@ async def test_multilingual_api_queues_a_full_video_and_shorts_with_independent_
              "format": "9x16", "first": "2099-12-12T10:00", "privacy": "private",
              "split": True, "count": 2, "overrides": {"2": "2099-12-13T18:30"}}
     tiktok = {**parts, "target_id": "tt-en", "platform": "tiktok", "first": "2099-12-12T11:00"}
-    plan = {"job_id": "render-es", "deliveries": [full, parts, tiktok]}
+    portuguese = {**tiktok, "job_id": "render-pt", "target_id": "tt-pt", "first": "2099-12-12T12:00",
+                  "overrides": {}}
+    mandarin = {**full, "job_id": "render-zh", "target_id": "yt-zh", "first": "2099-12-12T13:00"}
+    plan = {"job_id": "render-es", "deliveries": [full, parts, tiktok, portuguese, mandarin]}
 
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         saved = await client.put("/language-destinations/nodetech", json={"assignments": {
             "es-419": [{"platform": "youtube", "target_id": "yt-es"}],
             "en-US": [{"platform": "youtube", "target_id": "yt-en"}, {"platform": "tiktok", "target_id": "tt-en"}],
+            "pt-BR": [{"platform": "tiktok", "target_id": "tt-pt"}],
+            "zh-CN": [{"platform": "youtube", "target_id": "yt-zh"}],
         }})
         assert saved.status_code == 200, saved.text
         preview = await client.post("/language-publications/preview", json=plan)
         assert preview.status_code == 200, preview.text
-        assert [row["draft"]["short"] for row in preview.json()] == [False, True, False]
+        assert [row["locale"] for row in preview.json()] == ["es-419", "en-US", "en-US", "pt-BR", "zh-CN"]
+        assert [row["draft"]["short"] for row in preview.json()] == [False, True, False, False, False]
         prepared = await client.post("/language-publications/prepare", json=plan)
         assert prepared.status_code == 202, prepared.text
         for delivery, row in zip(plan["deliveries"], prepared.json()):
@@ -142,12 +152,15 @@ async def test_multilingual_api_queues_a_full_video_and_shorts_with_independent_
     entries = scheduled.json()
     assert [(row["account_alias"], row["series_part"]) for row in entries] == [
         ("spanish", 1), ("english", 1), ("english", 2), ("english-tt", 1), ("english-tt", 2),
+        ("portuguese", 1), ("portuguese", 2), ("mandarin", 1),
     ]
     assert [row["scheduled_at"] for row in entries] == [
         "2099-12-12T13:00:00+00:00", "2099-12-12T14:00:00+00:00", "2099-12-13T22:30:00+00:00",
         "2099-12-12T15:00:00+00:00", "2099-12-13T22:30:00+00:00",
+        "2099-12-12T16:00:00+00:00", "2099-12-12T18:00:00+00:00", "2099-12-12T17:00:00+00:00",
     ]
     episode, = agenda.list_agenda().episodes
     assert [(event.locale, event.part) for event in episode.publication_events] == [
-        ("es-419", None), ("en-US", 1), ("en-US", 1), ("en-US", 2), ("en-US", 2),
+        ("es-419", None), ("en-US", 1), ("en-US", 1), ("pt-BR", 1), ("zh-CN", None),
+        ("pt-BR", 2), ("en-US", 2), ("en-US", 2),
     ]

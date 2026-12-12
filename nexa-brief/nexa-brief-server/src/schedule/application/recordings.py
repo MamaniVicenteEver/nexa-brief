@@ -17,6 +17,7 @@ from src.core.explainer.batches import scheduled_time
 from src.core.explainer.catalog import get_video, list_videos
 from src.core.explainer.runtime import named_lock
 from src.core.explainer.native_playback import RECORDING_FORMATS
+from src.schedule.adapters import nodemotion
 from src.schedule.application import workflows
 from src.schedule.application.agenda import matches_category
 
@@ -37,6 +38,8 @@ class RecordingCandidate(BaseModel):
     thumbnail_url: str | None = None
     reusable_job_id: str | None = None
     workflow_id: str | None = None
+    motion_revision: str | None = Field(default=None, exclude=True)
+    demo: bool = False
 
 
 class CandidatePage(BaseModel):
@@ -140,12 +143,15 @@ def _inventory(recorder, formats: list[RenderFormat]) -> list[RecordingCandidate
     # Share them only during this scan; the next request sees later changes.
     from src.core.explainer.production_templates import catalog_definition_snapshot
 
-    with catalog_definition_snapshot():
+    from src.core.content_registry import recording_catalog_snapshot
+
+    with catalog_definition_snapshot(), recording_catalog_snapshot():
         return _inventory_snapshot(recorder, formats)
 
 
 def _inventory_snapshot(recorder, formats: list[RenderFormat]) -> list[RecordingCandidate]:
-    active = {job.video_id for job in recorder.list_jobs(active=True)}
+    active = {job.video_id for job in recorder.list_jobs(active=True)
+              if getattr(getattr(job, "state", None), "value", None) in {"queued", "rendering", "publishing"}}
     reservations = {
         row["video_id"]: row["workflow_id"] for row in workflows.list_workflows()
         if row.get("video_id") and row.get("record_state") in {"scheduled", "waiting_preparation", "dispatching", "recording"}
@@ -180,15 +186,35 @@ def _inventory_snapshot(recorder, formats: list[RenderFormat]) -> list[Recording
             workflow_id=workflow_id, reusable_job_id=reusable, formats=allowed,
             thumbnail_url=_poster(video),
         ))
+    for draft in nodemotion.list_drafts():
+        reservation = reservations.get(draft.draft_id)
+        if reservation:
+            status, reason = "reserved", "El proyecto ya tiene una grabación programada."
+        elif draft.state != "ready":
+            status = draft.state
+            reason = draft.reason or "El proyecto requiere una revisión en Studio."
+        elif not set(formats) <= set(draft.formats):
+            status, reason = "unsupported_format", "La plantilla no admite todos los formatos elegidos."
+        else:
+            status, reason = "ready", None
+        candidates.append(RecordingCandidate(
+            candidate_id=_candidate_id(draft.draft_id), video_id=draft.draft_id, title=draft.title,
+            category=draft.category, design_id=draft.design, status=status, reason=reason,
+            eligible=reason is None, formats=list(draft.formats), workflow_id=reservation,
+            motion_revision=draft.revision, demo=draft.demo,
+        ))
     return sorted(candidates, key=lambda item: (item.category, item.title.casefold(), item.candidate_id))
 
 
 def list_candidates(recorder, *, query: str | None, category: str | None, include_blocked: bool,
-                    offset: int, limit: int) -> CandidatePage:
+                    offset: int, limit: int, ready_only: bool = False) -> CandidatePage:
     term = (query or "").strip().casefold()
+    from src.schedule.application.inventory import recording_candidates
+
     candidates = [
-        row for row in _inventory(recorder, ["9x16"])
-        if (include_blocked or row.eligible) and matches_category(row.category, category)
+        row for row in recording_candidates(recorder)
+        if (include_blocked or row.eligible) and (not ready_only or row.status == "ready")
+        and matches_category(row.category, category)
         and (not term or term in " ".join((row.title, row.category, row.design_id, row.video_id)).casefold())
     ]
     return CandidatePage(candidates=candidates[offset:offset + limit], total=len(candidates), offset=offset, limit=limit)
@@ -249,8 +275,16 @@ async def _materialize(row: dict, producer) -> None:
             item.update(workflow_id=attached["workflow_id"], status="scheduled")
             changed = True
             continue
-        video = get_video(item["video_id"])
-        if video is None or not video.ready or recording_revision(video) != item["revision"]:
+        motion_revision = item.get("motion_revision")
+        if motion_revision:
+            try:
+                motion_row = nodemotion.require_revision(item["video_id"], motion_revision)
+            except ValueError as exc:
+                item.update(status="excluded", reason=str(exc))
+                changed = True
+                continue
+        video = get_video(item["video_id"]) if not motion_revision else None
+        if not motion_revision and (video is None or not video.ready or recording_revision(video) != item["revision"]):
             item.update(status="excluded", reason="La revisión aprobada del video cambió.")
             changed = True
             continue
@@ -259,6 +293,9 @@ async def _materialize(row: dict, producer) -> None:
                         and old.get("record_state") == "none"), None)
         metadata = {"recording_batch_id": row["batch_id"], "recording_order": index,
                     "recording_revision": item["revision"]}
+        if motion_revision:
+            metadata.update(motion_draft_id=item["video_id"], motion_revision=motion_revision,
+                            motion_demo=bool(motion_row.get("original")))
         if item.get("reusable_job_id"):
             metadata.update(reuse_recording_id=item["reusable_job_id"])
         if related:
@@ -308,10 +345,12 @@ async def create_batch(body: RecordingRequest, recorder, producer, *, origin: st
                 raise ValueError("El lote no contiene videos disponibles para grabar")
             items = []
             for candidate in preview.items:
-                video = get_video(candidate.video_id) if candidate.eligible else None
+                motion_revision = candidate.motion_revision if candidate.eligible else None
+                video = get_video(candidate.video_id) if candidate.eligible and not motion_revision else None
                 items.append({
                     "candidate_id": candidate.candidate_id, "video_id": candidate.video_id,
-                    "status": "pending" if video else "excluded", "reason": candidate.reason,
+                    "status": "pending" if video or motion_revision else "excluded", "reason": candidate.reason,
+                    "motion_revision": motion_revision,
                     "reusable_job_id": candidate.reusable_job_id, "revision": recording_revision(video) if video else None,
                 })
             now = datetime.now(timezone.utc).isoformat()
@@ -319,4 +358,7 @@ async def create_batch(body: RecordingRequest, recorder, producer, *, origin: st
                    "items": items, "origin": origin, "actor": actor, "created_at": now, "updated_at": now}
             await batches.insert(row)
         await _materialize(row, producer)
+        from src.schedule.application.inventory import invalidate_recordings
+
+        invalidate_recordings()
         return get_batch(batch_id)

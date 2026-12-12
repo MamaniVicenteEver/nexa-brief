@@ -208,6 +208,7 @@ def test_tool_registration_contains_contract(tmp_path, monkeypatch):
         "schedule_image_post",
         "schedule_cancel_image_delivery",
         "schedule_list_episodes",
+        "schedule_category_counts",
         "schedule_get_episode",
         "schedule_get_capabilities",
         "schedule_preview_request",

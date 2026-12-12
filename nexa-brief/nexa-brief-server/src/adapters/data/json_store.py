@@ -365,6 +365,10 @@ class JsonDataStore:
             path = data_directory() / "schedule" / f".{name.replace(':', '-')}.lock"
         elif re.fullmatch(r"content-video-[A-Za-z0-9_-]{1,128}", name):
             path = data_directory() / "content" / f".{name}.lock"
+        elif re.fullmatch(r"draft-recording-[A-Za-z0-9_-]{1,128}", name):
+            path = data_directory() / "drafts" / f".{name}.lock"
+        elif re.fullmatch(r"thumbnail-[a-f0-9]{64}", name):
+            path = data_directory() / "drafts" / f".{name}.lock"
         elif name == "showcase":
             path = data_directory() / "showcase" / ".coordination.lock"
         elif name == "sandbox-preparations":
@@ -376,6 +380,7 @@ class JsonDataStore:
             path = data_directory() / "library" / f".{name}.lock"
         elif (name == "promo-host-preparation"
               or re.fullmatch(r"promo-chat-[a-f0-9]{32}", name)
+              or re.fullmatch(r"promo-original-[A-Za-z0-9_-]{1,128}", name)
               or re.fullmatch(r"promo-chat-import-[A-Za-z0-9][A-Za-z0-9_-]{0,127}", name)):
             path = data_directory() / "promos" / f".{name}.lock"
         else:

@@ -188,6 +188,23 @@ def get_entry(design_id: str, entry_id: str, estilo: str | None = None, format: 
     return _call(service.entry, design_id, entry_id, estilo, format)
 
 
+@router.get("/rough/cover-samples/{component}", dependencies=[Depends(require_internal)])
+def rough_cover_sample(component: str):
+    from src.core.explainer import native_covers, static_thumbnails
+
+    demo, covers = static_thumbnails.showcase_covers()
+    try:
+        if spec := covers.get(component):
+            return Response(
+                native_covers.youtube_cover_jpeg(demo, static_thumbnails.FONTS, spec),
+                media_type="image/jpeg",
+                headers={"Cache-Control": "private, max-age=300"},
+            )
+    except (OSError, ValueError):
+        pass
+    raise HTTPException(404, "Miniatura de muestra no disponible")
+
+
 @router.get("/{design_id}/files/{path:path}")
 def file(design_id: str, path: str, request: Request, service: ShowcaseService = Depends(get_showcase_service)):
     target = _call(service.file, design_id, path)
