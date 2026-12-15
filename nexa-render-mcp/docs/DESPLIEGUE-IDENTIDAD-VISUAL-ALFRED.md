@@ -28,15 +28,8 @@ La versión `20261215-v1` actualizó API y MCP. El checkout activo de Alfred ten
 
 Las pruebas directas de producción comprobaron 10 categorías, 70 plantillas, los filtros, el banner V4 de Rough y su receta de miniaturas. Se verificaron los metadatos OAuth y el rechazo de llamadas sin autenticar en el endpoint de MCP. Dentro del contenedor de MCP, un cliente desechable ejecutó llamadas autenticadas por el protocolo MCP contra la API de producción. Probó los filtros de la tabla y obtuvo 388 componentes de Atlas `v3-cine` en 16:9 al solicitarlos. La Web, la API de desarrollo y los cambios locales del checkout conservaron su estado.
 
-## Registro y reversión
+## Código y documentación en la rama
 
-Alfred conserva los archivos y el registro de la versión en `~/.local/state/nexa-brief/releases/visual-identity-20261215-v1/`. `images.json` guarda los IDs completos de las imágenes anteriores y las instaladas. `apply.log` registra la actividad previa, la actualización y las pruebas de producción. `verification.log` registra la comprobación posterior de las listas y de `include_components=false`. Los archivos de código y metadatos incorporados se encuentran en `api/rootfs` y `mcp/rootfs`.
+La API, el MCP, sus pruebas y las fichas de diseño están en la rama `refactor/mcp-design-skills-flow` de Alfred. El Compose de la API monta el directorio del repositorio `nexa-branding` en `/app/nexa-branding` en modo de solo lectura. Así, la API consulta la fuente de los datos de marca y las recetas del repositorio.
 
-Si hace falta revertir, ejecuta este comando desde Alfred. El script comprueba la actividad y la correspondencia de las imágenes antes de restaurar solo API y MCP con sus archivos Compose activos.
-
-```bash
-release_dir="$HOME/.local/state/nexa-brief/releases/visual-identity-20261215-v1"
-python3 "$release_dir/rollout.py" rollback 20261215-v1
-```
-
-La implementación de identidad visual y la documentación están integradas en esta rama. El Compose de la API monta el directorio del repositorio `nexa-branding` en `/app/nexa-branding` en modo de solo lectura. Al reconstruir la API, se conserva así una sola fuente para los datos de marca y las recetas. Antes de recrear servicios, comprueba la configuración Compose activa y los trabajos en curso. La versión `20261215-v1` sigue registrada en su directorio de la versión.
+La actualización del 15 de diciembre quedó registrada en este documento. Las etiquetas de imagen de la tabla identifican las imágenes anteriores guardadas en Docker. Antes de reconstruir o recrear servicios, comprueba la configuración Compose activa y los trabajos en curso.
