@@ -50,6 +50,13 @@ Configure a Cloudflare tunnel hostname pointing to `http://127.0.0.1:8780`. A co
 
 To integrate a design, implement its backend adapter, register it in `enabled.json`, and validate its design-specific scene contract. Restart or rebuild the relevant services only after checking active work and compatibility.
 
+## Visual identity
+
+The `v2_get_visual_identity` tool queries the backend visual identity API. It accepts
+a category, a template, or lists of either. Components are included only when
+`include_components=true`. Examples and the Alfred deployment record are in
+[Identidad visual en Alfred](docs/DESPLIEGUE-IDENTIDAD-VISUAL-ALFRED.md).
+
 ## Tests
 
 ```bash

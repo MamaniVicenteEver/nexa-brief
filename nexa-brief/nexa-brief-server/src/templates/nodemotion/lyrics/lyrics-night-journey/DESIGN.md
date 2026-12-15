@@ -64,3 +64,31 @@ Transiciones y animaciones CSS registradas en el código:
 ## Miniaturas: revisión de fidelidad
 
 Fuente: Noto Serif Display 800 normal. Fondo de respaldo #0B2B4F; título #FFF3DC; «LETRAS» #F0955A. Medio original por defecto: `assets/path.mp4`; se conserva el medio con una capa negra del 20%. Las dos opciones comparten estilo y paleta y permiten cambiar imagen o fotograma. Las fuentes de color fijo provienen del CSS original; los colores configurables siguen el config activo.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-night-journey`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Noto Serif Display | Noto Serif Display |
+| Peso | 800 | 800 |
+| Estilo tipográfico | normal | normal |
+- **Roles compartidos:** `{"background": "night", "foreground": "texttop", "accent": "textbottom", "subtitle": "textbottom"}`.
+- **Colores de respaldo:** `{"background": "#0B2B4F", "foreground": "#FFF3DC", "accent": "#F0955A"}`.
+- **Estilo del renderer:** `night`.
+- **Tratamiento propio:** [thumbnail-style.json](thumbnail-style.json).
+- **Dirección A/B:** A: fondo liso del color oscuro de B, con título, artista y LETRAS. B: tarjeta de letra del video con el texto del campo y LETRAS..
+- **Tratamiento de filas:** `{"A": ["solid"], "B": ["solid"]}`.
+- **Captura:** `{"settleMs": 900, "photoOptions": ["A"], "artistOptions": ["A"], "frames": {"B": {"seconds": 5}}, "label": {"B": {"x": 1180, "y": 640, "color": "#FFFFFF"}}, "phraseMode": "lyrics"}`.
+- **Fondos:** `{"A": {"kind": "solid"}}`.
+- **Paletas por opción:** `{"A": {"background": "#0B0605"}}`.
+- **Referencia visual existente:** [miniaturas](../../docs/previews/lyrics-night-journey.jpg).
+
+La referencia anterior muestra una fotografía de fondo en A, mientras `thumbnail-style.json` declara actualmente `backgrounds.A.kind: solid` y `palettes.A.background: #0B0605`. Tratar esa imagen como referencia histórica y comprobar la salida vigente del renderer antes de aprobar una miniatura nueva.
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"outro": {"leadSec": 8}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

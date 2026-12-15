@@ -96,3 +96,12 @@ El runtime compartido vive en `components/_atlas.js`; la cámara y el mapa se di
 - Países muy pequeños de Centroamérica necesitan un `side` explícito en el rótulo para que no salga del encuadre vertical.
 - El verificador limita `atlas.route` a 8 s. Se pueden espaciar los `items.at` dentro de esos 8 s y dejar que el país final permanezca mientras llega el beat siguiente.
 - La primera captura del kit ocurre dentro del beat; para comprobar el paneo previo a la primera caída del pin, hay que capturar tiempos absolutos con `shoot.py --page`.
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #3f3d3b · `land` #353535 · `ink` #f8f8f8 · `muted` #8a8f91 · `accent` #56e2f2 · `deep` #1650b8 · `accentInk` #0b0b0b · `line` #0d0d0d.
+- **Fuente principal declarada:** PT Sans Narrow.
+- **Fuentes preparadas para medición:** `400 40px 'Archivo Black'`, `700 40px Archivo`, `800 40px Archivo`, `600 40px Archivo`, `700 40px 'PT Sans Narrow'`, `400 40px 'PT Sans Narrow'`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.

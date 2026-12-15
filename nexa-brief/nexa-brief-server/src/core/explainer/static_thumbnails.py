@@ -34,13 +34,23 @@ def _read_definitions(paths, versions):
     return common, rough, design["youtube_thumbnails"], rough_design["defaults"]["palette"]
 
 
-def definitions():
-    paths = (KIT_DIR / "designs/common/thumbnails.json",
-             KIT_DIR / "designs/rough/components/thumbnails.json",
-             _rough_definition(settings.templates_dir),
-             KIT_DIR / "designs/rough/design.json")
+def definitions(templates: Path | None = None):
+    templates = templates or settings.templates_dir
+    kit = KIT_DIR if templates == settings.templates_dir else templates / "_tools/explainer-kit"
+    paths = (kit / "designs/common/thumbnails.json",
+             kit / "designs/rough/components/thumbnails.json",
+             _rough_definition(templates),
+             kit / "designs/rough/design.json")
     versions = tuple((path.stat().st_mtime_ns, path.stat().st_size) for path in paths)
     return _read_definitions(paths, versions)
+
+
+def default_layout(option, common, rough, choices, palette):
+    layout = common[option]
+    overrides = rough.get(option)
+    if overrides and choices.get(option, {}).get("component") == overrides.get("id"):
+        layout = {**layout, **overrides}
+    return {**layout, "colors": {**palette, **layout.get("colors", {})}}
 
 
 @lru_cache(maxsize=128)

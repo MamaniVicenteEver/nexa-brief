@@ -38,4 +38,20 @@ Efectos comunes: corte en bandas al entrar cada palabra (0,07 s) y al cerrar la 
 
 ## Vista previa y piezas
 
+Para una miniatura o portada promocional, como propuesta, usar un titular corto en Archivo Expanded Black o Anton sobre el fondo `#05070C`, con tinta blanca, recuadro o barra y el cursor rojo reservado para un detalle. Mantener la jerarquía de las composiciones de la tabla y adaptar los saltos a la orientación. La caja de texto, tamaños y tratamiento final deben comprobarse visualmente; esta propuesta no declara una composición A/B implementada.
+
 `showcase/index.html?only=noir.<pieza>&aspect=16:9|9:16&t=<s>&p=<json>` muestra una pieza suelta. El catálogo de piezas está en `showcase/components.json`. En el video completo, `?t=<s>` congela un instante y `?debug=1` muestra la escena activa.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-kinetic-noir`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+- **Fuente de miniatura:** no hay una entrada propia en design-tokens.json; el constructor usa sus valores de respaldo. Verificar el resultado con el renderer antes de trasladar una fuente de video a la miniatura.
+- **Referencia visual existente:** [tarjeta de la demo](assets/card-poster.webp).
+- **Piezas e intros:** [catálogo de componentes](showcase/components.json).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"outro": {"leadSec": 0.4, "minSec": 2.8}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

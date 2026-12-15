@@ -269,3 +269,16 @@ también `strips`, `reel`, `leader`, `image`, `component`, `none`), `dim` 0.66.
 
 Demo: el primer beat de `pelicula-demo` es `pelicula.introv1` (con `introv2` en `_alt`) hasta
 "Casi las 7"; el título del año (1989) pasó a entrar en "Casi las 7".
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #6b624d · `bg2` #3b3322 · `ink` #f3eadb · `muted` #b8ac8e · `accent` #c9501f · `accent2` #c4352a · `perf` #efe4c6 · `shadow` #17130c.
+- **Fuente principal declarada:** Montserrat.
+- **Fuentes preparadas para medición:** `500 40px Montserrat`, `600 40px Montserrat`, `700 40px Montserrat`, `800 40px Montserrat`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodehistory/pelicula-demo/render/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.

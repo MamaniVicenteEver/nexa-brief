@@ -63,3 +63,26 @@ El timeline de JavaScript define los tiempos y las curvas. Usar las funciones de
 ## Miniaturas: revisión de fidelidad
 
 Fuente: Playfair Display 700 normal. Fondo de respaldo #0E0C0B; título #E6E1DA; «LETRAS» #E07A48. Medio original por defecto: `assets/media/flames.mp4`; se conserva el medio con una capa negra del 20%. Las dos opciones comparten estilo y paleta y permiten cambiar imagen o fotograma. Las fuentes de color fijo provienen del CSS original; los colores configurables siguen el config activo.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-ceniza`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Playfair Display | Playfair Display |
+| Peso | 700 | 700 |
+| Estilo tipográfico | normal | normal |
+- **Roles compartidos:** `{"background": "charcoal", "foreground": "bone", "accent": "ember", "subtitle": "embertext"}`.
+- **Colores de respaldo:** `{"background": "#0E0C0B", "foreground": "#E6E1DA", "accent": "#D9602F"}`.
+- **Estilo del renderer:** `ash`.
+- **Tratamiento propio:** [thumbnail-style.json](thumbnail-style.json).
+- **Dirección A/B:** Tipografía y paleta originales; texto sólido para preservar lectura sobre la imagen o fotograma..
+- **Tratamiento de filas:** `{"A": ["solid"], "B": ["solid"]}`.
+- **Referencia visual existente:** [miniaturas](../../docs/previews/lyrics-ceniza.jpg).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"outro": {"enabled": true, "sec": 4.0}, "transition": {"overlapSec": 0.7, "weights": {"burn": 3, "blur": 1.5, "fade": 1.2, "ink": 1.2, "flash": 0.8}}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

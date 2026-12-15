@@ -63,6 +63,8 @@ services:
       - ${NEXA_CONNECTIONS_DIR:-${NEXA_PROFILE_DIR:-${HOME}/.local/share/nexa-brief/profiles/profesional}/connections}:/app/accounts
       # Plantillas con sus medios (make media-pull) y grabaciones, desde el disco del host.
       - ./nexa-brief-server/src/templates:/app/src/templates
+      # Identidad de canales y recetas desde la fuente de Branding del repositorio.
+      - ../nexa-branding:/app/nexa-branding:ro
       - ${NEXA_PROJECT_ROOT:-${PWD}}/nexa-brief-server/src/templates:${NEXA_PROJECT_ROOT:-${PWD}}/nexa-brief-server/src/templates
     secrets:
       - agente_token

@@ -202,3 +202,15 @@ El cierre lo agrega el motor con `config.outro` (`use: "grunge.outro"`); `likeAt
 Notas: el motor dibuja el beat siguiente encima durante la salida (`post: 0.6`); como los planos grunge pintan
 toda la pantalla, en el video la salida se ve como corte seco (el estilo) y el rasgado solo se ve en la galería.
 
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #1a1211 · `bg2` #43201a · `ink` #f0e8d8 · `muted` #8d847a · `accent` #f4a02c · `accentInk` #1a1211.
+- **Fuente principal declarada:** Montserrat.
+- **Fuentes preparadas para medición:** `900 100px Montserrat`, `800 40px Montserrat`, `700 20px Montserrat`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodehistory/grunge-demo/render/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.

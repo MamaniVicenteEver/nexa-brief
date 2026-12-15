@@ -18,6 +18,11 @@
     "narration": "profiles/narration.json"
   },
   "localization_dir": "localization",
+  "production_template": {
+    "folder": "nodetech/lo-que-le-contas-a-la-ia-no-es-privado-tus-chats",
+    "demo": true,
+    "preview_url": "/api/v1/explainer/files/bundled/nodetech/lo-que-le-contas-a-la-ia-no-es-privado-tus-chats/index.html"
+  },
   "youtube_thumbnails": {
     "A": {"component": "rough.thumbnailV1", "intro_ref": "rough.introv1"},
     "B": {"component": "rough.thumbnailV2", "intro_ref": "rough.introv2"},

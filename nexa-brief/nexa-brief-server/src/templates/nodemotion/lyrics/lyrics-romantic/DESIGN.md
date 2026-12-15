@@ -67,3 +67,28 @@ Transiciones y animaciones CSS registradas en el código:
 3. Mantener los tiempos de transición indicados y los del timeline del código cuando no hay CSS. La entrada de cada palabra sigue `lyrics.json` y el reloj del audio.
 4. Adaptar a 16:9 y 9:16 con las reglas originales de viewport; comprobar que la palabra dominante cabe completa.
 5. Para miniaturas, usar el renderer compartido y las reglas A/B. Capturar ambas y comparar a tamaño pequeño; verificar también el JPEG final de la opción elegida.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-romantic`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Great Vibes | Playfair Display |
+| Peso | 400 | 500 |
+| Estilo tipográfico | normal | italic |
+- **Roles compartidos:** `{"foreground": "serif", "accent": "script"}`.
+- **Cambios de roles A:** `{"foreground": "script", "subtitle": "serif"}`.
+- **Cambios de roles B:** `{"foreground": "script", "subtitle": "serif"}`.
+- **Colores de respaldo:** `{"background": "#130B12", "foreground": "#F2E7DA", "accent": "#D89A9E"}`.
+- **Estilo del renderer:** `romantic`.
+- **Tratamiento propio:** [thumbnail-style.json](thumbnail-style.json).
+- **Dirección A/B:** Plenos marfil en Playfair Display itálica: una carta íntima y legible, sin contornos ni rayas. La última regla se repite en las filas adicionales..
+- **Tratamiento de filas:** `{"A": ["solid"], "B": ["solid"]}`.
+- **Referencia visual existente:** [miniaturas](../../docs/previews/lyrics-romantic.jpg).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"outro": {"leadSec": 8}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

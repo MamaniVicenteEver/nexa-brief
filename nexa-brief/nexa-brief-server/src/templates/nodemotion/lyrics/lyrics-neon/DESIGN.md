@@ -77,3 +77,23 @@ A: primera fila en Archivo Black con contorno y relleno transparente; última fi
 El fotograma de referencia del segundo 2 usa `neon.core` #FFE9CF, `neon.glow` #FF5A1F y `neon.deep` #E01400. Estos mismos valores se usan en las dos miniaturas; la captura aportada presenta un núcleo medido aproximadamente en #FDE7CD por su composición en pantalla.
 
 En la opción B, «LETRAS» baja un 10% de su propio tamaño, manteniendo su fuente, tamaño y color.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-neon`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Monoton | Archivo Black |
+| Peso | 400 | 400 |
+| Estilo tipográfico | normal | normal |
+- **Roles compartidos:** `{"foreground": "core", "accent": "glow"}`.
+- **Colores de respaldo:** `{"background": "#080605", "foreground": "#FFE9CF", "accent": "#FF5A1F"}`.
+- **Estilo del renderer:** `neon`.
+- **Referencia visual existente:** [miniaturas](../../docs/previews/lyrics-neon.jpg).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"outro": {"leadSec": 8}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

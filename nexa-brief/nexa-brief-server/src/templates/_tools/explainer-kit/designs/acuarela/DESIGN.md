@@ -230,3 +230,16 @@ se le pasa, recibe `src`) y `none` (papel liso).
 { "use": "acuarela.outro", "params": { "bg": "timeline" } }
 ```
 Con `bg=component` conviene pasar también `src` (se precarga y el componente lo recibe).
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #dcdcd9 · `paper` #dcdcd9 · `paperHi` #e3e3e0 · `flash` #f3f1ec · `ink` #3f3d3e · `date` #5d3c3b · `accent` #6a2f30 · `rule` #565452 · `hand` #3a3739 · `wash` #8a8886 · `sepia` #a8764f · `muted` #7d7a78 · `accentInk` #f3f1ec.
+- **Fuente principal declarada:** Oswald.
+- **Fuentes preparadas para medición:** `500 40px Oswald`, `600 40px Oswald`, `500 20px 'Barlow Condensed'`, `600 20px 'Barlow Condensed'`, `400 30px 'Mrs Saint Delafield'`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodehistory/acuarela-demo/render/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.

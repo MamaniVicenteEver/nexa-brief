@@ -64,3 +64,27 @@ El timeline de JavaScript define los tiempos y las curvas. Usar las funciones de
 ## Miniaturas: revisión de diseño
 
 Anton blanca y «LETRAS» rojo #E8292E de la paleta activa. El fondo toma el primer video original disponible de `media`, con capa negra del 20%; se puede cambiar la imagen o el fotograma. Las dos opciones comparten paleta; el texto, el fondo y el encuadre siguen siendo independientes.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-grunge`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Anton | Anton |
+| Peso | 400 | 400 |
+| Estilo tipográfico | normal | normal |
+- **Roles compartidos:** `{"background": "black", "foreground": "white", "accent": "red", "subtitle": "red"}`.
+- **Estilo del renderer:** `grunge`.
+- **Tratamiento propio:** [thumbnail-style.json](thumbnail-style.json).
+- **Dirección A/B:** Capturas del propio video: A en el segundo 1 (nombre de la canción) y B en el segundo 29 (parte de la letra), con el estilo del diseño y LETRAS..
+- **Tratamiento de filas:** `{"A": ["solid"], "B": ["solid"]}`.
+- **Contorno declarado:** `0.022`.
+- **Captura:** `{"phraseMode": "lyrics", "seekApi": "__promo", "settleMs": 1800, "frames": {"A": {"seconds": 1}, "B": {"seconds": 30}}, "label": {"A": {"x": 1215, "y": 672, "color": "#E8292E"}, "B": {"x": 1215, "y": 672, "color": "#E8292E"}}}`.
+- **Referencia visual existente:** [miniaturas](../../docs/previews/lyrics-grunge.jpg).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"outro": {"enabled": true, "sec": 3.2}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

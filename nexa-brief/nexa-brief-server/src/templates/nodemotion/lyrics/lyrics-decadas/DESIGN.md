@@ -205,3 +205,29 @@ consola, `optimize.py --check` ✓.
   arranque unos cientos de ms. Falta comprobar en un render real que el reloj HyperFrames
   no captura cuadros antes de que termine esa preparación.
 - La marca de la referencia («Whynow») se sustituye por `outro.brand`.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-decadas`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Archivo Condensed | Archivo Condensed |
+| Peso | 800 | 800 |
+| Estilo tipográfico | normal | normal |
+- **Roles compartidos:** `{"background": "dark", "foreground": "white", "accent": "blue", "subtitle": "blue"}`.
+- **Cambios de roles B:** `{"foreground": "blue"}`.
+- **Colores de respaldo:** `{"background": "#190F06", "foreground": "#F4F4F2", "accent": "#0080FD"}`.
+- **Estilo del renderer:** `decadas`.
+- **Tratamiento propio:** [thumbnail-style.json](thumbnail-style.json).
+- **Dirección A/B:** A: título blanco en grotesca condensada (Archivo Condensed 800) sobre el negro cálido, «LETRAS» en azul eléctrico. B: título en azul (rolesB) con filas alternas en contorno, como el contador y los fragmentos del video..
+- **Tratamiento de filas:** `{"A": ["solid", "solid"], "B": ["solid", "outline", "solid", "outline"]}`.
+- **Contorno declarado:** `0.016`.
+- **Referencia visual existente:** [tarjeta de la demo](assets/card-poster.webp).
+- **Piezas e intros:** [catálogo de componentes](showcase/components.json).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"outro": {"leadSec": 0.4, "minSec": 3}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

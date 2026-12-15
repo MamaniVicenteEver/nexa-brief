@@ -60,3 +60,25 @@ Transiciones y animaciones CSS registradas en el código:
 ## Miniaturas: revisión de fidelidad
 
 Fuente: Bodoni Moda 800 normal. Fondo de respaldo #010101; título #FFFDF8; «LETRAS» #FFFDF8. Sin imagen o video de fondo predeterminado: se conserva el color de la plantilla. Las dos opciones comparten estilo y paleta y permiten cambiar imagen o fotograma. Las fuentes de color fijo provienen del CSS original; los colores configurables siguen el config activo.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-amor-impredecible`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Bodoni Moda | Bodoni Moda |
+| Peso | 800 | 800 |
+| Estilo tipográfico | normal | normal |
+- **Colores de respaldo:** `{"background": "#010101", "foreground": "#FFFDF8", "accent": "#DF1633"}`.
+- **Estilo del renderer:** `romantic`.
+- **Tratamiento propio:** [thumbnail-style.json](thumbnail-style.json).
+- **Dirección A/B:** Tipografía y paleta originales; texto sólido para preservar lectura sobre la imagen o fotograma..
+- **Tratamiento de filas:** `{"A": ["solid"], "B": ["solid"]}`.
+- **Referencia visual existente:** [miniaturas](../../docs/previews/lyrics-amor-impredecible.jpg).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"outro": {"leadSec": 8}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

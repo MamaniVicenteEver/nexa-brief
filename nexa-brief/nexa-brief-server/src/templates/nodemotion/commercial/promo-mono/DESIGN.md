@@ -98,6 +98,8 @@ Comunes a cada slot: `media` (ids de `config.media`), `trans` (transición de en
   `transition.overlapSec` (0.3) y `duration` (0.32).
 - `look.dotScale` 0.4–2.5 (1), `look.dotContrast` 0.5–2.5 (1.25), `look.chipScale` 0.6–1.6 (1), `look.stroke` 0.5–3 (1).
 - `palette`: `bg`, `fg`, `muted`, `chip`, `chipText` (#RRGGBB). `fonts.googleUrl/display/label` (Inter).
+
+En `assets/config.json`, configuración `default`, la paleta es fondo `#000000`, texto y píldora `#FFFFFF`, gris secundario `#8A8A8A` y texto de píldora `#111111`. La gradación monocroma usa sombras `#050505`, luces `#F2F2F2` y contraste 1,3. Inter declara pesos 400, 500, 600 y 700. Para una portada promocional propuesta, conservar fondo negro, tipografía blanca y píldoras redondeadas; verificar tamaño y legibilidad contra una muestra real antes de aprobar.
 - `chips`: lista de frases para las píldoras. `brand`: `name`, `cta`, `url`.
 - `grades.mono` (duo): pregradado por `grade_media.py` al compilar.
 
@@ -149,3 +151,27 @@ fps por escena; determinismo de DOM en 7 instantes; carga de los 6 componentes s
 avisos de validación; compilación real con `build.py` (gradación + reloj HyperFrames).
 Pendientes: render HyperFrames, vista en la app tras reiniciar el backend, preparación
 por chat, prueba de miniaturas A/B en un borrador real.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `promo-mono`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Inter Tight | Inter Tight |
+| Peso | 800 | 800 |
+| Estilo tipográfico | normal | normal |
+- **Roles compartidos:** `{"background": "bg", "foreground": "fg", "accent": "fg", "subtitle": "muted"}`.
+- **Estilo del renderer:** `promo-mono`.
+- **Tratamiento propio:** [thumbnail-style.json](thumbnail-style.json).
+- **Dirección A/B:** A: titular blanco en Inter Tight sobre el fotograma en blanco y negro, como el logotipo y los titulares del video. B: filas alternas en contorno, eco de las píldoras con borde del diseño..
+- **Tratamiento de filas:** `{"A": ["solid", "solid"], "B": ["solid", "outline", "solid", "outline"]}`.
+- **Contorno declarado:** `0.016`.
+- **Referencia visual existente:** [tarjeta de la demo](assets/card-poster.webp).
+- **Piezas e intros:** [catálogo de componentes](showcase/components.json).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"intro": {"enabled": true}, "outro": {"enabled": true, "version": "v1", "minSec": 4}, "transition": {"overlapSec": 0.3, "duration": 0.32, "weights": {"cut": 4, "dots": 1, "lineSweep": 1, "blink": 1, "fade": 1}}, "anim": {"textIn": "type", "speed": 1, "intensity": 1}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

@@ -232,3 +232,22 @@ a 0,6 s. Se conservaron esos cambios; su autor dejó `work/results/NOTA-bandas-d
 instantánea propia `work/engine-final-ours/` permite verificar por separado la igualdad de seek. El
 estado activo combinado requiere una nueva referencia visual acordada. Tampoco se editaron los
 cortes que ya vienen dentro de los clips ni el cambio de plano del cierre.
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #7f9bab · `ink` #f6f6f8 · `muted` #c9ced2 · `accent` #b3122f · `accentInk` #ffffff · `ocean` #7f9bab · `land` #d6d7d2 · `sun` #6c001b · `ray` #8a0f2a · `native` #4d5a66 · `sub` #0f1a24.
+- **Fuente principal declarada:** Fjalla One.
+- **Fuentes preparadas para medición:** `400 40px 'Fjalla One'`, `500 40px Montserrat`, `600 40px Montserrat`, `700 40px Montserrat`, `800 40px Montserrat`, `italic 500 40px Montserrat`, `700 40px 'Noto Sans JP'`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodepolitics/imperio-demo/render/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.
+
+## Puntos clave
+
+- El atlas físico y el país protagonista mantienen la lectura geográfica de la escena.
+- Los rayos y el archivo monocromo aportan el tratamiento documental al mapa.
+- Los colores del sol y los rayos pueden tomar los de la bandera del país elegido.

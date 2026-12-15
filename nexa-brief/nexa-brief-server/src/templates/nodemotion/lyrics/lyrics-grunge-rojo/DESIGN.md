@@ -204,3 +204,30 @@ galería de los 9 componentes en ambos formatos; sin errores de consola; `optimi
   repaso e interludios (no se inventa letra). Una transcripción mejor la completaría sola.
 - Backend sin reiniciar: la app no la lista hasta reiniciar (catálogo en caché).
 - Miniaturas A/B sin probar con un borrador real.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-grunge-rojo`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Anton | Anton |
+| Peso | 400 | 400 |
+| Estilo tipográfico | normal | normal |
+- **Roles compartidos:** `{"background": "black", "foreground": "white", "accent": "red", "subtitle": "red"}`.
+- **Cambios de roles B:** `{"foreground": "red"}`.
+- **Colores de respaldo:** `{"background": "#070707", "foreground": "#F1F1EF", "accent": "#E8292E"}`.
+- **Estilo del renderer:** `grunge-rojo`.
+- **Tratamiento propio:** [thumbnail-style.json](thumbnail-style.json).
+- **Dirección A/B:** A: título blanco en Anton sólido sobre el fotograma B/N, segunda fila en contorno; «LETRAS» en rojo. B: título en rojo (rolesB), como las frases rojas con estela del video, con una fila en contorno..
+- **Tratamiento de filas:** `{"A": ["solid", "outline"], "B": ["solid", "solid", "outline", "solid"]}`.
+- **Contorno declarado:** `0.02`.
+- **Captura:** `{"phraseMode": "lyrics", "seekApi": "__grungeRojo", "settleMs": 900, "frames": {"A": {"seconds": 6.5}, "B": {"seconds": 10.5}}, "label": {"A": {"x": 915, "y": 478, "color": "#E5322D"}, "B": {"x": 1232, "y": 615, "color": "#E5322D"}}, "keepOnlyPhrase": true}`.
+- **Referencia visual existente:** [tarjeta de la demo](assets/card-poster.webp).
+- **Piezas e intros:** [catálogo de componentes](showcase/components.json).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"outro": {"leadSec": 0.4, "minSec": 3}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

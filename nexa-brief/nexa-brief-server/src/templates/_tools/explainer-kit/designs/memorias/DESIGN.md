@@ -98,3 +98,16 @@ de plano repetido con variaciones). Hojas `work/sheet-16x9.png` y `sheet-9x16.pn
   material de la plantilla de Envato).
 - Tipografías: Mr Dafoe / Barlow / Quicksand / Old Standard TT son las Google Fonts más cercanas.
 - La referencia no tiene subtítulos; acá quedan (Quicksand con halo de papel, palabra actual en azul).
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #d8d5cf · `paper` #d8d5cf · `paperHi` #ebe8e2 · `paperLo` #9d9a95 · `ink` #141313 · `pencil` #2c2b2a · `script` #1b1a1a · `ghost` #4a4744 · `splash` #2f5a9c · `splashDeep` #1d3d72 · `smoke` #7c7a77 · `flash` #c9d3e2 · `night` #000000 · `nightInk` #f2f0ec · `accent` #2f5a9c · `muted` #6f6c68.
+- **Fuente principal declarada:** Barlow.
+- **Fuentes preparadas para medición:** `400 40px 'Mr Dafoe'`, `700 40px Barlow`, `600 40px Barlow`, `700 20px Quicksand`, `500 20px Quicksand`, `400 20px 'Old Standard TT'`, `700 20px 'Old Standard TT'`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodehistory/memorias-demo/assets/thumbnails/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.

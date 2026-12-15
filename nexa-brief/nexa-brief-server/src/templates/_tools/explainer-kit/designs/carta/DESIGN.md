@@ -83,6 +83,12 @@ Para historia, biografías, siglo XX, ciudades y memoria. Tono: nostálgico, doc
 Regla: todo es papel, tinta y sepia. Nada de colores saturados ni de blanco puro; el único "acento"
 es la tinta más oscura (`#120903`) del título grande de cada panel.
 
+## Puntos clave
+
+- Componer las fotos y los rótulos como paneles de una sola carta manuscrita. La cámara recorre ese papel continuo.
+- Tratar las imágenes como fotografías de archivo en sepia, con un revelado irregular de tinta y pincel.
+- Usar letra de máquina de escribir para titulares, fechas y cajas de texto. La caligrafía queda en el fondo o en la firma.
+
 ## Paleta (config.palette)
 
 | clave | hex | uso |
@@ -251,3 +257,16 @@ banda clara detrás del texto (el diseño es tinta oscura sobre papel), hoja ras
 
 Nota: `panels.js` acepta ahora un beat que no está en la cámara de paneles (el de una intro que lo usa de fondo):
 lo dibuja quieto, centrado en la cámara actual y entrando volando.
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #bcb39c · `bg2` #dcd4be · `ink` #1f180d · `ink2` #2a2116 · `muted` #625741 · `accent` #120903 · `frame` #d4cdb9 · `line` #7d786c.
+- **Fuente principal declarada:** Special Elite.
+- **Fuentes preparadas para medición:** `400 40px 'Special Elite'`, `400 40px 'La Belle Aurore'`, `400 40px 'Mrs Saint Delafield'`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodehistory/carta-demo/render/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.

@@ -1,5 +1,7 @@
 # lyrics-manifiesto · diseño reproducible
 
+En la configuración activa, `colors.paper` es `#F4F2EE` y `colors.ink` es `#0A0A0A`. Consultar `assets/config.json` para los ajustes del episodio y verificar contraste en las piezas promocionales.
+
 Manifiesto editorial en papel y tinta. Láminas tipográficas de pleno, columna, contrapunto, microtexto y borde. Cambios de escala y composición al ritmo de frases, con grano sutil.
 
 Esta ficha se complementa con la [guía común de NodeMotion](../../DESIGN.md). Código del video: `index.html`; configuración: `assets/config.json`. Fuente editable del motor: `index.html`.
@@ -61,3 +63,25 @@ Transiciones y animaciones CSS registradas en el código:
 ## Miniaturas: revisión de diseño
 
 Archivo negra sobre el papel #F4F2EE del config. A y B alternan pleno y contorno editorial cuando hay varias filas; no hay medio de fondo por defecto. Las dos opciones comparten paleta; el texto, el fondo y el encuadre siguen siendo independientes.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-manifiesto`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Archivo | Archivo |
+| Peso | 900 | 900 |
+| Estilo tipográfico | normal | normal |
+- **Estilo del renderer:** `manifesto`.
+- **Tratamiento propio:** [thumbnail-style.json](thumbnail-style.json).
+- **Dirección A/B:** Conserva las fuentes y los colores originales; A y B comparten la misma paleta..
+- **Tratamiento de filas:** `{"A": ["solid", "outline"], "B": ["solid", "outline", "solid", "outline"]}`.
+- **Contorno declarado:** `0.022`.
+- **Referencia visual existente:** [miniaturas](../../docs/previews/lyrics-manifiesto.jpg).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"outro": {"leadSec": 8}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

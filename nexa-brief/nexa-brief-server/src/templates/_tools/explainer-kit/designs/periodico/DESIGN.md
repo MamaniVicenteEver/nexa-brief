@@ -274,3 +274,16 @@ el contrato se la entrega al componente; dentro de `useParams` llega recién uno
 
 { "use": "periodico.outro", "params": { "bg": "desk" } }
 ```
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #0c0a0b · `paper` #d8d5d9 · `ink` #141113 · `muted` #8f8a8e · `accent` #8e4f72 · `bar` #161315 · `barInk` #efecef.
+- **Fuente principal declarada:** Cutive.
+- **Fuentes preparadas para medición:** `400 40px Cutive`, `400 20px 'Old Standard TT'`, `700 20px 'Old Standard TT'`, `italic 400 20px 'Old Standard TT'`, `700 40px 'Libre Caslon Text'`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodehistory/periodico-demo/render/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.

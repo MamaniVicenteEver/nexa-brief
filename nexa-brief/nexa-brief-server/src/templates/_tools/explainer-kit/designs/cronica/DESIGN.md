@@ -204,3 +204,22 @@ Params: `...Kit.hook.outroParams` (`thanks`, `channel`, `cta`, `support`, `handl
 
 { "use": "cronica.outro", "params": { "bg": "archivo", "likeAt": 5.16, "subscribeAt": 5.54 } }
 ```
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #161616 · `bg2` #222222 · `panel` #2a2a2a · `swatch` #5c5c5c · `ink` #f1f1ef · `muted` #9a9a98 · `accent` #ffffff · `accentInk` #161616.
+- **Fuente principal declarada:** EB Garamond.
+- **Fuentes preparadas para medición:** `600 40px 'EB Garamond'`, `700 40px 'EB Garamond'`, `500 40px 'EB Garamond'`, `400 40px 'EB Garamond'`, `italic 600 40px 'EB Garamond'`, `italic 500 40px 'EB Garamond'`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodehistory/cronica-demo/render/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.
+
+## Puntos clave
+
+- Combina fotografías de archivo monocromas con bordes rasgados, rótulos y párrafos en un espacio oscuro.
+- Usa la perspectiva y el cambio de foco para dar profundidad a las capas históricas.
+- La referencia alterna planos amplios y cercanos sobre una misma diapositiva.

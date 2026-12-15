@@ -62,3 +62,27 @@ El timeline de JavaScript define los tiempos y las curvas. Usar las funciones de
 ## Miniaturas: revisión de fidelidad
 
 Fuente: Cormorant Garamond 500 italic. Fondo de respaldo #0B0F12; título #DCE2E6; «LETRAS» #DCE2E6. Medio original por defecto: `assets/media/street-rain.mp4`; se conserva el medio con una capa negra del 20%. Las dos opciones comparten estilo y paleta y permiten cambiar imagen o fotograma. Las fuentes de color fijo provienen del CSS original; los colores configurables siguen el config activo.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-lluvia-gris`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Cormorant Garamond | Cormorant Garamond |
+| Peso | 500 | 500 |
+| Estilo tipográfico | italic | italic |
+- **Roles compartidos:** `{"background": "night", "foreground": "pale", "accent": "steel"}`.
+- **Colores de respaldo:** `{"background": "#0B0F12", "foreground": "#DCE2E6", "accent": "#8A98A3"}`.
+- **Estilo del renderer:** `rain`.
+- **Tratamiento propio:** [thumbnail-style.json](thumbnail-style.json).
+- **Dirección A/B:** A: segundo 52.9 (DUELES) con el nombre de la canción. B: segundo 6 (VENDIDO) con una parte de la letra. El texto del campo lo escribe el motor del diseño. Ambas con LETRAS..
+- **Tratamiento de filas:** `{"A": ["solid"], "B": ["solid"]}`.
+- **Captura:** `{"settleMs": 1200, "seekApi": "__promo", "frames": {"A": {"seconds": 52.9}, "B": {"seconds": 6}}, "label": {"A": {"x": 1215, "y": 672, "color": "#E8E8E8"}, "B": {"x": 1215, "y": 672, "color": "#E8E8E8"}}, "phraseMode": "lyrics"}`.
+- **Referencia visual existente:** [miniaturas](../../docs/previews/lyrics-lluvia-gris.jpg).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"outro": {"enabled": true, "sec": 4.0}, "transition": {"overlapSec": 0.7, "weights": {"rain": 3, "blur": 2.5, "fade": 1.5, "wipeDown": 1}}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

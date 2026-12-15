@@ -55,7 +55,8 @@ def _source(repository, design):
     index = declaration.get("index") if isinstance(declaration, dict) else None
     if not isinstance(index, str) or not index.endswith("/index.json"):
         raise ShowcaseInvalid("Declaración de estilos inválida")
-    path = _safe(repository.templates, *index.split("/"))
+    root = repository.templates.parent if index.startswith("designs/") else repository.templates
+    path = _safe(root, *index.split("/"))
     payload = _read(path)
     rows = payload.get("estilos", [])
     if not isinstance(rows, list) or len(rows) > 32:
@@ -65,28 +66,37 @@ def _source(repository, design):
         if not isinstance(row, dict) or _id(row.get("id")) in seen:
             raise ShowcaseInvalid("Estilo inválido o duplicado")
         seen.add(row["id"])
-    if payload.get("default") not in seen:
+    if payload.get("default") is not None and payload["default"] not in seen:
         raise ShowcaseInvalid("El estilo predeterminado no existe")
     return path, payload
+
+
+def _formats(row, preset):
+    configured = row.get("formatos") or preset.get("formatos_compatibles")
+    return configured or ["movil", "escritorio"]
 
 
 def list_styles(repository, ident, folder=None, episode=None):
     design, episode = resolve_design(repository, ident, folder, episode)
     path, source = _source(repository, design)
-    rows = [
-        {
+    rows = []
+    for row in source.get("estilos", []):
+        path_to_style = _safe(path.parent, row["id"] + ".json")
+        content = path_to_style.read_bytes()
+        try:
+            preset = json.loads(content)
+        except ValueError as exc:
+            raise ShowcaseInvalid("Preset de estilo inválido") from exc
+        if not isinstance(preset, dict) or preset.get("id") != row["id"]:
+            raise ShowcaseInvalid("Identidad de estilo incoherente")
+        rows.append({
             "id": row["id"],
-            "name": row.get("nombre", row["id"]),
-            "idea": row.get("idea", ""),
-            "formats": row.get("formatos", ["movil", "escritorio"]),
+            "name": row.get("nombre") or preset.get("nombre") or row["id"],
+            "idea": row.get("idea") or preset.get("idea") or "",
+            "formats": _formats(row, preset),
             "unavailable_components": design.get("visual_styles", {}).get("unavailable_components", {}).get(row["id"], []),
-        }
-        for row in source.get("estilos", [])
-    ]
-    for row in rows:
-        row["revision"] = hashlib.sha256(
-            _safe(path.parent, row["id"] + ".json").read_bytes()
-        ).hexdigest()[:16]
+            "revision": hashlib.sha256(content).hexdigest()[:16],
+        })
     default = source.get("default")
     defaults = design.get("visual_styles", {}).get("episode_defaults", {})
     if episode and defaults.get(episode) in {row["id"] for row in rows}:
@@ -143,13 +153,13 @@ def get_style(repository, ident, style, format="16x9"):
     if raw.get("id") != style:
         raise ShowcaseInvalid("Identidad de estilo incoherente")
     native_format = "movil" if format == "9x16" else "escritorio"
-    if native_format not in row.get("formatos", ["movil", "escritorio"]):
+    if native_format not in _formats(row, raw):
         raise ShowcaseInvalid("El estilo no admite este formato")
     result = merge(raw, raw.get("formatos", {}).get(native_format, {}))
     result.pop("formatos", None)
     return {
         "id": style,
-        "name": row.get("nombre", style),
+        "name": row.get("nombre") or raw.get("nombre") or style,
         "format": format,
         "revision": hashlib.sha256(selected.read_bytes()).hexdigest()[:16],
         "tokens": result,

@@ -17,8 +17,11 @@ from .security.rate_limit import RateLimiter
 from .store.jobs import Store
 from .store.uploads import UploadError, Uploads
 from .tools import catalog, production, v2, image_posts, schedule
+from .tools import visual_identity
 
 INSTRUCTIONS = (
+    "Use v2_get_visual_identity for a template's palette, typography, visual styles and piece recipes, or to list categories and templates. "
+    "Request include_components=true only when you need components. "
     "Use this MCP to request videos and image posts. Call v2_get_catalog for the unified, permission-scoped catalog of designs, languages and styles. Call v2_list_content_types "
     "to see the category and design tools for each medium. For an image post call "
     "v2_list_image_categories, v2_list_image_designs and v2_create_image_post. "
@@ -116,4 +119,5 @@ def build(settings: Settings) -> FastMCP:
     v2.register(mcp, ctx)
     image_posts.register(mcp, ctx)
     schedule.register(mcp, ctx, ScheduleBackend(settings))
+    visual_identity.register(mcp, ctx)
     return mcp

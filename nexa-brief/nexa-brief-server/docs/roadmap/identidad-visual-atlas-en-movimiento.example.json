@@ -1,0 +1,104 @@
+{
+  "schema": "nexa.visual-identity/1",
+  "estado_del_contrato": "propuesta",
+  "url_canonica": "/api/v1/visual-identity/categories/node_atlas/atlas-en-movimiento",
+  "revision": null,
+  "idioma": "es-419",
+  "categoria": { "id": "node_atlas", "nombre": "NodeAtlas" },
+  "plantilla": {
+    "id": "atlas-en-movimiento",
+    "nombre": "Atlas en Movimiento",
+    "estado": "prueba",
+    "descripcion": "Atlas en Movimiento explica un hecho desde su geografía. Usa mapas, rutas, territorios y animaciones de unidades para mostrar dónde ocurre, cómo se desplaza la acción y qué cambia. Sus cuatro diseños aplican lenguajes visuales diferentes al mismo relato cartográfico.",
+    "puntos_clave": [
+      "El mapa orienta primero. Los nombres de lugares, las unidades y las flechas deben ayudar a leer el movimiento.",
+      "Para una pieza estática, elige una región o una ruta protagonista y deja visibles las referencias que permiten ubicarla.",
+      "V4 · Atlas funciona para una estética de archivo, V2 · Mando para una lectura táctica y V3 · Cine para una composición con poco texto y más espacio para el mapa.",
+      "Para usar Clásico, toma como referencia sus piezas históricas. Algunas conservan su propio tratamiento visual."
+    ],
+    "categoria_duena_id": "node_atlas",
+    "pertenencia": {
+      "relacion": "propia",
+      "origen_categoria": "categoria_declarada",
+      "estado": "provisional",
+      "demo_principal_id": null
+    },
+    "fuentes": ["atlas-motion-package", "atlas-guide"]
+  },
+  "diseno_predeterminado": { "id": "v4-atlas", "origen": "indice_de_estilos", "fuente": "atlas-index" },
+  "disenos": [
+    {
+      "id": "v4-atlas",
+      "nombre": "V4 · Atlas",
+      "formatos": ["9:16", "16:9"],
+      "identidad": {
+        "direccion_visual": "Estética de archivo, tintas cálidas y rótulos para unidades, flechas y lugares.",
+        "paleta": { "tinta": "#F4F1E9", "acento": "#DA3B2C", "fondo": "#0B0E10", "panel": "#0A0D0F" },
+        "tipografia": {
+          "titular": { "familia": "Archivo" },
+          "texto": { "familia": "Archivo" },
+          "datos": { "familia": "Archivo" }
+        },
+        "entorno": { "reticula_visible": false, "velos_visibles": false, "paneles_visibles": false, "saturacion_mapa": 0.5 },
+        "fuentes": ["atlas-v4"]
+      }
+    },
+    {
+      "id": "v2-mando",
+      "nombre": "V2 · Mando",
+      "formatos": ["9:16", "16:9"],
+      "identidad": {
+        "direccion_visual": "Sala de operaciones con rótulos condensados, datos monoespaciados y retícula geográfica.",
+        "paleta": { "tinta": "#EEF1F3", "acento": "#C8372D", "fondo": "#0B0E10", "panel": "#0B0F12" },
+        "tipografia": {
+          "titular": { "familia": "Barlow Condensed" },
+          "texto": { "familia": "Barlow Condensed" },
+          "datos": { "familia": "IBM Plex Mono" }
+        },
+        "entorno": { "reticula_visible": true, "velos_visibles": true, "paneles_visibles": true, "saturacion_mapa": 0.26 },
+        "fuentes": ["atlas-v2"]
+      }
+    },
+    {
+      "id": "v3-cine",
+      "nombre": "V3 · Cine",
+      "formatos": ["9:16", "16:9"],
+      "identidad": {
+        "direccion_visual": "Serifa grande, poco texto, velos oscuros y bandas de cine en 16:9.",
+        "paleta": { "tinta": "#FFFFFF", "acento": "#8EC3E6", "fondo": "#0B0E10", "panel": "#050708" },
+        "tipografia": {
+          "titular": { "familia": "Instrument Serif" },
+          "texto": { "familia": "Instrument Sans" },
+          "datos": { "familia": "Instrument Sans" }
+        },
+        "entorno": { "reticula_visible": false, "velos_visibles": true, "paneles_visibles": false, "saturacion_mapa": 0.58 },
+        "fuentes": ["atlas-v3"]
+      }
+    },
+    {
+      "id": "clasico",
+      "nombre": "Clásico",
+      "formatos": ["9:16", "16:9"],
+      "identidad": {
+        "direccion_visual": "Apariencia histórica de Atlas. Algunas piezas conservan sus propios valores visuales.",
+        "paleta": { "tinta": "#F4F1E9", "acento": "#DA3B2C", "fondo": "#0B0E10", "panel": "#0A0D0F" },
+        "tipografia": {
+          "titular": { "familia": "Archivo" },
+          "texto": { "familia": "Archivo" },
+          "datos": { "familia": "Archivo" }
+        },
+        "entorno": { "reticula_visible": false, "velos_visibles": false, "paneles_visibles": false, "saturacion_mapa": 0.5 },
+        "fuentes": ["atlas-clasico"]
+      }
+    }
+  ],
+  "fuentes": {
+    "atlas-motion-package": { "tipo": "manifiesto", "nombre": "Paquete Atlas en Movimiento" },
+    "atlas-index": { "tipo": "indice_de_estilos", "nombre": "Opciones y predeterminado del motor táctico" },
+    "atlas-guide": { "tipo": "documentacion", "nombre": "Ficha visual y reglas de uso de Atlas en Movimiento" },
+    "atlas-v4": { "tipo": "configuracion", "nombre": "Preset v4-atlas del motor táctico" },
+    "atlas-v2": { "tipo": "configuracion", "nombre": "Preset v2-mando del motor táctico" },
+    "atlas-v3": { "tipo": "configuracion", "nombre": "Preset v3-cine del motor táctico" },
+    "atlas-clasico": { "tipo": "configuracion", "nombre": "Preset clasico del motor táctico" }
+  }
+}

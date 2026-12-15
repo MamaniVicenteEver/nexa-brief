@@ -58,7 +58,7 @@ class DesignPackage:
         return import_module(f"src.designs.{self.root.parent.name}.{self.root.name}.adapter")
 
 
-def packages(templates: Path, *, content_kind: str = "video") -> dict[str, DesignPackage]:
+def packages(templates: Path, *, content_kind: str | None = "video") -> dict[str, DesignPackage]:
     root = _safe(templates.parent, "designs")
     found = {}
     for location in sorted(root.glob("*/*/design.json")):
@@ -66,7 +66,7 @@ def packages(templates: Path, *, content_kind: str = "video") -> dict[str, Desig
         if not all(_COMPONENT.fullmatch(part) for part in (category, slug)):
             continue
         manifest = _read(_safe(root, category, slug, filename))
-        if manifest.get("content_kind", "video") != content_kind:
+        if content_kind is not None and manifest.get("content_kind", "video") != content_kind:
             continue
         ident = manifest.get("id")
         if not isinstance(ident, str) or not _COMPONENT.fullmatch(ident) or ident in found:

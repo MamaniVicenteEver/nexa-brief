@@ -1,0 +1,73 @@
+{
+  "schema": "nexa.visual-identity/1",
+  "estado_del_contrato": "propuesta",
+  "url_canonica": "/api/v1/visual-identity/categories/node_tech/rough",
+  "revision": null,
+  "idioma": "es-419",
+  "categoria": { "id": "node_tech", "nombre": "NodeTech" },
+  "plantilla": {
+    "id": "rough",
+    "nombre": "PROTOTIPO",
+    "categoria_duena_id": "node_tech",
+    "pertenencia": {
+      "relacion": "propia",
+      "origen_categoria": "demo_principal",
+      "estado": "registrada",
+      "demo_principal_id": "lo-que-le-contas-a-la-ia-no-es-privado-tus-chats",
+      "fuentes": ["rough-package", "rough-demo"]
+    },
+    "estado": "produccion",
+    "descripcion": "Rough explica inventos, software y decisiones de ingeniería como si alguien los dibujara en un cuaderno técnico. Convierte procesos difíciles de ver en diagramas, comparaciones y bocetos. Las fotografías tratadas ayudan a reconocer el objeto del que se habla.",
+    "temas": ["tecnología", "innovación", "software", "ingeniería", "inventos", "internet", "espacio", "startups"],
+    "puntos_clave": [
+      "El lima es la firma visual. Se usa para el remate de un titular, el paso activo de un diagrama o una anotación que señala un detalle.",
+      "Inter da peso al titular, JetBrains Mono identifica datos técnicos y Caveat se reserva para notas manuscritas breves.",
+      "El fondo oscuro, los trazos manuales y las fotos monocromas mantienen la sensación de cuaderno técnico.",
+      "En el banner V4, el lima recorre el bloque TECH, las etiquetas y los separadores. El nombre central sigue siendo lo primero que se lee."
+    ],
+    "fuentes": ["rough-package", "rough-engine", "rough-guide", "banner-v4"]
+  },
+  "diseno_predeterminado": { "id": "rough", "origen": "unica_opcion" },
+  "disenos": [
+    {
+      "id": "rough",
+      "nombre": "Rough",
+      "identidad": {
+        "direccion_visual": "Boceto técnico dibujado a mano sobre un fondo oscuro con cuadrícula de puntos.",
+        "paleta": {
+          "fondo": "#0a0a0b",
+          "fondo_secundario": "#121314",
+          "tinta": "#ededea",
+          "texto_secundario": "#90918d",
+          "acento": "#c8ff2e",
+          "tinta_sobre_acento": "#10120b"
+        },
+        "tipografia": {
+          "titular": { "familia": "Inter", "peso": 900 },
+          "rotulo_tecnico": { "familia": "JetBrains Mono", "peso": 600 },
+          "nota_manuscrita": { "familia": "Caveat", "peso": 700 }
+        },
+        "imagen_base": "Fotografía en blanco y negro o virada a lima, dentro de un marco dibujado a mano.",
+        "movimiento_base": { "trazo_vibrante": true, "frecuencia_fps": 6 },
+        "conservar": ["Reservar el lima para lo importante dentro de cada plano", "Mantener el trazo manual y el fondo oscuro"],
+        "evitar": ["Texto encima de un rayado fuerte", "Varios focos de acento compitiendo en el mismo plano"],
+        "fuentes": ["rough-engine", "rough-guide"]
+      }
+    }
+  ],
+  "piezas": [
+    { "tipo": "banner", "ambito": "canal", "plataforma": "youtube", "variante": "v4", "estado": "implementado" },
+    { "tipo": "logo", "ambito": "canal", "estado": "documentado" },
+    { "tipo": "thumbnail", "ambito": "diseno", "plataforma": "youtube", "estado": "implementado" },
+    { "tipo": "cover", "ambito": "diseno", "formato": "9:16", "estado": "propuesto" },
+    { "tipo": "intro", "ambito": "diseno", "estado": "implementado" },
+    { "tipo": "promo", "ambito": "diseno", "estado": "pendiente" }
+  ],
+  "fuentes": {
+    "rough-engine": { "tipo": "configuracion", "nombre": "Valores predeterminados del motor Rough" },
+    "rough-guide": { "tipo": "documentacion", "nombre": "Ficha visual Rough" },
+    "rough-package": { "tipo": "manifiesto", "nombre": "Paquete Prototype Rough" },
+    "rough-demo": { "tipo": "manifiesto", "nombre": "Demo principal de Rough en NodeTech" },
+    "banner-v4": { "tipo": "configuracion", "nombre": "V4 NODETECH · Rough" }
+  }
+}

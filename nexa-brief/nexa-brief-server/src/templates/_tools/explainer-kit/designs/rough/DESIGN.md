@@ -2,6 +2,8 @@
 
 > Tecnología, innovación y creación, dibujadas a mano.
 
+Rough explica inventos, software y decisiones de ingeniería con la apariencia de un cuaderno técnico. Los diagramas, comparaciones y anotaciones convierten procesos difíciles de ver en una secuencia fácil de seguir. Una foto tratada ayuda a reconocer el objeto y el acento lima señala el dato o paso decisivo.
+
 ## Identidad
 
 - **Todo se dibuja trazo a trazo** con rough.js (líneas temblorosas de marcador), con "hervor"
@@ -44,3 +46,28 @@
   cuando cambia la escena de debajo.
 - **Bordes**: El fondo (`#0a0a0b` + puntos) se degrada a `#000` en el 6% de cada borde (`components/_rough.js → frame`).
 - Si hay que cambiar uno de estos criterios, se cambia aquí (design.json), nunca video por video.
+
+## Miniaturas estáticas y promoción
+
+El paquete registra A `rough.thumbnailV1`, B `rough.thumbnailV2` y C `rough.thumbnailTabloid` en `src/designs/nodetech/prototype-rough/design.json`. Las intros relacionadas son componentes separados. Las miniaturas se calculan en un lienzo de 1280 × 720; las cajas `[x, y, ancho, alto]` usan píxeles desde la esquina superior izquierda. Los valores efectivos combinan `designs/common/thumbnails.json` con `components/thumbnails.json` de Rough.
+
+| Opción | Idea | Caja de texto | Máximo inicial | Líneas heredadas |
+|---|---|---|---|---|
+| A | Cartel a mano | `[86, 163, 1108, 410]` | 156 px | 4 |
+| B | Texto y foto protagonista | `[62, 157, 600, 412]` | 124 px | 5 |
+| C | Dato de impacto y fotografía monocroma | `[52, 168, 766, 495]` | 112 px heredado | 5 |
+
+C declara además `badge_box: [873, 32, 369, 159]`. Los datos editoriales y la paleta efectiva pueden cambiar por episodio; consulta `src/core/explainer/static_thumbnails.py` y `native_covers.py` para la resolución. En una portada promocional propuesta conserva el fondo oscuro, trazo manual, Inter 900 y el lima como acento limitado. Las medidas verticales de esa portada necesitan revisión visual propia.
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #0a0a0b · `bg2` #121314 · `ink` #ededea · `muted` #90918d · `accent` #c8ff2e · `accentInk` #10120b.
+- **Fuente principal declarada:** Inter.
+- **Fuentes preparadas para medición:** `900 40px Inter`, `800 40px Inter`, `600 20px 'JetBrains Mono'`, `700 30px Caveat`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodetech/lo-que-le-contas-a-la-ia-no-es-privado-tus-chats/render/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.

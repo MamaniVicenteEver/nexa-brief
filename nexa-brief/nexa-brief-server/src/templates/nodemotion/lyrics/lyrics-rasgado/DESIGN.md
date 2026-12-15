@@ -176,3 +176,24 @@ Recursos: canción CC BY 3.0 (atribución obligatoria: «Like A Rapper» by
 donnieozone, ccmixter.org, CC BY 3.0); clips de Pixabay (ver `CREDITS.md`); Anton y Archivo (OFL).
 Pendiente: render HyperFrames (`render_demo.py --seconds 30 lyrics-rasgado`) y
 alta en la lista validada; prueba de un draft real con miniaturas A/B.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-rasgado`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Anton | Archivo |
+| Peso | 400 | 900 |
+| Estilo tipográfico | normal | normal |
+- **Roles compartidos:** `{"background": "paper", "foreground": "ink", "accent": "lime"}`.
+- **Estilo del renderer:** `lyrics-rasgado`.
+- **Tratamiento propio:** [thumbnail-style.json](thumbnail-style.json).
+- **Captura:** `{"phraseMode": "lyrics", "seekApi": "__promo", "settleMs": 900, "frames": {"A": {"seconds": 27.2}, "B": {"seconds": 3.0}}, "label": {"A": {"x": 330, "y": 520, "color": "#262626"}, "B": {"x": 1180, "y": 600, "color": "#90DE66"}}}`.
+- **Referencia visual existente:** [tarjeta de la demo](assets/card-poster.webp).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"intro": {"enabled": true}, "outro": {"enabled": true, "version": "v1", "sec": 3.6}, "transition": {"overlapSec": 0.35, "duration": 0.32, "weights": {"tear": 3, "cut": 2, "rip": 1, "slam": 1}}, "anim": {"textIn": "mask", "speed": 1, "intensity": 1}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

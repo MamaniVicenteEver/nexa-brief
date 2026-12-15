@@ -228,3 +228,22 @@ siga vivo 1 s (`post: 1.0` en cada componente).
 - Consola: sin avisos `[kit]`; solo el 404 de `config.json` que el motor prueba antes de `assets/config.json` (común a todos los videos).
 - Determinismo: el mismo `seek(t)` repetido en otro orden da cuadros idénticos (hash de captura).
 - Hojas: `work/sheet-16x9.png`, `work/sheet-9x16.png`.
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #14191c · `bg2` #e6d6cc · `ink` #2a2226 · `muted` #6a5a5e · `accent` #9e2f4f · `accent2` #b13a5c · `accentInk` #fff3ef · `year` #7c2b37 · `headline` #5e1a22 · `band` rgba(46,34,50,0.88) · `bandInk` #f6e8e2 · `gold` #d1a95a · `url` #9a4a26.
+- **Fuente principal declarada:** Cormorant Garamond.
+- **Fuentes preparadas para medición:** `600 40px 'Cormorant Garamond'`, `italic 500 40px 'Cormorant Garamond'`, `700 40px Cinzel`, `800 40px 'Playfair Display'`, `400 20px 'Old Standard TT'`, `400 20px 'Open Sans'`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodehistory/collage-demo/render/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.
+
+## Puntos clave
+
+- Construye las escenas con fotos de archivo, recortes, papel y elementos que aporten profundidad al collage.
+- La cámara se desplaza por las capas y las transiciones pueden simular hojas, ráfagas o cortinas de luz.
+- En vertical la composición se transpone y los textos tienen posiciones propias.

@@ -33,6 +33,13 @@ _LOCALIZATION_STATUS_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/{_EDIT
 _LOCALIZATION_SUBMISSION_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/{_EDITION_SCOPE_PATH}/entrega$")
 _COMPONENT_PAGE_PATH = re.compile(rf"^/jobs/{_JOB_ID}/catalogo-piezas$")
 _IMAGE_STAGE_PATH = re.compile(r"^/images/designs/[a-z][a-z0-9_-]{0,127}/stages/[a-z][a-z0-9_]{0,63}$")
+VISUAL_CATEGORY_PATH = "/visual-identity/categories"
+_VISUAL_ID = r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}"
+_VISUAL_PATH = re.compile(rf"{VISUAL_CATEGORY_PATH}(?:/?|/{_VISUAL_ID}(?:/{_VISUAL_ID})?)")
+_VISUAL_FILTERS = {"componentes", "detalle", "diseno", "formato", "demo", "pieza", "plataforma", "variante"}
+_VISUAL_IDS = {"categorias", "plantillas"}
+_VISUAL_ERROR = {400: "ERR_INVALID_INPUT", 401: "ERR_FORBIDDEN", 403: "ERR_FORBIDDEN",
+                 404: "ERR_NOT_FOUND", 422: "ERR_INVALID_INPUT", 429: "ERR_RATE_LIMIT"}
 _IMAGE_JOB = r"ijob_[a-f0-9]{32}"
 _GET_IMAGE_JOB_PATH = re.compile(rf"^/images/jobs/{_IMAGE_JOB}(?:/instructions|/assets/[A-Za-z0-9_-]{{1,128}})?$")
 _POST_IMAGE_JOB_PATH = re.compile(rf"^/images/jobs/{_IMAGE_JOB}/(?:render|stages/(?:research|copy|media|slides|publication))$")
@@ -54,6 +61,11 @@ class Backend:
     def _check(self, method: str, path: str, params: dict | None = None) -> None:
         if not isinstance(path, str) or "?" in path or "#" in path or "\\" in path or "%" in path:
             raise ApiError("ERR_FORBIDDEN")
+        if _VISUAL_PATH.fullmatch(path):
+            if method != "GET":
+                raise ApiError("ERR_FORBIDDEN")
+            self._check_visual_params(path, params)
+            return
         allowed = (
             method == "GET" and path in {"/catalogo", "/catalog-unified", "/capabilities", "/images/catalog", "/images/capabilities"}
             or method == "POST" and path in {"/jobs", "/creation-status", "/images/jobs", "/images/creation-status"}
@@ -113,6 +125,34 @@ class Backend:
         if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 50:
             raise ApiError("ERR_INVALID_INPUT", [{"campo": "limit", "problema": "use an integer from 1 to 50"}])
 
+    @staticmethod
+    def _check_visual_params(path: str, params: dict | None) -> None:
+        if params is None:
+            return
+        suffix = path.removeprefix(VISUAL_CATEGORY_PATH).strip("/")
+        depth = len(suffix.split("/")) if suffix else 0
+        allowed = set(_VISUAL_FILTERS)
+        if depth == 0:
+            allowed |= _VISUAL_IDS
+        elif depth == 1:
+            allowed.add("plantillas")
+        else:
+            allowed.remove("detalle")
+        if not isinstance(params, dict) or set(params) - allowed:
+            raise ApiError("ERR_INVALID_INPUT")
+        for key, value in params.items():
+            if key in {"componentes", "detalle"}:
+                valid = isinstance(value, bool)
+            elif key in _VISUAL_IDS:
+                valid = (isinstance(value, list) and 0 < len(value) <= 128
+                         and all(isinstance(ident, str) and re.fullmatch(_VISUAL_ID, ident) for ident in value))
+            elif key == "formato":
+                valid = isinstance(value, str) and re.fullmatch(r"[1-9][0-9]?[:x][1-9][0-9]?", value)
+            else:
+                valid = isinstance(value, str) and re.fullmatch(_VISUAL_ID, value)
+            if not valid:
+                raise ApiError("ERR_INVALID_INPUT")
+
     async def request(self, method: str, path: str, json: dict | None = None,
                       params: dict | None = None, *, idempotency_key: str | None = None) -> httpx.Response:
         self._check(method, path, params)
@@ -121,12 +161,13 @@ class Backend:
             or not re.fullmatch(r"[0-9a-f]{48}", idempotency_key)
         ):
             raise ApiError("ERR_INVALID_INPUT")
-        headers = {"X-Nexa-Agente": self._token()}
+        visual = bool(_VISUAL_PATH.fullmatch(path))
+        headers = {} if visual else {"X-Nexa-Agente": self._token()}
         if idempotency_key is not None:
             headers["Idempotency-Key"] = idempotency_key
         try:
             response = await self._client.request(
-                method, path, json=json,
+                method, f"{self._settings.backend_url}/api/v1{path}" if visual else path, json=json,
                 params={key: value for key, value in (params or {}).items() if value is not None},
                 headers=headers,
                 timeout=180.0 if method == "POST" and path.endswith("/stages/media") else 30.0,
@@ -134,6 +175,8 @@ class Backend:
         except httpx.HTTPError:
             raise ApiError("ERR_UNAVAILABLE") from None
         if response.status_code >= 400:
+            if visual:
+                raise ApiError(_VISUAL_ERROR.get(response.status_code, "ERR_UNAVAILABLE"))
             detail = {}
             try:
                 detail = response.json().get("detail", {})

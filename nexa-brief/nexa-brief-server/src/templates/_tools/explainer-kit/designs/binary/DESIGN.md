@@ -46,3 +46,16 @@
   cuando cambia la escena de debajo.
 - **Bordes**: El fondo ya es `#000`, así que no hace falta degradar los bordes.
 - Si hay que cambiar uno de estos criterios, se cambia aquí (design.json), nunca video por video.
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #000000 · `bg2` #151515 · `ink` #f2f2f2 · `muted` #8a8a8a · `accent` #ffffff · `accentInk` #000000.
+- **Fuente principal declarada:** Inter.
+- **Fuentes preparadas para medición:** `900 40px Inter`, `800 40px Inter`, `600 20px 'JetBrains Mono'`, `italic 400 30px 'Playfair Display'`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodehistory/muro-de-berlin/render/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.

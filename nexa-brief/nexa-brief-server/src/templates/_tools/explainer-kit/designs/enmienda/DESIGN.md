@@ -176,3 +176,16 @@ parámetros de fondo: `bg` (`auto` | presets | `image` | `component` | `none`), 
 ```
 El cierre lo agrega el motor con `config.outro` (`use: "enmienda.outro"`); `likeAt`/`subscribeAt`/`bellAt`/
 `supportAt` se sincronizan con la despedida narrada. Escribir `handle` sin `@` inicial.
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #000000 · `bg2` #0b0a0a · `ink` #d6d0c5 · `paper` #c9c5be · `muted` #8b8685 · `accent` #efeeea · `accentInk` #141210 · `tape` #151515.
+- **Fuente principal declarada:** Oswald.
+- **Fuentes preparadas para medición:** `700 40px Oswald`, `600 40px Oswald`, `400 40px Anton`, `700 40px 'Barlow Condensed'`, `600 40px 'Barlow Condensed'`, `700 40px 'Stardos Stencil'`, `800 expanded 40px Archivo`, `900 40px 'Playfair Display'`, `400 40px 'Old Standard TT'`, `400 40px 'Architects Daughter'`, `400 40px 'Herr Von Muellerhoff'`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodehistory/enmienda-demo/render/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.

@@ -86,3 +86,22 @@ componente; modificar su conexión requiere editar `urban.js` y regenerar única
 3. Mantener los tiempos de transición indicados y los del timeline del código cuando no hay CSS. La entrada de cada palabra sigue `lyrics.json` y el reloj del audio.
 4. Adaptar a 16:9 y 9:16 con las reglas originales de viewport; comprobar que la palabra dominante cabe completa.
 5. Para miniaturas, usar el renderer compartido y las reglas A/B. Capturar ambas y comparar a tamaño pequeño; verificar también el JPEG final de la opción elegida.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `promo-urban`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Inter Tight | Inter Tight |
+| Peso | 800 | 800 |
+| Estilo tipográfico | normal | normal |
+- **Roles compartidos:** `{"background": "reddark", "foreground": "white", "accent": "orange"}`.
+- **Cambios de roles A:** `{"subtitle": "red"}`.
+- **Cambios de roles B:** `{"subtitle": "red"}`.
+- **Estilo del renderer:** `promo-urban`.
+- **Referencia visual existente:** [miniaturas](../../docs/previews/promo-urban.jpg).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.

@@ -97,3 +97,22 @@ Las fotos sustituyen al auto de la referencia por fajos y conteo de dinero, y lu
 - `kit.py sheet dinero-demo --orient both`: hojas inspeccionadas en 9:16 y 16:9 dentro de `sandbox/nodeeconomy/dinero-demo/work/`.
 - `kit.py render dinero-demo --seconds 20`: muestra de movimiento de 20 s en `sandbox/nodeeconomy/dinero-demo/render/preview/`.
 - La navegación local intenta primero `config.json` en la raíz de la demo y recibe 404; luego carga correctamente `assets/config.json` según el fallback del loader. No hay avisos `[kit]` ni recursos de imagen faltantes.
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #020c0f · `ink` #fcfaf8 · `muted` #545c5d · `accent` #1a961f · `accentInk` #020c0f · `deep` #145027 · `green` #12721e · `leaf` #3a7e40 · `forest` #003c18 · `felt` #2a5424 · `feltDark` #0c2418 · `sage` #7d986f · `sageLight` #8da37c · `flat` #6c9054 · `fog` #8e9578 · `fogDark` #576357 · `paper` #cac5c0 · `paperEdge` #8f8e86 · `gold` #c48a32 · `goldDark` #7a4f18 · `leak` #e8463a · `white` #fcfaf8 · `black` #020c0f · `teal` #3f7a70 · `tealLight` #9fded0.
+- **Fuente principal declarada:** Open Sans.
+- **Fuentes preparadas para medición:** `400 40px Oranienbaum`, `200 40px Montserrat`, `300 40px Montserrat`, `700 40px 'Open Sans'`, `800 40px 'Open Sans'`, `600 40px 'Open Sans'`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodeeconomy/dinero-demo/assets/thumbnails/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.
+
+## Puntos clave
+
+- La tipografía cinética, los billetes y las monedas construyen el lenguaje visual de las historias económicas.
+- Combina bloques y dibujos planos con fondos oscuros y texturas de fieltro.
+- Las fotografías y palabras concretas se seleccionan para cada storyboard.

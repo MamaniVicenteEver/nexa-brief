@@ -193,3 +193,23 @@ con GOP 5. No está en la lista HyperFrames validada hasta tener un render de pr
 - **Pendientes (requieren autorización):**
   - Render de validación HyperFrames y alta en la lista validada.
   - Prueba de miniaturas A/B en un borrador real.
+
+## Identidad aplicada a miniaturas y promoción
+
+Ficha para `lyrics-hologram`. Los valores de esta sección describen las entradas predeterminadas del renderer de miniaturas. La configuración activa y los ajustes de cada opción pueden cambiar el resultado. [Tokens de NodeMotion](../../design-tokens.json) · [Guía común](../../DESIGN.md) · [Configuración](assets/config.json).
+
+| Parámetro | A | B |
+|---|---|---|
+| Fuente declarada | Bebas Neue | Archivo |
+| Peso | 400 | 900 |
+| Estilo tipográfico | normal | normal |
+- **Roles compartidos:** `{"background": "void", "foreground": "white", "accent": "h1"}`.
+- **Estilo del renderer:** `lyrics-hologram`.
+- **Referencia visual existente:** [tarjeta de la demo](assets/card-poster.webp).
+- **Piezas e intros:** [catálogo de componentes](showcase/components.json).
+
+Para miniatura horizontal, el renderer común usa lienzo de referencia 1280 × 720. En su composición genérica, A admite hasta dos líneas y tamaño inicial máximo de 190 px, y B hasta cuatro líneas y 138 px. Las composiciones y capturas específicas de cada estilo pueden usar otras cajas y límites. La fuente, el encuadre y el contraste se verifican en la salida real.
+
+**Portada y promoción, propuesta:** conservar la paleta, tipografías, composición y tratamiento de imagen documentados arriba. Cambiar título y medios según el encargo. Para una intro, consultar la configuración activa y el componente de la plantilla; usar los tiempos y movimientos que éste declara. Comprobar por separado 16:9 y 9:16 cuando ambos se necesiten.
+
+- **Ajustes declarados de movimiento** en la configuración activa de la demo: `{"intro": {"enabled": true}, "outro": {"enabled": true, "version": "v1", "sec": 3.6}, "transition": {"overlapSec": 0.3, "duration": 0.32, "weights": {"cut": 4, "glitch": 2, "holoWipe": 1.5, "flashWhite": 0.8, "shutter": 0.8, "slice": 0.6}}, "anim": {"textIn": "slide", "speed": 1, "intensity": 1}}`. Los parámetros son entradas de configuración; consulta el componente para su significado, precedencia y temporización efectiva.

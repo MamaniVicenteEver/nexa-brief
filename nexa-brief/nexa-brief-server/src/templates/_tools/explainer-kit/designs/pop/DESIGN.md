@@ -258,3 +258,16 @@ component | none`, `dim` 0.66. Tiempos con `Kit.hook.outroTimes`; fundido en los
 ```
 En el demo (`pop-demo`) el gancho dura hasta "Casi las 7" y un `pop.hatch` "19:00" cubre hasta "Un
 funcionario lee" (antes lo cubría `pop.title`); `_alt` guarda la variante `pop.introv2`.
+
+## Valores predeterminados del motor
+
+Los siguientes valores proceden de [design.json](design.json) → `defaults`. La configuración del episodio puede sustituirlos; confirma los valores efectivos antes de crear la pieza.
+
+- **Paleta por rol:** `bg` #3ccaaa · `ink` #2a0e70 · `mid` #8a4075 · `accent` #cd697c · `light` #3ccaaa · `muted` #80898a · `paper` #e8e8e8 · `black` #1d1d1d · `book` #54baa0 · `red` #e2463c.
+- **Fuente principal declarada:** Archivo.
+- **Fuentes preparadas para medición:** `800 expanded 40px Archivo`, `900 expanded 40px Archivo`, `700 expanded 20px Archivo`, `600 20px Montserrat`, `900 40px 'Noto Sans JP'`. Los tamaños de carga no definen el tamaño final del titular.
+- **Aplicación promocional:** usar los rasgos, contrastes y tratamiento de imágenes de esta ficha. La caja de texto, tamaños, formato y una muestra revisada deben definirse para cada pieza concreta.
+
+## Referencia de demo registrada
+
+[póster de demo](../../../../nodehistory/pop-demo/render/poster.jpg). La pieza refleja el tema y la configuración de esa demo. Para una nueva portada, conserva el lenguaje visual del diseño y ajusta los contenidos y el encuadre al encargo.
