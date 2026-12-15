@@ -21,12 +21,20 @@ En MCP, `include_components=true` añade los componentes. En HTTP, el parámetro
 
 La versión `20261215-v1` actualizó API y MCP. El checkout activo de Alfred tenía cambios locales y aún carecía de `deploy.py`. Las imágenes se construyeron a partir de las que estaban activas, incorporando los archivos de identidad visual y los puntos de integración en ambos servicios. Compose conservó los montajes, los puertos y la configuración efectiva de los servicios. Antes de recrearlos se comprobaron los trabajos de API y MCP, los flujos de agenda, las grabaciones próximas y las tareas editoriales.
 
-| Servicio | Imagen instalada | Etiqueta de reversión |
+| Servicio | Imagen instalada inicialmente | Etiqueta de reversión |
 | --- | --- | --- |
 | API de producción, puerto 8002 | `sha256:5913f46e5ad7633d7f090be328914232965415e840f8b7fe3221b173cf315968` | `nexa-visual-api:before-20261215-v1` |
 | MCP de producción, puerto 8780 | `sha256:b5be27ec2626dc9f6925a0db9e5f8f9813a62302c4ae86c0c86b941134a773da` | `nexa-visual-mcp:before-20261215-v1` |
 
 Las pruebas directas de producción comprobaron 10 categorías, 70 plantillas, los filtros, el banner V4 de Rough y su receta de miniaturas. Se verificaron los metadatos OAuth y el rechazo de llamadas sin autenticar en el endpoint de MCP. Dentro del contenedor de MCP, un cliente desechable ejecutó llamadas autenticadas por el protocolo MCP contra la API de producción. Probó los filtros de la tabla y obtuvo 388 componentes de Atlas `v3-cine` en 16:9 al solicitarlos. La Web, la API de desarrollo y los cambios locales del checkout conservaron su estado.
+
+## Comprobación posterior
+
+Se consultaron las 70 plantillas mediante `v2_get_visual_identity`, con 77 fichas contando las referencias entre categorías. Todas devolvieron diseños y puntos clave. En NodeMotion se comprobaron las 31 plantillas de letras y las promos. Las pruebas cubrieron filtros de categorías y plantillas, estilos de Atlas y mapas, banner y miniaturas de Rough, permisos de lectura y componentes opcionales.
+
+Se verificaron las herramientas de lectura `v2_list_content_types`, `v2_list_categories`, `v2_get_catalog` y `v2_list_image_categories`. El endpoint de MCP rechazó peticiones sin autenticar. Las llamadas autenticadas se ejecutaron dentro del contenedor con una identidad de prueba temporal y la API de producción.
+
+La API en ejecución se actualizó a la imagen `sha256:5e5d68122b019a77dd93efb764293b6f147e9c25941d3cfcdd4a57e7c2a47f3a`, que incluye la ficha de Rough para imagen registrada en la rama. El override local `~/.config/nexabrief-render-mcp/native-vps-api-mounts.compose.yml` reemplaza la lista de volúmenes del Compose base, por lo que también declara el montaje de `nexa-branding` en modo de solo lectura.
 
 ## Código y documentación en la rama
 
