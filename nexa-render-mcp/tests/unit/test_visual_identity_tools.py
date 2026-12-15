@@ -66,9 +66,20 @@ async def test_single_category_and_combined_lists(setup):
                             "template_ids": ["rough", "atlas-en-movimiento"]})
     assert [group["plantillas"][0]["plantilla"]["id"] for group in rows["categorias"]] == ["rough", "atlas-en-movimiento"]
     assert calls == [("GET", VISUAL_CATEGORY_PATH + "/", None),
-                     ("GET", VISUAL_CATEGORY_PATH + "/node_tech", None),
+                     ("GET", VISUAL_CATEGORY_PATH + "/node_tech", {"detalle": True}),
                      ("GET", VISUAL_CATEGORY_PATH + "/", {"categorias": ["node_tech", "node_atlas"],
                                                             "plantillas": ["rough", "atlas-en-movimiento"]})]
+
+
+@pytest.mark.asyncio
+async def test_category_detail_is_automatic_and_can_be_disabled(setup):
+    mcp, _, calls = setup
+    await call(mcp, {"category_ids": ["node_tech", "node_atlas"]})
+    await call(mcp, {"category_id": "node_tech", "detail": False})
+    assert calls == [
+        ("GET", VISUAL_CATEGORY_PATH + "/", {"detalle": True, "categorias": ["node_tech", "node_atlas"]}),
+        ("GET", VISUAL_CATEGORY_PATH + "/node_tech", None),
+    ]
 
 
 @pytest.mark.asyncio

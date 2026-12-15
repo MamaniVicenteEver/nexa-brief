@@ -73,7 +73,7 @@ def register(mcp, ctx: RequestContext) -> None:
         category_ids: IdentityIds | None = None,
         template_ids: IdentityIds | None = None,
         include_components: bool = False,
-        detail: bool = False,
+        detail: bool | None = None,
         style_id: IdentityId | None = None,
         format: Annotated[str, Field(pattern=r"^[1-9][0-9]?[:x][1-9][0-9]?$")] | None = None,
         demo_id: IdentityId | None = None,
@@ -85,7 +85,10 @@ def register(mcp, ctx: RequestContext) -> None:
 
         Use the public IDs from this tool (e.g. node_atlas, atlas-en-movimiento), not video creation aliases.
         Request one category, one template, or ID lists. Template selections include full visual profiles.
-        Use style_id for a visual preset, detail to expand category listings, or piece for a specific recipe.
+        For visual identity requests, select the categories or templates the user names. Category
+        selections include each template's descriptions, colors and typography by default. Use
+        detail=false for a compact category listing, or detail=true to expand the entire catalog.
+        Use style_id for a visual preset or piece for a specific recipe.
         Pass include_components=true only when you need the component catalogue for the chosen style and format.
         """
         token = get_access_token()
@@ -108,7 +111,7 @@ def register(mcp, ctx: RequestContext) -> None:
         if category_id and template_id:
             path += f"{category_id}/{template_id}"
         else:
-            if detail:
+            if detail is True or (detail is None and (category_id or category_ids) and not requested):
                 params["detalle"] = True
             if category_id:
                 path += category_id

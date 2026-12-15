@@ -2,7 +2,7 @@
 
 MCP gateway for requesting Nexa Brief videos from an external assistant. The gateway coordinates requests; production, templates and private prompts remain on the server.
 
-The server project currently lives at `~/Projects/Git-Projects/nexa-brief/nexa-render-mcp/`, alongside `nexa-brief-server`.
+In this monorepo, MCP lives in `nexa-render-mcp/` and its Backend in `nexa-brief/nexa-brief-server/`.
 
 ## Workflow
 
@@ -28,20 +28,24 @@ Limits are configured in `config/limits.json`; zero means unlimited. See [the li
 ## Architecture
 
 ```text
-MCP client -> hostname -> tunnel -> container (127.0.0.1:8780)
-           -> private backend /api/v1/agente (127.0.0.1:8000)
+MCP client -> hostname -> tunnel -> MCP on 127.0.0.1:8780
+                                   -> Backend /api/v1/agente on 127.0.0.1:8002
 ```
 
-The container uses Python 3.12, a nonprivileged user, a read-only filesystem, dropped capabilities and resource limits. Host networking is restricted to loopback; the server firewall blocks access from Docker bridges. Backend credentials and client key hashes are mounted from the existing private configuration directory. OAuth supports dynamic registration, key-backed consent and refresh; direct keys are also supported. The backend router and `src/core/agente/enabled.json` define the available designs.
+This diagram describes the Alfred installation. The container uses Python 3.12, a nonprivileged user, a read-only filesystem, dropped capabilities and resource limits. Its Compose uses host networking with a loopback listener. Backend credentials and client key hashes are mounted from the private configuration directory. OAuth supports dynamic registration, key-backed consent and refresh. Direct keys are also supported. The backend router and `src/core/agente/enabled.json` define the available designs.
 
 See [access and revocation](docs/ACCESO-Y-REVOCACION.md) for account administration.
 
 ## Setup
 
+This section starts MCP as a separate service for an existing Backend. The Compose expects the Backend on port `8002` and host networking on the Docker host. It mounts `agente.token` and `api_keys.json` from `~/.config/nexabrief-render-mcp/`. Configure the same agent token in the Backend, use the script below to create a client key, and set `PUBLIC_HOST` to the installation's own hostname. For a fresh clone of the three-service project, see the [installation guide](../DEPLOY.md#primera-instalación-desde-un-clon).
+
+From the repository root, after preparing those prerequisites, start MCP with:
+
 ```bash
-cd ~/Projects/Git-Projects/nexa-brief/nexa-render-mcp
-uv lock
-python3 scripts/create_key.py <user>
+cd nexa-render-mcp
+python3 scripts/create_key.py operador-equipo \
+  --output "$HOME/.config/nexabrief-render-mcp/keys/operador-equipo.key"
 PUBLIC_HOST=mcp.example.com docker compose up -d --build
 docker compose logs -f
 ```
@@ -52,10 +56,17 @@ To integrate a design, implement its backend adapter, register it in `enabled.js
 
 ## Visual identity
 
-The `v2_get_visual_identity` tool queries the backend visual identity API. It accepts
-a category, a template, or lists of either. Components are included only when
-`include_components=true`. Examples and the Alfred deployment record are in
-[Identidad visual en Alfred](docs/DESPLIEGUE-IDENTIDAD-VISUAL-ALFRED.md).
+`v2_get_visual_identity` uses the backend's `/api/v1/visual-identity/categories` API. It reads a template's palette, typography, visual styles, and piece recipes with the account's existing read scopes. Use the public IDs returned by this tool rather than the aliases used for video creation.
+
+| Request | Tool arguments |
+|---|---|
+| All available categories and templates | `{}` |
+| One category | `{"category_id":"node_tech"}` |
+| One template | `{"category_id":"node_atlas","template_id":"atlas-en-movimiento"}` |
+| Filter by category and template lists | `{"category_ids":["node_tech","node_atlas"],"template_ids":["rough","atlas-en-movimiento"]}` |
+| One visual style with its component catalogue | `{"category_id":"node_atlas","template_id":"atlas-en-movimiento","style_id":"v3-cine","format":"16:9","include_components":true}` |
+
+Component fields are omitted by default. Selecting categories or specific templates returns their full visual identity. Use `detail=false` for a compact category listing, or `detail=true` to expand the entire catalog.
 
 ## Tests
 
@@ -66,43 +77,3 @@ uv run --group dev pytest
 ## Current limitations
 
 The current service supports short tests of one to two minutes and standard durations of five to thirty minutes. Schema validation errors may mention library argument names. Image downloads are limited to 15 MB and some hosts may reject them. Media, styles, voices, character selection, and visual review depend on the selected adapter. Verify each design with real media before production. Atlas noticiero excludes `flag-fill` pending dedicated visual review and uses NodeAtlas publication title rules.
-
-### Schedule MCP integration
-
-Schedule tools use the same Schedule API as the web. They require explicit OAuth
-scopes: `schedule:read` for queries and previews, `schedule:write` for changes,
-and `schedule:publish` in addition for publication actions. Existing default
-scopes are unchanged; access requires a new consent and an access key authorized
-for the relevant scopes. The backend separately restricts allowed OAuth subjects
-and the active profile; the gateway does not grant access by selecting a profile.
-
-Configure `NEXA_SCHEDULE_TOKEN_FILE` to a mounted, dedicated service credential.
-The API must receive the same credential in its own mounted file, with
-`SCHEDULE_MCP_ACTORS` and `SCHEDULE_MCP_PROFILE` configured for the intended
-actors and active profile. Missing or mismatched configuration fails closed.
-For Docker Compose, add a `schedule_token` secret to the service and mount its
-file at the configured path; do not embed the credential in Compose or source.
-Adding the mount is an operator action and is not performed by this repository
-change. The HTTP service must only be reachable across the intended trusted
-boundary. The existing editorial agent credential remains separate.
-
-Use a new stable `request_id` per intended creation and reuse it when retrying an
-uncertain result. Do not interpret a preview as authorization to publish. The
-backend enforces eligibility and authorization again when a change is saved.
-
-#### Programación de imágenes
-
-`schedule_list_image_posts` incluye encargos MCP en preparación y publicaciones
-ya disponibles. Usa el `publication_id` que devuelve para consultar las cuentas
-con `schedule_list_image_post_accounts`, programar con `schedule_image_post`
-y cancelar entregas pendientes con `schedule_cancel_image_delivery`. Cada destino
-requiere una fecha ISO 8601 con offset. Conserva el mismo UUID v4 de solicitud al
-reintentar. La web permite aprobar la revisión y consulta la misma cola.
-
-Para habilitar exclusivamente imágenes, concede `schedule:image:read` y
-`schedule:image:publish` al sujeto OAuth autorizado. Añade ese sujeto a
-`SCHEDULE_MCP_ACTORS` y como `mcp_subject` dentro de su entrada existente del ACL
-`image-posts/access.json`. Se respetan las categorías y cuentas de esa entrada.
-Los clientes existentes deben autorizar los nuevos scopes. Las entregas se
-guardan aunque el publicador automático esté desactivado. El envío a la hora
-indicada requiere un publicador activo para el perfil.
