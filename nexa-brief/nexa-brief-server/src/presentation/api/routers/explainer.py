@@ -577,9 +577,11 @@ def _production_response(rec: dict, with_log: bool = False) -> ProductionRespons
 
 @router.get("/explainer/videos", response_model=list[ExplainerVideoResponse])
 async def list_explainer_videos(category: str | None = None) -> list[ExplainerVideoResponse]:
-    with catalog_definition_snapshot():
-        return [_video_response(v) for v in list_videos()
-                if any(_in_category(path, category) for path in v.category_paths)]
+    def collect():
+        with catalog_definition_snapshot():
+            return [_video_response(v) for v in list_videos()
+                    if any(_in_category(path, category) for path in v.category_paths)]
+    return await asyncio.to_thread(collect)
 
 
 @router.get("/explainer/video-counts", response_model=dict[str, int])

@@ -1,0 +1,104 @@
+{
+  "id": "miniatura8",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura8",
+    "textos": {
+      "inicio": "LA",
+      "titular": "REVOLUCIÓN",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "simbolo": "imagenes/bandera.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "bloque",
+      "color": "#030303"
+    },
+    {
+      "tipo": "texto",
+      "campo": "inicio",
+      "caja": [5,42,13,19],
+      "maximo": 2.1
+    },
+    {
+      "tipo": "texto",
+      "campo": "titular",
+      "caja": [4,66,92,28],
+      "maximo": 2.1
+    },
+    {
+      "tipo": "imagen",
+      "campo": "simbolo",
+      "caja": [19,6,68,60],
+      "silueta": true,
+      "giro": 8,
+      "espejo": true
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [74,0],
+        [100,0],
+        [100,38]
+      ]
+    },
+    {
+      "tipo": "sello",
+      "caja": [81,3,16,20],
+      "color": "texto"
+    }
+  ],
+  "guia": {
+    "nombre": "Símbolo en movimiento",
+    "formato": "16:9",
+    "descripcion": "Una silueta horizontal flota sobre negro y se inclina hacia el titular inferior. Una palabra corta ocupa el hueco izquierdo y otra cruza casi toda la base.",
+    "usarSi": "Un emblema basta para identificar el tema.",
+    "evitarSi": "La silueta es rectangular y tapa las letras.",
+    "adaptacion": "Si la orientación del símbolo es significativa, desactiva espejo en su capa antes de renderizar. Conserva la forma y los colores propios del emblema.",
+    "imagenes": {
+      "simbolo": {
+        "variable": "datos.imagenes.simbolo",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Emblema de la época, bandera ondeando, tela u objeto alargado con contorno irregular.",
+        "consulta": "[símbolo exacto] [periodo] ondeando aislado alta resolución",
+        "encuadre": "Silueta apaisada, pliegues visibles y margen en las puntas. El motor refleja la imagen y la gira 8°. Revisa la orientación final.",
+        "descartarSi": "Hay letras invertidas, un asta corta el título o queda un rectángulo de fondo.",
+        "tamanoObjetivoPx": [1306,648],
+        "espejoHorizontal": true
+      }
+    },
+    "textos": {
+      "inicio": {
+        "contenido": "Artículo o palabra corta que introduce el símbolo.",
+        "maxCaracteresSugerido": 4
+      },
+      "titular": {
+        "contenido": "Nombre del movimiento, ruptura o acontecimiento.",
+        "maxCaracteresSugerido": 15
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Esquina superior del sello y énfasis opcional."
+    },
+    "comprobarA320px": "El emblema conserva su orientación correcta y la línea inferior se lee sin interferencias."
+  }
+}

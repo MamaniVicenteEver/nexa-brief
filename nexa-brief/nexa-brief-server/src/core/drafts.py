@@ -625,7 +625,7 @@ async def save_details(draft_id: str, details: DraftDetails, *, edited: bool = T
         return await _patch(draft_id, {
             "details": details.model_copy(update={"edited": edited or details.edited}).model_dump(mode="json"),
             "thumbnails": thumbnails.model_dump(mode="json") if thumbnails else None,
-            "thumbnail_error": None, "status": "prepared",
+            "thumbnail_error": None, "status": "prepared", "errors": [],
             "name": draft.name if draft.name.strip() or draft.original else _default_name(draft, details),
         })
     finally:

@@ -31,7 +31,7 @@ export function validateCatalog(channels, networks, { assetExists = () => true }
     )
       errors.push(`${label}: invalid emblem position.`);
     for (const key of ['category', 'headline', 'description', 'purpose', 'topics'])
-      for (const locale of ['es', 'en']) {
+      for (const locale of ['es', 'en', 'pt-BR']) {
         const value = c[key]?.[locale];
         if (
           key === 'topics'
@@ -43,10 +43,32 @@ export function validateCatalog(channels, networks, { assetExists = () => true }
           errors.push(`${label}: missing ${key}.${locale}.`);
       }
     if (c.youtubeInvitation !== undefined) {
-      for (const locale of ['es', 'en']) {
+      for (const locale of ['es', 'en', 'pt-BR']) {
         const value = c.youtubeInvitation?.[locale];
         if (typeof value !== 'string' || !value.trim())
           errors.push(`${label}: missing youtubeInvitation.${locale}.`);
+      }
+    }
+    if (c.identityTranslations !== undefined) {
+      for (const script of ['zh-Hans', 'zh-Hant']) {
+        const translation = c.identityTranslations?.[script];
+        for (const key of ['category', 'description']) {
+          const value = translation?.[key];
+          if (typeof value !== 'string' || !value.trim())
+            errors.push([label, script, key].join(': ') + ' is required.');
+        }
+        if (
+          !Array.isArray(translation?.topics) ||
+          !translation.topics.length ||
+          translation.topics.some((topic) => typeof topic !== 'string' || !topic.trim())
+        )
+          errors.push([label, script, 'topics'].join(': ') + ' are required.');
+        const invitation = translation?.youtubeInvitation;
+        if (
+          (c.youtubeInvitation !== undefined || invitation !== undefined) &&
+          (typeof invitation !== 'string' || !invitation.trim())
+        )
+          errors.push([label, script, 'youtubeInvitation'].join(': ') + ' is required.');
       }
     }
     for (const key of ['medallion', 'symbol']) {

@@ -138,6 +138,7 @@ export interface Draft {
   errors: string[];
   inputs: {
     musicAssetId: string | null;
+    songInfo?: { songName: string; artist: string } | null;
     imageAssetId: string | null;
     videoAssetId: string | null;
     templateInputs: TemplateInputsPayload | null;

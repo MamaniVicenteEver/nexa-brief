@@ -29,7 +29,7 @@ Una única fuente de contenido, tipos explícitos, componentes pequeños por res
 
 ## Escalabilidad
 
-Astro genera las rutas a partir del catálogo. Añadir un canal genera su ficha en dos idiomas sin crear páginas a mano. Cada canal pertenece a una `networkId`; otras industrias pueden incorporarse como redes distintas. Los nombres de componentes y el esquema no dependen de que todas las futuras marcas comiencen con NODE.
+Astro genera las rutas a partir del catálogo. Añadir un canal genera su ficha en español, inglés y portugués de Brasil sin crear páginas a mano. Cada canal pertenece a una `networkId`; otras industrias pueden incorporarse como redes distintas. Los nombres de componentes y el esquema no dependen de que todas las futuras marcas comiencen con NODE.
 
 ## Elasticidad ante cambios
 
@@ -37,7 +37,7 @@ Se refiere a la capacidad de adaptar contenidos, plataformas y familias de marca
 
 ## Lo que ejecuta el navegador
 
-JavaScript solo para tema, menú móvil, diálogo, pestañas, portapapeles y exportación de imágenes. El contenido y las fichas son HTML generado por Astro. No se monta una SPA ni un runtime React. El modal usa `<dialog>` nativo, restaura foco, responde a Escape y ofrece pestañas con teclado. El idioma se resuelve mediante rutas estáticas.
+JavaScript solo para tema, menú móvil, diálogo, pestañas, portapapeles y exportación de imágenes. El contenido y las fichas son HTML generado por Astro. No se monta una SPA ni un runtime React. El modal usa `<dialog>` nativo, restaura foco, responde a Escape y ofrece pestañas con teclado. El idioma de la web se resuelve mediante rutas estáticas. El modal tiene su propio selector y utiliza el mismo contenido del catálogo para mostrar y copiar la descripción. Las dos escrituras chinas están disponibles en las identidades que tengan esas traducciones.
 
 ## Límites de la primera versión
 

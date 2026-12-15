@@ -1,0 +1,122 @@
+{
+  "id": "miniatura26",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura26",
+    "textos": {
+      "objeto": "¿UNA FLOR",
+      "enlace": "POR UNA",
+      "valor": "CASA?",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "objeto": "imagenes/tulipan.webp"
+    },
+    "colores": {
+      "texto": "#fff9e5",
+      "acento": "#ffce44"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "objeto"
+    },
+    {
+      "tipo": "degradado",
+      "vertical": false,
+      "pasos": [
+        [
+          0,
+          "#050c0bc0"
+        ],
+        [
+          0.52,
+          "#05120800"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "campo": "objeto",
+      "caja": [4,10,41,17],
+      "borde": 3,
+      "sombra": 12
+    },
+    {
+      "tipo": "texto",
+      "campo": "enlace",
+      "caja": [4,31,29,11],
+      "fuente": "Oswald",
+      "sombra": 10
+    },
+    {
+      "tipo": "texto",
+      "campo": "valor",
+      "caja": [4,46,43,28],
+      "color": "acento",
+      "borde": 4,
+      "sombra": 15
+    },
+    {
+      "tipo": "bloque",
+      "color": "acento",
+      "caja": [4,79,34,1]
+    },
+    {
+      "tipo": "sello",
+      "caja": [4,84,11,13],
+      "color": "acento",
+      "letra": "#10201b"
+    }
+  ],
+  "guia": {
+    "nombre": "El precio imposible",
+    "formato": "16:9",
+    "descripcion": "Una pregunta de tres líneas contrasta un objeto cotidiano con un valor inesperado. La referencia de precio ocupa la línea más grande. Un primer plano iluminado identifica el objeto.",
+    "usarSi": "El video investiga una equivalencia económica o cultural sorprendente que puede explicar con contexto.",
+    "evitarSi": "La comparación es inventada, ambigua o ajena al contenido.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "objeto": {
+        "variable": "datos.imagenes.objeto",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Primer plano de un único bien u objeto con textura reconocible y una pista discreta de la época.",
+        "consulta": "[objeto] [época] naturaleza muerta claroscuro sujeto a la derecha fondo oscuro",
+        "encuadre": "Imagen horizontal. El objeto debe dominar la mitad derecha, con el detalle de identificación sobre el tercio derecho. Deja el 42 % izquierdo oscuro y despejado.",
+        "descartarSi": "El objeto parece otro producto, hay publicidad, etiquetas de precio o compiten varios sujetos.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "objeto": {
+        "contenido": "Apertura de la pregunta con el bien visible en la imagen.",
+        "maxCaracteresSugerido": 12
+      },
+      "enlace": {
+        "contenido": "Conector que expresa la equivalencia.",
+        "maxCaracteresSugerido": 9
+      },
+      "valor": {
+        "contenido": "Término de comparación breve con cierre interrogativo.",
+        "maxCaracteresSugerido": 8
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Valor de referencia, filete y sello. Un amarillo cálido destaca sobre un fondo frío."
+    },
+    "comprobarA320px": "Se reconoce el objeto y se lee primero la referencia de valor. Comprueba que la pregunta tenga respuesta en el guion."
+  }
+}

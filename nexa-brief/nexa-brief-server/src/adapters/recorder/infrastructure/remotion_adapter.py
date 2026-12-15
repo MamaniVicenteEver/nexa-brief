@@ -148,7 +148,11 @@ class RemotionAdapter(RecorderPort):
         niche_cfg: "NicheConfig | None" = None,
         render_target: str | None = None,
     ) -> RecordingResult:
-        effective_render_target = render_target or settings.remotion_render_target
+        effective_render_target = settings.effective_recording_target(
+            render_target, legacy_target=settings.remotion_render_target,
+        )
+        if effective_render_target == "vps":
+            raise RecordingError("El grabador Remotion de este diseño aún no admite el VPS.")
         if niche_cfg is None:
             raise RecordingError("RemotionAdapter requiere niche_cfg (necesita template.media_src_filename).")
 

@@ -1,0 +1,243 @@
+---
+import SiteLayout from '@/layouts/SiteLayout.astro';
+import Button from '@/shared/ui/Button.astro';
+import PreviewDialog from '@/features/profiles/components/PreviewDialog.astro';
+import { ArrowRight } from '@lucide/astro';
+import { homePath, text, type Locale } from '@/shared/lib/locale';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const colors = [
+  [text(locale, 'Primario · Bosque', 'Primary · Forest', 'Primária · Floresta'), '#172a22'],
+  [text(locale, 'Secundario · Marfil', 'Secondary · Ivory', 'Secundária · Marfim'), '#f3f0e8'],
+  [text(locale, 'Terciario · Bronce', 'Tertiary · Bronze', 'Terciária · Bronze'), '#80613d'],
+  [text(locale, 'Apoyo · Salvia', 'Supporting · Sage', 'Apoio · Sálvia'), '#6b7b64'],
+  [text(locale, 'Superficie · Papel', 'Surface · Paper', 'Superfície · Papel'), '#faf8f3'],
+];
+---
+
+<SiteLayout
+  locale={locale}
+  title={text(
+    locale,
+    'Sistema de identidad — NODE Media Network',
+    'Identity system — NODE Media Network',
+    'Sistema de identidade — NODE Media Network',
+  )}
+  description={text(
+    locale,
+    'Los fundamentos visuales y de interacción de NODE Media Network.',
+    'The visual and interaction foundations of NODE Media Network.',
+    'Os fundamentos visuais e de interação da NODE Media Network.',
+  )}
+>
+  <section class="container identity-page section-space">
+    <span class="eyebrow">
+      {text(
+        locale,
+        'NODE / SISTEMA DE IDENTIDAD',
+        'NODE / IDENTITY SYSTEM',
+        'NODE / SISTEMA DE IDENTIDADE',
+      )}
+    </span>
+    <h1>
+      {text(locale, 'Una identidad.', 'One identity.', 'Uma identidade.')}
+      <br />
+      <em>
+        {text(
+          locale,
+          'Un criterio compartido.',
+          'A shared approach.',
+          'Um critério compartilhado.',
+        )}
+      </em>
+    </h1>
+    <p>
+      {text(
+        locale,
+        'Un sistema visual para mantener una voz coherente en cada canal, cada formato y cada punto de contacto. La claridad y el propósito están por encima del adorno.',
+        'A visual system for a consistent voice across channels, formats and points of contact. Clarity and purpose guide the design.',
+        'Um sistema visual para manter uma voz coerente em cada canal, formato e ponto de contato. Clareza e propósito orientam o design.',
+      )}
+    </p>
+    <div class="identity-block">
+      <h2>{text(locale, 'Color con intención.', 'Color with purpose.', 'Cor com propósito.')}</h2>
+      <div class="swatches">
+        {colors.map(([name, hex]) => (
+          <div class="swatch">
+            <span style={`background:${hex}`}></span>
+            <strong>{name}</strong>
+            <small>{hex}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="identity-block">
+      <h2>
+        {text(
+          locale,
+          'Dos voces tipográficas.',
+          'Two typographic voices.',
+          'Duas vozes tipográficas.',
+        )}
+      </h2>
+      <div class="identity-typography">
+        <div>
+          <span class="display-sample">
+            Newsreader
+            <br />
+            <em>{text(locale, 'La voz editorial.', 'The editorial voice.', 'A voz editorial.')}</em>
+          </span>
+          <p>
+            {text(
+              locale,
+              'Titulares, ideas principales y acentos narrativos. Peso variable 400–500.',
+              'Headlines, main ideas and narrative accents. Variable weight 400–500.',
+              'Títulos, ideias principais e destaques narrativos. Peso variável de 400 a 500.',
+            )}
+          </p>
+        </div>
+        <div>
+          <span class="body-sample">
+            Manrope
+            <br />
+            {text(locale, 'La voz funcional.', 'The functional voice.', 'A voz funcional.')}
+          </span>
+          <p>
+            {text(
+              locale,
+              'Lectura, navegación y controles. Pesos 400–800, jerarquía clara y espacio para respirar.',
+              'Reading, navigation and controls. Weights 400–800, clear hierarchy and room to breathe.',
+              'Leitura, navegação e controles. Pesos de 400 a 800, hierarquia clara e espaço para respirar.',
+            )}
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="identity-block">
+      <h2>
+        {text(locale, 'Acciones reconocibles.', 'Recognizable actions.', 'Ações reconhecíveis.')}
+      </h2>
+      <div class="button-specimens">
+        <Button href={homePath(locale) + '#canales'}>
+          {text(locale, 'Acción principal', 'Primary action', 'Ação principal')}
+          <ArrowRight size={17} />
+        </Button>
+        <Button variant="secondary" data-open-channel="nodemotion">
+          {text(locale, 'Abrir diálogo', 'Open dialog', 'Abrir diálogo')}
+        </Button>
+        <Button variant="quiet" href={homePath(locale)}>
+          {text(locale, 'Acción discreta', 'Quiet action', 'Ação discreta')}
+        </Button>
+        <Button disabled>{text(locale, 'Deshabilitado', 'Disabled', 'Desativado')}</Button>
+      </div>
+      <ul>
+        <li>
+          {text(
+            locale,
+            'Botones: radio de 4 px y altura mínima de 44 px.',
+            'Buttons have a 4 px radius and a minimum height of 44 px.',
+            'Os botões têm raio de 4 px e altura mínima de 44 px.',
+          )}
+        </li>
+        <li>
+          {text(
+            locale,
+            'Tarjetas: radio de 7 px, borde de 1 px, sombra contenida.',
+            'Cards have a 7 px radius, a 1 px border and a subtle shadow.',
+            'Os cartões têm raio de 7 px, borda de 1 px e uma sombra discreta.',
+          )}
+        </li>
+        <li>
+          {text(
+            locale,
+            'Diálogos: radio de 10 px, cierre por Escape y navegación con teclado.',
+            'Dialogs have a 10 px radius, close with Escape and support keyboard navigation.',
+            'As caixas de diálogo têm raio de 10 px, fecham com Escape e aceitam navegação por teclado.',
+          )}
+        </li>
+        <li>
+          {text(
+            locale,
+            'El círculo se reserva para los emblemas y avatares.',
+            'The circle is reserved for emblems and avatars.',
+            'O círculo é reservado para emblemas e avatares.',
+          )}
+        </li>
+      </ul>
+    </div>
+    <div class="identity-block">
+      <h2>
+        {text(
+          locale,
+          'Contenido antes que decoración.',
+          'Content comes first.',
+          'O conteúdo vem primeiro.',
+        )}
+      </h2>
+      <article class="spec-card">
+        <span class="eyebrow">
+          {text(
+            locale,
+            'TARJETA / EJEMPLO DE SISTEMA',
+            'CARD / SYSTEM EXAMPLE',
+            'CARTÃO / EXEMPLO DO SISTEMA',
+          )}
+        </span>
+        <h3>
+          {text(
+            locale,
+            'Una razón para contar.',
+            'A reason to tell a story.',
+            'Uma razão para contar.',
+          )}
+        </h3>
+        <p>
+          {text(
+            locale,
+            'Cada marca define su propósito, su especialidad y su forma de acompañar a la audiencia.',
+            'Each brand defines its purpose, specialty and way of connecting with its audience.',
+            'Cada marca define seu propósito, sua especialidade e a forma de acompanhar o público.',
+          )}
+        </p>
+      </article>
+      <ul>
+        <li>
+          {text(
+            locale,
+            'Iconos de interfaz: Lucide. Marcas sociales: símbolos vectoriales reconocibles.',
+            'Lucide icons in the interface. Recognizable vector symbols for social platforms.',
+            'Ícones Lucide na interface. Símbolos vetoriais reconhecíveis nas redes sociais.',
+          )}
+        </li>
+        <li>
+          {text(
+            locale,
+            'Sin emojis, métricas inventadas ni promesas de audiencia.',
+            'No emojis, invented metrics or audience promises.',
+            'Sem emojis, métricas inventadas ou promessas de audiência.',
+          )}
+        </li>
+        <li>
+          {text(
+            locale,
+            'Estados de foco visibles y alternativa de movimiento reducido.',
+            'Visible focus and a reduced motion option.',
+            'Foco visível e opção de movimento reduzido.',
+          )}
+        </li>
+        <li>
+          {text(
+            locale,
+            'Versiones clara y oscura con roles semánticos de color.',
+            'Light and dark versions with semantic color roles.',
+            'Versões clara e escura com funções semânticas de cor.',
+          )}
+        </li>
+      </ul>
+    </div>
+  </section>
+  <PreviewDialog locale={locale} />
+</SiteLayout>

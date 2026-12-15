@@ -1,0 +1,153 @@
+{
+  "id": "miniatura18",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura18",
+    "textos": {
+      "serie": "BIZANCIO",
+      "anio": "540",
+      "linea1": "LA GUERRA",
+      "linea2": "PERSA",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "mapa": "imagenes/mediterraneo.webp",
+      "retrato": "imagenes/persa.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "mapa",
+      "caja": [-27,-5,130,115]
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,0],
+        [21,0],
+        [39,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "bloque",
+      "color": "texto",
+      "caja": [2.2,3,0.8,97]
+    },
+    {
+      "tipo": "bloque",
+      "color": "texto",
+      "caja": [2,32,5,1]
+    },
+    {
+      "tipo": "sello",
+      "caja": [6,3,17,20],
+      "color": "texto"
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "anio",
+      "caja": [6,27,13,10],
+      "color": "texto",
+      "letra": "acento"
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "serie",
+      "caja": [72,2,25,10],
+      "color": "#110d08",
+      "letra": "texto"
+    },
+    {
+      "tipo": "imagen",
+      "campo": "retrato",
+      "caja": [59,16,43,86],
+      "silueta": true,
+      "sombra": 16
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea1",
+      "caja": [6,49,49,17],
+      "borde": 6,
+      "sombra": 10
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea2",
+      "caja": [6,69,43,18],
+      "borde": 6,
+      "sombra": 10
+    }
+  ],
+  "guia": {
+    "nombre": "Eje de campaña",
+    "formato": "16:9",
+    "descripcion": "El año nace en un eje de color al margen izquierdo. Dos líneas con contorno avanzan sobre el mapa hacia un busto situado bajo el rótulo de la serie.",
+    "usarSi": "Cierras un arco con una última fecha y un destino.",
+    "evitarSi": "Los nombres de los dos bandos son igual de importantes.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "mapa": {
+        "variable": "datos.imagenes.mapa",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Vista regional amplia que permita localizar una fase de la campaña.",
+        "consulta": "[zona de avance] relieve panorámico costa [época]",
+        "encuadre": "El encuadre se desplaza y se amplía. Coloca el destino en el centro de la fuente, visible entre la franja y la figura.",
+        "descartarSi": "El destino queda en el extremo izquierdo o hay marcas detrás de las palabras.",
+        "tamanoObjetivoPx": [2496,1242],
+        "espejoHorizontal": false
+      },
+      "retrato": {
+        "variable": "datos.imagenes.retrato",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Figura representativa de esa fase con un rasgo de perfil claro.",
+        "consulta": "[personaje de la fase] busto lateral hacia la izquierda [indumentaria]",
+        "encuadre": "Busto derecho de altura media. Conserva espacio sobre la cabeza para la serie y deja el centro para el mapa.",
+        "descartarSi": "El tocado roza la etiqueta de serie o la cara invade la segunda línea.",
+        "tamanoObjetivoPx": [826,929],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "serie": {
+        "contenido": "Nombre corto que identifica la colección y se repite en sus episodios.",
+        "maxCaracteresSugerido": 16
+      },
+      "anio": {
+        "contenido": "Año exacto de esta fase, sin prefijos.",
+        "maxCaracteresSugerido": 4
+      },
+      "linea1": {
+        "contenido": "Acción principal del episodio.",
+        "maxCaracteresSugerido": 12
+      },
+      "linea2": {
+        "contenido": "Rival, fase o destino que lo distingue.",
+        "maxCaracteresSugerido": 10
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Franja del eje temporal y texto de fecha. Mantén contraste con el fondo cartográfico."
+    },
+    "comprobarA320px": "Fecha y desenlace deben poder leerse como una secuencia. Revisa el espacio entre frente, rótulo y mapa."
+  }
+}

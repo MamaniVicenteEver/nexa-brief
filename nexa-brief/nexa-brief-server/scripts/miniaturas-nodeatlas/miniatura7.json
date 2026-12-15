@@ -1,0 +1,134 @@
+{
+  "id": "miniatura7",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura7",
+    "textos": {
+      "nombre": "BELISARIO",
+      "subtitulo": "EL ÚLTIMO ROMANO"
+    },
+    "imagenes": {
+      "mapa": "imagenes/mediterraneo.webp",
+      "secundario": "imagenes/justiniano.webp",
+      "principal": "imagenes/belisario.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#f6ca7d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "mapa",
+      "filtro": "brightness(.64) saturate(1.5)"
+    },
+    {
+      "tipo": "imagen",
+      "campo": "secundario",
+      "caja": [6,6,53,80],
+      "silueta": true,
+      "filtro": "brightness(.86)",
+      "sombra": 12
+    },
+    {
+      "tipo": "imagen",
+      "campo": "principal",
+      "caja": [37,3,57,89],
+      "silueta": true,
+      "sombra": 19
+    },
+    {
+      "tipo": "degradado",
+      "vertical": true,
+      "pasos": [
+        [
+          0.34,
+          "#04091800"
+        ],
+        [
+          0.76,
+          "#031126f5"
+        ],
+        [
+          1,
+          "#051129"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "campo": "nombre",
+      "caja": [6,66,88,18],
+      "fuente": "serif",
+      "color": "acento",
+      "alinear": "centro",
+      "borde": 4
+    },
+    {
+      "tipo": "texto",
+      "campo": "subtitulo",
+      "caja": [18,87,64,8],
+      "fuente": "serif",
+      "alinear": "centro"
+    }
+  ],
+  "guia": {
+    "nombre": "Cartel imperial",
+    "formato": "16:9",
+    "descripcion": "Dos retratos superpuestos emergen de un mapa oscuro. La figura mayor se adelanta a la derecha. El nombre y un subtítulo centrados forman el pie del cartel.",
+    "usarSi": "Presentas una biografía épica con un personaje secundario.",
+    "evitarSi": "El tema necesita muchas palabras o fechas.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "mapa": {
+        "variable": "datos.imagenes.mapa",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Relieve panorámico del territorio recorrido por los personajes.",
+        "consulta": "[región] mapa físico sombreado costas sin nombres",
+        "encuadre": "Reserva costas o accidentes geográficos en los extremos. El centro y la base quedan tapados.",
+        "descartarSi": "La forma geográfica solo se entiende con etiquetas minúsculas.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      },
+      "secundario": {
+        "variable": "datos.imagenes.secundario",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Aliado, mentor o rival secundario del protagonista.",
+        "consulta": "[figura secundaria] [época] busto vestuario histórico",
+        "encuadre": "Busto completo en la izquierda, escala menor y luz más suave. Deja el rostro por encima del título.",
+        "descartarSi": "Su cabeza es más grande que la principal o queda oculta en la superposición.",
+        "tamanoObjetivoPx": [1018,864],
+        "espejoHorizontal": false
+      },
+      "principal": {
+        "variable": "datos.imagenes.principal",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Retrato heroico de la figura biografiada con rasgos o vestimenta reconocibles.",
+        "consulta": "[protagonista] retrato dramático tres cuartos [indumentaria]",
+        "encuadre": "Busto centro-derecha, expresión hacia el centro o hacia arriba. Reserva el tercio inferior para el nombre.",
+        "descartarSi": "La cabeza toca el borde, faltan elementos distintivos o la figura se confunde con el fondo.",
+        "tamanoObjetivoPx": [1094,961],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "nombre": {
+        "contenido": "Nombre por el que se reconoce al protagonista.",
+        "maxCaracteresSugerido": 13
+      },
+      "subtitulo": {
+        "contenido": "Papel histórico o rasgo distintivo en dos a cinco palabras.",
+        "maxCaracteresSugerido": 24
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Nombre principal. Usa oro claro o marfil cálido sobre la base oscura."
+    },
+    "comprobarA320px": "Distingue quién protagoniza el episodio y lee su nombre antes del subtítulo."
+  }
+}

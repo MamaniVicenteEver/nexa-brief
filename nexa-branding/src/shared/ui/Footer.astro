@@ -1,6 +1,6 @@
 ---
 import Wordmark from './Wordmark.astro';
-import { text, homePath, type Locale } from '@/shared/lib/locale';
+import { text, homePath, identityPath, type Locale } from '@/shared/lib/locale';
 interface Props {
   locale: Locale;
 }
@@ -17,12 +17,22 @@ const { locale } = Astro.props;
         locale,
         'Una red. Voces propias. Ideas que conectan.',
         'One network. Distinct voices. Ideas that connect.',
+        'Uma rede. Vozes próprias. Ideias que conectam.',
       )}
     </p>
-    <a href="/identidad/">{text(locale, 'Sistema de identidad', 'Identity system')}</a>
+    <a href={identityPath(locale)}>
+      {text(locale, 'Sistema de identidad', 'Identity system', 'Sistema de identidade')}
+    </a>
   </div>
   <div class="container footer-bottom">
     <span>© {new Date().getFullYear()} NODE Media Network</span>
-    <span>{text(locale, 'Historias con intención.', 'Stories with intention.')}</span>
+    <span>
+      {text(
+        locale,
+        'Historias con intención.',
+        'Stories with intention.',
+        'Histórias com propósito.',
+      )}
+    </span>
   </div>
 </footer>

@@ -1,0 +1,38 @@
+--- render.py
++++ render.py
+@@ -5,6 +5,7 @@
+ import os
+ import re
+ import subprocess
++import shutil
+ from pathlib import Path
+ 
+ 
+@@ -72,6 +73,27 @@
+     def emit_progress(progress: int) -> None:
+         print(json.dumps({"event": "progress", "progress": progress}), flush=True)
+ 
++    if (args.project / "_nexa_recording.json").is_file():
++        # The executable and script are installed by the operator. The
++        # uploaded package supplies data and browser assets only.
++        root = Path(__file__).resolve().parents[2]
++        chrome_root = root / ".cache/hyperframes-home/.cache/hyperframes/chrome"
++        browsers = sorted(path for path in chrome_root.glob("**/chrome-headless-shell") if path.is_file())
++        node = shutil.which("node")
++        if not node or not browsers:
++            raise RuntimeError("native_browser_unavailable")
++        if args.resolution not in {"portrait", "landscape"}:
++            raise ValueError("unsupported_resolution")
++        os.execve(node, [
++            node,
++            str(Path(__file__).with_name("native-player.mjs")),
++            str(args.project),
++            str(args.output),
++            args.resolution,
++            str(args.workers),
++            str(browsers[-1]),
++        ], os.environ)
++
+     metadata = run_render(args.project, args.output, args.quality, args.hyperframes, args.ffprobe, args.resolution, args.workers, emit_progress)
+     print(json.dumps({"event": "result", "payload": metadata}), flush=True)
+ 

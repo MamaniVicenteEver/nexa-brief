@@ -1,0 +1,108 @@
+{
+  "id": "miniatura14",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura14",
+    "textos": {
+      "anio": "1940",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "cielo": "imagenes/nubes.webp",
+      "recorte": "imagenes/avion.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "cielo",
+      "filtro": "saturate(.67) brightness(.95)"
+    },
+    {
+      "tipo": "texto",
+      "campo": "anio",
+      "caja": [31,6,66,47],
+      "maximo": 2.1,
+      "sombra": 15
+    },
+    {
+      "tipo": "imagen",
+      "campo": "recorte",
+      "caja": [-4,10,69,84],
+      "silueta": true,
+      "giro": 6,
+      "sombra": 12
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,65],
+        [18.599999999999998,79],
+        [31,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "sello",
+      "caja": [2.1,78.2,14.5,18.5],
+      "color": "texto"
+    }
+  ],
+  "guia": {
+    "nombre": "Diagonal sobre el año",
+    "formato": "16:9",
+    "descripcion": "Un objeto en diagonal cruza el cielo desde la izquierda y roza el inicio de la fecha. La mitad superior derecha queda reservada para el año.",
+    "usarSi": "Un vehículo u objeto alargado protagoniza el episodio.",
+    "evitarSi": "La figura es ancha y deja pocas cifras visibles.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "cielo": {
+        "variable": "datos.imagenes.cielo",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Cielo abierto con nubes suaves, o fondo aéreo continuo del ambiente tratado.",
+        "consulta": "[región] cielo azul nubes finas panorámica",
+        "encuadre": "Coloca nubes y textura en la base. Mantén cielo uniforme y suficientemente oscuro arriba a la derecha.",
+        "descartarSi": "Hay más vehículos, un horizonte inclinado o nubes blancas detrás del año.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      },
+      "recorte": {
+        "variable": "datos.imagenes.recorte",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Un vehículo u objeto alargado y reconocible del año indicado, visto en perspectiva oblicua.",
+        "consulta": "[vehículo] [año] vista oblicua diagonal aislado cuerpo completo",
+        "encuadre": "Cuida las puntas. La diagonal debe ir de arriba a la izquierda hacia abajo al centro. La capa añade un giro de 6°.",
+        "descartarSi": "Quedan partes cortadas, fondo entre las piezas o una silueta rectangular que cubre las cifras.",
+        "tamanoObjetivoPx": [1325,907],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "anio": {
+        "contenido": "Año del acontecimiento con cuatro dígitos. Verifica que coincida con el episodio.",
+        "maxCaracteresSugerido": 4
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Esquina del sello, en contraste con el cielo."
+    },
+    "comprobarA320px": "El contorno se distingue del cielo y la diagonal conduce a una fecha legible."
+  }
+}

@@ -5,30 +5,30 @@ interface Props { locale: Locale; }
 const { locale } = Astro.props;
 // Explorations are kept separate from the confirmed channel catalog.
 const identities = [
-  { name: 'NodeScience', logo: 'nodescience-cocodrilo.png', description: { es: 'Ciencia, descubrimientos e investigación.', en: 'Science, discoveries and research.' } },
-  { name: 'NodeNature', logo: 'nodenature-colibri.png', description: { es: 'Animales, ecosistemas y conservación.', en: 'Animals, ecosystems and conservation.' } },
-  { name: 'NodeOcean', logo: 'nodeocean-ballena.png', description: { es: 'Vida marina, océanos y sus misterios.', en: 'Marine life, oceans and their mysteries.' } },
-  { name: 'NodeSpace', logo: 'nodespace-cohete.png', description: { es: 'Exploración espacial, astronomía y universo.', en: 'Space exploration, astronomy and the universe.' } },
-  { name: 'NodeNews', logo: 'nodenews-elefante.png', description: { es: 'Actualidad explicada con claridad y contexto.', en: 'Current affairs explained with clarity and context.' } },
-  { name: 'NodeBusiness', logo: 'nodebusiness-leon.png', description: { es: 'Empresas, emprendimiento y estrategias.', en: 'Companies, entrepreneurship and strategy.' } },
-  { name: 'NodeEngineering', logo: 'nodeengineering-castor.png', description: { es: 'Máquinas, construcciones e infraestructuras.', en: 'Machines, construction and infrastructure.' } },
-  { name: 'NodeMoney', logo: 'nodemoney-hormiga.png', description: { es: 'Finanzas personales, ahorro y decisiones.', en: 'Personal finance, saving and decisions.' } },
-  { name: 'NodeJustice', logo: 'nodejustice-dama.png', description: { es: 'Justicia, derechos y sociedad.', en: 'Justice, rights and society.' } },
-  { name: 'NodeSports', logo: 'nodesports-atleta.png', description: { es: 'Deporte, atletas e historias de esfuerzo.', en: 'Sport, athletes and stories of effort.' } },
-  { name: 'NodeTravel', logo: 'nodetravel-avion.png', description: { es: 'Destinos, culturas y maneras de viajar.', en: 'Destinations, cultures and ways to travel.' } },
-  { name: 'NodeCulture', logo: 'nodeculture-pavo.png', description: { es: 'Arte, tradiciones y expresiones culturales.', en: 'Art, traditions and cultural expression.' } },
-  { name: 'NodeHealth', logo: 'nodehealth-vida.png', description: { es: 'Salud, bienestar y hábitos de vida.', en: 'Health, wellbeing and daily habits.' } },
-  { name: 'NodeGaming', logo: 'nodegaming-poliedro.png', description: { es: 'Videojuegos, mundos y comunidad.', en: 'Video games, worlds and community.' } },
-  { name: 'NodeVersus', logo: 'nodeversus-vs.png', description: { es: 'Comparativas para entender las diferencias.', en: 'Comparisons that clarify the differences.' } },
+  { name: 'NodeScience', logo: 'nodescience-cocodrilo.png', description: { es: 'Ciencia, descubrimientos e investigación.', en: 'Science, discoveries and research.', 'pt-BR': 'Ciência, descobertas e pesquisa.' } },
+  { name: 'NodeNature', logo: 'nodenature-colibri.png', description: { es: 'Animales, ecosistemas y conservación.', en: 'Animals, ecosystems and conservation.', 'pt-BR': 'Animais, ecossistemas e conservação.' } },
+  { name: 'NodeOcean', logo: 'nodeocean-ballena.png', description: { es: 'Vida marina, océanos y sus misterios.', en: 'Marine life, oceans and their mysteries.', 'pt-BR': 'Vida marinha, oceanos e seus mistérios.' } },
+  { name: 'NodeSpace', logo: 'nodespace-cohete.png', description: { es: 'Exploración espacial, astronomía y universo.', en: 'Space exploration, astronomy and the universe.', 'pt-BR': 'Exploração espacial, astronomia e universo.' } },
+  { name: 'NodeNews', logo: 'nodenews-elefante.png', description: { es: 'Actualidad explicada con claridad y contexto.', en: 'Current affairs explained with clarity and context.', 'pt-BR': 'Atualidades explicadas com clareza e contexto.' } },
+  { name: 'NodeBusiness', logo: 'nodebusiness-leon.png', description: { es: 'Empresas, emprendimiento y estrategias.', en: 'Companies, entrepreneurship and strategy.', 'pt-BR': 'Empresas, empreendedorismo e estratégias.' } },
+  { name: 'NodeEngineering', logo: 'nodeengineering-castor.png', description: { es: 'Máquinas, construcciones e infraestructuras.', en: 'Machines, construction and infrastructure.', 'pt-BR': 'Máquinas, construções e infraestrutura.' } },
+  { name: 'NodeMoney', logo: 'nodemoney-hormiga.png', description: { es: 'Finanzas personales, ahorro y decisiones.', en: 'Personal finance, saving and decisions.', 'pt-BR': 'Finanças pessoais, economia e decisões.' } },
+  { name: 'NodeJustice', logo: 'nodejustice-dama.png', description: { es: 'Justicia, derechos y sociedad.', en: 'Justice, rights and society.', 'pt-BR': 'Justiça, direitos e sociedade.' } },
+  { name: 'NodeSports', logo: 'nodesports-atleta.png', description: { es: 'Deporte, atletas e historias de esfuerzo.', en: 'Sport, athletes and stories of effort.', 'pt-BR': 'Esportes, atletas e histórias de dedicação.' } },
+  { name: 'NodeTravel', logo: 'nodetravel-avion.png', description: { es: 'Destinos, culturas y maneras de viajar.', en: 'Destinations, cultures and ways to travel.', 'pt-BR': 'Destinos, culturas e formas de viajar.' } },
+  { name: 'NodeCulture', logo: 'nodeculture-pavo.png', description: { es: 'Arte, tradiciones y expresiones culturales.', en: 'Art, traditions and cultural expression.', 'pt-BR': 'Arte, tradições e expressões culturais.' } },
+  { name: 'NodeHealth', logo: 'nodehealth-vida.png', description: { es: 'Salud, bienestar y hábitos de vida.', en: 'Health, wellbeing and daily habits.', 'pt-BR': 'Saúde, bem-estar e hábitos de vida.' } },
+  { name: 'NodeGaming', logo: 'nodegaming-poliedro.png', description: { es: 'Videojuegos, mundos y comunidad.', en: 'Video games, worlds and community.', 'pt-BR': 'Jogos, mundos e comunidade.' } },
+  { name: 'NodeVersus', logo: 'nodeversus-vs.png', description: { es: 'Comparativas para entender las diferencias.', en: 'Comparisons that clarify the differences.', 'pt-BR': 'Comparações para entender as diferenças.' } },
 ];
 ---
 <section class="secondary" aria-labelledby="secondary-title">
   <div class="secondary__heading">
     <div>
-      <span class="eyebrow">{text(locale, 'LA RED SIGUE CRECIENDO', 'THE NETWORK KEEPS GROWING')}</span>
-      <h2 id="secondary-title">{text(locale, 'Nuevas perspectivas.', 'New perspectives.')}</h2>
+      <span class="eyebrow">{text(locale, 'LA RED SIGUE CRECIENDO', 'THE NETWORK KEEPS GROWING', 'A REDE CONTINUA CRESCENDO')}</span>
+      <h2 id="secondary-title">{text(locale, 'Nuevas perspectivas.', 'New perspectives.', 'Novas perspectivas.')}</h2>
     </div>
-    <p>{text(locale, 'Identidades en desarrollo para explorar nuevas ideas y contar más historias.', 'Identities in development to explore new ideas and tell more stories.')}</p>
+    <p>{text(locale, 'Identidades en desarrollo para explorar nuevas ideas y contar más historias.', 'Identities in development to explore new ideas and tell more stories.', 'Identidades em desenvolvimento para explorar novas ideias e contar mais histórias.')}</p>
   </div>
   <div class="secondary__grid">
     {identities.map(({ name, logo, description }) => (
@@ -52,11 +52,11 @@ const identities = [
             data-identity-description={description[locale]}
             data-identity-logo={`/assets/secondary/${logo}`}
           >
-            {text(locale, 'Ver identidad', 'View identity')}
+            {text(locale, 'Ver identidad', 'View identity', 'Ver identidade')}
             <ArrowRight size={16} />
           </button>
           <span class="secondary__channel-state">
-            {text(locale, 'Canal en preparación', 'Channel in preparation')}
+            {text(locale, 'Canal en preparación', 'Channel in preparation', 'Canal em preparação')}
           </span>
         </div>
       </article>
@@ -66,10 +66,10 @@ const identities = [
 <dialog class="preview-dialog secondary-dialog" id="secondary-identity-dialog" aria-labelledby="secondary-dialog-title" data-locale={locale}>
   <div class="preview-dialog__top">
     <div>
-      <span class="eyebrow">NODE / {text(locale, 'IDENTIDAD EN DESARROLLO', 'IDENTITY IN DEVELOPMENT')}</span>
+      <span class="eyebrow">NODE / {text(locale, 'IDENTIDAD EN DESARROLLO', 'IDENTITY IN DEVELOPMENT', 'IDENTIDADE EM DESENVOLVIMENTO')}</span>
       <h2 id="secondary-dialog-title">NODE</h2>
     </div>
-    <button type="button" class="icon-button" data-secondary-dialog-close aria-label={text(locale, 'Cerrar identidad', 'Close identity')}>
+    <button type="button" class="icon-button" data-secondary-dialog-close aria-label={text(locale, 'Cerrar identidad', 'Close identity', 'Fechar identidade')}>
       <X size={22} />
     </button>
   </div>
@@ -79,16 +79,16 @@ const identities = [
     </div>
     <div>
       <p class="secondary-dialog__description" data-secondary-dialog-description></p>
-      <p class="secondary-dialog__note">{text(locale, 'El canal y sus perfiles públicos se añadirán cuando estén confirmados.', 'The channel and its public profiles will be added once confirmed.')}</p>
+      <p class="secondary-dialog__note">{text(locale, 'El canal y sus perfiles públicos se añadirán cuando estén confirmados.', 'The channel and its public profiles will be added once confirmed.', 'O canal e seus perfis públicos serão adicionados assim que forem confirmados.')}</p>
     </div>
   </div>
   <div class="secondary-dialog__downloads">
     <a class="button button--secondary button--small" data-secondary-logo-download>
       <Download size={16} />
-      {text(locale, 'Descargar logo PNG', 'Download PNG logo')}
+      {text(locale, 'Descargar logo PNG', 'Download PNG logo', 'Baixar logo em PNG')}
     </a>
     <div class="secondary-dialog__covers">
-      <span class="eyebrow">{text(locale, 'PORTADAS', 'COVERS')}</span>
+      <span class="eyebrow">{text(locale, 'PORTADAS', 'COVERS', 'CAPAS')}</span>
       <div>
         <button class="button button--secondary button--small" type="button" data-secondary-cover="youtube">YouTube · 16:9</button>
         <button class="button button--secondary button--small" type="button" data-secondary-cover="facebook">Facebook · 16:9</button>
@@ -100,6 +100,7 @@ const identities = [
   <p class="secondary-dialog__status" data-secondary-dialog-status role="status" aria-live="polite"></p>
 </dialog>
 <script>
+  import { readLocale, text } from '@/shared/lib/locale';
   const dialog = document.querySelector<HTMLDialogElement>('#secondary-identity-dialog');
   if (dialog) {
     let activeLogo = '';
@@ -108,8 +109,8 @@ const identities = [
     const image = dialog.querySelector<HTMLImageElement>('[data-secondary-dialog-image]');
     const mark = dialog.querySelector<HTMLElement>('[data-secondary-dialog-mark]');
     const status = dialog.querySelector<HTMLElement>('[data-secondary-dialog-status]');
-    const isEnglish = dialog.dataset.locale === 'en';
-    const feedback = (es: string, en: string) => { if (status) status.textContent = isEnglish ? en : es; };
+    const locale = readLocale(dialog.dataset.locale);
+    const feedback = (es: string, en: string, ptBr: string) => { if (status) status.textContent = text(locale, es, en, ptBr); };
 
     document.querySelectorAll<HTMLButtonElement>('[data-secondary-identity-open]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -124,7 +125,7 @@ const identities = [
         if (image) { image.src = activeLogo; image.alt = activeName; }
         mark?.classList.toggle('secondary-dialog__mark--inverse', activeName === 'NodeTravel');
         if (download) { download.href = activeLogo; download.download = `${activeName.toLowerCase()}-logo.png`; }
-        feedback('', '');
+        feedback('', '', '');
         dialog.showModal();
         document.documentElement.classList.add('dialog-open');
       });
@@ -142,7 +143,7 @@ const identities = [
         const canvas = document.createElement('canvas');
         canvas.width = width; canvas.height = height;
         const ctx = canvas.getContext('2d');
-        if (!ctx) { feedback('No se pudo crear la portada.', 'Could not create the cover.'); return; }
+        if (!ctx) { feedback('No se pudo crear la portada.', 'Could not create the cover.', 'Não foi possível criar a capa.'); return; }
         ctx.fillStyle = '#172a22'; ctx.fillRect(0, 0, width, height);
         ctx.strokeStyle = '#6b7b64'; ctx.globalAlpha = 0.24; ctx.lineWidth = Math.max(1, width / 2560);
         for (let x = -height; x < width; x += width / 16) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + height, height); ctx.stroke(); }
@@ -170,13 +171,13 @@ const identities = [
         const line = activeDescription;
         ctx.fillText(line, width / 2, height * 0.76, width * 0.78);
         const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
-        if (!blob) { feedback('No se pudo crear la portada.', 'Could not create the cover.'); return; }
+        if (!blob) { feedback('No se pudo crear la portada.', 'Could not create the cover.', 'Não foi possível criar a capa.'); return; }
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a'); link.href = url;
         link.download = `${activeName.toLowerCase()}-${platform}-cover.png`;
         document.body.append(link); link.click(); link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 10000);
-        feedback('Portada descargada.', 'Cover downloaded.');
+        feedback('Portada descargada.', 'Cover downloaded.', 'Capa baixada.');
       });
     });
   }

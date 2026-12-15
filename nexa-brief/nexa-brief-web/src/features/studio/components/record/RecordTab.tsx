@@ -135,7 +135,7 @@ export function RecordTab({ studio }: { studio: TemplateStudioController }) {
 
         {selected?.details && <DetailsAccordion details={selected.details} />}
 
-        {!recorder.hyperframesSupported && (
+        {!recorder.engineSupported && (
           <p role="alert" className="text-[12px] text-nb-accent-coral">
             {tr("hyperframesUnsupported")}
           </p>

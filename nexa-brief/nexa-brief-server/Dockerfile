@@ -47,5 +47,7 @@ COPY --from=remotion-dependencies /usr/local/lib/node_modules /usr/local/lib/nod
 ENV PATH=/usr/local/bin:/app/.venv/bin:$PATH \
     HOME=/home/nexa
 USER nexa
+# Playwright records WebM using its own versioned FFmpeg binary.
+RUN /app/.venv/bin/playwright install ffmpeg
 EXPOSE 8000
 CMD ["uvicorn", "src.presentation.main:app", "--host", "0.0.0.0", "--port", "8000"]

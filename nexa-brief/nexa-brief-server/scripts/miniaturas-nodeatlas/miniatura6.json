@@ -1,0 +1,160 @@
+{
+  "id": "miniatura6",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura6",
+    "textos": {
+      "linea1": "CHINA",
+      "linea2": "RENACE",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "pasado": "imagenes/marcha.webp",
+      "presente": "imagenes/shanghai.webp",
+      "retrato": "imagenes/mao.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "presente",
+      "caja": [-1,-4,102,109],
+      "foco": [0.48,0.45],
+      "filtro": "brightness(1.23)"
+    },
+    {
+      "tipo": "imagen",
+      "campo": "pasado",
+      "caja": [-3,0,70,100],
+      "filtro": "grayscale(.6) sepia(.23) contrast(1.15)",
+      "rasgado": [
+        [0,0],
+        [65,0],
+        [33,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "papel",
+      "color": "texto",
+      "rasgado": [
+        [0,0],
+        [37,0],
+        [0,45]
+      ]
+    },
+    {
+      "tipo": "degradado",
+      "vertical": true,
+      "pasos": [
+        [
+          0.35,
+          "#0000"
+        ],
+        [
+          1,
+          "#030309de"
+        ]
+      ]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "retrato",
+      "caja": [29,2,58,101],
+      "silueta": true,
+      "foco": [0.5,0.5],
+      "sombra": 12
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea1",
+      "caja": [2.3,56,31,17.5],
+      "color": "acento",
+      "borde": 6,
+      "sombra": 10
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea2",
+      "caja": [2.3,76,36,18.5],
+      "borde": 6,
+      "sombra": 10
+    },
+    {
+      "tipo": "sello",
+      "caja": [2.3,4,16,20],
+      "color": "acento"
+    }
+  ],
+  "guia": {
+    "nombre": "Cambio de época",
+    "formato": "16:9",
+    "descripcion": "Dos épocas se encuentran en una diagonal. Un retrato a la derecha conecta el archivo de la izquierda con la escena reciente, y dos líneas de color resumen el cambio.",
+    "usarSi": "La historia contrasta dos épocas a través de una figura.",
+    "evitarSi": "Solo tienes un paisaje o necesitas mostrar una fecha grande.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "pasado": {
+        "variable": "datos.imagenes.pasado",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Vista histórica del lugar o actividad antes de la transformación.",
+        "consulta": "[lugar] [época anterior] fotografía de archivo panorama",
+        "encuadre": "Concentra un rasgo antiguo identificable en la franja media izquierda, entre el sello y el título.",
+        "descartarSi": "El único detalle reconocible queda en el centro, detrás de la cara.",
+        "tamanoObjetivoPx": [1344,1080],
+        "espejoHorizontal": false
+      },
+      "presente": {
+        "variable": "datos.imagenes.presente",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Vista contemporánea del mismo tema con un rasgo que contraste con el pasado.",
+        "consulta": "[mismo lugar] [época posterior] panorama a color [hito]",
+        "encuadre": "Utiliza una panorámica con el referente moderno al extremo derecho. Deja el centro para el rostro.",
+        "descartarSi": "La imagen representa otro lugar o ambas épocas parecen iguales.",
+        "tamanoObjetivoPx": [1958,1177],
+        "espejoHorizontal": false
+      },
+      "retrato": {
+        "variable": "datos.imagenes.retrato",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Persona directamente vinculada al cambio, en la etapa que trata el video.",
+        "consulta": "[persona] [año] retrato a color tres cuartos busto",
+        "encuadre": "Cabeza y hombros, mirada hacia la izquierda, contorno limpio. Sitúa los ojos arriba del centro y deja aire sobre el pelo.",
+        "descartarSi": "El torso invade el título o la cara tapa las dos referencias temporales.",
+        "tamanoObjetivoPx": [1114,1091],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "linea1": {
+        "contenido": "Lugar o protagonista del cambio.",
+        "maxCaracteresSugerido": 9
+      },
+      "linea2": {
+        "contenido": "Verbo o consecuencia breve.",
+        "maxCaracteresSugerido": 10
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Primera línea y sello. Contrasta con la escena de archivo."
+    },
+    "comprobarA320px": "Se distinguen los dos periodos detrás del rostro y se lee el verbo."
+  }
+}

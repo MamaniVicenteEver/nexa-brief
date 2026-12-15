@@ -1,0 +1,109 @@
+{
+  "id": "miniatura2",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura2",
+    "textos": {
+      "anio": "1941",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "fondo": "imagenes/londres.webp",
+      "recorte": "imagenes/autobus.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#da201d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "fondo",
+      "filtro": "grayscale(1) sepia(.16) brightness(1.07) contrast(1.1)",
+      "foco": [0.5,0.18]
+    },
+    {
+      "tipo": "texto",
+      "campo": "anio",
+      "caja": [1,1,74,51],
+      "color": "acento",
+      "maximo": 2.1,
+      "sombra": 9
+    },
+    {
+      "tipo": "imagen",
+      "campo": "recorte",
+      "caja": [40,27,62,79],
+      "silueta": true,
+      "sombra": 18
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,61],
+        [18.599999999999998,75],
+        [31,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "sello",
+      "caja": [2.1,78.2,14.5,18.5],
+      "color": "texto"
+    }
+  ],
+  "guia": {
+    "nombre": "Año en primer plano",
+    "formato": "16:9",
+    "descripcion": "La fecha domina la esquina superior izquierda. Una escena de archivo sitúa el lugar y un objeto recortado entra desde abajo a la derecha para dar profundidad.",
+    "usarSi": "Un año y un objeto reconocible resumen el acontecimiento.",
+    "evitarSi": "La imagen carece de un objeto que puedas aislar.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "fondo": {
+        "variable": "datos.imagenes.fondo",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Calle, puerto o paisaje documentado del lugar y el año del relato. El motor atenúa los colores.",
+        "consulta": "[ciudad] [año] archivo panorámica calle cielo claro",
+        "encuadre": "Plano horizontal. Deja cielo o pared clara arriba a la izquierda y rasgos reconocibles a la derecha.",
+        "descartarSi": "Hay letreros dominantes, objetos anacrónicos o una zona oscura detrás del año.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      },
+      "recorte": {
+        "variable": "datos.imagenes.recorte",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Un solo objeto emblemático de esa época, como un tranvía, una máquina o un barco.",
+        "consulta": "[objeto] [modelo] [año] vista tres cuartos frontal aislado",
+        "encuadre": "Vista completa de tres cuartos hacia la izquierda. El volumen principal se apoya abajo a la derecha y puede rozar la base de la última cifra.",
+        "descartarSi": "El recorte conserva suelo, tiene partes amputadas o cubre dos dígitos.",
+        "tamanoObjetivoPx": [1190,853],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "anio": {
+        "contenido": "Año del acontecimiento con cuatro dígitos. Verifica que coincida con el episodio.",
+        "maxCaracteresSugerido": 4
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Año y esquina del sello. Elige un tono saturado que destaque en blanco y negro."
+    },
+    "comprobarA320px": "Distingue las cuatro cifras y la silueta incluso donde se cruzan."
+  }
+}

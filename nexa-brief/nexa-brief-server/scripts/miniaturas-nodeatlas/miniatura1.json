@@ -1,0 +1,180 @@
+{
+  "id": "miniatura1",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura1",
+    "textos": {
+      "titular": "EL NUEVO ORDEN"
+    },
+    "imagenes": {
+      "izquierda": "imagenes/churchill.webp",
+      "centroIzquierda": "imagenes/roosevelt.webp",
+      "centroDerecha": "imagenes/stalin.webp",
+      "derecha": "imagenes/mao.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "bloque",
+      "color": "#141411"
+    },
+    {
+      "tipo": "imagen",
+      "campo": "izquierda",
+      "caja": [0,16,25,84],
+      "foco": [0.5,0.2]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "centroIzquierda",
+      "caja": [25,16,25,84],
+      "foco": [0.5,0.2]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "centroDerecha",
+      "caja": [50,16,25,84],
+      "foco": [0.5,0.2]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "derecha",
+      "caja": [75,16,25,84],
+      "foco": [0.5,0.2]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "izquierda",
+      "caja": [-7,0,40,86],
+      "foco": [0.498,0.2],
+      "filtro": "saturate(.73) contrast(1.1)",
+      "recorte": [
+        [0,0],
+        [29,0],
+        [21,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "centroIzquierda",
+      "caja": [17.8,0,40,86],
+      "foco": [0.498,0.2],
+      "filtro": "saturate(.73) contrast(1.1)",
+      "recorte": [
+        [30,0],
+        [54,0],
+        [46,100],
+        [22,100]
+      ]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "centroDerecha",
+      "caja": [42.6,0,40,86],
+      "foco": [0.498,0.2],
+      "filtro": "saturate(.73) contrast(1.1)",
+      "recorte": [
+        [55,0],
+        [79,0],
+        [71,100],
+        [47,100]
+      ]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "derecha",
+      "caja": [67.4,0,40,86],
+      "foco": [0.498,0.2],
+      "filtro": "saturate(.73) contrast(1.1)",
+      "recorte": [
+        [80,0],
+        [100,0],
+        [100,100],
+        [72,100]
+      ]
+    },
+    {
+      "tipo": "bloque",
+      "color": "#030303",
+      "caja": [0,63,100,27.5]
+    },
+    {
+      "tipo": "texto",
+      "campo": "titular",
+      "caja": [1.2,65.2,97.6,23],
+      "maximo": 2.1,
+      "alinear": "centro",
+      "sombra": 0
+    }
+  ],
+  "guia": {
+    "nombre": "Cuatro protagonistas",
+    "formato": "16:9",
+    "descripcion": "Cuatro rostros ocupan franjas diagonales de igual peso. Una banda negra une los retratos a la altura del pecho y lleva la idea que conecta a los cuatro.",
+    "usarSi": "Comparas líderes, rivales o facciones con el mismo peso.",
+    "evitarSi": "El episodio depende de una sola persona o lugar.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "izquierda": {
+        "variable": "datos.imagenes.izquierda",
+        "transparenciaObligatoria": false,
+        "fondo": "Retrato recortado o con fondo oscuro uniforme. Mantén el mismo tratamiento en los cuatro rostros.",
+        "buscar": "Retrato individual de la primera figura del episodio, con expresión clara y luz lateral suave.",
+        "consulta": "[nombre] [época] retrato de busto alta resolución tres cuartos hacia la derecha",
+        "encuadre": "Extremo izquierdo, mirando al centro o de frente. Centra el rostro en su propia foto, desde el pelo hasta los hombros. Alinea los ojos con los otros tres y deja margen para el corte diagonal.",
+        "descartarSi": "La mirada sale del cuadro o el borde corta un ojo.",
+        "tamanoObjetivoPx": [768,929],
+        "espejoHorizontal": false
+      },
+      "centroIzquierda": {
+        "variable": "datos.imagenes.centroIzquierda",
+        "transparenciaObligatoria": false,
+        "fondo": "Retrato recortado o con fondo oscuro uniforme. Mantén el mismo tratamiento en los cuatro rostros.",
+        "buscar": "Retrato individual de la segunda figura del episodio, con expresión clara y luz lateral suave.",
+        "consulta": "[nombre] [época] retrato de busto alta resolución frontal",
+        "encuadre": "Segundo panel, rostro frontal. Centra el rostro en su propia foto, desde el pelo hasta los hombros. Alinea los ojos con los otros tres y deja margen para el corte diagonal.",
+        "descartarSi": "El rostro tiene una escala distinta o invade el panel vecino.",
+        "tamanoObjetivoPx": [768,929],
+        "espejoHorizontal": false
+      },
+      "centroDerecha": {
+        "variable": "datos.imagenes.centroDerecha",
+        "transparenciaObligatoria": false,
+        "fondo": "Retrato recortado o con fondo oscuro uniforme. Mantén el mismo tratamiento en los cuatro rostros.",
+        "buscar": "Retrato individual de la tercera figura del episodio, con expresión clara y luz lateral suave.",
+        "consulta": "[nombre] [época] retrato de busto alta resolución frontal",
+        "encuadre": "Tercer panel, rostro frontal o levemente hacia la izquierda. Centra el rostro en su propia foto, desde el pelo hasta los hombros. Alinea los ojos con los otros tres y deja margen para el corte diagonal.",
+        "descartarSi": "El mentón queda oculto por el titular o falta la frente.",
+        "tamanoObjetivoPx": [768,929],
+        "espejoHorizontal": false
+      },
+      "derecha": {
+        "variable": "datos.imagenes.derecha",
+        "transparenciaObligatoria": false,
+        "fondo": "Retrato recortado o con fondo oscuro uniforme. Mantén el mismo tratamiento en los cuatro rostros.",
+        "buscar": "Retrato individual de la cuarta figura del episodio, con expresión clara y luz lateral suave.",
+        "consulta": "[nombre] [época] retrato de busto alta resolución mirando a la izquierda",
+        "encuadre": "Extremo derecho, orientado hacia el grupo. Centra el rostro en su propia foto, desde el pelo hasta los hombros. Alinea los ojos con los otros tres y deja margen para el corte diagonal.",
+        "descartarSi": "Se corta el ojo exterior o la cara se confunde con la anterior.",
+        "tamanoObjetivoPx": [768,929],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "titular": {
+        "contenido": "Idea que relaciona a los cuatro protagonistas. Usa de dos a cuatro palabras en mayúsculas.",
+        "maxCaracteresSugerido": 19
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Reserva el acento para una palabra entre asteriscos si aporta una distinción."
+    },
+    "comprobarA320px": "Identifica cuatro caras distintas y lee el titular de un vistazo. Evita que la banda cubra bocas."
+  }
+}

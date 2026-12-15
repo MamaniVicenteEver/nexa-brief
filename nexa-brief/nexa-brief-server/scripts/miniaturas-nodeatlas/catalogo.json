@@ -1,0 +1,859 @@
+{
+  "version": 3,
+  "plantillas": [
+    {
+      "id": "miniatura1",
+      "archivo": "miniatura1.json",
+      "nombre": "Cuatro protagonistas",
+      "familia": "Retratos",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Cuatro rostros ocupan franjas diagonales de igual peso. Una banda negra une los retratos a la altura del pecho y lleva la idea que conecta a los cuatro.",
+      "usarSi": "Comparas líderes, rivales o facciones con el mismo peso.",
+      "evitarSi": "El episodio depende de una sola persona o lugar.",
+      "imagenes": [
+        "izquierda",
+        "centroIzquierda",
+        "centroDerecha",
+        "derecha"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "titular"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura2",
+      "archivo": "miniatura2.json",
+      "nombre": "Año en primer plano",
+      "familia": "Fechas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "La fecha domina la esquina superior izquierda. Una escena de archivo sitúa el lugar y un objeto recortado entra desde abajo a la derecha para dar profundidad.",
+      "usarSi": "Un año y un objeto reconocible resumen el acontecimiento.",
+      "evitarSi": "La imagen carece de un objeto que puedas aislar.",
+      "imagenes": [
+        "fondo",
+        "recorte"
+      ],
+      "recortesConTransparencia": [
+        "recorte"
+      ],
+      "textos": [
+        "anio"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura3",
+      "archivo": "miniatura3.json",
+      "nombre": "Titular panorámico",
+      "familia": "Escenas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Una escena colectiva llena la pantalla y dirige la mirada de lado a lado. El titular ocupa casi todo el ancho superior y deja las figuras visibles debajo.",
+      "usarSi": "Hay movimiento horizontal y espacio encima de los protagonistas.",
+      "evitarSi": "Los rostros ocupan el borde superior.",
+      "imagenes": [
+        "fondo"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "titular"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura4",
+      "archivo": "miniatura4.json",
+      "nombre": "Pregunta global",
+      "familia": "Mapas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Una pregunta se lee de arriba abajo sobre el espacio oscuro. La esfera de la derecha sitúa el fenómeno y dos etiquetas debajo de la línea precisan el periodo y la serie.",
+      "usarSi": "Explicas la expansión de una cultura, religión o ruta.",
+      "evitarSi": "Necesitas mostrar detalles locales en el centro del mapa.",
+      "imagenes": [
+        "globo"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "inicio",
+        "accion",
+        "tema",
+        "serie",
+        "periodo"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura5",
+      "archivo": "miniatura5.json",
+      "nombre": "Dos palabras",
+      "familia": "Escenas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Dos palabras muy grandes se leen sobre la zona sombreada izquierda. La acción principal permanece en la mitad derecha de una pintura de gran contraste.",
+      "usarSi": "El concepto admite dos palabras y la escena tiene un foco a la derecha.",
+      "evitarSi": "Necesitas fechas o una frase larga.",
+      "imagenes": [
+        "obra"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "linea1",
+        "linea2"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura6",
+      "archivo": "miniatura6.json",
+      "nombre": "Cambio de época",
+      "familia": "Retratos",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Dos épocas se encuentran en una diagonal. Un retrato a la derecha conecta el archivo de la izquierda con la escena reciente, y dos líneas de color resumen el cambio.",
+      "usarSi": "La historia contrasta dos épocas a través de una figura.",
+      "evitarSi": "Solo tienes un paisaje o necesitas mostrar una fecha grande.",
+      "imagenes": [
+        "pasado",
+        "presente",
+        "retrato"
+      ],
+      "recortesConTransparencia": [
+        "retrato"
+      ],
+      "textos": [
+        "linea1",
+        "linea2"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura7",
+      "archivo": "miniatura7.json",
+      "nombre": "Cartel imperial",
+      "familia": "Retratos",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Dos retratos superpuestos emergen de un mapa oscuro. La figura mayor se adelanta a la derecha. El nombre y un subtítulo centrados forman el pie del cartel.",
+      "usarSi": "Presentas una biografía épica con un personaje secundario.",
+      "evitarSi": "El tema necesita muchas palabras o fechas.",
+      "imagenes": [
+        "mapa",
+        "secundario",
+        "principal"
+      ],
+      "recortesConTransparencia": [
+        "secundario",
+        "principal"
+      ],
+      "textos": [
+        "nombre",
+        "subtitulo"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura8",
+      "archivo": "miniatura8.json",
+      "nombre": "Símbolo en movimiento",
+      "familia": "Escenas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Una silueta horizontal flota sobre negro y se inclina hacia el titular inferior. Una palabra corta ocupa el hueco izquierdo y otra cruza casi toda la base.",
+      "usarSi": "Un emblema basta para identificar el tema.",
+      "evitarSi": "La silueta es rectangular y tapa las letras.",
+      "imagenes": [
+        "simbolo"
+      ],
+      "recortesConTransparencia": [
+        "simbolo"
+      ],
+      "textos": [
+        "inicio",
+        "titular"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura9",
+      "archivo": "miniatura9.json",
+      "nombre": "Líder y territorio",
+      "familia": "Mapas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Un líder ocupa el lado derecho. Dos líneas con contorno presentan el tema a la izquierda y un punto con su nombre identifica la ciudad clave en el mapa.",
+      "usarSi": "Una figura política está vinculada a un territorio.",
+      "evitarSi": "El centro geográfico que quieres mostrar está en el extremo derecho.",
+      "imagenes": [
+        "mapa",
+        "retrato"
+      ],
+      "recortesConTransparencia": [
+        "retrato"
+      ],
+      "textos": [
+        "linea1",
+        "linea2",
+        "lugar",
+        "ciudad"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura10",
+      "archivo": "miniatura10.json",
+      "nombre": "Cronología del mapa",
+      "familia": "Mapas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Un eje cronológico guía desde el año hasta la consecuencia en tres líneas. El mapa de detalle ocupa la derecha con dos puntos y un nombre regional.",
+      "usarSi": "Una fecha marca un cambio en una región o frontera.",
+      "evitarSi": "El punto importante del mapa queda bajo el margen izquierdo.",
+      "imagenes": [
+        "mapa"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "anio",
+        "tema",
+        "enlace",
+        "lugar",
+        "serie",
+        "sitio",
+        "norte",
+        "sur"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura11",
+      "archivo": "miniatura11.json",
+      "nombre": "Serie por capítulos",
+      "familia": "Retratos",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "El nombre de la serie permanece arriba a la izquierda. El episodio se distingue por el título de color y el periodo que lo acompaña. El rostro ocupa la derecha.",
+      "usarSi": "Varios episodios comparten título y cambian de periodo o protagonista.",
+      "evitarSi": "El nombre de la serie es demasiado largo.",
+      "imagenes": [
+        "fondo",
+        "retrato"
+      ],
+      "recortesConTransparencia": [
+        "retrato"
+      ],
+      "textos": [
+        "serie",
+        "capitulo",
+        "periodo"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura12",
+      "archivo": "miniatura12.json",
+      "nombre": "Año y retrato lateral",
+      "familia": "Fechas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Un año blanco ocupa los dos tercios izquierdos sobre arquitectura o archivo. Un primer plano lateral identifica al protagonista sin ocultar las cuatro cifras.",
+      "usarSi": "Un personaje representa el año de un episodio.",
+      "evitarSi": "Necesitas ver completa la foto del fondo.",
+      "imagenes": [
+        "archivo",
+        "retrato"
+      ],
+      "recortesConTransparencia": [
+        "retrato"
+      ],
+      "textos": [
+        "anio"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura13",
+      "archivo": "miniatura13.json",
+      "nombre": "Año con figura central",
+      "familia": "Fechas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "El año cruza todo el ancho del fondo. Un busto frontal nace desde el centro inferior, entre las cifras interiores, como si estuviera delante de ellas.",
+      "usarSi": "La escena es simétrica y el rostro puede quedar entre dos cifras.",
+      "evitarSi": "La silueta es tan ancha que oculta el año.",
+      "imagenes": [
+        "fondo",
+        "retrato"
+      ],
+      "recortesConTransparencia": [
+        "retrato"
+      ],
+      "textos": [
+        "anio"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura14",
+      "archivo": "miniatura14.json",
+      "nombre": "Diagonal sobre el año",
+      "familia": "Fechas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Un objeto en diagonal cruza el cielo desde la izquierda y roza el inicio de la fecha. La mitad superior derecha queda reservada para el año.",
+      "usarSi": "Un vehículo u objeto alargado protagoniza el episodio.",
+      "evitarSi": "La figura es ancha y deja pocas cifras visibles.",
+      "imagenes": [
+        "cielo",
+        "recorte"
+      ],
+      "recortesConTransparencia": [
+        "recorte"
+      ],
+      "textos": [
+        "anio"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura15",
+      "archivo": "miniatura15.json",
+      "nombre": "Cabecera imperial",
+      "familia": "Mapas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Una cabecera de papel de color presenta al gobernante. Debajo aparecen la serie y el periodo sobre el mapa. El busto de la derecha atraviesa la cabecera.",
+      "usarSi": "Abres una serie con un emperador o una dinastía.",
+      "evitarSi": "El retrato oculta la mitad izquierda.",
+      "imagenes": [
+        "mapa",
+        "retrato"
+      ],
+      "recortesConTransparencia": [
+        "retrato"
+      ],
+      "textos": [
+        "linea1",
+        "linea2",
+        "periodo",
+        "serie"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura16",
+      "archivo": "miniatura16.json",
+      "nombre": "Rivales en campaña",
+      "familia": "Mapas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Dos protagonistas se superponen a distinta escala. El título oscuro se apoya en un papel claro y la fecha queda sobre la parte visible del territorio.",
+      "usarSi": "El relato enfrenta a dos personajes o pueblos.",
+      "evitarSi": "Falta un recorte de uno de los protagonistas.",
+      "imagenes": [
+        "mapa",
+        "principal",
+        "rival"
+      ],
+      "recortesConTransparencia": [
+        "rival",
+        "principal"
+      ],
+      "textos": [
+        "linea1",
+        "linea2",
+        "serie",
+        "anio"
+      ],
+      "colores": [
+        "texto",
+        "acento",
+        "papel",
+        "tinta"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura17",
+      "archivo": "miniatura17.json",
+      "nombre": "Mapa y cartel",
+      "familia": "Mapas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "La geografía es el sujeto. Un accidente reconocible queda a la izquierda y un cartel de dos papeles rasgados reúne serie, titular y años a la derecha.",
+      "usarSi": "La campaña gira en torno a una región de silueta clara.",
+      "evitarSi": "El mapa importante está en el borde derecho.",
+      "imagenes": [
+        "mapa"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "serie",
+        "linea1",
+        "linea2",
+        "periodo"
+      ],
+      "colores": [
+        "texto",
+        "acento",
+        "papel",
+        "tinta"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura18",
+      "archivo": "miniatura18.json",
+      "nombre": "Eje de campaña",
+      "familia": "Mapas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "El año nace en un eje de color al margen izquierdo. Dos líneas con contorno avanzan sobre el mapa hacia un busto situado bajo el rótulo de la serie.",
+      "usarSi": "Cierras un arco con una última fecha y un destino.",
+      "evitarSi": "Los nombres de los dos bandos son igual de importantes.",
+      "imagenes": [
+        "mapa",
+        "retrato"
+      ],
+      "recortesConTransparencia": [
+        "retrato"
+      ],
+      "textos": [
+        "serie",
+        "anio",
+        "linea1",
+        "linea2"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura19",
+      "archivo": "miniatura19.json",
+      "nombre": "Relato vertical",
+      "familia": "Retratos",
+      "formato": "9:16",
+      "resolucion": [1080,1920],
+      "descripcion": "Un relato de dos líneas abre el cuadro vertical. Debajo, un gesto o una relación entre personajes muestra la consecuencia humana de la historia.",
+      "usarSi": "La escena principal ocupa el centro o la mitad inferior del cuadro.",
+      "evitarSi": "Las cabezas llegan hasta el borde superior.",
+      "imagenes": [
+        "obra"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "linea1",
+        "linea2"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura20",
+      "archivo": "miniatura20.json",
+      "nombre": "Titular central",
+      "familia": "Escenas",
+      "formato": "9:16",
+      "resolucion": [1080,1920],
+      "descripcion": "El titular ocupa el centro del formato vertical. La imagen cuenta algo tanto por encima como por debajo de las letras, con detalles que guían la mirada de arriba abajo.",
+      "usarSi": "El gesto principal está arriba y el centro admite texto.",
+      "evitarSi": "La cara principal está a media altura.",
+      "imagenes": [
+        "obra"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "linea1",
+        "linea2"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura21",
+      "archivo": "miniatura21.json",
+      "nombre": "Batalla vertical",
+      "familia": "Escenas",
+      "formato": "9:16",
+      "resolucion": [1080,1920],
+      "descripcion": "Un nombre reconocible en color domina la parte superior. Una línea blanca precisa qué ocurrió y el resto de la escena vertical queda disponible para la acción.",
+      "usarSi": "Una batalla o ciudad tiene un nombre breve y reconocible.",
+      "evitarSi": "Tu titular principal necesita una frase completa.",
+      "imagenes": [
+        "obra"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "titular",
+        "subtitulo"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura22",
+      "archivo": "miniatura22.json",
+      "nombre": "Duelo vertical",
+      "familia": "Retratos",
+      "formato": "9:16",
+      "resolucion": [1080,1920],
+      "descripcion": "Dos bustos frente a frente, escalonados en vertical, expresan una relación que cambia. El fondo enlaza las dos siluetas y dos líneas cortas enmarcan el contraste.",
+      "usarSi": "La historia contrasta las decisiones de dos protagonistas.",
+      "evitarSi": "Solo cuentas con una figura o una foto grupal sin recortes.",
+      "imagenes": [
+        "fondo",
+        "principal",
+        "rival"
+      ],
+      "recortesConTransparencia": [
+        "principal",
+        "rival"
+      ],
+      "textos": [
+        "linea1",
+        "linea2"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura23",
+      "archivo": "miniatura23.json",
+      "nombre": "Antes y después",
+      "familia": "Comparaciones",
+      "coleccion": "nuevas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "usarSi": "El mismo lugar, objeto o paisaje presenta un cambio visible entre dos momentos.",
+      "evitarSi": "Las vistas representan lugares distintos o el cambio depende de una cifra que la foto no muestra.",
+      "imagenes": [
+        "antes",
+        "despues"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "inicio",
+        "fin",
+        "sujeto"
+      ],
+      "colores": [
+        "texto",
+        "acento",
+        "tinta"
+      ],
+      "descripcion": "Dos fotografías se unen por una diagonal. Las etiquetas superiores marcan el sentido del tiempo. El nombre grande sobre ambas identifica qué se transformó.",
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura24",
+      "archivo": "miniatura24.json",
+      "nombre": "El punto de bloqueo",
+      "familia": "Escenas",
+      "coleccion": "nuevas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "usarSi": "Una imagen aérea permite ver la causa física de un atasco o una interrupción.",
+      "evitarSi": "La explicación exige varios pasos que no se distinguen desde arriba.",
+      "imagenes": [
+        "vista"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "lugar",
+        "inicio",
+        "pregunta"
+      ],
+      "colores": [
+        "texto",
+        "acento",
+        "senal"
+      ],
+      "descripcion": "Una pregunta a la izquierda y una flecha amarilla llevan al punto exacto del problema en una vista cenital. El rótulo superior aclara el lugar.",
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura25",
+      "archivo": "miniatura25.json",
+      "nombre": "Cara a cara",
+      "familia": "Comparaciones",
+      "coleccion": "nuevas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "usarSi": "Dos bandos, personas o ideas compiten con igual protagonismo.",
+      "evitarSi": "Hay más de dos contendientes o la relación es de colaboración.",
+      "imagenes": [
+        "izquierda",
+        "derecha"
+      ],
+      "recortesConTransparencia": [
+        "izquierda",
+        "derecha"
+      ],
+      "textos": [
+        "bandoA",
+        "nexo",
+        "bandoB"
+      ],
+      "colores": [
+        "texto",
+        "acento",
+        "ladoA",
+        "ladoB"
+      ],
+      "descripcion": "Dos perfiles a escala similar se miran sobre campos de color opuesto. Una diagonal dorada y un nexo central separan los bandos. Cada nombre queda debajo de su figura.",
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura26",
+      "archivo": "miniatura26.json",
+      "nombre": "El precio imposible",
+      "familia": "Escenas",
+      "coleccion": "nuevas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "usarSi": "El video investiga una equivalencia económica o cultural sorprendente que puede explicar con contexto.",
+      "evitarSi": "La comparación es inventada, ambigua o ajena al contenido.",
+      "imagenes": [
+        "objeto"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "objeto",
+        "enlace",
+        "valor"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "descripcion": "Una pregunta de tres líneas contrasta un objeto cotidiano con un valor inesperado. La referencia de precio ocupa la línea más grande. Un primer plano iluminado identifica el objeto.",
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura27",
+      "archivo": "miniatura27.json",
+      "nombre": "El último día",
+      "familia": "Escenas",
+      "coleccion": "nuevas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "usarSi": "Un lugar y un momento decisivo concentran la historia, como una evacuación, un cierre o una erupción.",
+      "evitarSi": "La idea de un final o un límite temporal exagera lo ocurrido.",
+      "imagenes": [
+        "escena"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "tiempo",
+        "lugar"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "descripcion": "Una escena de gran escala concentra la acción en el centro superior. Dos líneas finas enmarcan el momento decisivo. El nombre del lugar ocupa el pie oscuro como en un cartel de cine.",
+      "categoria": "NodeAtlas"
+    },
+    {
+      "id": "miniatura28",
+      "archivo": "miniatura28.json",
+      "nombre": "Conquistador y mapa",
+      "categoria": "NodeAtlas",
+      "familia": "Mapas",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "El nombre y el epíteto se leen en dos líneas sobre papel rasgado. Una fecha abre el mapa inferior. El personaje montado aparece delante del relieve, junto al panel rojo de la serie.",
+      "usarSi": "Una campaña o biografía une a una figura reconocible con un territorio y un periodo documentados.",
+      "evitarSi": "El mapa es decorativo, las fechas corresponden a otro suceso o el personaje necesita tapar la extensión geográfica para verse bien.",
+      "imagenes": [
+        "mapa",
+        "protagonista"
+      ],
+      "recortesConTransparencia": [
+        "protagonista"
+      ],
+      "textos": [
+        "nombre",
+        "epiteto",
+        "periodo",
+        "marca",
+        "canal",
+        "parte",
+        "edicion"
+      ],
+      "colores": [
+        "texto",
+        "tinta",
+        "papel",
+        "acento"
+      ]
+    },
+    {
+      "id": "miniatura29",
+      "archivo": "miniatura29.json",
+      "nombre": "Rostro y titular",
+      "categoria": "Nodeconomy",
+      "familia": "Retratos",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Una cara reconocible mira desde la derecha hacia el objeto que explica el tema. Dos franjas amarillas se ajustan al titular. El canal puede firmar con un logo, con texto o dejar limpia la esquina.",
+      "usarSi": "Una decisión económica conecta a un país o empresa con una figura pública y un objeto fácil de reconocer, como un chip, un contenedor o un centro de datos.",
+      "evitarSi": "El rostro solo aporta notoriedad y sugiere una relación inexistente con la historia, o el fondo requiere leer un gráfico diminuto.",
+      "imagenes": [
+        "fondo",
+        "personaje",
+        "logo"
+      ],
+      "recortesConTransparencia": [
+        "personaje"
+      ],
+      "textos": [
+        "linea1",
+        "linea2",
+        "marca"
+      ],
+      "colores": [
+        "texto",
+        "acento",
+        "enfasis"
+      ],
+      "opcionales": {
+        "imagenes": [
+          "logo"
+        ],
+        "textos": [
+          "marca",
+          "linea2"
+        ],
+        "marca": [
+          "logo",
+          "texto",
+          "ninguna"
+        ]
+      },
+      "ejemplos": [
+        "Chips",
+        "Aranceles",
+        "Energía"
+      ]
+    },
+    {
+      "id": "miniatura30",
+      "archivo": "miniatura30.json",
+      "nombre": "Dos épocas, un rostro",
+      "categoria": "Contraste",
+      "familia": "Comparaciones",
+      "formato": "16:9",
+      "resolucion": [1920,1080],
+      "descripcion": "Dos mitades forman un único rostro. La izquierda muestra la época de partida y la derecha, la de contraste. El cambio se lee en el entorno, la ropa y la textura. Una sola pregunta opcional acompaña la unión.",
+      "usarSi": "El guion compara el mismo rasgo en dos momentos y ambas imágenes comparten escala, mirada y punto de vista. La comparación se entiende al ocultar las palabras.",
+      "evitarSi": "El montaje sugiere una identidad, un cambio personal o una causalidad que el video no documenta. Si una mitad necesita una explicación larga, cambia la pareja o elige otra plantilla.",
+      "imagenes": [
+        "izquierda",
+        "derecha"
+      ],
+      "recortesConTransparencia": [],
+      "textos": [
+        "titular"
+      ],
+      "colores": [
+        "texto",
+        "acento"
+      ],
+      "opcionales": {
+        "textos": [
+          "titular"
+        ],
+        "encuadre": [
+          "izquierda",
+          "derecha"
+        ]
+      }
+    }
+  ],
+  "paleta": "Usa los colores de datos.colores de la receta. Para conservar la paleta recomendada omite colores. Para un ajuste parcial envía únicamente las claves que quieras cambiar en #RRGGBB.",
+  "destacadas": [
+    "miniatura28",
+    "miniatura29",
+    "miniatura30"
+  ]
+}

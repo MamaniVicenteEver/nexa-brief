@@ -1,0 +1,209 @@
+{
+  "id": "miniatura29",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura29",
+    "textos": {
+      "linea1": "LA GUERRA",
+      "linea2": "DE LOS CHIPS",
+      "marca": "NODECONOMY"
+    },
+    "imagenes": {
+      "fondo": "imagenes/economia-chips.webp",
+      "personaje": "imagenes/xi.webp",
+      "logo": "imagenes/nodeconomy.webp"
+    },
+    "colores": {
+      "texto": "#101114",
+      "acento": "#ffcf25",
+      "enfasis": "#982019"
+    },
+    "marca": "logo"
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "fondo"
+    },
+    {
+      "tipo": "degradado",
+      "pasos": [
+        [
+          0,
+          "#00000005"
+        ],
+        [
+          0.47,
+          "#00000000"
+        ],
+        [
+          1,
+          "#030716b0"
+        ]
+      ]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "personaje",
+      "caja": [58,1,45,106],
+      "silueta": true,
+      "suavizarBorde": true,
+      "foco": [0.5,0],
+      "sombra": 22
+    },
+    {
+      "tipo": "franja",
+      "campo": "linea1",
+      "caja": [2.4,3.5,57,17],
+      "fuente": "Barlow",
+      "color": "texto",
+      "fondo": "acento",
+      "enfasis": "enfasis",
+      "sombra": 0
+    },
+    {
+      "tipo": "franja",
+      "campo": "linea2",
+      "caja": [2.4,20.2,57,17],
+      "fuente": "Barlow",
+      "color": "texto",
+      "fondo": "acento",
+      "enfasis": "enfasis",
+      "sombra": 0
+    },
+    {
+      "tipo": "bloque",
+      "color": "acento",
+      "siMarca": "logo",
+      "recorte": [
+        [0,88],
+        [43,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "emblema",
+      "siMarca": "logo",
+      "campo": "logo",
+      "caja": [3,78,11,19.56]
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "marca",
+      "caja": [2.6,84,28,11],
+      "color": "acento",
+      "letra": "texto",
+      "fuente": "Barlow",
+      "siMarca": "texto"
+    }
+  ],
+  "ejemplos": [
+    {
+      "nombre": "Chips",
+      "datos": {
+        "textos": {
+          "linea1": "LA GUERRA",
+          "linea2": "DE LOS CHIPS"
+        },
+        "imagenes": {
+          "fondo": "imagenes/economia-chips.webp",
+          "personaje": "imagenes/xi.webp"
+        }
+      }
+    },
+    {
+      "nombre": "Aranceles",
+      "datos": {
+        "textos": {
+          "linea1": "¿QUIÉN PAGA",
+          "linea2": "LOS ARANCELES?"
+        },
+        "imagenes": {
+          "fondo": "imagenes/economia-puerto.webp",
+          "personaje": "imagenes/trump.webp"
+        }
+      }
+    },
+    {
+      "nombre": "Energía",
+      "datos": {
+        "textos": {
+          "linea1": "¿CUÁNTA LUZ",
+          "linea2": "GASTA LA IA?"
+        },
+        "imagenes": {
+          "fondo": "imagenes/economia-servidores.webp",
+          "personaje": "imagenes/economia-elon.webp"
+        }
+      }
+    }
+  ],
+  "guia": {
+    "nombre": "Rostro y titular",
+    "categoria": "Nodeconomy",
+    "formato": "16:9",
+    "descripcion": "Una cara reconocible mira desde la derecha hacia el objeto que explica el tema. Dos franjas amarillas se ajustan al titular. El canal puede firmar con un logo, con texto o dejar limpia la esquina.",
+    "usarSi": "Una decisión económica conecta a un país o empresa con una figura pública y un objeto fácil de reconocer, como un chip, un contenedor o un centro de datos.",
+    "evitarSi": "El rostro solo aporta notoriedad y sugiere una relación inexistente con la historia, o el fondo requiere leer un gráfico diminuto.",
+    "adaptacion": "Primero identifica el asunto económico y la persona que interviene en el guion. Elige una escena que muestre el efecto de esa decisión. Escribe una pregunta concreta o una tensión verificable. Los ejemplos de chips, aranceles y energía usan exactamente las mismas capas.",
+    "marca": "El campo marca admite logo, texto o ninguna. Con logo, usa imagenes.logo sobre el medallón amarillo. Con texto, escribe textos.marca. Con ninguna se despeja toda la esquina. Si omites marca, se usa el toro de Nodeconomy.",
+    "imagenes": {
+      "fondo": {
+        "variable": "datos.imagenes.fondo",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca, de borde a borde, sin marcos ni texto incrustado. Admite JPG, PNG o WebP.",
+        "buscar": "Fotografía o escena editorial del sector con un solo objeto grande, como una fábrica con un chip, un barco de carga o un cable frente a servidores.",
+        "consulta": "[sector] [objeto o industria del episodio] primer plano apaisado fondo industrial [país]",
+        "encuadre": "Plano 16:9. El detalle que explica el tema debe estar en x 15–53 %, y 42–84 %. Reserva la derecha para el rostro, la zona superior izquierda para el titular y la esquina inferior para el canal.",
+        "descartarSi": "El objeto reconocible cae debajo de la cara, ya hay palabras grandes o cifras ajenas al relato, u otra persona compite con el protagonista.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      },
+      "personaje": {
+        "variable": "datos.imagenes.personaje",
+        "transparenciaObligatoria": true,
+        "fondo": "PNG o WebP con transparencia real. Conserva los huecos y el pelo fino. Revisa los bordes sobre blanco y negro.",
+        "buscar": "Retrato de la figura real vinculada a la decisión. Cara nítida y expresiva, iluminada de lado, con edad, ropa y gesto acordes al episodio.",
+        "consulta": "[nombre completo] [año] retrato tres cuartos mirando a la izquierda cabeza y hombros alta resolución",
+        "encuadre": "Busto vertical 3:4 o 4:5. Frente y pelo completos, ojos en el tercio superior y mentón visible. Orienta la mirada hacia el titular. Recorta cerca de los hombros para que el rostro ocupe el tercio derecho.",
+        "descartarSi": "Se recorta un ojo, hay un halo blanco en el pelo, el gesto descontextualiza al personaje o su relación con el asunto no aparece en el video.",
+        "tamanoObjetivoPx": [864,1145],
+        "espejoHorizontal": false
+      },
+      "logo": {
+        "variable": "datos.imagenes.logo",
+        "transparenciaObligatoria": true,
+        "fondo": "PNG o WebP con transparencia real. Conserva los huecos y el pelo fino. Revisa los bordes sobre blanco y negro.",
+        "buscar": "Símbolo oficial del canal sin palabras, en una tinta oscura. Se incluye el toro de Nodeconomy.",
+        "consulta": "[canal] símbolo oficial transparente recursos de marca",
+        "encuadre": "Imagen cuadrada, ajustada al contorno. El motor conserva la proporción dentro del círculo inferior izquierdo.",
+        "descartarSi": "Se confunde con la empresa del video, incorpora un fondo blanco o el color se pierde sobre amarillo.",
+        "tamanoObjetivoPx": [170,170],
+        "espejoHorizontal": false,
+        "opcional": true
+      }
+    },
+    "textos": {
+      "linea1": {
+        "contenido": "Identifica el país, el actor o la pregunta. Usa mayúsculas y pocas palabras.",
+        "maxCaracteresSugerido": 18
+      },
+      "linea2": {
+        "contenido": "Completa la idea con el conflicto económico o el objeto. Puede quedar vacía si la primera línea basta.",
+        "maxCaracteresSugerido": 17,
+        "opcional": true
+      },
+      "marca": {
+        "contenido": "Nombre breve del canal, visible únicamente en modo texto.",
+        "maxCaracteresSugerido": 14,
+        "opcional": true
+      }
+    },
+    "colores": {
+      "texto": "Negro de la tipografía y borde del medallón. Conserva el contraste sobre amarillo.",
+      "acento": "Amarillo de las franjas y de la firma. Usa la paleta predeterminada para mantener la identidad entre episodios.",
+      "enfasis": "Rojo oscuro reservado a una palabra entre asteriscos sobre la franja amarilla."
+    },
+    "comprobarA320px": "Comprueba que se reconozcan cara, titular y objeto en una sola mirada. Las franjas deben terminar antes del rostro y el sello debe quedar separado del objeto."
+  }
+}

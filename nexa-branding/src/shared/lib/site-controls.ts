@@ -1,4 +1,16 @@
 export function initializeSiteControls() {
+  document.querySelectorAll<HTMLAnchorElement>('[data-site-language]').forEach((link) => {
+    const updateLanguageLink = () => {
+      const target = new URL(link.href);
+      target.search = location.search;
+      target.hash = location.hash;
+      link.href = target.href;
+    };
+    updateLanguageLink();
+    link.addEventListener('pointerdown', updateLanguageLink);
+    link.addEventListener('click', updateLanguageLink);
+  });
+
   const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   const update = () =>
     toggle?.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));

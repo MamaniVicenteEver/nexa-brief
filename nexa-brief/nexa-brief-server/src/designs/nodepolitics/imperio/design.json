@@ -16,5 +16,53 @@
   "agent_category_id": "node_politics",
   "agent_profiles": {
     "narration": "profiles/narration.json"
+  },
+  "youtube_thumbnails": {
+    "category": "node_atlas",
+    "sample_video": "guerra-1914-julio",
+    "sample_fallback": "imperio-demo",
+    "sample_impact": {
+      "time": 4.8,
+      "beat": 5
+    },
+    "episode_impact": {
+      "imperio-demo": {
+        "beat": 3,
+        "time": 3.2
+      },
+      "japon-expansion-prueba": {
+        "beat": 3,
+        "time": 4.8
+      }
+    },
+    "profile": {
+      "name": "Imperio",
+      "font": "Fjalla-One-400.ttf",
+      "motif": "paper",
+      "colors": {
+        "bg": "#e9e2cf",
+        "ink": "#202925",
+        "accent": "#991f3b",
+        "headline_red": "#a91330",
+        "water": "#8ba6b2",
+        "land": "#e0d7b9",
+        "border": "#57676a"
+      },
+      "cover_style": "imperial",
+      "brand_corner": "bottom-left",
+      "brand_style": "plate"
+    },
+    "A": {
+      "component": "imperio.thumbnailV1",
+      "label": "Imperio · Titular sobre carta histórica"
+    },
+    "B": {
+      "component": "imperio.thumbnailV2",
+      "label": "Imperio · Carta y archivo"
+    },
+    "C": {
+      "component": "imperio.thumbnailMap",
+      "label": "Imperio · Impacto histórico"
+    }
   }
 }

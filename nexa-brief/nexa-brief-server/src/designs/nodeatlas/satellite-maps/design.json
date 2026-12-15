@@ -36,5 +36,50 @@
   "agent_category_id": "node_atlas",
   "agent_profiles": {
     "voice": "profiles/voices.json"
+  },
+  "youtube_thumbnails": {
+    "category": "node_atlas",
+    "sample_video": "cfce374df49f4f73be6fe445bf5c345f",
+    "sample_fallback": "fronteras-demo",
+    "sample_impact": {
+      "time": 19.2
+    },
+    "episode_impact": {
+      "fronteras-demo": {
+        "time": 23
+      }
+    },
+    "profile": {
+      "name": "Mapas Satelitales",
+      "font": "Montserrat-700.ttf",
+      "motif": "scan",
+      "colors": {
+        "bg": "#1a2925",
+        "ink": "#fffdf1",
+        "accent": "#ffd21a",
+        "headline_red": "#ff636d",
+        "water": "#314c41",
+        "land": "#5d7562",
+        "border": "#9ba875"
+      },
+      "cover_style": "satellite",
+      "brand_corner": "bottom-left",
+      "brand_style": "plate"
+    },
+    "A": {
+      "component": "mapas-satelitales.thumbnailV1",
+      "label": "Mapas Satelitales · Titular satelital"
+    },
+    "B": {
+      "component": "mapas-satelitales.thumbnailV2",
+      "label": "Mapas Satelitales · Satélite y fotografía"
+    },
+    "C": {
+      "component": "mapas-satelitales.thumbnailMap",
+      "label": "Mapas Satelitales · Punto de impacto"
+    },
+    "episode_images": {
+      "fronteras-demo": "muro-gente.jpg"
+    }
   }
 }

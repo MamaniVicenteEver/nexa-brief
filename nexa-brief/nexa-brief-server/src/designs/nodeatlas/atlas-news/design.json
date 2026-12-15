@@ -49,5 +49,60 @@
     "direct_narration": "profiles/direct-narration.json"
   },
   "localization_dir": "localization",
-  "localization_adapter": true
+  "localization_adapter": true,
+  "youtube_thumbnails": {
+    "category": "node_atlas",
+    "sample_video": "beb48e0903864e6c9ed571de6af1e269",
+    "sample_fallback": "resumen-geopolitico-demo",
+    "sample_impact": {
+      "time": 11
+    },
+    "episode_impact": {
+      "51acc3001d84459d88a0e83c34f74c8a": {
+        "time": 46
+      },
+      "6eb1e36fa06c4c5e8f1de37c1a4a034a": {
+        "time": 9
+      },
+      "resumen-2026-11-14": {
+        "time": 10
+      },
+      "resumen-geopolitico-demo": {
+        "time": 9
+      }
+    },
+    "profile": {
+      "name": "Atlas Noticiero",
+      "font": "Inter-900.ttf",
+      "font_asset": "nodeatlas/atlas-cinematico/_atlas/assets/fonts/barlow-condensed-800.ttf",
+      "motif": "broadcast",
+      "colors": {
+        "bg": "#071b36",
+        "ink": "#f7faff",
+        "accent": "#6cadff",
+        "headline_red": "#ff636d",
+        "water": "#142e52",
+        "land": "#2e57a1",
+        "border": "#71a9dc"
+      },
+      "cover_style": "news",
+      "brand_corner": "bottom-left",
+      "brand_style": "plate"
+    },
+    "A": {
+      "component": "atlas-noticiero.thumbnailV1",
+      "label": "Atlas Noticiero · Titular informativo"
+    },
+    "B": {
+      "component": "atlas-noticiero.thumbnailV2",
+      "label": "Atlas Noticiero · Escena de la noticia"
+    },
+    "C": {
+      "component": "atlas-noticiero.thumbnailMap",
+      "label": "Atlas Noticiero · Noticia de impacto"
+    },
+    "episode_images": {
+      "6eb1e36fa06c4c5e8f1de37c1a4a034a": "capitolio.jpg"
+    }
+  }
 }

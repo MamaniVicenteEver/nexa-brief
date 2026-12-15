@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
@@ -39,9 +40,16 @@ class OpeningResult:
     removed_renders: list[str] = field(default_factory=list)
 
 
+@lru_cache(maxsize=4)
+def _read_kit_catalog(path: Path, mtime_ns: int, size: int) -> dict[str, dict]:
+    return {c["name"]: c for c in json.loads(path.read_text(encoding="utf-8"))["comps"]}
+
+
 def kit_catalog() -> dict[str, dict]:
-    """Componentes del kit por nombre (params con tipo y doc): cada diseño hizo sus intros a su manera."""
-    return {c["name"]: c for c in json.loads((KIT_DIR / "catalog.json").read_text(encoding="utf-8"))["comps"]}
+    """Componentes del kit por nombre, actualizados cuando cambia el catálogo."""
+    path = KIT_DIR / "catalog.json"
+    stat = path.stat()
+    return _read_kit_catalog(path, stat.st_mtime_ns, stat.st_size)
 
 
 def intro_params(component: dict, text: str, kicker: str, highlight: str = "",

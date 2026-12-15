@@ -2,7 +2,7 @@
 import SiteLayout from '@/layouts/SiteLayout.astro';
 import { channels } from '@/features/channels/model/registry';
 import type { Locale } from '@/shared/lib/locale';
-import { text } from '@/shared/lib/locale';
+import { homePath, text } from '@/shared/lib/locale';
 import v1 from '../../../../public/banners/youtube/plantillas/v1.json';
 import v2 from '../../../../public/banners/youtube/plantillas/v2.json';
 import v3 from '../../../../public/banners/youtube/plantillas/v3.json';
@@ -16,31 +16,40 @@ const options = [v1, v2, v3, v4];
 
 <SiteLayout
   locale={locale}
-  title={text(locale, 'Configuración visual · NODE', 'Visual settings · NODE')}
+  title={text(
+    locale,
+    'Configuración visual · NODE',
+    'Visual settings · NODE',
+    'Configuração visual · NODE',
+  )}
   description={text(
     locale,
     'Elige las portadas e imágenes de perfil de cada canal.',
     'Choose covers and profile images for each channel.',
+    'Escolha as capas e as imagens de perfil de cada canal.',
   )}
 >
   <section class="settings container" data-visual-settings data-locale={locale}>
     <div class="settings__intro">
-      <span class="eyebrow">NODE / {text(locale, 'CONFIGURACIÓN', 'SETTINGS')}</span>
+      <span class="eyebrow">
+        NODE / {text(locale, 'CONFIGURACIÓN', 'SETTINGS', 'CONFIGURAÇÃO')}
+      </span>
       <h1>
-        {text(locale, 'La identidad de', 'The identity of')}{' '}
-        <em>{text(locale, 'cada canal.', 'each channel.')}</em>
+        {text(locale, 'La identidad de', 'The identity of', 'A identidade de')}{' '}
+        <em>{text(locale, 'cada canal.', 'each channel.', 'cada canal.')}</em>
       </h1>
       <p>
         {text(
           locale,
           'Elige una portada y una imagen de perfil para cada canal. El diseño actual permanece como predeterminado.',
           'Choose a cover and profile image for each channel. The current design remains the default.',
+          'Escolha uma capa e uma imagem de perfil para cada canal. O design atual continua sendo o padrão.',
         )}
       </p>
     </div>
     <div class="settings__grid">
       <form class="settings__form" data-settings-form>
-        <label for="settings-channel">{text(locale, 'Canal', 'Channel')}</label>
+        <label for="settings-channel">{text(locale, 'Canal', 'Channel', 'Canal')}</label>
         <select id="settings-channel" data-settings-channel>
           {channels.map((channel) => (
             <option
@@ -54,19 +63,31 @@ const options = [v1, v2, v3, v4];
             </option>
           ))}
         </select>
-        <label for="settings-banner">{text(locale, 'Portada', 'Cover')}</label>
+        <label for="settings-banner">{text(locale, 'Portada', 'Cover', 'Capa')}</label>
         <select id="settings-banner" data-settings-banner>
           <option value="default">
-            {text(locale, 'Diseño actual (predeterminado)', 'Current design (default)')}
+            {text(
+              locale,
+              'Diseño actual (predeterminado)',
+              'Current design (default)',
+              'Design atual (padrão)',
+            )}
           </option>
           {options.map((option) => (
             <option value={option.id}>{option.name}</option>
           ))}
         </select>
-        <label for="settings-profile">{text(locale, 'Imagen de perfil', 'Profile image')}</label>
+        <label for="settings-profile">
+          {text(locale, 'Imagen de perfil', 'Profile image', 'Imagem de perfil')}
+        </label>
         <select id="settings-profile" data-settings-profile>
           <option value="default">
-            {text(locale, 'Emblema actual (predeterminado)', 'Current emblem (default)')}
+            {text(
+              locale,
+              'Emblema actual (predeterminado)',
+              'Current emblem (default)',
+              'Emblema atual (padrão)',
+            )}
           </option>
           {options.map((option) => (
             <option value={option.id}>{option.name}</option>
@@ -77,30 +98,32 @@ const options = [v1, v2, v3, v4];
             locale,
             'El nombre se adapta al canal. Las imágenes y los colores pertenecen al modelo elegido.',
             'The name adapts to the channel. Images and colors belong to the selected model.',
+            'O nome se adapta ao canal. As imagens e as cores seguem o modelo escolhido.',
           )}
         </p>
         <div class="settings__actions">
           <button type="submit" class="button button--primary" data-settings-save disabled>
-            {text(locale, 'Guardar cambios', 'Save changes')}
+            {text(locale, 'Guardar cambios', 'Save changes', 'Salvar alterações')}
           </button>
           <button type="button" class="button button--secondary" data-settings-reset disabled>
-            {text(locale, 'Restablecer canal', 'Reset channel')}
+            {text(locale, 'Restablecer canal', 'Reset channel', 'Restaurar padrão do canal')}
           </button>
         </div>
         <p class="settings__status" role="status" aria-live="polite" data-settings-status>
-          {text(locale, 'Cargando configuración…', 'Loading settings…')}
+          {text(locale, 'Cargando configuración…', 'Loading settings…', 'Carregando configuração…')}
         </p>
         <p class="settings__hint">
           {text(
             locale,
             'La configuración es compartida: cualquier persona con acceso a este sitio puede modificarla.',
             'Settings are shared: anyone with access to this site can change them.',
+            'A configuração é compartilhada e pode ser alterada por quem tem acesso ao site.',
           )}
         </p>
       </form>
       <div class="settings__preview">
         <div class="settings__preview-top">
-          <strong>{text(locale, 'Vista previa', 'Preview')}</strong>
+          <strong>{text(locale, 'Vista previa', 'Preview', 'Prévia')}</strong>
           <span data-preview-name></span>
         </div>
         <div class="settings__cover" data-preview-cover-default>
@@ -113,7 +136,7 @@ const options = [v1, v2, v3, v4];
           <img data-preview-avatar alt="" width="72" height="72" />
           <div>
             <strong data-preview-identity></strong>
-            <span>{text(locale, 'Imagen de perfil', 'Profile image')}</span>
+            <span>{text(locale, 'Imagen de perfil', 'Profile image', 'Imagem de perfil')}</span>
           </div>
         </div>
         <p class="settings__hint">
@@ -121,16 +144,23 @@ const options = [v1, v2, v3, v4];
             locale,
             'Los recortes varían según la red y el dispositivo.',
             'Crops vary by platform and device.',
+            'Os recortes variam conforme a rede e o dispositivo.',
           )}
         </p>
       </div>
     </div>
     <div class="settings__links">
-      <a data-open-selected href="/">
-        {text(locale, 'Ver el perfil del canal', 'View channel profile')} →
+      <a data-open-selected href={homePath(locale)}>
+        {text(locale, 'Ver el perfil del canal', 'View channel profile', 'Ver o perfil do canal')} →
       </a>
       <a href="/banners/youtube/">
-        {text(locale, 'Explorar formatos y plantillas', 'Explore formats and templates')} →
+        {text(
+          locale,
+          'Explorar formatos y plantillas',
+          'Explore formats and templates',
+          'Explorar formatos e modelos',
+        )}{' '}
+        →
       </a>
     </div>
   </section>

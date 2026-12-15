@@ -1,0 +1,204 @@
+{
+  "id": "miniatura28",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura28",
+    "textos": {
+      "nombre": "ALEJANDRO",
+      "epiteto": "MAGNO",
+      "periodo": "334 – 323 a. C.",
+      "marca": "NODE",
+      "canal": "ATLAS",
+      "parte": "SERIE",
+      "edicion": "COMPLETA"
+    },
+    "imagenes": {
+      "mapa": "imagenes/macedonia.webp",
+      "protagonista": "imagenes/alejandro-caballo.webp"
+    },
+    "colores": {
+      "texto": "#fffaf0",
+      "tinta": "#100e0b",
+      "papel": "#f9efdc",
+      "acento": "#df3029"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "mapa"
+    },
+    {
+      "tipo": "papel",
+      "color": "papel",
+      "rasgado": [
+        [0,0],
+        [100,0],
+        [100,47],
+        [68,45],
+        [53,42],
+        [26,48],
+        [12,50],
+        [0,46]
+      ]
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [72,0],
+        [100,0],
+        [100,57],
+        [79,51]
+      ]
+    },
+    {
+      "tipo": "bloque",
+      "color": "tinta",
+      "caja": [2.1,6,0.85,94]
+    },
+    {
+      "tipo": "bloque",
+      "color": "tinta",
+      "caja": [2.2,11,3.2,1.45]
+    },
+    {
+      "tipo": "bloque",
+      "color": "tinta",
+      "caja": [98,0,0.85,28]
+    },
+    {
+      "tipo": "bloque",
+      "color": "tinta",
+      "caja": [95,8,3.4,1.4]
+    },
+    {
+      "tipo": "texto",
+      "campo": "nombre",
+      "caja": [6.4,3.8,61,17.6],
+      "color": "tinta",
+      "sombra": 0,
+      "maximo": 1.8
+    },
+    {
+      "tipo": "texto",
+      "campo": "epiteto",
+      "caja": [8.5,23.8,44,18.7],
+      "color": "tinta",
+      "sombra": 0,
+      "maximo": 1.8
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "periodo",
+      "caja": [6.6,51,26.8,9.6],
+      "color": "tinta",
+      "letra": "texto",
+      "fuente": "Barlow",
+      "maximo": 2
+    },
+    {
+      "tipo": "sello",
+      "caja": [77.7,3.2,16.3,19.3],
+      "color": "tinta",
+      "letra": "acento"
+    },
+    {
+      "tipo": "imagen",
+      "campo": "protagonista",
+      "caja": [39.5,28,61.5,73],
+      "silueta": true,
+      "foco": [0.5,0],
+      "sombra": 12
+    },
+    {
+      "tipo": "bloque",
+      "color": "tinta",
+      "caja": [85,29,15,21]
+    },
+    {
+      "tipo": "texto",
+      "campo": "parte",
+      "caja": [86.4,31,12,8.2],
+      "sombra": 0,
+      "alinear": "derecha"
+    },
+    {
+      "tipo": "texto",
+      "campo": "edicion",
+      "caja": [86,40.6,12.6,7.3],
+      "sombra": 0,
+      "alinear": "derecha"
+    }
+  ],
+  "guia": {
+    "nombre": "Conquistador y mapa",
+    "categoria": "NodeAtlas",
+    "formato": "16:9",
+    "descripcion": "El nombre y el epíteto se leen en dos líneas sobre papel rasgado. Una fecha abre el mapa inferior. El personaje montado aparece delante del relieve, junto al panel rojo de la serie.",
+    "usarSi": "Una campaña o biografía une a una figura reconocible con un territorio y un periodo documentados.",
+    "evitarSi": "El mapa es decorativo, las fechas corresponden a otro suceso o el personaje necesita tapar la extensión geográfica para verse bien.",
+    "adaptacion": "Comprueba si las fechas describen la campaña, el reinado o la vida del personaje. Dibuja el territorio de ese periodo con el motor del episodio. En la muestra, el rojo indica de forma aproximada los dominios de Alejandro al final de la campaña. Conserva la forma del panel superior y busca un recorte de perfil cuyo gesto apunte hacia el mapa.",
+    "imagenes": {
+      "mapa": {
+        "variable": "datos.imagenes.mapa",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca, de borde a borde, sin marcos ni texto incrustado. Admite JPG, PNG o WebP.",
+        "buscar": "Mapa físico centrado en la zona de la campaña. Océanos oscuros, tierra ocre y una sola zona roja que contraste con el fondo.",
+        "consulta": "[personaje] [campaña] territorio [año final] atlas histórico relieve",
+        "encuadre": "Concentra el territorio entre x 10–42 % e y 63–96 %. La cabecera cubre la mitad superior y el caballo entra por la derecha. Deja libre el espacio bajo la fecha.",
+        "descartarSi": "La mancha de color usa límites actuales, el mar queda pintado como tierra, el título la tapa o solo se entiende al ampliar.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      },
+      "protagonista": {
+        "variable": "datos.imagenes.protagonista",
+        "transparenciaObligatoria": true,
+        "fondo": "PNG o WebP con transparencia real. Conserva los huecos y el pelo fino. Revisa los bordes sobre blanco y negro.",
+        "buscar": "Representación de época del protagonista de perfil mirando a la izquierda. Para una figura ecuestre busca un único recorte que incluya jinete, riendas y cabeza completa del caballo.",
+        "consulta": "[nombre] [época] jinete de perfil hacia la izquierda retrato ecuestre ilustración histórica recortada",
+        "encuadre": "Formato 3:2. Cabeza del jinete en el tercio superior, cerca del 60 % del ancho del recorte. Hocico hacia la izquierda y abajo. Deja aire sobre el casco y espacio a la derecha para los rótulos.",
+        "descartarSi": "El fondo permanece entre riendas, la cabeza queda cortada, el gesto apunta fuera o el personaje cubre las fechas.",
+        "tamanoObjetivoPx": [1181,788],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "nombre": {
+        "contenido": "Nombre más reconocible del protagonista en mayúsculas.",
+        "maxCaracteresSugerido": 13
+      },
+      "epiteto": {
+        "contenido": "Segundo nombre o sobrenombre breve que identifica a la figura.",
+        "maxCaracteresSugerido": 10
+      },
+      "periodo": {
+        "contenido": "Fechas del episodio y era cuando proceda.",
+        "maxCaracteresSugerido": 17
+      },
+      "marca": {
+        "contenido": "Primera línea del sello del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello.",
+        "maxCaracteresSugerido": 7
+      },
+      "parte": {
+        "contenido": "Identificador del contenido, por ejemplo SERIE o PARTE.",
+        "maxCaracteresSugerido": 6
+      },
+      "edicion": {
+        "contenido": "Número o estado de la entrega. Usa COMPLETA solo si incluye todas las partes.",
+        "maxCaracteresSugerido": 9
+      }
+    },
+    "colores": {
+      "texto": "Blanco cálido para fecha y edición.",
+      "tinta": "Casi negro para el titular, el eje y los rótulos.",
+      "papel": "Marfil cálido para separar letras y mapa.",
+      "acento": "Rojo vivo para identificar la serie y destacar una palabra opcional."
+    },
+    "comprobarA320px": "Reconoce nombre, intervalo y perfil del personaje. Comprueba que el mapa siga siendo identificable y que la montura no interrumpa el apellido."
+  }
+}

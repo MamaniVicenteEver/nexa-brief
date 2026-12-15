@@ -1,0 +1,176 @@
+{
+  "id": "miniatura22",
+  "resolucion": [1080,1920],
+  "datos": {
+    "id": "miniatura22",
+    "textos": {
+      "linea1": "De *aliados*",
+      "linea2": "a *rivales*",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "fondo": "imagenes/nubes.webp",
+      "principal": "imagenes/churchill.webp",
+      "rival": "imagenes/stalin.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#ff261c"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "fondo",
+      "filtro": "grayscale(.86) contrast(1.3) brightness(.86)"
+    },
+    {
+      "tipo": "degradado",
+      "vertical": true,
+      "pasos": [
+        [
+          0,
+          "#000a"
+        ],
+        [
+          0.42,
+          "#0000"
+        ]
+      ]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "principal",
+      "caja": [-12,30,74,51],
+      "silueta": true,
+      "sombra": 14,
+      "foco": [0.5,0.5],
+      "espejo": true
+    },
+    {
+      "tipo": "imagen",
+      "campo": "rival",
+      "caja": [40,45,74,51],
+      "silueta": true,
+      "sombra": 14
+    },
+    {
+      "tipo": "degradado",
+      "vertical": true,
+      "pasos": [
+        [
+          0.64,
+          "#0a0b1000"
+        ],
+        [
+          0.81,
+          "#0b1016"
+        ],
+        [
+          1,
+          "#202934"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea1",
+      "caja": [4,4,92,8],
+      "alinear": "centro",
+      "borde": 11,
+      "sombra": 7,
+      "maximo": 1.12
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea2",
+      "caja": [4,13,92,8],
+      "alinear": "centro",
+      "borde": 11,
+      "sombra": 7,
+      "maximo": 1.12
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,78],
+        [29,86],
+        [52,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "sello",
+      "caja": [3,89,29,9],
+      "color": "texto"
+    }
+  ],
+  "guia": {
+    "nombre": "Duelo vertical",
+    "formato": "9:16",
+    "descripcion": "Dos bustos frente a frente, escalonados en vertical, expresan una relación que cambia. El fondo enlaza las dos siluetas y dos líneas cortas enmarcan el contraste.",
+    "usarSi": "La historia contrasta las decisiones de dos protagonistas.",
+    "evitarSi": "Solo cuentas con una figura o una foto grupal sin recortes.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "fondo": {
+        "variable": "datos.imagenes.fondo",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Textura atmosférica o lugar compartido de bajo contraste que una a las dos figuras.",
+        "consulta": "[contexto] cielo nublado vertical luz dramática",
+        "encuadre": "Cubre el formato vertical. Sitúa el contraste entre los dos rostros y deja libre la parte superior.",
+        "descartarSi": "Hay caras, letras o líneas que parecen salir de las cabezas.",
+        "tamanoObjetivoPx": [1080,1920],
+        "espejoHorizontal": false
+      },
+      "principal": {
+        "variable": "datos.imagenes.principal",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Primer personaje de la relación, de medio perfil, con iluminación lateral.",
+        "consulta": "[primer nombre] retrato busto mirando a la izquierda",
+        "encuadre": "El original mira a la izquierda. La capa lo refleja para que mire hacia el centro desde la izquierda. Mantén los ojos más altos que los del rival.",
+        "descartarSi": "Tiene insignias o letras que quedan invertidas, o mira fuera tras el reflejo.",
+        "tamanoObjetivoPx": [799,979],
+        "espejoHorizontal": true
+      },
+      "rival": {
+        "variable": "datos.imagenes.rival",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Segundo personaje de la misma etapa, a escala comparable y con gesto diferente.",
+        "consulta": "[segundo nombre] retrato de busto mirando hacia la izquierda",
+        "encuadre": "Entra desde la derecha a menor altura, mirando hacia el primero. Deja cuello y hombros para fundirlos con la sombra.",
+        "descartarSi": "La sombra de abajo cubre los ojos o la figura oculta el rostro del primer personaje.",
+        "tamanoObjetivoPx": [799,979],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "linea1": {
+        "contenido": "Presenta la relación inicial y marca una palabra entre asteriscos.",
+        "maxCaracteresSugerido": 15
+      },
+      "linea2": {
+        "contenido": "Expresa cómo cambió la relación con un segundo término destacado.",
+        "maxCaracteresSugerido": 15
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Dos términos contrapuestos y sello. Mantén el mismo color para conectar las líneas."
+    },
+    "comprobarA320px": "Las miradas convergen y las palabras de color explican la evolución entre ambos."
+  }
+}

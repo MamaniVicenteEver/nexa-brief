@@ -1,0 +1,88 @@
+{
+  "id": "miniatura3",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura3",
+    "textos": {
+      "titular": "CHINA ASCIENDE",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "fondo": "imagenes/marcha.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "fondo"
+    },
+    {
+      "tipo": "texto",
+      "campo": "titular",
+      "caja": [2.5,5,95,23],
+      "alinear": "centro",
+      "maximo": 2.1,
+      "sombra": 15
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,62],
+        [17.4,76],
+        [29,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "sello",
+      "caja": [2.1,78.2,14.5,18.5],
+      "color": "texto"
+    }
+  ],
+  "guia": {
+    "nombre": "Titular panorámico",
+    "formato": "16:9",
+    "descripcion": "Una escena colectiva llena la pantalla y dirige la mirada de lado a lado. El titular ocupa casi todo el ancho superior y deja las figuras visibles debajo.",
+    "usarSi": "Hay movimiento horizontal y espacio encima de los protagonistas.",
+    "evitarSi": "Los rostros ocupan el borde superior.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "fondo": {
+        "variable": "datos.imagenes.fondo",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Grupo en movimiento, manifestación, caravana o flota propia del episodio. Busca un ritmo visual repetido.",
+        "consulta": "[evento] [lugar] [época] vista lateral panorámica desfile cielo despejado",
+        "encuadre": "Horizontal. Sitúa las cabezas en la mitad y los pies cerca de la base. Reserva el 30 % superior para el título y el extremo inferior izquierdo para el sello.",
+        "descartarSi": "El texto taparía caras, la acción está dispersa o hay pancartas con texto protagonista.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "titular": {
+        "contenido": "Sujeto y acción. Usa una sola línea de dos o tres palabras.",
+        "maxCaracteresSugerido": 19
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Esquina inferior izquierda. Coordina el color con un elemento de la escena."
+    },
+    "comprobarA320px": "El titular se separa del cielo y se entiende en qué dirección avanza el grupo."
+  }
+}

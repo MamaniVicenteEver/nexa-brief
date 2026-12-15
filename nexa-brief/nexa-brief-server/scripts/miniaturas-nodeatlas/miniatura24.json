@@ -1,0 +1,145 @@
+{
+  "id": "miniatura24",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura24",
+    "textos": {
+      "lugar": "SUEZ",
+      "inicio": "¿CÓMO",
+      "pregunta": "SE ATASCÓ?",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "vista": "imagenes/suez-barco.webp"
+    },
+    "colores": {
+      "texto": "#fffef4",
+      "acento": "#e62a20",
+      "senal": "#ffdb30"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "vista"
+    },
+    {
+      "tipo": "degradado",
+      "vertical": false,
+      "pasos": [
+        [
+          0,
+          "#090904df"
+        ],
+        [
+          0.3,
+          "#1513099c"
+        ],
+        [
+          0.55,
+          "#15130900"
+        ]
+      ]
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "lugar",
+      "caja": [4,7,23,14],
+      "color": "acento",
+      "letra": "texto"
+    },
+    {
+      "tipo": "texto",
+      "campo": "inicio",
+      "caja": [4,26,35,18],
+      "sombra": 10,
+      "borde": 3
+    },
+    {
+      "tipo": "texto",
+      "campo": "pregunta",
+      "caja": [4,47,46,17.5],
+      "sombra": 12,
+      "borde": 4,
+      "color": "senal"
+    },
+    {
+      "tipo": "bloque",
+      "color": "senal",
+      "recorte": [
+        [39,35],
+        [55,42],
+        [55.5,37],
+        [65,49],
+        [52,50],
+        [54,45],
+        [38.8,37]
+      ]
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,65],
+        [17,78],
+        [29,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "sello",
+      "caja": [2.5,80,13.5,17.5],
+      "color": "texto"
+    }
+  ],
+  "guia": {
+    "nombre": "El punto de bloqueo",
+    "formato": "16:9",
+    "descripcion": "Una pregunta a la izquierda y una flecha amarilla llevan al punto exacto del problema en una vista cenital. El rótulo superior aclara el lugar.",
+    "usarSi": "Una imagen aérea permite ver la causa física de un atasco o una interrupción.",
+    "evitarSi": "La explicación exige varios pasos que no se distinguen desde arriba.",
+    "adaptacion": "Al cambiar la foto, alinea la zona de interés con la punta. Si el encuadre no alcanza, modifica el polígono de la capa de color senal.",
+    "imagenes": {
+      "vista": {
+        "variable": "datos.imagenes.vista",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Vista aérea de un obstáculo y su entorno a escala reconocible, por ejemplo un barco entre dos orillas.",
+        "consulta": "[lugar] [incidente] vista aérea cenital obstáculo [fecha]",
+        "encuadre": "Plano 16:9 con poco detalle en la mitad izquierda. Ubica el obstáculo cerca del 70 % de ancho y a media altura. La punta llega a x 65 %, y 49 %.",
+        "descartarSi": "El obstáculo es minúsculo, falta una de las orillas o la flecha señala otra cosa.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "lugar": {
+        "contenido": "Lugar del incidente.",
+        "maxCaracteresSugerido": 9
+      },
+      "inicio": {
+        "contenido": "Inicio de la pregunta con signo de apertura.",
+        "maxCaracteresSugerido": 8
+      },
+      "pregunta": {
+        "contenido": "Acción que el video explica, con cierre.",
+        "maxCaracteresSugerido": 13
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Lugar y sello. Usa un color distinto al de la flecha.",
+      "senal": "Color de la flecha y del cierre de la pregunta. Debe contrastar con el terreno."
+    },
+    "comprobarA320px": "Sigue la flecha con la vista. Debe aclarar el problema sin tapar la causa."
+  }
+}

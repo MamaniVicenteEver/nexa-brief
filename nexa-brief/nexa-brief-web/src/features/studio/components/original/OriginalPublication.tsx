@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { isDraftRunning } from "../../hooks/useDraft";
 import type { OriginalController } from "../../hooks/useOriginalDraft";
+import type { DraftDetails } from "../../types";
 import { DraftProgress } from "../DraftProgress";
 import { DetailsEditor } from "../sandbox/DetailsEditor";
 import { SongNotesField } from "../sandbox/SongNotesField";
@@ -18,14 +19,16 @@ export function OriginalPublication({ original }: { original: OriginalController
   const { draft } = original;
   const [notes, setNotes] = useState(draft?.songNotes ?? "");
   const details = draft?.details ?? null;
+  const manual: DraftDetails = { songName: draft?.inputs?.songInfo?.songName ?? "", artist: draft?.inputs?.songInfo?.artist ?? "", language: null, copies: {}, generatedAt: null, edited: false, research: "" };
   const working = original.ensure.isPending || isDraftRunning(draft);
   const error = original.ensure.error ?? original.saveDetails.error;
 
-  if (details && editing && draft) {
+  if (editing && draft && (details || draft.status === "preview_ready")) {
     return (
       <DetailsEditor
         key={draft.updatedAt}
-        details={details}
+        details={details ?? manual}
+        requireComplete={!details}
         saving={original.saveDetails.isPending}
         onSave={(next) => original.saveDetails.mutate(next, { onSuccess: () => setEditing(false) })}
         onClose={() => setEditing(false)}
@@ -84,6 +87,9 @@ export function OriginalPublication({ original }: { original: OriginalController
             )}
             {working ? t("preparing") : t("preparePublication")}
           </button>
+          {draft?.status === "preview_ready" && (
+            <button type="button" disabled={working} onClick={() => setEditing(true)} className="rounded-full border border-nb-line px-4 py-2 text-[12.5px] font-semibold">{t("completeManually")}</button>
+          )}
         </>
       )}
     </div>

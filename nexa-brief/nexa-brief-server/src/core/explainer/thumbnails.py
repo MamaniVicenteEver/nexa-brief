@@ -219,6 +219,18 @@ def _atlas_package_specs(video: ExplainerVideo, package: PublishPackage) -> dict
     return _legacy_atlas_specs(video, {"thumbnail_variants": variants})
 
 
+def _media_filename(value) -> str:
+    """Accept both historical relative media paths and current bare filenames."""
+    if not isinstance(value, str):
+        return ""
+    path = Path(value)
+    if len(path.parts) == 1 and path.name not in ("", ".", ".."):
+        return path.name
+    if len(path.parts) == 3 and path.parts[:2] == ("assets", "media"):
+        return path.name
+    return ""
+
+
 def intro_specs(video: ExplainerVideo) -> dict[str, dict]:
     """{opción: {component, params}} de las miniaturas que este video puede tener."""
     package = _package(video)
@@ -240,7 +252,7 @@ def intro_specs(video: ExplainerVideo) -> dict[str, dict]:
     if v1 is None or not text:
         return _legacy_atlas_specs(video, publish)
     specs = {"A": {"component": v1["name"], "params": intro_params(v1, text, _kicker(video))}}
-    image = publish.get("thumbnail_image") or ""
+    image = _media_filename(publish.get("thumbnail_image"))
     if image and (video.path / "assets" / "media" / image).is_file() and v2 is not None:
         specs["B"] = {"component": v2["name"],
                       "params": intro_params(v2, text, _kicker(video), image_src=media_src(video.path, image),
@@ -259,23 +271,88 @@ def chosen_option(video: ExplainerVideo) -> Option:
 
 
 def youtube_specs(video: ExplainerVideo) -> dict[str, dict]:
-    if video.design != "rough" and not (video.category_path == "node_tech" and video.design == "binary"):
+    category = video.category_path.split("/", 1)[0]
+    if category in {"node_motion", "node_actualidad"}:
         return {}
     from src.core.explainer import static_thumbnails
 
-    intros = intro_specs(video)
-    if video.design == "binary" and "C" not in intros and "A" in intros:
-        params = dict(intros["A"]["params"])
-        if "B" in intros and intros["B"]["params"].get("src"):
-            params["src"] = intros["B"]["params"]["src"]
-        intros["C"] = {"component": "common.tabloid", "params": params}
+    try:
+        intros = intro_specs(video)
+    except (ValueError, OSError):
+        # A broken draft package must not prevent viewing its provisional covers.
+        intros = {}
+    if video.design == "rough" and set(intros) == {"A", "B", "C"}:
+        if "C" not in intros and "A" in intros:
+            params = dict(intros["A"]["params"])
+            if intros.get("B", {}).get("params", {}).get("src"):
+                params["src"] = intros["B"]["params"]["src"]
+            intros["C"] = {"component": "common.tabloid", "params": params}
+        return static_thumbnails.specs(video, intros)
+    try:
+        package = _package(video)
+    except (ValueError, OSError):
+        package = None
+    if package is not None:
+        thumb = package.thumbnail
+
+        def variant(option, text, accent="", image=None, side="auto", bullet=""):
+            params = {"text": text.replace("^", ""), "highlight": accent.replace("^", ""),
+                      "kicker": thumb.kicker, "imageSide": side, "bullet": bullet}
+            filename = _media_filename(image)
+            if filename:
+                path = video.path / "assets/media" / filename
+                if path.is_file() and not path.is_symlink():
+                    params["src"] = media_src(video.path, filename)
+            related = intros.get(option, {})
+            region_id = related.get("params", {}).get("region_id")
+            if region_id is not None:
+                params["region_id"] = region_id
+            component = related.get("component")
+            if component == "native-cover":
+                component = None
+            return {"component": component, "params": params}
+
+        title = "\n".join(thumb.text_only.lines)
+        tabloid = thumb.tabloid
+        intros = {
+            "A": variant("A", title, thumb.text_only.highlight),
+            "B": variant("B", thumb.with_image.text, image=thumb.with_image.image,
+                         side=thumb.with_image.image_side),
+            "C": variant("C", (tabloid.text if tabloid else "") or title,
+                         tabloid.accent if tabloid else thumb.text_only.highlight,
+                         (tabloid.image if tabloid else None) or thumb.with_image.image,
+                         tabloid.image_side if tabloid else "auto",
+                         tabloid.bullet if tabloid else ""),
+        }
+    # Provisional alternatives use existing title and media only. They do not
+    # repair or approve an invalid editorial package, or change the video.
+    title = str(video.title or "").strip()
+    if title:
+        base = next((dict(spec.get("params", {})) for spec in intros.values()
+                     if str(spec.get("params", {}).get("text") or "").strip()), {"text": title})
+        for option in ("A", "B", "C"):
+            if option not in intros or not str(intros[option].get("params", {}).get("text") or "").strip():
+                params = dict(base)
+                if option == "A":
+                    params.pop("src", None)
+                intros[option] = {"component": None, "params": params}
+    for option, spec in intros.items():
+        params = spec["params"]
+        for key in ("src", "srcAfter"):
+            source = params.get(key)
+            if source and not (video.path / "assets/media" / Path(source).name).is_file():
+                params.pop(key)
     return static_thumbnails.specs(video, intros)
 
 
 def chosen_youtube_option(video: ExplainerVideo, variants: dict[str, dict]) -> Option | None:
     from src.core.explainer import static_thumbnails
 
-    return static_thumbnails.chosen(video, variants, _package(video))
+    try:
+        package = _package(video)
+    except (ValueError, OSError):
+        package = None
+    return static_thumbnails.chosen(video, variants, package)
 
 
 def choose_youtube(video: ExplainerVideo, option: Option, variants: dict[str, dict]) -> None:

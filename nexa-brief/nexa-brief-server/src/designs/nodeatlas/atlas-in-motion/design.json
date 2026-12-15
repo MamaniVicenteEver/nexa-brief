@@ -44,5 +44,38 @@
   "agent_category_id": "node_atlas",
   "agent_profiles": {
     "voice": "profiles/voices.json"
+  },
+  "youtube_thumbnails": {
+    "category": "node_atlas",
+    "sample_video": "atlas-en-movimiento",
+    "profile": {
+      "name": "Atlas en Movimiento",
+      "font": "Archivo-900.ttf",
+      "motif": "grid",
+      "cover_style": "tactical",
+      "brand_corner": "bottom-left",
+      "brand_style": "plate",
+      "colors": {
+        "bg": "#10161b",
+        "ink": "#f8f0e2",
+        "accent": "#f17c65",
+        "headline_red": "#ff636d",
+        "water": "#263641",
+        "land": "#51605d",
+        "border": "#93a6a9"
+      }
+    },
+    "A": {
+      "component": "atlas-movimiento.thumbnailV1",
+      "label": "Atlas en Movimiento · Titular sobre carta táctica"
+    },
+    "B": {
+      "component": "atlas-movimiento.thumbnailV2",
+      "label": "Atlas en Movimiento · Foto y titular"
+    },
+    "C": {
+      "component": "atlas-movimiento.thumbnailMap",
+      "label": "Atlas en Movimiento · Impacto: mapa, foto y titular"
+    }
   }
 }

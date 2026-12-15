@@ -1,0 +1,157 @@
+{
+  "id": "miniatura4",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura4",
+    "textos": {
+      "inicio": "¿CÓMO",
+      "accion": "SE EXTENDIÓ",
+      "tema": "EL ISLAM?",
+      "serie": "HISTORIA GLOBAL",
+      "periodo": "SIGLOS VII – XV",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "globo": "imagenes/globo.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "globo"
+    },
+    {
+      "tipo": "degradado",
+      "vertical": false,
+      "pasos": [
+        [
+          0,
+          "#000a"
+        ],
+        [
+          0.52,
+          "#0000"
+        ]
+      ]
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,73],
+        [39,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "campo": "inicio",
+      "caja": [4,5,23,14],
+      "fuente": "Oswald"
+    },
+    {
+      "tipo": "texto",
+      "campo": "accion",
+      "caja": [4,21,37,14],
+      "fuente": "Oswald"
+    },
+    {
+      "tipo": "texto",
+      "campo": "tema",
+      "caja": [4,38,41,16],
+      "borde": 6,
+      "sombra": 10,
+      "maximo": 1.15
+    },
+    {
+      "tipo": "bloque",
+      "color": "texto",
+      "caja": [3,61,40,1.4]
+    },
+    {
+      "tipo": "bloque",
+      "color": "texto",
+      "caja": [4,61,0.8,29]
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "serie",
+      "caja": [4,68,30,9],
+      "color": "texto",
+      "letra": "acento"
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "periodo",
+      "caja": [4,80,26,9],
+      "color": "texto",
+      "letra": "acento"
+    },
+    {
+      "tipo": "sello",
+      "caja": [83,3,15,19],
+      "color": "acento"
+    }
+  ],
+  "guia": {
+    "nombre": "Pregunta global",
+    "formato": "16:9",
+    "descripcion": "Una pregunta se lee de arriba abajo sobre el espacio oscuro. La esfera de la derecha sitúa el fenómeno y dos etiquetas debajo de la línea precisan el periodo y la serie.",
+    "usarSi": "Explicas la expansión de una cultura, religión o ruta.",
+    "evitarSi": "Necesitas mostrar detalles locales en el centro del mapa.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "globo": {
+        "variable": "datos.imagenes.globo",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Globo terráqueo con la región del episodio orientada hacia la cámara, océanos oscuros y costas claras.",
+        "consulta": "[región de origen y expansión] globo terráqueo proyección ortográfica espacio negro",
+        "encuadre": "Lienzo horizontal con esfera centrada al 73 % del ancho. Reserva el 40 % izquierdo negro y deja la zona estudiada fuera del sello superior derecho.",
+        "descartarSi": "La zona queda detrás del horizonte, se ven bordes rectos o hay etiquetas incrustadas.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "inicio": {
+        "contenido": "Interrogativo con signo de apertura.",
+        "maxCaracteresSugerido": 7
+      },
+      "accion": {
+        "contenido": "Verbo que expresa la expansión o el cambio.",
+        "maxCaracteresSugerido": 14
+      },
+      "tema": {
+        "contenido": "Sujeto concreto con signo de cierre.",
+        "maxCaracteresSugerido": 13
+      },
+      "serie": {
+        "contenido": "Nombre corto que identifica la colección y se repite en sus episodios.",
+        "maxCaracteresSugerido": 16
+      },
+      "periodo": {
+        "contenido": "Intervalo real del episodio. Separa el inicio y el fin con una raya.",
+        "maxCaracteresSugerido": 15
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Texto de las etiquetas y base triangular. Mantén alto contraste con el blanco."
+    },
+    "comprobarA320px": "Lee la pregunta completa en el orden correcto. Reconoce el continente y diferencia las dos etiquetas."
+  }
+}

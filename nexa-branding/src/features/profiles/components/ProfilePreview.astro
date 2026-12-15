@@ -24,14 +24,16 @@ const name = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook',
   <div class="profile-preview__service">
     <SocialIcon platform={platform} size={21} />
     <span>{name}</span>
-    <small>{text(locale, 'Vista de identidad', 'Identity preview')}</small>
+    <small>{text(locale, 'Vista de identidad', 'Identity preview', 'Prévia da identidade')}</small>
   </div>
   {(platform === 'youtube' || platform === 'facebook') && (
     <>
       <div class="profile-preview__banner" data-default-banner>
         <span>NODE MEDIA NETWORK</span>
         <strong>{channel.name}</strong>
-        <p>{channel.category[locale]}</p>
+        <p data-identity-category lang={locale}>
+          {channel.category[locale]}
+        </p>
       </div>
       <img class="profile-preview__banner-image" data-custom-banner alt="" hidden />
     </>
@@ -48,14 +50,21 @@ const name = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook',
     <div>
       <h3>{channel.name}</h3>
       <p class="profile-preview__handle">
-        {social.handle || text(locale, 'Perfil en preparación', 'Profile in preparation')}
+        {social.handle ||
+          text(locale, 'Perfil en preparación', 'Profile in preparation', 'Perfil em preparação')}
       </p>
-      <p class="profile-preview__bio">{intro}</p>
-      {invitation && (
-        <p class="profile-preview__bio">
-          <strong>{invitation.title}</strong>
+      <p class="profile-preview__bio" data-identity-description lang={locale}>
+        {intro}
+      </p>
+      {platform === 'youtube' && (
+        <p class="profile-preview__bio" data-identity-invitation hidden={!invitation}>
+          <strong data-invitation-title lang={locale}>
+            {invitation?.title}
+          </strong>
           <br />
-          {invitation.body}
+          <span data-invitation-body lang={locale}>
+            {invitation?.body}
+          </span>
         </p>
       )}
     </div>
@@ -63,21 +72,31 @@ const name = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook',
   <div class="profile-preview__nav" aria-hidden="true">
     <span>
       {platform === 'instagram'
-        ? text(locale, 'Publicaciones', 'Posts')
+        ? text(locale, 'Publicaciones', 'Posts', 'Publicações')
         : platform === 'tiktok'
-          ? text(locale, 'Videos', 'Videos')
-          : text(locale, 'Inicio', 'Home')}
+          ? text(locale, 'Videos', 'Videos', 'Vídeos')
+          : text(locale, 'Inicio', 'Home', 'Início')}
     </span>
-    <span>{platform === 'youtube' ? 'Videos' : text(locale, 'Acerca de', 'About')}</span>
-    <span>{platform === 'youtube' ? 'Shorts' : text(locale, 'Comunidad', 'Community')}</span>
+    <span>
+      {platform === 'youtube'
+        ? text(locale, 'Videos', 'Videos', 'Vídeos')
+        : text(locale, 'Acerca de', 'About', 'Sobre')}
+    </span>
+    <span>
+      {platform === 'youtube' ? 'Shorts' : text(locale, 'Comunidad', 'Community', 'Comunidade')}
+    </span>
   </div>
   <div class="profile-preview__editorial">
-    <span class="eyebrow">{text(locale, 'LÍNEA EDITORIAL', 'EDITORIAL DIRECTION')}</span>
-    <div class="editorial-tiles">
+    <span class="eyebrow">
+      {text(locale, 'LÍNEA EDITORIAL', 'EDITORIAL DIRECTION', 'LINHA EDITORIAL')}
+    </span>
+    <div class="editorial-tiles" data-identity-topics>
       {channel.topics[locale].map((topic, i) => (
         <div class="editorial-tile">
-          <span>0{i + 1}</span>
-          <strong>{topic}</strong>
+          <span data-topic-number>{String(i + 1).padStart(2, '0')}</span>
+          <strong data-topic-name lang={locale}>
+            {topic}
+          </strong>
           <span class="editorial-tile__brand">{channel.name}</span>
         </div>
       ))}
@@ -89,6 +108,7 @@ const name = { youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook',
         locale,
         'La identidad está preparada. El enlace público se incorporará cuando esté confirmado.',
         'The identity is ready. The public link will be added once confirmed.',
+        'A identidade está pronta. O link público será adicionado assim que for confirmado.',
       )}
     </p>
   )}

@@ -15,36 +15,51 @@ const { locale } = Astro.props;
 const channels = getNetworkChannels('node');
 const count = String(channels.length).padStart(2, '0');
 const network = networks.find((n) => n.id === 'node')!;
-const principles =
-  locale === 'es'
-    ? [
-        [
-          'Una intención clara',
-          'Cada canal nace de una pregunta y de una razón para contar. Su propósito guía lo que publicamos.',
-        ],
-        [
-          'Una voz propia',
-          'La música no se cuenta igual que la historia. Cada especialidad tiene su lenguaje, su ritmo y su identidad.',
-        ],
-        [
-          'Una mirada compartida',
-          'Contexto, claridad y cuidado por quien está al otro lado de la pantalla. Ese es nuestro punto de encuentro.',
-        ],
-      ]
-    : [
-        [
-          'A clear intention',
-          'Each channel begins with a question and a reason to tell a story. Its purpose guides what we publish.',
-        ],
-        [
-          'A distinct voice',
-          'Music and history need different approaches. Each specialty has its own language, rhythm and identity.',
-        ],
-        [
-          'A shared perspective',
-          'Context, clarity and care for the person on the other side of the screen. That is our common ground.',
-        ],
-      ];
+const principles = text(
+  locale,
+  [
+    [
+      'Una intención clara',
+      'Cada canal nace de una pregunta y de una razón para contar. Su propósito guía lo que publicamos.',
+    ],
+    [
+      'Una voz propia',
+      'La música no se cuenta igual que la historia. Cada especialidad tiene su lenguaje, su ritmo y su identidad.',
+    ],
+    [
+      'Una mirada compartida',
+      'Contexto, claridad y cuidado por quien está al otro lado de la pantalla. Ese es nuestro punto de encuentro.',
+    ],
+  ],
+  [
+    [
+      'A clear intention',
+      'Each channel begins with a question and a reason to tell a story. Its purpose guides what we publish.',
+    ],
+    [
+      'A distinct voice',
+      'Music and history need different approaches. Each specialty has its own language, rhythm and identity.',
+    ],
+    [
+      'A shared perspective',
+      'Context, clarity and care for the person on the other side of the screen. That is our common ground.',
+    ],
+  ],
+  [
+    [
+      'Uma intenção clara',
+      'Cada canal nasce de uma pergunta e de uma razão para contar. Seu propósito orienta o que publicamos.',
+    ],
+    [
+      'Uma voz própria',
+      'Música e história pedem formas diferentes de contar. Cada especialidade tem sua linguagem, seu ritmo e sua identidade.',
+    ],
+    [
+      'Um olhar compartilhado',
+      'Contexto, clareza e cuidado com quem está do outro lado da tela. É isso que nos une.',
+    ],
+  ],
+);
 ---
 
 <SiteLayout
@@ -53,44 +68,55 @@ const principles =
     locale,
     'NODE Media Network — Ideas que conectan',
     'NODE Media Network — Ideas that connect',
+    'NODE Media Network — Ideias que conectam',
   )}
   description={network.purpose[locale]}
 >
   <section class="hero container" id="red" aria-labelledby="hero-title">
     <div class="hero-copy">
       <span class="eyebrow">
-        {text(locale, 'UNA RED DE MEDIOS CON PROPÓSITO', 'A MEDIA NETWORK WITH PURPOSE')}
+        {text(
+          locale,
+          'UNA RED DE MEDIOS CON PROPÓSITO',
+          'A MEDIA NETWORK WITH PURPOSE',
+          'UMA REDE DE MÍDIA COM PROPÓSITO',
+        )}
       </span>
       <h1 id="hero-title">
-        {text(locale, 'Ideas que merecen', 'Ideas worth')}
+        {text(locale, 'Ideas que merecen', 'Ideas worth', 'Ideias que merecem')}
         <br />
-        <em>{text(locale, 'ser contadas.', 'telling.')}</em>
+        <em>{text(locale, 'ser contadas.', 'telling.', 'ser contadas.')}</em>
       </h1>
       <p class="hero-intro">
         {text(
           locale,
           `${channels.length} canales. Distintas formas de explorar el mundo. Una misma intención: crear algo que valga tu tiempo.`,
           `${channels.length} channels. Different ways to explore the world. One shared intention: create something worth your time.`,
+          `${channels.length} canais. Diferentes formas de explorar o mundo. Uma intenção em comum: criar algo que valha seu tempo.`,
         )}
       </p>
       <div class="hero-actions">
         <Button href="#canales">
-          {text(locale, 'Explorar canales', 'Explore channels')}
+          {text(locale, 'Explorar canales', 'Explore channels', 'Explorar canais')}
           <ArrowRight size={18} />
         </Button>
         <a class="text-button" href="#mirada">
-          {text(locale, 'Nuestra mirada', 'Our perspective')}
+          {text(locale, 'Nuestra mirada', 'Our perspective', 'Nosso olhar')}
           <ArrowUpRight size={17} />
         </a>
       </div>
       <div class="hero-facts">
         <div>
           <strong>{count}</strong>
-          <span>{text(locale, 'canales especializados', 'specialist channels')}</span>
+          <span>
+            {text(locale, 'canales especializados', 'specialist channels', 'canais especializados')}
+          </span>
         </div>
         <div>
           <strong>01</strong>
-          <span>{text(locale, 'identidad compartida', 'shared identity')}</span>
+          <span>
+            {text(locale, 'identidad compartida', 'shared identity', 'identidade compartilhada')}
+          </span>
         </div>
         <div class="hero-facts__note">
           <span>
@@ -98,6 +124,7 @@ const principles =
               locale,
               'Elige un emblema para descubrir su historia.',
               'Choose an emblem to discover its story.',
+              'Escolha um emblema para descobrir sua história.',
             )}
           </span>
         </div>
@@ -107,12 +134,15 @@ const principles =
   </section>
   <div class="network-strip">
     <div class="container">
-      <span>{text(locale, 'UN UNIVERSO DE IDEAS', 'A UNIVERSE OF IDEAS')}</span>
+      <span>
+        {text(locale, 'UN UNIVERSO DE IDEAS', 'A UNIVERSE OF IDEAS', 'UM UNIVERSO DE IDEIAS')}
+      </span>
       <p>
         {text(
           locale,
           'Sonido. Tecnología. Historia. Poder. Economía. Territorio. Mente.',
           'Sound. Technology. History. Power. Economics. Territory. Mind.',
+          'Som. Tecnologia. História. Poder. Economia. Território. Mente.',
         )}
       </p>
     </div>
@@ -124,11 +154,13 @@ const principles =
   >
     <div class="section-heading">
       <div>
-        <span class="eyebrow">01 / {text(locale, 'NUESTROS CANALES', 'OUR CHANNELS')}</span>
+        <span class="eyebrow">
+          01 / {text(locale, 'NUESTROS CANALES', 'OUR CHANNELS', 'NOSSOS CANAIS')}
+        </span>
         <h2 id="channels-title">
-          {text(locale, 'Una red.', 'One network.')}
+          {text(locale, 'Una red.', 'One network.', 'Uma rede.')}
           <br />
-          <em>{text(locale, 'Voces propias.', 'Distinct voices.')}</em>
+          <em>{text(locale, 'Voces propias.', 'Distinct voices.', 'Vozes próprias.')}</em>
         </h2>
       </div>
       <p>
@@ -136,6 +168,7 @@ const principles =
           locale,
           'Cada especialidad tiene su espacio. Descubre qué nos mueve, qué contamos y dónde encontrarnos.',
           'Every specialty has its own space. Discover what drives us, what we tell and where to find us.',
+          'Cada especialidade tem seu espaço. Descubra o que nos move, o que contamos e onde nos encontrar.',
         )}
       </p>
     </div>
@@ -154,11 +187,20 @@ const principles =
     <div class="container">
       <div class="section-heading">
         <div>
-          <span class="eyebrow">02 / {text(locale, 'NUESTRA MIRADA', 'OUR PERSPECTIVE')}</span>
+          <span class="eyebrow">
+            02 / {text(locale, 'NUESTRA MIRADA', 'OUR PERSPECTIVE', 'NOSSO OLHAR')}
+          </span>
           <h2 id="perspective-title">
-            {text(locale, 'El tema cambia.', 'The subject changes.')}
+            {text(locale, 'El tema cambia.', 'The subject changes.', 'O tema muda.')}
             <br />
-            <em>{text(locale, 'La intención permanece.', 'The intention remains.')}</em>
+            <em>
+              {text(
+                locale,
+                'La intención permanece.',
+                'The intention remains.',
+                'A intenção permanece.',
+              )}
+            </em>
           </h2>
         </div>
         <p>{network.purpose[locale]}</p>
@@ -179,10 +221,16 @@ const principles =
             locale,
             'Creemos en el valor de conectar disciplinas. Una historia puede empezar en un mapa, continuar en una decisión y terminar en una pregunta personal.',
             'We believe in connecting disciplines. A story can begin on a map, continue through a decision and end with a personal question.',
+            'Acreditamos no valor de conectar disciplinas. Uma história pode começar em um mapa, passar por uma decisão e terminar em uma pergunta pessoal.',
           )}
         </p>
         <a href="#canales" class="text-button">
-          {text(locale, 'Encuentra tu próxima perspectiva', 'Find your next perspective')}
+          {text(
+            locale,
+            'Encuentra tu próxima perspectiva',
+            'Find your next perspective',
+            'Encontre sua próxima perspectiva',
+          )}
           <ArrowRight size={17} />
         </a>
       </div>

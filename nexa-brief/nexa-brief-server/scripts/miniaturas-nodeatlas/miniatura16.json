@@ -1,0 +1,170 @@
+{
+  "id": "miniatura16",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura16",
+    "textos": {
+      "linea1": "BATALLA",
+      "linea2": "POR ROMA",
+      "serie": "BELISARIO",
+      "anio": "537",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "mapa": "imagenes/italia.webp",
+      "principal": "imagenes/belisario.webp",
+      "rival": "imagenes/rey.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d",
+      "papel": "#f7ecd9",
+      "tinta": "#130d08"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "mapa"
+    },
+    {
+      "tipo": "papel",
+      "color": "papel",
+      "rasgado": [
+        [0,0],
+        [100,0],
+        [100,31],
+        [0,52]
+      ]
+    },
+    {
+      "tipo": "bloque",
+      "color": "acento",
+      "caja": [76,0,24,43]
+    },
+    {
+      "tipo": "sello",
+      "caja": [78.5,3,18,20],
+      "color": "texto"
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "serie",
+      "caja": [76,26,23,9],
+      "color": "#110f0b",
+      "letra": "texto"
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea1",
+      "caja": [4,4,44,16],
+      "color": "tinta",
+      "sombra": 0
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea2",
+      "caja": [4,23,44,16],
+      "color": "tinta",
+      "sombra": 0
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "anio",
+      "caja": [3,49,14,11],
+      "color": "#120f0a",
+      "letra": "texto"
+    },
+    {
+      "tipo": "imagen",
+      "campo": "rival",
+      "caja": [76,38,32,67],
+      "silueta": true,
+      "sombra": 15
+    },
+    {
+      "tipo": "imagen",
+      "campo": "principal",
+      "caja": [41,9,48,93],
+      "silueta": true,
+      "sombra": 18
+    }
+  ],
+  "guia": {
+    "nombre": "Rivales en campaña",
+    "formato": "16:9",
+    "descripcion": "Dos protagonistas se superponen a distinta escala. El título oscuro se apoya en un papel claro y la fecha queda sobre la parte visible del territorio.",
+    "usarSi": "El relato enfrenta a dos personajes o pueblos.",
+    "evitarSi": "Falta un recorte de uno de los protagonistas.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "mapa": {
+        "variable": "datos.imagenes.mapa",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Mapa físico del escenario compartido por los dos protagonistas.",
+        "consulta": "[lugar de la confrontación] mapa de relieve regional",
+        "encuadre": "Sitúa el referente geográfico en la mitad inferior izquierda, debajo del papel y a la derecha de la fecha.",
+        "descartarSi": "La zona importante queda detrás de una figura o del título.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      },
+      "rival": {
+        "variable": "datos.imagenes.rival",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Segundo protagonista del conflicto con perfil y vestimenta distintos.",
+        "consulta": "[rival] busto tres cuartos mirando a la izquierda [época]",
+        "encuadre": "Entra por el borde derecho, con cabeza más baja y pequeña. Reserva espacio hasta la etiqueta de la serie.",
+        "descartarSi": "El perfil queda tapado por el hombro principal o por el rótulo de arriba.",
+        "tamanoObjetivoPx": [614,724],
+        "espejoHorizontal": false
+      },
+      "principal": {
+        "variable": "datos.imagenes.principal",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Figura que conduce el relato, de expresión clara y pose elevada.",
+        "consulta": "[protagonista] retrato busto mirada alta [época]",
+        "encuadre": "Busto grande en el centro derecho con los ojos por encima de los del rival. Conserva libre el título a la izquierda.",
+        "descartarSi": "El recorte tapa al rival, pierde la parte alta de la cabeza o ambos parecen la misma figura.",
+        "tamanoObjetivoPx": [922,1004],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "linea1": {
+        "contenido": "Tipo de enfrentamiento.",
+        "maxCaracteresSugerido": 10
+      },
+      "linea2": {
+        "contenido": "Lugar u objetivo de la disputa.",
+        "maxCaracteresSugerido": 12
+      },
+      "serie": {
+        "contenido": "Nombre corto que identifica la colección y se repite en sus episodios.",
+        "maxCaracteresSugerido": 16
+      },
+      "anio": {
+        "contenido": "Año exacto de esta fase, sin prefijos.",
+        "maxCaracteresSugerido": 4
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Bloque de marca superior. Mantén la tinta oscura sobre el papel claro.",
+      "papel": "Tono claro del papel rasgado. Conserva contraste con la tinta.",
+      "tinta": "Color oscuro de los títulos sobre papel o sobre el acento."
+    },
+    "comprobarA320px": "Se distinguen el protagonista, el rival y el nombre del lugar, en ese orden."
+  }
+}

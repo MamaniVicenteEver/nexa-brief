@@ -1,0 +1,105 @@
+{
+  "id": "miniatura20",
+  "resolucion": [1080,1920],
+  "datos": {
+    "id": "miniatura20",
+    "textos": {
+      "linea1": "El *saqueo* de",
+      "linea2": "*Constantinopla*",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "obra": "imagenes/cruzada.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#ff241b"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "obra",
+      "foco": [0.61,0.5],
+      "filtro": "brightness(1.17)"
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea1",
+      "caja": [3,44,94,8.8],
+      "alinear": "centro",
+      "borde": 11,
+      "sombra": 7,
+      "maximo": 1.12
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea2",
+      "caja": [3,54,94,8.8],
+      "alinear": "centro",
+      "borde": 11,
+      "sombra": 7,
+      "maximo": 1.12
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,78],
+        [29,86],
+        [52,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "sello",
+      "caja": [3,89,29,9],
+      "color": "texto"
+    }
+  ],
+  "guia": {
+    "nombre": "Titular central",
+    "formato": "9:16",
+    "descripcion": "El titular ocupa el centro del formato vertical. La imagen cuenta algo tanto por encima como por debajo de las letras, con detalles que guían la mirada de arriba abajo.",
+    "usarSi": "El gesto principal está arriba y el centro admite texto.",
+    "evitarSi": "La cara principal está a media altura.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "obra": {
+        "variable": "datos.imagenes.obra",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Escena con dos niveles, como ciudad al fondo y multitud en primer plano, o cielo y marcha.",
+        "consulta": "[suceso] pintura panorámica profundidad primer plano multitud",
+        "encuadre": "Busca puntos de interés en los tercios superior e inferior. Deja libre la franja entre el 44 % y el 63 % de altura para las dos líneas.",
+        "descartarSi": "El único rostro o detalle decisivo queda en la franja central o fuera del recorte vertical.",
+        "tamanoObjetivoPx": [1080,1920],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "linea1": {
+        "contenido": "Acción breve con el verbo o sustantivo destacado entre asteriscos.",
+        "maxCaracteresSugerido": 16
+      },
+      "linea2": {
+        "contenido": "Nombre del lugar o sujeto que completa la acción.",
+        "maxCaracteresSugerido": 17
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Palabras marcadas y sello. Comprueba su contraste en el centro de la obra."
+    },
+    "comprobarA320px": "Las dos mitades se entienden y el contorno separa las palabras de la textura."
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "miniatura17",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura17",
+    "textos": {
+      "serie": "BELISARIO",
+      "linea1": "GUERRA",
+      "linea2": "EN ITALIA",
+      "periodo": "535 – 554",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "mapa": "imagenes/italia.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d",
+      "papel": "#f5e6d7",
+      "tinta": "#130d08"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "mapa",
+      "caja": [-21,-2,101,105],
+      "filtro": "contrast(1.19)"
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [40,0],
+        [100,0],
+        [100,100],
+        [49,100]
+      ]
+    },
+    {
+      "tipo": "papel",
+      "color": "papel",
+      "rasgado": [
+        [46,77],
+        [100,55],
+        [100,100],
+        [46,100]
+      ]
+    },
+    {
+      "tipo": "bloque",
+      "color": "#130905",
+      "caja": [42,3,56,0.95]
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "serie",
+      "caja": [70,6,26,11],
+      "color": "#130905",
+      "letra": "texto"
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea1",
+      "caja": [47,21,43,16],
+      "color": "tinta",
+      "sombra": 0
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea2",
+      "caja": [51,40,45,17],
+      "color": "tinta",
+      "sombra": 0
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "periodo",
+      "caja": [68,80,28,12],
+      "color": "papel",
+      "letra": "#120f0a"
+    },
+    {
+      "tipo": "sello",
+      "caja": [50,81,14,16],
+      "color": "acento"
+    }
+  ],
+  "guia": {
+    "nombre": "Mapa y cartel",
+    "formato": "16:9",
+    "descripcion": "La geografía es el sujeto. Un accidente reconocible queda a la izquierda y un cartel de dos papeles rasgados reúne serie, titular y años a la derecha.",
+    "usarSi": "La campaña gira en torno a una región de silueta clara.",
+    "evitarSi": "El mapa importante está en el borde derecho.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "mapa": {
+        "variable": "datos.imagenes.mapa",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Relieve cenital de una península, isla, golfo o corredor con silueta característica.",
+        "consulta": "[territorio] mapa físico costa contorno completo cenital",
+        "encuadre": "El motor desplaza la foto hacia la izquierda. Centra la región cerca del 42 % del ancho de la imagen original. Comprueba que la costa entera quede a la izquierda del corte.",
+        "descartarSi": "La silueta depende de un nombre para reconocerse o el corte deja fuera una parte decisiva.",
+        "tamanoObjetivoPx": [1939,1134],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "serie": {
+        "contenido": "Nombre corto que identifica la colección y se repite en sus episodios.",
+        "maxCaracteresSugerido": 16
+      },
+      "linea1": {
+        "contenido": "Acción o acontecimiento.",
+        "maxCaracteresSugerido": 9
+      },
+      "linea2": {
+        "contenido": "Lugar preciso de la acción.",
+        "maxCaracteresSugerido": 12
+      },
+      "periodo": {
+        "contenido": "Intervalo real del episodio. Separa el inicio y el fin con una raya.",
+        "maxCaracteresSugerido": 15
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Papel superior derecho. Usa una intensidad que permita leer letras oscuras.",
+      "papel": "Tono claro del papel rasgado. Conserva contraste con la tinta.",
+      "tinta": "Color oscuro de los títulos sobre papel o sobre el acento."
+    },
+    "comprobarA320px": "Comprueba la silueta, la separación de la fecha y el sello y el contraste de la tinta sobre el color."
+  }
+}

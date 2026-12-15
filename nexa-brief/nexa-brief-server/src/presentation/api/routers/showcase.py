@@ -205,6 +205,24 @@ def rough_cover_sample(component: str):
     raise HTTPException(404, "Miniatura de muestra no disponible")
 
 
+@router.get("/{design_id}/cover-samples/{component}", dependencies=[Depends(require_internal)])
+def design_cover_sample(design_id: str, component: str, service: ShowcaseService = Depends(get_showcase_service)):
+    from src.core.explainer import native_covers, static_thumbnails
+
+    design = _call(service.get_design, design_id)
+    category = (design.category_path or design.category).split("/", 1)[0]
+    if category in {"node_motion", "nodemotion", "node_actualidad", "nodeactualidad"}:
+        raise HTTPException(404, "Miniatura de muestra no disponible")
+    demo, covers = static_thumbnails.showcase_covers(design_id, category)
+    try:
+        if spec := covers.get(component):
+            return Response(native_covers.youtube_cover_jpeg(demo, static_thumbnails.FONTS, spec),
+                            media_type="image/jpeg", headers={"Cache-Control": "private, max-age=300"})
+    except (OSError, ValueError):
+        pass
+    raise HTTPException(404, "Miniatura de muestra no disponible")
+
+
 @router.get("/{design_id}/files/{path:path}")
 def file(design_id: str, path: str, request: Request, service: ShowcaseService = Depends(get_showcase_service)):
     target = _call(service.file, design_id, path)

@@ -1,3 +1,4 @@
+import { homePath, readLocale, text } from '@/shared/lib/locale';
 import {
   defaultChoice,
   loadSettings,
@@ -22,8 +23,8 @@ export function initializeSettings() {
   const originalCover = root.querySelector<HTMLElement>('[data-preview-cover-default]')!;
   const coverImage = root.querySelector<HTMLImageElement>('[data-preview-cover-image]')!;
   const avatar = root.querySelector<HTMLImageElement>('[data-preview-avatar]')!;
-  const locale = root.dataset.locale === 'en' ? 'en' : 'es';
-  const tr = (es: string, en: string) => (locale === 'es' ? es : en);
+  const locale = readLocale(root.dataset.locale);
+  const tr = (es: string, en: string, ptBr: string) => text(locale, es, en, ptBr);
   let draft: VisualSettings = { version: 1, channels: {} };
   let revision = '';
   let saved = '';
@@ -54,7 +55,7 @@ export function initializeSettings() {
         ? option.dataset.medallion || ''
         : templateAsset(channel.value, current.profile, 'perfil');
     const link = root.querySelector<HTMLAnchorElement>('[data-open-selected]')!;
-    link.href = `${locale === 'en' ? '/en/' : '/'}?canal=${encodeURIComponent(channel.value)}&red=youtube`;
+    link.href = `${homePath(locale)}?canal=${encodeURIComponent(channel.value)}&red=youtube`;
     save.disabled = !loaded || JSON.stringify(draft) === saved;
     reset.disabled = !loaded;
   };
@@ -63,7 +64,11 @@ export function initializeSettings() {
       banner: banner.value as TemplateId,
       profile: profile.value as TemplateId,
     } satisfies Choice;
-    status.textContent = tr('Hay cambios sin guardar.', 'You have unsaved changes.');
+    status.textContent = tr(
+      'Hay cambios sin guardar.',
+      'You have unsaved changes.',
+      'Há alterações não salvas.',
+    );
     update();
   };
   channel.addEventListener('change', update);
@@ -74,6 +79,7 @@ export function initializeSettings() {
     status.textContent = tr(
       'Valores predeterminados preparados. Guarda para aplicarlos.',
       'Defaults restored. Save to apply them.',
+      'Padrões restaurados. Salve para aplicá-los.',
     );
     update();
   });
@@ -87,10 +93,13 @@ export function initializeSettings() {
       status.textContent = tr(
         'Configuración guardada para todos los dispositivos.',
         'Settings saved for all devices.',
+        'Configuração salva para todos os dispositivos.',
       );
     } catch (error) {
       status.textContent =
-        error instanceof Error ? error.message : tr('No se pudo guardar.', 'Could not save.');
+        error instanceof Error
+          ? error.message
+          : tr('No se pudo guardar.', 'Could not save.', 'Não foi possível salvar.');
     }
     update();
   });
@@ -102,13 +111,18 @@ export function initializeSettings() {
       saved = JSON.stringify(draft);
       loaded = true;
       for (const control of [channel, banner, profile]) control.disabled = false;
-      status.textContent = tr('Configuración compartida cargada.', 'Shared settings loaded.');
+      status.textContent = tr(
+        'Configuración compartida cargada.',
+        'Shared settings loaded.',
+        'Configuração compartilhada carregada.',
+      );
       update();
     })
     .catch(() => {
       status.textContent = tr(
         'No se pudo cargar la configuración compartida.',
         'Shared settings could not be loaded.',
+        'Não foi possível carregar a configuração compartilhada.',
       );
     });
   update();

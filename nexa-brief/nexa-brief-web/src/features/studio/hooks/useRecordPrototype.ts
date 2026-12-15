@@ -55,8 +55,9 @@ export function useRecordPrototype(
     choice === ORIGINAL ? original : (prototypes.find((d) => d.draftId === choice) ?? null);
 
   const engines = ENGINE_ORDER;
-  const engine = "hyperframes" as const;
-  const hyperframesSupported = niche?.supportedEngines.includes(engine) ?? false;
+  const engine: RecorderEngine = template.id === "lyrics-kinetic-noir" && niche?.supportedEngines.includes("playwright") ? "playwright" : "hyperframes";
+  const hyperframesSupported = niche?.supportedEngines.includes("hyperframes") ?? false;
+  const engineSupported = niche?.supportedEngines.includes(engine) ?? false;
   const [outputs, setOutputs] = useState<RecordOutput[]>([...DEFAULT_RECORD_OUTPUTS]);
   useEffect(() => {
     if (!open) setOutputs([...DEFAULT_RECORD_OUTPUTS]);
@@ -109,12 +110,13 @@ export function useRecordPrototype(
     isOriginal: choice === ORIGINAL,
     selected,
     /** El elegido está listo para grabar (preparado o reintentable). */
-    ready: selected !== null && isRecordable(selected) && hyperframesSupported && outputs.length > 0,
+    ready: selected !== null && isRecordable(selected) && engineSupported && outputs.length > 0,
     select: setSelectedId,
     engines,
     defaultEngine: niche?.recorderEngine as RecorderEngine | undefined,
     engine,
     hyperframesSupported,
+    engineSupported,
     formats,
     outputs,
     setOutput,

@@ -175,6 +175,15 @@ async def run_kit_render(
     cards: OptionalCards | None = None,
 ) -> None:
     """Llama a `kit.py render <id>` leyendo su salida en vivo línea a línea."""
+    if settings.effective_recording_target() == "vps":
+        from src.core.explainer.remote_recording import record
+        from src.core.schedule.night_recording import within_window
+
+        await within_window(lambda: record(
+            video_id, seconds, formats, on_output or (lambda _: None), output_dir, edition_path, cards,
+        ))
+        return
+
     env = os.environ.copy()
     env["PYTHONUNBUFFERED"] = "1"
     # El CLI administrado se respalda desde el job persistente de Biblioteca.
@@ -294,6 +303,7 @@ class RecordJob:
     formats: tuple[str, ...] = DEFAULT_FORMATS
     state: RecordState = RecordState.queued
     error: str | None = None
+    retry_private_transport: bool = False
     outputs: list[str] = field(default_factory=list)
     output_dir: str | None = None
     recording_id: str | None = None
@@ -499,8 +509,11 @@ class ExplainerRecorder:
                     job.title = video.youtube_title or video.title
                 await self._run_locked(job, video)
             except Exception as exc:  # noqa: BLE001 - el job guarda el error
+                from src.adapters.private_media.client import PrivateMediaTransportInterrupted
+
                 job.state = RecordState.failed
                 job.error = str(exc)[-800:]
+                job.retry_private_transport = isinstance(exc, PrivateMediaTransportInterrupted)
                 logger.error("explainer_record_failed", video_id=job.video_id, error=job.error)
             finally:
                 job.finished_at = datetime.now(timezone.utc)

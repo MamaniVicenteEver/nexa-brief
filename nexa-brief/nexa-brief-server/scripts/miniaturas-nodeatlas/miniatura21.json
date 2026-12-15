@@ -1,0 +1,119 @@
+{
+  "id": "miniatura21",
+  "resolucion": [1080,1920],
+  "datos": {
+    "id": "miniatura21",
+    "textos": {
+      "titular": "Waterloo",
+      "subtitulo": "La carga de caballería",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "obra": "imagenes/waterloo.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#f91c12"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "obra",
+      "foco": [0.46,0.5]
+    },
+    {
+      "tipo": "degradado",
+      "vertical": true,
+      "pasos": [
+        [
+          0,
+          "#000a"
+        ],
+        [
+          0.42,
+          "#0000"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "campo": "titular",
+      "caja": [4,3,92,9.3],
+      "alinear": "centro",
+      "borde": 11,
+      "sombra": 7,
+      "maximo": 1.12,
+      "color": "acento"
+    },
+    {
+      "tipo": "texto",
+      "campo": "subtitulo",
+      "caja": [3,13.5,94,5.8],
+      "alinear": "centro",
+      "borde": 11,
+      "sombra": 7,
+      "maximo": 1.12
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,78],
+        [29,86],
+        [52,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "sello",
+      "caja": [3,89,29,9],
+      "color": "texto"
+    }
+  ],
+  "guia": {
+    "nombre": "Batalla vertical",
+    "formato": "9:16",
+    "descripcion": "Un nombre reconocible en color domina la parte superior. Una línea blanca precisa qué ocurrió y el resto de la escena vertical queda disponible para la acción.",
+    "usarSi": "Una batalla o ciudad tiene un nombre breve y reconocible.",
+    "evitarSi": "Tu titular principal necesita una frase completa.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "obra": {
+        "variable": "datos.imagenes.obra",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Escena de acción con movimiento hacia la cámara o varias figuras en profundidad.",
+        "consulta": "[evento] [lugar] pintura histórica acción frontal composición vertical",
+        "encuadre": "Coloca las cabezas o el sujeto principal a partir del 27 % de altura. Reserva la quinta parte superior y la esquina del sello para el diseño.",
+        "descartarSi": "Las figuras se dispersan por los laterales del original y el corte vertical elimina el conflicto.",
+        "tamanoObjetivoPx": [1080,1920],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "titular": {
+        "contenido": "Nombre conocido de la batalla, ciudad o episodio.",
+        "maxCaracteresSugerido": 12
+      },
+      "subtitulo": {
+        "contenido": "Acción concreta que distingue este capítulo.",
+        "maxCaracteresSugerido": 28
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Título principal y sello. Usa un tono saturado sobre el tercio superior sombreado."
+    },
+    "comprobarA320px": "Se reconoce primero el nombre, después el acontecimiento y por último el detalle de la escena."
+  }
+}

@@ -102,11 +102,14 @@ class Settings(BaseSettings):
     def effective_transcription_provider(self) -> str:
         return self.nexa_transcription_provider or self.nexa_media_provider or "local"
 
-    def effective_hyperframes_target(self, job_target: str | None = None) -> str:
-        target = job_target or self.nexa_render_provider or self.nexa_media_provider or self.hyperframes_render_target
+    def effective_recording_target(self, job_target: str | None = None, *, legacy_target: str = "local") -> str:
+        target = self.nexa_render_provider or job_target or self.nexa_media_provider or legacy_target
         if target not in {"local", "vps", "aws"}:
-            raise ValueError("Destino HyperFrames no válido: use local, vps o aws.")
+            raise ValueError("Destino de grabación no válido: use local, vps o aws.")
         return target
+
+    def effective_hyperframes_target(self, job_target: str | None = None) -> str:
+        return self.effective_recording_target(job_target, legacy_target=self.hyperframes_render_target)
 
     # ── Published metadata (título/descripción/tags) ──────────────────────────
     # Idioma del copy: el de la canción si es español o inglés; si no se puede

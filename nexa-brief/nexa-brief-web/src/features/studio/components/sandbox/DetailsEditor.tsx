@@ -27,11 +27,13 @@ export function DetailsEditor({
   saving,
   onSave,
   onClose,
+  requireComplete = false,
 }: {
   details: DraftDetails;
   saving: boolean;
   onSave: (details: DraftDetails) => void;
   onClose: () => void;
+  requireComplete?: boolean;
 }) {
   const t = useTranslations("studio.details");
   const [draft, setDraft] = useState<DraftDetails>(details);
@@ -43,6 +45,7 @@ export function DetailsEditor({
       copies: { ...prev.copies, [platform]: { ...(prev.copies[platform] ?? EMPTY), ...patch } },
     }));
   const changed = JSON.stringify(draft) !== JSON.stringify(details);
+  const complete = DETAILS_PLATFORMS.every((item) => draft.copies[item]?.title.trim() && draft.copies[item]?.description.trim());
 
   return (
     <div className="flex flex-col gap-4">
@@ -124,6 +127,7 @@ export function DetailsEditor({
         )}
       </FieldShell>
 
+      {requireComplete && !complete && <p role="status" className="text-[11px] text-nb-mute">{t("manualRequired")}</p>}
       <div className="flex gap-2">
         <button
           type="button"
@@ -134,7 +138,7 @@ export function DetailsEditor({
         </button>
         <button
           type="button"
-          disabled={!changed || saving}
+          disabled={!changed || saving || (requireComplete && !complete)}
           onClick={() => onSave(draft)}
           className="nb-btn-pill flex flex-1 items-center justify-center gap-1.5 px-4 py-2 text-[12.5px] font-bold disabled:opacity-50"
         >

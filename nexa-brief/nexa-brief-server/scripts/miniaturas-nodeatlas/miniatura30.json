@@ -1,0 +1,128 @@
+{
+  "id": "miniatura30",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura30",
+    "textos": {
+      "titular": "¿CAMBIÓ LA *BELLEZA*?"
+    },
+    "imagenes": {
+      "izquierda": "imagenes/retrato-ayer.webp",
+      "derecha": "imagenes/retrato-hoy.webp"
+    },
+    "colores": {
+      "texto": "#fff9ed",
+      "acento": "#ffda94"
+    },
+    "encuadre": {
+      "izquierda": {
+        "x": 0,
+        "y": 50,
+        "zoom": 1
+      },
+      "derecha": {
+        "x": 100,
+        "y": 50,
+        "zoom": 1
+      }
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "izquierda",
+      "caja": [0,0,50,100]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "derecha",
+      "caja": [50,0,50,100]
+    },
+    {
+      "tipo": "degradado",
+      "vertical": true,
+      "siTexto": "titular",
+      "pasos": [
+        [
+          0.63,
+          "#16090800"
+        ],
+        [
+          0.79,
+          "#18060660"
+        ],
+        [
+          1,
+          "#110407e6"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "campo": "titular",
+      "caja": [8,81,82,11.2],
+      "fuente": "Barlow",
+      "alinear": "centro",
+      "sombra": 12,
+      "borde": 3,
+      "siTexto": "titular"
+    }
+  ],
+  "guia": {
+    "nombre": "Dos épocas, un rostro",
+    "categoria": "Contraste",
+    "formato": "16:9",
+    "descripcion": "Dos mitades forman un único rostro. La izquierda muestra la época de partida y la derecha, la de contraste. El cambio se lee en el entorno, la ropa y la textura. Una sola pregunta opcional acompaña la unión.",
+    "usarSi": "El guion compara el mismo rasgo en dos momentos y ambas imágenes comparten escala, mirada y punto de vista. La comparación se entiende al ocultar las palabras.",
+    "evitarSi": "El montaje sugiere una identidad, un cambio personal o una causalidad que el video no documenta. Si una mitad necesita una explicación larga, cambia la pareja o elige otra plantilla.",
+    "adaptacion": "Resume el contraste en una frase antes de buscar. Define qué permanece fijo y qué cambia. Usa una referencia común para las dos mitades. La muestra emplea un rostro ficticio y contrapone pintura y fotografía. Para lugares u objetos, sustituye ojos, nariz y boca por tres hitos equivalentes. Una comparación simbólica no acredita el antes y después real de una persona.",
+    "encuadre": "En encuadre.izquierda y encuadre.derecha, x e y desplazan el recorte entre 0 y 100 sobre el espacio sobrante. Zoom de 1 a 3. A 1 el lienzo queda cubierto. Para mover una foto del tamaño exacto de la mitad, aumenta primero el zoom. El corte está fijo al 50 %. Prueba alinear imágenes de 8:9 o dos tomas completas de 16:9 con el sujeto centrado.",
+    "pareja": [
+      "izquierda",
+      "derecha"
+    ],
+    "seleccionPareja": [
+      "Sustituye las dos imágenes juntas. Define un mismo sujeto visual y un solo cambio demostrable. Confirma el origen y la fecha de cada toma. Si la relación es una metáfora, evita presentarla como transformación documental.",
+      "Mira primero cada mitad por separado. Cada una debe contener una pista de su contexto que se reconozca a 320 px, incluso sin la otra imagen.",
+      "Junta las dos mitades. Alinea pupilas, aletas de la nariz y centro del labio. Conserva la misma escala y dirección de luz. Para edificios, alinea horizonte, cornisa y punto de fuga.",
+      "Compara la luminosidad a ambos lados de la unión. Mantén un tono común en piel, piedra o tejido y reserva el cambio de color para el contexto. Evita enfrentar una mitad sombría y otra radiante si el guion no sostiene esa valoración.",
+      "Oculta el titular. Si el corte parece un error o cambia el sentido del relato, sustituye la imagen que falla. Si sigue siendo ambiguo, descarta la pareja completa."
+    ],
+    "imagenes": {
+      "izquierda": {
+        "variable": "datos.imagenes.izquierda",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca, de borde a borde, sin marcos ni texto incrustado. Admite JPG, PNG o WebP.",
+        "buscar": "Mitad de partida. Para historia cultural, un retrato frontal pintado con un ambiente identificable de la primera época y una pista visual concreta al borde izquierdo.",
+        "consulta": "[rasgo común] [época inicial] retrato frontal pintura mirada directa [vestido o lugar] luz frontal suave",
+        "encuadre": "Lleva el eje de la nariz al borde derecho de esta mitad. Coloca el ojo visible cerca del tercio superior y la boca por encima del pie. Deja contexto reconocible en el extremo izquierdo.",
+        "descartarSi": "Un tocado tapa la mirada, la perspectiva difiere de la derecha, la parte esencial queda bajo la pregunta o solo el filtro de color sugiere antigüedad.",
+        "tamanoObjetivoPx": [960,1080],
+        "espejoHorizontal": false
+      },
+      "derecha": {
+        "variable": "datos.imagenes.derecha",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca, de borde a borde, sin marcos ni texto incrustado. Admite JPG, PNG o WebP.",
+        "buscar": "Mitad de contraste. Recrea el mismo encuadre, gesto y escala con un elemento de la segunda época visible al extremo derecho.",
+        "consulta": "[mismo rasgo] [época final] retrato frontal mirada directa luz frontal suave [entorno comparable]",
+        "encuadre": "Lleva el eje de la nariz al borde izquierdo de esta mitad. Empata la altura de ojo, labios y mentón. Mantén una intensidad de piel y una profundidad similares a las de la primera imagen.",
+        "descartarSi": "La boca queda desdoblada, la mirada apunta en otra dirección, se duplica la nariz o la diferencia proviene del ángulo y no del tema.",
+        "tamanoObjetivoPx": [960,1080],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "titular": {
+        "contenido": "Pregunta breve que nombra el rasgo compartido. Destaca una sola palabra. Deja una cadena vacía para una comparación solo visual.",
+        "maxCaracteresSugerido": 25,
+        "opcional": true
+      }
+    },
+    "colores": {
+      "texto": "Marfil neutro legible sobre las dos mitades. Mantén una misma tinta a ambos lados.",
+      "acento": "Oro suave para la palabra que une ambas épocas. Conserva el tono recomendado salvo que se pierda sobre el fondo."
+    },
+    "comprobarA320px": "Lee la escena a tamaño de tarjeta y ampliada. La cara debe sentirse continua, ambos contextos deben distinguirse y el titular debe respetar el sentido de las dos imágenes."
+  }
+}

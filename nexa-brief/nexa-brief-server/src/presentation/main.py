@@ -138,19 +138,25 @@ async def lifespan(app: FastAPI):
     from src.adapters.publishing.factory import get_publisher_facade
     from src.schedule.worker import workflow_loop
     from src.editorial.requests import worker_loop as editorial_loop
-    workflow_worker = asyncio.create_task(workflow_loop(
-        preparation_producer, explainer.get_recorder(), get_publisher_facade))
+    from src.core.schedule.dispatch_provider import can_dispatch_schedule
+    workflow_worker = None
+    if can_dispatch_schedule():
+        workflow_worker = asyncio.create_task(workflow_loop(
+            preparation_producer, explainer.get_recorder(), get_publisher_facade))
+    else:
+        logger.info("schedule_dispatch_provider_mismatch")
     editorial_worker = asyncio.create_task(editorial_loop())
 
     yield
 
     editorial_worker.cancel()
     await asyncio.gather(editorial_worker, return_exceptions=True)
-    workflow_worker.cancel()
-    try:
-        await workflow_worker
-    except asyncio.CancelledError:
-        pass
+    if workflow_worker is not None:
+        workflow_worker.cancel()
+        try:
+            await workflow_worker
+        except asyncio.CancelledError:
+            pass
     preparation_worker.cancel()
     try:
         await preparation_worker

@@ -1,6 +1,12 @@
 import { channels } from '@/features/channels/model/registry';
 import { platforms, type Channel, type Platform } from '@/features/channels/model/types';
-import { channelPath, type Locale } from '@/shared/lib/locale';
+import {
+  isChinese,
+  readIdentityLocale,
+  type ChineseScript,
+  type IdentityLocale,
+} from '@/shared/lib/identity-locale';
+import { channelPath, readLocale, text } from '@/shared/lib/locale';
 import {
   downloadFile,
   downloadCover,
@@ -13,20 +19,22 @@ import {
   templateAsset,
   type VisualSettings,
 } from '@/features/configuration/lib/settings';
-import { getProfileDescription } from './description';
+import { getIdentityTranslation, getOutro, getProfileDescription } from './description';
 
 export function initializePreview() {
   const dialog = document.querySelector<HTMLDialogElement>('#channel-preview');
   if (!dialog) return;
-  const locale: Locale = dialog.dataset.locale === 'en' ? 'en' : 'es';
+  const locale = readLocale(dialog.dataset.locale);
+  let identityLocale: IdentityLocale = locale;
+  let chineseScript: ChineseScript = 'zh-Hans';
   let current: Channel | undefined;
   let platform: Platform = 'youtube';
   let trigger: HTMLElement | null = null;
   let visualSettings: VisualSettings = { version: 1, channels: {} };
   let settingsAvailable = true;
   const status = dialog.querySelector<HTMLElement>('[data-preview-status]');
-  const message = (es: string, en: string) => {
-    if (status) status.textContent = locale === 'es' ? es : en;
+  const message = (es: string, en: string, ptBr: string) => {
+    if (status) status.textContent = text(locale, es, en, ptBr);
   };
   const copyText = async (value: string) => {
     if (navigator.clipboard && window.isSecureContext) {
@@ -48,11 +56,79 @@ export function initializePreview() {
   };
   const tabs = [...dialog.querySelectorAll<HTMLButtonElement>('[data-platform]')];
   const panels = [...dialog.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+  const profiles = [...dialog.querySelectorAll<HTMLElement>('[data-profile-channel]')];
+  const outroPanels = [...dialog.querySelectorAll<HTMLElement>('[data-outro-channel]')];
+  const languageOptions = [
+    ...dialog.querySelectorAll<HTMLInputElement>('[data-identity-language]'),
+  ];
+  const scriptOptions = [...dialog.querySelectorAll<HTMLInputElement>('[data-chinese-script]')];
+  const chineseLanguage = dialog.querySelector<HTMLElement>('[data-chinese-language]')!;
+  const chineseScripts = dialog.querySelector<HTMLFieldSetElement>('[data-chinese-scripts]')!;
+
+  const setIdentityText = (container: HTMLElement, selector: string, value: string) => {
+    const target = container.querySelector<HTMLElement>(selector);
+    if (!target) return;
+    target.textContent = value;
+    target.lang = identityLocale;
+  };
+
+  const renderIdentity = () => {
+    if (!current) return;
+    const channel = current;
+    const translation = getIdentityTranslation(channel, identityLocale);
+    const activeLanguage = isChinese(identityLocale) ? 'zh' : identityLocale;
+    chineseLanguage.hidden = !channel.identityTranslations;
+    chineseScripts.hidden = activeLanguage !== 'zh';
+    languageOptions.forEach((input) => (input.checked = input.value === activeLanguage));
+    scriptOptions.forEach((input) => (input.checked = input.value === chineseScript));
+
+    for (const container of profiles) {
+      if (container.dataset.profileChannel !== channel.id) continue;
+      const network = container.dataset.profilePlatform as Platform;
+      const { intro, invitation } = getProfileDescription(channel, network, identityLocale);
+      setIdentityText(container, '[data-identity-category]', translation.category);
+      setIdentityText(container, '[data-identity-description]', intro);
+      const invitationBlock = container.querySelector<HTMLElement>('[data-identity-invitation]');
+      if (invitationBlock) {
+        invitationBlock.hidden = !invitation;
+        setIdentityText(invitationBlock, '[data-invitation-title]', invitation?.title ?? '');
+        setIdentityText(invitationBlock, '[data-invitation-body]', invitation?.body ?? '');
+      }
+      const topics = container.querySelector<HTMLElement>('[data-identity-topics]');
+      const firstTile = topics?.firstElementChild;
+      if (topics && firstTile) {
+        topics.replaceChildren(
+          ...translation.topics.map((topic, index) => {
+            const tile = firstTile.cloneNode(true) as HTMLElement;
+            const number = tile.querySelector<HTMLElement>('[data-topic-number]')!;
+            number.textContent = String(index + 1).padStart(2, '0');
+            setIdentityText(tile, '[data-topic-name]', topic);
+            return tile;
+          }),
+        );
+      }
+    }
+
+    const outro = outroPanels.find((panel) => panel.dataset.outroChannel === channel.id);
+    if (outro) {
+      const [thanks, actions, support] = getOutro(identityLocale);
+      setIdentityText(outro, '[data-outro-thanks]', thanks);
+      setIdentityText(outro, '[data-outro-actions]', actions);
+      setIdentityText(outro, '[data-outro-support]', support);
+    }
+  };
+
+  const selectIdentity = (requested: IdentityLocale) => {
+    identityLocale = isChinese(requested) && !current?.identityTranslations ? locale : requested;
+    if (isChinese(identityLocale)) chineseScript = identityLocale;
+    renderIdentity();
+  };
+
   const applyVisualSettings = () => {
     if (!current) return;
     const channelId = current.id;
     const choice = visualSettings.channels[channelId] || defaultChoice();
-    dialog.querySelectorAll<HTMLElement>('[data-profile-channel]').forEach((container) => {
+    profiles.forEach((container) => {
       if (container.dataset.profileChannel !== channelId) return;
       const original = container.querySelector<HTMLElement>('[data-default-banner]');
       const custom = container.querySelector<HTMLImageElement>('[data-custom-banner]');
@@ -82,6 +158,7 @@ export function initializePreview() {
         message(
           'No se pudo cargar la configuración compartida; se muestra el diseño predeterminado.',
           'Shared settings could not be loaded; the default is shown.',
+          'Não foi possível carregar a configuração compartilhada. O design padrão está sendo exibido.',
         );
     });
   const syncUrl = () => {
@@ -89,6 +166,8 @@ export function initializePreview() {
     const url = new URL(location.href);
     url.searchParams.set('canal', current.id);
     url.searchParams.set('red', platform);
+    if (identityLocale !== locale || url.searchParams.has('idioma'))
+      url.searchParams.set('idioma', identityLocale);
     history.replaceState(null, '', url);
   };
   const selectPlatform = (next: Platform) => {
@@ -110,24 +189,26 @@ export function initializePreview() {
         else visit.removeAttribute('href');
       }
     }
-    message('', '');
+    message('', '', '');
     if (!settingsAvailable)
       message(
         'No se pudo cargar la configuración compartida; se muestra el diseño predeterminado.',
         'Shared settings could not be loaded; the default is shown.',
+        'Não foi possível carregar a configuração compartilhada. O design padrão está sendo exibido.',
       );
     syncUrl();
   };
-  const open = (id: string, source: HTMLElement | null = null) => {
+  const open = (
+    id: string,
+    source: HTMLElement | null = null,
+    language: IdentityLocale = locale,
+  ) => {
     current = channels.find((channel) => channel.id === id);
     if (!current) return;
     trigger = source;
-    dialog
-      .querySelectorAll<HTMLElement>('[data-profile-channel]')
-      .forEach((profile) => (profile.hidden = profile.dataset.profileChannel !== id));
-    dialog
-      .querySelectorAll<HTMLElement>('[data-outro-channel]')
-      .forEach((el) => (el.hidden = el.dataset.outroChannel !== id));
+    profiles.forEach((profile) => (profile.hidden = profile.dataset.profileChannel !== id));
+    outroPanels.forEach((panel) => (panel.hidden = panel.dataset.outroChannel !== id));
+    selectIdentity(language);
     const title = dialog.querySelector('#preview-title');
     if (title) title.textContent = current.name;
     const detail = dialog.querySelector<HTMLAnchorElement>('[data-channel-detail]');
@@ -161,9 +242,22 @@ export function initializePreview() {
     const url = new URL(location.href);
     url.searchParams.delete('canal');
     url.searchParams.delete('red');
+    url.searchParams.delete('idioma');
     history.replaceState(null, '', url);
     trigger?.focus();
   });
+  for (const option of [...languageOptions, ...scriptOptions]) {
+    option.addEventListener('change', () => {
+      if (!option.checked) return;
+      const language = option.value === 'zh' ? chineseScript : readIdentityLocale(option.value);
+      if (!language) return;
+      selectIdentity(language);
+      const url = new URL(location.href);
+      url.searchParams.set('idioma', identityLocale);
+      history.replaceState(null, '', url);
+      message('', '', '');
+    });
+  }
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectPlatform(tab.dataset.platform as Platform));
     tab.addEventListener('keydown', (event) => {
@@ -185,24 +279,29 @@ export function initializePreview() {
     if (!current) return;
     try {
       await copyText(current.name);
-      message('Nombre copiado.', 'Name copied.');
+      message('Nombre copiado.', 'Name copied.', 'Nome copiado.');
     } catch {
-      message('No se pudo copiar el nombre.', 'Name could not be copied.');
+      message(
+        'No se pudo copiar el nombre.',
+        'Name could not be copied.',
+        'Não foi possível copiar o nome.',
+      );
     }
   });
   dialog.querySelector('[data-copy-description]')?.addEventListener('click', async () => {
     if (!current) return;
     try {
-      const { intro, invitation } = getProfileDescription(current, platform, locale);
+      const { intro, invitation } = getProfileDescription(current, platform, identityLocale);
       const description = invitation
         ? `${intro}\n\n${invitation.title}\n${invitation.body}`
         : intro;
       await copyText(description);
-      message('Descripción copiada.', 'Description copied.');
+      message('Descripción copiada.', 'Description copied.', 'Descrição copiada.');
     } catch {
       message(
         'No se pudo copiar. Selecciona la descripción del perfil.',
         'Copy unavailable. Select the profile description.',
+        'Não foi possível copiar. Selecione a descrição do perfil.',
       );
     }
   });
@@ -214,7 +313,7 @@ export function initializePreview() {
       if (!current) return;
       const asset = current[key];
       downloadFile(asset, `${current.id}-${suffix}.${asset.split('.').pop()}`);
-      message('Descarga iniciada.', 'Download started.');
+      message('Descarga iniciada.', 'Download started.', 'Download iniciado.');
     });
   }
   dialog.querySelector('[data-download-cover]')?.addEventListener('click', async () => {
@@ -223,12 +322,13 @@ export function initializePreview() {
       const choice = visualSettings.channels[current.id] || defaultChoice();
       if (choice.banner !== 'default' && (platform === 'youtube' || platform === 'facebook'))
         await downloadAssignedBanner(current, platform, choice.banner);
-      else await downloadCover(current, platform, locale);
-      message('Portada descargada.', 'Cover downloaded.');
+      else await downloadCover(current, platform, identityLocale);
+      message('Portada descargada.', 'Cover downloaded.', 'Capa baixada.');
     } catch {
       message(
         'No se pudo crear la portada. Inténtalo de nuevo.',
         'Cover could not be created. Try again.',
+        'Não foi possível criar a capa. Tente novamente.',
       );
     }
   });
@@ -237,11 +337,16 @@ export function initializePreview() {
     try {
       const choice = visualSettings.channels[current.id] || defaultChoice();
       await downloadAssignedProfile(current, choice.profile);
-      message('Imagen de perfil descargada.', 'Profile image downloaded.');
+      message(
+        'Imagen de perfil descargada.',
+        'Profile image downloaded.',
+        'Imagem de perfil baixada.',
+      );
     } catch {
       message(
         'No se pudo descargar la imagen de perfil.',
         'Profile image could not be downloaded.',
+        'Não foi possível baixar a imagem de perfil.',
       );
     }
   });
@@ -249,5 +354,5 @@ export function initializePreview() {
   const requested = params.get('red');
   if (platforms.includes(requested as Platform)) platform = requested as Platform;
   const id = params.get('canal');
-  if (id) open(id);
+  if (id) open(id, null, readIdentityLocale(params.get('idioma')) ?? locale);
 }

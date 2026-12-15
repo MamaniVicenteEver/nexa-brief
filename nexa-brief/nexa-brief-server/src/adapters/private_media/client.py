@@ -31,6 +31,10 @@ class PrivateMediaError(RuntimeError):
     """A safe, user-facing error that does not expose tokens or media."""
 
 
+class PrivateMediaTransportInterrupted(PrivateMediaError):
+    """A transport failure that can be retried after the worker job expires."""
+
+
 class _RemoteJobFailed(PrivateMediaError):
     """The server already reported and cleaned a terminal failure."""
 
@@ -62,7 +66,8 @@ def _http_error(code: int) -> PrivateMediaError:
         429: "La cola del servicio privado está llena; vuelva a intentarlo.",
         503: "El servicio privado o su cola no están disponibles.",
     }
-    return PrivateMediaError(messages.get(code, f"El servicio privado respondió con error HTTP {code}."))
+    error = PrivateMediaTransportInterrupted if code in {408, 404, 410, 429, 502, 503, 504} else PrivateMediaError
+    return error(messages.get(code, f"El servicio privado respondió con error HTTP {code}."))
 
 
 class PrivateMediaClient:
@@ -104,7 +109,7 @@ class PrivateMediaClient:
             report_step_progress(1.0, event_driven=True, publish=True, source="vps")
             return result
 
-    async def render(self, package_path: Path, dest_path: Path, *, quality: str, resolution: str | None, timeout: float, on_status: StatusCallback | None = None) -> None:
+    async def render(self, package_path: Path, dest_path: Path, *, quality: str, resolution: str | None, timeout: float, on_status: StatusCallback | None = None, verify_video: bool = False) -> None:
         async with self._http() as client:
             report_step_progress(0.0, event_driven=True, publish=True, source="vps")
             job_id = await self._submit(client, "/v1/renders", "package", package_path, {"quality": quality, "resolution": resolution or ""})
@@ -114,6 +119,19 @@ class PrivateMediaClient:
                 await self._download(client, job_id, temp)
                 if not temp.is_file() or temp.stat().st_size == 0:
                     raise PrivateMediaError("El video descargado está vacío.")
+                if verify_video:
+                    probe = await asyncio.create_subprocess_exec(
+                        "ffprobe", "-v", "error", "-select_streams", "v:0",
+                        "-show_entries", "stream=width,height", "-of", "json", str(temp),
+                        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
+                    )
+                    data, _ = await probe.communicate()
+                    streams = json.loads(data).get("streams", []) if probe.returncode == 0 else []
+                    expected = {"portrait": (1080, 1920), "landscape": (1920, 1080)}[resolution]
+                    if not streams or (streams[0].get("width"), streams[0].get("height")) != expected:
+                        raise PrivateMediaError("El video devuelto por el VPS no tiene el formato solicitado.")
+                    with temp.open("rb") as completed:
+                        os.fsync(completed.fileno())
                 os.replace(temp, dest_path)
                 await self._ack(client, job_id)
                 report_step_progress(1.0, event_driven=True, publish=True, source="vps")
@@ -128,7 +146,7 @@ class PrivateMediaClient:
                 with path.open("rb") as source:
                     response = await client.post(endpoint, data=data, files={field: (path.name, source)})
             except httpx.TransportError as exc:
-                raise PrivateMediaError("Se interrumpió el envío al VPS; no se volvió a enviar automáticamente porque pudo haber sido aceptado.") from exc
+                raise PrivateMediaTransportInterrupted("Se interrumpió el envío al VPS; no se volvió a enviar automáticamente porque pudo haber sido aceptado.") from exc
             if response.status_code == 429 and attempt < 2:
                 logger.info("private_media_queue_full", attempt=attempt + 1)
                 await asyncio.sleep(2 ** (attempt + 1))
@@ -215,13 +233,13 @@ class PrivateMediaClient:
                     raise PrivateMediaError("La tarea del VPS excedió el tiempo de espera configurado.") from exc
                 failures += 1
                 if failures >= 5:
-                    raise PrivateMediaError("Se perdió la conexión con el VPS durante el seguimiento.") from exc
+                    raise PrivateMediaTransportInterrupted("Se perdió la conexión con el VPS durante el seguimiento.") from exc
                 await asyncio.sleep(min(5, failures))
                 continue
             else:
                 failures += 1
                 if failures >= 5:
-                    raise PrivateMediaError("El VPS cerró repetidamente el canal de seguimiento.")
+                    raise PrivateMediaTransportInterrupted("El VPS cerró repetidamente el canal de seguimiento.")
                 await asyncio.sleep(min(5, failures))
         raise PrivateMediaError("La tarea del VPS excedió el tiempo de espera configurado.")
 
@@ -268,7 +286,7 @@ class PrivateMediaClient:
                 if expected is not None and int(expected) != received:
                     raise PrivateMediaError("La descarga del VPS quedó incompleta.")
         except httpx.TransportError as exc:
-            raise PrivateMediaError("La descarga del VPS se interrumpió; el resultado permanecerá unos minutos para recuperación.") from exc
+            raise PrivateMediaTransportInterrupted("La descarga del VPS se interrumpió; el resultado permanecerá unos minutos para recuperación.") from exc
         finally:
             if output:
                 output.close()

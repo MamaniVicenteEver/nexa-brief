@@ -149,22 +149,31 @@ class ShowcaseService:
             if item.preview_url:
                 _safe_destination(item.preview_url, design_id)
                 item.preview_url = _preview_url(design_id, item.id)
-        if design_id == "rough" and design.engine_id == "explainer-kit":
+        excluded = {"node_motion", "nodemotion", "node_actualidad", "nodeactualidad"}
+        category = (design.category_path or design.category).split("/", 1)[0]
+        if category not in excluded:
             from src.core.explainer.static_thumbnails import showcase_covers
 
-            _, covers = showcase_covers()
+            _, covers = showcase_covers(design_id, category)
             for component, spec in covers.items():
                 family, _ = component.split(".", 1)
                 catalog.entries.append(Entry(
                     id=component, name=component, label=spec["layout"]["label"], kind="component",
                     family=family, summary="Composición estática 16:9 para YouTube.",
-                    tags=["Miniaturas 16:9", "Compartido" if family == "common" else "Propio de Rough"],
+                    tags=["Miniaturas 16:9", "Heredado de Rough" if family == "rough" and design_id != "rough"
+                          else "Compartido" if family == "common" else "Propio del diseño"],
                     params={"text": "Titular", "image": "Imagen", "accent": "Texto destacado",
                             "colors": "Fondo, texto y acento"},
                     example={"component": component, "params": spec["params"]},
                     preview_kind="image",
-                    preview_url=f"{_BASE}/rough/cover-samples/{component}",
-                    data={"static_cover": True, "intro_ref": spec["intro_ref"]},
+                    preview_url=f"{_BASE}/{design_id}/cover-samples/{component}",
+                    data={"static_cover": True, "intro_ref": (
+                        spec["intro_ref"] if design_id == "rough" else
+                        next((item.id for item in catalog.entries if item.id == (
+                            f"{design_id}.introv1" if component.endswith("V1") else
+                            f"{design_id}.introv2" if component.endswith("V2") else "common.tabloid"
+                        )), None)
+                    )},
                 ))
             catalog.groups[:0] = [
                 CatalogGroup(id="youtube-covers", label="Miniaturas 16:9", components=list(covers)),
@@ -177,7 +186,7 @@ class ShowcaseService:
             unavailable = set(style.get("unavailable_components", []))
             catalog.entries = [styled_entry(item, style) for item in catalog.entries if item.name not in unavailable]
             for item in catalog.entries:
-                if item.preview_url and not item.preview_url.startswith(f"{_BASE}/rough/cover-samples/"):
+                if item.preview_url and f"{_BASE}/{design_id}/cover-samples/" not in item.preview_url:
                     item.preview_url += "&estilo=" + quote(estilo, safe="")
             catalog.estilo, catalog.estilo_revision = estilo, style["revision"]
         return catalog
@@ -191,8 +200,8 @@ class ShowcaseService:
             entry = next((item for item in self.catalog(design_id).entries if item.id == entry_id), None)
             if entry is None:
                 raise ShowcaseNotFound("Entrada no encontrada")
-            sample = f"{_BASE}/rough/cover-samples/{entry_id}"
-            if design_id == "rough" and entry.preview_url == sample and entry.preview_kind == "image":
+            sample = f"{_BASE}/{design_id}/cover-samples/{entry_id}"
+            if entry.preview_url == sample and entry.preview_kind == "image":
                 return sample
         target = self.repository.preview(design_id, entry_id, format)
         if target is None:

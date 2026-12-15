@@ -1,0 +1,169 @@
+{
+  "id": "miniatura9",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura9",
+    "textos": {
+      "linea1": "LA CHINA",
+      "linea2": "DE MAO",
+      "lugar": "CHINA",
+      "ciudad": "PEKÍN",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "mapa": "imagenes/asia.webp",
+      "retrato": "imagenes/mao.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "mapa"
+    },
+    {
+      "tipo": "degradado",
+      "vertical": false,
+      "pasos": [
+        [
+          0,
+          "#060308c9"
+        ],
+        [
+          0.69,
+          "#06030800"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "campo": "lugar",
+      "caja": [32,63,15,5],
+      "fuente": "serif",
+      "alinear": "centro",
+      "sombra": 3,
+      "borde": 5,
+      "color": "#f7f0db"
+    },
+    {
+      "tipo": "punto",
+      "caja": [59.1,28.6,0,0],
+      "radio": 11,
+      "color": "acento"
+    },
+    {
+      "tipo": "texto",
+      "campo": "ciudad",
+      "caja": [50,32.6,10.5,4.2],
+      "fuente": "Barlow",
+      "color": "#fff9eb",
+      "borde": 12,
+      "sombra": 8,
+      "maximo": 1.7
+    },
+    {
+      "tipo": "imagen",
+      "campo": "retrato",
+      "caja": [55,2,49,101],
+      "silueta": true,
+      "sombra": 22,
+      "foco": [0.51,0.5]
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea1",
+      "caja": [2.5,4,52,23],
+      "borde": 10,
+      "sombra": 10
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea2",
+      "caja": [2.5,31,45,24],
+      "borde": 10,
+      "sombra": 10,
+      "color": "acento"
+    },
+    {
+      "tipo": "papel",
+      "color": "texto",
+      "rasgado": [
+        [0,64],
+        [32,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "sello",
+      "caja": [2.1,78.2,14.5,18.5],
+      "color": "acento"
+    }
+  ],
+  "guia": {
+    "nombre": "Líder y territorio",
+    "formato": "16:9",
+    "descripcion": "Un líder ocupa el lado derecho. Dos líneas con contorno presentan el tema a la izquierda y un punto con su nombre identifica la ciudad clave en el mapa.",
+    "usarSi": "Una figura política está vinculada a un territorio.",
+    "evitarSi": "El centro geográfico que quieres mostrar está en el extremo derecho.",
+    "adaptacion": "Usa el fondo del motor cartográfico del episodio. Si cambia el territorio, prepara su encuadre y ajusta las capas punto y los topónimos a las coordenadas reales de la nueva imagen. Comprueba cada asociación antes de exportar.",
+    "imagenes": {
+      "mapa": {
+        "variable": "datos.imagenes.mapa",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Relieve del territorio vinculado al líder con la ciudad de referencia localizada.",
+        "consulta": "[país] [ciudad] mapa físico relieve costas sin rótulos",
+        "encuadre": "Sitúa la ciudad en el espacio entre el título y el rostro. La muestra usa x 59 % e y 29 %. Conserva relieve visible bajo el título.",
+        "descartarSi": "Una cara tapa el punto o el mapa ya contiene nombres que duplican las etiquetas.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      },
+      "retrato": {
+        "variable": "datos.imagenes.retrato",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Retrato individual con ropa y edad coherentes con el periodo del episodio.",
+        "consulta": "[nombre] [periodo] retrato de busto mirando a la izquierda",
+        "encuadre": "Cabeza completa y hombros en tres cuartos. Mirada al centro desde el margen derecho. Deja un pequeño margen arriba y ajusta la base al pecho.",
+        "descartarSi": "Mira hacia fuera, invade las letras o conserva restos del fondo en el pelo.",
+        "tamanoObjetivoPx": [941,1091],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "linea1": {
+        "contenido": "Territorio o sujeto político.",
+        "maxCaracteresSugerido": 11
+      },
+      "linea2": {
+        "contenido": "Nombre corto del líder o su acción.",
+        "maxCaracteresSugerido": 10
+      },
+      "lugar": {
+        "contenido": "Nombre geográfico dentro del mapa.",
+        "maxCaracteresSugerido": 11
+      },
+      "ciudad": {
+        "contenido": "Ciudad que corresponde al punto.",
+        "maxCaracteresSugerido": 10
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Segunda línea, punto y sello. Busca contraste con el relieve."
+    },
+    "comprobarA320px": "El punto cae sobre la ciudad correcta, la etiqueta queda separada del titular y la cara no cubre la referencia."
+  }
+}

@@ -155,6 +155,8 @@ class PlaywrightFFmpegAdapter(RecorderPort):
         niche_cfg: "NicheConfig | None" = None,
         render_target: str | None = None,
     ) -> RecordingResult:
+        if settings.effective_recording_target(render_target) == "vps":
+            raise RecordingError("El grabador Playwright de este diseño aún no admite el VPS.")
         if not shutil.which("ffmpeg"):
             raise RecordingError("ffmpeg is not installed or not in PATH.")
 
@@ -233,7 +235,7 @@ class PlaywrightFFmpegAdapter(RecorderPort):
             await self._encode(
                 raw_webm, audio_path, youtube_path,
                 crf=fmt_16x9.crf if fmt_16x9 else 18,
-                preset=fmt_16x9.preset if fmt_16x9 else "fast",
+                preset=fmt_16x9.preset if fmt_16x9 else "fast", duration_seconds=duration_seconds,
             )
             raw_webm.unlink(missing_ok=True)
             logger.info("youtube_video_ready", path=str(youtube_path), method="crop_safe_zone")
@@ -265,7 +267,7 @@ class PlaywrightFFmpegAdapter(RecorderPort):
             raw_webm = await self._record_at_viewport(
                 page_url, output_dir, duration_seconds, **record_kwargs
             )
-            await self._encode(raw_webm, audio_path, fmt_path, crf=fmt.crf, preset=fmt.preset, vf=crop_vf)
+            await self._encode(raw_webm, audio_path, fmt_path, crf=fmt.crf, preset=fmt.preset, vf=crop_vf, duration_seconds=duration_seconds)
             raw_webm.unlink(missing_ok=True)
             logger.info(
                 "format_video_ready", format_id=fmt.id, path=str(fmt_path),
@@ -471,7 +473,7 @@ class PlaywrightFFmpegAdapter(RecorderPort):
 
     async def _encode(
         self, raw_webm: Path, audio_path: Path, dest_path: Path,
-        *, crf: int, preset: str, vf: str | None = None,
+        *, crf: int, preset: str, vf: str | None = None, duration_seconds: int | None = None,
     ) -> None:
         """Mezcla el .webm crudo con audio_path y codifica a H.264/AAC en dest_path.
 
@@ -520,8 +522,10 @@ class PlaywrightFFmpegAdapter(RecorderPort):
             "-c:a", "aac",
             "-b:a", "192k",
             "-shortest",
-            str(dest_path),
         ]
+        if duration_seconds is not None:
+            args += ["-t", str(duration_seconds)]
+        args.append(str(dest_path))
         await self._run_ffmpeg(*args)
 
     async def _encode_looped(

@@ -1,0 +1,119 @@
+{
+  "id": "miniatura19",
+  "resolucion": [1080,1920],
+  "datos": {
+    "id": "miniatura19",
+    "textos": {
+      "linea1": "El día que Iván",
+      "linea2": "perdió a su *hijo*",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "obra": "imagenes/ivan.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#ef201b"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "obra",
+      "foco": [0.54,0.5],
+      "filtro": "brightness(1.15)"
+    },
+    {
+      "tipo": "degradado",
+      "vertical": true,
+      "pasos": [
+        [
+          0,
+          "#000a"
+        ],
+        [
+          0.42,
+          "#0000"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea1",
+      "caja": [4,4,92,7.4],
+      "alinear": "centro",
+      "borde": 11,
+      "sombra": 7,
+      "maximo": 1.12
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea2",
+      "caja": [4,12.5,92,7.4],
+      "alinear": "centro",
+      "borde": 11,
+      "sombra": 7,
+      "maximo": 1.12
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,78],
+        [29,86],
+        [52,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "sello",
+      "caja": [3,89,29,9],
+      "color": "texto"
+    }
+  ],
+  "guia": {
+    "nombre": "Relato vertical",
+    "formato": "9:16",
+    "descripcion": "Un relato de dos líneas abre el cuadro vertical. Debajo, un gesto o una relación entre personajes muestra la consecuencia humana de la historia.",
+    "usarSi": "La escena principal ocupa el centro o la mitad inferior del cuadro.",
+    "evitarSi": "Las cabezas llegan hasta el borde superior.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "obra": {
+        "variable": "datos.imagenes.obra",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Obra vertical o detalle de resolución alta con un gesto emocional y fondo oscuro en la parte superior.",
+        "consulta": "[personaje] [episodio] pintura escena íntima vertical",
+        "encuadre": "Mantén las caras juntas entre el 30 % y el 65 % de altura y el gesto lejos de la esquina inferior izquierda. Si partes de una obra horizontal, prueba primero el recorte 9:16.",
+        "descartarSi": "La parte superior contiene ojos, el corte separa a los protagonistas o se pierde el gesto.",
+        "tamanoObjetivoPx": [1080,1920],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "linea1": {
+        "contenido": "Abre la frase con el personaje o el momento.",
+        "maxCaracteresSugerido": 18
+      },
+      "linea2": {
+        "contenido": "Completa con una consecuencia. Marca la palabra decisiva entre asteriscos.",
+        "maxCaracteresSugerido": 21
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Palabra decisiva y sello. Elige un tono intenso con contorno oscuro."
+    },
+    "comprobarA320px": "Se lee una sola frase y el foco emocional queda visible debajo del texto."
+  }
+}

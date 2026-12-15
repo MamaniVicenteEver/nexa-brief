@@ -20,7 +20,12 @@ const { channel, locale, wide = false } = Astro.props;
     <span class="channel-card__number">{channel.number} / NODE</span>
     <img
       src={medallionUrl(channel.id)}
-      alt={text(locale, `Emblema de ${channel.name}`, `${channel.name} emblem`)}
+      alt={text(
+        locale,
+        `Emblema de ${channel.name}`,
+        `${channel.name} emblem`,
+        `Emblema de ${channel.name}`,
+      )}
       width="320"
       height="320"
       loading="lazy"
@@ -40,6 +45,7 @@ const { channel, locale, wide = false } = Astro.props;
           locale,
           `Abrir ${channel.name} en YouTube`,
           `Open ${channel.name} on YouTube`,
+          `Abrir ${channel.name} no YouTube`,
         )}
       >
         <ArrowUpRight size={21} />
@@ -47,14 +53,14 @@ const { channel, locale, wide = false } = Astro.props;
     </div>
     <p class="channel-card__headline">{channel.headline[locale]}</p>
     <p class="channel-card__description">{channel.description[locale]}</p>
-    <ul class="topic-list" aria-label={text(locale, 'Temas', 'Topics')}>
+    <ul class="topic-list" aria-label={text(locale, 'Temas', 'Topics', 'Temas')}>
       {channel.topics[locale].map((topic) => (
         <li>{topic}</li>
       ))}
     </ul>
     <div class="channel-card__actions">
       <button class="text-button" type="button" data-open-channel={channel.id}>
-        {text(locale, 'Ver identidad', 'View identity')}
+        {text(locale, 'Ver identidad', 'View identity', 'Ver identidade')}
         <ArrowRight size={17} />
       </button>
       <a
@@ -68,7 +74,7 @@ const { channel, locale, wide = false } = Astro.props;
       </a>
     </div>
     <a class="channel-card__detail" href={channelPath(channel.id, locale)}>
-      {text(locale, 'Conocer el canal', 'Discover the channel')}
+      {text(locale, 'Conocer el canal', 'Discover the channel', 'Conhecer o canal')}
       <ArrowUpRight size={14} />
     </a>
   </div>

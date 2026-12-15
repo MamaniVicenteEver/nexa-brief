@@ -34,3 +34,16 @@ it("blocks recording when HyperFrames is unsupported", () => {
   expect(result.current.hyperframesSupported).toBe(false);
   expect(result.current.ready).toBe(false);
 });
+
+it("records Cinético Noir with its supported browser engine", async () => {
+  const queryClient = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
+  const wrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+  const template = { id: "lyrics-kinetic-noir", nicheId: "lyrics_video_kinetic_noir", displayName: "Cinético Noir" } as Template;
+  const niche = { supportedEngines: ["playwright"], recorderEngine: "playwright" } as Niche;
+  const draft = { draftId: "noir", status: "prepared", original: true, inputs: {} } as Draft;
+  vi.mocked(renderDraft).mockResolvedValue({ draft_id: "noir", job_id: "job-noir", status: "rendering" });
+  const { result } = renderHook(() => useRecordPrototype(template, niche, [], draft), { wrapper });
+  expect(result.current.ready).toBe(true);
+  act(() => result.current.render.mutate(draft));
+  await waitFor(() => expect(renderDraft).toHaveBeenCalledWith("noir", expect.objectContaining({ recorderEngine: "playwright" })));
+});

@@ -1,0 +1,219 @@
+{
+  "id": "miniatura10",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura10",
+    "textos": {
+      "anio": "1956",
+      "tema": "LA CRISIS",
+      "enlace": "DEL CANAL",
+      "lugar": "DE SUEZ",
+      "serie": "ORIENTE MEDIO",
+      "sitio": "SINAÍ",
+      "norte": "PORT SAID",
+      "sur": "SUEZ",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "mapa": "imagenes/suez.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "mapa"
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,0],
+        [21,0],
+        [45,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "degradado",
+      "vertical": false,
+      "pasos": [
+        [
+          0,
+          "#0003"
+        ],
+        [
+          0.53,
+          "#10000000"
+        ]
+      ]
+    },
+    {
+      "tipo": "bloque",
+      "color": "texto",
+      "caja": [2.3,6,0.9,94]
+    },
+    {
+      "tipo": "bloque",
+      "color": "texto",
+      "caja": [2.5,34,4,1]
+    },
+    {
+      "tipo": "sello",
+      "caja": [5,3,16,19],
+      "color": "texto"
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "anio",
+      "caja": [6,29,13,10],
+      "color": "texto",
+      "letra": "acento"
+    },
+    {
+      "tipo": "texto",
+      "campo": "tema",
+      "caja": [6,43,36,14],
+      "fuente": "Barlow",
+      "sombra": 13,
+      "borde": 4
+    },
+    {
+      "tipo": "texto",
+      "campo": "enlace",
+      "caja": [6,60,38,14],
+      "fuente": "Oswald",
+      "borde": 3,
+      "sombra": 10
+    },
+    {
+      "tipo": "texto",
+      "campo": "lugar",
+      "caja": [6,78,36,16],
+      "fuente": "Barlow",
+      "borde": 4,
+      "sombra": 12
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "serie",
+      "caja": [73,3,25,11],
+      "color": "#0a0a0a",
+      "letra": "texto"
+    },
+    {
+      "tipo": "texto",
+      "campo": "sitio",
+      "caja": [70,50,15,4.8],
+      "fuente": "Barlow",
+      "color": "#fff9eb",
+      "borde": 12,
+      "sombra": 8,
+      "maximo": 1.7
+    },
+    {
+      "tipo": "punto",
+      "caja": [62.3,43.7,0,0],
+      "radio": 11,
+      "color": "acento"
+    },
+    {
+      "tipo": "texto",
+      "campo": "norte",
+      "caja": [64,37,19,4.5],
+      "fuente": "Barlow",
+      "color": "#fff9eb",
+      "borde": 12,
+      "sombra": 8,
+      "maximo": 1.7
+    },
+    {
+      "tipo": "punto",
+      "caja": [63.4,60.7,0,0],
+      "radio": 11,
+      "color": "acento"
+    },
+    {
+      "tipo": "texto",
+      "campo": "sur",
+      "caja": [65,58,10,4.5],
+      "fuente": "Barlow",
+      "color": "#fff9eb",
+      "borde": 12,
+      "sombra": 8,
+      "maximo": 1.7
+    }
+  ],
+  "guia": {
+    "nombre": "Cronología del mapa",
+    "formato": "16:9",
+    "descripcion": "Un eje cronológico guía desde el año hasta la consecuencia en tres líneas. El mapa de detalle ocupa la derecha con dos puntos y un nombre regional.",
+    "usarSi": "Una fecha marca un cambio en una región o frontera.",
+    "evitarSi": "El punto importante del mapa queda bajo el margen izquierdo.",
+    "adaptacion": "Usa el fondo del motor cartográfico del episodio. Si cambia el territorio, prepara su encuadre y ajusta las capas punto y los topónimos a las coordenadas reales de la nueva imagen. Comprueba cada asociación antes de exportar.",
+    "imagenes": {
+      "mapa": {
+        "variable": "datos.imagenes.mapa",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Mapa local del paso, ruta, estrecho o frontera con dos ubicaciones verificables.",
+        "consulta": "[ruta] [extremo A] [extremo B] mapa de detalle costa relieve",
+        "encuadre": "Deja la franja izquierda para la cronología. Ambos extremos deben verse en la mitad derecha, separados entre sí y del rótulo superior.",
+        "descartarSi": "Las ubicaciones se confunden entre sí, quedan bajo el panel o existen topónimos ajenos a la época.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "anio": {
+        "contenido": "Año exacto de esta fase, sin prefijos.",
+        "maxCaracteresSugerido": 4
+      },
+      "tema": {
+        "contenido": "Hecho principal en una o dos palabras.",
+        "maxCaracteresSugerido": 12
+      },
+      "enlace": {
+        "contenido": "Parte intermedia que conecta el hecho y el lugar.",
+        "maxCaracteresSugerido": 13
+      },
+      "lugar": {
+        "contenido": "Cierre con el lugar destacado.",
+        "maxCaracteresSugerido": 11
+      },
+      "serie": {
+        "contenido": "Región o nombre de la serie.",
+        "maxCaracteresSugerido": 15
+      },
+      "sitio": {
+        "contenido": "Accidente geográfico o región interna del mapa.",
+        "maxCaracteresSugerido": 10
+      },
+      "norte": {
+        "contenido": "Nombre del punto superior del encuadre.",
+        "maxCaracteresSugerido": 12
+      },
+      "sur": {
+        "contenido": "Nombre del punto inferior del encuadre.",
+        "maxCaracteresSugerido": 10
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Panel cronológico, fecha y marcadores. Elige un color intenso frente al agua y la tierra."
+    },
+    "comprobarA320px": "La fecha y el suceso se leen primero. Verifica que cada nombre señale su lugar y las letras claras tengan contraste."
+  }
+}

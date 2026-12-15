@@ -17,6 +17,7 @@ const { locale, channels } = Astro.props;
     locale,
     `Emblema de los ${channels.length} canales NODE`,
     `Emblem of the ${channels.length} NODE channels`,
+    `Emblema dos ${channels.length} canais NODE`,
   )}
 >
   <svg class="network-emblem__geometry" viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
@@ -65,7 +66,7 @@ const { locale, channels } = Astro.props;
       class="emblem-node"
       style={`--node-x:${channel.position.x}%;--node-y:${channel.position.y}%`}
       data-open-channel={channel.id}
-      aria-label={text(locale, `Ver identidad de ${channel.name}`, `View ${channel.name} identity`)}
+      aria-label={text(locale, `Ver identidad de ${channel.name}`, `View ${channel.name} identity`, `Ver identidade de ${channel.name}`)}
       title={channel.name}
     >
       <img src={medallionUrl(channel.id)} alt="" width="280" height="280" loading="eager" />
@@ -73,20 +74,20 @@ const { locale, channels } = Astro.props;
     </button>
   ))}
   <div class="emblem-caption">
-    <span>NODE / {text(locale, 'LA RED', 'THE NETWORK')}</span>
+    <span>NODE / {text(locale, 'LA RED', 'THE NETWORK', 'A REDE')}</span>
     <span>
-      {String(channels.length).padStart(2, '0')} {text(locale, 'PERSPECTIVAS', 'PERSPECTIVES')}
+      {String(channels.length).padStart(2, '0')} {text(locale, 'PERSPECTIVAS', 'PERSPECTIVES', 'PERSPECTIVAS')}
     </span>
   </div>
 </div>
 
-  <div class="emblem-versions" role="group" aria-label={text(locale, 'Diseño del emblema', 'Emblem design')}>
-    <span class="emblem-versions__label">{text(locale, 'DISEÑO', 'DESIGN')}</span>
+  <div class="emblem-versions" role="group" aria-label={text(locale, 'Diseño del emblema', 'Emblem design', 'Design do emblema')}>
+    <span class="emblem-versions__label">{text(locale, 'DISEÑO', 'DESIGN', 'DESIGN')}</span>
     <button type="button" class="emblem-versions__button" data-emblem-version="mosaic" aria-pressed="true">
-      {text(locale, 'Mosaico', 'Mosaic')}
+      {text(locale, 'Mosaico', 'Mosaic', 'Mosaico')}
     </button>
     <button type="button" class="emblem-versions__button" data-emblem-version="original" aria-pressed="false">
-      {text(locale, 'Original', 'Original')}
+      {text(locale, 'Original', 'Original', 'Original')}
     </button>
   </div>
 </div>

@@ -1,5 +1,6 @@
 import type { Channel, Platform } from '@/features/channels/model/types';
-import type { Locale } from '@/shared/lib/locale';
+import type { IdentityLocale } from '@/shared/lib/identity-locale';
+import { getIdentityTranslation } from './description';
 
 export function downloadFile(url: string, filename: string) {
   const link = document.createElement('a');
@@ -10,7 +11,7 @@ export function downloadFile(url: string, filename: string) {
   link.remove();
 }
 
-export async function downloadCover(channel: Channel, platform: Platform, locale: Locale) {
+export async function downloadCover(channel: Channel, platform: Platform, locale: IdentityLocale) {
   await document.fonts.ready;
   const sizes: Record<Platform, [number, number]> = {
     youtube: [2560, 1440],
@@ -20,6 +21,7 @@ export async function downloadCover(channel: Channel, platform: Platform, locale
   };
   const [width, height] = sizes[platform];
   const canvas = document.createElement('canvas');
+  canvas.lang = locale;
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
@@ -50,7 +52,8 @@ export async function downloadCover(channel: Channel, platform: Platform, locale
   ctx.fillText(channel.name, width / 2, height * 0.54);
   ctx.font = `500 ${width * 0.013}px "Manrope Variable",Arial`;
   ctx.fillStyle = '#d2c4a8';
-  ctx.fillText(channel.category[locale], width / 2, height * 0.59);
+  const { category } = getIdentityTranslation(channel, locale);
+  ctx.fillText(category, width / 2, height * 0.59, width * 0.7);
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(
       (value) => (value ? resolve(value) : reject(new Error('Empty image'))),
@@ -58,7 +61,7 @@ export async function downloadCover(channel: Channel, platform: Platform, locale
     ),
   );
   const url = URL.createObjectURL(blob);
-  downloadFile(url, `${channel.id}-${platform}-cover.png`);
+  downloadFile(url, `${channel.id}-${platform}-${locale.toLowerCase()}-cover.png`);
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 

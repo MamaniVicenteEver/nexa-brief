@@ -1,0 +1,162 @@
+{
+  "id": "miniatura15",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura15",
+    "textos": {
+      "linea1": "EL SUEÑO",
+      "linea2": "DE JUSTINIANO",
+      "periodo": "527 – 565",
+      "serie": "BIZANCIO",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "mapa": "imagenes/mediterraneo.webp",
+      "retrato": "imagenes/justiniano.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "mapa"
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,0],
+        [100,0],
+        [100,26],
+        [0,53]
+      ]
+    },
+    {
+      "tipo": "bloque",
+      "color": "texto",
+      "caja": [2.2,4,0.85,96]
+    },
+    {
+      "tipo": "bloque",
+      "color": "texto",
+      "caja": [2.3,57,5,1.3]
+    },
+    {
+      "tipo": "bloque",
+      "color": "texto",
+      "caja": [2.3,86,5,1.3]
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea1",
+      "caja": [6,4,46,15],
+      "fuente": "Barlow",
+      "sombra": 2
+    },
+    {
+      "tipo": "texto",
+      "campo": "linea2",
+      "caja": [6,21,55,14],
+      "fuente": "Barlow",
+      "sombra": 2
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "serie",
+      "caja": [6,43,24,9],
+      "color": "texto",
+      "letra": "acento"
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "periodo",
+      "caja": [6,54,21,8.5],
+      "color": "texto",
+      "letra": "acento"
+    },
+    {
+      "tipo": "bloque",
+      "color": "acento",
+      "caja": [4.6,76.5,18.4,23.5]
+    },
+    {
+      "tipo": "sello",
+      "caja": [6,79,16,18],
+      "color": "texto"
+    },
+    {
+      "tipo": "imagen",
+      "campo": "retrato",
+      "caja": [55,2,47,101],
+      "silueta": true,
+      "sombra": 15
+    }
+  ],
+  "guia": {
+    "nombre": "Cabecera imperial",
+    "formato": "16:9",
+    "descripcion": "Una cabecera de papel de color presenta al gobernante. Debajo aparecen la serie y el periodo sobre el mapa. El busto de la derecha atraviesa la cabecera.",
+    "usarSi": "Abres una serie con un emperador o una dinastía.",
+    "evitarSi": "El retrato oculta la mitad izquierda.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "mapa": {
+        "variable": "datos.imagenes.mapa",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Relieve regional donde se desarrolló el gobierno, con costa o frontera reconocible.",
+        "consulta": "[territorio del gobierno] mapa físico relieve [periodo]",
+        "encuadre": "Coloca la silueta geográfica en la franja inferior central. La cabecera tapa el norte y el personaje ocupa el este de la imagen.",
+        "descartarSi": "Solo es reconocible la parte oculta bajo el papel o muestra fronteras modernas incompatibles.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      },
+      "retrato": {
+        "variable": "datos.imagenes.retrato",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Busto formal del gobernante con atributo distintivo documentado, como corona o manto.",
+        "consulta": "[gobernante] retrato ceremonial busto corona tres cuartos",
+        "encuadre": "Personaje a la derecha orientado hacia el título, con todo el tocado dentro del cuadro y el pecho en la base.",
+        "descartarSi": "Falta el extremo superior del tocado, la época de la indumentaria difiere o el rostro tapa una palabra.",
+        "tamanoObjetivoPx": [902,1091],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "linea1": {
+        "contenido": "Ambición, decisión o conflicto.",
+        "maxCaracteresSugerido": 12
+      },
+      "linea2": {
+        "contenido": "Nombre o título breve del gobernante.",
+        "maxCaracteresSugerido": 15
+      },
+      "periodo": {
+        "contenido": "Intervalo real del episodio. Separa el inicio y el fin con una raya.",
+        "maxCaracteresSugerido": 15
+      },
+      "serie": {
+        "contenido": "Nombre corto que identifica la colección y se repite en sus episodios.",
+        "maxCaracteresSugerido": 16
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Cabecera y sello sobre el mapa. Busca contraste fuerte con las letras claras."
+    },
+    "comprobarA320px": "La cabeza y la segunda línea no se tocan. Identifica la región bajo la cabecera y distingue el intervalo."
+  }
+}

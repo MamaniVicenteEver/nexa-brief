@@ -1,0 +1,122 @@
+{
+  "id": "miniatura12",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura12",
+    "textos": {
+      "anio": "1945",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "archivo": "imagenes/berlin.webp",
+      "retrato": "imagenes/stalin.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "archivo",
+      "filtro": "sepia(.34) brightness(.8)"
+    },
+    {
+      "tipo": "degradado",
+      "vertical": false,
+      "pasos": [
+        [
+          0,
+          "#060308c9"
+        ],
+        [
+          0.69,
+          "#06030800"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "campo": "anio",
+      "caja": [3,13,63,56],
+      "maximo": 2.1,
+      "sombra": 14
+    },
+    {
+      "tipo": "imagen",
+      "campo": "retrato",
+      "caja": [64,3,40,100],
+      "silueta": true,
+      "sombra": 12,
+      "foco": [0.49,0.5]
+    },
+    {
+      "tipo": "papel",
+      "color": "acento",
+      "rasgado": [
+        [0,64],
+        [19.8,78],
+        [33,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "sello",
+      "caja": [2.1,78.2,14.5,18.5],
+      "color": "texto"
+    }
+  ],
+  "guia": {
+    "nombre": "Año y retrato lateral",
+    "formato": "16:9",
+    "descripcion": "Un año blanco ocupa los dos tercios izquierdos sobre arquitectura o archivo. Un primer plano lateral identifica al protagonista sin ocultar las cuatro cifras.",
+    "usarSi": "Un personaje representa el año de un episodio.",
+    "evitarSi": "Necesitas ver completa la foto del fondo.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "archivo": {
+        "variable": "datos.imagenes.archivo",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Vista de archivo con un edificio o acontecimiento que permita reconocer la fecha.",
+        "consulta": "[lugar] [año] archivo histórico exterior edificios vista amplia",
+        "encuadre": "Conserva detalles visibles bajo el año y tonos medios u oscuros detrás de los números.",
+        "descartarSi": "El cielo blanco elimina el contraste, hay otra fecha impresa o el protagonista aparece dos veces.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      },
+      "retrato": {
+        "variable": "datos.imagenes.retrato",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Retrato individual con ropa y edad coherentes con el periodo del episodio.",
+        "consulta": "[nombre] [periodo] retrato de busto mirando a la izquierda",
+        "encuadre": "Cabeza completa y hombros en tres cuartos. Mirada al centro desde el margen derecho. Deja un pequeño margen arriba y ajusta la base al pecho.",
+        "descartarSi": "Mira hacia fuera, invade las letras o conserva restos del fondo en el pelo.",
+        "tamanoObjetivoPx": [768,1080],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "anio": {
+        "contenido": "Año del acontecimiento con cuatro dígitos. Verifica que coincida con el episodio.",
+        "maxCaracteresSugerido": 4
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Triángulo del sello. Mantén las cifras en tono claro."
+    },
+    "comprobarA320px": "La última cifra queda completa junto a la cara y se conserva una pista del lugar."
+  }
+}

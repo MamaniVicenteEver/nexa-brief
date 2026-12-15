@@ -1,0 +1,145 @@
+{
+  "id": "miniatura11",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura11",
+    "textos": {
+      "serie": "GRAN BRETAÑA",
+      "capitulo": "BAJO FUEGO",
+      "periodo": "1940 – 41",
+      "marca": "NODE",
+      "canal": "ATLAS"
+    },
+    "imagenes": {
+      "fondo": "imagenes/londres.webp",
+      "retrato": "imagenes/churchill.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "fondo",
+      "filtro": "grayscale(.6) sepia(.23) contrast(1.15)"
+    },
+    {
+      "tipo": "degradado",
+      "vertical": false,
+      "pasos": [
+        [
+          0,
+          "#060308c9"
+        ],
+        [
+          0.69,
+          "#06030800"
+        ]
+      ]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "retrato",
+      "caja": [55,3,50,100],
+      "silueta": true,
+      "sombra": 12
+    },
+    {
+      "tipo": "texto",
+      "campo": "serie",
+      "caja": [3,5,55,18],
+      "borde": 6,
+      "sombra": 10
+    },
+    {
+      "tipo": "texto",
+      "campo": "capitulo",
+      "caja": [3,27,43,16],
+      "color": "acento",
+      "borde": 6,
+      "sombra": 10
+    },
+    {
+      "tipo": "texto",
+      "campo": "periodo",
+      "caja": [3,47,32,13],
+      "borde": 6,
+      "sombra": 10
+    },
+    {
+      "tipo": "papel",
+      "color": "texto",
+      "rasgado": [
+        [0,62],
+        [34,100],
+        [0,100]
+      ]
+    },
+    {
+      "tipo": "sello",
+      "caja": [2.1,78.2,14.5,18.5],
+      "color": "acento"
+    }
+  ],
+  "guia": {
+    "nombre": "Serie por capítulos",
+    "formato": "16:9",
+    "descripcion": "El nombre de la serie permanece arriba a la izquierda. El episodio se distingue por el título de color y el periodo que lo acompaña. El rostro ocupa la derecha.",
+    "usarSi": "Varios episodios comparten título y cambian de periodo o protagonista.",
+    "evitarSi": "El nombre de la serie es demasiado largo.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "fondo": {
+        "variable": "datos.imagenes.fondo",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Fotografía documental del escenario concreto del capítulo.",
+        "consulta": "[lugar] [periodo] archivo histórico panorámica [evento]",
+        "encuadre": "Busca edificios o actividad visibles en la franja central inferior. Reserva el ángulo superior izquierdo para tres líneas.",
+        "descartarSi": "Es un retrato grande adicional o el paisaje no corresponde al capítulo.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      },
+      "retrato": {
+        "variable": "datos.imagenes.retrato",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Retrato individual con ropa y edad coherentes con el periodo del episodio.",
+        "consulta": "[nombre] [periodo] retrato de busto mirando a la izquierda",
+        "encuadre": "Cabeza completa y hombros en tres cuartos. Mirada al centro desde el margen derecho. Deja un pequeño margen arriba y ajusta la base al pecho.",
+        "descartarSi": "Mira hacia fuera, invade las letras o conserva restos del fondo en el pelo.",
+        "tamanoObjetivoPx": [960,1080],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "serie": {
+        "contenido": "Nombre corto que identifica la colección y se repite en sus episodios.",
+        "maxCaracteresSugerido": 16
+      },
+      "capitulo": {
+        "contenido": "Acción o conflicto exclusivo de esta entrega.",
+        "maxCaracteresSugerido": 13
+      },
+      "periodo": {
+        "contenido": "Intervalo real del episodio. Separa el inicio y el fin con una raya.",
+        "maxCaracteresSugerido": 15
+      },
+      "marca": {
+        "contenido": "Primera línea del sello. Conserva la identidad del canal.",
+        "maxCaracteresSugerido": 5
+      },
+      "canal": {
+        "contenido": "Segunda línea del sello, sobre la pastilla de color invertido.",
+        "maxCaracteresSugerido": 7
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Nombre del capítulo y sello. Repite el color a lo largo de la serie."
+    },
+    "comprobarA320px": "Distingue el nombre de la serie, la diferencia de este capítulo y la fecha. Mantén el mismo orden en toda la colección."
+  }
+}

@@ -32,6 +32,8 @@ def renderer():
 @pytest.fixture
 def profile(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "storage_profile_dir", tmp_path)
+    monkeypatch.setattr(settings, "renders_dir", None)
+    monkeypatch.setattr(settings, "render_storage_root", None)
     monkeypatch.setattr(settings, "storage_layout_version", 3)
     monkeypatch.setattr(settings, "data_dir", tmp_path / "data")
     # The API's edition resolver owns editorial approval/package validation.
@@ -250,18 +252,30 @@ async def test_second_native_submission_cannot_change_opening_during_recording(p
     assert job.state == RecordState.done, job.error
 
 
-async def test_rough_full_recording_queues_selected_cover_and_keeps_the_animated_opening(profile, monkeypatch):
+@pytest.mark.parametrize("category,design", [('node_tech', 'rough'), ('node_tech', 'binary'), ('node_history', 'binary'), ('node_history', 'acuarela'), ('node_history', 'carta'), ('node_history', 'collage'), ('node_history', 'cronica'), ('node_history', 'enmienda'), ('node_history', 'grunge'), ('node_history', 'pelicula'), ('node_history', 'periodico'), ('node_history', 'pop'), ('node_history', 'memorias'), ('node_politics', 'imperio'), ('node_politics', 'titanes'), ('node_politics', 'atlas'), ('node_politics', 'sandbox-a476d9552a6cf43f01c78eb8'), ('node_economy', 'dinero'), ('node_economy', 'titanes'), ('node_atlas', 'atlas'), ('node_atlas', 'imperio'), ('node_atlas', 'mapas-satelitales'), ('node_atlas', 'atlas-cinematico'), ('node_atlas', 'atlas-en-movimiento'), ('node_atlas', 'sandbox-a476d9552a6cf43f01c78eb8'), ('node_atlas_bol', 'mapas-satelitales'), ('node_action', 'vida-en-escena'), ('node_visual', 'sovereign-reel'), ('node_visual', 'promo-silhouette'), ('node_visual', 'frontline-briefing')])
+async def test_rough_full_recording_queues_selected_cover_and_keeps_the_animated_opening(profile, monkeypatch, category, design):
     from src.core.explainer import static_thumbnails, thumbnails
 
     async def inline(func, *args):
         return func(*args)
 
     monkeypatch.setattr(recorder_mod.asyncio, "to_thread", inline)
-    video = native_video(profile)
+    # The fixture is a synthetic episode, not an Atlas runtime installation.
+    monkeypatch.setattr(recorder_mod, "validate_atlas_episode_entry", lambda _: None)
+    from dataclasses import replace
+    video = replace(native_video(profile), category_path=category, design=design)
     opening = video.edition_path / "config.publication.json"
     original_opening = opening.read_bytes()
-    monkeypatch.setattr(thumbnails, "_package", lambda _: SimpleNamespace(thumbnail=SimpleNamespace(chosen="tabloid")))
+    thumb = SimpleNamespace(
+        chosen="tabloid", kicker="TEST",
+        text_only=SimpleNamespace(lines=["THE FIRST COVER"], highlight="FIRST"),
+        with_image=SimpleNamespace(text="THE SELECTED COVER", image=None, image_side="right"),
+        tabloid=SimpleNamespace(text="THE THIRD COVER", accent="THIRD", image=None,
+                                image_side="right", bullet=""),
+    )
+    monkeypatch.setattr(thumbnails, "_package", lambda _: SimpleNamespace(thumbnail=thumb))
     monkeypatch.setattr(thumbnails, "intro_specs", lambda _: {
+        "A": {"component": "rough.introv1", "params": {"text": "THE FIRST COVER"}},
         "B": {"component": "rough.introv2", "params": {"text": "THE SELECTED COVER"}},
         "C": {"component": "common.tabloid", "params": {"text": "THE ANIMATED OPENING"}},
     })

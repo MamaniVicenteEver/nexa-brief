@@ -43,7 +43,10 @@ async def run(job: Job, niche_cfg: "NicheConfig") -> Job:
         assert_profile_path(record_dir)
     record_dir.mkdir(parents=True, exist_ok=True)
     engine = job.input.recorder_engine_override or niche_cfg.recorder_engine
-    remote = engine == "hyperframes" and settings.effective_hyperframes_target(job.input.render_target) == "vps"
+    legacy_target = settings.hyperframes_render_target if engine == "hyperframes" else "local"
+    remote = settings.effective_recording_target(job.input.render_target, legacy_target=legacy_target) == "vps"
+    if remote and engine != "hyperframes":
+        raise ValueError(f"El grabador {engine} no tiene ejecución VPS. La grabación se ha detenido.")
     slot = nullcontext() if remote else heavy_work_slot("recording", job.job_id)
     async with slot:
         from src.core.nodemotion.service import load_project, materialize

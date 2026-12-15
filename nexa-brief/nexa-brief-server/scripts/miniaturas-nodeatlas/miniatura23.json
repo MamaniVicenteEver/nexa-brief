@@ -1,0 +1,145 @@
+{
+  "id": "miniatura23",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura23",
+    "textos": {
+      "inicio": "ANTES",
+      "fin": "HOY",
+      "sujeto": "DUBÁI"
+    },
+    "imagenes": {
+      "antes": "imagenes/dubai-antes.webp",
+      "despues": "imagenes/dubai-hoy.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#ffd433",
+      "tinta": "#171412"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "antes",
+      "caja": [0,0,54,100],
+      "foco": [0.5,0.07],
+      "filtro": "saturate(.6) contrast(1.08)"
+    },
+    {
+      "tipo": "imagen",
+      "campo": "despues",
+      "caja": [46,0,54,100],
+      "foco": [0.5,0.07],
+      "recorte": [
+        [53.5,0],
+        [100,0],
+        [100,100],
+        [46.5,100]
+      ]
+    },
+    {
+      "tipo": "bloque",
+      "color": "texto",
+      "recorte": [
+        [53,0],
+        [54,0],
+        [47,100],
+        [46,100]
+      ]
+    },
+    {
+      "tipo": "degradado",
+      "vertical": true,
+      "pasos": [
+        [
+          0.45,
+          "#05050400"
+        ],
+        [
+          0.84,
+          "#050504ba"
+        ],
+        [
+          1,
+          "#030306e0"
+        ]
+      ]
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "inicio",
+      "caja": [4,6,23,14],
+      "color": "tinta",
+      "letra": "texto"
+    },
+    {
+      "tipo": "rotulo",
+      "campo": "fin",
+      "caja": [80,6,16,14],
+      "color": "acento",
+      "letra": "tinta"
+    },
+    {
+      "tipo": "texto",
+      "campo": "sujeto",
+      "caja": [10,63,80,31],
+      "alinear": "centro",
+      "sombra": 13,
+      "borde": 7,
+      "maximo": 1.9
+    }
+  ],
+  "guia": {
+    "nombre": "Antes y después",
+    "formato": "16:9",
+    "descripcion": "Dos fotografías se unen por una diagonal. Las etiquetas superiores marcan el sentido del tiempo. El nombre grande sobre ambas identifica qué se transformó.",
+    "usarSi": "El mismo lugar, objeto o paisaje presenta un cambio visible entre dos momentos.",
+    "evitarSi": "Las vistas representan lugares distintos o el cambio depende de una cifra que la foto no muestra.",
+    "adaptacion": "Comprueba fecha, orientación y referencia común de las dos imágenes. Si son recreaciones, identifícalas como tales al describir las fuentes.",
+    "imagenes": {
+      "antes": {
+        "variable": "datos.imagenes.antes",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Imagen de la primera etapa con una referencia fija que sobreviva al cambio.",
+        "consulta": "[lugar] [fecha inicial] archivo vista aérea [hito]",
+        "encuadre": "Encuadre casi cuadrado para la izquierda. Deja el horizonte a media altura, el hito lejos de la diagonal y espacio en la esquina superior izquierda.",
+        "descartarSi": "Solo el tono sepia distingue esta toma de la siguiente o difiere el lugar.",
+        "tamanoObjetivoPx": [1037,1080],
+        "espejoHorizontal": false
+      },
+      "despues": {
+        "variable": "datos.imagenes.despues",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Vista reciente del mismo enclave desde una altura y dirección comparables.",
+        "consulta": "[lugar] [fecha final] vista aérea actual [mismo hito]",
+        "encuadre": "Encuadre casi cuadrado para la derecha. Alinea el horizonte con la primera toma y reserva la zona entre el centro y el margen derecho para el cambio visible.",
+        "descartarSi": "La diferencia se explica por el ángulo de cámara o el rótulo tapa el hito.",
+        "tamanoObjetivoPx": [1037,1080],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "inicio": {
+        "contenido": "Año inicial o ANTES.",
+        "maxCaracteresSugerido": 7
+      },
+      "fin": {
+        "contenido": "Año final u HOY.",
+        "maxCaracteresSugerido": 6
+      },
+      "sujeto": {
+        "contenido": "Nombre común a ambas imágenes.",
+        "maxCaracteresSugerido": 13
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Fondo de la fecha final. Mantén la letra oscura.",
+      "tinta": "Fondo de la primera etiqueta y letras de la segunda. Usa un tono oscuro."
+    },
+    "comprobarA320px": "Identifica el mismo lugar en las dos mitades y entiende el cambio aunque tapes las etiquetas."
+  }
+}

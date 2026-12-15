@@ -43,6 +43,7 @@ interface DraftDto {
   errors: string[];
   inputs: {
     music_asset_id?: string | null;
+    song_info?: { song_name?: string | null; artist?: string | null } | null;
     image_asset_id?: string | null;
     video_asset_id?: string | null;
     template_inputs?: TemplateInputsPayload | null;
@@ -104,6 +105,7 @@ export function mapDraft(dto: DraftDto): Draft {
     errors: dto.errors ?? [],
     inputs: {
       musicAssetId: dto.inputs?.music_asset_id ?? null,
+      songInfo: dto.inputs?.song_info ? { songName: dto.inputs.song_info.song_name ?? "", artist: dto.inputs.song_info.artist ?? "" } : null,
       imageAssetId: dto.inputs?.image_asset_id ?? null,
       videoAssetId: dto.inputs?.video_asset_id ?? null,
       templateInputs: dto.inputs?.template_inputs ?? null,

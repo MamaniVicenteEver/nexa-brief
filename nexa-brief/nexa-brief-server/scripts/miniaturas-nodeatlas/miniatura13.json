@@ -1,0 +1,83 @@
+{
+  "id": "miniatura13",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura13",
+    "textos": {
+      "anio": "1943"
+    },
+    "imagenes": {
+      "fondo": "imagenes/teheran.webp",
+      "retrato": "imagenes/roosevelt.webp"
+    },
+    "colores": {
+      "texto": "#fffdf6",
+      "acento": "#e3211d"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "fondo",
+      "filtro": "sepia(.65) brightness(.46) contrast(1.35)"
+    },
+    {
+      "tipo": "texto",
+      "campo": "anio",
+      "caja": [4,11,92,59],
+      "maximo": 2.1,
+      "alinear": "centro",
+      "sombra": 15
+    },
+    {
+      "tipo": "imagen",
+      "campo": "retrato",
+      "caja": [25,38,51,66],
+      "silueta": true,
+      "sombra": 12
+    }
+  ],
+  "guia": {
+    "nombre": "Año con figura central",
+    "formato": "16:9",
+    "descripcion": "El año cruza todo el ancho del fondo. Un busto frontal nace desde el centro inferior, entre las cifras interiores, como si estuviera delante de ellas.",
+    "usarSi": "La escena es simétrica y el rostro puede quedar entre dos cifras.",
+    "evitarSi": "La silueta es tan ancha que oculta el año.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "fondo": {
+        "variable": "datos.imagenes.fondo",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Interior profundo o fotografía de grupo que sitúe una reunión o decisión.",
+        "consulta": "[evento] [año] interior salón panorámico archivo",
+        "encuadre": "Horizonte nivelado, composición simétrica y periferia reconocible. El filtro oscurece el fondo.",
+        "descartarSi": "Un rostro secundario coincide con la cabeza central o hay reflejos claros tras las cifras.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      },
+      "retrato": {
+        "variable": "datos.imagenes.retrato",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Protagonista de frente, con cabeza estrecha y hombros simétricos.",
+        "consulta": "[nombre] [año] retrato frontal medio cuerpo",
+        "encuadre": "Centra ojos y mentón en la imagen de entrada. Deja los hombros en la base y la coronilla entre las cifras segunda y tercera.",
+        "descartarSi": "Un sombrero ancho, manos elevadas o pelo voluminoso impiden reconocer el año.",
+        "tamanoObjetivoPx": [979,713],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "anio": {
+        "contenido": "Año del acontecimiento con cuatro dígitos. Verifica que coincida con el episodio.",
+        "maxCaracteresSugerido": 4
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Opcional para una parte del año entre asteriscos. Prioriza la lectura uniforme de los dígitos."
+    },
+    "comprobarA320px": "Comprueba el año sin consultar el JSON y confirma que el rostro quede en el centro."
+  }
+}

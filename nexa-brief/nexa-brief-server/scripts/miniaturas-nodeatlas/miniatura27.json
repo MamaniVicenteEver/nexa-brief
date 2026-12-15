@@ -1,0 +1,108 @@
+{
+  "id": "miniatura27",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura27",
+    "textos": {
+      "tiempo": "EL ÚLTIMO DÍA",
+      "lugar": "POMPEYA"
+    },
+    "imagenes": {
+      "escena": "imagenes/pompeya.webp"
+    },
+    "colores": {
+      "texto": "#fff4dc",
+      "acento": "#ffc151"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "imagen",
+      "campo": "escena"
+    },
+    {
+      "tipo": "degradado",
+      "vertical": true,
+      "pasos": [
+        [
+          0.45,
+          "#08030300"
+        ],
+        [
+          0.83,
+          "#060200aa"
+        ],
+        [
+          1,
+          "#020000f5"
+        ]
+      ]
+    },
+    {
+      "tipo": "bloque",
+      "color": "acento",
+      "caja": [13,62,15,0.8]
+    },
+    {
+      "tipo": "bloque",
+      "color": "acento",
+      "caja": [72,62,15,0.8]
+    },
+    {
+      "tipo": "texto",
+      "campo": "tiempo",
+      "caja": [29,57,42,10],
+      "alinear": "centro",
+      "sombra": 13,
+      "borde": 4,
+      "fuente": "Barlow",
+      "color": "acento"
+    },
+    {
+      "tipo": "texto",
+      "campo": "lugar",
+      "caja": [6,71,88,21],
+      "alinear": "centro",
+      "sombra": 13,
+      "borde": 4,
+      "fuente": "serif",
+      "maximo": 1.65
+    }
+  ],
+  "guia": {
+    "nombre": "El último día",
+    "formato": "16:9",
+    "descripcion": "Una escena de gran escala concentra la acción en el centro superior. Dos líneas finas enmarcan el momento decisivo. El nombre del lugar ocupa el pie oscuro como en un cartel de cine.",
+    "usarSi": "Un lugar y un momento decisivo concentran la historia, como una evacuación, un cierre o una erupción.",
+    "evitarSi": "La idea de un final o un límite temporal exagera lo ocurrido.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "escena": {
+        "variable": "datos.imagenes.escena",
+        "transparenciaObligatoria": false,
+        "fondo": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "buscar": "Escena panorámica del acontecimiento desde un punto de vista humano, con una fuente de luz y referencias de escala.",
+        "consulta": "[lugar] [suceso] vista panorámica contraluz arquitectura primer plano",
+        "encuadre": "Acción principal a media anchura y al 35 % de altura. Conserva los laterales como marco y el 45 % inferior oscuro para las dos líneas de texto.",
+        "descartarSi": "La causa del suceso queda debajo de las palabras, hay edificios anacrónicos o la iluminación borra el horizonte.",
+        "tamanoObjetivoPx": [1920,1080],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "tiempo": {
+        "contenido": "Momento o intervalo que el guion documenta. Evita inventar una cuenta atrás.",
+        "maxCaracteresSugerido": 17
+      },
+      "lugar": {
+        "contenido": "Nombre del lugar o protagonista del desenlace.",
+        "maxCaracteresSugerido": 13
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Momento decisivo y líneas laterales. Escoge un tono de la luz principal que contraste con la sombra."
+    },
+    "comprobarA320px": "Comprueba que se distingan tanto el lugar como el acontecimiento, incluso con la línea temporal en pequeño."
+  }
+}

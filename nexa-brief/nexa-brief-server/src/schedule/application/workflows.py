@@ -21,6 +21,7 @@ from src.core.data import collection
 from src.core.explainer.batches import PreparationItem, scheduled_time, submit_batch
 from src.core.explainer.catalog import get_video
 from src.core.explainer.runtime import named_lock
+from src.core.schedule import night_recording
 from src.core.schedule import queue_repository
 from src.core.task_ownership import task_is_owned
 from src.schedule.adapters.agents import start_editorial_workflow
@@ -312,7 +313,8 @@ async def process_workflows(producer, recorder, now: datetime | None = None, pub
     async with named_lock("workflow-dispatch"):
         rows = list_workflows() if legacy is None else collection(LEGACY_WORKFLOWS if legacy else EPISODES).list()
         pending = sorted(rows, key=lambda row: (
-            row.get("record_at") or row.get("created_at", ""), row.get("recording_batch_id") or "",
+            row.get("record_at") or row.get("created_at", ""), row.get("record_initial_at") or "",
+            row.get("recording_batch_id") or "",
             row.get("recording_order", 0)))
         for initial in pending:
             if initial["state"] in {"cancelled", "done", "attention"}:
@@ -382,6 +384,9 @@ async def _process_one(row: dict, recorder, now: datetime, publisher_getter) -> 
         if not row.get("record_at"):
             await _update(key, state="ready")
             return
+    overnight = bool(row.get("overnight"))
+    zone = row.get("timezone") or "America/La_Paz"
+    end = night_recording.window_end(now, zone) if overnight else None
     motion_recording = row.get("motion_draft_id")
     if motion_recording:
         row = await _process_motion_recording(row, now)
@@ -404,18 +409,61 @@ async def _process_one(row: dict, recorder, now: datetime, publisher_getter) -> 
                 row = await _update(key, record_state="done", scheduled_job_id=reusable,
                                     record_finished_at=now.isoformat(), state="rendered")
         if not reusable:
+            if overnight:
+                from src.config.settings import settings
+
+                if settings.effective_recording_target() != "vps":
+                    raise ValueError("La franja nocturna requiere el VPS como destino efectivo.")
+                if video.design != "cara-a-cara" or row["formats"] != ["9x16"]:
+                    raise ValueError("La grabación nocturna de este diseño aún no está verificada.")
+                if end is None or (end - now).total_seconds() < 120:
+                    await _update(key, record_at=night_recording.next_window(now, zone).isoformat(),
+                                  record_initial_at=row.get("record_initial_at") or row["record_at"])
+                    return
+                if any(j.state.value in {"queued", "rendering"} for j in recorder.list_jobs(active=True)):
+                    return
+                if row.get("record_retry_at") and not _due(row["record_retry_at"], now):
+                    return
+                if not await night_recording.vps_ready():
+                    await _update(key, record_retry_at=(now + timedelta(minutes=2)).isoformat(),
+                                  error=night_recording.VPS_UNAVAILABLE)
+                    return
             if any(j.video_id == video.video_id and j.state.value in {"queued", "rendering", "publishing"}
                    for j in recorder.list_jobs(active=True)):
                 # Do not create a duplicate beside a manually started recording.
                 raise ValueError("Este video ya tiene otra grabación activa")
             row = await _update(key, record_state="dispatching", record_started_at=now.isoformat(), state="recording")
-            job = recorder.submit(video, duration="full", publish=False, formats=row["formats"], publication_hold=True)
-            row = await _update(key, record_state="recording", record_job_id=job.job_id)
+            token = night_recording.deadline.set(end)
+            try:
+                job = recorder.submit(video, duration="full", publish=False, formats=row["formats"], publication_hold=True)
+            finally:
+                night_recording.deadline.reset(token)
+            row = await _update(key, record_state="recording", record_job_id=job.job_id, error=None,
+                                record_retry_at=None)
     if not motion_recording and row["record_state"] in {"dispatching", "recording"}:
         job = recorder.get_job(row.get("record_job_id"))
+        if job is None and overnight:
+            from src.schedule.application.recordings import _ready_jobs
+            video = get_video(row["video_id"])
+            existing = _ready_jobs(video, row["formats"], collection("jobs").list()) if video else None
+            if existing:
+                await _update(key, record_state="done", scheduled_job_id=existing,
+                              record_finished_at=now.isoformat(), state="rendered", error=None)
+                return
+            await _update(key, state="scheduled", record_state="scheduled", record_job_id=None,
+                          record_initial_at=row.get("record_initial_at") or row["record_at"],
+                          record_at=night_recording.next_window(now, zone).isoformat(),
+                          error="El servidor reinició la cola. Se retomará en la próxima franja nocturna.")
+            return
         if job is None:
             await _update(key, state="attention", record_state="interrupted",
                 error="El servidor se reinició durante la grabación. Revisa Biblioteca antes de programarla otra vez.")
+            return
+        if (job.state.value == "failed" and overnight
+                and (job.error == night_recording.WINDOW_CLOSED or getattr(job, "retry_private_transport", False))):
+            await _update(key, state="scheduled", record_state="scheduled", record_job_id=None,
+                          record_initial_at=row.get("record_initial_at") or row["record_at"],
+                          record_at=night_recording.next_window(now, zone).isoformat(), error=job.error)
             return
         if job.state.value == "failed":
             await _update(key, state="attention", record_state="failed", error=job.error)

@@ -44,5 +44,51 @@
   "agent_profiles": {
     "narrative": "profiles/narrative.json",
     "voice": "profiles/voices.json"
+  },
+  "youtube_thumbnails": {
+    "category": "node_atlas",
+    "sample_video": "39f7bff9de774c859c3a9b7d541e3770",
+    "sample_fallback": "atlas-economias-demo",
+    "sample_impact": {
+      "time": 46.2
+    },
+    "episode_impact": {
+      "atlas-economias-demo": {
+        "time": 101
+      }
+    },
+    "profile": {
+      "name": "Atlas Cinemático",
+      "font": "Oswald-700.ttf",
+      "font_asset": "nodeatlas/atlas-cinematico/_atlas/assets/fonts/montserrat-normal-900.ttf",
+      "motif": "contour",
+      "colors": {
+        "bg": "#142538",
+        "ink": "#fff1cf",
+        "accent": "#ffbc6a",
+        "headline_red": "#ff636d",
+        "water": "#243e51",
+        "land": "#576969",
+        "border": "#9aa69c"
+      },
+      "cover_style": "cinematic",
+      "brand_corner": "bottom-left",
+      "brand_style": "plate"
+    },
+    "A": {
+      "component": "atlas-cinematico.thumbnailV1",
+      "label": "Atlas Cinemático · Relieve en escena"
+    },
+    "B": {
+      "component": "atlas-cinematico.thumbnailV2",
+      "label": "Atlas Cinemático · Escena y fotografía"
+    },
+    "C": {
+      "component": "atlas-cinematico.thumbnailMap",
+      "label": "Atlas Cinemático · Impacto cinematográfico"
+    },
+    "episode_images": {
+      "atlas-economias-demo": "regional-ile-de-france.jpg"
+    }
   }
 }

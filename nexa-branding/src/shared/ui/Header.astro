@@ -1,7 +1,14 @@
 ---
 import { Menu, Moon, Sun } from '@lucide/astro';
 import Wordmark from './Wordmark.astro';
-import { alternatePath, homePath, text, type Locale } from '@/shared/lib/locale';
+import {
+  alternatePath,
+  homePath,
+  settingsPath,
+  siteLanguages,
+  text,
+  type Locale,
+} from '@/shared/lib/locale';
 interface Props {
   locale: Locale;
 }
@@ -11,31 +18,50 @@ const home = homePath(locale);
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand-link" href={home} aria-label={text(locale, 'NODE · Inicio', 'NODE · Home')}>
+    <a
+      class="brand-link"
+      href={home}
+      aria-label={text(locale, 'NODE · Inicio', 'NODE · Home', 'NODE · Início')}
+    >
       <Wordmark />
     </a>
-    <nav class="desktop-nav" aria-label={text(locale, 'Navegación principal', 'Main navigation')}>
-      <a href={`${home}#red`}>{text(locale, 'La red', 'The network')}</a>
-      <a href={`${home}#canales`}>{text(locale, 'Nuestros canales', 'Our channels')}</a>
-      <a href={`${home}#mirada`}>{text(locale, 'Nuestra mirada', 'Our perspective')}</a>
-      <a href={locale === 'es' ? '/configuracion/' : '/en/settings/'}>
-        {text(locale, 'Configuración', 'Settings')}
+    <nav
+      class="desktop-nav"
+      aria-label={text(locale, 'Navegación principal', 'Main navigation', 'Navegação principal')}
+    >
+      <a href={`${home}#red`}>{text(locale, 'La red', 'The network', 'A rede')}</a>
+      <a href={`${home}#canales`}>
+        {text(locale, 'Nuestros canales', 'Our channels', 'Nossos canais')}
       </a>
+      <a href={`${home}#mirada`}>
+        {text(locale, 'Nuestra mirada', 'Our perspective', 'Nosso olhar')}
+      </a>
+      <a href={settingsPath(locale)}>{text(locale, 'Configuración', 'Settings', 'Configuração')}</a>
     </nav>
     <div class="header-tools">
-      <a
-        class="language-switch"
-        href={alternatePath(Astro.url.pathname)}
-        lang={locale === 'es' ? 'en' : 'es'}
-        aria-label={locale === 'es' ? 'Switch to English' : 'Cambiar a español'}
+      <nav
+        class="site-languages"
+        aria-label={text(locale, 'Idioma del sitio', 'Site language', 'Idioma do site')}
       >
-        {locale === 'es' ? 'EN' : 'ES'}
-      </a>
+        {siteLanguages.map((language) => (
+          <a
+            class="language-switch"
+            href={alternatePath(Astro.url.pathname, language.locale)}
+            hreflang={language.locale}
+            lang={language.locale}
+            aria-label={language.name}
+            aria-current={language.locale === locale ? 'page' : undefined}
+            data-site-language
+          >
+            {language.label}
+          </a>
+        ))}
+      </nav>
       <button
         type="button"
         class="icon-button theme-toggle"
         data-theme-toggle
-        aria-label={text(locale, 'Cambiar tema', 'Change theme')}
+        aria-label={text(locale, 'Cambiar tema', 'Change theme', 'Alterar tema')}
         aria-pressed="false"
       >
         <Moon class="moon-icon" size={18} />
@@ -47,7 +73,7 @@ const home = homePath(locale);
         data-menu-toggle
         aria-controls="mobile-navigation"
         aria-expanded="false"
-        aria-label={text(locale, 'Abrir menú', 'Open menu')}
+        aria-label={text(locale, 'Abrir menú', 'Open menu', 'Abrir menu')}
       >
         <Menu size={21} />
       </button>
@@ -56,15 +82,17 @@ const home = homePath(locale);
   <nav
     id="mobile-navigation"
     class="mobile-nav container"
-    aria-label={text(locale, 'Navegación móvil', 'Mobile navigation')}
+    aria-label={text(locale, 'Navegación móvil', 'Mobile navigation', 'Navegação móvel')}
     hidden
   >
-    <a href={`${home}#red`}>{text(locale, 'La red', 'The network')}</a>
-    <a href={`${home}#canales`}>{text(locale, 'Nuestros canales', 'Our channels')}</a>
-    <a href={`${home}#mirada`}>{text(locale, 'Nuestra mirada', 'Our perspective')}</a>
-    <a href={locale === 'es' ? '/configuracion/' : '/en/settings/'}>
-      {text(locale, 'Configuración', 'Settings')}
+    <a href={`${home}#red`}>{text(locale, 'La red', 'The network', 'A rede')}</a>
+    <a href={`${home}#canales`}>
+      {text(locale, 'Nuestros canales', 'Our channels', 'Nossos canais')}
     </a>
+    <a href={`${home}#mirada`}>
+      {text(locale, 'Nuestra mirada', 'Our perspective', 'Nosso olhar')}
+    </a>
+    <a href={settingsPath(locale)}>{text(locale, 'Configuración', 'Settings', 'Configuração')}</a>
   </nav>
 </header>
 <script>

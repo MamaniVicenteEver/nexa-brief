@@ -1,0 +1,160 @@
+{
+  "id": "miniatura25",
+  "resolucion": [1920,1080],
+  "datos": {
+    "id": "miniatura25",
+    "textos": {
+      "bandoA": "ROMA",
+      "nexo": "VS",
+      "bandoB": "CARTAGO"
+    },
+    "imagenes": {
+      "izquierda": "imagenes/escipion.webp",
+      "derecha": "imagenes/anibal.webp"
+    },
+    "colores": {
+      "texto": "#fffdef",
+      "acento": "#ffcf3d",
+      "ladoA": "#b71f15",
+      "ladoB": "#11456a"
+    }
+  },
+  "capas": [
+    {
+      "tipo": "bloque",
+      "color": "ladoA"
+    },
+    {
+      "tipo": "bloque",
+      "color": "ladoB",
+      "recorte": [
+        [54,0],
+        [100,0],
+        [100,100],
+        [46,100]
+      ]
+    },
+    {
+      "tipo": "bloque",
+      "color": "acento",
+      "recorte": [
+        [53.7,0],
+        [54.3,0],
+        [46.3,100],
+        [45.7,100]
+      ]
+    },
+    {
+      "tipo": "imagen",
+      "campo": "izquierda",
+      "caja": [-2,2,51,101],
+      "silueta": true,
+      "sombra": 22
+    },
+    {
+      "tipo": "imagen",
+      "campo": "derecha",
+      "caja": [51,2,51,101],
+      "silueta": true,
+      "sombra": 22
+    },
+    {
+      "tipo": "degradado",
+      "vertical": true,
+      "pasos": [
+        [
+          0.45,
+          "#05050400"
+        ],
+        [
+          0.84,
+          "#050504ba"
+        ],
+        [
+          1,
+          "#030306e0"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "campo": "nexo",
+      "caja": [42,41,16,20],
+      "alinear": "centro",
+      "sombra": 13,
+      "borde": 10,
+      "color": "acento",
+      "giro": -9
+    },
+    {
+      "tipo": "texto",
+      "campo": "bandoA",
+      "caja": [3,74,42,19],
+      "alinear": "centro",
+      "sombra": 13,
+      "borde": 4,
+      "maximo": 1.7
+    },
+    {
+      "tipo": "texto",
+      "campo": "bandoB",
+      "caja": [53,74,44,19],
+      "alinear": "centro",
+      "sombra": 13,
+      "borde": 4
+    }
+  ],
+  "guia": {
+    "nombre": "Cara a cara",
+    "formato": "16:9",
+    "descripcion": "Dos perfiles a escala similar se miran sobre campos de color opuesto. Una diagonal dorada y un nexo central separan los bandos. Cada nombre queda debajo de su figura.",
+    "usarSi": "Dos bandos, personas o ideas compiten con igual protagonismo.",
+    "evitarSi": "Hay más de dos contendientes o la relación es de colaboración.",
+    "adaptacion": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+    "imagenes": {
+      "izquierda": {
+        "variable": "datos.imagenes.izquierda",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Representante del primer bando orientado a la derecha, con vestuario o rasgos identificables.",
+        "consulta": "[persona A] busto perfil mirando a la derecha alta resolución",
+        "encuadre": "Busto casi cuadrado. Sitúa los ojos en el tercio superior, nariz hacia dentro y hombros hasta la base. Deja espacio frente a la nariz para el nexo.",
+        "descartarSi": "Mira fuera del marco, le falta el perfil o el casco cruza la diagonal.",
+        "tamanoObjetivoPx": [979,1091],
+        "espejoHorizontal": false
+      },
+      "derecha": {
+        "variable": "datos.imagenes.derecha",
+        "transparenciaObligatoria": true,
+        "fondo": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "buscar": "Representante del segundo bando mirando a la izquierda, con escala y luz compatibles con el primero.",
+        "consulta": "[persona B] retrato de perfil izquierdo busto [época]",
+        "encuadre": "Cabeza completa en la mitad derecha. Iguala la altura de los ojos con la primera figura y deja aire sobre la frente.",
+        "descartarSi": "Un rostro parece mucho más pequeño o la nariz queda debajo del nexo.",
+        "tamanoObjetivoPx": [979,1091],
+        "espejoHorizontal": false
+      }
+    },
+    "textos": {
+      "bandoA": {
+        "contenido": "Nombre corto del lado izquierdo.",
+        "maxCaracteresSugerido": 9
+      },
+      "nexo": {
+        "contenido": "Nexo de contraste, normalmente VS.",
+        "maxCaracteresSugerido": 3
+      },
+      "bandoB": {
+        "contenido": "Nombre corto del lado derecho.",
+        "maxCaracteresSugerido": 9
+      }
+    },
+    "colores": {
+      "texto": "Color claro de lectura y contraste del sello cuando lo haya.",
+      "acento": "Línea divisoria y nexo. Usa un color que destaque sobre los dos fondos.",
+      "ladoA": "Fondo del primer perfil. Un tono cálido ayuda a separarlo del segundo.",
+      "ladoB": "Fondo del segundo perfil. Elige un tono frío frente al primero."
+    },
+    "comprobarA320px": "Cada nombre corresponde al perfil que está encima y ambas miradas convergen en el nexo."
+  }
+}

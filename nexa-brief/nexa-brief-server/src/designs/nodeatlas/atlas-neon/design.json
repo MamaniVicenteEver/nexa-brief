@@ -16,5 +16,53 @@
   "agent_category_id": "node_atlas",
   "agent_profiles": {
     "narration": "profiles/narration.json"
+  },
+  "youtube_thumbnails": {
+    "category": "node_atlas",
+    "sample_video": "groenlandia-isla-que-todos-quieren",
+    "sample_fallback": "atlas-demo",
+    "sample_impact": {
+      "time": 3,
+      "beat": 3
+    },
+    "episode_impact": {
+      "ac3103ff00b844fe9e42be0e615b2a78": {
+        "beat": 9,
+        "time": 2.7
+      },
+      "atlas-demo": {
+        "beat": 9,
+        "time": 3.2
+      }
+    },
+    "profile": {
+      "name": "Atlas Neón",
+      "font": "Archivo-900.ttf",
+      "motif": "coast",
+      "colors": {
+        "bg": "#14272d",
+        "ink": "#f7ffff",
+        "accent": "#66e7f0",
+        "headline_red": "#ff636d",
+        "water": "#203f4b",
+        "land": "#37545d",
+        "border": "#80dce0"
+      },
+      "cover_style": "neon",
+      "brand_corner": "bottom-left",
+      "brand_style": "plate"
+    },
+    "A": {
+      "component": "atlas.thumbnailV1",
+      "label": "Atlas Neón · Titular sobre mapa neón"
+    },
+    "B": {
+      "component": "atlas.thumbnailV2",
+      "label": "Atlas Neón · Mapa y protagonista"
+    },
+    "C": {
+      "component": "atlas.thumbnailMap",
+      "label": "Atlas Neón · Impacto geopolítico"
+    }
   }
 }

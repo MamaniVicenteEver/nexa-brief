@@ -4,7 +4,7 @@ import '@/styles/tokens.css';
 import '@/styles/global.css';
 import Header from '@/shared/ui/Header.astro';
 import Footer from '@/shared/ui/Footer.astro';
-import type { Locale } from '@/shared/lib/locale';
+import { alternatePath, siteLanguages, text, type Locale } from '@/shared/lib/locale';
 interface Props {
   title: string;
   description: string;
@@ -22,6 +22,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {siteLanguages.map(({ locale: language }) => (
+      <link
+        rel="alternate"
+        hreflang={language}
+        href={new URL(alternatePath(Astro.url.pathname, language), Astro.site)}
+      />
+    ))}
     <meta name="theme-color" content="#f3f0e8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
@@ -40,7 +47,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#contenido">
-      {locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+      {text(locale, 'Saltar al contenido', 'Skip to content', 'Pular para o conteúdo')}
     </a>
     <Header locale={locale} />
     <main id="contenido">
