@@ -1,0 +1,209 @@
+{
+  "channel": "nodeatlas",
+  "category": "node_atlas",
+  "sourceRevision": "62d46f02923a57ca",
+  "templates": [
+    {
+      "id": "atlas-en-movimiento",
+      "name": "Atlas en Movimiento",
+      "card": "Atlas en Movimiento",
+      "accent": "#DA3B2C",
+      "description": {
+        "es": "Mapas tácticos que explican cambios de territorio, movimientos de unidades y rutas.",
+        "en": "Tactical maps explaining territorial changes, units, and routes.",
+        "pt-BR": "Mapas táticos que explicam mudanças territoriais, unidades e rotas."
+      },
+      "formats": ["16:9", "9:16"],
+      "defaultStyle": "v4-atlas",
+      "styles": [
+        {
+          "id": "clasico",
+          "name": "Clásico",
+          "colors": ["#DA3B2C", "#0B0E10", "#F4F1E9"],
+          "fonts": ["Archivo"]
+        },
+        {
+          "id": "v4-atlas",
+          "name": "V4 · Atlas",
+          "colors": ["#DA3B2C", "#0B0E10", "#F4F1E9"],
+          "fonts": ["Archivo"]
+        },
+        {
+          "id": "v2-mando",
+          "name": "V2 · Mando",
+          "colors": ["#C8372D", "#0B0E10", "#EEF1F3"],
+          "fonts": ["Barlow Condensed", "IBM Plex Mono"]
+        },
+        {
+          "id": "v3-cine",
+          "name": "V3 · Cine",
+          "colors": ["#8EC3E6", "#0B0E10", "#FFFFFF"],
+          "fonts": ["Instrument Serif", "Instrument Sans"]
+        }
+      ],
+      "tile": {
+        "es": "Movim.",
+        "en": "Motion",
+        "pt-BR": "Movim."
+      }
+    },
+    {
+      "id": "atlas-cinematico",
+      "name": "Atlas Cinemático",
+      "card": "Atlas Cinemático",
+      "accent": "#638BB9",
+      "description": {
+        "es": "Relatos geográficos sobre un globo y mapas con cámara en movimiento.",
+        "en": "Geographic stories with a moving camera, globe, and maps.",
+        "pt-BR": "Narrativas geográficas com câmera em movimento, globo e mapas."
+      },
+      "formats": ["16:9", "9:16"],
+      "defaultStyle": "satelite-realista",
+      "styles": [
+        {
+          "id": "satelite-realista",
+          "name": "Satélite realista",
+          "colors": ["#b9d3e1", "#c5dcec", "#f3f7fb", "#e4eff7"],
+          "fonts": ["Montserrat"]
+        },
+        {
+          "id": "satelite-etiquetado",
+          "name": "Satélite etiquetado",
+          "colors": ["#b9d3e1", "#c5dcec", "#f3f7fb", "#e4eff7"],
+          "fonts": ["Montserrat"]
+        },
+        {
+          "id": "satelite-noticiero",
+          "name": "Satélite de noticiero",
+          "colors": ["#b9d3e1", "#c5dcec", "#e5f0f7", "#dcebf3"],
+          "fonts": ["Montserrat"]
+        },
+        {
+          "id": "oscuro",
+          "name": "Oscuro",
+          "colors": ["#101822", "#111e2a", "#354656", "#283b4b"],
+          "fonts": ["Montserrat"]
+        },
+        {
+          "id": "claro",
+          "name": "Claro",
+          "colors": ["#e8e5df", "#c5dcec", "#e5f0f7", "#dcebf3"],
+          "fonts": ["Montserrat"]
+        },
+        {
+          "id": "politico",
+          "name": "Político",
+          "colors": ["#b7d0df", "#c5dcec", "#e5f0f7", "#dcebf3"],
+          "fonts": ["Montserrat"]
+        },
+        {
+          "id": "historico-papel",
+          "name": "Histórico en papel",
+          "colors": ["#d8c6a1", "#d7c8a7", "#efe0bc", "#e0cfaa"],
+          "fonts": ["Montserrat"]
+        },
+        {
+          "id": "espacio",
+          "name": "Espacio",
+          "colors": ["#000000", "#627b99", "#49627d"],
+          "fonts": ["Montserrat"]
+        }
+      ],
+      "tile": {
+        "es": "Cine",
+        "en": "Cinema",
+        "pt-BR": "Cinema"
+      }
+    },
+    {
+      "id": "mapas-satelitales",
+      "name": "Mapas satelitales",
+      "card": "Mapas satelitales",
+      "accent": "#FFD21A",
+      "description": {
+        "es": "Mapas animados con imágenes, marcadores y rutas para explicar fronteras y cambios geográficos.",
+        "en": "Animated maps with images, markers, and routes that explain borders and geographic changes.",
+        "pt-BR": "Mapas animados com imagens, marcadores e rotas para explicar fronteiras e mudanças geográficas."
+      },
+      "formats": ["16:9", "9:16"],
+      "defaultStyle": "dynamic",
+      "styles": [
+        {
+          "id": "documentary",
+          "name": "Documentary",
+          "colors": ["#ffd21a"],
+          "fonts": ["Montserrat"]
+        },
+        {
+          "id": "dynamic",
+          "name": "Dynamic",
+          "colors": ["#ffd21a"],
+          "fonts": ["Archivo"]
+        }
+      ],
+      "tile": {
+        "es": "Satélite",
+        "en": "Satellite",
+        "pt-BR": "Satélite"
+      }
+    },
+    {
+      "id": "sandbox-a476d9552a6cf43f01c78eb8",
+      "name": "Resumen geopolítico · Atlas noticiero",
+      "card": "Atlas noticiero",
+      "accent": "#2684FF",
+      "description": {
+        "es": "Resumen de noticias en un globo 3D con mapas, cifras y rutas.",
+        "en": "News recap on a 3D globe with maps, figures, and routes.",
+        "pt-BR": "Resumo de notícias em um globo 3D com mapas, números e rotas."
+      },
+      "formats": ["16:9", "9:16"],
+      "defaultStyle": "original",
+      "styles": [
+        {
+          "id": "original",
+          "name": "Original",
+          "colors": ["#2f8cff", "#ff3b5c", "#ffd21a"],
+          "fonts": ["Barlow Condensed", "Poppins"]
+        },
+        {
+          "id": "dynamic-news",
+          "name": "Dynamic News",
+          "colors": ["#071B36", "#2684FF", "#EF3340", "#FFD34D"],
+          "fonts": ["Barlow Condensed"]
+        }
+      ],
+      "tile": {
+        "es": "Noticiero",
+        "en": "News",
+        "pt-BR": "Notícias"
+      }
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas · Neón Geopolítica",
+      "card": "Neón Geopolítica",
+      "accent": "#56E2F2",
+      "description": {
+        "es": "Mapas geográficos de alto contraste con países resaltados y rutas.",
+        "en": "High-contrast geographic maps with highlighted countries and routes.",
+        "pt-BR": "Mapas geográficos de alto contraste com países destacados e rotas."
+      },
+      "formats": ["16:9", "9:16"],
+      "defaultStyle": "atlas",
+      "styles": [
+        {
+          "id": "atlas",
+          "name": "Neón",
+          "colors": ["#56e2f2", "#3f3d3b", "#f8f8f8"],
+          "fonts": ["PT Sans Narrow", "Archivo Black", "Archivo"]
+        }
+      ],
+      "tile": {
+        "es": "Neón",
+        "en": "Neon",
+        "pt-BR": "Neon"
+      }
+    }
+  ]
+}

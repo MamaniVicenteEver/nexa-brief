@@ -43,7 +43,7 @@ def _revision(row, session):
     }, sort_keys=True).encode()).hexdigest()
 
 
-def _readiness(row, job, session) -> tuple[str, str | None]:
+def _readiness(row, job, session, sessions=None) -> tuple[str, str | None]:
     from src.core import drafts
 
     if row.get("status") in {"rendering", "queued"}:
@@ -61,10 +61,20 @@ def _readiness(row, job, session) -> tuple[str, str | None]:
                 or session.get("approved_revision") != session["revision"]
                 or not session.get("reviewed_fingerprint")):
             return "needs_review", "Falta aprobar la revisión vigente del promo en Studio."
+    approval = None
+
+    def approved_once(draft):
+        nonlocal approval
+        if approval is None:
+            from src.core.nodemotion.promo.readiness import approved_for_recording
+            approval = (approved_for_recording(draft) if sessions is None else
+                        approved_for_recording(draft, raw_draft=row, sessions=sessions))
+        return approval
+
     try:
         draft = drafts.Draft.model_validate(row)
         saved_job = drafts.Job.model_validate(job)
-        if drafts.can_render(draft, saved_job):
+        if drafts.can_render(draft, saved_job, approval_check=approved_once):
             return "ready", None
     except (OSError, ValueError):
         return "needs_review", "Revisa los archivos del proyecto en Studio."
@@ -73,8 +83,7 @@ def _readiness(row, job, session) -> tuple[str, str | None]:
            for output in drafts.DEFAULT_RECORD_OUTPUTS):
         return "needs_review", "Faltan textos para uno o más destinos."
     if draft.template_id.startswith("promo-") and not draft.original:
-        from src.core.nodemotion.promo.readiness import approved_for_recording
-        if not approved_for_recording(draft):
+        if not approved_once(draft):
             return "needs_review", "La aprobación editorial no corresponde a la revisión vigente o no se puede verificar. Revisa el proyecto en Studio."
     manifest = draft.thumbnails
     if manifest is None or manifest.selected not in ("A", "B"):
@@ -102,8 +111,8 @@ def _formats(niche):
     return ("16x9", "9x16") if niche.has_reels_format() else ("16x9",)
 
 
-def _project(row, category, niche, jobs, session=None):
-    state, reason = _readiness(row, jobs.get(row["draft_id"]) or {}, session)
+def _project(row, category, niche, jobs, session=None, sessions=None):
+    state, reason = _readiness(row, jobs.get(row["draft_id"]) or {}, session, sessions)
     demo = bool(row.get("original"))
     return MotionDraft(
         row["draft_id"], niche.display_name if demo else row.get("name") or niche.display_name,
@@ -144,11 +153,11 @@ def list_drafts():
             niche = get_niche_config(row["niche_id"])
         except (KeyError, ValueError):
             continue
-        yield _project(row, category, niche, jobs, session)
+        yield _project(row, category, niche, jobs, session, sessions)
     for niche, category in demos:
         template = niche.template.template_id
         if original := originals.get(template):
-            yield _project(original, category, niche, jobs)
+            yield _project(original, category, niche, jobs, sessions=sessions)
         else:
             yield MotionDraft(f"demo:{template}", niche.display_name, category, template, "needs_review",
                               None, _formats(niche), None, "Prepara el video original de esta plantilla en Studio.", demo=True)

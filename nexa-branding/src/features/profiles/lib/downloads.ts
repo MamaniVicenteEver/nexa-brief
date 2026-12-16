@@ -1,3 +1,5 @@
+import { avatarFor } from '@/features/avatars/lib/catalog';
+import { bannerURL, formats, hasBanner } from '@/features/banners/lib/catalog';
 import type { Channel, Platform } from '@/features/channels/model/types';
 import type { IdentityLocale } from '@/shared/lib/identity-locale';
 import { getIdentityTranslation } from './description';
@@ -92,6 +94,14 @@ export async function downloadAssignedBanner(
   template: import('@/features/configuration/lib/settings').TemplateId,
 ) {
   const { templateAsset } = await import('@/features/configuration/lib/settings');
+  if (hasBanner(channel.id, template)) {
+    const { width, height } = formats[platform];
+    downloadFile(
+      bannerURL(channel.id, platform),
+      `${channel.id}-${platform}-${width}x${height}.jpg`,
+    );
+    return;
+  }
   const response = await fetch('/banners/youtube/plataformas.json');
   if (!response.ok) throw new Error('Missing platform configuration');
   const data = await response.json();
@@ -113,8 +123,9 @@ export async function downloadAssignedProfile(
   channel: Channel,
   template: import('@/features/configuration/lib/settings').TemplateId,
 ) {
-  if (template === 'default') {
-    downloadFile(channel.medallion, `${channel.id}-perfil.png`);
+  const avatar = avatarFor(channel.id, template);
+  if (template === 'default' || avatar) {
+    downloadFile(avatar?.image ?? channel.medallion, `${channel.id}-perfil.png`);
     return;
   }
   const { templateAsset } = await import('@/features/configuration/lib/settings');

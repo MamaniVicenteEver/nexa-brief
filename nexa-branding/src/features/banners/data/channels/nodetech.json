@@ -1,0 +1,157 @@
+{
+  "name": {
+    "es": "Pulso digital",
+    "en": "Digital pulse",
+    "pt-BR": "Pulso digital"
+  },
+  "brand": "NODE",
+  "topic": "TECH",
+  "palette": {
+    "background": "#0a0a0b",
+    "accent": "#c8ff2e",
+    "title": "#ededea",
+    "subtitle": "#10120b",
+    "label": "#ededea",
+    "ink": "#90918d"
+  },
+  "fonts": {
+    "title": "Inter-900.ttf",
+    "subtitle": "Inter-900.ttf",
+    "label": "jetbrains-mono-600.ttf"
+  },
+  "treatment": {
+    "grain": 6,
+    "contrast": 1.04,
+    "saturation": 0.86,
+    "photoOverlay": { "color": "#080a0e", "opacity": 0.5 },
+    "warmth": 0,
+    "seed": 2026,
+    "titleWeight": 0,
+    "subtitleWeight": 0
+  },
+  "panels": [
+    {
+      "image": "pulso-rough.png",
+      "label": "INNOVACIÓN",
+      "focus": [0.58, 0.405],
+      "zoom": 1,
+      "position": [0.6, 0.4],
+      "tagY": 93,
+      "source": [3, 3, 412, 621]
+    },
+    {
+      "image": "pulso-rough.png",
+      "label": "TECNOLOGÍA",
+      "focus": [0.49, 0.437],
+      "zoom": 1,
+      "position": [0.5, 0.5],
+      "tagY": -88,
+      "source": [421, 3, 412, 621],
+      "labels": {
+        "page": "CHIP"
+      }
+    },
+    {
+      "image": "pulso-rough.png",
+      "label": "IA",
+      "focus": [0.77, 0.35],
+      "zoom": 1,
+      "position": [0.48, 0.46],
+      "tagY": 102,
+      "source": [839, 3, 412, 621],
+      "bleed": [0, 85]
+    },
+    {
+      "image": "pulso-rough.png",
+      "label": "ROBÓTICA",
+      "focus": [0.27, 0.42],
+      "zoom": 1,
+      "position": [0.5, 0.45],
+      "tagY": -96,
+      "source": [3, 630, 412, 621],
+      "bleed": [45, 0]
+    },
+    {
+      "image": "pulso-rough.png",
+      "label": "VIDA DIGITAL",
+      "focus": [0.49, 0.4],
+      "zoom": 1,
+      "position": [0.5, 0.46],
+      "tagY": 80,
+      "source": [421, 630, 412, 621],
+      "labels": {
+        "page": "MÓVIL"
+      }
+    },
+    {
+      "image": "pulso-rough.png",
+      "label": "FUTURO",
+      "focus": [0.57, 0.47],
+      "zoom": 1,
+      "position": [0.47, 0.48],
+      "tagY": -90,
+      "source": [839, 630, 412, 621]
+    }
+  ],
+  "layouts": {
+    "wide": {
+      "logoWidth": 301,
+      "logoHeight": 105,
+      "stroke": 4,
+      "slant": 0.144,
+      "subtitleRatio": 0.75,
+      "axis": 26,
+      "logoGap": 19,
+      "subtitleGap": 17,
+      "subtitleHeight": 64,
+      "edges": [166, 363, 576, 1131, 1344, 1541],
+      "tagHeight": 23,
+      "startCut": -137,
+      "endCut": 136,
+      "anchors": ["right", "left", "right", "right", "right", "left"]
+    },
+    "page": {
+      "slant": 0.115,
+      "logoHeight": 129,
+      "stroke": 5,
+      "subtitleRatio": 0.78,
+      "tagHeight": 27,
+      "axis": 31,
+      "logoWidth": 310,
+      "subtitleHeight": 75,
+      "edges": [173, 370, 565, 1142, 1337, 1534],
+      "anchors": ["right", "left", "right", "right", "right", "left"]
+    },
+    "portrait": {
+      "logoWidth": 616,
+      "logoHeight": 218,
+      "stroke": 7,
+      "subtitleRatio": 0.77,
+      "slant": 0.125,
+      "tagHeight": 47
+    }
+  },
+  "rough": {
+    "grid": {
+      "spacing": 16,
+      "radius": 1.25,
+      "opacity": 0.41
+    },
+    "trace": {
+      "width": 3,
+      "amplitude": 12,
+      "terminal": 5
+    },
+    "sketch": {
+      "color": "#c8ff2e",
+      "opacity": 0.95,
+      "scale": 0.965
+    },
+    "tag": {
+      "background": "#0a0a0b",
+      "marker": "#c8ff2e",
+      "opacity": 0.94
+    },
+    "tapeAngle": -0.024
+  }
+}

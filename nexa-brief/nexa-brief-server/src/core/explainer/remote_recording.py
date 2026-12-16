@@ -102,6 +102,7 @@ async def record(video_id, seconds, formats, notify, output_dir, edition_path, c
     from src.core.explainer.catalog import get_video
     from src.core.explainer.recorder import render_filename
     from src.config.content_paths import content_key
+    from src.core.schedule import recovery
     from src.templates._tools.nodemotion.promo.compiler.render_promo import render_inputs
 
     video = get_video(video_id)
@@ -120,6 +121,9 @@ async def record(video_id, seconds, formats, notify, output_dir, edition_path, c
     options = {"version": 1, "seconds": seconds, "query": query,
                "portrait_player": video.design == "cara-a-cara"}
     use_hyperframes = video.design == "cara-a-cara" and not cards and native is None and formats == ("9x16",)
+    assignment = recovery.attempt.get()
+    if assignment and not use_hyperframes:
+        raise ValueError("La recuperación requiere un video Cara a Cara en 9:16 compatible con HyperFrames.")
     if use_hyperframes and (not video.duration_seconds or not math.isfinite(video.duration_seconds)):
         raise ValueError("No se conoce la duración de la composición Cara a Cara")
     client = PrivateMediaClient()
@@ -129,8 +133,9 @@ async def record(video_id, seconds, formats, notify, output_dir, edition_path, c
         if use_hyperframes:
             duration = min(seconds or video.duration_seconds, video.duration_seconds)
             composition = {"duration": duration, "width": 1080, "height": 1920}
-        await asyncio.to_thread(_write_package, package, folder, audio,
-                                native["config_override"] if native else None, options, composition=composition)
+        if not assignment or not assignment.resume_only:
+            await asyncio.to_thread(_write_package, package, folder, audio,
+                                    native["config_override"] if native else None, options, composition=composition)
         for index, fmt in enumerate(formats, 1):
             notify(f"@@format {fmt} {index} {len(formats)}")
 
@@ -139,7 +144,11 @@ async def record(video_id, seconds, formats, notify, output_dir, edition_path, c
                 notify(f"@@progress {int(progress)} 100")
 
             await client.render(
-                package, output_dir / render_filename(video_id, fmt, seconds),
+                None if assignment and assignment.resume_only else package,
+                output_dir / render_filename(video_id, fmt, seconds),
                 quality="delivery", resolution={"9x16": "portrait", "16x9": "landscape"}[fmt],
                 timeout=settings.nexa_private_media_timeout_seconds, on_status=on_status, verify_video=True,
+                attempt_id=assignment.id if assignment else None,
+                deadline_epoch=int(assignment.deadline.timestamp()) if assignment else None,
+                resume_only=assignment.resume_only if assignment else False,
             )

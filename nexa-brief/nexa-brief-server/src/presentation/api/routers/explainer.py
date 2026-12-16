@@ -395,6 +395,7 @@ def _valid_thumbnails(video: ExplainerVideo) -> ThumbnailsResponse:
             }
             options.append(ThumbnailOptionResponse(
                 option=option, component=spec["component"], params=params, intro_ref=spec["intro_ref"],
+                label=spec.get("label"),
                 preview_url=static_thumbnails.url(video, option, version),
                 url=static_thumbnails.url(video, option, version, exported=True) if exported else None,
             ))

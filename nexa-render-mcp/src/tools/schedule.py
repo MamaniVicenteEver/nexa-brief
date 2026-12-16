@@ -72,6 +72,13 @@ def register(mcp, ctx, backend):
         )
         return _public(result, ctx.store)
 
+    from . import operational_status
+
+    async def fetch_status(params):
+        return await call("schedule:read", "GET", "/status", params=params)
+
+    operational_status.register(mcp, fetch_status)
+
     def image_scope(write=False):
         token = get_access_token()
         narrow = "schedule:image:publish" if write else "schedule:image:read"
@@ -298,7 +305,13 @@ def register(mcp, ctx, backend):
     @mcp.tool(name="schedule_create_recording", annotations=_WRITE)
     @masked_v2
     async def create_recording(request: dict[str, Any]) -> dict:
-        """Plan recording with request_id, candidate_ids, record_at, timezone and formats."""
+        """Plan recording with request_id, candidate_ids, record_at, timezone and formats.
+
+        For a compatible 9:16 VPS render, select overnight=true and schedule at
+        23:00–05:00 local time. Late jobs may use free slots until 06:00 by
+        default. Pass recovery_until as HH:MM to choose another cutoff, or
+        null to wait until the following night after 05:00.
+        """
         return await call(
             "schedule:write", "POST", "/render-batches", body=request_id(request)
         )

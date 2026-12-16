@@ -139,44 +139,11 @@ def check_package(
 
     # ── miniaturas y su título de pareja ──────────────────────────────────────
     text_only = package.thumbnail.text_only
-    n_words = len(words_of(text_only.text))
-    if not _in_range(n_words, thumb_rules.text_only.words):
-        error("thumbnail.text_only", f"{n_words} palabras (deben ser {_range_text(thumb_rules.text_only.words)})")
-    if not _in_range(len(text_only.lines), thumb_rules.text_only.lines):
-        error("thumbnail.text_only", f"{len(text_only.lines)} renglones (deben ser {_range_text(thumb_rules.text_only.lines)})")
-    for line in text_only.lines:
-        if len(line) > thumb_rules.text_only.max_chars_per_line:
-            error("thumbnail.text_only", f"renglón de {len(line)} caracteres (máximo {thumb_rules.text_only.max_chars_per_line}): «{line}»")
     with_image = package.thumbnail.with_image
-    n_words = len(words_of(with_image.text))
-    if not _in_range(n_words, thumb_rules.with_image.words):
-        error("thumbnail.with_image", f"{n_words} palabras (deben ser {_range_text(thumb_rules.with_image.words)})")
-    if with_image.image is None:
-        # las dos opciones tienen que existir: la persona elige con cuál abre el video
-        error("thumbnail.with_image", "falta la foto de la miniatura B (texto + imagen): las dos opciones son obligatorias")
-    else:
-        if not (video_dir / "assets" / "media" / with_image.image).is_file():
-            error("thumbnail.with_image", f"la imagen {with_image.image} no está en assets/media/")
-        elif with_image.image not in _credited_files(video_dir):
-            error("thumbnail.with_image", f"la imagen {with_image.image} no tiene crédito en assets/media/CREDITS.md")
     tabloid = package.thumbnail.tabloid
     tabloid_text = (tabloid.text.strip() if tabloid else "") or text_only.text
-    tabloid_active = tabloid is not None or package.thumbnail.chosen == "tabloid"
-    if tabloid_active:
-        tabloid_words = len(words_of(tabloid_text))
-        if tabloid_words > 6:
-            error("thumbnail.tabloid", f"{tabloid_words} palabras (máximo 6)")
-    if tabloid:
-        if tabloid.image and (tabloid.marker or tabloid.seal) and not tabloid.focus:
-            warning("thumbnail.tabloid.focus", "marcador y sello requieren focus [x, y, r] sobre el recorte visible; se omitirán")
-        for name in ("image", "image_after"):
-            image_name = getattr(tabloid, name)
-            if image_name and not (video_dir / "assets" / "media" / image_name).is_file():
-                error(f"thumbnail.tabloid.{name}", f"la imagen {image_name} no está en assets/media/")
-            elif image_name and image_name not in _credited_files(video_dir):
-                error(f"thumbnail.tabloid.{name}", f"la imagen {image_name} no tiene crédito en assets/media/CREDITS.md")
-        if tabloid.seal and tabloid.seal.casefold() in tabloid.strap.casefold():
-            warning("thumbnail.tabloid.seal", "el sello repite el cintillo")
+    selection = package.recipe_thumbnails
+    tabloid_active = selection is None and (tabloid is not None or package.thumbnail.chosen == "tabloid")
     recorded_story = narrative.recorded(video_dir).narrative_id
     story = None
     if recorded_story:
@@ -185,45 +152,90 @@ def check_package(
         except narrative.NarrativeError as exc:
             error("thumbnail.tabloid", f"no se pudo cargar la narrativa: {exc}")
     thumb_policy = story.thumbnail if story else None
-    try:
-        saved_config = json.loads((video_dir / "assets" / "config.json").read_text(encoding="utf-8"))
-        saved_config = saved_config["configs"][0] if "configs" in saved_config else saved_config
-        saved_manifest = json.loads((video_dir / "manifest.json").read_text(encoding="utf-8"))
-        legacy_ready = (saved_config.get("quality_policy_version", 1) < 2
-                        and saved_manifest.get("status") in ("listo", "renderizado"))
-    except (OSError, ValueError, KeyError, TypeError):
-        legacy_ready = False
-    if thumb_policy and thumb_policy.preferred_option == "C" and package.thumbnail.chosen != "tabloid":
-        error("thumbnail.chosen", "la narrativa amarillista exige la opción C: common.tabloid con dato rojo/amarillo")
-    if thumb_policy and tabloid_active:
-        if thumb_policy.require_bullet:
-            bullet = tabloid.bullet if tabloid else ""
-            nums = numbers_in(bullet)
-            evidence = _bullet_evidence_numbers(video_dir, [])
-            if not nums or (not digit_numbers(bullet) and nums <= {"1"} and "uno" not in bullet.casefold().split()):
-                error("thumbnail.tabloid.bullet", "falta el 20 % rojo/amarillo: agrega un dato real del guion (ejemplo: «250 PUESTOS»)")
-            elif nums - evidence:
-                error("thumbnail.tabloid.bullet", f"cifra {sorted(nums - evidence)} ausente del guion; usa una cifra documentada")
-        if thumb_policy.require_image_review:
-            image_name = (tabloid.image if tabloid else None) or with_image.image
-            reviews = tabloid.image_review if tabloid else []
-            if not image_name or not any(r.image == image_name and r.verdict == "elegida" and r.reason.strip() for r in reviews):
-                report = warning if legacy_ready else error
-                report("thumbnail.tabloid.image_review", "revisa la foto elegida: indica image, verdict elegida y por qué comunica el tema de un vistazo")
-    pairs = [
-        ("thumbnail.text_only", text_only.text, text_only.pair_title),
-        ("thumbnail.with_image", with_image.text, with_image.pair_title),
-    ]
-    if tabloid_active:
-        pairs.append(("thumbnail.tabloid", tabloid_text, tabloid.pair_title if tabloid else "C"))
-    for field, text, pair in pairs:
-        pair_title = titles.option(pair)
-        if pair_title is None:
-            error(field, f"el título de pareja «{pair}» no existe")
-            continue
-        repeated = _shared_words(text, pair_title.text, thumb_rules.min_shared_word_length)
-        if repeated:
-            error(field, f"repite palabras de su título de pareja {pair}: {sorted(repeated)}")
+    if selection is None:
+        n_words = len(words_of(text_only.text))
+        if not _in_range(n_words, thumb_rules.text_only.words):
+            error("thumbnail.text_only", f"{n_words} palabras (deben ser {_range_text(thumb_rules.text_only.words)})")
+        if not _in_range(len(text_only.lines), thumb_rules.text_only.lines):
+            error("thumbnail.text_only", f"{len(text_only.lines)} renglones (deben ser {_range_text(thumb_rules.text_only.lines)})")
+        for line in text_only.lines:
+            if len(line) > thumb_rules.text_only.max_chars_per_line:
+                error("thumbnail.text_only", f"renglón de {len(line)} caracteres (máximo {thumb_rules.text_only.max_chars_per_line}): «{line}»")
+        n_words = len(words_of(with_image.text))
+        if not _in_range(n_words, thumb_rules.with_image.words):
+            error("thumbnail.with_image", f"{n_words} palabras (deben ser {_range_text(thumb_rules.with_image.words)})")
+        if with_image.image is None:
+            # las dos opciones tienen que existir: la persona elige con cuál abre el video
+            error("thumbnail.with_image", "falta la foto de la miniatura B (texto + imagen): las dos opciones son obligatorias")
+        else:
+            if not (video_dir / "assets" / "media" / with_image.image).is_file():
+                error("thumbnail.with_image", f"la imagen {with_image.image} no está en assets/media/")
+            elif with_image.image not in _credited_files(video_dir):
+                error("thumbnail.with_image", f"la imagen {with_image.image} no tiene crédito en assets/media/CREDITS.md")
+        if tabloid_active:
+            tabloid_words = len(words_of(tabloid_text))
+            if tabloid_words > 6:
+                error("thumbnail.tabloid", f"{tabloid_words} palabras (máximo 6)")
+        if tabloid:
+            if tabloid.image and (tabloid.marker or tabloid.seal) and not tabloid.focus:
+                warning("thumbnail.tabloid.focus", "marcador y sello requieren focus [x, y, r] sobre el recorte visible; se omitirán")
+            for name in ("image", "image_after"):
+                image_name = getattr(tabloid, name)
+                if image_name and not (video_dir / "assets" / "media" / image_name).is_file():
+                    error(f"thumbnail.tabloid.{name}", f"la imagen {image_name} no está en assets/media/")
+                elif image_name and image_name not in _credited_files(video_dir):
+                    error(f"thumbnail.tabloid.{name}", f"la imagen {image_name} no tiene crédito en assets/media/CREDITS.md")
+            if tabloid.seal and tabloid.seal.casefold() in tabloid.strap.casefold():
+                warning("thumbnail.tabloid.seal", "el sello repite el cintillo")
+        try:
+            saved_config = json.loads((video_dir / "assets" / "config.json").read_text(encoding="utf-8"))
+            saved_config = saved_config["configs"][0] if "configs" in saved_config else saved_config
+            saved_manifest = json.loads((video_dir / "manifest.json").read_text(encoding="utf-8"))
+            legacy_ready = (saved_config.get("quality_policy_version", 1) < 2
+                            and saved_manifest.get("status") in ("listo", "renderizado"))
+        except (OSError, ValueError, KeyError, TypeError):
+            legacy_ready = False
+        if thumb_policy and thumb_policy.preferred_option == "C" and package.thumbnail.chosen != "tabloid":
+            error("thumbnail.chosen", "la narrativa amarillista exige la opción C: common.tabloid con dato rojo/amarillo")
+        if thumb_policy and tabloid_active:
+            if thumb_policy.require_bullet:
+                bullet = tabloid.bullet if tabloid else ""
+                nums = numbers_in(bullet)
+                evidence = _bullet_evidence_numbers(video_dir, [])
+                if not nums or (not digit_numbers(bullet) and nums <= {"1"} and "uno" not in bullet.casefold().split()):
+                    error("thumbnail.tabloid.bullet", "falta el 20 % rojo/amarillo: agrega un dato real del guion (ejemplo: «250 PUESTOS»)")
+                elif nums - evidence:
+                    error("thumbnail.tabloid.bullet", f"cifra {sorted(nums - evidence)} ausente del guion; usa una cifra documentada")
+            if thumb_policy.require_image_review:
+                image_name = (tabloid.image if tabloid else None) or with_image.image
+                reviews = tabloid.image_review if tabloid else []
+                if not image_name or not any(r.image == image_name and r.verdict == "elegida" and r.reason.strip() for r in reviews):
+                    report = warning if legacy_ready else error
+                    report("thumbnail.tabloid.image_review", "revisa la foto elegida: indica image, verdict elegida y por qué comunica el tema de un vistazo")
+        pairs = [
+            ("thumbnail.text_only", text_only.text, text_only.pair_title),
+            ("thumbnail.with_image", with_image.text, with_image.pair_title),
+        ]
+        if tabloid_active:
+            pairs.append(("thumbnail.tabloid", tabloid_text, tabloid.pair_title if tabloid else "C"))
+        for field, text, pair in pairs:
+            pair_title = titles.option(pair)
+            if pair_title is None:
+                error(field, f"el título de pareja «{pair}» no existe")
+                continue
+            repeated = _shared_words(text, pair_title.text, thumb_rules.min_shared_word_length)
+            if repeated:
+                error(field, f"repite palabras de su título de pareja {pair}: {sorted(repeated)}")
+
+    elif thumb_policy and thumb_policy.require_bullet:
+        evidence = _bullet_evidence_numbers(video_dir, package.sources)
+        if not any(
+            symbols and symbols <= evidence
+            for option in selection.options
+            for text in option.inputs.texts.values()
+            if (symbols := digit_numbers(text))
+        ):
+            error("recipe_thumbnails", "Se requiere una cifra de impacto respaldada por el guion")
 
     # ── Facebook y TikTok/Reels ───────────────────────────────────────────────
     first_line = titles.facebook.first_line
@@ -322,6 +334,9 @@ def check_package(
     ]
     if tabloid_active:
         texts.append(("thumbnail.tabloid", f"{tabloid_text} {tabloid.strap if tabloid else ''} {tabloid.seal if tabloid else ''} {tabloid.tape_text if tabloid else ''} {tabloid.bullet if tabloid else ''} {tabloid.before_label if tabloid else ''} {tabloid.after_label if tabloid else ''}"))
+    if selection:
+        texts.extend((f"recipe_thumbnails.{option.option}.{key}", value)
+                     for option in selection.options for key, value in option.inputs.texts.items())
     for field, text in texts:
         if has_emoji(text):
             error(field, "tiene emojis: los canales no los usan (en ningún texto)")
@@ -342,6 +357,9 @@ def check_package(
         if tabloid:
             promised.extend((f"thumbnail.tabloid.{name}", getattr(tabloid, name)) for name in
                             ("strap", "seal", "tape_text", "bullet", "before_label", "after_label"))
+    if selection:
+        promised.extend((f"recipe_thumbnails.{option.option}.{key}", value)
+                        for option in selection.options for key, value in option.inputs.texts.items())
     for field, text in promised:
         evidence = (_bullet_evidence_numbers(video_dir, package.sources)
                     if field == "thumbnail.tabloid.bullet" and thumb_policy and thumb_policy.require_bullet

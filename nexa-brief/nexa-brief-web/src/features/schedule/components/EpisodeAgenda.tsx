@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { CalendarPlus, ChevronRight, CircleAlert, Film, Search } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { useRealtimeEvent } from "@/features/realtime";
 import { httpClient } from "@/infrastructure/api/http-client";
 import { CategoryReadinessRow } from "./CategoryReadinessRow";
 import { categoryReadinessKey } from "../hooks/useCategoryReadiness";
@@ -55,6 +56,12 @@ type Page = {
   status_counts?: Record<string, number>;
 };
 const BASE = "/api/v1/schedule";
+const IDLE_REFRESH_MS = 120_000;
+const ACTIVE_STATUSES = new Set(["preparing", "recording", "publishing", "running", "active"]);
+
+function hasActiveEpisodes(page?: Page) {
+  return page?.episodes.some((episode) => ACTIVE_STATUSES.has(episode.status)) ?? false;
+}
 const FIELD = "sc-btn";
 const VIDEO_STAGES = [
   ["preparation", "prepare", "prepare_at"], ["recording", "record", "record_at"], ["publication", "publish", "publish_at"],
@@ -116,12 +123,8 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
     queryKey: ["scheduleAgenda", query, category, status, offset, range, day, motionFilter],
     enabled: active && tab === "agenda",
     queryFn: ({ signal }) => httpClient<Page>(`${BASE}/agenda?${params}`, { signal }),
-    refetchInterval: (q) =>
-      q.state.data?.episodes.some((e) =>
-        ["preparing", "recording", "publishing", "running", "active"].includes(e.status),
-      )
-        ? 5000
-        : 15000,
+    staleTime: 5_000,
+    refetchInterval: (q) => hasActiveEpisodes(q.state.data) ? 5_000 : IDLE_REFRESH_MS,
     refetchIntervalInBackground: false,
   });
   const window = timelineWindow(day, timelineMode);
@@ -138,9 +141,17 @@ export function EpisodeAgenda({ showLegacy, active = true, media }: {
       if (category.trim()) search.set("category", category.trim());
       return httpClient<Pick<Page, "episodes" | "total">>(`${BASE}/timeline?${search}`, { signal });
     },
-    refetchInterval: 15000,
+    staleTime: 15_000,
+    refetchInterval: hasActiveEpisodes(agenda.data) ? 15_000 : IDLE_REFRESH_MS,
     refetchIntervalInBackground: false,
   });
+  const refreshSchedule = () => {
+    if (!active || tab !== "agenda") return;
+    void client.invalidateQueries({ queryKey: ["scheduleAgenda"] }, { cancelRefetch: false });
+    void client.invalidateQueries({ queryKey: ["scheduleTimeline"] }, { cancelRefetch: false });
+  };
+  useRealtimeEvent("job_stage_changed", refreshSchedule);
+  useRealtimeEvent("queue_entry_changed", refreshSchedule);
   const detail = useQuery({
     queryKey: ["scheduleEpisode", selected],
     enabled: active && !!selected,

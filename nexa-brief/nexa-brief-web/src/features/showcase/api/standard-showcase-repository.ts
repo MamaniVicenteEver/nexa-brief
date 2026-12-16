@@ -30,6 +30,7 @@ export type ShowcaseEntry = {
   params: Record<string, unknown>;
   example: Record<string, unknown>;
   preview_url: string | null;
+  poster_url?: string | null;
   preview_kind: "iframe" | "image" | "json";
   data?: unknown;
   appearance?: { id: string; revision: string; format: string; [key: string]: unknown } | null;

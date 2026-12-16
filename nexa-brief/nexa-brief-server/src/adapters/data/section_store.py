@@ -62,8 +62,8 @@ class Section:
         return self.read_path(self.path)
 
     def read_collection(self, collection_name: str) -> Any:
-        """Read a fresh collection snapshot from its section."""
-        return self.read()["collections"].get(collection_name, [])
+        """Reuse an unchanged section and return a private snapshot of the collection."""
+        return copy.deepcopy(self._read_cached()["collections"].get(collection_name, []))
 
     def read_collection_projection(self, collection_name: str, fields: tuple[str, ...]) -> list[dict[str, Any]]:
         """Return small field projections, caching the parsed section while unchanged."""
@@ -71,17 +71,16 @@ class Section:
         rows = data["collections"].get(collection_name, [])
         if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
             raise RuntimeError(f"Invalid collection: {collection_name}")
-        return [{field: row.get(field) for field in fields} for row in rows]
+        return copy.deepcopy([{field: row.get(field) for field in fields} for row in rows])
 
     def _read_cached(self) -> dict[str, Any]:
         path = self.path
-        try:
-            stat = path.stat()
-            signature = (stat.st_dev, stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size)
-        except FileNotFoundError:
-            signature = None
-
         with _read_cache_lock:
+            try:
+                stat = path.stat()
+                signature = (stat.st_dev, stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size)
+            except FileNotFoundError:
+                signature = None
             cached = _read_cache.get(path)
             if cached is not None and cached[0] == signature:
                 _read_cache.move_to_end(path)

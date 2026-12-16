@@ -1,3 +1,6 @@
+import { bindTemplateSection } from '@/features/templates/lib/section';
+import { avatarURL } from '@/features/avatars/lib/catalog';
+import { bannerURL, formats, hasBanner } from '@/features/banners/lib/catalog';
 import { channels } from '@/features/channels/model/registry';
 import { platforms, type Channel, type Platform } from '@/features/channels/model/types';
 import {
@@ -135,16 +138,25 @@ export function initializePreview() {
       if (original && custom) {
         original.hidden = choice.banner !== 'default';
         custom.hidden = choice.banner === 'default';
-        if (choice.banner !== 'default')
-          custom.src = templateAsset(channelId, choice.banner, 'banner');
-        else custom.removeAttribute('src');
+        const network = container.dataset.profilePlatform;
+        const designed =
+          hasBanner(channelId, choice.banner) && (network === 'youtube' || network === 'facebook');
+        if (designed) {
+          const [width, height] = formats[network].preview;
+          custom.style.aspectRatio = width + ' / ' + height;
+          custom.style.height = 'auto';
+          custom.src = bannerURL(channelId, network);
+        } else {
+          custom.style.removeProperty('height');
+          custom.style.removeProperty('aspect-ratio');
+          if (choice.banner !== 'default')
+            custom.src = templateAsset(channelId, choice.banner, 'banner');
+          else custom.removeAttribute('src');
+        }
       }
       const avatar = container.querySelector<HTMLImageElement>('.profile-preview__avatar');
       if (avatar)
-        avatar.src =
-          choice.profile === 'default'
-            ? avatar.dataset.originalSrc || ''
-            : templateAsset(channelId, choice.profile, 'perfil');
+        avatar.src = avatarURL(channelId, choice.profile, avatar.dataset.originalSrc || '');
     });
   };
   loadSettings()
@@ -168,8 +180,11 @@ export function initializePreview() {
     url.searchParams.set('red', platform);
     if (identityLocale !== locale || url.searchParams.has('idioma'))
       url.searchParams.set('idioma', identityLocale);
+    if (templates.selected) url.searchParams.set('plantilla', templates.selected);
+    else url.searchParams.delete('plantilla');
     history.replaceState(null, '', url);
   };
+  const templates = bindTemplateSection(dialog, syncUrl);
   const selectPlatform = (next: Platform) => {
     platform = next;
     tabs.forEach((tab) => {
@@ -202,6 +217,7 @@ export function initializePreview() {
     id: string,
     source: HTMLElement | null = null,
     language: IdentityLocale = locale,
+    requestedTemplate = '',
   ) => {
     current = channels.find((channel) => channel.id === id);
     if (!current) return;
@@ -215,13 +231,16 @@ export function initializePreview() {
     if (detail) detail.href = channelPath(id, locale);
     if (!dialog.open) dialog.showModal();
     document.documentElement.classList.add('dialog-open');
+    templates.show(id, requestedTemplate);
     applyVisualSettings();
     selectPlatform(platform);
   };
   document
     .querySelectorAll<HTMLElement>('[data-open-channel]')
     .forEach((button) =>
-      button.addEventListener('click', () => open(button.dataset.openChannel || '', button)),
+      button.addEventListener('click', () =>
+        open(button.dataset.openChannel || '', button, locale, button.dataset.openTemplate),
+      ),
     );
   dialog.querySelector('[data-close-preview]')?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {
@@ -243,6 +262,7 @@ export function initializePreview() {
     url.searchParams.delete('canal');
     url.searchParams.delete('red');
     url.searchParams.delete('idioma');
+    url.searchParams.delete('plantilla');
     history.replaceState(null, '', url);
     trigger?.focus();
   });
@@ -320,7 +340,10 @@ export function initializePreview() {
     if (!current) return;
     try {
       const choice = visualSettings.channels[current.id] || defaultChoice();
-      if (choice.banner !== 'default' && (platform === 'youtube' || platform === 'facebook'))
+      if (
+        hasBanner(current.id, choice.banner) ||
+        (choice.banner !== 'default' && (platform === 'youtube' || platform === 'facebook'))
+      )
         await downloadAssignedBanner(current, platform, choice.banner);
       else await downloadCover(current, platform, identityLocale);
       message('Portada descargada.', 'Cover downloaded.', 'Capa baixada.');
@@ -354,5 +377,11 @@ export function initializePreview() {
   const requested = params.get('red');
   if (platforms.includes(requested as Platform)) platform = requested as Platform;
   const id = params.get('canal');
-  if (id) open(id, null, readIdentityLocale(params.get('idioma')) ?? locale);
+  if (id)
+    open(
+      id,
+      null,
+      readIdentityLocale(params.get('idioma')) ?? locale,
+      params.get('plantilla') ?? '',
+    );
 }

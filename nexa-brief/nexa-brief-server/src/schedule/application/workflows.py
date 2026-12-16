@@ -21,7 +21,7 @@ from src.core.data import collection
 from src.core.explainer.batches import PreparationItem, scheduled_time, submit_batch
 from src.core.explainer.catalog import get_video
 from src.core.explainer.runtime import named_lock
-from src.core.schedule import night_recording
+from src.core.schedule import controlled_recording, recovery
 from src.core.schedule import queue_repository
 from src.core.task_ownership import task_is_owned
 from src.schedule.adapters.agents import start_editorial_workflow
@@ -312,10 +312,8 @@ async def process_workflows(producer, recorder, now: datetime | None = None, pub
     now = now or datetime.now(timezone.utc)
     async with named_lock("workflow-dispatch"):
         rows = list_workflows() if legacy is None else collection(LEGACY_WORKFLOWS if legacy else EPISODES).list()
-        pending = sorted(rows, key=lambda row: (
-            row.get("record_at") or row.get("created_at", ""), row.get("record_initial_at") or "",
-            row.get("recording_batch_id") or "",
-            row.get("recording_order", 0)))
+        reservations = list_workflows() if legacy is not None else rows
+        pending = sorted(rows, key=lambda row: recovery.order_key(row, now))
         for initial in pending:
             if initial["state"] in {"cancelled", "done", "attention"}:
                 if initial["state"] == "cancelled" and initial.get("executor_task_id"):
@@ -327,10 +325,19 @@ async def process_workflows(producer, recorder, now: datetime | None = None, pub
                     if _due(row.get("prepare_at") or row.get("created_at"), now):
                         start_editorial_workflow(row)
                     continue
-                await _process_one(row, recorder, now, publisher_getter)
+                await _process_one(row, recorder, now, publisher_getter, reservations=reservations)
             except Exception as exc:
                 logger.warning("schedule_workflow_failed", workflow_id=initial["workflow_id"], error_type=type(exc).__name__)
                 await _update(initial["workflow_id"], state="attention", error=str(exc)[:1500])
+
+
+def _existing_recording(row, video, attempt_id):
+    from src.schedule.application.recordings import _ready_jobs
+
+    if attempt_id:
+        job = collection("jobs").get(f"explainer-{video.video_id}-{attempt_id}")
+        return _ready_jobs(video, row["formats"], [job]) if job else None
+    return _ready_jobs(video, row["formats"], collection("jobs").list())
 
 
 async def _process_motion_recording(row: dict, now: datetime) -> dict:
@@ -370,7 +377,7 @@ async def _process_motion_recording(row: dict, now: datetime) -> dict:
     return row
 
 
-async def _process_one(row: dict, recorder, now: datetime, publisher_getter) -> None:
+async def _process_one(row: dict, recorder, now: datetime, publisher_getter, *, reservations=()) -> None:
     key = row["workflow_id"]
     if row.get("production_id"):
         production = collection("explainer_productions").get(row["production_id"])
@@ -385,13 +392,12 @@ async def _process_one(row: dict, recorder, now: datetime, publisher_getter) -> 
             await _update(key, state="ready")
             return
     overnight = bool(row.get("overnight"))
-    zone = row.get("timezone") or "America/La_Paz"
-    end = night_recording.window_end(now, zone) if overnight else None
     motion_recording = row.get("motion_draft_id")
     if motion_recording:
         row = await _process_motion_recording(row, now)
-    if not motion_recording and row["record_state"] in {"scheduled", "waiting_preparation"}:
-        if not _due(row.get("record_at"), now):
+    if not motion_recording and row["record_state"] in recovery.OPEN:
+        starting = row["record_state"] in recovery.PENDING
+        if starting and not _due(row.get("record_at"), now):
             return
         video = get_video(row["video_id"])
         if video is None or not video.ready:
@@ -399,71 +405,32 @@ async def _process_one(row: dict, recorder, now: datetime, publisher_getter) -> 
         reusable = row.get("reuse_recording_id")
         if row.get("recording_batch_id"):
             from src.schedule.application.recordings import _ready_jobs, recording_revision
-
             if row.get("recording_revision") != recording_revision(video):
                 raise ValueError("La revisión aprobada cambió; vuelve a elegir el video")
-            if reusable:
+            if starting and reusable:
                 existing = collection("jobs").get(reusable)
                 if not existing or _ready_jobs(video, row["formats"], [existing]) != reusable:
                     raise ValueError("El render reutilizable ya no coincide con la revisión seleccionada")
                 row = await _update(key, record_state="done", scheduled_job_id=reusable,
                                     record_finished_at=now.isoformat(), state="rendered")
-        if not reusable:
-            if overnight:
-                from src.config.settings import settings
-
-                if settings.effective_recording_target() != "vps":
-                    raise ValueError("La franja nocturna requiere el VPS como destino efectivo.")
-                if video.design != "cara-a-cara" or row["formats"] != ["9x16"]:
-                    raise ValueError("La grabación nocturna de este diseño aún no está verificada.")
-                if end is None or (end - now).total_seconds() < 120:
-                    await _update(key, record_at=night_recording.next_window(now, zone).isoformat(),
-                                  record_initial_at=row.get("record_initial_at") or row["record_at"])
-                    return
-                if any(j.state.value in {"queued", "rendering"} for j in recorder.list_jobs(active=True)):
-                    return
-                if row.get("record_retry_at") and not _due(row["record_retry_at"], now):
-                    return
-                if not await night_recording.vps_ready():
-                    await _update(key, record_retry_at=(now + timedelta(minutes=2)).isoformat(),
-                                  error=night_recording.VPS_UNAVAILABLE)
-                    return
+        if overnight and row["record_state"] != "done":
+            if video.design != "cara-a-cara" or row["formats"] != ["9x16"]:
+                raise ValueError("La grabación nocturna de este diseño aún no está verificada.")
+            row = await controlled_recording.process(
+                row, video, recorder, reservations, now, _update, _existing_recording,
+            )
+        elif starting and row["record_state"] != "done":
             if any(j.video_id == video.video_id and j.state.value in {"queued", "rendering", "publishing"}
                    for j in recorder.list_jobs(active=True)):
-                # Do not create a duplicate beside a manually started recording.
                 raise ValueError("Este video ya tiene otra grabación activa")
-            row = await _update(key, record_state="dispatching", record_started_at=now.isoformat(), state="recording")
-            token = night_recording.deadline.set(end)
-            try:
-                job = recorder.submit(video, duration="full", publish=False, formats=row["formats"], publication_hold=True)
-            finally:
-                night_recording.deadline.reset(token)
-            row = await _update(key, record_state="recording", record_job_id=job.job_id, error=None,
-                                record_retry_at=None)
-    if not motion_recording and row["record_state"] in {"dispatching", "recording"}:
+            await _update(key, record_state="dispatching", record_started_at=now.isoformat(), state="recording")
+            job = recorder.submit(video, duration="full", publish=False, formats=row["formats"], publication_hold=True)
+            row = await _update(key, record_state="recording", record_job_id=job.job_id)
+    if not overnight and not motion_recording and row["record_state"] in {"dispatching", "recording"}:
         job = recorder.get_job(row.get("record_job_id"))
-        if job is None and overnight:
-            from src.schedule.application.recordings import _ready_jobs
-            video = get_video(row["video_id"])
-            existing = _ready_jobs(video, row["formats"], collection("jobs").list()) if video else None
-            if existing:
-                await _update(key, record_state="done", scheduled_job_id=existing,
-                              record_finished_at=now.isoformat(), state="rendered", error=None)
-                return
-            await _update(key, state="scheduled", record_state="scheduled", record_job_id=None,
-                          record_initial_at=row.get("record_initial_at") or row["record_at"],
-                          record_at=night_recording.next_window(now, zone).isoformat(),
-                          error="El servidor reinició la cola. Se retomará en la próxima franja nocturna.")
-            return
         if job is None:
             await _update(key, state="attention", record_state="interrupted",
-                error="El servidor se reinició durante la grabación. Revisa Biblioteca antes de programarla otra vez.")
-            return
-        if (job.state.value == "failed" and overnight
-                and (job.error == night_recording.WINDOW_CLOSED or getattr(job, "retry_private_transport", False))):
-            await _update(key, state="scheduled", record_state="scheduled", record_job_id=None,
-                          record_initial_at=row.get("record_initial_at") or row["record_at"],
-                          record_at=night_recording.next_window(now, zone).isoformat(), error=job.error)
+                          error="El servidor se reinició durante la grabación. Revisa Biblioteca antes de programarla otra vez.")
             return
         if job.state.value == "failed":
             await _update(key, state="attention", record_state="failed", error=job.error)

@@ -271,6 +271,16 @@ def chosen_option(video: ExplainerVideo) -> Option:
 
 
 def youtube_specs(video: ExplainerVideo) -> dict[str, dict]:
+    from src.core.thumbnails.catalog import EXCLUDED_CATEGORIES
+
+    if video.category_path.split("/", 1)[0] not in EXCLUDED_CATEGORIES:
+        try:
+            package = _package(video)
+        except (OSError, ValueError):
+            package = None
+        if package is not None and package.recipe_thumbnails is not None:
+            from src.core.thumbnails.proposals import specs
+            return specs(package.recipe_thumbnails)
     category = video.category_path.split("/", 1)[0]
     if category in {"node_motion", "node_actualidad"}:
         return {}

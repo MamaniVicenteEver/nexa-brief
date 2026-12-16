@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
 
 class Episode(BaseModel):
@@ -36,6 +36,7 @@ class Design(BaseModel):
 
 class Entry(BaseModel):
     model_config = ConfigDict(extra="ignore")
+    _poster_source: str | None = PrivateAttr(default=None)
     id: str
     name: str
     label: str
@@ -47,6 +48,7 @@ class Entry(BaseModel):
     params: dict[str, Any] = Field(default_factory=dict)
     example: dict[str, Any] = Field(default_factory=dict)
     preview_url: str | None = None
+    poster_url: str | None = None
     preview_kind: Literal["iframe", "image", "json"]
     data: Any | None = None
     appearance: dict[str, Any] | None = None

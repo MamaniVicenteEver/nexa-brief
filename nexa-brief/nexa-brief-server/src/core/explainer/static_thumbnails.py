@@ -239,6 +239,8 @@ def chosen(video, available, package):
         selection = json.loads(target.read_text()).get("option")
         if selection in available:
             return selection
+    if package is not None and getattr(package, "recipe_thumbnails", None) is not None:
+        return package.recipe_thumbnails.chosen
     preferred = design_overrides(video.design).get("default")
     if preferred in available:
         return preferred
@@ -260,6 +262,14 @@ def _photo_path(video, name):
 
 
 def fingerprint(video, spec):
+    if proposal := spec.get("recipe"):
+        from src.core.thumbnails.proposals import media_path
+
+        digest = hashlib.sha256(proposal.model_dump_json().encode())
+        for filename in proposal.inputs.images.values():
+            stat = media_path(video.path, filename).stat()
+            digest.update(f"{stat.st_size}:{stat.st_mtime_ns}".encode())
+        return digest.hexdigest()[:24]
     # The reference is navigation metadata. Only visual inputs invalidate a cover.
     visual = (spec["layout"], spec["params"])
     digest = hashlib.sha256(json.dumps(visual, sort_keys=True).encode())
@@ -311,6 +321,24 @@ def exported_path(video, option, version):
 
 
 def jpeg(video, spec):
+    if proposal := spec.get("recipe"):
+        from src.core.thumbnails import catalog, render
+        from src.core.thumbnails.proposals import media_path
+
+        version = fingerprint(video, spec)
+        exported = exported_path(video, spec["option"], version)
+        if exported.is_file():
+            return exported.read_bytes()
+        cache = safe(storage(video), f"preview-{spec['option']}-{version}.jpg")
+        if cache.is_file():
+            return cache.read_bytes()
+        if proposal.revision != catalog.revision(proposal.recipe_id):
+            raise ValueError("The saved thumbnail recipe has changed")
+        paths = {key: media_path(video.path, filename) for key, filename in proposal.inputs.images.items()}
+        png = render.render_png(proposal.recipe_id, proposal.inputs.model_dump(exclude_none=True), paths)
+        data = render.encode_image(png)
+        _save_jpeg(cache, data)
+        return data
     for key in ("image", "imageAfter"):
         if name := spec["params"].get(key):
             _photo_path(video, name)

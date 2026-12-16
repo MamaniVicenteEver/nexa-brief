@@ -23,6 +23,7 @@ from src.core.explainer.publishing.checks import check_package
 from src.core.explainer.publishing.package import PublishPackage
 from src.core.explainer.publishing.store import save_package
 from src.core.explainer.publishing.strategies import ActiveStrategies, active_strategies
+from src.core.thumbnails import catalog as thumbnail_catalog, proposals
 
 logger = structlog.get_logger(__name__)
 
@@ -143,7 +144,8 @@ class Tags(_Strict):
 
 class PublicationInput(_Strict):
     titles: Titles = Field(alias="titulos")
-    thumbnail: Thumbnail = Field(alias="miniatura")
+    thumbnail: Thumbnail | None = Field(default=None, alias="miniatura")
+    recipe_thumbnails: proposals.RecipeSelection | None = None
     description: Description = Field(alias="descripcion")
     tags: Tags = Field(alias="etiquetas")
     pinned_comment: str = Field(alias="comentario_fijado", min_length=10, max_length=600)
@@ -304,6 +306,23 @@ def publication_context(root: Path, *, design_id: str, category: str, example_pa
         "categoria": category,
         "reglas": publication_rules(strategies),
         "miniaturas": thumbnail_components(design_id),
+        **({"thumbnail_library": {
+            "tool": "list_thumbnail_recipes",
+            "detail_tool": "get_thumbnail_recipe",
+            "option_count": thumbnail_catalog.option_count(category, design_id),
+            "field": "recipe_thumbnails",
+            "instructions": (
+                "Call list_thumbnail_recipes and open the guide for each distinct recipe you choose. "
+                "Submit recipe_thumbnails instead of miniatura when using those components. "
+                "Use A and B; include C only when the configured option_count is three. "
+                "Fill the editorial text and image fields from this episode. Images use accepted media IDs. "
+                "The existing opening remains part of the storyboard."
+            ),
+            "example": {"chosen": "A", "options": [
+                {"option": "A", "recipe_id": "<first recipe>", "inputs": {"texts": {}, "images": {}}},
+                {"option": "B", "recipe_id": "<second recipe>", "inputs": {"texts": {}, "images": {}}},
+            ]},
+        }} if thumbnail_catalog.scoped_entries(category, design_id) else {}),
         "medios": [{"id": media["id"], "muestra": media.get("muestra", ""), "credito": media.get("credito", ""),
                     "licencia": media.get("licencia", "")} for media in licenses],
         "segmentos": segments,
@@ -376,8 +395,8 @@ def build_package_data(payload: PublicationInput, *, category: str, segment_star
                   research: list[dict], licenses: list[dict]) -> dict:
     """Arma el paquete v2 (datos) a partir de la entrega de la IA y de lo que ya sabe el servidor."""
     thumbnail_data = payload.thumbnail
-    image_thumbnail = thumbnail_data.text_image
-    tabloid = thumbnail_data.tabloid
+    image_thumbnail = thumbnail_data.text_image if thumbnail_data else None
+    tabloid = thumbnail_data.tabloid if thumbnail_data else None
     chapters = []
     opening_start = min(segment_starts.values(), default=0.0)
     for chapter in payload.description.chapters:
@@ -387,6 +406,8 @@ def build_package_data(payload: PublicationInput, *, category: str, segment_star
         # The opening chapter begins at playback time zero, including the lead before the first spoken word.
         chapters.append({"at": _format_mmss(0 if start == opening_start else start), "title": chapter.title})
     chapters = sorted({chapter["at"]: chapter for chapter in chapters}.values(), key=lambda chapter: _parse_seconds(chapter["at"]))
+    if thumbnail_data is None and payload.recipe_thumbnails is None:
+        raise StageError([{"campo": "miniatura", "problema": "thumbnail proposals are required"}])
     thumbnail = {
         "text_only": {"lines": thumbnail_data.text.lines, "highlight": thumbnail_data.text.highlight, "pair_title": thumbnail_data.text.pair},
         "with_image": {"text": image_thumbnail.text, "image": _media_filename(image_thumbnail.image),
@@ -395,6 +416,13 @@ def build_package_data(payload: PublicationInput, *, category: str, segment_star
                        "image_review": [{"image": _media_filename(review.image), "verdict": review.verdict, "reason": review.reason}
                                         for review in image_thumbnail.review]},
         "chosen": THUMBNAIL_CHOICE_FIELDS[thumbnail_data.chosen],
+        "kicker": "",
+    } if thumbnail_data is not None else {
+        "text_only": {"lines": [proposals.headline(payload.recipe_thumbnails.options[0]) or payload.titles.youtube[0].text],
+                      "highlight": "", "pair_title": payload.titles.chosen},
+        "with_image": {"text": payload.titles.youtube[0].text, "image": None, "composition": "",
+                       "pair_title": payload.titles.chosen},
+        "chosen": "text_only",
         "kicker": "",
     }
     if tabloid is not None:
@@ -411,6 +439,8 @@ def build_package_data(payload: PublicationInput, *, category: str, segment_star
         "category": category,
         "preserve_opening": True,
         "thumbnail": thumbnail,
+        **({"recipe_thumbnails": payload.recipe_thumbnails.model_dump(mode="json")}
+           if payload.recipe_thumbnails is not None else {}),
         "titles": {
             "youtube": [{"option": x.option, "text": x.text, "strategy": x.strategy, "emotion": x.emotion}
                         for x in titles_data.youtube],
@@ -498,6 +528,13 @@ async def deliver(producer, record: dict, root: Path, body: dict, *, category: s
             payload = PublicationInput.model_validate(body)
         except ValidationError as exc:
             raise StageError(_validation_errors(exc)) from None
+        if payload.recipe_thumbnails is not None:
+            try:
+                selection = proposals.prepare(root, payload.recipe_thumbnails, category_id=category,
+                                              design_id=design_id, licenses=licenses)
+            except (OSError, ValueError) as exc:
+                raise StageError([{"campo": "recipe_thumbnails", "problema": str(exc)}]) from exc
+            payload = payload.model_copy(update={"recipe_thumbnails": selection})
         data = build_package_data(payload, category=category, segment_starts=segment_starts, research=research, licenses=licenses)
         strategies = strategies or active_strategies(category)
         package, warnings = validate_package(root, data, category=category, duration=duration, strategies=strategies)
@@ -534,9 +571,11 @@ async def _render_thumbnails(producer, production_id: str) -> None:
         async with review.review_lock():
             package = json.loads((root / "publish.json").read_text(encoding="utf-8"))
             hook = getattr(flow.adapter(record), "prepare_publication", None)
-            if hook is not None:
+            recipe_selection = package.get("recipe_thumbnails")
+            if hook is not None and recipe_selection is None:
                 await hook(producer, record, root)
-            options = ("A", "B") + (("C",) if package.get("thumbnail", {}).get("tabloid") else ())
+            options = (tuple(item["option"] for item in recipe_selection["options"]) if recipe_selection else
+                       ("A", "B") + (("C",) if package.get("thumbnail", {}).get("tabloid") else ()))
             video = get_video(record["video_id"])
             if video is None:
                 raise RuntimeError("video not found in the catalog")

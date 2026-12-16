@@ -646,6 +646,40 @@ async def submit_review(production_id: str, body: dict = Body(...)) -> dict:
     return {"job_id": production_id, **data, **flow.brief(fresh, data["etapa"], root=flow.root_of(get_producer(), fresh))}
 
 
+@router.get("/jobs/{production_id}/thumbnail-recipes")
+def list_thumbnail_recipes(production_id: str, scope: Literal["auto", "own", "shared"] = "auto",
+                           format: Literal["16:9", "9:16"] = "16:9") -> dict:
+    from src.core.thumbnails import catalog
+
+    record = _own(production_id)
+    category = record["category_path"].split("/", 1)[0]
+    rows = catalog.scoped_entries(category, record["design"], scope=scope, format=format)
+    return {
+        "category_id": category, "design_id": record["design"], "scope": scope,
+        "option_count": catalog.option_count(category, record["design"]),
+        "count": len(rows), "recipes": [catalog.agent_entry(row) for row in rows],
+    }
+
+
+@router.get("/jobs/{production_id}/thumbnail-recipes/{recipe_id}")
+def get_thumbnail_recipe(production_id: str, recipe_id: str) -> dict:
+    from src.core.thumbnails import catalog
+
+    record = _own(production_id)
+    category = record["category_path"].split("/", 1)[0]
+    try:
+        row = catalog.find(recipe_id)
+        if row not in catalog.scoped_entries(category, record["design"], format=row["format"]):
+            raise ValueError("Unavailable recipe")
+        recipe = catalog.resolve(row["id"])
+    except ValueError as exc:
+        raise HTTPException(404, "Miniatura no disponible para este diseño") from exc
+    return {
+        **catalog.agent_entry(row), "revision": catalog.revision(row["id"]), "guide": recipe["guide"],
+        "example_texts": recipe["inputs"]["texts"],
+    }
+
+
 @router.post("/jobs/{production_id}/publicacion", name="publicacion")
 async def submit_publication(production_id: str, body: dict = Body(...)) -> dict:
     record = _own(production_id)

@@ -275,7 +275,7 @@ def brief_publication(rec, root, *, strategies=None):
     repeats = bool(story and story.checks.pinned_repeats_question and question)
     context['pregunta_final'] = question
     context['comentario_repite_pregunta'] = repeats
-    return {'etapa': 'publicacion', 'instrucciones': 'Prepare titles, thumbnails, description, tags and a pinned comment according to the rules. The server adds credits and chapter times. The example shows only the structure: adjust counts, strategies and tags to the current rules. If pinned_comment_repeats_question (comentario_repite_pregunta in v1) is set, the first question in the pinned comment must exactly match final_question (pregunta_final in v1). If choosing a cover with an image, use an image already present and reviewed in the scenes; the chosen cover will also be the opening.', 'limites': context}
+    return {'etapa': 'publicacion', 'instrucciones': 'Prepare titles, thumbnails, description, tags and a pinned comment according to the rules. The server adds credits and chapter times. The example shows only the structure: adjust counts, strategies and tags to the current rules. If pinned_comment_repeats_question (comentario_repite_pregunta in v1) is set, the first question in the pinned comment must exactly match final_question (pregunta_final in v1). For legacy covers, use an image already present and reviewed in the scenes. For reusable recipes, follow thumbnail_library and use approved episode images.', 'limites': context}
 
 
 async def deliver_publication(producer, rec, body, *, strategies=None):

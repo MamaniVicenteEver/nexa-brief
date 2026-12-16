@@ -169,6 +169,7 @@ export interface ThumbnailsDto {
     url: string | null;
     preview_url?: string | null;
     intro_ref?: string | null;
+    label?: string | null;
   }[];
 }
 
@@ -182,6 +183,7 @@ export function mapThumbnails(dto: ThumbnailsDto | undefined): VideoThumbnails {
       url: o.url && !o.preview_url ? explainerAssetUrl(o.url) : o.url,
       ...(o.preview_url ? { previewUrl: o.preview_url } : {}),
       ...(o.intro_ref ? { introRef: o.intro_ref } : {}),
+      ...(o.label ? { label: o.label } : {}),
     })),
   };
 }

@@ -1,0 +1,215 @@
+---
+import { Download, Maximize2, X } from '@lucide/astro';
+import { text, type Locale } from '@/shared/lib/locale';
+import SocialIcon from '@/shared/ui/SocialIcon.astro';
+import type { Platform } from '@/features/channels/model/types';
+import { formats } from '../lib/catalog';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const tr = (es: string, en: string, pt: string) => text(locale, es, en, pt);
+---
+
+<section
+  class="banners"
+  data-banners
+  hidden
+  aria-label={tr('Portadas por red', 'Covers by platform', 'Capas por rede')}
+>
+  <div class="networks" role="group" aria-label={tr('Red social', 'Platform', 'Rede social')}>
+    {Object.entries(formats).map(([key, format]) => (
+      <button type="button" data-network={key} aria-pressed={key === 'youtube'}>
+        <SocialIcon platform={key as Platform} size={16} />
+        {format.name}
+      </button>
+    ))}
+  </div>
+  <button
+    type="button"
+    class="art"
+    data-zoom
+    aria-label={tr('Ampliar portada', 'Enlarge cover', 'Ampliar capa')}
+  >
+    <img data-banner-art alt="" />
+  </button>
+  <div class="tools">
+    <div class="views" role="group" aria-label={tr('Encuadre', 'Crop', 'Enquadramento')}>
+      <button type="button" data-crop="preview">
+        {tr('Escritorio', 'Desktop', 'Computador')}
+      </button>
+      <button type="button" data-crop="mobile">
+        {tr('Móvil', 'Mobile', 'Celular')}
+      </button>
+      <button type="button" data-crop="full">
+        {tr('Completa', 'Full', 'Completa')}
+      </button>
+    </div>
+    <button type="button" class="expand" data-zoom>
+      <Maximize2 size={15} />
+      {tr('Ampliar', 'Enlarge', 'Ampliar')}
+    </button>
+  </div>
+  <div class="export">
+    <div aria-live="polite">
+      <strong
+        data-kind
+        data-cover={tr('Portada del canal', 'Channel cover', 'Capa do canal')}
+        data-video={tr('Portada de video', 'Video cover', 'Capa de vídeo')}
+      ></strong>
+      <span data-size></span>
+    </div>
+    <a class="button button--secondary button--small" data-jpeg download>
+      <Download size={16} />
+      {tr('Descargar JPG', 'Download JPG', 'Baixar JPG')}
+    </a>
+  </div>
+  <dialog aria-label={tr('Portada ampliada', 'Enlarged cover', 'Capa ampliada')}>
+    <div class="dialog-head">
+      <strong data-heading></strong>
+      <button type="button" data-close aria-label={tr('Cerrar', 'Close', 'Fechar')}>
+        <X size={20} />
+      </button>
+    </div>
+    <img data-banner-art alt="" />
+  </dialog>
+</section>
+<style>
+  .banners {
+    min-width: 0;
+    font-size: var(--text-sm);
+  }
+  .banners [hidden] {
+    display: none;
+  }
+  button {
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-muted);
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 9px;
+    cursor: pointer;
+    border-radius: var(--radius-button);
+  }
+  button:hover,
+  button[aria-pressed='true'] {
+    color: var(--color-action);
+    background: var(--color-page);
+  }
+  .networks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .networks button {
+    flex: 1;
+    border: 1px solid var(--color-border);
+    font-size: 0.8rem;
+  }
+  .networks button[aria-pressed='true'] {
+    background: var(--color-action);
+    color: var(--color-on-action);
+    border-color: var(--color-action);
+  }
+  .art {
+    display: block;
+    width: 100%;
+    padding: 0;
+    cursor: zoom-in;
+    background: var(--color-page);
+    border-radius: 0;
+    overflow: hidden;
+  }
+  img {
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    margin-inline: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+  }
+  .art img {
+    max-width: min(100%, calc(480px * var(--ratio)));
+  }
+  .views,
+  .export,
+  .tools,
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .tools,
+  .export,
+  .dialog-head {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tools {
+    margin-top: 8px;
+  }
+  .tools button {
+    font-size: var(--text-xs);
+  }
+  .views button[aria-pressed='true'] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .expand {
+    margin-left: auto;
+  }
+  .export {
+    margin-top: 8px;
+    padding-block: 14px;
+    border-block: 1px solid var(--color-border);
+  }
+  .export span {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+  dialog {
+    width: 96vw;
+    max-width: 96vw;
+    padding: 0 16px 16px;
+    margin: auto;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 0;
+    border-radius: var(--radius-dialog);
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.76);
+  }
+  dialog img {
+    max-width: min(100%, calc(80svh * var(--ratio)));
+  }
+  .dialog-head {
+    padding-block: 4px;
+  }
+  .dialog-head button {
+    width: 44px;
+  }
+  @media (max-width: 1000px) {
+    .networks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .tools button {
+      padding-inline: 6px;
+    }
+    .export a {
+      width: 100%;
+    }
+  }
+</style>

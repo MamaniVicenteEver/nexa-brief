@@ -153,9 +153,31 @@ class FinalTags(_Strict):
     facebook: list[str] = Field(min_length=1, max_length=4)
 
 
+class ThumbnailRecipeInputs(_Strict):
+    texts: dict[str, str] = Field(default_factory=dict, max_length=30)
+    images: dict[str, str] = Field(default_factory=dict, max_length=12, description="Approved media ID for each image field.")
+    colors: dict[str, str] = Field(default_factory=dict)
+    details: dict[str, bool] = Field(default_factory=dict)
+    framing: dict[str, dict[str, float]] = Field(default_factory=dict)
+    brand: Literal["logo", "text", "none"] | None = None
+
+
+class ThumbnailRecipeOption(_Strict):
+    option: Option
+    recipe_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{0,79}$")
+    inputs: ThumbnailRecipeInputs
+
+
+class ThumbnailRecipeSelection(_Strict):
+    options: list[ThumbnailRecipeOption] = Field(min_length=2, max_length=3)
+    chosen: Option = "A"
+    scope: Literal["auto", "own", "shared"] = "auto"
+
+
 class FinalPublication(_Strict):
     titles: FinalTitles = Field(alias="titulos")
-    thumbnail: FinalThumbnails = Field(alias="miniatura")
+    thumbnail: FinalThumbnails | None = Field(default=None, alias="miniatura")
+    recipe_thumbnails: ThumbnailRecipeSelection | None = None
     description: FinalDescription = Field(alias="descripcion")
     tags: FinalTags = Field(alias="etiquetas")
     pinned_comment: str = Field(alias="comentario_fijado", min_length=10, max_length=600)

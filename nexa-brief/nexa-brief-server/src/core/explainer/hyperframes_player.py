@@ -31,11 +31,11 @@ def composition_html(
 <script>
 (() => {{
   history.replaceState(history.state, "", location.pathname + {search});
-  const started = performance.now();
+  let checksRemaining = 1200;
   const ready = new Promise((resolve, reject) => {{
     const check = () => {{
       if (window.__nexaProtoControl?.setTime) return resolve(window.__nexaProtoControl);
-      if (performance.now() - started > 30000) return reject(new Error("nexa_player_not_ready"));
+      if (--checksRemaining <= 0) return reject(new Error("nexa_player_not_ready"));
       setTimeout(check, 25);
     }};
     check();

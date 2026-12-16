@@ -9,6 +9,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .stages import ThumbnailRecipeSelection
+
 
 class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -164,7 +166,8 @@ class FinalTags(_Strict):
 
 class FinalPublication(_Strict):
     titles: FinalTitles
-    thumbnail: FinalThumbnails
+    thumbnail: FinalThumbnails | None = None
+    recipe_thumbnails: ThumbnailRecipeSelection | None = None
     description: FinalDescription
     tags: FinalTags
     pinned_comment: str = Field(min_length=10, max_length=600)

@@ -176,6 +176,7 @@ export interface VideoThumbnail {
   url: string | null;
   previewUrl?: string;
   introRef?: string;
+  label?: string;
 }
 
 export interface VideoThumbnails {

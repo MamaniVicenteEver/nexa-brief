@@ -1,0 +1,182 @@
+---
+import { Layers } from '@lucide/astro';
+import type { Channel } from '@/features/channels/model/types';
+import { medallionUrl } from '@/shared/lib/images';
+import { text, type Locale } from '@/shared/lib/locale';
+import { templatesFor } from '../lib/catalog';
+
+const { channel, locale } = Astro.props as { channel: Channel; locale: Locale };
+const templates = templatesFor(channel.id);
+const logo = medallionUrl(channel.id);
+const label = text(
+  locale,
+  `Ver opciones de ${channel.name}`,
+  `Show options for ${channel.name}`,
+  `Ver opções de ${channel.name}`,
+);
+---
+
+{templates.length > 1 && (
+  <>
+    <button
+      type="button"
+      class="templates-toggle"
+      data-template-toggle={channel.id}
+      aria-controls={`emblem-templates-${channel.id}`}
+      aria-expanded="false"
+      aria-label={label}
+    >
+      <Layers size={16} />
+    </button>
+    <div
+      id={`emblem-templates-${channel.id}`}
+      class="template-cards"
+      data-template-cards={channel.id}
+      role="group"
+      aria-label={label}
+      hidden
+    >
+      {templates.map((template) => (
+        <button
+          type="button"
+          class="template-card"
+          data-open-channel={channel.id}
+          data-open-template={template.id}
+          aria-label={template.name}
+        >
+          <img src={logo} alt="" width="38" height="38" />
+          {template.tile[locale]}
+        </button>
+      ))}
+    </div>
+  </>
+)}
+<style>
+  .templates-toggle {
+    position: absolute;
+    z-index: 7;
+    top: calc(var(--node-y) + 6%);
+    left: calc(var(--node-x) + 8%);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: #f4f0e6;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .templates-toggle :global(svg) {
+    display: block;
+    box-sizing: content-box;
+    padding: 5px;
+    border: 1px solid #869682;
+    border-radius: var(--radius-button);
+    background: #172a22;
+  }
+  .templates-toggle:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .template-cards {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    pointer-events: none;
+  }
+  .template-cards[hidden] {
+    display: none;
+  }
+  .template-card {
+    position: absolute;
+    top: calc(var(--node-y) + var(--card-y));
+    left: calc(var(--node-x) + var(--card-x));
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    pointer-events: auto;
+    width: clamp(56px, 10%, 76px);
+    aspect-ratio: 1;
+    padding: 3px;
+    border: 1px solid #b9a77f;
+    border-radius: var(--radius-button);
+    color: #f3f0e8;
+    background: #101a15;
+    cursor: pointer;
+    text-align: center;
+    font: inherit;
+    font-size: clamp(0.58rem, 0.8vw, 0.73rem);
+    font-weight: 700;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .template-card img {
+    display: block;
+    width: 72%;
+    height: auto;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+  .template-card:hover,
+  .template-card:focus-visible {
+    background: #26392e;
+  }
+  .template-card:focus-visible,
+  .templates-toggle:focus-visible {
+    outline: 2px solid #f6f3e9;
+    outline-offset: 3px;
+  }
+  .template-card:nth-child(1) {
+    --card-x: -16%;
+    --card-y: -10.5%;
+  }
+  .template-card:nth-child(2) {
+    --card-x: 16%;
+    --card-y: -10.5%;
+  }
+  .template-card:nth-child(3) {
+    --card-x: -16%;
+    --card-y: 4.5%;
+  }
+  .template-card:nth-child(4) {
+    --card-x: 16%;
+    --card-y: 4.5%;
+  }
+  .template-card:nth-child(5) {
+    --card-x: 0%;
+    --card-y: 15%;
+  }
+  @media (max-width: 580px), (hover: none) {
+    .templates-toggle {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .template-cards {
+      inset: auto 5%;
+      top: calc(var(--node-y) + 14%);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .template-card {
+      position: static;
+      width: 100%;
+      transform: none;
+      font-size: clamp(0.56rem, 2.6vw, 0.7rem);
+    }
+  }
+</style>
+<script>
+  import { initializeTemplateCards } from '../lib/cards';
+  initializeTemplateCards();
+</script>

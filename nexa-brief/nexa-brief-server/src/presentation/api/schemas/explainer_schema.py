@@ -62,6 +62,7 @@ class PublishPackageResponse(BaseModel):
 class ThumbnailOptionResponse(BaseModel):
     option: Literal["A", "B", "C"]
     component: str                 # intros A/B del diseño o common.tabloid (C)
+    label: str | None = None
     # params del componente tal como abren el video (mismos que la captura): la web los usa para la vista previa
     params: dict = Field(default_factory=dict)
     url: str | None = None         # captura render/thumbnail-<opción>.jpg (None = todavía no se capturó)

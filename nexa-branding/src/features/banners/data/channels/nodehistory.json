@@ -1,0 +1,84 @@
+{
+  "name": {
+    "es": "Identidad clásica",
+    "en": "Classic identity",
+    "pt-BR": "Identidade clássica"
+  },
+  "brand": "NODE",
+  "topic": "HISTORY",
+  "palette": {
+    "background": "#efdfd2",
+    "accent": "#d73934",
+    "title": "#d73934",
+    "subtitle": "#f7e5db",
+    "label": "#ffffff",
+    "ink": "#503427"
+  },
+  "fonts": {
+    "title": "barlow-condensed-latin-800-normal.woff2",
+    "subtitle": "barlow-latin-500-normal.woff2",
+    "label": "Inter-900.ttf"
+  },
+  "treatment": {
+    "grain": 19,
+    "contrast": 1.12,
+    "saturation": 0.71,
+    "warmth": 0.095,
+    "seed": 1066,
+    "titleWeight": 4,
+    "subtitleWeight": 1.6
+  },
+  "panels": [
+    {
+      "image": "333bc-alejandro.jpg",
+      "label": "333 BC",
+      "focus": [0.437, 0.388],
+      "zoom": 1.55,
+      "position": [0.68, 0.395],
+      "tagY": 89
+    },
+    {
+      "image": "547-justiniano.jpg",
+      "label": "547",
+      "focus": [0.498, 0.217],
+      "zoom": 1.8,
+      "position": [0.62, 0.28],
+      "tagY": 13
+    },
+    {
+      "image": "1191-acre.jpg",
+      "label": "1191",
+      "focus": [0.435, 0.43],
+      "zoom": 1.35,
+      "position": [0.48, 0.43],
+      "tagY": 116
+    },
+    {
+      "image": "1800-napoleon.jpg",
+      "label": "1800",
+      "focus": [0.642, 0.209],
+      "zoom": 1.8,
+      "position": [0.58, 0.32],
+      "tagY": 55
+    },
+    {
+      "image": "1916-somme-film.jpg",
+      "label": "1916",
+      "focus": [0.222, 0.33],
+      "zoom": 1.67,
+      "position": [0.49, 0.51],
+      "tagY": 117,
+      "curve": [16, 82, 142, 170, 162, 90, 45, 22, 20],
+      "soften": 0.5
+    },
+    {
+      "image": "1945-okinawa.jpg",
+      "label": "1945",
+      "focus": [0.54, 0.37],
+      "zoom": 2,
+      "position": [0.46, 0.399],
+      "tagY": -113,
+      "curve": [12, 48, 126, 178, 205, 226, 193, 132, 75]
+    }
+  ]
+}

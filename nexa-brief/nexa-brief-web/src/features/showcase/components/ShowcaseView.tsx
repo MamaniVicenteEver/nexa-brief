@@ -22,8 +22,9 @@ import { ShowcaseStyleContext, ShowcaseStyleControlsContext, type ShowcaseStyles
 import { CatalogFilterButtons, filterChip as chip } from "./CatalogFilterButtons";
 import { LegacyShowcaseView } from "./LegacyShowcaseView";
 import { StandardShowcaseCatalog } from "./StandardShowcaseCatalog";
+import { ThumbnailLibrary } from "./ThumbnailLibrary";
 
-type Section = "produccion" | "prueba" | "library" | "samples";
+type Section = "produccion" | "prueba" | "library" | "thumbnails" | "samples";
 
 function displayDesignId(design: ShowcaseDesign): string {
   // This promoted demo retains its original internal ID; keep its public name
@@ -55,6 +56,11 @@ export function ShowcaseView() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const target = params.get("design");
+    if (params.get("section") === "thumbnails") {
+      autoSectionResolved.current = true;
+      setSection("thumbnails");
+      return;
+    }
     if (target && /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(target)) {
       setChosen(target);
       if (params.has("section")) {
@@ -132,6 +138,15 @@ export function ShowcaseView() {
 
   function selectSection(value: Section) {
     setSection(value);
+    const params = new URLSearchParams(window.location.search);
+    if (value === "thumbnails") {
+      params.set("section", value);
+      params.delete("design");
+    } else if (params.get("section") === "thumbnails") {
+      params.delete("section");
+    }
+    const query = params.toString();
+    window.history.replaceState(null, "", window.location.pathname + (query ? `?${query}` : ""));
     setSearch("");
     setTag("");
     setType("");
@@ -184,6 +199,14 @@ export function ShowcaseView() {
             </button>
             <button
               type="button"
+              aria-pressed={section === "thumbnails"}
+              onClick={() => selectSection("thumbnails")}
+              className={chip}
+            >
+              Miniaturas
+            </button>
+            <button
+              type="button"
               aria-pressed={section === "samples"}
               onClick={() => selectSection("samples")}
               className={chip}
@@ -192,12 +215,12 @@ export function ShowcaseView() {
             </button>
           </div>
         </nav>
-        {base.designs.isPending && (
+        {section !== "thumbnails" && base.designs.isPending && (
           <p role="status" className="text-sm text-nb-ink-soft">
             Cargando diseños…
           </p>
         )}
-        {base.designs.isError && (
+        {section !== "thumbnails" && base.designs.isError && (
           <div className="space-y-2">
             <p role="alert" className="text-sm">
               No se pudieron cargar los diseños: {base.designs.error.message}
@@ -248,6 +271,8 @@ export function ShowcaseView() {
       </section>
       {section === "library" ? (
         <LegacyShowcaseView />
+      ) : section === "thumbnails" ? (
+        <ThumbnailLibrary />
       ) : section === "samples" ? (
         <SamplesSection />
       ) : (

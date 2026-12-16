@@ -1962,11 +1962,11 @@ h2 {
   --mosaic-ground: #172a22;
   position: absolute;
   inset: 0;
-  z-index: 1;
   pointer-events: none;
 }
 .network-mosaic__tile {
   position: absolute;
+  z-index: 1;
   left: var(--tile-x);
   top: var(--tile-y);
   width: var(--tile-w);

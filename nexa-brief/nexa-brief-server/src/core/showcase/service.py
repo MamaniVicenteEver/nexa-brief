@@ -148,6 +148,7 @@ class ShowcaseService:
             seen.add(item.id)
             if item.preview_url:
                 _safe_destination(item.preview_url, design_id)
+                item._poster_source = item.preview_url
                 item.preview_url = _preview_url(design_id, item.id)
         excluded = {"node_motion", "nodemotion", "node_actualidad", "nodeactualidad"}
         category = (design.category_path or design.category).split("/", 1)[0]

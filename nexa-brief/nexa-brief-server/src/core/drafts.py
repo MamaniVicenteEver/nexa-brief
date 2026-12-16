@@ -35,7 +35,7 @@ import uuid
 from collections.abc import Awaitable, Callable
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Callable, Literal
 
 import structlog
 from pydantic import BaseModel, Field
@@ -197,7 +197,7 @@ async def _save_job_async(draft_id: str, job: Job) -> None:
     await _draft_jobs().aput(draft_id, job.model_dump(mode="json"))
 
 
-def can_render(draft: Draft, job: Job | None) -> bool:
+def can_render(draft: Draft, job: Job | None, *, approval_check: Callable[[Draft], bool] | None = None) -> bool:
     """Se graba desde un preview listo o desde un fallo con Job sano guardado.
     `rendered` no se regraba: el video ya está en Biblioteca con ese job_id."""
     if not _has_preview_stage(job) or draft.status in _IN_FLIGHT:
@@ -224,7 +224,7 @@ def can_render(draft: Draft, job: Job | None) -> bool:
         if option is None or not option.text.strip():
             return False
     from src.core.nodemotion.promo.readiness import approved_for_recording
-    return approved_for_recording(draft)
+    return (approval_check or approved_for_recording)(draft)
 
 
 def can_prepare(draft: Draft, job: Job | None) -> bool:

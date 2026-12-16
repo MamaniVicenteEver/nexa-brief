@@ -1,0 +1,152 @@
+--- a/private_media_worker/api.py
++++ b/private_media_worker/api.py
+@@ -73,6 +73,7 @@
+         if raw is None:
+             return {"state": "offline"}
+         status = json.loads(raw)
++        status["pending_jobs"] = sum([await request.app.state.redis.xlen(stream) for stream in STREAMS.values()])
+         for source, target in (
+             ("memory_available_bytes", "memory_available_gib"),
+             ("memory_total_bytes", "memory_total_gib"),
+@@ -126,18 +127,48 @@
+             return {"id": job_id, "state": "queued", "status_url": f"/v1/jobs/{job_id}", "events_url": f"/v1/jobs/{job_id}/events", "result_url": f"/v1/jobs/{job_id}/result"}
+ 
+     @app.post("/v1/renders", status_code=status.HTTP_202_ACCEPTED, dependencies=[Depends(auth)])
+-    async def create_render(request: Request, package: UploadFile = File(...), quality: str = Form(default="draft"), resolution: str = Form(default="")):
++    async def create_render(
++        request: Request, package: UploadFile = File(...), quality: str = Form(default="draft"),
++        resolution: str = Form(default=""), request_id: str | None = Form(default=None),
++        deadline_epoch: int | None = Form(default=None),
++    ):
+         if quality not in PROFILES:
+             raise HTTPException(422, "quality must be draft, looks, or delivery")
+         if resolution not in {"", "portrait", "landscape"}:
+             raise HTTPException(422, "unsupported_resolution")
++        if bool(request_id) != (deadline_epoch is not None) or (
++            request_id is not None and not re.fullmatch(r"[0-9a-f]{32}", request_id)
++        ):
++            raise HTTPException(422, "invalid_recording_attempt")
+         async with admission_lock:
++            if request_id:
++                known = await get_job(request.app.state.redis, request_id)
++                if known:
++                    await package.close()
++                    if (known.get("kind"), known.get("profile"), known.get("resolution"),
++                        known.get("deadline_epoch")) != ("render", quality, resolution, str(deadline_epoch)):
++                        raise HTTPException(409, "recording_attempt_conflict")
++                    return {"id": request_id, "state": known["state"]}
++                if deadline_epoch <= time.time():
++                    await package.close()
++                    raise HTTPException(410, "render_deadline")
++                try:
++                    events = json.loads(settings.audit_log_path.read_text())
++                except FileNotFoundError:
++                    events = []
++                if any(entry.get("job_id") == request_id for entry in events):
++                    await package.close()
++                    raise HTTPException(410, "recording_attempt_finished")
+             if sum([await request.app.state.redis.xlen(stream) for stream in STREAMS.values()]) >= settings.max_pending_jobs:
+                 await package.close()
+                 raise HTTPException(429, "queue_full")
+-            job_id = uuid4().hex
++            job_id = request_id or uuid4().hex
+             job_dir = resolve_job_dir(settings.jobs_root, job_id)
+-            job_dir.mkdir(parents=True, mode=0o700)
++            try:
++                job_dir.mkdir(parents=True, mode=0o700)
++            except FileExistsError:
++                await package.close()
++                raise HTTPException(409, "recording_attempt_incomplete") from None
+             activity_lock = acquire_activity_lock(job_dir)
+             activity_marker = job_dir / ".uploading"
+             try:
+@@ -147,6 +178,10 @@
+                 extract_zip_safely(job_dir / "package.zip", job_dir / "project", max_bytes=settings.max_archive_bytes, max_files=settings.max_archive_files, activity_marker=activity_marker)
+                 (job_dir / "package.zip").unlink(missing_ok=True)
+                 job = {"id": job_id, "kind": "render", "profile": quality, "state": "queued", "phase": "queued", "progress": "0", "input_bytes": str(size), "result_type": "video/mp4", "resolution": resolution}
++                if deadline_epoch is not None:
++                    if deadline_epoch <= time.time():
++                        raise HTTPException(410, "render_deadline")
++                    job["deadline_epoch"] = str(deadline_epoch)
+                 await enqueue(request.app.state.redis, settings, job)
+                 activity_marker.unlink(missing_ok=True)
+             except (ValueError, InvalidArchive) as exc:
+--- a/private_media_worker/worker.py
++++ b/private_media_worker/worker.py
+@@ -22,6 +22,10 @@
+ 
+ PROJECT_ROOT = Path(__file__).resolve().parents[2]
+ CANCEL_POLL_SECONDS = 0.25
++
++
++class RenderDeadline(TimeoutError):
++    """The VPS must release its recording slot at this wall-clock limit."""
+ 
+ 
+ class JobCancelled(Exception):
+@@ -199,6 +203,7 @@
+             if time.monotonic() - last_heartbeat >= 10:
+                 heartbeat = {
+                     "state": "online",
++                    "recovery_protocol": 1,
+                     "active_jobs": len(self.active),
+                     "active_profiles": self.active_profiles.copy(),
+                     "memory_available_bytes": available_memory_bytes(),
+@@ -356,7 +361,16 @@
+             if job["kind"] == "transcription":
+                 outcome = await self.run_transcription(job_id, directory, job)
+             elif job["kind"] == "render":
+-                outcome = await self.run_render(job_id, directory, job)
++                hard_end = job.get("deadline_epoch")
++                if hard_end:
++                    try:
++                        outcome = await asyncio.wait_for(
++                            self.run_render(job_id, directory, job), timeout=max(0.0, float(hard_end) - time.time()),
++                        )
++                    except TimeoutError as exc:
++                        raise RenderDeadline() from exc
++                else:
++                    outcome = await self.run_render(job_id, directory, job)
+             else:
+                 raise RuntimeError("unsupported_job")
+             await self.raise_if_cancelled(job_id)
+@@ -440,14 +454,15 @@
+                 except Exception:
+                     pass
+             raise
+-        except Exception:
++        except Exception as exc:
+             latest = await get_job(self.redis, job_id)
+             if latest and latest.get("state") == "cancel_requested":
+                 await self.finish_cancelled(job_id, latest, directory, started_epoch=started_epoch, started_clock=started_clock)
+             else:
+                 remove_job_dir(self.settings.jobs_root, job_id)
+                 finished_epoch = int(time.time())
+-                terminal = await update_job(self.redis, self.settings, job_id, expected_states={"queued", "running"}, state="failed", phase="failed", progress="100", finished_at=finished_epoch, error_code="processing_failed") or {**job, "started_at": started_epoch, "finished_at": finished_epoch, "state": "failed", "error_code": "processing_failed"}
++                error_code = "render_deadline" if isinstance(exc, RenderDeadline) else "processing_failed"
++                terminal = await update_job(self.redis, self.settings, job_id, expected_states={"queued", "running"}, state="failed", phase="failed", progress="100", finished_at=finished_epoch, error_code=error_code) or {**job, "started_at": started_epoch, "finished_at": finished_epoch, "state": "failed", "error_code": error_code}
+                 try:
+                     append_task_record(self.settings.audit_log_path, task_record(terminal, processing_seconds=time.monotonic() - started_clock, output_bytes=None, media_duration_seconds=None))
+                 except Exception:
+@@ -520,6 +535,9 @@
+         }
+ 
+     async def run_render(self, job_id: str, directory: Path, job: dict[str, str]) -> dict[str, int | float]:
++        hard_end = float(job.get("deadline_epoch") or "inf")
++        if hard_end <= time.time():
++            raise RenderDeadline()
+         project = directory / "project"
+         output = directory / "result.tmp.mp4"
+         task_tmp = directory / ".tmp"
+@@ -554,7 +572,10 @@
+             deadline = loop.time() + self.settings.render_timeout_seconds + 60
+             while not communicate_task.done():
+                 await self.raise_if_cancelled(job_id)
+-                remaining = deadline - loop.time()
++                wall_remaining = hard_end - time.time()
++                if wall_remaining <= 0:
++                    raise RenderDeadline()
++                remaining = min(deadline - loop.time(), wall_remaining)
+                 if remaining <= 0:
+                     raise TimeoutError("render_timeout")
+                 await asyncio.wait({communicate_task}, timeout=min(CANCEL_POLL_SECONDS, remaining))

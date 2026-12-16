@@ -223,7 +223,7 @@ def _finish(job_id, files, metadata):
     }
 
 
-def _profile_job_spec(record, output_root, templates_root, video_index, production_root):
+def _profile_job_spec(record, output_root, templates_root, video_index, production_root, external_render_root):
     """Bundle a profile production and its separately stored rendered videos."""
     job_id = _safe_id(record.get("job_id"))
     production_root = Path(production_root).resolve()
@@ -253,8 +253,6 @@ def _profile_job_spec(record, output_root, templates_root, video_index, producti
         raise ValueError("missing or ambiguous explainer production source")
 
     files = {}
-    expected_v3 = render_root / "videos" / relative.parts[0] / identity
-    expected_v2 = render_root / identity
 
     def reject_links(path, root):
         path, root = Path(path), Path(root)
@@ -268,15 +266,19 @@ def _profile_job_spec(record, output_root, templates_root, video_index, producti
 
     def map_media(value):
         raw = Path(render_root / value[len("/app/output/"):] if value.startswith("/app/output/") else value)
-        reject_links(raw, render_root)
-        path = _map_output(value, render_root)
+        source_root = (external_render_root if external_render_root and raw.is_relative_to(external_render_root)
+                       else render_root)
+        reject_links(raw, source_root)
+        path = _map_output(value, source_root)
+        expected_v3 = source_root / "videos" / relative.parts[0] / identity
+        expected_v2 = source_root / identity
         if not (path.is_relative_to(expected_v3) or path.is_relative_to(expected_v2)):
             raise ValueError("video outside job renders")
         if path.suffix.lower() != ".mp4" or path.stat().st_size == 0:
             raise ValueError("invalid video")
-        if any(part.startswith("preview-") for part in path.relative_to(render_root).parts):
+        if any(part.startswith("preview-") for part in path.relative_to(source_root).parts):
             raise ValueError("preview is not a completed render")
-        target = "output/" + path.relative_to(render_root).as_posix()
+        target = "output/" + path.relative_to(source_root).as_posix()
         _add_file(files, path, target)
         return target
 
@@ -364,11 +366,11 @@ def _profile_job_spec(record, output_root, templates_root, video_index, producti
     })
 
 
-def job_spec(record, output_root, templates_root, video_index, production_root=None):
+def job_spec(record, output_root, templates_root, video_index, production_root=None, *, external_render_root=None):
     if production_root:
         raw_dir = Path(record.get("output_dir") or "")
         if raw_dir.is_absolute() and raw_dir.resolve().is_relative_to(Path(production_root).resolve()):
-            return _profile_job_spec(record, output_root, templates_root, video_index, production_root)
+            return _profile_job_spec(record, output_root, templates_root, video_index, production_root, external_render_root)
     job_id = _safe_id(record.get("job_id"))
     raw_paths = record.get("format_paths") or record.get("file_paths") or {}
     if not isinstance(raw_paths, dict):
@@ -515,7 +517,7 @@ def job_spec(record, output_root, templates_root, video_index, production_root=N
     return _finish(job_id, files, meta)
 
 
-def _cli_profile_spec(event, templates_root, profile_root):
+def _cli_profile_spec(event, templates_root, profile_root, external_render_root):
     if profile_root is None:
         raise ValueError("profile root required for v2 event")
     profile = Path(profile_root).resolve()
@@ -561,9 +563,18 @@ def _cli_profile_spec(event, templates_root, profile_root):
                     and parts[-1] == f"{video_id}-{fmt}.mp4")
         if not (valid_v3 or valid_v2) or any(p.startswith(".") for p in parts):
             raise ValueError("invalid render key")
-        render = _within(profile.joinpath(*parts), profile / "renders")
-        st = render.stat()
-        if st.st_size == 0 or signature["size"] != st.st_size or signature["mtime_ns"] != st.st_mtime_ns:
+        render_roots = [profile / "renders"]
+        if valid_v3 and external_render_root:
+            render_roots.insert(0, external_render_root)
+        for render_root in render_roots:
+            try:
+                render = _within(render_root.joinpath(*parts[1:]), render_root)
+                st = render.stat()
+            except FileNotFoundError:
+                continue
+            if st.st_size and signature["size"] == st.st_size and signature["mtime_ns"] == st.st_mtime_ns:
+                break
+        else:
             raise ValueError("render changed since completion event")
         _add_file(files, render, "output/" + (f"{video_id}-{fmt}.mp4" if valid_v3 else render.name))
     _source_bundle(files, video_dir, source_root, manifest.get("design"), kit_root=templates_root)
@@ -571,9 +582,9 @@ def _cli_profile_spec(event, templates_root, profile_root):
         "event_id": event_id, "finished_at": event.get("finished_at"), "design": manifest.get("design")})
 
 
-def cli_spec(event, templates_root, profile_root=None):
+def cli_spec(event, templates_root, profile_root=None, *, external_render_root=None):
     if event.get("schema_version") in (2, 3):
-        return _cli_profile_spec(event, templates_root, profile_root)
+        return _cli_profile_spec(event, templates_root, profile_root, external_render_root)
     if "schema_version" in event:
         raise ValueError("unsupported event schema")
     event_id = _safe_id(event.get("event_id"))
@@ -626,7 +637,8 @@ def cli_spec(event, templates_root, profile_root=None):
     )
 
 
-def discover(jobs_path, output_root, templates_root, activation, cli_events_dir=None, profile_root=None):
+def discover(jobs_path, output_root, templates_root, activation, cli_events_dir=None, profile_root=None, *,
+             external_render_root=None):
     """Return (specs, errors). No mutation; repeat after errors or app restart."""
     watermark = _stamp(activation) if isinstance(activation, str) else activation
     if watermark.tzinfo is None:
@@ -652,7 +664,8 @@ def discover(jobs_path, output_root, templates_root, activation, cli_events_dir=
         try:
             if _stamp(record.get("updated_at")) < watermark:
                 continue
-            specs.append(job_spec(record, output_root, templates_root, index, production_root))
+            specs.append(job_spec(record, output_root, templates_root, index, production_root,
+                                  external_render_root=external_render_root))
         except (ValueError, OSError, TypeError) as exc:
             errors.append(
                 {"kind": "job", "id": str(record.get("job_id", "")), "error": str(exc)}
@@ -667,7 +680,7 @@ def discover(jobs_path, output_root, templates_root, activation, cli_events_dir=
                     continue
                 if path.stem != event.get("event_id"):
                     raise ValueError("event filename mismatch")
-                specs.append(cli_spec(event, templates_root, profile_root))
+                specs.append(cli_spec(event, templates_root, profile_root, external_render_root=external_render_root))
             except (ValueError, OSError, TypeError, json.JSONDecodeError) as exc:
                 errors.append({"kind": "cli", "id": path.stem, "error": str(exc)})
     return specs, errors

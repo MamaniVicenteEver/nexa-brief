@@ -16,6 +16,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from src.core.thumbnails.proposals import RecipeSelection
+
 SCHEMA_VERSION = 2
 
 OptionId = Literal["A", "B", "C"]
@@ -198,6 +200,7 @@ class PublishPackage(_Piece):
     # Los prototipos aprobados conservan su apertura nativa al preparar miniaturas.
     preserve_opening: bool = False
     thumbnail: Thumbnail
+    recipe_thumbnails: RecipeSelection | None = None
     titles: Titles
     description: Description
     sources: list[str]

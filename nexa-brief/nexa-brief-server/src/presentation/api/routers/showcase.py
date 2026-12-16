@@ -1,6 +1,7 @@
 """API de diseños reutilizables en prueba y en producción."""
 from __future__ import annotations
 
+import asyncio
 import mimetypes
 from typing import Callable, TypeVar
 
@@ -17,6 +18,7 @@ from src.presentation.api.security import require_internal
 
 router = APIRouter(prefix="/showcase/designs", tags=["showcase"])
 T = TypeVar("T")
+_poster_resolver_gate = asyncio.Semaphore(2)
 
 
 def get_showcase_service() -> ShowcaseService:
@@ -64,7 +66,43 @@ def get_design(design_id: str, service: ShowcaseService = Depends(get_showcase_s
 
 @router.get("/{design_id}/catalog", response_model=Catalog)
 def get_catalog(design_id: str, estilo: str | None = None, format: str = "16x9", service: ShowcaseService = Depends(get_showcase_service)):
-    return _call(service.catalog, design_id, estilo, format)
+    from urllib.parse import parse_qs, urlsplit
+    from src.adapters.showcase import posters
+    from src.config.profile_layout import layout_for_settings
+    from src.config.settings import settings
+    from src.core.showcase import poster_index
+
+    catalog = _call(service.catalog, design_id, estilo, format)
+    design = _call(service.get_design, design_id)
+    layout = layout_for_settings(settings)
+    for entry in catalog.entries:
+        source = entry._poster_source
+        if entry.preview_kind != "iframe" or not source:
+            continue
+        query = parse_qs(urlsplit(source).query)
+        # Some adapters rewrite preview parameters. Keep those uncommon variants
+        # on the existing validated resolver rather than guessing their identity.
+        if "p" in query or (not estilo and "estilo" in query):
+            continue
+        target = posters.with_style(source, estilo)
+        path = posters.poster_path(layout.cache_dir, design_id, design.revision, entry.id,
+                                   "16x9", target, engine=design.engine_id)
+        if path.is_file():
+            token = poster_index.register(layout.root, path)
+            entry.poster_url = f"/api/v1/showcase/designs/poster-files/{token}"
+    return catalog
+
+
+@router.get("/poster-files/{token}")
+def prepared_poster(token: str):
+    from src.config.profile_layout import layout_for_settings
+    from src.config.settings import settings
+    from src.core.showcase import poster_index
+
+    path = poster_index.lookup(layout_for_settings(settings).root, token)
+    if path is None or not path.is_file():
+        raise HTTPException(status_code=404, detail="Miniatura no disponible")
+    return FileResponse(path, media_type="image/webp", headers={"Cache-Control": "private, no-cache"})
 
 
 @router.get("/{design_id}/styles")
@@ -149,6 +187,12 @@ async def poster(design_id: str, request: Request, entry: str, format: str = "16
                  estilo: str | None = None, retry: bool = False,
                  service: ShowcaseService = Depends(get_showcase_service)):
     """Serve precomputed posters; browsing never starts a renderer."""
+    async with _poster_resolver_gate:
+        return await asyncio.to_thread(_resolve_legacy_poster, service, design_id, entry, format, estilo)
+
+
+def _resolve_legacy_poster(service: ShowcaseService, design_id: str, entry: str, format: str,
+                           estilo: str | None):
     from src.adapters.showcase import posters
     from src.config.profile_layout import layout_for_settings
     from src.config.settings import settings
@@ -158,7 +202,6 @@ async def poster(design_id: str, request: Request, entry: str, format: str = "16
         raise HTTPException(status_code=422, detail="Solo se almacenan miniaturas 16:9")
     target = _styled_target(service, design_id, entry, format, estilo)
     layout = layout_for_settings(settings)
-    import asyncio
     path = posters.poster_path(layout.cache_dir, design_id, design.revision, entry, format, target,
                                engine=design.engine_id)
     if path.is_file():
@@ -167,7 +210,7 @@ async def poster(design_id: str, request: Request, entry: str, format: str = "16
                                                      target, engine=design.engine_id)
     if previous_style and previous_style.is_file():
         return FileResponse(previous_style, media_type="image/webp", headers={"Cache-Control": "private, no-cache"})
-    source = await asyncio.to_thread(posters.source_revision, settings.templates_dir, layout.sandbox_dir, design.engine_id, target)
+    source = posters.source_revision(settings.templates_dir, layout.sandbox_dir, design.engine_id, target)
     revision = design.revision + source
     recoverable = (
         (posters.revision_scoped_poster_path(layout.cache_dir, design_id, revision, entry, format, target,

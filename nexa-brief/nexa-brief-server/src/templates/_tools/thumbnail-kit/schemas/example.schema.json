@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Thumbnail recipe example",
+  "type": "object",
+  "required": ["inputs"],
+  "properties": {
+    "inputs": {
+      "type": "object",
+      "required": ["id", "texts", "images"],
+      "properties": {
+        "id": {"type": "string"},
+        "texts": {"type": "object", "additionalProperties": {"type": "string"}},
+        "images": {"type": "object", "additionalProperties": {"type": "string"}},
+        "colors": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^#[a-fA-F0-9]{6}$"}}
+      }
+    },
+    "examples": {"type": "array"}
+  }
+}

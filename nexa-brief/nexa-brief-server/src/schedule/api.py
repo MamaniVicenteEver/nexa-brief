@@ -16,6 +16,7 @@ from src.schedule.application import agenda, inventory, publications, recordings
 from src.schedule.image_api import router as image_router
 from src.schedule.language_api import build_router as language_router
 from src.presentation.api.routers.video_series import build_router as video_series_router
+from src.core.schedule.concurrent_reads import ConcurrentReads
 from src.schedule.auth import require_editorial_operator, require_publication, require_schedule
 from src.editorial.executor import editorial_capabilities, executor_path
 from src.editorial.capabilities import video_design, video_catalog
@@ -112,6 +113,13 @@ def build_workflow_router(get_producer: Callable[[], ExplainerProducer], get_rec
     if get_publisher is None:
         from src.adapters.publishing.factory import get_publisher_facade as get_publisher
     router = APIRouter(dependencies=[Depends(require_schedule)])
+    concurrent_reads = ConcurrentReads()
+
+    def shared_agenda(**kwargs):
+        return agenda.list_agenda(recorder=get_recorder(), **kwargs)
+
+    def shared_category_counts():
+        return inventory.category_counts(recorder=get_recorder())
     router.include_router(image_router)
     router.include_router(language_router(get_publisher))
     router.include_router(video_series_router(get_publisher))
@@ -163,13 +171,34 @@ def build_workflow_router(get_producer: Callable[[], ExplainerProducer], get_rec
                           limit: Annotated[int, Query(ge=1, le=200)] = 50) -> agenda.Agenda:
         if from_at and until_at and from_at >= until_at:
             raise HTTPException(422, detail="El inicio del período debe ser anterior al final")
-        return await asyncio.to_thread(agenda.list_agenda, query=query, status=status or None,
+        return await concurrent_reads.run(shared_agenda, query=query, status=status or None,
             category=category or None, from_at=from_at, until_at=until_at, undated=undated, offset=offset, limit=limit,
-            recorder=get_recorder(), actionable=actionable, demo=demo)
+            actionable=actionable, demo=demo)
+
+    @router.get("/status")
+    async def get_operational_status(
+        category: Annotated[str | None, Query(max_length=100)] = None,
+        from_at: Annotated[AwareDatetime | None, Query(alias="from")] = None,
+        until_at: Annotated[AwareDatetime | None, Query(alias="to")] = None,
+        limit: Annotated[int, Query(ge=1, le=100)] = 25,
+    ) -> dict:
+        from src.core.data import collection
+        from src.core.schedule import controlled_recording, operational_status
+
+        try:
+            vps = await controlled_recording.worker_health()
+            return await asyncio.to_thread(
+                lambda: operational_status.report(
+                    workflows.list_workflows(), collection("queue_entries").list(), collection("jobs").list(),
+                    start=from_at, end=until_at, category=category, limit=limit, vps=vps,
+                ),
+            )
+        except ValueError as exc:
+            raise HTTPException(422, detail=str(exc)) from exc
 
     @router.get("/category-counts")
     async def category_counts() -> inventory.CategoryCounts:
-        return await asyncio.to_thread(inventory.category_counts, get_recorder())
+        return await concurrent_reads.run(shared_category_counts)
 
     @router.get("/timeline")
     async def read_timeline(
@@ -180,7 +209,7 @@ def build_workflow_router(get_producer: Callable[[], ExplainerProducer], get_rec
     ) -> timeline.Timeline:
         if from_at >= until_at:
             raise HTTPException(422, detail="El inicio del período debe ser anterior al final")
-        return await asyncio.to_thread(timeline.list_timeline, from_at, until_at, query=query,
+        return await concurrent_reads.run(timeline.list_timeline, start=from_at, end=until_at, query=query,
                                        category=category or None, limit=limit)
 
     @router.get("/episodes/{episode_id}")

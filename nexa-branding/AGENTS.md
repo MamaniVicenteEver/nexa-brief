@@ -11,3 +11,9 @@
 - Al cambiar un PNG de medallón, actualizar también src/assets/medallions/<id>.png para que Astro regenere el WebP.
 - Ejecutar npm run check, npm test y npm run build; revisar escritorio, móvil, teclado y descargas cuando cambie la interfaz.
 - No hacer commit ni push salvo solicitud explícita. No modificar la aplicación Nexa Brief ni sus túneles al trabajar en branding.
+
+## Perfiles y portadas de Configuración
+
+- Para una imagen de perfil entra en [avatars/AGENTS.md](src/features/avatars/AGENTS.md). Para una portada entra en [banners/AGENTS.md](src/features/banners/AGENTS.md).
+- Desde nexa-branding, ejecuta `node scripts/visual-prompt.mjs perfil nodeatlas` o `node scripts/visual-prompt.mjs banner nodeatlas`. Sustituye nodeatlas por el id del catálogo. Los JSON de `src/features/channels/data/visual-drafts/` son propuestas de trabajo.
+- NODEHISTORY y NODETECH tienen ambas identidades publicadas. Para revisar la combinación usa `/configuracion/?canal=nodetech&portada=v1&perfil=v1`. Cambiar la selección compartida requiere Guardar cambios.

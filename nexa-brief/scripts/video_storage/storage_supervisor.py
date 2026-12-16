@@ -103,15 +103,28 @@ def reap_workspaces(roots, min_age=600):
     return removed
 
 
-def cycle(config):
-    profile = Path(config["profile"])
-    legacy_queue = profile / "data/video_backups"
-    queue = legacy_queue
+def profile_schema(profile):
     manifest = profile / "profile.json"
     version = json.loads(manifest.read_text()).get("schema_version") if manifest.exists() else 1
     if type(version) is not int or version not in (1, 2, 3):
         raise ValueError("unsupported profile schema")
+    return version
+
+
+def cleanup_workspaces(profile, templates, version):
+    roots = [profile / ("renders" if version >= 2 else "output"), templates]
+    if version >= 2:
+        roots.append(profile / ".system/runtime")
+    return reap_workspaces(roots)
+
+
+def cycle(config, *, clean=True):
+    profile = Path(config["profile"])
+    legacy_queue = profile / "data/video_backups"
+    queue = legacy_queue
+    version = profile_schema(profile)
     output_root = profile / ("renders" if version >= 2 else "output")
+    external_render_root = Path(config["external_render_root"]) if config.get("external_render_root") else None
     db_queue = profile / ".system/runtime/video_backups" if version >= 2 else queue
     if version >= 3:
         queue = db_queue
@@ -134,6 +147,7 @@ def cycle(config):
             activation,
             queue / "events",
             profile_root=profile if version >= 2 else None,
+            external_render_root=external_render_root,
         )
         errors.extend(discovery_errors)
         for spec in specs:
@@ -156,14 +170,14 @@ def cycle(config):
             Path(config["mount"]),
             config["uuid"],
             [output_root, profile / "data", Path(config["templates"])] +
-            ([profile / "productions", profile / "resources"] if version >= 2 else []),
+            ([profile / "productions", profile / "resources"] if version >= 2 else []) +
+            ([external_render_root] if external_render_root else []),
         )
     except BlockingIOError:
         pass
     except Exception as exc:
         worker_error = type(exc).__name__
-    removed = reap_workspaces([output_root, Path(config["templates"])] +
-                              ([profile / ".system/runtime"] if version >= 2 else []))
+    removed = cleanup_workspaces(profile, Path(config["templates"]), version) if clean else 0
     with contextlib.closing(init_db(db_queue / "queue.sqlite3")) as db:
         counts = dict(db.execute("SELECT status,count(*) FROM backups GROUP BY status"))
         failures = [
@@ -179,6 +193,7 @@ def cycle(config):
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "active_since": activation,
         "counts": counts,
+        "error_count": len(errors),
         "errors": errors[:20],
         "backup_failures": failures,
         "storage_paused": paused[0] if paused else None,
@@ -191,21 +206,36 @@ def cycle(config):
     return status
 
 
+def run_cleanup_only(config, *, once=False):
+    profile = Path(config["profile"])
+    templates = Path(config["templates"])
+    interval = max(5, config.get("cleanup_interval_seconds", 60))
+    print(f"Video backups disabled. Checking orphan workspaces every {interval:g}s.", flush=True)
+    while True:
+        removed = cleanup_workspaces(profile, templates, profile_schema(profile))
+        if removed:
+            print(f"Removed {removed} orphan workspaces.", flush=True)
+        if once:
+            return
+        time.sleep(interval)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--once", action="store_true")
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
-    queue = Path(config["profile"]) / "data/video_backups"
-    manifest = Path(config["profile"]) / "profile.json"
-    if manifest.exists() and json.loads(manifest.read_text()).get("schema_version", 1) >= 3:
-        queue = Path(config["profile"]) / ".system/runtime/video_backups"
+    profile = Path(config["profile"])
+    queue = profile / (".system/runtime/video_backups" if profile_schema(profile) >= 3 else "data/video_backups")
     queue.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (queue / "supervisor.lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
+            return
+        if config.get("backup_enabled", True) is False:
+            run_cleanup_only(config, once=args.once)
             return
         previous = None
         while True:

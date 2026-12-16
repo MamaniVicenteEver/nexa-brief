@@ -1,0 +1,36 @@
+{
+  "youtube": {
+    "name": "YouTube",
+    "width": 2560,
+    "height": 1440,
+    "layout": "wide",
+    "preview": [2560, 423],
+    "mobile": [1544, 423],
+    "maxBytes": 6000000
+  },
+  "facebook": {
+    "name": "Facebook",
+    "width": 851,
+    "height": 315,
+    "layout": "page",
+    "preview": [851, 315],
+    "mobile": [16, 9],
+    "maxBytes": 99999
+  },
+  "tiktok": {
+    "name": "TikTok",
+    "width": 1080,
+    "height": 1920,
+    "layout": "portrait",
+    "preview": [1080, 1920],
+    "maxBytes": 3000000
+  },
+  "instagram": {
+    "name": "Instagram",
+    "width": 1080,
+    "height": 1920,
+    "layout": "portrait",
+    "preview": [1080, 1920],
+    "maxBytes": 3000000
+  }
+}

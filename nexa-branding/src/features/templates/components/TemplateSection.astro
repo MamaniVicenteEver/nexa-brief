@@ -1,0 +1,59 @@
+---
+import { channels } from '@/features/channels/model/registry';
+import { text, type Locale } from '@/shared/lib/locale';
+import { templatesFor } from '../lib/catalog';
+
+const { locale } = Astro.props as { locale: Locale };
+const sections = channels
+  .map(({ id }) => ({ id, templates: templatesFor(id) }))
+  .filter(({ templates }) => templates.length > 0);
+---
+
+{sections.map(({ id, templates }) => (
+  <nav
+    class="template-nav"
+    data-template-section={id}
+    aria-label={text(locale, 'Opciones del canal', 'Channel options', 'Opções do canal')}
+    hidden
+  >
+    <button type="button" data-select-template="" aria-pressed="true">
+      {text(locale, 'Canal', 'Channel', 'Canal')}
+    </button>
+    {templates.map((template) => (
+      <button type="button" data-select-template={template.id} aria-pressed="false">
+        {template.card}
+      </button>
+    ))}
+  </nav>
+))}
+<style>
+  .template-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 clamp(15px, 3vw, 28px) 16px;
+  }
+  .template-nav[hidden] {
+    display: none;
+  }
+  button {
+    min-height: 44px;
+    padding: 6px 11px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--color-page);
+  }
+  button[aria-pressed='true'] {
+    background: var(--color-action);
+    color: var(--color-on-action);
+    border-color: var(--color-action);
+  }
+</style>

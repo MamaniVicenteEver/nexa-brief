@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import Field
 
@@ -163,6 +163,26 @@ def register(mcp, ctx: RequestContext) -> None:
             raise ApiError("ERR_INVALID_INPUT", [{"campo": "escenas", "problema": "payload is too large"}])
         return await call_job_stage(job_id, "escenas", scenes)
 
+    @mcp.tool(name="list_thumbnail_recipes", annotations=_READ)
+    @masked
+    async def list_thumbnail_recipes(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        scope: Literal["auto", "own", "shared"] = "auto",
+        format: Literal["16:9", "9:16"] = "16:9",
+    ) -> dict:
+        """Find thumbnail components for this job. Use own recipes first unless shared is requested."""
+        return await call_job_stage(job_id, f"thumbnail-recipes?scope={scope}&format={format}",
+                                    scope="video:read", method="GET")
+
+    @mcp.tool(name="get_thumbnail_recipe", annotations=_READ)
+    @masked
+    async def get_thumbnail_recipe(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        recipe_id: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]{0,79}$")],
+    ) -> dict:
+        """Read the field contract and media guide for one selected thumbnail component."""
+        return await call_job_stage(job_id, f"thumbnail-recipes/{recipe_id}", scope="video:read", method="GET")
+
     @mcp.tool(name="entregar_publicacion", annotations=_WRITE)
     @masked
     @legacy_arguments({"publicacion": "publication"})
@@ -171,7 +191,12 @@ def register(mcp, ctx: RequestContext) -> None:
         publication: Annotated[FinalPublication, Field(description="Titles, thumbnail, description, tags, and pinned comment, following the rules and components in ver_instrucciones for this stage.")],
     ) -> dict:
         """Final stage: submit the full publication package. The server validates it, renders thumbnails, and prepares the video for recording."""
-        return await call_job_stage(job_id, "publicacion", publication.model_dump(by_alias=True))
+        payload = publication.model_dump(by_alias=True)
+        if publication.recipe_thumbnails is None:
+            payload.pop("recipe_thumbnails")
+        elif publication.thumbnail is None:
+            payload.pop("miniatura")
+        return await call_job_stage(job_id, "publicacion", payload)
 
     @mcp.tool(name="consultar_trabajo", annotations=_READ)
     @masked

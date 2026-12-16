@@ -65,6 +65,11 @@ def compat_fields(video_id: str, package: PublishPackage, strategies: ActiveStra
     variant = gratitude_variant(video_id, package, strategies.gratitude)
     titles = package.titles
     chosen = titles.youtube_chosen
+    thumbnail_text = package.thumbnail.chosen_text
+    if selection := package.recipe_thumbnails:
+        from src.core.thumbnails.proposals import headline
+
+        thumbnail_text = headline(next(option for option in selection.options if option.option == selection.chosen))
     return {
         "youtube_title": chosen.text,
         "youtube_title_alternatives": [t.text for t in titles.youtube if t.option != chosen.option],
@@ -76,7 +81,7 @@ def compat_fields(video_id: str, package: PublishPackage, strategies: ActiveStra
         "facebook_description": render_facebook(package),
         "tiktok_caption": brief_caption(titles.tiktok.caption.split("¿", 1)[0], package.description.question),
         "tiktok_hashtags": list(package.tags.tiktok),
-        "thumbnail_text": package.thumbnail.chosen_text,
+        "thumbnail_text": thumbnail_text,
         "gratitude_used": variant,
     }
 
@@ -87,6 +92,8 @@ def save_package(video_dir: Path, package: PublishPackage, strategies: ActiveStr
     previous = load_package(video_dir)
     package = package.model_copy(update={"strategies_used": narrative.stamp_publish(video_dir, strategies.ids())})
     package_data = package.model_dump(mode="json")
+    if package.recipe_thumbnails is None:
+        package_data.pop("recipe_thumbnails", None)
     if package.thumbnail.tabloid is None:
         package_data["thumbnail"].pop("tabloid", None)  # Los paquetes viejos conservan su forma A/B.
     data = {**{key: legacy[key] for key in ("instagram_title", "instagram_description") if key in legacy},

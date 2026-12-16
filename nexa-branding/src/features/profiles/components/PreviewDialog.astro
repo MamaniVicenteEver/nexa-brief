@@ -6,6 +6,7 @@ import { chineseScripts } from '@/shared/lib/identity-locale';
 import { getOutro } from '../lib/description';
 import { siteLanguages, text, type Locale } from '@/shared/lib/locale';
 import SocialIcon from '@/shared/ui/SocialIcon.astro';
+import TemplateSection from '@/features/templates/components/TemplateSection.astro';
 import ProfilePreview from './ProfilePreview.astro';
 interface Props {
   locale: Locale;
@@ -58,152 +59,157 @@ const labels = {
       </button>
     </div>
   </div>
-  <div class="preview-dialog__controls">
-    <div class="identity-languages">
-      <fieldset class="identity-languages__options">
-        <legend class="identity-languages__legend">
-          {text(locale, 'Idioma de la identidad', 'Identity language', 'Idioma da identidade')}
-        </legend>
-        {siteLanguages.map((language) => (
-          <label lang={language.locale} title={language.name}>
-            <input
-              type="radio"
-              name="identity-language"
-              value={language.locale}
-              aria-label={language.name}
-              checked={language.locale === locale}
-              data-identity-language
-            />
-            <span>{language.label}</span>
+  <TemplateSection locale={locale} />
+  <div data-channel-view>
+    <div class="preview-dialog__controls">
+      <div class="identity-languages">
+        <fieldset class="identity-languages__options">
+          <legend class="identity-languages__legend">
+            {text(locale, 'Idioma de la identidad', 'Identity language', 'Idioma da identidade')}
+          </legend>
+          {siteLanguages.map((language) => (
+            <label lang={language.locale} title={language.name}>
+              <input
+                type="radio"
+                name="identity-language"
+                value={language.locale}
+                aria-label={language.name}
+                checked={language.locale === locale}
+                data-identity-language
+              />
+              <span>{language.label}</span>
+            </label>
+          ))}
+          <label lang="zh" data-chinese-language>
+            <input type="radio" name="identity-language" value="zh" data-identity-language />
+            <span>中文</span>
           </label>
+        </fieldset>
+        <fieldset class="identity-languages__options" data-chinese-scripts hidden>
+          <legend class="identity-languages__legend">
+            {text(locale, 'Escritura', 'Writing system', 'Escrita')}
+          </legend>
+          {chineseScripts.map((script) => (
+            <label lang={script.locale}>
+              <input
+                type="radio"
+                name="chinese-script"
+                value={script.locale}
+                checked={script.locale === 'zh-Hans'}
+                data-chinese-script
+              />
+              <span>{script.label}</span>
+            </label>
+          ))}
+        </fieldset>
+      </div>
+      <div
+        class="platform-tabs"
+        role="tablist"
+        aria-label={text(locale, 'Red social', 'Social platform', 'Rede social')}
+      >
+        {platforms.map((platform, i) => (
+          <button
+            id={`tab-${platform}`}
+            type="button"
+            role="tab"
+            data-platform={platform}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${platform}`}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <SocialIcon platform={platform} size={18} />
+            <span>{labels[platform]}</span>
+          </button>
         ))}
-        <label lang="zh" data-chinese-language>
-          <input type="radio" name="identity-language" value="zh" data-identity-language />
-          <span>中文</span>
-        </label>
-      </fieldset>
-      <fieldset class="identity-languages__options" data-chinese-scripts hidden>
-        <legend class="identity-languages__legend">
-          {text(locale, 'Escritura', 'Writing system', 'Escrita')}
-        </legend>
-        {chineseScripts.map((script) => (
-          <label lang={script.locale}>
-            <input
-              type="radio"
-              name="chinese-script"
-              value={script.locale}
-              checked={script.locale === 'zh-Hans'}
-              data-chinese-script
-            />
-            <span>{script.label}</span>
-          </label>
-        ))}
-      </fieldset>
+      </div>
     </div>
-    <div
-      class="platform-tabs"
-      role="tablist"
-      aria-label={text(locale, 'Red social', 'Social platform', 'Rede social')}
-    >
+    <div class="preview-dialog__content">
       {platforms.map((platform, i) => (
-        <button
-          id={`tab-${platform}`}
-          type="button"
-          role="tab"
-          data-platform={platform}
-          aria-selected={i === 0 ? 'true' : 'false'}
-          aria-controls={`panel-${platform}`}
-          tabindex={i === 0 ? 0 : -1}
+        <section
+          id={`panel-${platform}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${platform}`}
+          hidden={i !== 0}
+          tabindex="0"
         >
-          <SocialIcon platform={platform} size={18} />
-          <span>{labels[platform]}</span>
-        </button>
+          {channels.map((channel) => (
+            <div data-profile-channel={channel.id} data-profile-platform={platform} hidden>
+              <ProfilePreview channel={channel} platform={platform} locale={locale} />
+            </div>
+          ))}
+        </section>
       ))}
     </div>
-  </div>
-  <div class="preview-dialog__content">
-    {platforms.map((platform, i) => (
-      <section
-        id={`panel-${platform}`}
-        role="tabpanel"
-        aria-labelledby={`tab-${platform}`}
-        hidden={i !== 0}
-        tabindex="0"
-      >
-        {channels.map((channel) => (
-          <div data-profile-channel={channel.id} data-profile-platform={platform} hidden>
-            <ProfilePreview channel={channel} platform={platform} locale={locale} />
-          </div>
-        ))}
-      </section>
-    ))}
-  </div>
-  <details class="outro-guide">
-    <summary>{text(locale, 'Cierre de video', 'Video end card', 'Encerramento do vídeo')}</summary>
-    {channels.map((channel) => (
-      <div
-        data-outro-channel={channel.id}
-        hidden
-        class="outro-preview"
-        style={`--channel-accent:${channel.accent}`}
-      >
-        <span data-outro-thanks lang={locale}>
-          {outroThanks}
-        </span>
-        <strong>{channel.name}</strong>
-        <p data-outro-actions lang={locale}>
-          {outroActions}
-        </p>
-        <small data-outro-support lang={locale}>
-          {outroSupport}
-        </small>
+    <details class="outro-guide">
+      <summary>
+        {text(locale, 'Cierre de video', 'Video end card', 'Encerramento do vídeo')}
+      </summary>
+      {channels.map((channel) => (
+        <div
+          data-outro-channel={channel.id}
+          hidden
+          class="outro-preview"
+          style={`--channel-accent:${channel.accent}`}
+        >
+          <span data-outro-thanks lang={locale}>
+            {outroThanks}
+          </span>
+          <strong>{channel.name}</strong>
+          <p data-outro-actions lang={locale}>
+            {outroActions}
+          </p>
+          <small data-outro-support lang={locale}>
+            {outroSupport}
+          </small>
+        </div>
+      ))}
+    </details>
+    <div class="preview-dialog__tools">
+      <div class="preview-dialog__downloads">
+        <button type="button" class="button button--secondary button--small" data-copy-description>
+          <Copy size={16} />
+          {text(locale, 'Copiar descripción', 'Copy description', 'Copiar descrição')}
+        </button>
+        <button type="button" class="button button--secondary button--small" data-download-logo>
+          <Download size={16} />
+          {text(locale, 'Logo', 'Logo', 'Logo')}
+        </button>
+        <button type="button" class="button button--secondary button--small" data-download-symbol>
+          <Download size={16} />
+          {text(locale, 'Sin fondo', 'Transparent', 'Sem fundo')}
+        </button>
+        <button type="button" class="button button--secondary button--small" data-download-profile>
+          <Download size={16} />
+          {text(locale, 'Imagen de perfil', 'Profile image', 'Imagem de perfil')}
+        </button>
+        <button type="button" class="button button--secondary button--small" data-download-cover>
+          <Download size={16} />
+          {text(locale, 'Portada', 'Cover', 'Capa')}
+        </button>
       </div>
-    ))}
-  </details>
-  <div class="preview-dialog__tools">
-    <div class="preview-dialog__downloads">
-      <button type="button" class="button button--secondary button--small" data-copy-description>
-        <Copy size={16} />
-        {text(locale, 'Copiar descripción', 'Copy description', 'Copiar descrição')}
-      </button>
-      <button type="button" class="button button--secondary button--small" data-download-logo>
-        <Download size={16} />
-        {text(locale, 'Logo', 'Logo', 'Logo')}
-      </button>
-      <button type="button" class="button button--secondary button--small" data-download-symbol>
-        <Download size={16} />
-        {text(locale, 'Sin fondo', 'Transparent', 'Sem fundo')}
-      </button>
-      <button type="button" class="button button--secondary button--small" data-download-profile>
-        <Download size={16} />
-        {text(locale, 'Imagen de perfil', 'Profile image', 'Imagem de perfil')}
-      </button>
-      <button type="button" class="button button--secondary button--small" data-download-cover>
-        <Download size={16} />
-        {text(locale, 'Portada', 'Cover', 'Capa')}
-      </button>
+      <a
+        class="button button--primary button--small"
+        data-visit-profile
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {text(locale, 'Abrir canal', 'Open channel', 'Abrir canal')}
+        <ArrowUpRight size={16} />
+      </a>
     </div>
-    <a
-      class="button button--primary button--small"
-      data-visit-profile
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {text(locale, 'Abrir canal', 'Open channel', 'Abrir canal')}
-      <ArrowUpRight size={16} />
-    </a>
-  </div>
-  <div class="preview-dialog__bottom">
-    <a class="text-button" data-channel-detail>
-      {text(
-        locale,
-        'Propósito y recursos del canal',
-        'Channel purpose & resources',
-        'Propósito e recursos do canal',
-      )}
-      <ArrowRight size={15} />
-    </a>
-    <p data-preview-status role="status" aria-live="polite"></p>
+    <div class="preview-dialog__bottom">
+      <a class="text-button" data-channel-detail>
+        {text(
+          locale,
+          'Propósito y recursos del canal',
+          'Channel purpose & resources',
+          'Propósito e recursos do canal',
+        )}
+        <ArrowRight size={15} />
+      </a>
+      <p data-preview-status role="status" aria-live="polite"></p>
+    </div>
   </div>
 </dialog>
 <script>

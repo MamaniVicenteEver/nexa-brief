@@ -304,6 +304,7 @@ class RecordJob:
     state: RecordState = RecordState.queued
     error: str | None = None
     retry_private_transport: bool = False
+    private_attempt_unavailable: bool = False
     outputs: list[str] = field(default_factory=list)
     output_dir: str | None = None
     recording_id: str | None = None
@@ -509,11 +510,12 @@ class ExplainerRecorder:
                     job.title = video.youtube_title or video.title
                 await self._run_locked(job, video)
             except Exception as exc:  # noqa: BLE001 - el job guarda el error
-                from src.adapters.private_media.client import PrivateMediaTransportInterrupted
+                from src.adapters.private_media.client import PrivateMediaAttemptUnavailable, PrivateMediaTransportInterrupted
 
                 job.state = RecordState.failed
                 job.error = str(exc)[-800:]
                 job.retry_private_transport = isinstance(exc, PrivateMediaTransportInterrupted)
+                job.private_attempt_unavailable = isinstance(exc, PrivateMediaAttemptUnavailable)
                 logger.error("explainer_record_failed", video_id=job.video_id, error=job.error)
             finally:
                 job.finished_at = datetime.now(timezone.utc)
@@ -553,7 +555,10 @@ class ExplainerRecorder:
         bundled = managed_v3 and shared_demo(settings.templates_dir, video.video_id) == video.path
         render_category = (managed_recording_category(video.path, settings.templates_dir, profile_layout.productions_dir)
                            if managed_v3 else video.category_path)
-        recording_id = uuid.uuid4().hex[:8]
+        from src.core.schedule import recovery
+
+        assignment = recovery.attempt.get()
+        recording_id = assignment.id if assignment else uuid.uuid4().hex[:8]
         job.recording_id = recording_id
         log_path = None
         if direct:
@@ -581,7 +586,25 @@ class ExplainerRecorder:
 
         job.state = RecordState.rendering
         signature = render_signature(video, cards=job.cards) if job.cards is not None else render_signature(video)
-        missing = tuple(f for f in job.formats if not render_current(
+        def final_path(fmt: str) -> Path:
+            return profile_layout.renders_dir / video_key(
+                render_category, video.video_id, recording_id, fmt, preview=bool(seconds),
+            )
+
+        def already_moved(fmt: str) -> bool:
+            if not assignment or not managed_v3:
+                return False
+            dst = final_path(fmt)
+            assert_profile_path(dst)
+            src = src_dir / render_filename(video.video_id, fmt, seconds)
+            staged_stamp = src.with_suffix(src.suffix + ".sha256")
+            return dst.is_file() and not dst.is_symlink() and (
+                render_current(dst, signature)
+                or (staged_stamp.is_file() and staged_stamp.read_text().strip() == signature)
+            )
+
+        moved = {fmt for fmt in job.formats if already_moved(fmt)}
+        missing = tuple(f for f in job.formats if f not in moved and not render_current(
             src_dir / render_filename(video.video_id, f, seconds), signature,
         ))
         if missing:
@@ -635,6 +658,12 @@ class ExplainerRecorder:
         job.output_dir = str(out_dir)
         format_paths = {}
         for fmt in job.formats:
+            if fmt in moved:
+                dst = final_path(fmt)
+                stamp_render(dst, signature)
+                job.outputs.append(str(dst))
+                format_paths[fmt] = dst
+                continue
             src = src_dir / render_filename(video.video_id, fmt, seconds)
             if not src.exists():
                 raise RenderError(f"falta el archivo renderizado: {src.name}")

@@ -75,14 +75,23 @@ def packages(templates: Path, *, content_kind: str | None = "video") -> dict[str
     return found
 
 
-def definition_ids(templates: Path) -> list[str]:
+def definition_files(templates: Path, *, validate_ids: bool = True) -> dict[str, Path]:
+    """Resolve every video definition with a single packaged-design scan."""
     root = _safe(templates, "_tools", "design-definitions")
     packaged = packages(templates)
     legacy = {p.name for p in root.iterdir() if p.is_dir() and not p.is_symlink()
               and (p.name not in packaged or (p / "design.json").is_file())} if root.is_dir() else set()
     if legacy.intersection(packaged):
         raise ValueError("Duplicate legacy and packaged design definitions")
-    return sorted(legacy.union(packaged))
+    if validate_ids and any(not _COMPONENT.fullmatch(ident) for ident in legacy):
+        raise ValueError("Invalid design ID")
+    files = {ident: _safe(root, ident, "design.json") for ident in legacy}
+    files.update({ident: _safe(package.root, "design.json") for ident, package in packaged.items()})
+    return dict(sorted(files.items()))
+
+
+def definition_ids(templates: Path) -> list[str]:
+    return list(definition_files(templates, validate_ids=False))
 
 
 def definition_file(templates: Path, ident: str, *, catalog: bool = False) -> Path:

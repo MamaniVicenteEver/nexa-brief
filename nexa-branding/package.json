@@ -22,12 +22,14 @@
     "@fontsource-variable/manrope": "5.3.0",
     "@fontsource-variable/newsreader": "5.3.0",
     "@lucide/astro": "1.66.0",
+    "@napi-rs/canvas": "0.1.80",
     "astro": "7.4.5",
-    "sirv-cli": "3.0.1",
-    "sirv": "3.0.2"
+    "sirv": "3.0.2",
+    "sirv-cli": "3.0.1"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@types/node": "22.20.8",
     "prettier": "3.9.10",
     "prettier-plugin-astro": "1.1.2",
     "typescript": "~5.9.3"

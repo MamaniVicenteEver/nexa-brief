@@ -371,6 +371,12 @@ def _publication_context_from_backend(context: dict) -> dict:
             result[key] = [rename(item, names) if isinstance(item, dict) else item for item in result[key]]
     if isinstance(result.get("example"), dict):
         result["example"] = _publication_example_from_backend(result["example"])
+    if isinstance(result.get("thumbnail_library"), dict):
+        result["thumbnail_library"] = {
+            **result["thumbnail_library"],
+            "tool": "v2_list_thumbnail_recipes",
+            "detail_tool": "v2_get_thumbnail_recipe",
+        }
     return result
 
 
@@ -993,6 +999,30 @@ def register(mcp, ctx: RequestContext) -> None:
             "aprobado": approved, "notas": notes,
             "problemas": [{"plano": item.shot, "problema": item.issue} for item in issues],
         })
+
+    @mcp.tool(name="v2_list_thumbnail_recipes", annotations=_READ)
+    @masked_v2
+    async def list_thumbnail_recipes_v2(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        scope: Literal["auto", "own", "shared"] = "auto",
+        format: Literal["16:9", "9:16"] = "16:9",
+    ) -> dict:
+        """List compatible thumbnail recipes and the allowed option count for this job."""
+        owner = ctx.user("video:read")
+        row = _validate_job_id(job_id, ctx, owner)
+        return await ctx.backend.json("GET", f"/jobs/{row['production_id']}/thumbnail-recipes",
+                                      params={"scope": scope, "format": format})
+
+    @mcp.tool(name="v2_get_thumbnail_recipe", annotations=_READ)
+    @masked_v2
+    async def get_thumbnail_recipe_v2(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        recipe_id: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]{0,79}$")],
+    ) -> dict:
+        """Read one thumbnail recipe's field contract and example."""
+        owner = ctx.user("video:read")
+        row = _validate_job_id(job_id, ctx, owner)
+        return await ctx.backend.json("GET", f"/jobs/{row['production_id']}/thumbnail-recipes/{recipe_id}")
 
     @mcp.tool(name="v2_submit_publication", annotations=_WRITE)
     @masked_v2

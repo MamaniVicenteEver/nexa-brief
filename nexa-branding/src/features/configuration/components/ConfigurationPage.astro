@@ -1,17 +1,14 @@
 ---
+import AvatarPreview from '@/features/avatars/components/AvatarPreview.astro';
+import BannerPreview from '@/features/banners/components/BannerPreview.astro';
 import SiteLayout from '@/layouts/SiteLayout.astro';
 import { channels } from '@/features/channels/model/registry';
 import type { Locale } from '@/shared/lib/locale';
 import { homePath, text } from '@/shared/lib/locale';
-import v1 from '../../../../public/banners/youtube/plantillas/v1.json';
-import v2 from '../../../../public/banners/youtube/plantillas/v2.json';
-import v3 from '../../../../public/banners/youtube/plantillas/v3.json';
-import v4 from '../../../../public/banners/youtube/plantillas/v4.json';
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const options = [v1, v2, v3, v4];
 ---
 
 <SiteLayout
@@ -63,36 +60,52 @@ const options = [v1, v2, v3, v4];
             </option>
           ))}
         </select>
-        <label for="settings-banner">{text(locale, 'Portada', 'Cover', 'Capa')}</label>
-        <select id="settings-banner" data-settings-banner>
-          <option value="default">
+        <fieldset class="settings__choice" data-settings-banner disabled>
+          <legend>{text(locale, 'Portada', 'Cover', 'Capa')}</legend>
+          <div class="settings__choice-buttons">
+            <label>
+              <input type="radio" name="banner" value="default" />
+              <span>{text(locale, 'Por defecto', 'Default', 'Padrão')}</span>
+            </label>
+            <label>
+              <input type="radio" name="banner" value="v1" />
+              <span data-banner-name>
+                {text(locale, 'Identidad clásica', 'Classic identity', 'Identidade clássica')}
+              </span>
+            </label>
+          </div>
+          <p class="settings__hint" data-banner-legacy hidden>
             {text(
               locale,
-              'Diseño actual (predeterminado)',
-              'Current design (default)',
-              'Design atual (padrão)',
+              'La opción guardada ya no está disponible. Elige una de las opciones para cambiarla.',
+              'The saved option is no longer available. Choose an option to change it.',
+              'A opção salva não está mais disponível. Escolha uma opção para alterá-la.',
             )}
-          </option>
-          {options.map((option) => (
-            <option value={option.id}>{option.name}</option>
-          ))}
-        </select>
-        <label for="settings-profile">
-          {text(locale, 'Imagen de perfil', 'Profile image', 'Imagem de perfil')}
-        </label>
-        <select id="settings-profile" data-settings-profile>
-          <option value="default">
+          </p>
+        </fieldset>
+        <fieldset class="settings__choice" data-settings-profile disabled>
+          <legend>{text(locale, 'Imagen de perfil', 'Profile image', 'Imagem de perfil')}</legend>
+          <div class="settings__choice-buttons">
+            <label>
+              <input type="radio" name="profile" value="default" />
+              <span>{text(locale, 'Por defecto', 'Default', 'Padrão')}</span>
+            </label>
+            <label>
+              <input type="radio" name="profile" value="v1" />
+              <span data-avatar-name>
+                {text(locale, 'Identidad clásica', 'Classic identity', 'Identidade clássica')}
+              </span>
+            </label>
+          </div>
+          <p class="settings__hint" data-profile-legacy hidden>
             {text(
               locale,
-              'Emblema actual (predeterminado)',
-              'Current emblem (default)',
-              'Emblema atual (padrão)',
+              'La opción guardada ya no está disponible. Elige una de las opciones para cambiarla.',
+              'The saved option is no longer available. Choose an option to change it.',
+              'A opção salva não está mais disponível. Escolha uma opção para alterá-la.',
             )}
-          </option>
-          {options.map((option) => (
-            <option value={option.id}>{option.name}</option>
-          ))}
-        </select>
+          </p>
+        </fieldset>
         <p class="settings__hint">
           {text(
             locale,
@@ -126,19 +139,14 @@ const options = [v1, v2, v3, v4];
           <strong>{text(locale, 'Vista previa', 'Preview', 'Prévia')}</strong>
           <span data-preview-name></span>
         </div>
+        <BannerPreview locale={locale} />
         <div class="settings__cover" data-preview-cover-default>
           <small>NODE MEDIA NETWORK</small>
           <strong data-preview-cover-name></strong>
           <span data-preview-category></span>
         </div>
         <img class="settings__cover-image" data-preview-cover-image alt="" hidden />
-        <div class="settings__identity">
-          <img data-preview-avatar alt="" width="72" height="72" />
-          <div>
-            <strong data-preview-identity></strong>
-            <span>{text(locale, 'Imagen de perfil', 'Profile image', 'Imagem de perfil')}</span>
-          </div>
-        </div>
+        <AvatarPreview locale={locale} />
         <p class="settings__hint">
           {text(
             locale,
@@ -174,6 +182,16 @@ const options = [v1, v2, v3, v4];
     padding-top: 72px;
     padding-bottom: 96px;
   }
+  .settings[data-banner-channel] {
+    padding-top: 32px;
+  }
+  .settings[data-banner-channel] .settings__intro {
+    margin-bottom: 24px;
+  }
+  .settings[data-banner-channel] .settings__intro h1 {
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    margin: 10px 0;
+  }
   .settings__intro {
     max-width: 740px;
     margin-bottom: 40px;
@@ -202,7 +220,13 @@ const options = [v1, v2, v3, v4];
     border-radius: 7px;
     background: var(--color-surface);
   }
+  .settings__form,
+  .settings__preview,
+  .settings__form select {
+    min-width: 0;
+  }
   .settings__form {
+    grid-template-columns: minmax(0, 1fr);
     display: grid;
     gap: 9px;
   }
@@ -224,6 +248,56 @@ const options = [v1, v2, v3, v4];
   .settings__form select:focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 3px;
+  }
+  .settings__choice {
+    min-width: 0;
+    margin: 10px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .settings__choice legend {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 9px;
+  }
+  .settings__choice-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .settings__choice-buttons label {
+    margin: 0;
+    position: relative;
+  }
+  .settings__choice-buttons input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .settings__choice-buttons span {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .settings__choice-buttons input:checked + span {
+    background: var(--color-ink);
+    color: var(--color-surface);
+    border-color: var(--color-ink);
+  }
+  .settings__choice-buttons input:focus-visible + span {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  .settings__choice:disabled .settings__choice-buttons {
+    opacity: 0.55;
   }
   .settings__hint,
   .settings__status {
@@ -288,27 +362,6 @@ const options = [v1, v2, v3, v4];
   .settings__cover-image[hidden] {
     display: none;
   }
-  .settings__identity {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 18px 0;
-  }
-  .settings__identity img {
-    width: 72px;
-    height: 72px;
-    object-fit: cover;
-    border-radius: 50%;
-    background: #172a22;
-  }
-  .settings__identity strong,
-  .settings__identity span {
-    display: block;
-  }
-  .settings__identity span {
-    font-size: 0.75rem;
-    color: var(--color-muted);
-  }
   .settings__links {
     display: flex;
     flex-wrap: wrap;
@@ -322,7 +375,15 @@ const options = [v1, v2, v3, v4];
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+  @media (min-width: 1001px) {
+    .settings[data-banner-channel] .settings__grid {
+      grid-template-columns: minmax(328px, 0.65fr) minmax(0, 1.35fr);
+    }
+  }
   @media (max-width: 760px) {
+    .settings[data-banner-channel] .settings__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .settings {
       padding-top: 42px;
     }

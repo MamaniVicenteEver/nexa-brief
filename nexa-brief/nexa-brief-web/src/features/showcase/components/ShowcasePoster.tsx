@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Play, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { httpClient, resolveApiUrl } from "@/infrastructure/api/http-client";
-import type { ShowcaseDesign, ShowcaseEntry } from "../api/standard-showcase-repository";
+import { safeShowcaseUrl, type ShowcaseDesign, type ShowcaseEntry } from "../api/standard-showcase-repository";
 import { StandardShowcasePreview } from "./StandardShowcasePreview";
 import { useShowcaseStyle } from "../lib/showcase-style";
 
@@ -28,7 +28,7 @@ export function ShowcasePoster({
   suspended: boolean;
 }) {
   const estilo = useShowcaseStyle();
-  const { data: profile } = useQuery({
+  const { data: profile, isError: profileError, refetch: refetchProfile } = useQuery({
     queryKey: ["storage-profile"],
     queryFn: () => httpClient<{ id: string; label: string }>("/api/v1/storage/profile"),
     staleTime: 60_000,
@@ -65,15 +65,15 @@ export function ShowcasePoster({
     setFailed(false);
     setAttempt(0);
   }, [cacheKey]);
+  useEffect(() => () => {
+    if (poster) URL.revokeObjectURL(poster.url);
+  }, [poster]);
   useEffect(() => {
     if (!visible || !profile?.id || entry.preview_kind !== "iframe" || !entry.preview_url) return;
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let currentUrl = "";
     const show = (blob: Blob) => {
       const next = URL.createObjectURL(blob);
-      if (currentUrl) URL.revokeObjectURL(currentUrl);
-      currentUrl = next;
       setPoster({ key: cacheKey, url: next });
     };
     setPoster(null);
@@ -84,7 +84,6 @@ export function ShowcasePoster({
       if (Date.now() - saved.checkedAt < 30_000) {
         return () => {
           controller.abort();
-          if (currentUrl) URL.revokeObjectURL(currentUrl);
         };
       }
     }
@@ -94,13 +93,18 @@ export function ShowcasePoster({
     const url = resolveApiUrl(
       `/api/v1/showcase/designs/${encodeURIComponent(design.id)}/poster?${params}`,
     );
+    const directPath = safeShowcaseUrl(entry.poster_url);
+    const directUrl = directPath ? resolveApiUrl(directPath) : null;
     async function load(first: boolean) {
       try {
-        const response = await fetch(first ? url : url.replace(/&retry=true/, ""), {
+        const options: RequestInit = {
           signal: controller.signal,
           credentials: "same-origin",
           cache: "no-cache",
-        });
+        };
+        let response = await fetch(first && directUrl ? directUrl : first ? url : url.replace(/&retry=true/, ""), options);
+        // References can expire or be served by a different API worker.
+        if (first && directUrl && response.status === 404) response = await fetch(url, options);
         if (response.status === 202) {
           timer = setTimeout(() => void load(false), 3000);
           return;
@@ -120,7 +124,6 @@ export function ShowcasePoster({
     return () => {
       controller.abort();
       if (timer) clearTimeout(timer);
-      if (currentUrl) URL.revokeObjectURL(currentUrl);
     };
   }, [
     cacheKey,
@@ -128,6 +131,7 @@ export function ShowcasePoster({
     entry.id,
     entry.preview_kind,
     entry.preview_url,
+    entry.poster_url,
     estilo,
     profile?.id,
     visible,
@@ -149,15 +153,16 @@ export function ShowcasePoster({
         />
       ) : (
         <p className="p-4 text-center text-xs text-nb-ink-soft">
-          {failed ? "Vista previa no disponible" : "Preparando imagen…"}
+          {failed || profileError ? "Vista previa no disponible" : "Cargando imagen…"}
         </p>
       )}
-      {failed && (
+      {(failed || profileError) && (
         <button
           type="button"
           onClick={(event) => {
             event.stopPropagation();
             setFailed(false);
+            if (profileError) void refetchProfile();
             setAttempt((value) => value + 1);
           }}
           className="absolute bottom-3 right-3 rounded-full border border-nb-line bg-white px-3 py-1.5 text-xs"

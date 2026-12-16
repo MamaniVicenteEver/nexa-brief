@@ -55,6 +55,7 @@ INSTRUCTIONS = (
     "For Mandarin use zh-CN (simplified), zh-TW (traditional) or zh-both (both) with the external language tools. For a Studio handoff code, use v2_get_studio_edition_context, v2_submit_studio_edition and v2_get_studio_edition_status. "
     "To submit a local image use v2_request_media_upload and v2_submit_media. "
     "Follow each design's review requirements. Schedule recording and publication separately with explicit permissions."
+    "For a general status update, overnight recording recovery, or publication incidents, use estado_operativo when available."
 )
 
 

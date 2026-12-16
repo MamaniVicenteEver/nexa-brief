@@ -1,0 +1,7 @@
+Diseña una portada editorial para el canal descrito en el JSON. Usa la identidad para decidir una intervención gráfica propia que dialogue con el perfil. Conserva la marca central, seis escenas y el orden editorial. En horizontal reparte tres escenas a cada lado. En vertical sitúa tres arriba y tres abajo. El foco de cada escena debe sobrevivir a un corte diagonal estrecho y a la versión vertical. Mantén el motivo dominante en el tercio central con aire alrededor. Alterna escala, luz y textura para distinguir paneles vecinos. Evita repetir el mismo recurso visual entre canales.
+
+Prepara los seis recursos visuales por separado. Para cada escena usa esta instrucción con su motivo y la dirección de arte del JSON.
+
+«Una sola imagen editorial vertical 2:3 de {{motivo}}, con {{identidad}}. Un sujeto claro, reconocible a tamaño pequeño. Mantén el foco centrado y deja margen lateral para ajustar el corte. Respeta las texturas y la luz del material. Sin texto, letras, marcas comerciales, bordes, marcos, iconos, etiquetas ni divisores».
+
+Reserva título, eje, color de capa, tipografía y etiquetas para Banner.ts y su componente hijo. Usa las etiquetas del JSON en el orden dado. Para material histórico prioriza las fuentes documentadas y comprueba fechas, procedencia y licencia. Identifica expresamente las recreaciones. Devuelve la propuesta con su paleta, gesto, seis recursos o referencias, focos y variantes de recorte.

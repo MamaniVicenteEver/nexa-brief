@@ -35,6 +35,10 @@ class PrivateMediaTransportInterrupted(PrivateMediaError):
     """A transport failure that can be retried after the worker job expires."""
 
 
+class PrivateMediaAttemptUnavailable(PrivateMediaTransportInterrupted):
+    """The VPS cannot return a result for this controlled attempt."""
+
+
 class _RemoteJobFailed(PrivateMediaError):
     """The server already reported and cleaned a terminal failure."""
 
@@ -66,7 +70,10 @@ def _http_error(code: int) -> PrivateMediaError:
         429: "La cola del servicio privado está llena; vuelva a intentarlo.",
         503: "El servicio privado o su cola no están disponibles.",
     }
-    error = PrivateMediaTransportInterrupted if code in {408, 404, 410, 429, 502, 503, 504} else PrivateMediaError
+    if code in {404, 410}:
+        error = PrivateMediaAttemptUnavailable
+    else:
+        error = PrivateMediaTransportInterrupted if code in {408, 429, 502, 503, 504} else PrivateMediaError
     return error(messages.get(code, f"El servicio privado respondió con error HTTP {code}."))
 
 
@@ -109,11 +116,48 @@ class PrivateMediaClient:
             report_step_progress(1.0, event_driven=True, publish=True, source="vps")
             return result
 
-    async def render(self, package_path: Path, dest_path: Path, *, quality: str, resolution: str | None, timeout: float, on_status: StatusCallback | None = None, verify_video: bool = False) -> None:
+    async def render(
+        self, package_path: Path | None, dest_path: Path, *, quality: str, resolution: str | None, timeout: float,
+        on_status: StatusCallback | None = None, verify_video: bool = False, attempt_id: str | None = None,
+        deadline_epoch: int | None = None, resume_only: bool = False,
+    ) -> None:
         async with self._http() as client:
+            if attempt_id and dest_path.is_file() and not dest_path.is_symlink():
+                # A previous process verified and moved the download atomically
+                # before it could finish registering it in Alfred.
+                await self._ack(client, attempt_id)
+                return
             report_step_progress(0.0, event_driven=True, publish=True, source="vps")
-            job_id = await self._submit(client, "/v1/renders", "package", package_path, {"quality": quality, "resolution": resolution or ""})
-            await self._wait_or_cancel(client, job_id, timeout, on_status)
+            data = {"quality": quality, "resolution": resolution or ""}
+            if attempt_id and deadline_epoch is not None:
+                data.update(request_id=attempt_id, deadline_epoch=str(deadline_epoch))
+            if resume_only:
+                if not attempt_id:
+                    raise ValueError("La recuperación necesita el identificador del intento.")
+                try:
+                    response = await client.get(f"/v1/jobs/{attempt_id}", timeout=8)
+                except httpx.TransportError as exc:
+                    raise PrivateMediaTransportInterrupted("No se pudo consultar el intento anterior en el VPS.") from exc
+                if response.status_code in {404, 410}:
+                    raise PrivateMediaAttemptUnavailable("El VPS ya no tiene un resultado recuperable de este intento.")
+                if response.status_code != 200:
+                    raise _http_error(response.status_code)
+                if response.json().get("state") == "cancelled":
+                    raise PrivateMediaAttemptUnavailable("El intento anterior del VPS fue cancelado.")
+                job_id = attempt_id
+            else:
+                if package_path is None:
+                    raise ValueError("La grabación nueva necesita el paquete de video.")
+                job_id = await self._submit(client, "/v1/renders", "package", package_path, data)
+                if attempt_id and job_id != attempt_id:
+                    await self._cancel(client, job_id)
+                    raise PrivateMediaError("El VPS no confirmó el identificador del intento controlado.")
+            if attempt_id:
+                # The VPS enforces the original deadline. A lost status stream
+                # must not cancel a render that could otherwise be recovered.
+                await self._wait(client, job_id, timeout, on_status, recoverable=True)
+            else:
+                await self._wait_or_cancel(client, job_id, timeout, on_status)
             temp = dest_path.parent / f".{dest_path.name}.{uuid4().hex}.part"
             try:
                 await self._download(client, job_id, temp)
@@ -182,8 +226,12 @@ class PrivateMediaClient:
         if response.status_code not in {202, 204, 404, 409}:
             logger.warning("private_media_cancel_unconfirmed", job_id=job_id, status=response.status_code)
 
-    async def _wait(self, client: httpx.AsyncClient, job_id: str, timeout: float, on_status: StatusCallback | None) -> None:
+    async def _wait(
+        self, client: httpx.AsyncClient, job_id: str, timeout: float, on_status: StatusCallback | None,
+        *, recoverable: bool = False,
+    ) -> None:
         deadline = time.monotonic() + timeout
+        timeout_error = PrivateMediaTransportInterrupted if recoverable else PrivateMediaError
         last_phase = None
         failures = 0
         while time.monotonic() < deadline:
@@ -219,8 +267,12 @@ class PrivateMediaClient:
                             return
                         if state == "failed":
                             await self._ack(client, job_id)
+                            if status.get("error_code") in {"render_deadline", "worker_interrupted"}:
+                                raise PrivateMediaAttemptUnavailable("El intento anterior del VPS se interrumpió.")
                             raise _RemoteJobFailed("La tarea falló en el VPS. Consulta el registro de Nexa con el identificador de tarea.")
                         if state in {"cancelled", "cancel_requested"}:
+                            if state == "cancelled":
+                                raise PrivateMediaAttemptUnavailable("El intento anterior del VPS fue cancelado.")
                             raise PrivateMediaError("La tarea del VPS fue cancelada.")
                         if state not in {"queued", "running"}:
                             raise PrivateMediaError("El VPS devolvió un estado de tarea desconocido.")
@@ -230,7 +282,7 @@ class PrivateMediaClient:
                 raise
             except httpx.TransportError as exc:
                 if time.monotonic() >= deadline:
-                    raise PrivateMediaError("La tarea del VPS excedió el tiempo de espera configurado.") from exc
+                    raise timeout_error("La tarea del VPS excedió el tiempo de espera configurado.") from exc
                 failures += 1
                 if failures >= 5:
                     raise PrivateMediaTransportInterrupted("Se perdió la conexión con el VPS durante el seguimiento.") from exc
@@ -241,7 +293,7 @@ class PrivateMediaClient:
                 if failures >= 5:
                     raise PrivateMediaTransportInterrupted("El VPS cerró repetidamente el canal de seguimiento.")
                 await asyncio.sleep(min(5, failures))
-        raise PrivateMediaError("La tarea del VPS excedió el tiempo de espera configurado.")
+        raise timeout_error("La tarea del VPS excedió el tiempo de espera configurado.")
 
     @staticmethod
     def _report_remote_progress(status: dict[str, Any]) -> None:

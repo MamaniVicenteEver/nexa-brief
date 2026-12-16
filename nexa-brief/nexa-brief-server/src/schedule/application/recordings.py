@@ -17,6 +17,9 @@ from src.core.explainer.batches import scheduled_time
 from src.core.explainer.catalog import get_video, list_videos
 from src.core.explainer.runtime import named_lock
 from src.core.explainer.native_playback import RECORDING_FORMATS
+from src.core.schedule.night_recording import window_end
+from src.core.schedule.operational_status import REASONS
+from src.core.schedule.recovery import DEFAULT_RECOVERY_UNTIL, recovery_time
 from src.schedule.adapters import nodemotion
 from src.schedule.application import workflows
 from src.schedule.application.agenda import matches_category
@@ -55,6 +58,8 @@ class RecordingRequest(BaseModel):
     candidate_ids: list[str] = Field(min_length=1, max_length=100)
     record_at: str
     timezone: str = "America/La_Paz"
+    overnight: bool = False
+    recovery_until: str | None = None
     formats: list[RenderFormat] = Field(default_factory=lambda: ["9x16"], min_length=1, max_length=2)
 
     @model_validator(mode="after")
@@ -68,7 +73,18 @@ class RecordingRequest(BaseModel):
             self.record_at = scheduled_time(self.record_at, self.timezone).isoformat()
         except ZoneInfoNotFoundError as exc:
             raise ValueError("Zona horaria desconocida") from exc
+        if self.recovery_until is not None and not self.overnight:
+            raise ValueError("Selecciona la franja nocturna antes de habilitar su recuperación.")
+        recovery_time(self.recovery_until)
+        if self.overnight and (self.formats != ["9x16"] or window_end(datetime.fromisoformat(self.record_at), self.timezone) is None):
+            raise ValueError("El lote nocturno requiere 9:16 y una hora entre las 23:00 y las 05:00")
         return self
+
+    @property
+    def effective_recovery_until(self) -> str | None:
+        if self.overnight and "recovery_until" not in self.model_fields_set:
+            return DEFAULT_RECOVERY_UNTIL
+        return self.recovery_until
 
 
 class RecordingPreview(BaseModel):
@@ -78,6 +94,8 @@ class RecordingPreview(BaseModel):
     record_at: str
     timezone: str
     formats: list[RenderFormat]
+    overnight: bool = False
+    recovery_until: str | None = None
 
 
 class RecordingMember(BaseModel):
@@ -87,6 +105,7 @@ class RecordingMember(BaseModel):
     status: str
     reason: str | None = None
     reusable_job_id: str | None = None
+    next_check_at: str | None = None
 
 
 class RecordingBatch(BaseModel):
@@ -98,6 +117,8 @@ class RecordingBatch(BaseModel):
     formats: list[RenderFormat]
     created_at: str
     updated_at: str
+    overnight: bool = False
+    recovery_until: str | None = None
 
 
 def recording_revision(video) -> str:
@@ -220,6 +241,10 @@ def list_candidates(recorder, *, query: str | None, category: str | None, includ
     return CandidatePage(candidates=candidates[offset:offset + limit], total=len(candidates), offset=offset, limit=limit)
 
 
+def _supports_overnight(video) -> bool:
+    return bool(video and video.design == "cara-a-cara" and video.duration_seconds)
+
+
 def preview_recording(body: RecordingRequest, recorder) -> RecordingPreview:
     by_id = {item.candidate_id: item for item in _inventory(recorder, body.formats)}
     items = [by_id.get(candidate_id) or RecordingCandidate(
@@ -229,9 +254,18 @@ def preview_recording(body: RecordingRequest, recorder) -> RecordingPreview:
     if scheduled_time(body.record_at) < datetime.now(timezone.utc):
         items = [item.model_copy(update={"eligible": False, "reason": "La fecha de grabación ya pasó."})
                  if item.eligible else item for item in items]
+    if body.overnight:
+        for index, item in enumerate(items):
+            if item.eligible:
+                video = get_video(item.video_id) if item.design_id == "cara-a-cara" else None
+                if not _supports_overnight(video):
+                    items[index] = item.model_copy(update={
+                        "eligible": False, "reason": "Este video aún no tiene HyperFrames nocturno verificado.",
+                    })
     eligible = sum(item.eligible for item in items)
     return RecordingPreview(items=items, eligible_count=eligible, excluded_count=len(items) - eligible,
-                            record_at=body.record_at, timezone=body.timezone, formats=body.formats)
+                            record_at=body.record_at, timezone=body.timezone, formats=body.formats,
+                            overnight=body.overnight, recovery_until=body.effective_recovery_until)
 
 
 def _batch_row(batch_id: str) -> dict:
@@ -250,7 +284,9 @@ def get_batch(batch_id: str) -> RecordingBatch:
         if episode:
             updated_at = max(updated_at, episode.get("updated_at") or "")
         items.append(RecordingMember(
-            **{**item, "record_at": episode.get("record_at") or row["record_at"], "status": episode["record_state"]}
+            **{**item, "record_at": episode.get("record_at") or row["record_at"], "status": episode["record_state"],
+               "next_check_at": episode.get("record_retry_at"),
+               "reason": REASONS.get(episode.get("record_wait_code")) or episode.get("error") or item["reason"]}
             if episode and episode.get("state") != "cancelled" else
             {**item, "record_at": row["record_at"], "status": "cancelled" if episode else item["status"]}
         ))
@@ -262,6 +298,8 @@ def get_batch(batch_id: str) -> RecordingBatch:
         state = "completed" if "done" in states else "cancelled"
     elif states & {"failed", "interrupted", "attention"}:
         state = "attention"
+    if row.get("overnight"):
+        row = {**row, "recovery_until": row.get("recovery_until", DEFAULT_RECOVERY_UNTIL)}
     return RecordingBatch(**{**row, "items": items, "state": state, "updated_at": updated_at})
 
 
@@ -293,6 +331,8 @@ async def _materialize(row: dict, producer) -> None:
                         and old.get("record_state") == "none"), None)
         metadata = {"recording_batch_id": row["batch_id"], "recording_order": index,
                     "recording_revision": item["revision"]}
+        if row.get("overnight"):
+            metadata.update(overnight=True, timezone=row["timezone"], recovery_until=row.get("recovery_until", DEFAULT_RECOVERY_UNTIL))
         if motion_revision:
             metadata.update(motion_draft_id=item["video_id"], motion_revision=motion_revision,
                             motion_demo=bool(motion_row.get("original")))
@@ -332,7 +372,11 @@ async def create_batch(body: RecordingRequest, recorder, producer, *, origin: st
     if not body.request_id:
         raise ValueError("request_id es obligatorio")
     batch_id = hashlib.sha256(f"recording-batch:{body.request_id}".encode()).hexdigest()[:20]
-    fingerprint = hashlib.sha256(json.dumps(body.model_dump(), sort_keys=True).encode()).hexdigest()
+    omit = {"recovery_until"} if "recovery_until" not in body.model_fields_set else set()
+    if not body.overnight:
+        omit.add("overnight")
+    payload = body.model_dump(exclude=omit)
+    fingerprint = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
     async with named_lock("workflow-dispatch"):
         batches = collection("schedule_recording_batches")
         row = batches.get(batch_id)
@@ -347,6 +391,8 @@ async def create_batch(body: RecordingRequest, recorder, producer, *, origin: st
             for candidate in preview.items:
                 motion_revision = candidate.motion_revision if candidate.eligible else None
                 video = get_video(candidate.video_id) if candidate.eligible and not motion_revision else None
+                if candidate.eligible and body.overnight and not _supports_overnight(video):
+                    raise ValueError(f"No se verificó HyperFrames nocturno para {candidate.title}")
                 items.append({
                     "candidate_id": candidate.candidate_id, "video_id": candidate.video_id,
                     "status": "pending" if video or motion_revision else "excluded", "reason": candidate.reason,
@@ -354,7 +400,7 @@ async def create_batch(body: RecordingRequest, recorder, producer, *, origin: st
                     "reusable_job_id": candidate.reusable_job_id, "revision": recording_revision(video) if video else None,
                 })
             now = datetime.now(timezone.utc).isoformat()
-            row = {**body.model_dump(), "batch_id": batch_id, "request_hash": fingerprint,
+            row = {**payload, "batch_id": batch_id, "request_hash": fingerprint,
                    "items": items, "origin": origin, "actor": actor, "created_at": now, "updated_at": now}
             await batches.insert(row)
         await _materialize(row, producer)

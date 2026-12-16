@@ -14,6 +14,7 @@ from src.config.settings import settings
 from src.presentation.api.routers import sound_design, promos
 from src.presentation.api.routers import visual_identity
 from src.editorial.api import router as editorial_router
+from src.presentation.api.routers import thumbnail_library
 from src.presentation.api.routers import (
     catalog,
     categories,
@@ -270,6 +271,7 @@ def current_storage_profile():
 
 app.include_router(content.router, prefix="/api/v1")
 app.include_router(showcase.router, prefix="/api/v1")
+app.include_router(thumbnail_library.router, prefix="/api/v1")
 app.include_router(visual_identity.router, prefix="/api/v1")
 app.include_router(videos.router, prefix="/api/v1")
 app.include_router(niches.router, prefix="/api/v1")

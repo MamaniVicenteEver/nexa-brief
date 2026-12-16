@@ -289,20 +289,24 @@ def evaluate(draft: dict, *, checks=None) -> dict:
     }
 
 
-def is_archived_draft(draft) -> bool:
+def is_archived_draft(draft, *, sessions=None) -> bool:
     """Una sesión retirada también oculta sus revisiones de acceso directo."""
     if draft.template_id not in TEMPLATES or getattr(draft, "original", False):
         return False
-    from src.core.data import collection
+    if sessions is None:
+        from src.core.data import collection
+        sessions = collection("promo_chat_sessions").list(where={"template_id": draft.template_id})
+    else:
+        sessions = [row for row in sessions if row.get("template_id") == draft.template_id]
     return any(row.get("archived_at") and draft.draft_id in [row.get("draft_id"), *(row.get("draft_history") or [])]
-               for row in collection("promo_chat_sessions").list(where={"template_id": draft.template_id}))
+               for row in sessions)
 
 
-def approved_for_recording(draft) -> bool:
+def approved_for_recording(draft, *, raw_draft=None, sessions=None) -> bool:
     """Las promos creadas necesitan revisión; la demo preparada usa su flujo original."""
     if draft.template_id not in TEMPLATES:
         return True
-    if is_archived_draft(draft):
+    if is_archived_draft(draft, sessions=sessions):
         return False
     # `original` se asigna exclusivamente en el endpoint que construye la demo
     # con los medios propios de la plantilla; no es un campo de creación pública.
@@ -311,8 +315,12 @@ def approved_for_recording(draft) -> bool:
         return draft.details is not None and draft.status in ("prepared", "failed")
     from src.core.data import collection
 
-    raw = collection("drafts").get(draft.draft_id) or draft.model_dump(mode="json")
-    for row in collection("promo_chat_sessions").list(where={"template_id": draft.template_id}):
+    raw = raw_draft if raw_draft is not None else collection("drafts").get(draft.draft_id) or draft.model_dump(mode="json")
+    if sessions is None:
+        sessions = collection("promo_chat_sessions").list(where={"template_id": draft.template_id})
+    else:
+        sessions = [row for row in sessions if row.get("template_id") == draft.template_id]
+    for row in sessions:
         if row.get("draft_id") == draft.draft_id:
             if row.get("archived_at"):
                 return False

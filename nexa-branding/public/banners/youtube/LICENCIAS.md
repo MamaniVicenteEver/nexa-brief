@@ -37,3 +37,7 @@ La V4 de NODETECH emplea seis imágenes generadas individualmente con la herrami
 La imagen generada para la primera versión de V4 se conserva en `img/nodetech/futuro-tecnologico.png`.
 
 Al cambiar una imagen, añadir su obra, autor, fuente, licencia y cambios en `licencias.json` y en esta tabla.
+
+## NODETECH · Pulso digital a color
+
+La lámina `img/nodetech/pulso-rough.png` se generó con la herramienta de imágenes de OpenAI para la variante de Configuración. Se conservan los seis originales monocromos de V4. JetBrains Mono SemiBold se distribuye bajo SIL Open Font License 1.1 (`fonts/jetbrains-mono-OFL.txt`).

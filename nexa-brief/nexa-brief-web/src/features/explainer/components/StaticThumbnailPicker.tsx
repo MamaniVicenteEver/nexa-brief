@@ -86,9 +86,9 @@ export function StaticThumbnailPicker({
         const pairs = {
           A: packageThumbnail?.textOnly.pairTitle,
           B: packageThumbnail?.withImage.pairTitle,
-          C: packageThumbnail?.tabloid?.pairTitle,
+          C: packageThumbnail?.tabloid.pairTitle,
         };
-        const pair = pairs[option.option];
+        const pair = option.label ? undefined : pairs[option.option];
         const showingCover = preview?.coverPreviewUrl === option.previewUrl;
         return (
           <div key={option.option} className="flex flex-col gap-1.5">
@@ -105,7 +105,7 @@ export function StaticThumbnailPicker({
               <ThumbnailArtwork preview={coverPreview(option)} imagePendingLabel={t("imagePending")} />
             </button>
             <p className="text-[11px] font-semibold">
-              {labels[option.option]}{pair && ` · ${t("pair", { option: pair })}`}
+              {option.label ? `${option.option} · ${option.label}` : labels[option.option]}{pair && ` · ${t("pair", { option: pair })}`}
             </p>
             <div className="flex flex-wrap items-center gap-1">
               <button
