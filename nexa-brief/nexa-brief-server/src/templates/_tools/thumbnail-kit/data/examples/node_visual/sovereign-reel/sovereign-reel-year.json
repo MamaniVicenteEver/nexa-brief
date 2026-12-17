@@ -1,0 +1,40 @@
+{
+  "inputs": {
+    "id": "sovereign-reel-year",
+    "texts": {
+      "year": "1941",
+      "series": "URSS"
+    },
+    "images": {
+      "background": "assets/samples/gallery-46fca5d04b1a29093c1f.webp",
+      "clip": "assets/samples/gallery-43adbfccbec04655bbc2.webp",
+      "flag": "assets/samples/gallery-2181f2a24575d966d940.webp"
+    },
+    "framing": {
+      "background": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "clip": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "flag": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "texture": true
+    },
+    "colors": {
+      "text": "#efe6d2",
+      "accent": "#c8201c",
+      "ink": "#16110e",
+      "paper": "#e9d3a8"
+    }
+  }
+}

@@ -18,7 +18,7 @@ from src.core.agent.registry import definition_ids  # noqa: E402
 from src.core.showcase.ports import ShowcaseInvalid  # noqa: E402
 
 
-def plan(adapter):
+def plan(adapter, only=None):
     states = adapter._states()
     old_index = _safe(adapter.root, "data", "showcase", "designs.json")
     old = _read(old_index) if old_index.exists() else []
@@ -34,13 +34,17 @@ def plan(adapter):
         legacy[ident] = row["state"]
     changes, unavailable = [], []
     definitions = set(definition_ids(adapter.templates))
-    for ident in sorted(set(states) | set(legacy) | definitions):
+    targets = set(states) | set(legacy) | definitions
+    if only:
+        targets = {_id(only)}
+    for ident in sorted(targets):
         definition = adapter._definition(ident)
         if not definition:
             unavailable.append(ident)
             continue
         design, _ = definition
         desired = {
+            **states.get(ident, {}),
             "id": ident,
             "state": states.get(ident, {}).get("state", legacy.get(ident, design["state"])),
             "definition_ref": ident,
@@ -54,6 +58,7 @@ def plan(adapter):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile-dir", required=True)
+    parser.add_argument("--design", help="Limit reconciliation to one design, preserving profile metadata.")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     try:
@@ -70,14 +75,14 @@ def main():
 
         async def reconcile():
             async with get_data_store().coordination("showcase"):
-                changes, unavailable = plan(adapter)
+                changes, unavailable = plan(adapter, args.design)
                 if args.apply:
                     for row in changes:
                         await get_data_store().collection("showcase_designs").upsert(row, match=["id"])
                 return changes, unavailable
 
         # A dry run does not create coordination locks or touch profile data.
-        changes, unavailable = asyncio.run(reconcile()) if args.apply else plan(adapter)
+        changes, unavailable = asyncio.run(reconcile()) if args.apply else plan(adapter, args.design)
         print(
             json.dumps(
                 {"status": "applied" if args.apply else "plan", "changes": changes, "unavailable": unavailable},

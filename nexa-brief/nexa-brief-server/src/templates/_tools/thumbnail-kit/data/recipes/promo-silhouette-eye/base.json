@@ -1,0 +1,134 @@
+{
+  "id": "promo-silhouette-eye",
+  "identity": "node_visual",
+  "revision": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "field": "silhouette",
+      "box": [
+        39.5,
+        10.6,
+        21,
+        37.33
+      ],
+      "silhouette": true,
+      "id": "actor"
+    },
+    {
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "text",
+      "blend": "source-in",
+      "id": "ink"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M506 120a29 29 0 1 0 58 0a29 29 0 1 0 -58 0",
+      "color": "text",
+      "fill": true,
+      "blend": "destination-over",
+      "whenDetail": "reflection",
+      "id": "reflection"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M477 166a10 10 0 1 0 20 0a10 10 0 1 0 -20 0",
+      "color": "text",
+      "fill": true,
+      "blend": "destination-over",
+      "whenDetail": "reflection",
+      "id": "chispa"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M489 213a151 151 0 1 0 302 0a151 151 0 1 0 -302 0",
+      "color": "ink",
+      "fill": true,
+      "blend": "destination-over",
+      "id": "pupila"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M839 213L806 215L839 220ZM838 234L803 232L837 241ZM835 254L805 250L833 261ZM829 274L793 265L827 281ZM822 294L796 285L819 300ZM812 313L777 294L809 318ZM801 330L780 317L797 336ZM788 346L755 319L783 351ZM773 361L756 345L768 365ZM757 374L730 340L751 378ZM740 385L727 367L733 389ZM721 395L701 355L715 398ZM701 402L693 382L695 404ZM681 408L670 365L675 409ZM661 411L656 388L654 412ZM640 412L638 370L633 412ZM619 411L620 386L612 410ZM599 408L605 368L592 406ZM579 402L585 376L572 400ZM559 395L573 359L553 392ZM541 385L554 359L535 382ZM523 374L542 345L517 370ZM507 361L527 335L502 356ZM492 346L514 323L488 341ZM479 330L507 307L475 324ZM468 313L492 296L464 306ZM458 294L493 276L455 288ZM451 274L475 264L449 268ZM445 254L485 244L444 248ZM442 234L466 229L441 227ZM441 213L484 211L441 206ZM442 192L465 192L443 185ZM445 172L489 179L447 165ZM451 152L472 156L453 145ZM458 132L499 148L461 126ZM468 114L488 123L471 108ZM479 96L515 120L483 90ZM492 80L511 94L497 75ZM507 65L536 95L512 61ZM523 52L540 71L529 48ZM540 41L562 74L547 37ZM559 31L572 56L565 28ZM579 24L592 58L585 22ZM599 18L607 48L605 17ZM619 15L625 48L626 14ZM640 14L642 48L647 14ZM661 15L660 46L668 16ZM681 18L676 55L688 20ZM701 24L695 51L708 26ZM721 31L707 68L727 34ZM740 41L729 63L745 44ZM757 52L734 87L763 56ZM773 65L759 84L778 70ZM788 80L757 110L792 85ZM801 96L784 111L805 102ZM812 114L775 137L816 120ZM822 132L803 143L825 138ZM829 152L788 167L831 158ZM835 172L813 178L836 178ZM838 192L796 199L839 199Z",
+      "color": "ink",
+      "fill": true,
+      "blend": "destination-over",
+      "whenDetail": "lines",
+      "id": "estrias"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M441 213a199 199 0 1 0 398 0a199 199 0 1 0 -398 0",
+      "color": "accent",
+      "fill": true,
+      "blend": "destination-over",
+      "id": "iris"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M53 212Q640 -196 1227 212Q641 636 53 212Z",
+      "color": "text",
+      "fill": true,
+      "blend": "destination-over",
+      "id": "ojo"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M0 218Q640 -293 1280 218 Q637 -238 0 218Z",
+      "color": "accent",
+      "fill": true,
+      "blend": "destination-over",
+      "id": "ceja"
+    },
+    {
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "ink",
+      "blend": "destination-over",
+      "id": "background"
+    },
+    {
+      "type": "text",
+      "field": "title",
+      "box": [
+        12,
+        62,
+        76,
+        17.25
+      ],
+      "font": "NVCondensed",
+      "minimum": 0.53,
+      "maximum": 2.2,
+      "spacing": 12,
+      "shadow": 0,
+      "outline": 0,
+      "color": "text",
+      "align": "center",
+      "id": "title"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M404 632H876",
+      "color": "accent",
+      "fill": false,
+      "thickness": 8,
+      "whenDetail": "lines",
+      "id": "linea"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "id": "map-chronology",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "map",
+      "type": "image",
+      "field": "map"
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "accent",
+      "torn": [
+        [
+          0,
+          0
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          45,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": false,
+      "stops": [
+        [
+          0,
+          "#0003"
+        ],
+        [
+          0.53,
+          "#10000000"
+        ]
+      ]
+    },
+    {
+      "id": "block",
+      "type": "block",
+      "color": "text",
+      "box": [
+        2.3,
+        6,
+        0.9,
+        94
+      ]
+    },
+    {
+      "id": "bloque-2",
+      "type": "block",
+      "color": "text",
+      "box": [
+        2.5,
+        34,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        5,
+        3,
+        16,
+        19
+      ],
+      "color": "text"
+    },
+    {
+      "id": "year",
+      "type": "label",
+      "field": "year",
+      "box": [
+        6,
+        29,
+        13,
+        10
+      ],
+      "color": "text",
+      "ink": "accent"
+    },
+    {
+      "id": "topic",
+      "type": "text",
+      "field": "topic",
+      "box": [
+        6,
+        43,
+        36,
+        14
+      ],
+      "font": "Barlow",
+      "shadow": 13,
+      "outline": 4
+    },
+    {
+      "id": "link",
+      "type": "text",
+      "field": "link",
+      "box": [
+        6,
+        60,
+        38,
+        14
+      ],
+      "font": "Oswald",
+      "outline": 3,
+      "shadow": 10
+    },
+    {
+      "id": "place",
+      "type": "text",
+      "field": "place",
+      "box": [
+        6,
+        78,
+        36,
+        16
+      ],
+      "font": "Barlow",
+      "outline": 4,
+      "shadow": 12
+    },
+    {
+      "id": "series",
+      "type": "label",
+      "field": "series",
+      "box": [
+        73,
+        3,
+        25,
+        11
+      ],
+      "color": "#0a0a0a",
+      "ink": "text"
+    },
+    {
+      "id": "site",
+      "type": "text",
+      "field": "site",
+      "box": [
+        70,
+        50,
+        15,
+        4.8
+      ],
+      "font": "Barlow",
+      "color": "#fff9eb",
+      "outline": 12,
+      "shadow": 8,
+      "maximum": 1.7
+    },
+    {
+      "id": "dot",
+      "type": "dot",
+      "box": [
+        62.3,
+        43.7,
+        0,
+        0
+      ],
+      "radius": 11,
+      "color": "accent"
+    },
+    {
+      "id": "north",
+      "type": "text",
+      "field": "north",
+      "box": [
+        64,
+        37,
+        19,
+        4.5
+      ],
+      "font": "Barlow",
+      "color": "#fff9eb",
+      "outline": 12,
+      "shadow": 8,
+      "maximum": 1.7
+    },
+    {
+      "id": "punto-2",
+      "type": "dot",
+      "box": [
+        63.4,
+        60.7,
+        0,
+        0
+      ],
+      "radius": 11,
+      "color": "accent"
+    },
+    {
+      "id": "south",
+      "type": "text",
+      "field": "south",
+      "box": [
+        65,
+        58,
+        10,
+        4.5
+      ],
+      "font": "Barlow",
+      "color": "#fff9eb",
+      "outline": 12,
+      "shadow": 8,
+      "maximum": 1.7
+    }
+  ],
+  "revision": 1
+}

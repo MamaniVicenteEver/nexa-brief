@@ -15,9 +15,10 @@ _DESIGN_CONTEXT_PATH = re.compile(r"^/design-context/(?:vida-en-escena|promo-sil
 _DESIGN_CONTEXT_PAGE = re.compile(r"^/design-context/(?:vida-en-escena|promo-silhouette|sovereign-reel|frontline-briefing)/components$")
 _GET_JOB_PATH = re.compile(
     rf"^/jobs/{_JOB_ID}(?:/(?:instrucciones|resultado|avance|catalogo-piezas(?:/{_COMPONENT_TYPE})?"
+    rf"|thumbnail-recipes(?:/[a-z0-9][a-z0-9-]{{0,79}})?"
     rf"|recetas/[0-9]{{1,2}}|musica/[A-Za-z0-9_-]{{4,64}}|revision/(?:16x9|9x16)/[0-9]{{1,2}}))?$"
 )
-_POST_JOB_PATH = re.compile(rf"^/jobs/{_JOB_ID}/(?:investigacion|guion|medios|escenas|revision|publicacion|reanudar)$")
+_POST_JOB_PATH = re.compile(rf"^/jobs/{_JOB_ID}/(?:direccion|investigacion|guion|medios|escenas|revision|publicacion|reanudar)$")
 _MOTION_CORRECTION_PATH = re.compile(r"^/jobs/motion-p-[a-f0-9]{32}/correccion$")
 _MOTION_PUBLICATION_PATH = re.compile(r"^/jobs/motion-l-[a-f0-9]{12}/motion-publication$")
 _MOTION_CONTEXT_PATH = re.compile(r"^/motion/context/[a-z][a-z0-9-]{1,63}/(?:audio|brief|research|script|media|publication)$")
@@ -31,6 +32,7 @@ _EDITION_SCOPE_PATH = rf"(?:{_EDITION_LOCALE_PATH}|zh-both)"
 _LOCALIZATION_CONTEXT_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/{_EDITION_SCOPE_PATH}/contexto$")
 _LOCALIZATION_STATUS_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/{_EDITION_SCOPE_PATH}$")
 _LOCALIZATION_SUBMISSION_PATH = re.compile(rf"^/jobs/{_JOB_ID}/localizaciones/{_EDITION_SCOPE_PATH}/entrega$")
+_THUMBNAIL_PAGE_PATH = re.compile(rf"^/jobs/{_JOB_ID}/thumbnail-recipes$")
 _COMPONENT_PAGE_PATH = re.compile(rf"^/jobs/{_JOB_ID}/catalogo-piezas$")
 _IMAGE_STAGE_PATH = re.compile(r"^/images/designs/[a-z][a-z0-9_-]{0,127}/stages/[a-z][a-z0-9_]{0,63}$")
 VISUAL_CATEGORY_PATH = "/visual-identity/categories"
@@ -87,6 +89,12 @@ class Backend:
         if not allowed:
             raise ApiError("ERR_FORBIDDEN")
         if params is None:
+            return
+        if method == "GET" and _THUMBNAIL_PAGE_PATH.fullmatch(path):
+            if (not isinstance(params, dict) or set(params) - {"scope", "format"}
+                    or params.get("scope", "auto") not in ("auto", "own", "shared")
+                    or params.get("format", "16:9") not in ("16:9", "9:16")):
+                raise ApiError("ERR_INVALID_INPUT")
             return
         if method == "GET" and _MOTION_CONTEXT_PATH.fullmatch(path):
             query = params.get("query") if isinstance(params, dict) and set(params) == {"query"} else None

@@ -1,0 +1,74 @@
+{
+  "name": "Titular central",
+  "format": "9:16",
+  "description": "El titular ocupa el centro del formato vertical. La imagen cuenta algo tanto por encima como por debajo de las letras, con detalles que guían la mirada de arriba abajo.",
+  "useIf": "El gesto principal está arriba y el centro admite texto.",
+  "avoidIf": "La cara principal está a media altura.",
+  "adaptation": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+  "images": {
+    "artwork": {
+      "variable": "datos.imagenes.obra",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Escena con dos niveles, como ciudad al fondo y multitud en primer plano, o cielo y marcha.",
+      "query": "[suceso] pintura panorámica profundidad primer plano multitud",
+      "framing": "Busca puntos de interés en los tercios superior e inferior. Deja libre la franja entre el 44 % y el 63 % de altura para las dos líneas.",
+      "rejectIf": "El único rostro o detalle decisivo queda en la franja central o fuera del recorte vertical.",
+      "targetSizePx": [
+        1080,
+        1920
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "ilustracion",
+        "name": "Generación editorial",
+        "allowGeneration": true,
+        "criterion": "Usa esta opción para ilustrar el relato. Si el video exige mostrar el objeto o suceso exacto, busca una imagen acreditada.",
+        "dependencies": [],
+        "variables": [
+          "acontecimiento",
+          "hito",
+          "acción"
+        ],
+        "instruction": "Escena editorial vertical de [acontecimiento]. Distribuye [hito] en el tercio superior y [acción] en el inferior. Conecta los planos con una franja central de tonos uniformes. Busca puntos de interés en los tercios superior e inferior. Deja libre la franja entre el 44 % y el 63 % de altura para las dos líneas. Tamaño objetivo de la capa 1080 × 1920 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Desplaza el foco de la acción por encima o debajo del titular. Evita esconder un rostro con las letras."
+      }
+    }
+  },
+  "texts": {
+    "line1": {
+      "content": "Acción breve con el verbo o sustantivo destacado entre asteriscos.",
+      "suggestedMaxCharacters": 16
+    },
+    "line2": {
+      "content": "Nombre del lugar o sujeto que completa la acción.",
+      "suggestedMaxCharacters": 17
+    },
+    "brand": {
+      "content": "Primera línea del sello. Conserva la identidad del canal.",
+      "suggestedMaxCharacters": 5
+    },
+    "channel": {
+      "content": "Segunda línea del sello, sobre la pastilla de color invertido.",
+      "suggestedMaxCharacters": 7
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Palabras marcadas y sello. Comprueba su contraste en el centro de la obra."
+  },
+  "checkAt320px": "Las dos mitades se entienden y el contorno separa las palabras de la textura.",
+  "decision": {
+    "requirement": "La imagen vertical tiene dos centros de interés separados por una franja central tranquila.",
+    "correction": "Prueba un reencuadre vertical y revisa qué queda entre ambas líneas. Evita cubrir la acción con una banda opaca.",
+    "alternative": {
+      "id": "vertical-story",
+      "condition": "Es posible reservar la parte alta y conservar el gesto en el centro."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "artwork"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "id": "historia-collage-c",
+    "texts": {
+      "series": "POR FIN",
+      "chapter": "AL OTRO LADO",
+      "period": "BERLÍN · 1989",
+      "brand": "NODE",
+      "channel": "HISTORY"
+    },
+    "images": {
+      "background": "assets/samples/gallery-cb97594c546c4860a245.webp",
+      "portrait": "assets/samples/binary-muro-gente.jpg"
+    },
+    "framing": {
+      "background": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "portrait": {
+        "x": 72,
+        "y": 42,
+        "zoom": 1.8
+      }
+    },
+    "colors": {
+      "text": "#281817",
+      "accent": "#92263e",
+      "background": "#e8d8c5",
+      "secondary": "#c2a276",
+      "gray": "#aa747b",
+      "ink": "#fff8e9"
+    }
+  }
+}

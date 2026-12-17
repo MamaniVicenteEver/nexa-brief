@@ -1,0 +1,82 @@
+{
+  "category": "NodeVisual",
+  "design": "Frontline Briefing",
+  "colors": {
+    "text": "Cifras sobre la placa oscura.",
+    "accent": "Rojo dominante del nombre de la ciudad, coordinado con el único acento del paisaje.",
+    "ink": "Entrada, línea y fondo de la fecha.",
+    "shadow": "Canto profundo del título en relieve."
+  },
+  "name": "La ciudad vencida",
+  "description": "Un personaje de espaldas mira la ciudad desde un borde elevado. La bandera y el nombre en relieve comparten el rojo. El sello de fecha deja libre la silueta urbana.",
+  "useIf": "El video muestra un cambio decisivo en una ciudad y permite situarlo con nombre, año y un monumento reconocible.",
+  "avoidIf": "La bandera sugiere una victoria o una ocupación ajenas al episodio, la fecha está en disputa o el punto de vista debe servir de prueba documental.",
+  "adaptation": "La panorámica de Berlín es una recreación, con una perspectiva y una bandera ilustrativas. Contrasta edificios, fechas y símbolos con el relato. Para otro episodio, sustituye el panorama completo y los tres textos. El color de la tela pertenece al archivo y el de las letras al motor.",
+  "texts": {
+    "intro": {
+      "content": "Expresión breve que introduce la ciudad. Déjala vacía para ocultar también la línea.",
+      "suggestedMaxCharacters": 13,
+      "optional": true
+    },
+    "city": {
+      "content": "Lugar reconocible en mayúsculas, con sus tildes.",
+      "suggestedMaxCharacters": 10
+    },
+    "date": {
+      "content": "Año verificado o fecha corta.",
+      "suggestedMaxCharacters": 8
+    }
+  },
+  "details": {
+    "texture": "Grano de película y desgaste de imprenta",
+    "lines": "Línea de cabecera en perspectiva"
+  },
+  "checkAt320px": "Comprueba que el monumento quede bajo la fecha, que el nombre conserve todas sus letras y que la bandera se distinga de la figura. Simula la duración sobre el borde inferior derecho.",
+  "slug": "frontline-briefing-rooftop",
+  "format": "16:9",
+  "images": {
+    "panorama": {
+      "variable": "inputs.images.panorama",
+      "targetSizePx": [
+        1280,
+        720
+      ],
+      "requiresAlpha": false,
+      "mirrorHorizontal": false,
+      "search": "Vista elevada de una ciudad. Un adulto de espaldas a la derecha y una bandera al viento. Escena monocroma con una sola tela roja, edificios distinguibles y cielo de humo luminoso.",
+      "query": "[ciudad] [año] vista elevada panorámica [hito] al fondo [figura] de espaldas al lado derecho",
+      "framing": "Cielo claro en el cuadrante superior izquierdo hasta x 62 % e y 53 %. Monumento hacia x 32 % e y 74 %. Mantén la figura en x 70–89 % y la tela en el extremo superior derecho. Deja el ángulo inferior derecho para la duración.",
+      "background": "Lienzo opaco horizontal 16:9, mínimo 1280 × 720 px, de borde a borde, en JPG, PNG o WebP.",
+      "rejectIf": "Cúpulas modernas, monumentos irreconocibles, escala imposible, tela sobre el texto, manos imposibles o un gesto incompatible con el desenlace.",
+      "generation": {
+        "method": "con_referencia",
+        "name": "Recreación con referencia",
+        "allowGeneration": true,
+        "criterion": "Verifica la arquitectura y los símbolos contra referencias fechadas. Identifica la escena como ilustración editorial.",
+        "dependencies": [],
+        "variables": [
+          "ciudad",
+          "año",
+          "hito",
+          "figura",
+          "símbolo"
+        ],
+        "instruction": "Recreación editorial panorámica de [ciudad] en [año] desde un tejado alto. Enorme profundidad entre la cornisa oscura y [hito]. A la derecha [figura] de espaldas contempla el paisaje junto a [símbolo]. Grano de película, blancos luminosos de humo y sombras profundas. Reserva el rojo exclusivamente para una tela al viento en el extremo superior derecho. Mantén el resto en blanco y negro. Cielo claro en el cuadrante superior izquierdo hasta x 62 % e y 53 %. Monumento hacia x 32 % e y 74 %. Mantén la figura en x 70–89 % y la tela en el extremo superior derecho. Deja el ángulo inferior derecho para la duración. Lienzo opaco horizontal 16:9, mínimo 1280 × 720 px, de borde a borde, en JPG, PNG o WebP. Sin letras, marcas de agua, números ni logotipos añadidos. El motor incorpora el titular.",
+        "correct": "Baja la línea de edificios para liberar el título. Si el monumento o la bandera fallan, vuelve a la referencia fechada. Si el guion exige evidencia, sustituye la recreación por un archivo acreditado."
+      }
+    }
+  },
+  "decision": {
+    "requirement": "El video muestra un cambio decisivo en una ciudad y permite situarlo con nombre, año y un monumento reconocible.",
+    "order": [
+      "panorama"
+    ],
+    "correction": "Baja la línea de edificios para liberar el título. Si el monumento o la bandera fallan, vuelve a la referencia fechada. Si el guion exige evidencia, sustituye la recreación por un archivo acreditado.",
+    "alternative": {
+      "id": "frontline-briefing-territory",
+      "condition": "Usa la 45 si dispones de un mapa verificado y una maqueta reconocible en lugar de esta perspectiva."
+    },
+    "onFailure": "Corrige primero la capa o el texto defectuoso. Si sigue sin entenderse, comprueba la alternativa con sus propios requisitos. Si la premisa falla, devuelve revision_pendiente.",
+    "finish": "Comprueba el cuadro en silencio y el recorte móvil con el tiempo de reproducción. Revisa fechas, permisos, atribución y significado antes de publicar."
+  }
+}

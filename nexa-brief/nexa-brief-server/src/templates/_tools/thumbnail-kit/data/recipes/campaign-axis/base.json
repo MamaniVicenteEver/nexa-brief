@@ -1,0 +1,143 @@
+{
+  "id": "campaign-axis",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "map",
+      "type": "image",
+      "field": "map",
+      "box": [
+        -27,
+        -5,
+        130,
+        115
+      ]
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "accent",
+      "torn": [
+        [
+          0,
+          0
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          39,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "block",
+      "type": "block",
+      "color": "text",
+      "box": [
+        2.2,
+        3,
+        0.8,
+        97
+      ]
+    },
+    {
+      "id": "bloque-2",
+      "type": "block",
+      "color": "text",
+      "box": [
+        2,
+        32,
+        5,
+        1
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        6,
+        3,
+        17,
+        20
+      ],
+      "color": "text"
+    },
+    {
+      "id": "year",
+      "type": "label",
+      "field": "year",
+      "box": [
+        6,
+        27,
+        13,
+        10
+      ],
+      "color": "text",
+      "ink": "accent"
+    },
+    {
+      "id": "series",
+      "type": "label",
+      "field": "series",
+      "box": [
+        72,
+        2,
+        25,
+        10
+      ],
+      "color": "#110d08",
+      "ink": "text"
+    },
+    {
+      "id": "portrait",
+      "type": "image",
+      "field": "portrait",
+      "box": [
+        59,
+        16,
+        43,
+        86
+      ],
+      "silhouette": true,
+      "shadow": 16
+    },
+    {
+      "id": "line1",
+      "type": "text",
+      "field": "line1",
+      "box": [
+        6,
+        49,
+        49,
+        17
+      ],
+      "outline": 6,
+      "shadow": 10
+    },
+    {
+      "id": "line2",
+      "type": "text",
+      "field": "line2",
+      "box": [
+        6,
+        69,
+        43,
+        18
+      ],
+      "outline": 6,
+      "shadow": 10
+    }
+  ],
+  "revision": 1
+}

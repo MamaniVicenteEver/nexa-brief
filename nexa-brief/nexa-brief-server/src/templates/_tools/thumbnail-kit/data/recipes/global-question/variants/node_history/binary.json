@@ -1,0 +1,324 @@
+{
+  "id": "binary-question",
+  "extends": "global-question",
+  "identity": "node_history",
+  "base_revision": 1,
+  "revision": 2,
+  "size": [
+    1280,
+    720
+  ],
+  "override": {
+    "image": {
+      "blend": "destination-over",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "filter": "$map"
+    },
+    "shadow": {
+      "blend": "destination-over",
+      "stops": [
+        [
+          0,
+          "background"
+        ],
+        [
+          0.445,
+          "background"
+        ],
+        [
+          0.53,
+          "background",
+          "f4"
+        ],
+        [
+          0.655,
+          "background",
+          "00"
+        ]
+      ]
+    },
+    "start": {
+      "spacing": -7,
+      "minimum": 0.6,
+      "outline": 0,
+      "font": "$headline",
+      "maximum": 1.16,
+      "box": [
+        4.15,
+        17.2,
+        47.3,
+        20.4
+      ],
+      "shadow": 0
+    },
+    "action": {
+      "spacing": -7,
+      "minimum": 0.6,
+      "outline": 0,
+      "font": "$headline",
+      "maximum": 1.16,
+      "box": [
+        4.1,
+        39,
+        49.2,
+        14.4
+      ],
+      "shadow": 0
+    },
+    "topic": {
+      "spacing": -7,
+      "minimum": 0.6,
+      "outline": 0,
+      "font": "$headline",
+      "color": "accent",
+      "maximum": 1.16,
+      "box": [
+        4.1,
+        55.5,
+        49.5,
+        15.8
+      ],
+      "shadow": 0
+    },
+    "regla-horizontal": {
+      "box": [
+        4.5,
+        76.8,
+        44.7,
+        0.26
+      ],
+      "color": "gray"
+    },
+    "series": {
+      "spacing": 6,
+      "font": "$technical",
+      "color": "accent",
+      "maximum": 1.12,
+      "box": [
+        4.5,
+        6.6,
+        22.3,
+        7.4
+      ],
+      "ink": "ink"
+    },
+    "period": {
+      "type": "text",
+      "font": "$historical",
+      "color": "accent",
+      "maximum": 1.1,
+      "box": [
+        4.6,
+        81.2,
+        35,
+        11
+      ],
+      "shadow": 0,
+      "ink": null
+    }
+  },
+  "hide": [
+    "paper",
+    "regla-vertical",
+    "seal"
+  ],
+  "add": [
+    {
+      "id": "titulos",
+      "type": "glyphs",
+      "mode": "mask",
+      "area": [
+        36,
+        108,
+        660,
+        416
+      ],
+      "opacity": 0.49,
+      "color": "background",
+      "seed": 211
+    },
+    {
+      "id": "background",
+      "type": "block",
+      "color": "background",
+      "blend": "destination-over"
+    },
+    {
+      "id": "dust",
+      "type": "glyphs",
+      "mode": "dust",
+      "area": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "opacity": 0.74,
+      "color": "secondary",
+      "seed": 103,
+      "density": 0.35,
+      "blend": "screen"
+    },
+    {
+      "id": "orbit",
+      "type": "glyphs",
+      "mode": "dust",
+      "area": [
+        681,
+        0,
+        576,
+        720
+      ],
+      "opacity": 0.8,
+      "color": "accent",
+      "seed": 103,
+      "density": 0.84,
+      "orbit": [
+        1162,
+        393,
+        438,
+        27
+      ],
+      "blend": "screen"
+    },
+    {
+      "id": "frame",
+      "type": "glyphs",
+      "mode": "frame",
+      "area": [
+        759,
+        42,
+        468,
+        636
+      ],
+      "opacity": 0.91,
+      "color": "accent",
+      "seed": 145,
+      "whenDetail": "frame"
+    },
+    {
+      "id": "esquinas",
+      "type": "stroke",
+      "stroke": "M742 100V28H812 M1176 28H1244V100 M742 620V692H812 M1176 692H1244V620",
+      "thickness": 4,
+      "color": "accent",
+      "whenDetail": "frame"
+    }
+  ],
+  "order": [
+    "start",
+    "action",
+    "topic",
+    "titulos",
+    "shadow",
+    "image",
+    "background",
+    "dust",
+    "orbit",
+    "frame",
+    "esquinas",
+    "regla-horizontal",
+    "series",
+    "period"
+  ],
+  "guide": {
+    "name": "Pregunta global",
+    "format": "16:9",
+    "description": "Una pregunta en tres líneas ocupa la izquierda. El globo en blanco y negro sitúa la expansión en la derecha. Un marco de cifras encierra la región y el periodo queda bajo la pregunta.",
+    "useIf": "La historia explica cómo se difundió una religión, un idioma o una ruta a escala continental y se distinguen las regiones sin leer etiquetas.",
+    "avoidIf": "El guion exige localizar calles, fronteras precisas o un trayecto que la proyección oculta.",
+    "adaptation": "Mantén la pregunta completa y limita la primera línea a un interrogativo. El globo de Natural Earth muestra geografía física. El marco es decorativo y se oculta con detalles.marco en false. El periodo debe coincidir con el recorte temporal del guion.",
+    "images": {
+      "globe": {
+        "variable": "inputs.images.globe",
+        "requiresAlpha": false,
+        "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "search": "Globo terráqueo con la región del episodio orientada hacia la cámara, océanos oscuros y costas claras.",
+        "query": "[región de origen y expansión] globo terráqueo proyección ortográfica espacio negro",
+        "framing": "Proyección 16:9 opaca. El titular cubre hasta el 54 % del ancho. Sitúa las tierras importantes entre el 62 % y el 93 % del ancho, dentro del marco. Deja aire arriba y abajo.",
+        "rejectIf": "La región queda oculta en el horizonte o bajo la pregunta. La diferencia de color entre tierra y agua desaparece en escala de grises.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "mirrorHorizontal": false,
+        "generation": {
+          "method": "cartografia",
+          "name": "Motor cartográfico",
+          "allowGeneration": false,
+          "criterion": "Utiliza cartografía comprobable. No inventes costas, rutas ni fronteras mediante generación libre.",
+          "dependencies": [],
+          "variables": [
+            "región",
+            "zona de origen",
+            "destino"
+          ],
+          "instruction": "Exporta una proyección ortográfica de [región] con [zona de origen] y [destino] visibles en el tercio derecho. Usa datos cartográficos comprobables. Océano oscuro, tierra clara y espacio negro a la izquierda. Imagen completa y opaca de al menos 1280 × 720 px, sin títulos, trazos de recorrido, marco ni cifras. El motor aplica el blanco y negro.",
+          "correct": "Si desaparece una costa, aumenta el contraste de luminancia antes de exportar. Ajusta la cámara de la proyección o usa encuadre.globo para centrar ambos extremos y revisa de nuevo el horizonte."
+        }
+      }
+    },
+    "texts": {
+      "start": {
+        "content": "Interrogativo con signo de apertura.",
+        "suggestedMaxCharacters": 7
+      },
+      "action": {
+        "content": "Verbo que expresa la expansión o el cambio.",
+        "suggestedMaxCharacters": 14
+      },
+      "topic": {
+        "content": "Sujeto concreto con signo de cierre.",
+        "suggestedMaxCharacters": 13
+      },
+      "series": {
+        "content": "Etiqueta en mayúsculas. Usa NODEHISTORY o una serie de longitud similar.",
+        "suggestedMaxCharacters": 13
+      },
+      "period": {
+        "content": "Periodo del episodio en cursiva, con años o siglos. Omite el nombre del canal en esta línea.",
+        "suggestedMaxCharacters": 16
+      },
+      "brand": null,
+      "channel": null
+    },
+    "colors": {
+      "text": "Blanco suave para el titular. Deja que se distingan los espacios negros entre dígitos.",
+      "accent": "Blanco puro para la etiqueta y el punto de mayor contraste.",
+      "background": "Negro del lienzo y de los espacios entre glifos.",
+      "secondary": "Gris muy oscuro para la profundidad del campo de cifras.",
+      "gray": "Gris de las señales secundarias. Mantén la lectura por debajo del titular.",
+      "ink": "Negro sobre la etiqueta blanca. Comprueba que se lea en pequeño."
+    },
+    "checkAt320px": "Lee la pregunta en tres golpes, ubica el área sin topónimos y comprueba que se distingan el periodo y la costa.",
+    "decision": {
+      "requirement": "Una pregunta comprensible y una esfera con la región reconocible en gris bastan para explicar la escala del episodio.",
+      "correction": "Recorta la acción a un verbo y ajusta la proyección. Si el marco parece señalar una frontera, ocúltalo.",
+      "alternative": {
+        "id": "binary-axis",
+        "condition": "El argumento gira alrededor de una campaña con fecha, un lugar concreto y una persona identificable."
+      },
+      "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+      "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+      "order": [
+        "globe"
+      ]
+    },
+    "category": "NodeHistory",
+    "design": "Binary",
+    "origin": {
+      "id": "global-question",
+      "name": "Pregunta global"
+    },
+    "variant": "A",
+    "slug": "global-question",
+    "details": {
+      "frame": "Marco de glifos y esquinas de la región"
+    }
+  }
+}

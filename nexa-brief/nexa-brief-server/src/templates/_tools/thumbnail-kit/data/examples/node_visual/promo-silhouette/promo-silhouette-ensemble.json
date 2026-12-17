@@ -1,0 +1,44 @@
+{
+  "inputs": {
+    "id": "promo-silhouette-ensemble",
+    "texts": {
+      "headline": "EN LA SOMBRA"
+    },
+    "images": {
+      "left": "assets/samples/sample-33.webp",
+      "centerLeft": "assets/samples/sample-07.webp",
+      "centerRight": "assets/samples/sample-21.webp",
+      "right": "assets/samples/sample-02.webp"
+    },
+    "framing": {
+      "left": {
+        "x": 50,
+        "y": 2,
+        "zoom": 1
+      },
+      "centerLeft": {
+        "x": 50,
+        "y": 2,
+        "zoom": 1
+      },
+      "centerRight": {
+        "x": 50,
+        "y": 2,
+        "zoom": 1
+      },
+      "right": {
+        "x": 50,
+        "y": 2,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "lines": true
+    },
+    "colors": {
+      "text": "#e6e5dc",
+      "accent": "#bd0000",
+      "ink": "#070707"
+    }
+  }
+}

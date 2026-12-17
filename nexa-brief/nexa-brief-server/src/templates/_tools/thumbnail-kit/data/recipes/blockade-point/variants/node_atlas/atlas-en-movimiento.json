@@ -1,0 +1,97 @@
+{
+  "id": "movimiento-bloqueo",
+  "identity": "node_atlas",
+  "revision": 1,
+  "size": [
+    1920,
+    1080
+  ],
+  "extends": "blockade-point",
+  "base_revision": 1,
+  "hide": [],
+  "override": {
+    "gradient": {
+      "stops": [
+        [
+          0,
+          "ink",
+          "f7"
+        ],
+        [
+          0.32,
+          "ink",
+          "aa"
+        ],
+        [
+          0.58,
+          "ink",
+          "00"
+        ]
+      ]
+    }
+  },
+  "add": [],
+  "order": [
+    "view",
+    "gradient",
+    "place",
+    "start",
+    "question",
+    "block",
+    "paper",
+    "seal"
+  ],
+  "guide": {
+    "name": "¿Qué golpeó al Bridgeton?",
+    "description": "Variante de El punto de bloqueo con los colores de Atlas en Movimiento. Bridgeton señalado en el mapa al oeste de Farsi. Fecha en el metraje: 24 JUL 1987.",
+    "useIf": "El incidente aparece como un punto claro de la historia. El barco y el anillo se distinguen sobre el mar.",
+    "avoidIf": "El guion no tiene un incidente central o el barco no se distingue en el mapa.",
+    "adaptation": "Mar profundo y costas cálidas del fotograma. El bermellón y el marfil siguen V4 Atlas, con dorado para el gancho sobre el agua. Usa el fotograma de la escena que mejor corresponda al nuevo guion.",
+    "images": {
+      "view": {
+        "variable": "inputs.images.view",
+        "background": "Fotograma panorámico opaco 16:9. Incluye el mapa del propio video y conserva el color del diseño.",
+        "search": "Pausa la escena en el instante donde el lugar, la frontera, la ruta o el dato sean inequívocos.",
+        "query": "Video y storyboard del episodio. En el ejemplo atlas-en-movimiento.",
+        "framing": "Conserva el área de mapa visible al lado del titular. El fondo debe llegar al borde en 16:9.",
+        "rejectIf": "El elemento importante queda bajo las letras o el mapa corresponde a otra época, lugar o tramo.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "generation": {
+          "method": "cartografia",
+          "name": "Fotograma del episodio",
+          "criterion": "Usa únicamente recursos del episodio o de una fuente comprobable. Registra el archivo y el momento de captura.",
+          "variables": [],
+          "instruction": "Captura el video o el motor del episodio en 16:9 sin controles del reproductor. Mantén el mapa real y el punto narrativo, preferentemente con pocos rótulos. Bridgeton señalado en el mapa al oeste de Farsi. Fecha en el metraje: 24 JUL 1987.",
+          "correct": "Prueba un instante cercano en el mismo capítulo. Reencuadra para mostrar el lugar y deja aire bajo las letras."
+        }
+      }
+    },
+    "texts": {
+      "place": {
+        "suggestedMaxCharacters": 13
+      }
+    },
+    "colors": {
+      "ink": "Tinta oscura de contraste para las letras pequeñas y los acentos."
+    },
+    "checkAt320px": "El título y la fecha se leen en una mirada. El mapa y el elemento principal conservan su significado. Deja la esquina inferior derecha para la duración.",
+    "decision": {
+      "requirement": "El incidente aparece como un punto claro de la historia. El barco y el anillo se distinguen sobre el mar.",
+      "correction": "Reemplaza el fotograma si la composición tapa el lugar o si no coincide con los hechos del guion.",
+      "alternative": {
+        "id": "movimiento-cronologia",
+        "condition": "Compara con la segunda composición de este mismo diseño si el foco visual o el guion cambia."
+      }
+    },
+    "origin": {
+      "id": "blockade-point",
+      "name": "El punto de bloqueo"
+    },
+    "slug": "movimiento-bloqueo",
+    "variant": "A",
+    "design": "Atlas en Movimiento"
+  }
+}

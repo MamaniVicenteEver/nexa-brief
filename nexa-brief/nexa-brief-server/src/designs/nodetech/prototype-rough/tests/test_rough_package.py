@@ -1,4 +1,3 @@
-import hashlib
 import json
 from src.config.settings import settings
 from src.core.agent.registry import definition_file, packages
@@ -20,9 +19,19 @@ def test_briefs_match_shared_original_for_short_and_long():
         for stage in ("investigacion", "guion", "medios", "escenas"):
             assert adapter.brief(record, stage) == rough.brief(record, stage)
 
-def test_catalog_preserves_original_bytes():
-    path = definition_file(settings.templates_dir, "rough", catalog=True)
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == "4e6fb4d412fa6b44c55025d69d1c707c6765664ef32fb96e3c9ebf94d1187deb"
+def test_gallery_matches_kit_and_localization():
+    package = packages(settings.templates_dir)["rough"]
+    kit = json.loads((settings.templates_dir / "_tools/explainer-kit/catalog.json").read_text())
+    gallery = json.loads((package.root / "showcase/catalog.json").read_text())
+    local = json.loads((package.root / "localization/localizable.json").read_text())
+    assert gallery["revision"] == package.manifest["revision"]
+    for name in ("modelDuel", "agentRun", "evalLoop", "contextLens", "computeBudget", "decision"):
+        key = "rough." + name
+        entry, = [e for e in gallery["entries"] if e["id"] == key]
+        component, = [e for e in kit["comps"] if e["name"] == key]
+        assert component["params"] == entry["params"]
+        assert local["components"][key]["fields"].keys() == entry["params"].keys()
+
 
 def test_direct_producer_scaffolds_rough(tmp_path, monkeypatch):
     import importlib.util

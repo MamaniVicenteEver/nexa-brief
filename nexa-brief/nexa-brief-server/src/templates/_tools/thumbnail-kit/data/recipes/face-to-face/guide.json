@@ -1,0 +1,100 @@
+{
+  "name": "Cara a cara",
+  "format": "16:9",
+  "description": "Dos perfiles a escala similar se miran sobre campos de color opuesto. Una diagonal dorada y un nexo central separan los bandos. Cada nombre queda debajo de su figura.",
+  "useIf": "Dos bandos, personas o ideas compiten con igual protagonismo.",
+  "avoidIf": "Hay más de dos contendientes o la relación es de colaboración.",
+  "adaptation": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+  "images": {
+    "left": {
+      "variable": "datos.imagenes.izquierda",
+      "requiresAlpha": true,
+      "background": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+      "search": "Representante del primer bando orientado a la derecha, con vestuario o rasgos identificables.",
+      "query": "[persona A] busto perfil mirando a la derecha alta resolución",
+      "framing": "Busto casi cuadrado. Sitúa los ojos en el tercio superior, nariz hacia dentro y hombros hasta la base. Deja espacio frente a la nariz para el nexo.",
+      "rejectIf": "Mira fuera del marco, le falta el perfil o el casco cruza la diagonal.",
+      "targetSizePx": [
+        979,
+        1091
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "con_referencia",
+        "name": "Generación con referencia",
+        "allowGeneration": true,
+        "criterion": "Usa una referencia visual identificada de la época. Si la imagen debe probar un hecho o no puedes preservar la identidad, busca un original comprobado.",
+        "dependencies": [],
+        "variables": [
+          "representante A",
+          "época"
+        ],
+        "instruction": "Perfil de [representante A] en [época], mirando a la derecha con espacio frente a la nariz. Fija la altura de ojos y luz lateral que usará la segunda figura. Busto casi cuadrado. Sitúa los ojos en el tercio superior, nariz hacia dentro y hombros hasta la base. Deja espacio frente a la nariz para el nexo. Tamaño objetivo de la capa 979 × 1091 px. Entrega PNG o WebP con canal alfa real, incluidos los huecos internos. Sin fondo blanco, tablero dibujado, sombra pegada ni halo. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Si invade el nexo, busca un perfil más compacto. Verifica que el nombre del lado izquierdo corresponda a la referencia."
+      }
+    },
+    "right": {
+      "variable": "datos.imagenes.derecha",
+      "requiresAlpha": true,
+      "background": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+      "search": "Representante del segundo bando mirando a la izquierda, con escala y luz compatibles con el primero.",
+      "query": "[persona B] retrato de perfil izquierdo busto [época]",
+      "framing": "Cabeza completa en la mitad derecha. Iguala la altura de los ojos con la primera figura y deja aire sobre la frente.",
+      "rejectIf": "Un rostro parece mucho más pequeño o la nariz queda debajo del nexo.",
+      "targetSizePx": [
+        979,
+        1091
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "con_referencia",
+        "name": "Generación con referencia",
+        "allowGeneration": true,
+        "criterion": "Usa una referencia visual identificada de la época. Si la imagen debe probar un hecho o no puedes preservar la identidad, busca un original comprobado.",
+        "dependencies": [
+          "left"
+        ],
+        "variables": [
+          "representante B"
+        ],
+        "instruction": "Perfil de [representante B] mirando a la izquierda. Iguala la distancia de cámara, la altura de ojos y el contraste del primer retrato. Conserva rasgos propios del segundo sujeto. Cabeza completa en la mitad derecha. Iguala la altura de los ojos con la primera figura y deja aire sobre la frente. Tamaño objetivo de la capa 979 × 1091 px. Entrega PNG o WebP con canal alfa real, incluidos los huecos internos. Sin fondo blanco, tablero dibujado, sombra pegada ni halo. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Corrige escala y orientación antes de comparar. Evita hacer que uno parezca inferior por la iluminación."
+      }
+    }
+  },
+  "texts": {
+    "sideA": {
+      "content": "Nombre corto del lado izquierdo.",
+      "suggestedMaxCharacters": 9
+    },
+    "connector": {
+      "content": "Nexo de contraste, normalmente VS.",
+      "suggestedMaxCharacters": 3
+    },
+    "sideB": {
+      "content": "Nombre corto del lado derecho.",
+      "suggestedMaxCharacters": 9
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Línea divisoria y nexo. Usa un color que destaque sobre los dos fondos.",
+    "sideA": "Fondo del primer perfil. Un tono cálido ayuda a separarlo del segundo.",
+    "sideB": "Fondo del segundo perfil. Elige un tono frío frente al primero."
+  },
+  "checkAt320px": "Cada nombre corresponde al perfil que está encima y ambas miradas convergen en el nexo.",
+  "decision": {
+    "requirement": "El guion acredita un conflicto de dos partes con protagonismo equivalente.",
+    "correction": "Iguala escala y luminosidad. Comprueba que cada rótulo esté debajo del representante correcto.",
+    "alternative": {
+      "id": "campaign-rivals",
+      "condition": "Existe una campaña geográfica con un protagonista dominante."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "left",
+      "right"
+    ]
+  }
+}

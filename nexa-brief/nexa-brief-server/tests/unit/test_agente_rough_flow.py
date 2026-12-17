@@ -89,7 +89,7 @@ def test_create_uses_existing_kit_and_stays_in_research(tmp_path):
     producer = FakeProducer()
     rec = asyncio.run(rough.create(producer, category='node_tech', design='rough', topic='Tema',
                                    description='', minutes=2, short=True, character=None))
-    assert rec['agente_stage'] == 'investigacion' and rec['state'] == 'incomplete'
+    assert rec['agente_stage'] == 'direccion' and rec['state'] == 'incomplete'
     assert producer.commands[0][:3] == ['new','rough','video']
     cfg = json.loads((tmp_path / 'nodetech/video/assets/config.json').read_text())
     assert cfg['configs'][0]['assistant_shared_domain_components'] is True

@@ -1,0 +1,149 @@
+{
+  "id": "leader-and-territory",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "map",
+      "type": "image",
+      "field": "map"
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": false,
+      "stops": [
+        [
+          0,
+          "#060308c9"
+        ],
+        [
+          0.69,
+          "#06030800"
+        ]
+      ]
+    },
+    {
+      "id": "place",
+      "type": "text",
+      "field": "place",
+      "box": [
+        32,
+        63,
+        15,
+        5
+      ],
+      "font": "serif",
+      "align": "center",
+      "shadow": 3,
+      "outline": 5,
+      "color": "#f7f0db"
+    },
+    {
+      "id": "dot",
+      "type": "dot",
+      "box": [
+        59.1,
+        28.6,
+        0,
+        0
+      ],
+      "radius": 11,
+      "color": "accent"
+    },
+    {
+      "id": "city",
+      "type": "text",
+      "field": "city",
+      "box": [
+        50,
+        32.6,
+        10.5,
+        4.2
+      ],
+      "font": "Barlow",
+      "color": "#fff9eb",
+      "outline": 12,
+      "shadow": 8,
+      "maximum": 1.7
+    },
+    {
+      "id": "portrait",
+      "type": "image",
+      "field": "portrait",
+      "box": [
+        55,
+        2,
+        49,
+        101
+      ],
+      "silhouette": true,
+      "shadow": 22,
+      "focus": [
+        0.51,
+        0.5
+      ]
+    },
+    {
+      "id": "line1",
+      "type": "text",
+      "field": "line1",
+      "box": [
+        2.5,
+        4,
+        52,
+        23
+      ],
+      "outline": 10,
+      "shadow": 10
+    },
+    {
+      "id": "line2",
+      "type": "text",
+      "field": "line2",
+      "box": [
+        2.5,
+        31,
+        45,
+        24
+      ],
+      "outline": 10,
+      "shadow": 10,
+      "color": "accent"
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "text",
+      "torn": [
+        [
+          0,
+          64
+        ],
+        [
+          32,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        2.1,
+        78.2,
+        14.5,
+        18.5
+      ],
+      "color": "accent"
+    }
+  ],
+  "revision": 1
+}

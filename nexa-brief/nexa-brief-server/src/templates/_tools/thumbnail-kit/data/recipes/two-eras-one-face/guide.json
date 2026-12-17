@@ -1,0 +1,104 @@
+{
+  "name": "Dos épocas, un rostro",
+  "category": "Contraste",
+  "format": "16:9",
+  "description": "Dos mitades forman un único rostro. La izquierda muestra la época de partida y la derecha, la de contraste. El cambio se lee en el entorno, la ropa y la textura. Una sola pregunta opcional acompaña la unión.",
+  "useIf": "El guion compara el mismo rasgo en dos momentos y ambas imágenes comparten escala, mirada y punto de vista. La comparación se entiende al ocultar las palabras.",
+  "avoidIf": "El montaje sugiere una identidad, un cambio personal o una causalidad que el video no documenta. Si una mitad necesita una explicación larga, cambia la pareja o elige otra plantilla.",
+  "adaptation": "Resume el contraste en una frase antes de buscar. Define qué permanece fijo y qué cambia. Usa una referencia común para las dos mitades. La muestra emplea un rostro ficticio y contrapone pintura y fotografía. Para lugares u objetos, sustituye ojos, nariz y boca por tres hitos equivalentes. Una comparación simbólica no acredita el antes y después real de una persona.",
+  "framing": "En encuadre.izquierda y encuadre.derecha, x e y desplazan el recorte entre 0 y 100 sobre el espacio sobrante. Zoom de 1 a 3. A 1 el lienzo queda cubierto. Para mover una foto del tamaño exacto de la mitad, aumenta primero el zoom. El corte está fijo al 50 %. Prueba alinear imágenes de 8:9 o dos tomas completas de 16:9 con el sujeto centrado.",
+  "pair": [
+    "left",
+    "right"
+  ],
+  "pairSelection": [
+    "Sustituye las dos imágenes juntas. Define un mismo sujeto visual y un solo cambio demostrable. Confirma el origen y la fecha de cada toma. Si la relación es una metáfora, evita presentarla como transformación documental.",
+    "Mira primero cada mitad por separado. Cada una debe contener una pista de su contexto que se reconozca a 320 px, incluso sin la otra imagen.",
+    "Junta las dos mitades. Alinea pupilas, aletas de la nariz y centro del labio. Conserva la misma escala y dirección de luz. Para edificios, alinea horizonte, cornisa y punto de fuga.",
+    "Compara la luminosidad a ambos lados de la unión. Mantén un tono común en piel, piedra o tejido y reserva el cambio de color para el contexto. Evita enfrentar una mitad sombría y otra radiante si el guion no sostiene esa valoración.",
+    "Oculta el titular. Si el corte parece un error o cambia el sentido del relato, sustituye la imagen que falla. Si sigue siendo ambiguo, descarta la pareja completa."
+  ],
+  "images": {
+    "left": {
+      "variable": "datos.imagenes.izquierda",
+      "requiresAlpha": false,
+      "background": "Imagen opaca, de borde a borde, sin marcos ni texto incrustado. Admite JPG, PNG o WebP.",
+      "search": "Mitad de partida. Para historia cultural, un retrato frontal pintado con un ambiente identificable de la primera época y una pista visual concreta al borde izquierdo.",
+      "query": "[rasgo común] [época inicial] retrato frontal pintura mirada directa [vestido o lugar] luz frontal suave",
+      "framing": "Lleva el eje de la nariz al borde derecho de esta mitad. Coloca el ojo visible cerca del tercio superior y la boca por encima del pie. Deja contexto reconocible en el extremo izquierdo.",
+      "rejectIf": "Un tocado tapa la mirada, la perspectiva difiere de la derecha, la parte esencial queda bajo la pregunta o solo el filtro de color sugiere antigüedad.",
+      "targetSizePx": [
+        960,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "referencia_compartida",
+        "name": "Referencia compartida",
+        "allowGeneration": true,
+        "criterion": "Para una metáfora visual conserva el mismo plano maestro. Para documentar un cambio real exige dos tomas verificadas y evita generarlas.",
+        "dependencies": [],
+        "variables": [
+          "sujeto ficticio",
+          "contexto inicial"
+        ],
+        "instruction": "Para un contraste simbólico crea un retrato frontal de [sujeto ficticio] en [contexto inicial], mirada directa y luz suave. Usa un plano maestro centrado. Exporta solo la mitad izquierda con el eje de la nariz en su borde derecho. Conserva el maestro para la otra época. Sitúa el ojo en el tercio superior. Deja una pista de la primera época en el extremo izquierdo. Tamaño objetivo de la capa 960 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Si falla el eje, reencuadra desde el maestro. Si cambia la identidad, vuelve al mismo rostro de referencia antes de preparar la segunda mitad."
+      }
+    },
+    "right": {
+      "variable": "datos.imagenes.derecha",
+      "requiresAlpha": false,
+      "background": "Imagen opaca, de borde a borde, sin marcos ni texto incrustado. Admite JPG, PNG o WebP.",
+      "search": "Mitad de contraste. Recrea el mismo encuadre, gesto y escala con un elemento de la segunda época visible al extremo derecho.",
+      "query": "[mismo rasgo] [época final] retrato frontal mirada directa luz frontal suave [entorno comparable]",
+      "framing": "Lleva el eje de la nariz al borde izquierdo de esta mitad. Empata la altura de ojo, labios y mentón. Mantén una intensidad de piel y una profundidad similares a las de la primera imagen.",
+      "rejectIf": "La boca queda desdoblada, la mirada apunta en otra dirección, se duplica la nariz o la diferencia proviene del ángulo y no del tema.",
+      "targetSizePx": [
+        960,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "referencia_compartida",
+        "name": "Referencia compartida",
+        "allowGeneration": true,
+        "criterion": "Para una metáfora visual conserva el mismo plano maestro. Para documentar un cambio real exige dos tomas verificadas y evita generarlas.",
+        "dependencies": [
+          "left"
+        ],
+        "variables": [
+          "ropa, textura y entorno de la segunda época"
+        ],
+        "instruction": "Usa el mismo plano maestro de la izquierda. Mantén identidad, postura, expresión, luz y perspectiva. Cambia únicamente [ropa, textura y entorno de la segunda época]. Exporta la mitad derecha con el eje de la nariz en el borde izquierdo. Empata ojo, labio y mentón con la referencia. Deja una pista de la segunda época en el extremo derecho. Tamaño objetivo de la capa 960 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Alinea ojos, nariz y boca con encuadre. Si el gesto o la persona cambian, repite desde el maestro. Para comparaciones reales usa originales fechados de ambas épocas."
+      }
+    }
+  },
+  "texts": {
+    "headline": {
+      "content": "Pregunta breve que nombra el rasgo compartido. Destaca una sola palabra. Deja una cadena vacía para una comparación solo visual.",
+      "suggestedMaxCharacters": 25,
+      "optional": true
+    }
+  },
+  "colors": {
+    "text": "Marfil neutro legible sobre las dos mitades. Mantén una misma tinta a ambos lados.",
+    "accent": "Oro suave para la palabra que une ambas épocas. Conserva el tono recomendado salvo que se pierda sobre el fondo."
+  },
+  "checkAt320px": "Lee la escena a tamaño de tarjeta y ampliada. La cara debe sentirse continua, ambos contextos deben distinguirse y el titular debe respetar el sentido de las dos imágenes.",
+  "decision": {
+    "requirement": "Hay un único rasgo compartido, tres anclas visuales y dos contextos comprensibles sin titular.",
+    "correction": "Alinea las dos mitades con encuadre. Si una cara parece otra identidad o el cambio solo lo produce el color, sustituye el par.",
+    "alternative": {
+      "id": "before-and-after",
+      "condition": "La comparación es documental, hay dos vistas fechadas del mismo sitio y el encargo también permite NodeAtlas."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "left",
+      "right"
+    ]
+  }
+}

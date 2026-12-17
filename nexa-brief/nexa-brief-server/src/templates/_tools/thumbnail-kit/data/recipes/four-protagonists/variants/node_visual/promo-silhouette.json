@@ -1,0 +1,354 @@
+{
+  "id": "promo-silhouette-ensemble",
+  "identity": "node_visual",
+  "revision": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "extends": "four-protagonists",
+  "base_revision": 1,
+  "hide": [
+    "izquierda-2",
+    "centroIzquierda-2",
+    "centroDerecha-2",
+    "derecha-2"
+  ],
+  "override": {
+    "left": {
+      "box": [
+        0,
+        18,
+        27,
+        55
+      ],
+      "focus": [
+        0.5,
+        0.02
+      ],
+      "silhouette": true,
+      "clip": [
+        [
+          -1,
+          0
+        ],
+        [
+          27,
+          0
+        ],
+        [
+          27,
+          69
+        ],
+        [
+          -1,
+          69
+        ]
+      ]
+    },
+    "centerLeft": {
+      "box": [
+        24,
+        13,
+        27,
+        55
+      ],
+      "focus": [
+        0.5,
+        0.02
+      ],
+      "silhouette": true,
+      "clip": [
+        [
+          24,
+          0
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          52,
+          69
+        ],
+        [
+          24,
+          69
+        ]
+      ]
+    },
+    "centerRight": {
+      "box": [
+        48,
+        15,
+        27,
+        55
+      ],
+      "focus": [
+        0.5,
+        0.02
+      ],
+      "silhouette": true,
+      "clip": [
+        [
+          49,
+          0
+        ],
+        [
+          77,
+          0
+        ],
+        [
+          77,
+          69
+        ],
+        [
+          49,
+          69
+        ]
+      ]
+    },
+    "right": {
+      "box": [
+        73,
+        19,
+        27,
+        55
+      ],
+      "focus": [
+        0.5,
+        0.02
+      ],
+      "silhouette": true,
+      "clip": [
+        [
+          74,
+          0
+        ],
+        [
+          102,
+          0
+        ],
+        [
+          102,
+          69
+        ],
+        [
+          74,
+          69
+        ]
+      ]
+    },
+    "block": {
+      "color": "text",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "blend": "destination-over"
+    },
+    "bloque-2": {
+      "color": "ink",
+      "box": [
+        0,
+        61,
+        100,
+        39
+      ]
+    },
+    "headline": {
+      "box": [
+        6,
+        65.1,
+        88,
+        20
+      ],
+      "maximum": 2.2,
+      "font": "NVCondensed",
+      "minimum": 0.53,
+      "spacing": 7,
+      "outline": 0,
+      "color": "text"
+    }
+  },
+  "add": [
+    {
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "ink",
+      "blend": "source-in",
+      "id": "ink"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M692 265a169 169 0 1 0 338 0a169 169 0 1 0 -338 0",
+      "color": "accent",
+      "fill": true,
+      "blend": "destination-over",
+      "id": "disco"
+    },
+    {
+      "type": "block",
+      "box": [
+        41,
+        91,
+        18,
+        1.3
+      ],
+      "color": "accent",
+      "whenDetail": "lines",
+      "id": "finish"
+    }
+  ],
+  "order": [
+    "left",
+    "centerLeft",
+    "centerRight",
+    "right",
+    "ink",
+    "disco",
+    "block",
+    "bloque-2",
+    "headline",
+    "finish"
+  ],
+  "guide": {
+    "name": "Los anónimos",
+    "description": "Cuatro contornos de distinta altura comparten un único crédito de cierre. Cuatro encuadres se leen juntos sobre un único titular.",
+    "useIf": "El episodio tiene cuatro papeles reconocibles por la forma de la cabeza o la indumentaria.",
+    "avoidIf": "Una figura es ajena al episodio o el montaje crea una asociación falsa.",
+    "adaptation": "Muestra conceptual de cuatro perfiles de épocas diferentes. Evita presentar a los personajes como contemporáneos. Deja el exterior transparente. Un rectángulo de fondo ocuparía la composición entera al entintar. Iguala los ojos y el tamaño de las cabezas. Comprueba que los cuatro perfiles siguen siendo distintos. Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja.",
+    "images": {
+      "left": {
+        "variable": "inputs.images.left",
+        "requiresAlpha": true,
+        "background": "PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo.",
+        "search": "Figura barbada con casco y abrigo, mirada lateral. Primer plano con ojos en el tercio superior. Boca y barbilla encima de la banda baja.",
+        "query": "[sujeto del episodio] recorte transparente silueta limpia",
+        "framing": "Caja en porcentajes del lienzo, desde la esquina superior izquierda. X 0 %, Y 18 %, ancho 27 %, alto 55 %. La máscara recorta los bordes. Mantén la atención en el centro. Admite desbordamiento. Comprueba la silueta completa en la vista final.",
+        "rejectIf": "Hay un rectángulo opaco, halo o anatomía cortada. Una figura es ajena al episodio o el montaje crea una asociación falsa.",
+        "targetSizePx": [
+          345,
+          420
+        ],
+        "generation": {
+          "method": "ilustracion",
+          "name": "Ilustración editorial",
+          "criterion": "Ilustra el tema con referentes verificados. Si el episodio presenta pruebas o una identidad real, utiliza material documentado y distingue las recreaciones.",
+          "variables": [
+            "sujeto del episodio"
+          ],
+          "instruction": "Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja. Prepara una sola capa de [sujeto del episodio]. Figura barbada con casco y abrigo, mirada lateral. Primer plano con ojos en el tercio superior. Boca y barbilla encima de la banda baja. PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo. Tamaño objetivo de 345 × 420 px. Deja los textos, fechas y rótulos al motor. Sin marcas de agua ni collages.",
+          "correct": "Si la figura toca una letra, añade margen transparente al lado que invade el título. Revisa los bordes sobre blanco y negro."
+        }
+      },
+      "centerLeft": {
+        "variable": "inputs.images.centerLeft",
+        "requiresAlpha": true,
+        "background": "PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo.",
+        "search": "Pelo corto rizado y mentón elevado. Primer plano con ojos en el tercio superior. Boca y barbilla encima de la banda baja.",
+        "query": "[sujeto del episodio] recorte transparente silueta limpia",
+        "framing": "Caja en porcentajes del lienzo, desde la esquina superior izquierda. X 24 %, Y 13 %, ancho 27 %, alto 55 %. La máscara recorta los bordes. Mantén la atención en el centro. Admite desbordamiento. Comprueba la silueta completa en la vista final.",
+        "rejectIf": "Hay un rectángulo opaco, halo o anatomía cortada. Una figura es ajena al episodio o el montaje crea una asociación falsa.",
+        "targetSizePx": [
+          345,
+          420
+        ],
+        "generation": {
+          "method": "ilustracion",
+          "name": "Ilustración editorial",
+          "criterion": "Ilustra el tema con referentes verificados. Si el episodio presenta pruebas o una identidad real, utiliza material documentado y distingue las recreaciones.",
+          "variables": [
+            "sujeto del episodio"
+          ],
+          "instruction": "Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja. Prepara una sola capa de [sujeto del episodio]. Pelo corto rizado y mentón elevado. Primer plano con ojos en el tercio superior. Boca y barbilla encima de la banda baja. PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo. Tamaño objetivo de 345 × 420 px. Deja los textos, fechas y rótulos al motor. Sin marcas de agua ni collages.",
+          "correct": "Si la figura toca una letra, añade margen transparente al lado que invade el título. Revisa los bordes sobre blanco y negro."
+        }
+      },
+      "centerRight": {
+        "variable": "inputs.images.centerRight",
+        "requiresAlpha": true,
+        "background": "PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo.",
+        "search": "Perfil de cabeza coronada y hombros estrechos. Primer plano con ojos en el tercio superior. Boca y barbilla encima de la banda baja.",
+        "query": "[sujeto del episodio] recorte transparente silueta limpia",
+        "framing": "Caja en porcentajes del lienzo, desde la esquina superior izquierda. X 48 %, Y 15 %, ancho 27 %, alto 55 %. La máscara recorta los bordes. Mantén la atención en el centro. Admite desbordamiento. Comprueba la silueta completa en la vista final.",
+        "rejectIf": "Hay un rectángulo opaco, halo o anatomía cortada. Una figura es ajena al episodio o el montaje crea una asociación falsa.",
+        "targetSizePx": [
+          345,
+          420
+        ],
+        "generation": {
+          "method": "ilustracion",
+          "name": "Ilustración editorial",
+          "criterion": "Ilustra el tema con referentes verificados. Si el episodio presenta pruebas o una identidad real, utiliza material documentado y distingue las recreaciones.",
+          "variables": [
+            "sujeto del episodio"
+          ],
+          "instruction": "Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja. Prepara una sola capa de [sujeto del episodio]. Perfil de cabeza coronada y hombros estrechos. Primer plano con ojos en el tercio superior. Boca y barbilla encima de la banda baja. PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo. Tamaño objetivo de 345 × 420 px. Deja los textos, fechas y rótulos al motor. Sin marcas de agua ni collages.",
+          "correct": "Si la figura toca una letra, añade margen transparente al lado que invade el título. Revisa los bordes sobre blanco y negro."
+        }
+      },
+      "right": {
+        "variable": "inputs.images.right",
+        "requiresAlpha": true,
+        "background": "PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo.",
+        "search": "Perfil con casco redondeado y mentón marcado. Primer plano con ojos en el tercio superior. Boca y barbilla encima de la banda baja.",
+        "query": "[sujeto del episodio] recorte transparente silueta limpia",
+        "framing": "Caja en porcentajes del lienzo, desde la esquina superior izquierda. X 73 %, Y 19 %, ancho 27 %, alto 55 %. La máscara recorta los bordes. Mantén la atención en el centro. Admite desbordamiento. Comprueba la silueta completa en la vista final.",
+        "rejectIf": "Hay un rectángulo opaco, halo o anatomía cortada. Una figura es ajena al episodio o el montaje crea una asociación falsa.",
+        "targetSizePx": [
+          345,
+          420
+        ],
+        "generation": {
+          "method": "ilustracion",
+          "name": "Ilustración editorial",
+          "criterion": "Ilustra el tema con referentes verificados. Si el episodio presenta pruebas o una identidad real, utiliza material documentado y distingue las recreaciones.",
+          "variables": [
+            "sujeto del episodio"
+          ],
+          "instruction": "Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja. Prepara una sola capa de [sujeto del episodio]. Perfil con casco redondeado y mentón marcado. Primer plano con ojos en el tercio superior. Boca y barbilla encima de la banda baja. PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo. Tamaño objetivo de 345 × 420 px. Deja los textos, fechas y rótulos al motor. Sin marcas de agua ni collages.",
+          "correct": "Si la figura toca una letra, añade margen transparente al lado que invade el título. Revisa los bordes sobre blanco y negro."
+        }
+      }
+    },
+    "texts": {
+      "headline": {
+        "content": "Una idea común que se entienda sin audio.",
+        "suggestedMaxCharacters": 18
+      }
+    },
+    "colors": {
+      "text": "Luz o letra clara sobre tinta oscura.",
+      "accent": "Única señal de color intenso. Comprueba el contraste en móvil.",
+      "ink": "Sombra más profunda y contraste del titular claro."
+    },
+    "checkAt320px": "Iguala los ojos y el tamaño de las cabezas. Comprueba que los cuatro perfiles siguen siendo distintos. Comprueba la lectura en silencio y simula el indicador de duración de YouTube en la esquina inferior derecha.",
+    "decision": {
+      "requirement": "El episodio tiene cuatro papeles reconocibles por la forma de la cabeza o la indumentaria.",
+      "correction": "Muestra conceptual de cuatro perfiles de épocas diferentes. Evita presentar a los personajes como contemporáneos. Deja el exterior transparente. Un rectángulo de fondo ocuparía la composición entera al entintar.",
+      "alternative": {
+        "id": "promo-silhouette-central",
+        "condition": "Elige esta alternativa si una figura y el año resumen la historia."
+      }
+    },
+    "category": "NodeVisual",
+    "design": "Silhouette Sequence",
+    "origin": {
+      "id": "four-protagonists",
+      "name": "Cuatro protagonistas"
+    },
+    "slug": "promo-silhouette-ensemble",
+    "variant": "F",
+    "details": {
+      "lines": "Líneas de la composición"
+    }
+  }
+}

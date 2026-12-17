@@ -1,0 +1,51 @@
+{
+  "id": "node_visual",
+  "name": "NodeVisual",
+  "design_overrides": {
+    "sovereign-reel": {
+      "colors": {
+        "text": "#efe6d2",
+        "accent": "#c8201c",
+        "ink": "#16110e",
+        "paper": "#e9d3a8",
+        "shadow": "#7e110c",
+        "gold": "#e8b931"
+      },
+      "fonts": {
+        "headline": "NVDisplay",
+        "tag": "NVDisplay"
+      },
+      "treatment": {
+        "engraving": "grayscale(1) sepia(.66) contrast(1.19) brightness(1.03)"
+      }
+    },
+    "frontline-briefing": {
+      "colors": {
+        "text": "#f2efe8",
+        "accent": "#a3191b",
+        "ink": "#111111",
+        "paper": "#d6d4cf",
+        "shadow": "#6e0b0e"
+      },
+      "fonts": {
+        "headline": "NVHeavy",
+        "tag": "NVDisplay",
+        "date": "NVSlab"
+      },
+      "treatment": {
+        "archive": "grayscale(1) contrast(1.16)"
+      }
+    },
+    "promo-silhouette": {
+      "colors": {
+        "text": "#e6e5dc",
+        "ink": "#070707",
+        "accent": "#bd0000"
+      },
+      "fonts": {
+        "headline": "NVCondensed",
+        "tag": "NVCondensed"
+      }
+    }
+  }
+}

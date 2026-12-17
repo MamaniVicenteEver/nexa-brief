@@ -1,0 +1,44 @@
+{
+  "id": "year-and-central-figure",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "background",
+      "type": "image",
+      "field": "background",
+      "filter": "sepia(.65) brightness(.46) contrast(1.35)"
+    },
+    {
+      "id": "year",
+      "type": "text",
+      "field": "year",
+      "box": [
+        4,
+        11,
+        92,
+        59
+      ],
+      "maximum": 2.1,
+      "align": "center",
+      "shadow": 15
+    },
+    {
+      "id": "portrait",
+      "type": "image",
+      "field": "portrait",
+      "box": [
+        25,
+        38,
+        51,
+        66
+      ],
+      "silhouette": true,
+      "shadow": 12
+    }
+  ],
+  "revision": 1
+}

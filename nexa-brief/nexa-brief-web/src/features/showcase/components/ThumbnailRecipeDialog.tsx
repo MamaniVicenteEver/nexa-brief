@@ -398,7 +398,17 @@ export function ThumbnailRecipeDialog({ card, family, cards, visible, categoryNa
         <span className={styles.format}>{card.format}</span>
         <button className={`${styles.icon} ${styles.close}`} type="button" aria-label="Cerrar" onClick={() => dialog.current?.close()}><X /></button>
       </div>
-      {recipe.data ? <EditorContent key={card.id} recipe={recipe.data} card={card} family={family} cards={cards}
+      {recipe.data?.renderer === "rough-tabloid" ? (
+        <div className={styles.body}>
+          <div className={styles.preview}>
+            <ImageCanvas card={card} small={small} />
+            <button className={styles.secondary} type="button" onClick={() => setSmall(!small)}>
+              {small ? "Ampliar" : "Ver a 320 px"}
+            </button>
+          </div>
+          <Guide recipe={recipe.data} cards={cards} />
+        </div>
+      ) : recipe.data ? <EditorContent key={card.id} recipe={recipe.data} card={card} family={family} cards={cards}
         categoryName={categoryName} onSelect={onSelect} move={move} canMove={visible.length > 1} small={small}
         toggleSmall={() => setSmall(!small)} guideTab={guideTab} setGuideTab={setGuideTab} draft={drafts.get(card.id)}
         save={(inputs) => drafts.set(card.id, inputs)} /> : <div className={styles.body}>

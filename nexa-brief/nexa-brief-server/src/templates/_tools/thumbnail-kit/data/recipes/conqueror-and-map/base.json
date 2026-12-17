@@ -1,0 +1,231 @@
+{
+  "id": "conqueror-and-map",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "background",
+      "type": "image",
+      "field": "map"
+    },
+    {
+      "id": "cabecera",
+      "type": "paper",
+      "color": "paper",
+      "torn": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          47
+        ],
+        [
+          68,
+          45
+        ],
+        [
+          53,
+          42
+        ],
+        [
+          26,
+          48
+        ],
+        [
+          12,
+          50
+        ],
+        [
+          0,
+          46
+        ]
+      ]
+    },
+    {
+      "id": "panel",
+      "type": "paper",
+      "color": "accent",
+      "torn": [
+        [
+          72,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          57
+        ],
+        [
+          79,
+          51
+        ]
+      ]
+    },
+    {
+      "id": "eje-izquierdo",
+      "type": "block",
+      "color": "ink",
+      "box": [
+        2.1,
+        6,
+        0.85,
+        94
+      ]
+    },
+    {
+      "id": "marca-izquierda",
+      "type": "block",
+      "color": "ink",
+      "box": [
+        2.2,
+        11,
+        3.2,
+        1.45
+      ]
+    },
+    {
+      "id": "eje-derecho",
+      "type": "block",
+      "color": "ink",
+      "box": [
+        98,
+        0,
+        0.85,
+        28
+      ]
+    },
+    {
+      "id": "marca-derecha",
+      "type": "block",
+      "color": "ink",
+      "box": [
+        95,
+        8,
+        3.4,
+        1.4
+      ]
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "field": "name",
+      "box": [
+        6.4,
+        3.8,
+        61,
+        17.6
+      ],
+      "color": "ink",
+      "shadow": 0,
+      "maximum": 1.8
+    },
+    {
+      "id": "epithet",
+      "type": "text",
+      "field": "epithet",
+      "box": [
+        8.5,
+        23.8,
+        44,
+        18.7
+      ],
+      "color": "ink",
+      "shadow": 0,
+      "maximum": 1.8
+    },
+    {
+      "id": "period",
+      "type": "label",
+      "field": "period",
+      "box": [
+        6.6,
+        51,
+        26.8,
+        9.6
+      ],
+      "color": "ink",
+      "ink": "text",
+      "font": "Barlow",
+      "maximum": 2
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        77.7,
+        3.2,
+        16.3,
+        19.3
+      ],
+      "color": "ink",
+      "ink": "accent"
+    },
+    {
+      "id": "subject",
+      "type": "image",
+      "field": "subject",
+      "box": [
+        39.5,
+        28,
+        61.5,
+        73
+      ],
+      "silhouette": true,
+      "focus": [
+        0.5,
+        0
+      ],
+      "shadow": 12
+    },
+    {
+      "id": "bloque-edicion",
+      "type": "block",
+      "color": "ink",
+      "box": [
+        85,
+        29,
+        15,
+        21
+      ]
+    },
+    {
+      "id": "part",
+      "type": "text",
+      "field": "part",
+      "box": [
+        86.4,
+        31,
+        12,
+        8.2
+      ],
+      "shadow": 0,
+      "align": "right"
+    },
+    {
+      "id": "edition",
+      "type": "text",
+      "field": "edition",
+      "box": [
+        86,
+        40.6,
+        12.6,
+        7.3
+      ],
+      "shadow": 0,
+      "align": "right"
+    }
+  ],
+  "revision": 1
+}

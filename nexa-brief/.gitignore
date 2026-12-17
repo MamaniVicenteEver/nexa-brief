@@ -70,3 +70,6 @@ client_secret*.json
 # Documentation contracts under docs/data are source files, not runtime data.
 !/nexa-brief-server/docs/data/
 !/nexa-brief-server/docs/data/*.md
+
+# El catálogo de miniaturas es código compartido, no datos de ejecución.
+!/nexa-brief-server/src/templates/_tools/thumbnail-kit/data/

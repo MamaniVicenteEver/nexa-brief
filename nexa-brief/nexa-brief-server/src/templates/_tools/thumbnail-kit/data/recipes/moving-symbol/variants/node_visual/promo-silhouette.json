@@ -1,0 +1,177 @@
+{
+  "id": "promo-silhouette-symbol",
+  "identity": "node_visual",
+  "revision": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "extends": "moving-symbol",
+  "base_revision": 1,
+  "hide": [
+    "paper",
+    "seal"
+  ],
+  "override": {
+    "symbol": {
+      "mirror": null,
+      "box": [
+        23,
+        10,
+        81,
+        85
+      ],
+      "rotation": -11
+    },
+    "block": {
+      "color": "text",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "blend": "destination-over"
+    },
+    "start": {
+      "box": [
+        5,
+        41,
+        14,
+        14
+      ],
+      "maximum": 2.2,
+      "font": "NVCondensed",
+      "minimum": 0.53,
+      "spacing": -2,
+      "shadow": 0,
+      "outline": 0,
+      "color": "ink"
+    },
+    "headline": {
+      "box": [
+        4,
+        61,
+        78.5,
+        33
+      ],
+      "maximum": 2.2,
+      "font": "NVCondensed",
+      "minimum": 0.53,
+      "spacing": 9,
+      "shadow": 0,
+      "outline": 0,
+      "color": "ink",
+      "align": "center"
+    }
+  },
+  "add": [
+    {
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "ink",
+      "blend": "source-in",
+      "id": "entintado"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M418 171a270 270 0 1 0 540 0a270 270 0 1 0 -540 0",
+      "color": "accent",
+      "fill": true,
+      "blend": "darken",
+      "id": "circulo"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M1158,444L1176,496L1231,497L1187,530L1203,583L1158,552L1113,583L1129,530L1085,497L1140,496Z",
+      "color": "accent",
+      "fill": true,
+      "whenDetail": "star",
+      "id": "star"
+    }
+  ],
+  "order": [
+    "symbol",
+    "entintado",
+    "block",
+    "circulo",
+    "start",
+    "headline",
+    "star"
+  ],
+  "guide": {
+    "name": "Vértigo",
+    "description": "Alas de tinta cruzan un sol rojo. La palabra principal ocupa el pie como un crédito de cine. Una silueta se separa del fondo y el título cierra la composición.",
+    "useIf": "El símbolo se reconoce por su gesto y el título cabe en dos palabras.",
+    "avoidIf": "La silueta requiere leer una leyenda para entenderse.",
+    "adaptation": "Deja el exterior transparente. Un rectángulo de fondo ocuparía la composición entera al entintar. Comprueba el contorno y el sentido de lectura. Respeta el lado correcto del original. Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja.",
+    "images": {
+      "symbol": {
+        "variable": "inputs.images.symbol",
+        "background": "PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo.",
+        "search": "Ave de alas abiertas y garras separadas. El recorte debe conservar plumas, cola y cabeza en el mismo perfil. Entrada desde el borde superior.",
+        "query": "[sujeto del episodio] recorte transparente silueta limpia",
+        "framing": "Caja en porcentajes del lienzo, desde la esquina superior izquierda. X 23 %, Y 10 %, ancho 81 %, alto 85 %. Giro de -11°. Admite desbordamiento. Comprueba la silueta completa en la vista final.",
+        "rejectIf": "Hay un rectángulo opaco, halo o anatomía cortada. La silueta requiere leer una leyenda para entenderse.",
+        "targetSizePx": [
+          999,
+          545
+        ],
+        "mirrorHorizontal": false,
+        "generation": {
+          "method": "ilustracion",
+          "name": "Ilustración editorial",
+          "allowGeneration": true,
+          "criterion": "Ilustra el tema con referentes verificados. Si el episodio presenta pruebas o una identidad real, utiliza material documentado y distingue las recreaciones.",
+          "variables": [
+            "sujeto del episodio"
+          ],
+          "instruction": "Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja. Prepara una sola capa de [sujeto del episodio]. Ave de alas abiertas y garras separadas. El recorte debe conservar plumas, cola y cabeza en el mismo perfil. Entrada desde el borde superior. PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo. Tamaño objetivo de 999 × 545 px. Deja los textos, fechas y rótulos al motor. Sin marcas de agua ni collages.",
+          "correct": "Si el recorte pierde su forma, selecciona un perfil más marcado. En este estilo solo queda el contorno."
+        }
+      }
+    },
+    "texts": {
+      "brand": null,
+      "channel": null,
+      "start": {
+        "content": "Entrada corta al titular.",
+        "suggestedMaxCharacters": 12
+      },
+      "headline": {
+        "content": "Una idea común que se entienda sin audio.",
+        "suggestedMaxCharacters": 18
+      }
+    },
+    "colors": {
+      "text": "Luz o letra clara sobre tinta oscura.",
+      "accent": "Única señal de color intenso. Comprueba el contraste en móvil.",
+      "ink": "Sombra más profunda y contraste del titular claro."
+    },
+    "checkAt320px": "Comprueba el contorno y el sentido de lectura. Respeta el lado correcto del original. Comprueba la lectura en silencio y simula el indicador de duración de YouTube en la esquina inferior derecha.",
+    "decision": {
+      "requirement": "El símbolo se reconoce por su gesto y el título cabe en dos palabras.",
+      "correction": "Deja el exterior transparente. Un rectángulo de fondo ocuparía la composición entera al entintar.",
+      "alternative": {
+        "id": "promo-silhouette-year",
+        "condition": "Elige esta alternativa si una fecha y un objeto concentran el episodio."
+      }
+    },
+    "category": "NodeVisual",
+    "design": "Silhouette Sequence",
+    "origin": {
+      "id": "moving-symbol",
+      "name": "Símbolo en movimiento"
+    },
+    "slug": "promo-silhouette-symbol",
+    "variant": "C",
+    "details": {
+      "star": "Estrella decorativa"
+    }
+  }
+}

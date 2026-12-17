@@ -1,0 +1,54 @@
+{
+  "inputs": {
+    "id": "sovereign-reel-ensemble",
+    "texts": {
+      "headline": "LA URSS EN GUERRA"
+    },
+    "images": {
+      "left": "assets/samples/gallery-063b67e5f4426e11d7f3.webp",
+      "centerLeft": "assets/samples/gallery-c50825dbb75b9d2de190.webp",
+      "centerRight": "assets/samples/gallery-2663060fe2bab45f17c9.webp",
+      "right": "assets/samples/gallery-5c5f8bd6a6db34260113.webp",
+      "flag": "assets/samples/gallery-2181f2a24575d966d940.webp"
+    },
+    "framing": {
+      "left": {
+        "x": 60,
+        "y": 18,
+        "zoom": 1
+      },
+      "centerLeft": {
+        "x": 91,
+        "y": 20,
+        "zoom": 1
+      },
+      "centerRight": {
+        "x": 31,
+        "y": 17,
+        "zoom": 1
+      },
+      "right": {
+        "x": 40,
+        "y": 20,
+        "zoom": 1
+      },
+      "flag": {
+        "x": 50,
+        "y": 10,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "lines": true,
+      "texture": true
+    },
+    "colors": {
+      "text": "#efe6d2",
+      "accent": "#c8201c",
+      "ink": "#16110e",
+      "paper": "#e9d3a8",
+      "shadow": "#7e110c",
+      "gold": "#e8b931"
+    }
+  }
+}

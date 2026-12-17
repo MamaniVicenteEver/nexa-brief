@@ -1,0 +1,152 @@
+{
+  "id": "face-to-face",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "block",
+      "type": "block",
+      "color": "sideA"
+    },
+    {
+      "id": "bloque-2",
+      "type": "block",
+      "color": "sideB",
+      "clip": [
+        [
+          54,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          100
+        ],
+        [
+          46,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "bloque-3",
+      "type": "block",
+      "color": "accent",
+      "clip": [
+        [
+          53.7,
+          0
+        ],
+        [
+          54.3,
+          0
+        ],
+        [
+          46.3,
+          100
+        ],
+        [
+          45.7,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "left",
+      "type": "image",
+      "field": "left",
+      "box": [
+        -2,
+        2,
+        51,
+        101
+      ],
+      "silhouette": true,
+      "shadow": 22
+    },
+    {
+      "id": "right",
+      "type": "image",
+      "field": "right",
+      "box": [
+        51,
+        2,
+        51,
+        101
+      ],
+      "silhouette": true,
+      "shadow": 22
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": true,
+      "stops": [
+        [
+          0.45,
+          "#05050400"
+        ],
+        [
+          0.84,
+          "#050504ba"
+        ],
+        [
+          1,
+          "#030306e0"
+        ]
+      ]
+    },
+    {
+      "id": "connector",
+      "type": "text",
+      "field": "connector",
+      "box": [
+        42,
+        41,
+        16,
+        20
+      ],
+      "align": "center",
+      "shadow": 13,
+      "outline": 10,
+      "color": "accent",
+      "rotation": -9
+    },
+    {
+      "id": "sideA",
+      "type": "text",
+      "field": "sideA",
+      "box": [
+        3,
+        74,
+        42,
+        19
+      ],
+      "align": "center",
+      "shadow": 13,
+      "outline": 4,
+      "maximum": 1.7
+    },
+    {
+      "id": "sideB",
+      "type": "text",
+      "field": "sideB",
+      "box": [
+        53,
+        74,
+        44,
+        19
+      ],
+      "align": "center",
+      "shadow": 13,
+      "outline": 4
+    }
+  ],
+  "revision": 1
+}

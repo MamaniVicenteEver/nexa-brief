@@ -1,0 +1,35 @@
+{
+  "inputs": {
+    "id": "frontline-briefing-year",
+    "texts": {
+      "year": "1945",
+      "series": "BERLÍN"
+    },
+    "images": {
+      "background": "assets/samples/gallery-90cddd51b9d2ebcf7f9d.webp",
+      "clip": "assets/samples/gallery-cefd595ad3cc168bc87e.webp"
+    },
+    "framing": {
+      "background": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "clip": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "texture": true
+    },
+    "colors": {
+      "text": "#f2efe8",
+      "accent": "#a3191b",
+      "ink": "#111111",
+      "paper": "#d6d4cf",
+      "shadow": "#6e0b0e"
+    }
+  }
+}

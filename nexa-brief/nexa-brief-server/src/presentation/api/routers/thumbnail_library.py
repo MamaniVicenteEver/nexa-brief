@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from src.config.settings import settings
 from src.core.agent.registry import packages
 from src.core.categories import list_categories
-from src.core.thumbnails import catalog, render
+from src.core.thumbnails import catalog, preferences, render, selection
 from src.presentation.api.security import require_internal
 
 router = APIRouter(prefix="/showcase/thumbnail-library", tags=["showcase"], dependencies=[Depends(require_internal)])
@@ -20,6 +20,10 @@ class SampleChanges(BaseModel):
     texts: dict[str, str] = Field(default_factory=dict, max_length=20)
     colors: dict[str, str] = Field(default_factory=dict, max_length=20)
 
+
+class PreferenceChanges(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    preferred_recipe_ids: list[str] = Field(max_length=12)
 
 @router.get("/editor-assets/{asset_path:path}")
 def editor_asset(asset_path: str):
@@ -35,19 +39,19 @@ def editor_asset(asset_path: str):
     return FileResponse(source, headers={"Cache-Control": "private, max-age=0, must-revalidate"})
 
 
-@router.get("")
-def library():
-    rows = catalog.entries()
+def _groups(rows):
     categories = list_categories()
     definitions = packages(settings.templates_dir)
     groups = {}
     for category_id, item in categories.items():
-        if item.engine != "explainer_kit" or category_id in catalog.EXCLUDED_CATEGORIES:
+        if catalog.category_key(category_id) in catalog.EXCLUDED_CATEGORIES:
             continue
         designs = dict.fromkeys([*item.designs, *item.shared_designs])
         for key, design in definitions.items():
             if design.manifest.get("agent_category_id") == category_id:
                 designs.setdefault(key)
+        if not designs:
+            continue
         groups[category_id] = {"id": category_id, "name": item.display_name, "designs": [
             {"id": key, "name": definitions[key].manifest["name"] if key in definitions else key}
             for key in designs
@@ -59,8 +63,42 @@ def library():
         })
         if row["design_id"] and all(d["id"] != row["design_id"] for d in group["designs"]):
             group["designs"].append({"id": row["design_id"], "name": row["design_id"]})
+    return groups
+
+
+@router.get("")
+def library():
+    rows = catalog.entries()
+    groups = _groups(rows)
     return {"categories": list(groups.values()), "recipes": [catalog.public_entry(row) for row in rows.values()]}
 
+
+def _validate_target(category_id: str, design_id: str) -> str:
+    category = catalog.category_key(category_id)
+    from src.core.agente.catalog import find
+
+    group = _groups(catalog.entries()).get(category)
+    if (category in catalog.EXCLUDED_CATEGORIES or
+            not ((group and any(row["id"] == design_id for row in group["designs"])) or find(category, design_id))):
+        raise HTTPException(404, "Diseño sin catálogo de miniaturas")
+    return category
+
+
+@router.get("/designs/{category_id}/{design_id}")
+def design_library(category_id: str, design_id: str):
+    category = _validate_target(category_id, design_id)
+    plan, rows = selection.plan(category, design_id)
+    return {**plan, "category_id": category, "recipes": [catalog.public_entry(row) for row in rows]}
+
+
+@router.put("/designs/{category_id}/{design_id}")
+def save_preferences(category_id: str, design_id: str, changes: PreferenceChanges):
+    category = _validate_target(category_id, design_id)
+    try:
+        preferences.save(category, design_id, changes.preferred_recipe_ids)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return design_library(category, design_id)
 
 @router.get("/{recipe_id}")
 def recipe_detail(recipe_id: str):

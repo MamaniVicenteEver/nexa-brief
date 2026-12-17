@@ -1,0 +1,151 @@
+{
+  "name": "Cuatro protagonistas",
+  "format": "16:9",
+  "description": "Cuatro rostros ocupan franjas diagonales de igual peso. Una banda negra une los retratos a la altura del pecho y lleva la idea que conecta a los cuatro.",
+  "useIf": "Comparas líderes, rivales o facciones con el mismo peso.",
+  "avoidIf": "El episodio depende de una sola persona o lugar.",
+  "adaptation": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+  "images": {
+    "left": {
+      "variable": "datos.imagenes.izquierda",
+      "requiresAlpha": false,
+      "background": "Retrato recortado o con fondo oscuro uniforme. Mantén el mismo tratamiento en los cuatro rostros.",
+      "search": "Retrato individual de la primera figura del episodio, con expresión clara y luz lateral suave.",
+      "query": "[nombre] [época] retrato de busto alta resolución tres cuartos hacia la derecha",
+      "framing": "Extremo izquierdo, mirando al centro o de frente. Centra el rostro en su propia foto, desde el pelo hasta los hombros. Alinea los ojos con los otros tres y deja margen para el corte diagonal.",
+      "rejectIf": "La mirada sale del cuadro o el borde corta un ojo.",
+      "targetSizePx": [
+        768,
+        929
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "con_referencia",
+        "name": "Generación con referencia",
+        "allowGeneration": true,
+        "criterion": "Usa una referencia visual identificada de la época. Si la imagen debe probar un hecho o no puedes preservar la identidad, busca un original comprobado.",
+        "dependencies": [],
+        "variables": [
+          "persona 1",
+          "año"
+        ],
+        "instruction": "Retrato editorial de [persona 1] en [año], tres cuartos mirando a la derecha. Fondo oscuro uniforme, misma luz lateral y escala que los demás retratos. Un solo rostro centrado, hombros visibles y ojos en el tercio superior. Márgenes laterales suficientes para el corte diagonal. Tamaño objetivo de la capa 768 × 929 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Si la diagonal corta la cara, añade margen lateral. Compara tamaño de ojos, punto de luz y edad con la referencia del personaje."
+      }
+    },
+    "centerLeft": {
+      "variable": "datos.imagenes.centroIzquierda",
+      "requiresAlpha": false,
+      "background": "Retrato recortado o con fondo oscuro uniforme. Mantén el mismo tratamiento en los cuatro rostros.",
+      "search": "Retrato individual de la segunda figura del episodio, con expresión clara y luz lateral suave.",
+      "query": "[nombre] [época] retrato de busto alta resolución frontal",
+      "framing": "Segundo panel, rostro frontal. Centra el rostro en su propia foto, desde el pelo hasta los hombros. Alinea los ojos con los otros tres y deja margen para el corte diagonal.",
+      "rejectIf": "El rostro tiene una escala distinta o invade el panel vecino.",
+      "targetSizePx": [
+        768,
+        929
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "con_referencia",
+        "name": "Generación con referencia",
+        "allowGeneration": true,
+        "criterion": "Usa una referencia visual identificada de la época. Si la imagen debe probar un hecho o no puedes preservar la identidad, busca un original comprobado.",
+        "dependencies": [
+          "left"
+        ],
+        "variables": [
+          "persona 2",
+          "año"
+        ],
+        "instruction": "Retrato editorial de [persona 2] en [año], frontal. Fondo oscuro uniforme, misma luz lateral y escala que los demás retratos. Un solo rostro centrado, hombros visibles y ojos en el tercio superior. Márgenes laterales suficientes para el corte diagonal. Tamaño objetivo de la capa 768 × 929 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Si la diagonal corta la cara, añade margen lateral. Compara tamaño de ojos, punto de luz y edad con la referencia del personaje."
+      }
+    },
+    "centerRight": {
+      "variable": "datos.imagenes.centroDerecha",
+      "requiresAlpha": false,
+      "background": "Retrato recortado o con fondo oscuro uniforme. Mantén el mismo tratamiento en los cuatro rostros.",
+      "search": "Retrato individual de la tercera figura del episodio, con expresión clara y luz lateral suave.",
+      "query": "[nombre] [época] retrato de busto alta resolución frontal",
+      "framing": "Tercer panel, rostro frontal o levemente hacia la izquierda. Centra el rostro en su propia foto, desde el pelo hasta los hombros. Alinea los ojos con los otros tres y deja margen para el corte diagonal.",
+      "rejectIf": "El mentón queda oculto por el titular o falta la frente.",
+      "targetSizePx": [
+        768,
+        929
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "con_referencia",
+        "name": "Generación con referencia",
+        "allowGeneration": true,
+        "criterion": "Usa una referencia visual identificada de la época. Si la imagen debe probar un hecho o no puedes preservar la identidad, busca un original comprobado.",
+        "dependencies": [
+          "left"
+        ],
+        "variables": [
+          "persona 3",
+          "año"
+        ],
+        "instruction": "Retrato editorial de [persona 3] en [año], casi frontal, con un giro leve hacia la izquierda. Fondo oscuro uniforme, misma luz lateral y escala que los demás retratos. Un solo rostro centrado, hombros visibles y ojos en el tercio superior. Márgenes laterales suficientes para el corte diagonal. Tamaño objetivo de la capa 768 × 929 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Si la diagonal corta la cara, añade margen lateral. Compara tamaño de ojos, punto de luz y edad con la referencia del personaje."
+      }
+    },
+    "right": {
+      "variable": "datos.imagenes.derecha",
+      "requiresAlpha": false,
+      "background": "Retrato recortado o con fondo oscuro uniforme. Mantén el mismo tratamiento en los cuatro rostros.",
+      "search": "Retrato individual de la cuarta figura del episodio, con expresión clara y luz lateral suave.",
+      "query": "[nombre] [época] retrato de busto alta resolución mirando a la izquierda",
+      "framing": "Extremo derecho, orientado hacia el grupo. Centra el rostro en su propia foto, desde el pelo hasta los hombros. Alinea los ojos con los otros tres y deja margen para el corte diagonal.",
+      "rejectIf": "Se corta el ojo exterior o la cara se confunde con la anterior.",
+      "targetSizePx": [
+        768,
+        929
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "con_referencia",
+        "name": "Generación con referencia",
+        "allowGeneration": true,
+        "criterion": "Usa una referencia visual identificada de la época. Si la imagen debe probar un hecho o no puedes preservar la identidad, busca un original comprobado.",
+        "dependencies": [
+          "left"
+        ],
+        "variables": [
+          "persona 4",
+          "año"
+        ],
+        "instruction": "Retrato editorial de [persona 4] en [año], tres cuartos mirando a la izquierda. Fondo oscuro uniforme, misma luz lateral y escala que los demás retratos. Un solo rostro centrado, hombros visibles y ojos en el tercio superior. Márgenes laterales suficientes para el corte diagonal. Tamaño objetivo de la capa 768 × 929 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Si la diagonal corta la cara, añade margen lateral. Compara tamaño de ojos, punto de luz y edad con la referencia del personaje."
+      }
+    }
+  },
+  "texts": {
+    "headline": {
+      "content": "Idea que relaciona a los cuatro protagonistas. Usa de dos a cuatro palabras en mayúsculas.",
+      "suggestedMaxCharacters": 19
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Reserva el acento para una palabra entre asteriscos si aporta una distinción."
+  },
+  "checkAt320px": "Identifica cuatro caras distintas y lee el titular de un vistazo. Evita que la banda cubra bocas.",
+  "decision": {
+    "requirement": "Hay cuatro protagonistas distintos, de importancia comparable y con retratos identificables.",
+    "correction": "Nivela las miradas y el tamaño de los rostros antes de mover la banda. Si falta alguien, evita duplicar o inventar una cuarta cara.",
+    "alternative": {
+      "id": "face-to-face",
+      "condition": "Solo dos protagonistas se enfrentan con el mismo peso."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "left",
+      "centerLeft",
+      "centerRight",
+      "right"
+    ]
+  }
+}

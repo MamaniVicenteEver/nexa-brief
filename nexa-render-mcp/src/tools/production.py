@@ -48,11 +48,15 @@ def register(mcp, ctx: RequestContext) -> None:
         *,
         scope: str = "video:create",
         method: str = "POST",
+        params: dict | None = None,
     ) -> dict:
         owner = ctx.user(scope)
         row = load_job(job_id, owner)
         suffix = f"/{path}" if path else ""
-        data = await ctx.backend.json(method, f"/jobs/{row['production_id']}{suffix}", body)
+        if params is None:
+            data = await ctx.backend.json(method, f"/jobs/{row['production_id']}{suffix}", body)
+        else:
+            data = await ctx.backend.json(method, f"/jobs/{row['production_id']}{suffix}", body, params=params)
         if "estado" in data:
             ctx.store.set_state(job_id, data["estado"])
         return format_job_response(job_id, data)
@@ -106,6 +110,15 @@ def register(mcp, ctx: RequestContext) -> None:
     ) -> dict:
         """Get the instructions and limits for the current stage."""
         return await call_job_stage(job_id, "instrucciones", scope="video:read", method="GET")
+
+    @mcp.tool(name="entregar_direccion", annotations=_WRITE)
+    @masked
+    async def submit_direction(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        direction: Annotated[dict, Field(description="Before research compare angles and choose one audience, promise and demonstration per the stage instructions.")],
+    ) -> dict:
+        """Submit the editorial direction only when requested, before searching for sources."""
+        return await call_job_stage(job_id, "direccion", direction)
 
     @mcp.tool(name="entregar_investigacion", annotations=_WRITE)
     @masked
@@ -171,8 +184,8 @@ def register(mcp, ctx: RequestContext) -> None:
         format: Literal["16:9", "9:16"] = "16:9",
     ) -> dict:
         """Find thumbnail components for this job. Use own recipes first unless shared is requested."""
-        return await call_job_stage(job_id, f"thumbnail-recipes?scope={scope}&format={format}",
-                                    scope="video:read", method="GET")
+        return await call_job_stage(job_id, "thumbnail-recipes", scope="video:read", method="GET",
+                                    params={"scope": scope, "format": format})
 
     @mcp.tool(name="get_thumbnail_recipe", annotations=_READ)
     @masked

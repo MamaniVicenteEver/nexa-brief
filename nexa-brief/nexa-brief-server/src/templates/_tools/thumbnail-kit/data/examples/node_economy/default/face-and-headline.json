@@ -1,0 +1,57 @@
+{
+  "inputs": {
+    "id": "face-and-headline",
+    "texts": {
+      "line1": "LA GUERRA",
+      "line2": "DE LOS CHIPS",
+      "brand": "NODECONOMY"
+    },
+    "images": {
+      "background": "assets/samples/sample-13.webp",
+      "character": "assets/samples/sample-50.webp",
+      "logo": "assets/samples/sample-27.webp"
+    },
+    "brand": "logo"
+  },
+  "examples": [
+    {
+      "name": "Chips",
+      "inputs": {
+        "texts": {
+          "line1": "LA GUERRA",
+          "line2": "DE LOS CHIPS"
+        },
+        "images": {
+          "background": "assets/samples/sample-13.webp",
+          "character": "assets/samples/sample-50.webp"
+        }
+      }
+    },
+    {
+      "name": "Aranceles",
+      "inputs": {
+        "texts": {
+          "line1": "¿QUIÉN PAGA",
+          "line2": "LOS ARANCELES?"
+        },
+        "images": {
+          "background": "assets/samples/sample-15.webp",
+          "character": "assets/samples/sample-47.webp"
+        }
+      }
+    },
+    {
+      "name": "Energía",
+      "inputs": {
+        "texts": {
+          "line1": "¿CUÁNTA LUZ",
+          "line2": "GASTA LA IA?"
+        },
+        "images": {
+          "background": "assets/samples/sample-16.webp",
+          "character": "assets/samples/sample-14.webp"
+        }
+      }
+    }
+  ]
+}

@@ -163,6 +163,10 @@ def validate_params(root: Path, component: str, params: dict, field='parametros'
             errors.append({'campo': path, 'problema': f'{kind} is required'})
             continue
         _safe_value(value, path)
+        maximum = (entry.get("data") or {}).get("max_chars", {}).get(key)
+        if maximum and (not value.strip() or len(value) > maximum):
+            errors.append({"campo": path, "problema": f"Use 1–{maximum} characters for this label"})
+            continue
         options = spec.get('options')
         if options and value not in options:
             errors.append({'campo': path, 'problema': 'invalid option'})

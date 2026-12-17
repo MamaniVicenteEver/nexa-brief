@@ -1,0 +1,91 @@
+{
+  "id": "imperial-poster",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "map",
+      "type": "image",
+      "field": "map",
+      "filter": "brightness(.64) saturate(1.5)"
+    },
+    {
+      "id": "secondary",
+      "type": "image",
+      "field": "secondary",
+      "box": [
+        6,
+        6,
+        53,
+        80
+      ],
+      "silhouette": true,
+      "filter": "brightness(.86)",
+      "shadow": 12
+    },
+    {
+      "id": "primary",
+      "type": "image",
+      "field": "primary",
+      "box": [
+        37,
+        3,
+        57,
+        89
+      ],
+      "silhouette": true,
+      "shadow": 19
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": true,
+      "stops": [
+        [
+          0.34,
+          "#04091800"
+        ],
+        [
+          0.76,
+          "#031126f5"
+        ],
+        [
+          1,
+          "#051129"
+        ]
+      ]
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "field": "name",
+      "box": [
+        6,
+        66,
+        88,
+        18
+      ],
+      "font": "serif",
+      "color": "accent",
+      "align": "center",
+      "outline": 4
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "field": "subtitle",
+      "box": [
+        18,
+        87,
+        64,
+        8
+      ],
+      "font": "serif",
+      "align": "center"
+    }
+  ],
+  "revision": 1
+}

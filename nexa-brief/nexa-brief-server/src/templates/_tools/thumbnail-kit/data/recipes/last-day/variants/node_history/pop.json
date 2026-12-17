@@ -1,0 +1,406 @@
+{
+  "id": "historia-pop-c",
+  "identity": "node_history",
+  "revision": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "extends": "last-day",
+  "base_revision": 1,
+  "hide": [
+    "gradient"
+  ],
+  "override": {
+    "scene": {
+      "box": [
+        44,
+        0,
+        56,
+        100
+      ],
+      "filter": "contrast(1.17) saturate(1.20)",
+      "torn": [
+        [
+          61,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          100
+        ],
+        [
+          42,
+          100
+        ],
+        [
+          52,
+          80
+        ],
+        [
+          46,
+          81
+        ],
+        [
+          58,
+          53
+        ],
+        [
+          52,
+          55
+        ],
+        [
+          60,
+          29
+        ],
+        [
+          54,
+          34
+        ]
+      ]
+    },
+    "block": {
+      "color": "text",
+      "box": [
+        3,
+        26,
+        54,
+        26
+      ],
+      "rotation": -7
+    },
+    "bloque-2": {
+      "box": [
+        5,
+        52,
+        50,
+        31
+      ],
+      "rotation": -7
+    },
+    "time": {
+      "outline": null,
+      "box": [
+        4,
+        27,
+        50.7,
+        21.6
+      ],
+      "shadow": 0,
+      "font": "NHArchivo",
+      "color": "ink",
+      "minimum": 0.64,
+      "maximum": 1.25,
+      "spacing": -6,
+      "rotation": -7
+    },
+    "place": {
+      "outline": null,
+      "box": [
+        6,
+        52.9,
+        48.3,
+        26.7
+      ],
+      "shadow": 0,
+      "font": "NHArchivo",
+      "maximum": 1.25,
+      "color": "text",
+      "minimum": 0.64,
+      "spacing": -6,
+      "rotation": -7
+    }
+  },
+  "add": [
+    {
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "background",
+      "id": "cartel"
+    },
+    {
+      "type": "image",
+      "field": "archive",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "opacity": 0.23,
+      "filter": "contrast(1.2)",
+      "id": "archive"
+    },
+    {
+      "type": "stroke",
+      "color": "background",
+      "opacity": 0.72,
+      "stroke": "M858 369L2858 369 2842 620ZM858 369L2750 1018 2653 1250ZM858 369L2436 1597 2270 1786ZM858 369L1952 2043 1733 2167ZM858 369L1349 2308 1102 2354ZM858 369L693 2362 444 2326ZM858 369L55 2201 -169 2085ZM858 369L-497 1840 -670 1659ZM858 369L-901 1321 -1006 1093ZM858 369L-1115 698 -1140 448ZM858 369L-1115 40 -1058 -205ZM858 369L-901 -583 -768 -796ZM858 369L-497 -1102 -301 -1261ZM858 369L55 -1463 290 -1549ZM858 369L693 -1624 944 -1629ZM858 369L1349 -1570 1588 -1493ZM858 369L1952 -1305 2153 -1155ZM858 369L2436 -859 2578 -652ZM858 369L2750 -280 2816 -38Z",
+      "fill": true,
+      "id": "rayos"
+    },
+    {
+      "type": "grid",
+      "step": 6,
+      "color": "text",
+      "opacity": 0.28,
+      "id": "trama"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        6.42,
+        53.8,
+        48.3,
+        26.7
+      ],
+      "align": "center",
+      "shadow": 0,
+      "font": "NHArchivo",
+      "maximum": 1.25,
+      "color": "ink",
+      "minimum": 0.64,
+      "spacing": -6,
+      "rotation": -7,
+      "emphasis": "ink",
+      "id": "lugar-fx-0"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        6.315,
+        53.574999999999996,
+        48.3,
+        26.7
+      ],
+      "align": "center",
+      "shadow": 0,
+      "font": "NHArchivo",
+      "maximum": 1.25,
+      "color": "ink",
+      "minimum": 0.64,
+      "spacing": -6,
+      "rotation": -7,
+      "emphasis": "ink",
+      "id": "lugar-fx-1"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        6.21,
+        53.35,
+        48.3,
+        26.7
+      ],
+      "align": "center",
+      "shadow": 0,
+      "font": "NHArchivo",
+      "maximum": 1.25,
+      "color": "ink",
+      "minimum": 0.64,
+      "spacing": -6,
+      "rotation": -7,
+      "emphasis": "ink",
+      "id": "lugar-fx-2"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        6.105,
+        53.125,
+        48.3,
+        26.7
+      ],
+      "align": "center",
+      "shadow": 0,
+      "font": "NHArchivo",
+      "maximum": 1.25,
+      "color": "ink",
+      "minimum": 0.64,
+      "spacing": -6,
+      "rotation": -7,
+      "emphasis": "ink",
+      "id": "lugar-fx-3"
+    },
+    {
+      "type": "text",
+      "field": "contexto",
+      "box": [
+        4.5,
+        11,
+        34,
+        7.3
+      ],
+      "color": "text",
+      "font": "JetBrainsMono",
+      "shadow": 0,
+      "minimum": 0.64,
+      "maximum": 1.25,
+      "spacing": 5,
+      "rotation": -7,
+      "id": "date"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M617 92L657 137 M682 63L691 122 M751 72L730 119 M703 640L788 595 M746 674L816 625",
+      "color": "text",
+      "thickness": 12,
+      "id": "energia"
+    },
+    {
+      "type": "seal",
+      "box": [
+        91.2,
+        4,
+        5.2,
+        8.528
+      ],
+      "color": "text",
+      "ink": "ink",
+      "opacity": 0.94,
+      "id": "seal"
+    }
+  ],
+  "order": [
+    "cartel",
+    "archive",
+    "rayos",
+    "scene",
+    "trama",
+    "block",
+    "bloque-2",
+    "time",
+    "lugar-fx-0",
+    "lugar-fx-1",
+    "lugar-fx-2",
+    "lugar-fx-3",
+    "place",
+    "date",
+    "energia",
+    "seal"
+  ],
+  "guide": {
+    "name": "¡Adiós, Muro!",
+    "description": "Dos bloques de imprenta inclinados y una fotografía tramada en violeta y menta. El rosa marca la palabra final.",
+    "useIf": "La escena tiene un gesto emocional evidente y el desenlace cabe en dos palabras.",
+    "avoidIf": "El tono festivo contradice el hecho o el juego de color impide reconocer a la persona.",
+    "adaptation": "La sonrisa contrasta con la dureza del hormigón y el remate rosa dirige la mirada al sujeto. Sustituye las imágenes y el texto con datos del episodio. Omite colores para mantener la paleta editorial.",
+    "images": {
+      "scene": {
+        "variable": "inputs.images.scene",
+        "background": "Imagen opaca en JPG, WebP o PNG. El lienzo aplica el corte editorial y el filtro.",
+        "search": "Una escena del episodio en DUOTONO que conserve fotografías tramadas en menta, violeta y rosa con geometría de cartel. Muestra de Berlín. Retrato de Andree Werder tratado en menta y violeta.",
+        "query": "[sujeto] [lugar y fecha] archivo histórico acreditado",
+        "framing": "Captura completa 16:9. Elige un plano estable, sin texto que se solape con el titular o la marca.",
+        "rejectIf": "La autoría es dudosa, la orientación se invirtió, el sujeto queda tapado o la toma sugiere otra fecha o lugar.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "generation": {
+          "method": "archivo",
+          "name": "Fotograma de la demo",
+          "allowGeneration": false,
+          "criterion": "Una escena del episodio en DUOTONO que conserve fotografías tramadas en menta, violeta y rosa con geometría de cartel.",
+          "variables": [
+            "sujeto",
+            "lugar y fecha"
+          ],
+          "instruction": "Abre la demo de [sujeto] en [lugar y fecha]. Exporta el instante en que el sujeto esté enfocado. Oculta subtítulos, rótulos duplicados y controles en la copia de captura. Registra la escena, el segundo y los créditos. Captura completa 16:9. Elige un plano estable, sin texto que se solape con el titular o la marca. Guarda el original sin añadir tipografía, sellos ni acentos. El motor los aplica al renderizar.",
+          "correct": "Desplaza encuadre.escena en los ejes x e y. Revisa el zoom y comprueba el montaje a 320 px. Si la pieza induce a error o pierde el gesto, elige otro original verificado. Si falta la fuente, evalúa la alternativa."
+        }
+      },
+      "archive": {
+        "variable": "inputs.images.archive",
+        "requiresAlpha": false,
+        "mirrorHorizontal": false,
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "background": "Imagen opaca en JPG, WebP o PNG. El lienzo aplica el corte editorial y el filtro.",
+        "search": "Una escena del episodio en DUOTONO que conserve fotografías tramadas en menta, violeta y rosa con geometría de cartel. Muestra de Berlín. Montaje gráfico con la Puerta de Brandeburgo y el Muro.",
+        "query": "[sujeto] [lugar y fecha] archivo histórico acreditado",
+        "framing": "Captura completa 16:9. Elige un plano estable, sin texto que se solape con el titular o la marca.",
+        "rejectIf": "La autoría es dudosa, la orientación se invirtió, el sujeto queda tapado o la toma sugiere otra fecha o lugar.",
+        "generation": {
+          "method": "archivo",
+          "name": "Fotograma de la demo",
+          "allowGeneration": false,
+          "dependencies": [],
+          "variables": [
+            "sujeto",
+            "lugar y fecha"
+          ],
+          "criterion": "Una escena del episodio en DUOTONO que conserve fotografías tramadas en menta, violeta y rosa con geometría de cartel.",
+          "instruction": "Abre la demo de [sujeto] en [lugar y fecha]. Exporta el instante en que el sujeto esté enfocado. Oculta subtítulos, rótulos duplicados y controles en la copia de captura. Registra la escena, el segundo y los créditos. Captura completa 16:9. Elige un plano estable, sin texto que se solape con el titular o la marca. Guarda el original sin añadir tipografía, sellos ni acentos. El motor los aplica al renderizar.",
+          "correct": "Desplaza encuadre.archivo en los ejes x e y. Revisa el zoom y comprueba el montaje a 320 px. Si la pieza induce a error o pierde el gesto, elige otro original verificado. Si falta la fuente, evalúa la alternativa."
+        }
+      }
+    },
+    "texts": {
+      "time": {
+        "content": "Apertura o momento del desenlace. Cualquier duración u hora debe figurar en el guion.",
+        "suggestedMaxCharacters": 9
+      },
+      "place": {
+        "content": "Remate principal, legible en una sola mirada.",
+        "suggestedMaxCharacters": 8
+      },
+      "contexto": {
+        "content": "Lugar y año del relato o identificación de la edición.",
+        "suggestedMaxCharacters": 13
+      },
+      "brand": {
+        "content": "Nombre corto en la línea superior de la firma.",
+        "suggestedMaxCharacters": 8
+      },
+      "channel": {
+        "content": "Nombre del canal en el pie de la firma.",
+        "suggestedMaxCharacters": 9
+      }
+    },
+    "colors": {
+      "text": "Tinta principal. Verifica su contraste sobre la fotografía.",
+      "accent": "Color de la palabra decisiva o del sello de énfasis.",
+      "background": "Superficie del papel o campo de sombra de la portada.",
+      "secondary": "Segundo tono de papel o de impresión.",
+      "gray": "Filetes, líneas de registro y detalles de menor jerarquía.",
+      "ink": "Color invertido sobre recortes o bandas."
+    },
+    "checkAt320px": "La emoción debe distinguirse antes de leer. Mantén los signos de apertura y cierre enteros. Verifica que el reloj inferior derecho y la firma no compitan con el titular.",
+    "decision": {
+      "requirement": "La escena tiene un gesto emocional evidente y el desenlace cabe en dos palabras.",
+      "correction": "Verifica el foco y los márgenes a 320 px. La emoción debe distinguirse antes de leer. Mantén los signos de apertura y cierre enteros. Ajusta el encuadre antes de reducir el tamaño del texto.",
+      "alternative": {
+        "id": "historia-pop-a",
+        "condition": "El único recurso confirmado es una escena de la demo y el guion responde a una pregunta clara."
+      },
+      "order": [
+        "scene",
+        "archive"
+      ]
+    },
+    "category": "NodeHistory",
+    "design": "DUOTONO",
+    "origin": {
+      "id": "last-day",
+      "name": "El último día"
+    },
+    "variant": "C",
+    "slug": "historia-pop-c"
+  }
+}

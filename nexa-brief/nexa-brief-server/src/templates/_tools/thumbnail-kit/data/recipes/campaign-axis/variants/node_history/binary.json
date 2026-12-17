@@ -1,0 +1,410 @@
+{
+  "id": "binary-axis",
+  "extends": "campaign-axis",
+  "identity": "node_history",
+  "base_revision": 1,
+  "revision": 2,
+  "size": [
+    1280,
+    720
+  ],
+  "override": {
+    "map": {
+      "blend": "destination-over",
+      "box": [
+        21,
+        0,
+        51,
+        51
+      ],
+      "filter": "$map"
+    },
+    "block": {
+      "box": [
+        4,
+        5.3,
+        0.27,
+        89.4
+      ],
+      "color": "gray"
+    },
+    "bloque-2": {
+      "box": [
+        3.1,
+        31.8,
+        4.1,
+        0.52
+      ],
+      "color": "accent"
+    },
+    "year": {
+      "type": "text",
+      "font": "$historical",
+      "color": "accent",
+      "maximum": 1.1,
+      "box": [
+        8.7,
+        19,
+        25.2,
+        20
+      ],
+      "shadow": 0,
+      "ink": null
+    },
+    "series": {
+      "spacing": 6,
+      "font": "$technical",
+      "color": "accent",
+      "maximum": 1.12,
+      "box": [
+        8.45,
+        6.6,
+        19.7,
+        7.4
+      ],
+      "ink": "ink"
+    },
+    "portrait": {
+      "box": [
+        52,
+        -1.15,
+        52,
+        101.15
+      ],
+      "filter": "$portrait",
+      "shadow": 0,
+      "silhouette": false
+    },
+    "line1": {
+      "spacing": -7,
+      "minimum": 0.6,
+      "outline": 0,
+      "font": "$headline",
+      "maximum": 1.16,
+      "box": [
+        7.8,
+        47.5,
+        46,
+        18
+      ],
+      "shadow": 0
+    },
+    "line2": {
+      "spacing": -7,
+      "minimum": 0.6,
+      "outline": 0,
+      "font": "$headline",
+      "color": "accent",
+      "maximum": 1.16,
+      "box": [
+        7.8,
+        69,
+        49,
+        18.9
+      ],
+      "shadow": 0
+    }
+  },
+  "hide": [
+    "paper",
+    "seal"
+  ],
+  "add": [
+    {
+      "id": "rostro",
+      "type": "glyphs",
+      "mode": "mask",
+      "area": [
+        736,
+        0,
+        546,
+        720
+      ],
+      "opacity": 0.67,
+      "color": "background",
+      "seed": 103
+    },
+    {
+      "id": "hombro",
+      "type": "gradient",
+      "stops": [
+        [
+          0,
+          "background"
+        ],
+        [
+          0.58,
+          "background"
+        ],
+        [
+          0.69,
+          "background",
+          "00"
+        ]
+      ],
+      "blend": "destination-out"
+    },
+    {
+      "id": "titulos",
+      "type": "glyphs",
+      "mode": "mask",
+      "area": [
+        90,
+        328,
+        654,
+        328
+      ],
+      "opacity": 0.49,
+      "color": "background",
+      "seed": 431
+    },
+    {
+      "id": "frame",
+      "type": "glyphs",
+      "mode": "frame",
+      "area": [
+        463,
+        40,
+        414,
+        276
+      ],
+      "opacity": 0.48,
+      "color": "text",
+      "seed": 143,
+      "blend": "destination-over",
+      "whenDetail": "frame"
+    },
+    {
+      "id": "vineta",
+      "type": "gradient",
+      "stops": [
+        [
+          0,
+          "background"
+        ],
+        [
+          0.25,
+          "background"
+        ],
+        [
+          0.41,
+          "background",
+          "47"
+        ],
+        [
+          0.55,
+          "background",
+          "5e"
+        ],
+        [
+          0.68,
+          "background"
+        ]
+      ],
+      "blend": "destination-over"
+    },
+    {
+      "id": "shadow",
+      "type": "gradient",
+      "stops": [
+        [
+          0,
+          "background"
+        ],
+        [
+          0.14,
+          "background",
+          "00"
+        ],
+        [
+          0.33,
+          "background",
+          "00"
+        ],
+        [
+          0.505,
+          "background"
+        ]
+      ],
+      "vertical": true,
+      "blend": "destination-over"
+    },
+    {
+      "id": "background",
+      "type": "block",
+      "color": "background",
+      "blend": "destination-over"
+    },
+    {
+      "id": "dust",
+      "type": "glyphs",
+      "mode": "dust",
+      "area": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "opacity": 0.72,
+      "color": "secondary",
+      "seed": 103,
+      "blend": "screen",
+      "density": 0.35
+    },
+    {
+      "id": "marcas",
+      "type": "stroke",
+      "stroke": "M42 40H63M42 680H63M46 114H59M46 166H59M46 294H59M46 346H59M46 398H59M46 450H59M46 502H59M46 554H59M46 606H59",
+      "thickness": 2,
+      "color": "gray"
+    },
+    {
+      "id": "hito",
+      "type": "stroke",
+      "stroke": "M52 217L64 230L52 243L40 230Z",
+      "thickness": 2,
+      "color": "accent",
+      "fill": true
+    }
+  ],
+  "order": [
+    "portrait",
+    "rostro",
+    "hombro",
+    "line1",
+    "line2",
+    "titulos",
+    "frame",
+    "vineta",
+    "shadow",
+    "map",
+    "background",
+    "dust",
+    "block",
+    "bloque-2",
+    "marcas",
+    "hito",
+    "year",
+    "series"
+  ],
+  "guide": {
+    "name": "Eje de campaña",
+    "format": "16:9",
+    "description": "El eje lateral señala el año. El mapa queda entre la fecha y la mirada del protagonista. Su retrato se dibuja con 0 y 1 según la luz de la imagen. El título se lee en dos líneas.",
+    "useIf": "Un año decisivo, un lugar y un protagonista bastan para distinguir la fase de una campaña.",
+    "avoidIf": "El guion reparte el protagonismo entre rivales, exige leer límites exactos o carece de una fecha contrastada.",
+    "adaptation": "El eje señala una fecha y las muescas son decorativas. El mapa de Natural Earth ilustra el relieve. El busto de Aníbal es una recreación. Prueba cada retrato en el editor porque la luz de la imagen determina la legibilidad de las cifras.",
+    "images": {
+      "map": {
+        "variable": "inputs.images.map",
+        "requiresAlpha": false,
+        "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+        "search": "Mapa de relieve de la campaña con un accidente geográfico inequívoco en el centro, agua oscura y tierra clara.",
+        "query": "[destino] geografía física mapa relieve costas [fase y fecha] atlas histórico",
+        "framing": "Prepara un mapa 16:9 con el destino cerca del centro. En la portada terminada, debe quedar entre el 38 % y el 56 % del ancho y el 10 % y el 42 % de la altura. El busto ocupa la derecha y el título cubre la zona baja.",
+        "rejectIf": "La zona queda bajo el busto o las letras. Se pierde la costa en gris o las fronteras son de otra época.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "mirrorHorizontal": false,
+        "generation": {
+          "method": "cartografia",
+          "name": "Motor cartográfico",
+          "allowGeneration": false,
+          "criterion": "Utiliza cartografía comprobable. No inventes costas, rutas ni fronteras mediante generación libre.",
+          "dependencies": [],
+          "variables": [
+            "fase y fecha",
+            "destino"
+          ],
+          "instruction": "Usa cartografía contrastada para [fase y fecha] y sitúa [destino] en la zona central superior. Distingue las costas por luminancia. Exporta una vista horizontal opaca de al menos 1280 × 720 px, sin topónimos, líneas de avance, caras ni letras. No dibujes fronteras sin fuente.",
+          "correct": "Reencuadra la zona superior central y comprueba la orientación con una referencia. Si el relieve no basta para situar el lugar, amplía la región o cambia de vista."
+        }
+      },
+      "portrait": {
+        "variable": "inputs.images.portrait",
+        "requiresAlpha": true,
+        "background": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "search": "Una sola figura en busto, de perfil o a tres cuartos, con mirada hacia el centro. Luz de lado sobre frente, mejilla y ojos.",
+        "query": "[persona de la etapa] retrato [rasgo de época] vista a tres cuartos mirando a la izquierda",
+        "framing": "Busto vertical o cuadrado, rostro centrado horizontalmente y ojos en el tercio superior. Reserva aire sobre el pelo para compensar el recorte del 1 % superior. El hombro termina en el borde inferior.",
+        "rejectIf": "La mirada sale del cuadro, la cara resulta pequeña, el corte alcanza la frente o los ojos desaparecen entre las cifras.",
+        "targetSizePx": [
+          666,
+          729
+        ],
+        "mirrorHorizontal": false,
+        "generation": {
+          "method": "con_referencia",
+          "name": "Generación con referencia",
+          "allowGeneration": true,
+          "criterion": "Usa una referencia visual identificada de la época. Si la imagen debe probar un hecho o no puedes preservar la identidad, busca un original comprobado.",
+          "dependencies": [
+            "map"
+          ],
+          "variables": [
+            "persona de la etapa",
+            "rasgo de época"
+          ],
+          "instruction": "Según la referencia identificada de [persona de la etapa], prepara un busto con [rasgo de época] fiel a la referencia. Encuadre vertical, ojos en el tercio superior y rostro grande a tres cuartos hacia la izquierda. Luz lateral clara, sombras con detalle, hombros visibles y aire sobre la cabeza. Entrega PNG o WebP de al menos 666 × 729 px con transparencia real. Solo el retrato, sin mapa, letras, números, trama ni marco. El motor aplica las cifras.",
+          "correct": "Si los ojos desaparecen, recupera medios tonos y luz en la cara antes de recortar. Si el hombro tiene un corte recto, suaviza el borde transparente. Verifica el parecido y vuelve a probar sobre el mapa."
+        }
+      }
+    },
+    "texts": {
+      "series": {
+        "content": "Nombre corto del bando, protagonista o serie, en mayúsculas. Evita repetir el titular.",
+        "suggestedMaxCharacters": 12
+      },
+      "year": {
+        "content": "Fecha comprobada en el eje. Añade la era cuando sea necesaria.",
+        "suggestedMaxCharacters": 10
+      },
+      "line1": {
+        "content": "Nombre del protagonista o acción principal de esta fase en mayúsculas.",
+        "suggestedMaxCharacters": 10
+      },
+      "line2": {
+        "content": "Lugar, rival o destino que completa el titular en mayúsculas.",
+        "suggestedMaxCharacters": 10
+      },
+      "brand": null,
+      "channel": null
+    },
+    "colors": {
+      "text": "Blanco suave para el titular. Deja que se distingan los espacios negros entre dígitos.",
+      "accent": "Blanco puro para la etiqueta y el punto de mayor contraste.",
+      "background": "Negro del lienzo y de los espacios entre glifos.",
+      "secondary": "Gris muy oscuro para la profundidad del campo de cifras.",
+      "gray": "Gris de las señales secundarias. Mantén la lectura por debajo del titular.",
+      "ink": "Negro sobre la etiqueta blanca. Comprueba que se lea en pequeño."
+    },
+    "checkAt320px": "Comprueba de un vistazo la fecha, la acción y el lugar. Deben distinguirse el contorno del país y los ojos del personaje. A tamaño completo revisa la trama del rostro.",
+    "decision": {
+      "requirement": "Una fecha verificable, una referencia geográfica y una figura de esa fase explican un único episodio.",
+      "correction": "Centra la zona relevante en el hueco sobre el titular, conserva los rasgos del rostro y separa el eje del año. Ajusta el encuadre de cada imagen por separado.",
+      "alternative": {
+        "id": "binary-symbol",
+        "condition": "El episodio se entiende con un emblema documentado y reconocible en blanco y negro, sin depender de un protagonista."
+      },
+      "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+      "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+      "order": [
+        "map",
+        "portrait"
+      ]
+    },
+    "category": "NodeHistory",
+    "design": "Binary",
+    "origin": {
+      "id": "campaign-axis",
+      "name": "Eje de campaña"
+    },
+    "variant": "C",
+    "slug": "campaign-axis",
+    "details": {
+      "frame": "Marco de glifos alrededor del mapa"
+    }
+  }
+}

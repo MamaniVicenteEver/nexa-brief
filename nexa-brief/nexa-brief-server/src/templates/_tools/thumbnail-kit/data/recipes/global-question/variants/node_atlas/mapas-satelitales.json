@@ -1,0 +1,110 @@
+{
+  "id": "fronteras-pregunta",
+  "identity": "node_atlas",
+  "revision": 1,
+  "size": [
+    1920,
+    1080
+  ],
+  "extends": "global-question",
+  "base_revision": 1,
+  "hide": [],
+  "override": {
+    "shadow": {
+      "stops": [
+        [
+          0,
+          "ink",
+          "f5"
+        ],
+        [
+          0.34,
+          "ink",
+          "be"
+        ],
+        [
+          0.57,
+          "ink",
+          "00"
+        ]
+      ]
+    },
+    "series": {
+      "color": "signal",
+      "ink": "ink"
+    },
+    "period": {
+      "ink": "ink"
+    },
+    "seal": {
+      "ink": "ink"
+    }
+  },
+  "add": [],
+  "order": [
+    "image",
+    "shadow",
+    "paper",
+    "start",
+    "action",
+    "topic",
+    "regla-horizontal",
+    "regla-vertical",
+    "series",
+    "period",
+    "seal"
+  ],
+  "guide": {
+    "name": "¿Cómo se levantó el Muro?",
+    "description": "Mapa satelital de Berlín Este y Oeste a 22 s. El azul y el rojo separan las dos zonas.",
+    "useIf": "La construcción del Muro es la pregunta principal y las dos zonas de Berlín se distinguen en el fotograma.",
+    "avoidIf": "El episodio se concentra en la apertura de 1989 o el mapa muestra otros límites.",
+    "adaptation": "Satélite oscuro, rojo RDA, azul RFA y amarillo de los rótulos del diseño. Conserva el foco sobre Berlín.",
+    "images": {
+      "globe": {
+        "variable": "inputs.images.globe",
+        "background": "Fotograma original de la demo en 16:9, opaco y sin controles de reproducción.",
+        "search": "Mapa satelital de Berlín Este y Oeste a 22 s. El azul y el rojo separan las dos zonas.",
+        "query": "Storyboard y motor de Fronteras, la demo de mapas satelitales de Nexa.",
+        "framing": "Deja Berlín Este y Oeste visibles a la derecha de la pregunta.",
+        "rejectIf": "El área del mapa queda tapada por el título o induce a confundir las dos zonas.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "generation": {
+          "name": "Fotograma original",
+          "criterion": "Captura el tramo correspondiente a la historia y conserva la cartografía y las posiciones de la escena.",
+          "variables": [],
+          "instruction": "Captura la escena del mapa de Fronteras en el segundo 22. Mapa satelital de Berlín Este y Oeste a 22 s. El azul y el rojo separan las dos zonas.",
+          "correct": "Reencuadra el fotograma del mismo capítulo hasta que el mapa se entienda bajo el titular."
+        }
+      }
+    },
+    "texts": {
+      "period": {
+        "content": "Fecha completa o periodo documentado en el fragmento."
+      }
+    },
+    "colors": {
+      "ink": "Tinta oscura para el degradado y el contraste de las etiquetas.",
+      "signal": "Amarillo de los rótulos del mapa satelital."
+    },
+    "checkAt320px": "Comprueba la lectura de la pregunta y la fecha y que el punto narrativo se reconozca. Reserva la esquina inferior derecha para el reloj.",
+    "decision": {
+      "requirement": "La construcción del Muro es la pregunta principal y las dos zonas de Berlín se distinguen en el fotograma.",
+      "correction": "Reencuadra el mapa antes de mover las capas de la base.",
+      "alternative": {
+        "id": "fronteras-bloqueo",
+        "condition": "Usa la otra composición si el mapa funciona mejor como pregunta general o como señal de un punto preciso."
+      }
+    },
+    "origin": {
+      "id": "global-question",
+      "name": "Pregunta global"
+    },
+    "slug": "fronteras-pregunta",
+    "variant": "A",
+    "design": "Mapas satelitales · Fronteras"
+  }
+}

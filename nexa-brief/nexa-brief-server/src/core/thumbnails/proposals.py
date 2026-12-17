@@ -73,18 +73,22 @@ def media_path(root: Path, filename: str) -> Path:
     return path
 
 
-def _approved_images(licenses: list[dict]) -> dict[str, str]:
+def _approved_images(licenses: list[dict], *, alpha: bool = False) -> dict[str, str]:
     result = {}
     for item in licenses:
         asset = item.get("archivo") or item.get("file")
         if asset and item.get("id"):
             filename = Path(asset).name
-            result[item["id"]] = filename
-            result[filename] = filename
+            cutout = item.get("archivo_alfa") if alpha else None
+            selected = Path(cutout).name if cutout else filename
+            result[item["id"]] = selected
+            result[filename] = selected
+            result[selected] = selected
     return result
 
 
-def _validate_inputs(row: dict, inputs: RecipeInputs, root: Path, approved: dict[str, str]) -> RecipeInputs:
+def _validate_inputs(row: dict, inputs: RecipeInputs, root: Path, approved: dict[str, str],
+                     cutouts: dict[str, str]) -> RecipeInputs:
     recipe = catalog.resolve(row["id"])
     defaults = recipe["inputs"]
     brand = inputs.brand or defaults.get("brand")
@@ -127,16 +131,19 @@ def _validate_inputs(row: dict, inputs: RecipeInputs, root: Path, approved: dict
                 raise ValueError("The logo is supplied by the recipe")
             continue
         asset = inputs.images.get(key)
-        if not asset or asset not in approved:
+        requires_alpha = recipe["guide"].get("images", {}).get(key, {}).get("requiresAlpha")
+        available = cutouts if requires_alpha else approved
+        if not asset or asset not in available:
             raise ValueError(f"{row['name']} requires an approved episode image for {key}")
-        filename = approved[asset]
+        filename = available[asset]
         path = media_path(root, filename)
         try:
             with Image.open(path) as image:
-                if recipe["guide"].get("images", {}).get(key, {}).get("requiresAlpha"):
+                if requires_alpha:
                     if "A" not in image.getbands() and "transparency" not in image.info:
                         raise ValueError(f"{key} requires an image with transparency")
-                    if image.convert("RGBA").getchannel("A").getextrema()[0] == 255:
+                    low, high = image.convert("RGBA").getchannel("A").getextrema()
+                    if low == 255 or high == 0:
                         raise ValueError(f"{key} requires a transparent cutout")
         except OSError as exc:
             raise ValueError(f"Invalid image for {key}") from exc
@@ -146,16 +153,18 @@ def _validate_inputs(row: dict, inputs: RecipeInputs, root: Path, approved: dict
 
 def prepare(root: Path, selection: RecipeSelection, *, category_id: str, design_id: str,
             licenses: list[dict]) -> RecipeSelection:
-    if len(selection.options) > catalog.option_count(category_id, design_id):
-        raise ValueError("This collection is configured for two thumbnail proposals")
+    settings = catalog.design_policy(category_id, design_id)
+    if len(selection.options) > settings["option_count"]:
+        raise ValueError(f"This design accepts at most {settings['option_count']} thumbnail proposals")
     available = {row["id"]: row for row in catalog.scoped_entries(category_id, design_id, scope=selection.scope)}
     approved = _approved_images(licenses)
+    cutouts = _approved_images(licenses, alpha=True)
     options = []
     for item in selection.options:
         row = catalog.find(item.recipe_id)
         if row["id"] not in available:
             raise ValueError(f"{row['name']} is unavailable for this collection and format")
-        inputs = _validate_inputs(row, item.inputs, root, approved)
+        inputs = _validate_inputs(row, item.inputs, root, approved, cutouts)
         options.append(item.model_copy(update={"recipe_id": row["id"], "revision": catalog.revision(row["id"]), "inputs": inputs}))
     if len({item.recipe_id for item in options}) != len(options):
         raise ValueError("Choose a different recipe for each thumbnail option")

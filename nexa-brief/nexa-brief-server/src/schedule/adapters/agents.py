@@ -92,6 +92,11 @@ def _parse_payload(raw: str) -> dict:
 
 
 _STAGE_FIELDS = {
+    "direccion": {"angles": [
+        {"angle": "first concrete angle", "audience": "target audience", "curiosity": 4, "usefulness": 4, "demonstration": 5},
+        {"angle": "different concrete angle", "audience": "another audience", "curiosity": 4, "usefulness": 3, "demonstration": 3},
+    ], "chosen": 1, "why": "reason to watch", "promise": "question to answer", "example": "observable task",
+        "investigate": ["question to investigate"], "omit": ["out of scope"], "cover": "visual idea"},
     "investigacion": {"markdown": "research document", "fuentes": [{"titulo": "source name", "url": "https URL", "fecha": "if known"}]},
     "guion": {"segmentos": [{"id": "s01", "text": "spoken text", "tone": "exact allowed tone or neutral", "intensity": 0.5}],
               "publicacion": "object with the exact platform keys from the design's limits"},
@@ -328,6 +333,7 @@ async def _prepare(key: str, *, allow_generation: bool) -> None:
     if status != "needs_input":
         raise EditorialBlocked("The MCP editorial job needs attention. Inspect the current stage before retrying.")
     handlers = {
+        "direccion": agente.submit_direction,
         "investigacion": agente.submit_research,
         "guion": agente.submit_script,
         "medios": agente.submit_media,

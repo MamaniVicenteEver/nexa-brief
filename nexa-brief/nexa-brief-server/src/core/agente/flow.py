@@ -23,8 +23,8 @@ import structlog
 
 logger = structlog.get_logger(__name__)
 
-STAGES = ["investigacion", "guion", "medios", "escenas", "publicacion", "listo"]
-TOOL_FOR = {"investigacion": "entregar_investigacion", "guion": "entregar_guion",
+STAGES = ["direccion", "investigacion", "guion", "medios", "escenas", "publicacion", "listo"]
+TOOL_FOR = {"direccion": "entregar_direccion", "investigacion": "entregar_investigacion", "guion": "entregar_guion",
             "medios": "entregar_medios", "escenas": "entregar_escenas",
             "revision": "entregar_revision", "publicacion": "entregar_publicacion"}
 FAR_FUTURE = "2099-01-01T00:00:00+00:00"
@@ -101,11 +101,11 @@ async def create(producer, *, category, design, topic, description, minutes, sho
 
 
 async def open_record(producer, rec: dict) -> dict:
-    """Pasos comunes tras registrar el pedido: queda esperando la investigacion del asistente."""
+    """Pasos comunes tras registrar el pedido: queda esperando la primera entrada del asistente."""
     await producer._update(
         rec["production_id"], origin="agente", managed_queue=False, not_before=None, state="incomplete",
         phase="agente", video_status="en preparacion con el asistente", error=None,
-        agente_stage="investigacion", agente_wait="input", agente_audio="none", agente_msg="",
+        agente_stage="direccion" if rec.get("design") == "rough" else "investigacion", agente_wait="input", agente_audio="none", agente_msg="",
     )
     return producer.get(rec["production_id"])
 
@@ -114,7 +114,7 @@ async def open_record(producer, rec: dict) -> dict:
 
 def public_status(rec: dict) -> dict:
     stage, wait, audio = rec.get("agente_stage"), rec.get("agente_wait"), rec.get("agente_audio", "none")
-    progress = {"investigacion": 5, "guion": 20, "medios": 45, "escenas": 70, "revision": 85, "publicacion": 90, "listo": 100}.get(stage, 0)
+    progress = {"direccion": 1, "investigacion": 5, "guion": 20, "medios": 45, "escenas": 70, "revision": 85, "publicacion": 90, "listo": 100}.get(stage, 0)
     out = {"etapa": stage, "progreso": progress}
     if rec.get("agente_msg"):
         out["mensaje"] = rec["agente_msg"]
@@ -177,6 +177,19 @@ def transcript_hint(root: Path, *, text_chars: int = 80, with_end: bool = False)
 
 
 # ── etapa 1 ──────────────────────────────────────────────────────────────────
+
+async def deliver_direction(producer, rec, body):
+    from src.core.explainer import runtime
+
+    async with runtime.named_lock(f"agente-direction-{rec['production_id']}"):
+        current = producer.get(rec["production_id"])
+        if not current or current.get("agente_stage") != "direccion" or current.get("agente_wait") != "input":
+            raise StageError([{"campo": "job", "problema": "direction stage unavailable"}], "ERR_WRONG_STAGE")
+        plan = adapter(current).validate_direction(current, body)
+        await producer._update(current["production_id"], rough_direction=plan,
+                               agente_stage=next_input(current, "direccion", "investigacion"), agente_msg="")
+        return producer.get(current["production_id"])
+
 
 async def deliver_research(producer, rec, markdown: str, sources: list[dict]) -> dict:
     from src.core.explainer import runtime
@@ -457,6 +470,9 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
         errors.append({"campo": "clips", "problema": "maximum clips per request exceeded"})
     image_ids = _media_image_ids(design_adapter, media_dir)
     save_hook = getattr(design_adapter, "save_media_image", None)
+    from src.core.thumbnails.catalog import EXCLUDED_CATEGORIES, category_key
+
+    keep_alpha = bool(rec.get("category_path")) and category_key(rec["category_path"]) not in EXCLUDED_CATEGORIES
     for i, item in enumerate(items[:limits["imagenes_por_llamada"]]):
         mid = item.get("id", "")
         if not isinstance(mid, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,39}", mid):
@@ -484,6 +500,10 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
                 saved_files[mid] = f"{mid}.jpg"
             elif save_hook is not None:
                 saved_files[mid] = (await save_hook(data, media_dir, mid)).name
+            elif keep_alpha:
+                from src.core.agente.designs import sovereign_image
+                await sovereign_image.save(data, media_dir / f"{mid}.jpg")
+                saved_files[mid] = f"{mid}.jpg"
             else:
                 await _save_image_atomically(data, media_dir / f"{mid}.jpg")
                 saved_files[mid] = f"{mid}.jpg"
@@ -522,7 +542,7 @@ async def _deliver_media_locked(producer, rec, items: list[dict], clips: list[di
             known["medios"] = [m for m in known["medios"] if m["id"] != it["id"]] + [
                 {"id": it["id"], "archivo": f"assets/media/{filename}", "muestra": it["muestra"],
                  "licencia": it["licencia"], "credito": it["credito"], **origin}]
-            if rec.get("design") == "sovereign-reel" and (media_dir / f"{it['id']}.rgba.png").is_file():
+            if keep_alpha and (media_dir / f"{it['id']}.rgba.png").is_file():
                 known["medios"][-1]["archivo_alfa"] = f"assets/media/{it['id']}.rgba.png"
         credits.write_text("\n".join(lines) + "\n", encoding="utf-8")
         licenses.write_text(json.dumps(known, ensure_ascii=False, indent=2) + "\n")
@@ -790,4 +810,19 @@ async def deliver_publication(producer, rec, body: dict) -> dict:
     handler = getattr(adapter(rec), "deliver_publication", None)
     if handler is None:
         raise StageError([{"campo": "job", "problema": "this design does not have a publication stage"}], "ERR_WRONG_STAGE")
+    if requested := rec.get("thumbnail_recipe_id"):
+        from src.core.thumbnails.catalog import find
+
+        selection = body.get("recipe_thumbnails")
+        options = selection.get("options", []) if isinstance(selection, dict) else []
+        if isinstance(options, list):
+            for item in options:
+                if isinstance(item, dict) and item.get("option") == selection.get("chosen", "A"):
+                    try:
+                        if find(item.get("recipe_id"))["id"] == requested:
+                            return await handler(producer, rec, body)
+                    except (TypeError, ValueError):
+                        pass
+        raise StageError([{"campo": "recipe_thumbnails.chosen",
+                           "problema": f"Select the explicitly requested recipe ({requested})."}])
     return await handler(producer, rec, body)

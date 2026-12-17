@@ -1,0 +1,74 @@
+{
+  "name": "Relato vertical",
+  "format": "9:16",
+  "description": "Un relato de dos líneas abre el cuadro vertical. Debajo, un gesto o una relación entre personajes muestra la consecuencia humana de la historia.",
+  "useIf": "La escena principal ocupa el centro o la mitad inferior del cuadro.",
+  "avoidIf": "Las cabezas llegan hasta el borde superior.",
+  "adaptation": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+  "images": {
+    "artwork": {
+      "variable": "datos.imagenes.obra",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Obra vertical o detalle de resolución alta con un gesto emocional y fondo oscuro en la parte superior.",
+      "query": "[personaje] [episodio] pintura escena íntima vertical",
+      "framing": "Mantén las caras juntas entre el 30 % y el 65 % de altura y el gesto lejos de la esquina inferior izquierda. Si partes de una obra horizontal, prueba primero el recorte 9:16.",
+      "rejectIf": "La parte superior contiene ojos, el corte separa a los protagonistas o se pierde el gesto.",
+      "targetSizePx": [
+        1080,
+        1920
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "ilustracion",
+        "name": "Generación editorial",
+        "allowGeneration": true,
+        "criterion": "Usa esta opción para ilustrar el relato. Si el video exige mostrar el objeto o suceso exacto, busca una imagen acreditada.",
+        "dependencies": [],
+        "variables": [
+          "gesto",
+          "protagonistas",
+          "época"
+        ],
+        "instruction": "Ilustración narrativa original vertical de [gesto] entre [protagonistas] en [época]. Pintura de luz cálida y sombra profunda arriba. Mantén juntos los rostros y el gesto. Mantén las caras juntas entre el 30 % y el 65 % de altura y el gesto lejos de la esquina inferior izquierda. Si partes de una obra horizontal, prueba primero el recorte 9:16. Tamaño objetivo de la capa 1080 × 1920 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Abre el plano si se corta una cara. Revisa manos, anatomía y qué expresa la escena sin el titular."
+      }
+    }
+  },
+  "texts": {
+    "line1": {
+      "content": "Abre la frase con el personaje o el momento.",
+      "suggestedMaxCharacters": 18
+    },
+    "line2": {
+      "content": "Completa con una consecuencia. Marca la palabra decisiva entre asteriscos.",
+      "suggestedMaxCharacters": 21
+    },
+    "brand": {
+      "content": "Primera línea del sello. Conserva la identidad del canal.",
+      "suggestedMaxCharacters": 5
+    },
+    "channel": {
+      "content": "Segunda línea del sello, sobre la pastilla de color invertido.",
+      "suggestedMaxCharacters": 7
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Palabra decisiva y sello. Elige un tono intenso con contorno oscuro."
+  },
+  "checkAt320px": "Se lee una sola frase y el foco emocional queda visible debajo del texto.",
+  "decision": {
+    "requirement": "La escena vertical se entiende por una expresión o gesto y admite el título arriba.",
+    "correction": "Aleja el recorte hasta recuperar las dos caras. Asegura que ninguna línea cruce los ojos.",
+    "alternative": {
+      "id": "central-headline",
+      "condition": "El gesto se encuentra arriba y la zona media queda despejada."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "artwork"
+    ]
+  }
+}

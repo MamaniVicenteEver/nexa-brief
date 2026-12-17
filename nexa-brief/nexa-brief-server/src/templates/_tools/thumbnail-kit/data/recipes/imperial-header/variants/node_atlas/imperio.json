@@ -1,0 +1,200 @@
+{
+  "id": "imperio-cabecera",
+  "identity": "node_atlas",
+  "revision": 1,
+  "size": [
+    1920,
+    1080
+  ],
+  "extends": "imperial-header",
+  "base_revision": 1,
+  "hide": [],
+  "override": {
+    "portrait": {
+      "field": "flag",
+      "box": [
+        50,
+        0,
+        50,
+        39.5
+      ],
+      "silhouette": false,
+      "shadow": 0,
+      "focus": [
+        0.5,
+        0.91
+      ],
+      "clip": [
+        [
+          50,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          26
+        ],
+        [
+          50,
+          39.5
+        ]
+      ],
+      "opacity": 0.74
+    },
+    "titulo-linea1": {
+      "box": [
+        6,
+        4,
+        41,
+        15
+      ]
+    },
+    "titulo-linea2": {
+      "box": [
+        6,
+        21,
+        41,
+        14
+      ]
+    }
+  },
+  "add": [
+    {
+      "type": "image",
+      "field": "portrait",
+      "silhouette": true,
+      "shadow": 14,
+      "box": [
+        55,
+        26,
+        48,
+        106
+      ],
+      "focus": [
+        0.5,
+        0
+      ],
+      "id": "foto-emperador"
+    }
+  ],
+  "order": [
+    "background",
+    "cabecera",
+    "portrait",
+    "foto-emperador",
+    "eje",
+    "marca-superior",
+    "marca-inferior",
+    "titulo-linea1",
+    "titulo-linea2",
+    "series",
+    "period",
+    "bloque-sello",
+    "seal"
+  ],
+  "guide": {
+    "name": "El giro de Japón",
+    "description": "El giro de Japón. Titular y bandera en la cabecera carmesí, con el recorte de Hirohito sobre el mapa debajo.",
+    "useIf": "Un protagonista nacional conecta el titular con el mapa del prólogo.",
+    "avoidIf": "El guion gira en torno a varias potencias por igual o la bandera es ajena a la escena.",
+    "adaptation": "Conserva el mapa y la bandera. Integra un recorte sin fondo del protagonista a la derecha, libre de rótulos y marcos.",
+    "images": {
+      "map": {
+        "variable": "inputs.images.map",
+        "background": "Fotograma panorámico opaco 16:9. Incluye el mapa del propio video y conserva el color del diseño.",
+        "search": "Pausa la escena en el instante donde el lugar, la frontera, la ruta o el dato sean inequívocos.",
+        "query": "Video y storyboard del episodio. En el ejemplo imperio-demo.",
+        "framing": "Conserva el área de mapa visible al lado del titular. El fondo debe llegar al borde en 16:9.",
+        "rejectIf": "El elemento importante queda bajo las letras o el mapa corresponde a otra época, lugar o tramo.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "generation": {
+          "name": "Fotograma del episodio",
+          "criterion": "Usa únicamente recursos del episodio o de una fuente comprobable. Registra el archivo y el momento de captura.",
+          "variables": [],
+          "instruction": "Captura el video o el motor del episodio en 16:9 sin controles del reproductor. Mantén el mapa real y el punto narrativo, preferentemente con pocos rótulos. Mapa físico de Asia oriental y sol carmesí sobre Japón.",
+          "correct": "Prueba un instante cercano en el mismo capítulo. Reencuadra para mostrar el lugar y deja aire bajo las letras."
+        }
+      },
+      "portrait": {
+        "variable": "inputs.images.portrait",
+        "background": "PNG o WebP con alfa real fuera de la silueta. Conserva el rostro y el contorno del uniforme.",
+        "search": "Recorte de Hirohito a partir de un retrato histórico. El ejemplo se basa en la foto de 1935 de la Biblioteca del Congreso.",
+        "query": "Biblioteca del Congreso, cph.3a40859.",
+        "framing": "Coloca el recorte en el lado derecho del mapa, debajo de la cabecera de la bandera.",
+        "rejectIf": "Se conserva un fondo opaco, hay un halo o el recorte tapa el rostro, el titular o el disco de la bandera.",
+        "targetSizePx": [
+          800,
+          1100
+        ],
+        "generation": {
+          "name": "Recorte de archivo",
+          "criterion": "Parte de un retrato verificable. Limita el ajuste a separar la silueta y documenta la foto de origen.",
+          "variables": [
+            "retrato de archivo"
+          ],
+          "instruction": "Aísla al personaje de [retrato de archivo] con transparencia real. Conserva rostro, uniforme y proporciones.",
+          "correct": "Revisa los bordes y el rango alfa. Ajusta el encuadre sin cubrir las letras ni la bandera."
+        }
+      },
+      "flag": {
+        "variable": "inputs.images.flag",
+        "background": "Paño opaco que cubra la imagen hasta sus bordes, sin asta, marcos ni rótulos.",
+        "search": "Bandera verificada del lugar y periodo del episodio, con los pliegues suaves de tela y su símbolo reconocible.",
+        "query": "Bandera de Japón. Recurso cartográfico verificado y tratamiento textil del proyecto.",
+        "framing": "El paño ocupa el 50 % derecho del ancho y se recorta al borde inferior inclinado de la cabecera roja.",
+        "rejectIf": "El símbolo queda cortado, la bandera está invertida o sus detalles impiden leer el titular.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "requiresAlpha": false,
+        "mirrorHorizontal": false,
+        "generation": {
+          "method": "archivo",
+          "name": "Paño de bandera",
+          "allowGeneration": false,
+          "criterion": "Usa una bandera con procedencia y periodo comprobados.",
+          "dependencies": [],
+          "variables": [],
+          "instruction": "Prepara un paño opaco a partir de la bandera verificada del episodio. En esta variante ocupa solo la mitad derecha de la cabecera roja.",
+          "correct": "Ajusta el enfoque del paño para conservar su símbolo. Comprueba su lectura a 320 px."
+        }
+      }
+    },
+    "texts": {
+      "line2": {
+        "content": "País o protagonista inequívoco del episodio."
+      },
+      "period": {
+        "content": "Periodo histórico apoyado por la escena. Puede ser un siglo cuando el prólogo presenta una época completa."
+      }
+    },
+    "checkAt320px": "El rostro, el titular y el disco de la bandera se distinguen y la silueta deja el mapa a la vista.",
+    "decision": {
+      "requirement": "Un protagonista nacional conecta el titular con el mapa del prólogo.",
+      "correction": "Reemplaza el fotograma si la composición tapa el lugar o si no coincide con los hechos del guion.",
+      "alternative": {
+        "id": "imperio-conquistador",
+        "condition": "Compara con la segunda composición de este mismo diseño si el foco visual o el guion cambia."
+      },
+      "order": [
+        "map",
+        "flag",
+        "portrait"
+      ]
+    },
+    "origin": {
+      "id": "imperial-header",
+      "name": "Cabecera imperial"
+    },
+    "slug": "imperio-cabecera",
+    "variant": "B",
+    "design": "Imperio"
+  }
+}

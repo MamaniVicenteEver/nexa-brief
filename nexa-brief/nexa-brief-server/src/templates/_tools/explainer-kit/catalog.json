@@ -9225,6 +9225,506 @@
    }
   },
   {
+   "name": "rough.modelDuel",
+   "layer": "main",
+   "summary": "Dos soluciones a una misma tarea. Expón el criterio, los resultados y el límite, sin inventar un ganador.",
+   "tags": [
+    "tecnología",
+    "ia",
+    "comparación",
+    "GPT",
+    "Claude",
+    "rivalidad"
+   ],
+   "params": {
+    "title": {
+     "type": "string",
+     "required": true,
+     "default": "¿Quién resuelve el doble cobro?",
+     "doc": "Titular · máx. 46"
+    },
+    "source": {
+     "type": "string",
+     "required": true,
+     "default": "SIMULACIÓN · MISMA TAREA",
+     "doc": "Prueba, fuente o simulación · máx. 44"
+    },
+    "left": {
+     "type": "string",
+     "required": true,
+     "default": "GPT",
+     "doc": "Nombre izquierdo · máx. 22"
+    },
+    "right": {
+     "type": "string",
+     "required": true,
+     "default": "Claude",
+     "doc": "Nombre derecho · máx. 22"
+    },
+    "test": {
+     "type": "string",
+     "required": true,
+     "default": "PULSAR DOS VECES",
+     "doc": "Caso compartido · máx. 27"
+    },
+    "first": {
+     "type": "string",
+     "required": true,
+     "default": "Revisa el pedido",
+     "doc": "Resultado izquierdo · máx. 32"
+    },
+    "second": {
+     "type": "string",
+     "required": true,
+     "default": "Verifica el pago",
+     "doc": "Resultado derecho · máx. 32"
+    },
+    "takeaway": {
+     "type": "string",
+     "required": true,
+     "default": "Hay que probar las dos rutas",
+     "doc": "Conclusión comprobada · máx. 46"
+    },
+    "focus": {
+     "type": "enum",
+     "doc": "Resultado que se destaca",
+     "options": [
+      "both",
+      "left",
+      "right"
+     ],
+     "default": "both",
+     "required": false
+    },
+    "turn": {
+     "type": "number",
+     "min": 0.18,
+     "max": 0.45,
+     "default": 0.33,
+     "doc": "Fracción al segundo paso.",
+     "required": false
+    },
+    "resolve": {
+     "type": "number",
+     "min": 0.55,
+     "max": 0.86,
+     "default": 0.7,
+     "doc": "Fracción a la resolución.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Quién resuelve el doble cobro?",
+    "source": "SIMULACIÓN · MISMA TAREA",
+    "left": "GPT",
+    "right": "Claude",
+    "test": "PULSAR DOS VECES",
+    "first": "Revisa el pedido",
+    "second": "Verifica el pago",
+    "takeaway": "Hay que probar las dos rutas",
+    "focus": "both"
+   }
+  },
+  {
+   "name": "rough.agentRun",
+   "layer": "main",
+   "summary": "Una instrucción atraviesa cuatro herramientas. Muestra dónde se detiene para pedir permiso.",
+   "tags": [
+    "tecnología",
+    "ia",
+    "agentes",
+    "automatización",
+    "app"
+   ],
+   "params": {
+    "title": {
+     "type": "string",
+     "required": true,
+     "default": "Del pedido a la tienda",
+     "doc": "Titular · máx. 46"
+    },
+    "source": {
+     "type": "string",
+     "required": true,
+     "default": "SIMULACIÓN · MISMA TAREA",
+     "doc": "Prueba, fuente o simulación · máx. 44"
+    },
+    "request": {
+     "type": "string",
+     "required": true,
+     "default": "Arma mi tienda de café",
+     "doc": "Instrucción · máx. 40"
+    },
+    "plan": {
+     "type": "string",
+     "required": true,
+     "default": "Lee el catálogo",
+     "doc": "Plan · máx. 22"
+    },
+    "build": {
+     "type": "string",
+     "required": true,
+     "default": "Arma la tienda",
+     "doc": "Trabajo · máx. 22"
+    },
+    "test": {
+     "type": "string",
+     "required": true,
+     "default": "Prueba el pago",
+     "doc": "Prueba · máx. 22"
+    },
+    "result": {
+     "type": "string",
+     "required": true,
+     "default": "Pide permiso",
+     "doc": "Salida · máx. 22"
+    },
+    "status": {
+     "type": "enum",
+     "doc": "Final",
+     "options": [
+      "review",
+      "done",
+      "blocked"
+     ],
+     "default": "review",
+     "required": false
+    },
+    "turn": {
+     "type": "number",
+     "min": 0.18,
+     "max": 0.45,
+     "default": 0.33,
+     "doc": "Fracción al segundo paso.",
+     "required": false
+    },
+    "resolve": {
+     "type": "number",
+     "min": 0.55,
+     "max": 0.86,
+     "default": 0.7,
+     "doc": "Fracción a la resolución.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "Del pedido a la tienda",
+    "source": "SIMULACIÓN · MISMA TAREA",
+    "request": "Arma mi tienda de café",
+    "plan": "Lee el catálogo",
+    "build": "Arma la tienda",
+    "test": "Prueba el pago",
+    "result": "Pide permiso",
+    "status": "review"
+   }
+  },
+  {
+   "name": "rough.evalLoop",
+   "layer": "main",
+   "summary": "Un cambio vuelve a pruebas independientes. Distingue una nueva respuesta de actualizar los pesos.",
+   "tags": [
+    "tecnología",
+    "ia",
+    "mejora",
+    "evaluación",
+    "entrenamiento"
+   ],
+   "params": {
+    "title": {
+     "type": "string",
+     "required": true,
+     "default": "¿Qué está mejorando de verdad?",
+     "doc": "Titular · máx. 46"
+    },
+    "source": {
+     "type": "string",
+     "required": true,
+     "default": "SIMULACIÓN · MISMA TAREA",
+     "doc": "Prueba, fuente o simulación · máx. 44"
+    },
+    "change": {
+     "type": "string",
+     "required": true,
+     "default": "Nuevo código",
+     "doc": "Qué cambia · máx. 26"
+    },
+    "test": {
+     "type": "string",
+     "required": true,
+     "default": "Pedido repetido",
+     "doc": "Prueba independiente · máx. 26"
+    },
+    "gate": {
+     "type": "string",
+     "required": true,
+     "default": "Revisión humana",
+     "doc": "Responsable de aprobar · máx. 26"
+    },
+    "outcome": {
+     "type": "string",
+     "required": true,
+     "default": "Se conserva el original",
+     "doc": "Qué se conserva · máx. 36"
+    },
+    "decision": {
+     "type": "enum",
+     "doc": "Resultado",
+     "options": [
+      "reject",
+      "accept"
+     ],
+     "default": "reject",
+     "required": false
+    },
+    "turn": {
+     "type": "number",
+     "min": 0.18,
+     "max": 0.45,
+     "default": 0.33,
+     "doc": "Fracción al segundo paso.",
+     "required": false
+    },
+    "resolve": {
+     "type": "number",
+     "min": 0.55,
+     "max": 0.86,
+     "default": 0.7,
+     "doc": "Fracción a la resolución.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Qué está mejorando de verdad?",
+    "source": "SIMULACIÓN · MISMA TAREA",
+    "change": "Nuevo código",
+    "test": "Pedido repetido",
+    "gate": "Revisión humana",
+    "outcome": "Se conserva el original",
+    "decision": "reject"
+   }
+  },
+  {
+   "name": "rough.contextLens",
+   "layer": "main",
+   "summary": "La lupa recorre documentos y selecciona la evidencia que condiciona una respuesta.",
+   "tags": [
+    "tecnología",
+    "ia",
+    "contexto",
+    "datos",
+    "evidencia"
+   ],
+   "params": {
+    "title": {
+     "type": "string",
+     "required": true,
+     "default": "¿Dónde quedó el segundo pago?",
+     "doc": "Titular · máx. 46"
+    },
+    "source": {
+     "type": "string",
+     "required": true,
+     "default": "SIMULACIÓN · MISMA TAREA",
+     "doc": "Prueba, fuente o simulación · máx. 44"
+    },
+    "query": {
+     "type": "string",
+     "required": true,
+     "default": "Buscar duplicados",
+     "doc": "Pregunta de búsqueda · máx. 30"
+    },
+    "file": {
+     "type": "string",
+     "required": true,
+     "default": "Pedidos de ayer",
+     "doc": "Documento · máx. 26"
+    },
+    "excerpt": {
+     "type": "string",
+     "required": true,
+     "default": "ID 041 · dos cargos",
+     "doc": "Dato que se recupera · máx. 36"
+    },
+    "answer": {
+     "type": "string",
+     "required": true,
+     "default": "Un pedido, dos cobros",
+     "doc": "Conclusión · máx. 38"
+    },
+    "turn": {
+     "type": "number",
+     "min": 0.18,
+     "max": 0.45,
+     "default": 0.33,
+     "doc": "Fracción al segundo paso.",
+     "required": false
+    },
+    "resolve": {
+     "type": "number",
+     "min": 0.55,
+     "max": 0.86,
+     "default": 0.7,
+     "doc": "Fracción a la resolución.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Dónde quedó el segundo pago?",
+    "source": "SIMULACIÓN · MISMA TAREA",
+    "query": "Buscar duplicados",
+    "file": "Pedidos de ayer",
+    "excerpt": "ID 041 · dos cargos",
+    "answer": "Un pedido, dos cobros"
+   }
+  },
+  {
+   "name": "rough.computeBudget",
+   "layer": "main",
+   "summary": "Dos mediciones comparables en la misma escala desde cero. Fuente, unidades y conclusión visibles.",
+   "tags": [
+    "tecnología",
+    "ia",
+    "coste",
+    "benchmark",
+    "comparación",
+    "GPT",
+    "Claude"
+   ],
+   "params": {
+    "title": {
+     "type": "string",
+     "required": true,
+     "default": "¿Cuánto cuesta cada intento?",
+     "doc": "Titular · máx. 46"
+    },
+    "source": {
+     "type": "string",
+     "required": true,
+     "default": "SIMULACIÓN · MISMA TAREA",
+     "doc": "Prueba, fuente o simulación · máx. 44"
+    },
+    "left": {
+     "type": "string",
+     "required": true,
+     "default": "GPT",
+     "doc": "Nombre izquierdo · máx. 22"
+    },
+    "right": {
+     "type": "string",
+     "required": true,
+     "default": "Claude",
+     "doc": "Nombre derecho · máx. 22"
+    },
+    "a": {
+     "type": "number",
+     "required": true,
+     "default": 3,
+     "min": 0,
+     "max": 1000000000,
+     "doc": "Medición izquierda"
+    },
+    "b": {
+     "type": "number",
+     "required": true,
+     "default": 12,
+     "min": 0,
+     "max": 1000000000,
+     "doc": "Medición derecha"
+    },
+    "unit": {
+     "type": "string",
+     "required": true,
+     "default": "USD",
+     "doc": "Unidad común · máx. 12"
+    },
+    "note": {
+     "type": "string",
+     "required": true,
+     "default": "El costo depende de la tarea",
+     "doc": "Interpretación · máx. 47"
+    },
+    "turn": {
+     "type": "number",
+     "min": 0.18,
+     "max": 0.45,
+     "default": 0.33,
+     "doc": "Fracción al segundo paso.",
+     "required": false
+    },
+    "resolve": {
+     "type": "number",
+     "min": 0.55,
+     "max": 0.86,
+     "default": 0.7,
+     "doc": "Fracción a la resolución.",
+     "required": false
+    }
+   },
+   "example": {
+    "title": "¿Cuánto cuesta cada intento?",
+    "source": "SIMULACIÓN · MISMA TAREA",
+    "left": "GPT",
+    "right": "Claude",
+    "a": 3,
+    "b": 12,
+    "unit": "USD",
+    "note": "El costo depende de la tarea"
+   }
+  },
+  {
+   "name": "rough.decision",
+   "layer": "main",
+   "summary": "Dos opciones nacen de la última demostración. Deja espacio superior para common.question en y=0.24.",
+   "tags": [
+    "tecnología",
+    "ia",
+    "pregunta",
+    "decisión",
+    "cierre"
+   ],
+   "params": {
+    "first": {
+     "type": "string",
+     "required": true,
+     "default": "Publicar ahora",
+     "doc": "Alternativa A · máx. 25"
+    },
+    "second": {
+     "type": "string",
+     "required": true,
+     "default": "Revisar el cobro",
+     "doc": "Alternativa B · máx. 25"
+    },
+    "subject": {
+     "type": "string",
+     "required": true,
+     "default": "Tienda en línea",
+     "doc": "Objeto de la elección · máx. 35"
+    },
+    "turn": {
+     "type": "number",
+     "min": 0.18,
+     "max": 0.45,
+     "default": 0.33,
+     "doc": "Fracción al segundo paso.",
+     "required": false
+    },
+    "resolve": {
+     "type": "number",
+     "min": 0.55,
+     "max": 0.86,
+     "default": 0.7,
+     "doc": "Fracción a la resolución.",
+     "required": false
+    }
+   },
+   "example": {
+    "first": "Publicar ahora",
+    "second": "Revisar el cobro",
+    "subject": "Tienda en línea"
+   }
+  },
+  {
    "name": "rough.outrov1",
    "summary": "Cierre v1 para NODETECH: gracias, marca, LIKE plano que se activa y desaparece, y suscripción rough con campana y flecha corregida.",
    "tags": [

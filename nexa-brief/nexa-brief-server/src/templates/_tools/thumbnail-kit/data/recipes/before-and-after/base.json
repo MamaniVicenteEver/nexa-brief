@@ -1,0 +1,143 @@
+{
+  "id": "before-and-after",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "before",
+      "type": "image",
+      "field": "before",
+      "box": [
+        0,
+        0,
+        54,
+        100
+      ],
+      "focus": [
+        0.5,
+        0.07
+      ],
+      "filter": "saturate(.6) contrast(1.08)"
+    },
+    {
+      "id": "after",
+      "type": "image",
+      "field": "after",
+      "box": [
+        46,
+        0,
+        54,
+        100
+      ],
+      "focus": [
+        0.5,
+        0.07
+      ],
+      "clip": [
+        [
+          53.5,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          100
+        ],
+        [
+          46.5,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "block",
+      "type": "block",
+      "color": "text",
+      "clip": [
+        [
+          53,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          47,
+          100
+        ],
+        [
+          46,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": true,
+      "stops": [
+        [
+          0.45,
+          "#05050400"
+        ],
+        [
+          0.84,
+          "#050504ba"
+        ],
+        [
+          1,
+          "#030306e0"
+        ]
+      ]
+    },
+    {
+      "id": "start",
+      "type": "label",
+      "field": "start",
+      "box": [
+        4,
+        6,
+        23,
+        14
+      ],
+      "color": "ink",
+      "ink": "text"
+    },
+    {
+      "id": "end",
+      "type": "label",
+      "field": "end",
+      "box": [
+        80,
+        6,
+        16,
+        14
+      ],
+      "color": "accent",
+      "ink": "ink"
+    },
+    {
+      "id": "actor",
+      "type": "text",
+      "field": "actor",
+      "box": [
+        10,
+        63,
+        80,
+        31
+      ],
+      "align": "center",
+      "shadow": 13,
+      "outline": 7,
+      "maximum": 1.9
+    }
+  ],
+  "revision": 1
+}

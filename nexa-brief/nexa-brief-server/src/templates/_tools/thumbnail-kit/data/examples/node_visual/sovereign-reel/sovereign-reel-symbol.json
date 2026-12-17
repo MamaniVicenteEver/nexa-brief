@@ -1,0 +1,64 @@
+{
+  "inputs": {
+    "id": "sovereign-reel-symbol",
+    "texts": {
+      "start": "UNIÓN",
+      "headline": "SOVIÉTICA"
+    },
+    "images": {
+      "symbol": "assets/samples/gallery-d68f88c4b9bfc6426109.webp",
+      "flag": "assets/samples/gallery-2181f2a24575d966d940.webp"
+    },
+    "framing": {
+      "symbol": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "flag": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "star": false,
+      "texture": true
+    },
+    "colors": {
+      "text": "#efe6d2",
+      "accent": "#c8201c",
+      "ink": "#16110e",
+      "shadow": "#7e110c",
+      "gold": "#e8b931"
+    }
+  },
+  "examples": [
+    {
+      "name": "URSS",
+      "inputs": {
+        "texts": {
+          "start": "UNIÓN",
+          "headline": "SOVIÉTICA"
+        },
+        "images": {
+          "symbol": "assets/samples/gallery-d68f88c4b9bfc6426109.webp",
+          "flag": "assets/samples/gallery-2181f2a24575d966d940.webp"
+        }
+      }
+    },
+    {
+      "name": "EE. UU.",
+      "inputs": {
+        "texts": {
+          "start": "ESTADOS",
+          "headline": "UNIDOS"
+        },
+        "images": {
+          "flag": "assets/samples/gallery-db092b8507a0ea60aaa6.webp",
+          "symbol": "assets/samples/gallery-1f3276f634f34af23507.webp"
+        }
+      }
+    }
+  ]
+}

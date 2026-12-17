@@ -84,7 +84,16 @@ def main(audio, script_path, out, ctx=None):
     chinese = language == "zh"
     provider, model_dir = _transcription_backend(language)
     print(f"Whisper: proveedor seleccionado: {provider}." + (" Modelo de mandarín montado." if model_dir else ""), flush=True)
-    if provider == "vps":
+    cached = None
+    if script.get("design") == "rough" and language == "es" and ctx is None:
+        import rough_alignment
+        cached = rough_alignment.read(audio)
+    if cached:
+        whisper_segments = cached["segments"]
+        duration = cached["duration"]
+        provider, remote_language = "local", language
+        print("Whisper: reutilizando tiempos del control de voz del mismo MP3.", flush=True)
+    elif provider == "vps":
         remote = _transcribe_vps(audio, language)
         whisper_segments = remote["segments"]
         duration = float(remote["metadata"]["audio_duration_sec"])
@@ -102,7 +111,7 @@ def main(audio, script_path, out, ctx=None):
         remote_language = language
     segments, dropped = [], 0
     for s in whisper_segments:
-        if provider == "vps":
+        if cached or provider == "vps":
             ws = s.get("words") or []
             segment_end = float(s.get("end") or 0)
             if chinese:

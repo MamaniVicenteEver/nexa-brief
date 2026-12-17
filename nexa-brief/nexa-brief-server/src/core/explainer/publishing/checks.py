@@ -227,15 +227,22 @@ def check_package(
             if repeated:
                 error(field, f"repite palabras de su título de pareja {pair}: {sorted(repeated)}")
 
-    elif thumb_policy and thumb_policy.require_bullet:
+    elif thumb_policy and thumb_policy.require_bullet or selection and any(
+        option.recipe_id == "rough-tabloid" for option in selection.options
+    ):
         evidence = _bullet_evidence_numbers(video_dir, package.sources)
-        if not any(
+        if thumb_policy and thumb_policy.require_bullet and not any(
             symbols and symbols <= evidence
             for option in selection.options
             for text in option.inputs.texts.values()
             if (symbols := digit_numbers(text))
         ):
             error("recipe_thumbnails", "Se requiere una cifra de impacto respaldada por el guion")
+        for option in selection.options:
+            if option.recipe_id == "rough-tabloid":
+                symbols = bullet_numbers_in(option.inputs.texts.get("bullet", ""))
+                if not symbols or not symbols <= evidence:
+                    error(f"recipe_thumbnails.{option.option}.bullet", "La cifra del Tabloide debe estar respaldada por el guion")
 
     # ── Facebook y TikTok/Reels ───────────────────────────────────────────────
     first_line = titles.facebook.first_line

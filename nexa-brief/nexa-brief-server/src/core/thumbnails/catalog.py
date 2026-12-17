@@ -13,6 +13,17 @@ KIT = BASE_DIR / "src/templates/_tools/thumbnail-kit"
 LIBRARY_PATH = "/api/v1/showcase/thumbnail-library"
 EXCLUDED_CATEGORIES = {"node_motion", "node_actualidad"}
 
+_CATEGORY_ALIASES = {
+    "nodemotion": "node_motion", "nodeactualidad": "node_actualidad", "nodenews": "node_actualidad",
+    "nodetech": "node_tech", "nodehistory": "node_history", "nodeatlas": "node_atlas",
+    "nodeatlas_bol": "node_atlas_bol", "nodeeconomy": "node_economy",
+    "nodepolitics": "node_politics", "nodevisual": "node_visual", "nodeaction": "node_action",
+}
+
+
+def category_key(category_path: str) -> str:
+    key = category_path.split("/", 1)[0].strip().lower()
+    return _CATEGORY_ALIASES.get(key, key)
 
 def read(relative: str):
     path = (KIT / relative).resolve()
@@ -40,6 +51,7 @@ def find(recipe_id: str) -> dict:
 
 
 def collection(category_id: str) -> dict:
+    category_id = category_key(category_id)
     if not category_id.replace("_", "").isalnum() or category_id in EXCLUDED_CATEGORIES:
         return {"option_count": 2, "allow_shared": False}
     try:
@@ -48,10 +60,12 @@ def collection(category_id: str) -> dict:
         return {"option_count": 2, "allow_shared": True}
 
 
-def option_count(category_id: str, design_id: str) -> int:
+def design_policy(category_id: str, design_id: str) -> dict:
     settings = collection(category_id)
-    design = settings.get("design_overrides", {}).get(design_id, {})
-    return design.get("option_count", settings["option_count"])
+    return {**settings, **settings.get("design_overrides", {}).get(design_id, {})}
+
+def option_count(category_id: str, design_id: str) -> int:
+    return design_policy(category_id, design_id)["option_count"]
 
 
 def _merge(base: dict, changes: dict) -> dict:
@@ -122,6 +136,7 @@ def resolve(recipe_id: str) -> dict:
         "base_revision": base["revision"], "size": variant.get("size", base["size"]),
         "inputs": inputs, "layers": output, "guide": guide,
         "examples": example.get("examples", []),
+        **({"renderer": base["renderer"]} if "renderer" in base else {}),
     }
 
 
@@ -131,16 +146,18 @@ def revision(recipe_id: str) -> str:
 
 
 def scoped_entries(category_id: str, design_id: str, *, scope: str = "auto", format: str = "16:9") -> list[dict]:
-    settings = collection(category_id)
+    category_id = category_key(category_id)
+    settings = design_policy(category_id, design_id)
     if category_id in EXCLUDED_CATEGORIES:
         return []
     rows = [row for row in entries().values() if row["format"] == format]
-    own = [row for row in rows if row["category_id"] == category_id and row["design_id"] in (None, design_id)]
+    own = [row for row in rows if row["category_id"] == category_id and row["design_id"] == design_id]
+    own.extend(row for row in rows if row["category_id"] == category_id and row["design_id"] is None)
     shared = [row for row in rows if row["shared"] and row["design_id"] is None]
     if scope == "own":
         return own
     if scope == "shared":
-        return shared
+        return shared if settings["allow_shared"] else []
     return own + [row for row in shared if row not in own] if settings["allow_shared"] else own
 
 

@@ -1,0 +1,217 @@
+{
+  "id": "promo-silhouette-finale",
+  "identity": "node_visual",
+  "revision": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "extends": "last-day",
+  "base_revision": 1,
+  "hide": [],
+  "override": {
+    "scene": {
+      "box": [
+        21,
+        7.6,
+        58,
+        58
+      ],
+      "silhouette": true
+    },
+    "gradient": {
+      "vertical": null,
+      "stops": null,
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "ink",
+      "blend": "destination-over"
+    },
+    "block": {
+      "box": [
+        15,
+        65,
+        16,
+        0.7
+      ]
+    },
+    "bloque-2": {
+      "box": [
+        69,
+        65,
+        16,
+        0.7
+      ]
+    },
+    "time": {
+      "box": [
+        32,
+        60,
+        36,
+        9.3
+      ],
+      "shadow": 0,
+      "outline": 0,
+      "font": "NVCondensed",
+      "color": "text",
+      "minimum": 0.53,
+      "maximum": 2.2,
+      "spacing": 11
+    },
+    "place": {
+      "box": [
+        18,
+        71.7,
+        64,
+        23.4
+      ],
+      "shadow": 0,
+      "outline": 0,
+      "font": "NVCondensed",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 9,
+      "color": "text"
+    }
+  },
+  "add": [
+    {
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "ink",
+      "blend": "source-in",
+      "id": "entintado"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M428 247a214 214 0 1 0 428 0a214 214 0 1 0 -428 0",
+      "color": "accent",
+      "fill": true,
+      "blend": "destination-over",
+      "id": "sol"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M347 0H957L1148 439H146Z",
+      "color": "text",
+      "fill": true,
+      "blend": "destination-over",
+      "id": "puerta"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M1506,610L246,1078L-222,-182L1038,-650ZM1308,600L256,880L-24,-172L1028,-452ZM1149,576L280,721L135,-148L1004,-293ZM1023,545L311,595L261,-117L973,-167ZM924,510L346,496L360,-82L938,-68ZM847,474L382,419L437,-46L902,9ZM787,440L416,359L497,-12L868,69Z",
+      "color": "ink",
+      "fill": false,
+      "thickness": 31,
+      "whenDetail": "lines",
+      "blend": "destination-over",
+      "id": "anillos"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M0 0H1280V432L0 422Z",
+      "color": "text",
+      "fill": true,
+      "blend": "destination-over",
+      "id": "luz"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M0 413L1280 432V720H0Z",
+      "color": "ink",
+      "fill": true,
+      "id": "suelo"
+    }
+  ],
+  "order": [
+    "scene",
+    "entintado",
+    "sol",
+    "puerta",
+    "anillos",
+    "luz",
+    "suelo",
+    "gradient",
+    "block",
+    "bloque-2",
+    "time",
+    "place"
+  ],
+  "guide": {
+    "name": "El umbral",
+    "description": "Una fila de figuras cruza el centro de un túnel. El crédito se reserva al pie negro. El foco visual aparece sobre dos líneas de cierre de distinta escala.",
+    "useIf": "El desenlace se reconoce por la acción conjunta del grupo y el rótulo de cierre.",
+    "avoidIf": "El supuesto desenlace exagera lo ocurrido o la acción queda detrás del texto.",
+    "adaptation": "La fila funciona como un protagonista. Desactiva el túnel si se confunde con el gesto. Deja el exterior transparente. Un rectángulo de fondo ocuparía la composición entera al entintar. Deja la acción sobre la línea corta. Reserva la zona inferior para el nombre y evita tapar el gesto. Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja.",
+    "images": {
+      "scene": {
+        "variable": "inputs.images.scene",
+        "requiresAlpha": true,
+        "background": "PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo.",
+        "search": "Una fila compacta de siluetas corriendo en la misma dirección. Sin fondo, pies y brazos separados por huecos. Disposición horizontal.",
+        "query": "[sujeto del episodio] recorte transparente silueta limpia",
+        "framing": "Caja en porcentajes del lienzo, desde la esquina superior izquierda. X 21 %, Y 7.6 %, ancho 58 %, alto 58 %. Admite desbordamiento. Comprueba la silueta completa en la vista final.",
+        "rejectIf": "Hay un rectángulo opaco, halo o anatomía cortada. El supuesto desenlace exagera lo ocurrido o la acción queda detrás del texto.",
+        "targetSizePx": [
+          590,
+          333
+        ],
+        "generation": {
+          "name": "Ilustración editorial",
+          "criterion": "Ilustra el tema con referentes verificados. Si el episodio presenta pruebas o una identidad real, utiliza material documentado y distingue las recreaciones.",
+          "variables": [
+            "sujeto del episodio"
+          ],
+          "instruction": "Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja. Prepara una sola capa de [sujeto del episodio]. Una fila compacta de siluetas corriendo en la misma dirección. Sin fondo, pies y brazos separados por huecos. Disposición horizontal. PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo. Tamaño objetivo de 590 × 333 px. Deja los textos, fechas y rótulos al motor. Sin marcas de agua ni collages.",
+          "correct": "Si el recorte pierde su forma, selecciona un perfil más marcado. En este estilo solo queda el contorno."
+        }
+      }
+    },
+    "texts": {
+      "time": {
+        "content": "Momento, circunstancia o primera línea del lema.",
+        "suggestedMaxCharacters": 18
+      },
+      "place": {
+        "content": "Lugar o remate del título, en una o dos palabras.",
+        "suggestedMaxCharacters": 14
+      }
+    },
+    "colors": {
+      "text": "Luz o letra clara sobre tinta oscura.",
+      "accent": "Única señal de color intenso. Comprueba el contraste en móvil.",
+      "ink": "Sombra más profunda y contraste del titular claro."
+    },
+    "checkAt320px": "Deja la acción sobre la línea corta. Reserva la zona inferior para el nombre y evita tapar el gesto. Comprueba la lectura en silencio y simula el indicador de duración de YouTube en la esquina inferior derecha.",
+    "decision": {
+      "requirement": "El desenlace se reconoce por la acción conjunta del grupo y el rótulo de cierre.",
+      "correction": "La fila funciona como un protagonista. Desactiva el túnel si se confunde con el gesto. Deja el exterior transparente. Un rectángulo de fondo ocuparía la composición entera al entintar.",
+      "alternative": {
+        "id": "promo-silhouette-symbol",
+        "condition": "Elige esta alternativa si un emblema o una forma identifica el tema por sí sola."
+      }
+    },
+    "category": "NodeVisual",
+    "design": "Silhouette Sequence",
+    "origin": {
+      "id": "last-day",
+      "name": "El último día"
+    },
+    "slug": "promo-silhouette-finale",
+    "variant": "E",
+    "details": {
+      "lines": "Líneas de la composición"
+    }
+  }
+}

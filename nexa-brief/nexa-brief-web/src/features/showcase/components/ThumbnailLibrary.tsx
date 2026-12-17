@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Maximize2, Search } from "lucide-react";
 import { type ReactNode, useRef, useState } from "react";
 import { httpClient, resolveApiUrl } from "@/infrastructure/api/http-client";
@@ -16,9 +16,13 @@ interface Category {
 
 interface Catalog {
   recipes: Recipe[];
-  categories: Category[];
+  categories?: Category[];
+  category_id?: string;
+  preferred_recipe_ids?: string[];
+  option_count?: number;
 }
 
+type DesignScope = { category: string; design: string };
 function ThumbnailCard({
   recipe,
   variants,
@@ -58,18 +62,35 @@ function ThumbnailCard({
   );
 }
 
-export function ThumbnailLibrary() {
+export function ThumbnailLibrary({ scope }: { scope?: DesignScope } = {}) {
+  const client = useQueryClient();
+  const path = scope
+    ? `${libraryPath}/designs/${encodeURIComponent(scope.category)}/${encodeURIComponent(scope.design)}`
+    : libraryPath;
+  const queryKey = ["thumbnail-library", path];
   const query = useQuery({
-    queryKey: ["thumbnail-library"],
-    queryFn: ({ signal }) => httpClient<Catalog>(libraryPath, { signal }),
+    queryKey,
+    queryFn: ({ signal }) => httpClient<Catalog>(path, { signal }),
     staleTime: 5 * 60 * 1000,
   });
   const [view, setView] = useState("home");
   const [design, setDesign] = useState("");
-  const [format, setFormat] = useState("");
+  const [format, setFormat] = useState(scope ? "16:9" : "");
   const [search, setSearch] = useState("");
   const [active, setActive] = useState<Recipe | null>(null);
   const drafts = useRef(new Map<string, EditorInputs>());
+  const [preferenceDraft, setPreferenceDraft] = useState<string[] | null>(null);
+  const preferenceIds = preferenceDraft ?? query.data?.preferred_recipe_ids ?? [];
+  const savePreferences = useMutation({
+    mutationFn: (ids: string[]) => httpClient<Catalog>(path, {
+      method: "PUT",
+      body: { preferred_recipe_ids: ids },
+    }),
+    onSuccess: (data) => {
+      client.setQueryData(queryKey, data);
+      setPreferenceDraft(null);
+    },
+  });
   const recipes = query.data?.recipes ?? [];
   const categories = query.data?.categories ?? [];
   const category = categories.find((item) => item.id === view);
@@ -83,13 +104,13 @@ export function ThumbnailLibrary() {
       (!category ||
         (recipe.category_id === category.id &&
           (!design || !recipe.design_id || recipe.design_id === design))) &&
-      (view !== "home" || recipe.id === recipe.base_id),
+      (scope ? recipe.category_id === query.data?.category_id : view !== "home" || recipe.id === recipe.base_id),
   );
   const shared =
-    category && own.length === 0
-      ? recipes.filter((recipe) => recipe.shared && recipe.id === recipe.base_id)
+    (scope || (category && own.length === 0))
+      ? recipes.filter((recipe) => recipe.shared && recipe.id === recipe.base_id && !own.includes(recipe))
       : [];
-  const visible = (shared.length ? shared : own).filter(matches);
+  const visible = [...own, ...shared].filter(matches);
   const variants = active ? recipes.filter((recipe) => recipe.base_id === active.base_id) : [];
 
   function selectView(next: string) {
@@ -97,8 +118,8 @@ export function ThumbnailLibrary() {
     setDesign("");
   }
 
-  function renderGrid(value: string, className: string): ReactNode {
-    const group = visible.filter((recipe) => recipe.format === value);
+  function renderGrid(value: string, className: string, items = visible): ReactNode {
+    const group = items.filter((recipe) => recipe.format === value);
     if (group.length === 0) return null;
     return (
       <div className={className}>
@@ -125,7 +146,9 @@ export function ThumbnailLibrary() {
       className="space-y-5 rounded-2xl bg-zinc-950 p-4 text-zinc-100 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="text-2xl font-semibold tracking-tight">Biblioteca de miniaturas</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          {scope ? "Miniaturas de la plantilla" : "Biblioteca de miniaturas"}
+        </h2>
         <label className="flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2">
           <Search aria-hidden className="size-4" />
           <input
@@ -139,7 +162,7 @@ export function ThumbnailLibrary() {
         </label>
       </div>
 
-      <nav
+      {!scope && <nav
         aria-label="Categorías de miniaturas"
         className="flex flex-wrap gap-x-5 gap-y-2 border-b border-zinc-800"
       >
@@ -169,8 +192,8 @@ export function ThumbnailLibrary() {
             )}
           </button>
         ))}
-      </nav>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      </nav>}
+      {!scope && <div className="flex flex-wrap items-center justify-between gap-3">
         <fieldset className="flex flex-wrap gap-2">
           <legend className="sr-only">Formato de las miniaturas</legend>
           {[
@@ -207,7 +230,44 @@ export function ThumbnailLibrary() {
             </select>
           </label>
         )}
-      </div>
+      </div>}
+      {scope && query.isSuccess && recipes.length > 0 && (
+        <fieldset className="space-y-3">
+          <legend className="text-sm font-semibold">Preferencias para videos nuevos</legend>
+          <div className="flex flex-wrap items-end gap-3">
+            {Array.from({ length: query.data.option_count ?? 2 }, (_, index) => (
+              <label key={index} className="grid gap-1 text-xs">
+                Preferencia {index + 1}
+                <select
+                  className="max-w-56 rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-2 text-sm"
+                  value={preferenceIds[index] ?? ""}
+                  onChange={(event) => {
+                    const next = [...preferenceIds];
+                    const replacement = event.target.value;
+                    const from = next.indexOf(replacement);
+                    if (from >= 0 && from !== index) next[from] = next[index] ?? "";
+                    next[index] = replacement;
+                    setPreferenceDraft(next.filter(Boolean));
+                  }}
+                >
+                  <option value="">Elegir automáticamente</option>
+                  {recipes.map((recipe) => <option key={recipe.id} value={recipe.id}>{recipe.name}</option>)}
+                </select>
+              </label>
+            ))}
+            <button
+              type="button"
+              className="rounded-lg border border-zinc-600 px-3 py-2 text-sm disabled:opacity-50"
+              disabled={!preferenceDraft || savePreferences.isPending}
+              onClick={() => savePreferences.mutate(preferenceIds)}
+            >
+              {savePreferences.isPending ? "Guardando…" : "Guardar preferencias"}
+            </button>
+          </div>
+          {savePreferences.isError && <p role="alert" className="text-sm">No se pudieron guardar las preferencias.</p>}
+          {savePreferences.isSuccess && !preferenceDraft && <p role="status" className="text-sm">Preferencias guardadas.</p>}
+        </fieldset>
+      )}
       {query.isPending && <p role="status">Cargando miniaturas…</p>}
       {query.isError && (
         <p role="alert">
@@ -218,11 +278,21 @@ export function ThumbnailLibrary() {
         </p>
       )}
       {query.isSuccess && !visible.length && <p>No hay miniaturas para estos filtros.</p>}
-      {shared.length > 0 && visible.length > 0 && (
-        <h3 className="text-sm font-semibold text-zinc-300">Compartidas disponibles</h3>
-      )}
-      {renderGrid("16:9", "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3")}
-      {renderGrid("9:16", "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4")}
+      {(scope || category ? [own, shared] : [own]).map((group, index) => {
+        const matchesGroup = group.filter(matches);
+        if (!matchesGroup.length) return null;
+        return (
+          <div key={index === 0 ? "own" : "shared"} className="space-y-3">
+            {(scope || category) && (
+              <h3 className="text-sm font-semibold text-zinc-300">
+                {index === 0 ? "Recetas propias" : scope ? "Bases compartidas" : "Compartidas disponibles"}
+              </h3>
+            )}
+            {renderGrid("16:9", "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3", matchesGroup)}
+            {renderGrid("9:16", "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4", matchesGroup)}
+          </div>
+        );
+      })}
 
       {active && (
         <ThumbnailRecipeDialog

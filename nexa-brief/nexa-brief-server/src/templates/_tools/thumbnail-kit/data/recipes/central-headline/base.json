@@ -1,0 +1,85 @@
+{
+  "id": "central-headline",
+  "identity": "node_atlas",
+  "size": [
+    1080,
+    1920
+  ],
+  "layers": [
+    {
+      "id": "artwork",
+      "type": "image",
+      "field": "artwork",
+      "focus": [
+        0.61,
+        0.5
+      ],
+      "filter": "brightness(1.17)"
+    },
+    {
+      "id": "line1",
+      "type": "text",
+      "field": "line1",
+      "box": [
+        3,
+        44,
+        94,
+        8.8
+      ],
+      "align": "center",
+      "outline": 11,
+      "shadow": 7,
+      "maximum": 1.12
+    },
+    {
+      "id": "line2",
+      "type": "text",
+      "field": "line2",
+      "box": [
+        3,
+        54,
+        94,
+        8.8
+      ],
+      "align": "center",
+      "outline": 11,
+      "shadow": 7,
+      "maximum": 1.12
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "accent",
+      "torn": [
+        [
+          0,
+          78
+        ],
+        [
+          29,
+          86
+        ],
+        [
+          52,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        3,
+        89,
+        29,
+        9
+      ],
+      "color": "text"
+    }
+  ],
+  "revision": 1
+}

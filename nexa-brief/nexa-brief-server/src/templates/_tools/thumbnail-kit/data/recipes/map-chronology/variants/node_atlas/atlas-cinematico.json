@@ -1,0 +1,120 @@
+{
+  "id": "cinematico-ranking",
+  "identity": "node_atlas",
+  "revision": 1,
+  "size": [
+    1920,
+    1080
+  ],
+  "extends": "map-chronology",
+  "base_revision": 1,
+  "hide": [],
+  "override": {
+    "year": {
+      "color": "signal",
+      "ink": "ink"
+    },
+    "site": {
+      "whenText": "site"
+    },
+    "dot": {
+      "whenText": "north"
+    },
+    "north": {
+      "whenText": "north"
+    },
+    "punto-2": {
+      "whenText": "south"
+    },
+    "south": {
+      "whenText": "south"
+    }
+  },
+  "add": [],
+  "order": [
+    "map",
+    "paper",
+    "gradient",
+    "block",
+    "bloque-2",
+    "seal",
+    "year",
+    "topic",
+    "link",
+    "place",
+    "series",
+    "site",
+    "dot",
+    "north",
+    "punto-2",
+    "south"
+  ],
+  "guide": {
+    "name": "Las ocho mayores economías",
+    "description": "Variante de Cronología del mapa con los colores de Atlas Cinemático. Fotograma del capítulo de Reino Unido con el contorno de Escocia y el panel de PIB. Póster de la demo incluido en el repositorio.",
+    "useIf": "El ranking, el año y el mapa de uno de los países son la promesa editorial.",
+    "avoidIf": "El orden de la lista no corresponde al año o al indicador de la portada.",
+    "adaptation": "Azul del océano, cian de las líneas de datos y horizonte pálido del satélite realista. Usa el fotograma de la escena que mejor corresponda al nuevo guion.",
+    "images": {
+      "map": {
+        "variable": "inputs.images.map",
+        "background": "Fotograma panorámico opaco 16:9. Incluye el mapa del propio video y conserva el color del diseño.",
+        "search": "Pausa la escena en el instante donde el lugar, la frontera, la ruta o el dato sean inequívocos.",
+        "query": "Video y storyboard del episodio. En el ejemplo atlas-economias-demo.",
+        "framing": "Conserva el área de mapa visible al lado del titular. El fondo debe llegar al borde en 16:9.",
+        "rejectIf": "El elemento importante queda bajo las letras o el mapa corresponde a otra época, lugar o tramo.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "generation": {
+          "name": "Fotograma del episodio",
+          "criterion": "Usa únicamente recursos del episodio o de una fuente comprobable. Registra el archivo y el momento de captura.",
+          "variables": [],
+          "instruction": "Captura el video o el motor del episodio en 16:9 sin controles del reproductor. Mantén el mapa real y el punto narrativo, preferentemente con pocos rótulos. Fotograma del capítulo de Reino Unido con el contorno de Escocia y el panel de PIB. Póster de la demo incluido en el repositorio.",
+          "correct": "Prueba un instante cercano en el mismo capítulo. Reencuadra para mostrar el lugar y deja aire bajo las letras."
+        }
+      }
+    },
+    "texts": {
+      "year": {
+        "content": "Año de la proyección o la medición usada en el episodio."
+      },
+      "place": {
+        "content": "Sujeto del ranking, por ejemplo ECONOMÍAS."
+      },
+      "site": {
+        "content": "Rótulo opcional. Déjalo vacío cuando el fotograma ya rotula la zona o la posición del rótulo no corresponde a un lugar verificable.",
+        "optional": true
+      },
+      "north": {
+        "content": "Rótulo opcional. Déjalo vacío cuando el fotograma ya rotula la zona o la posición del rótulo no corresponde a un lugar verificable.",
+        "optional": true
+      },
+      "south": {
+        "content": "Rótulo opcional. Déjalo vacío cuando el fotograma ya rotula la zona o la posición del rótulo no corresponde a un lugar verificable.",
+        "optional": true
+      }
+    },
+    "colors": {
+      "ink": "Tinta oscura de contraste para las letras pequeñas y los acentos.",
+      "signal": "Acento claro para la fecha o el marcador de la portada."
+    },
+    "checkAt320px": "El título y la fecha se leen en una mirada. El mapa y el elemento principal conservan su significado. Deja la esquina inferior derecha para la duración.",
+    "decision": {
+      "requirement": "El ranking, el año y el mapa de uno de los países son la promesa editorial.",
+      "correction": "Reemplaza el fotograma si la composición tapa el lugar o si no coincide con los hechos del guion.",
+      "alternative": {
+        "id": "cinematico-pregunta",
+        "condition": "Compara con la segunda composición de este mismo diseño si el foco visual o el guion cambia."
+      }
+    },
+    "origin": {
+      "id": "map-chronology",
+      "name": "Cronología del mapa"
+    },
+    "slug": "cinematico-ranking",
+    "variant": "B",
+    "design": "Atlas Cinemático"
+  }
+}

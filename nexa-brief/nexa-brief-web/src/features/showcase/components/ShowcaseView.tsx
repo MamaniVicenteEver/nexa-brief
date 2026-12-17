@@ -42,6 +42,7 @@ export function ShowcaseView() {
   const [chosen, setChosen] = useState("rough");
   const [search, setSearch] = useState("");
   const [tag, setTag] = useState("");
+  const [recipeDesign, setRecipeDesign] = useState("");
   const [type, setType] = useState("");
   const [expandedTags, setExpandedTags] = useState(false);
   const [format, setFormat] = useState<"9x16" | "16x9">("16x9");
@@ -92,6 +93,11 @@ export function ShowcaseView() {
   const activePromotionCategory = promotionCategory || design?.category_path || promotionCategories.find((node) => node.id.replaceAll("_", "") === design?.category)?.path || promotionCategories[0]?.path || "";
   const { catalog, promote } = useStandardShowcase(design?.id ?? "", estilo, format);
   const designId = design?.id ?? "";
+  const recipeCategory = design
+    ? (design.category_path || promotionCategories.find((node) => node.id.replaceAll("_", "") === design.category.replaceAll("_", ""))?.id || design.category).split("/")[0]
+    : "";
+  const offersRecipes = design?.state === "produccion" &&
+    !["nodemotion", "nodeactualidad", "nodenews"].includes(recipeCategory.replaceAll("_", "").toLowerCase());
   useEffect(() => {
     // Estilos visuales que la API ofrece para este diseño (si no ofrece ninguno, no se muestra el selector).
     setEstilo("");
@@ -522,6 +528,20 @@ export function ShowcaseView() {
                 </CatalogFilterButtons>
               )}
             </section>
+            {offersRecipes && (
+              <div className="space-y-3">
+                <Button type="button" variant="outline" aria-expanded={recipeDesign === design.id || tag === "youtube-covers"}
+                  onClick={() => {
+                    if (tag === "youtube-covers") setTag("");
+                    setRecipeDesign(recipeDesign === design.id || tag === "youtube-covers" ? "" : design.id);
+                  }}>
+                  Miniaturas de la plantilla
+                </Button>
+                {(recipeDesign === design.id || tag === "youtube-covers") && (
+                  <ThumbnailLibrary key={design.id} scope={{ category: recipeCategory, design: design.id }} />
+                )}
+              </div>
+            )}
             {catalog.isPending ? (
               <p role="status" className="p-6 text-sm text-nb-ink-soft">
                 Cargando componentes…

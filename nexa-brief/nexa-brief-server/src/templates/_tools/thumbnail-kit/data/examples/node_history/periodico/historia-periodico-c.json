@@ -1,0 +1,37 @@
+{
+  "inputs": {
+    "id": "historia-periodico-c",
+    "texts": {
+      "place": "¡CAYÓ EL MURO!",
+      "contexto": "BERLÍN",
+      "edition": "ÚLTIMA HORA",
+      "time": "9 NOV 1989",
+      "brand": "NODE",
+      "channel": "HISTORY"
+    },
+    "images": {
+      "scene": "assets/samples/gallery-be05fd5663cc92c4bded.webp",
+      "foto": "assets/samples/binary-muro-gente.jpg"
+    },
+    "framing": {
+      "scene": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "foto": {
+        "x": 50,
+        "y": 39,
+        "zoom": 1
+      }
+    },
+    "colors": {
+      "text": "#1a1317",
+      "accent": "#833b61",
+      "background": "#f0e8dd",
+      "secondary": "#b5989c",
+      "gray": "#a37b95",
+      "ink": "#f8eff1"
+    }
+  }
+}

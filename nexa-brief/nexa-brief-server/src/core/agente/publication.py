@@ -312,9 +312,11 @@ def publication_context(root: Path, *, design_id: str, category: str, example_pa
             "option_count": thumbnail_catalog.option_count(category, design_id),
             "field": "recipe_thumbnails",
             "instructions": (
-                "Call list_thumbnail_recipes and open the guide for each distinct recipe you choose. "
-                "Submit recipe_thumbnails instead of miniatura when using those components. "
-                "Use A and B; include C only when the configured option_count is three. "
+                "Call list_thumbnail_recipes. Start with the requested recipe if present, then try "
+                "the preferred_recipe_ids in order and the remaining recipes appropriate to this episode. "
+                "Read each guide and use distinct recipes. Submit recipe_thumbnails instead of miniatura. "
+                "Use A and B; also submit C when option_count is three and a third recipe fits. "
+                "Keep an explicit request selected. Explain any skipped preference whose requirements cannot be met. "
                 "Fill the editorial text and image fields from this episode. Images use accepted media IDs. "
                 "The existing opening remains part of the storyboard."
             ),

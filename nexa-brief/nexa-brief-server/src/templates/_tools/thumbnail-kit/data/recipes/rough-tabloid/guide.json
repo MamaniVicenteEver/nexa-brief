@@ -1,0 +1,19 @@
+{
+  "name": "Rough Tabloide · Dato de impacto",
+  "format": "16:9",
+  "description": "Titular a mano, foto en B/N y una cifra sobre una placa de alerta.",
+  "design": "Rough",
+  "useIf": "El guion prueba una cifra que cambia la lectura del episodio.",
+  "avoidIf": "La cifra resulta engañosa fuera de contexto.",
+  "adaptation": "Usa una foto documentada, un titular breve y el número con su unidad tal como se explican en el guion.",
+  "texts": {
+    "headline": {"content": "Titular breve que presenta el conflicto.", "suggestedMaxCharacters": 48},
+    "accent": {"content": "Palabra del titular que se muestra en lima.", "optional": true},
+    "bullet": {"content": "Número en dígitos más unidad. Ambos deben estar respaldados en el episodio.", "suggestedMaxCharacters": 20}
+  },
+  "images": {
+    "photo": {"requiresAlpha": false, "framing": "Foto horizontal con el sujeto hacia la derecha. Conserva espacio oscuro a la izquierda.", "search": "Imagen documental del sujeto concreto de la cifra."}
+  },
+  "colors": {},
+  "checkAt320px": "Comprueba que se lean el titular y la cifra completa y que se reconozca el sujeto."
+}

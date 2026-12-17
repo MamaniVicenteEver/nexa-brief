@@ -36,7 +36,8 @@
       const { W, H, u, content } = ctx.stage;
       const C = ctx.C;
       const main = C.fonts?.main || "Inter";
-      const font = ctx.chinese ? `${JSON.stringify(main)}, ${K.chineseFont}, sans-serif` : main;
+      const font = ctx.chinese ? `${JSON.stringify(main)}, ${K.chineseFont}, sans-serif`
+        : C.family === "rough" ? `${JSON.stringify(main)}, system-ui, sans-serif` : main;
       const measure = document.createElement("canvas").getContext("2d");
       const maxTextWidth = content.w * 0.84;
       measure.font = `900 100px ${font}`;

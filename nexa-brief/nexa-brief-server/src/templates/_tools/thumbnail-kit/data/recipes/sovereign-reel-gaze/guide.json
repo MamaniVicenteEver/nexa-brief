@@ -1,0 +1,80 @@
+{
+  "category": "NodeVisual",
+  "design": "Sovereign Reel",
+  "colors": {
+    "text": "Crema para la orden y el país.",
+    "accent": "Tinte de la tela izquierda y énfasis entre asteriscos. Mantén contraste con la primera línea.",
+    "ink": "Franja superior y profundidad de la palabra final.",
+    "gold": "Dos líneas finas junto al país."
+  },
+  "name": "La orden",
+  "description": "Una mirada frontal sostiene la atención a la derecha. A la izquierda, el lema sube en diagonal y su última palabra se impone sobre la tela roja. La ciudad sigue visible al pie.",
+  "useIf": "El montaje gira en torno a una consigna y muestra su coste humano. Hay una expresión que resume la tensión.",
+  "avoidIf": "El lema es inventado, la persona parece afirmar algo que nunca dijo o el episodio necesita explicar varios lugares.",
+  "adaptation": "Condensa la frase en una entrada y una palabra decisiva. Puedes dejar sello vacío si el país ya se reconoce. Un retrato anónimo funciona como representación editorial. Si el video sigue a una persona concreta, comprueba su identidad. El arte de muestra incorpora el casco y la fábrica.",
+  "texts": {
+    "motto": {
+      "content": "Primera parte de la orden o frase, en mayúsculas sobre negro.",
+      "suggestedMaxCharacters": 11
+    },
+    "ending": {
+      "content": "Una sola palabra de cierre. Conserva tildes y deja aire por encima.",
+      "suggestedMaxCharacters": 7
+    },
+    "seal": {
+      "content": "País o sigla del episodio bajo la frase. Vacío oculta las dos líneas doradas.",
+      "suggestedMaxCharacters": 6,
+      "optional": true
+    }
+  },
+  "details": {
+    "texture": "Desgaste de la impresión",
+    "emblem": "Líneas junto al sello"
+  },
+  "checkAt320px": "Deben verse los dos ojos y leerse la última palabra de un vistazo. Revisa que la tilde no toque la franja negra y que el horizonte siga libre.",
+  "slug": "sovereign-reel-gaze",
+  "format": "16:9",
+  "images": {
+    "portrait": {
+      "variable": "inputs.images.portrait",
+      "targetSizePx": [
+        1280,
+        720
+      ],
+      "requiresAlpha": false,
+      "mirrorHorizontal": false,
+      "search": "Retrato ilustrado casi a escala de cartel. Un único adulto anónimo mira al espectador desde la mitad derecha. A la izquierda, un gran paño de color y una escena industrial mínima abajo.",
+      "query": "[periodo] [protagonista] primer plano frontal a la derecha litografía mirada directa campo rojo a la izquierda sin letras",
+      "framing": "Ojos cerca de x 78 % e y 39 %. Deja libre de sujetos el área izquierda hasta x 47 % entre y 6 % e y 81 %. La escena secundaria puede ocupar el 17 % inferior. El retrato y el fondo forman una lámina opaca.",
+      "background": "Lienzo opaco horizontal 16:9, mínimo 1280 × 720 px, de borde a borde, en JPG, PNG o WebP.",
+      "rejectIf": "Un ojo queda oculto, las letras pisan la cara, la tela compite con el lema o el vestuario corresponde a otra época.",
+      "generation": {
+        "method": "ilustracion",
+        "name": "Ilustración editorial",
+        "allowGeneration": true,
+        "criterion": "Usa una representación editorial acorde al episodio. Si el guion identifica a una persona, valida antes la referencia y los permisos.",
+        "dependencies": [],
+        "variables": [
+          "periodo",
+          "protagonista",
+          "escena secundaria"
+        ],
+        "instruction": "Litografía horizontal de [periodo]. Primerísimo plano de [protagonista] con mirada frontal, ceño tenso, dos puntos de luz en los ojos, sombras de tinta parda y luz lateral ocre. Deja la mitad izquierda cubierta por tela bermellón de pliegues amplios. En su borde inferior, una franja diminuta de [escena secundaria]. Ojos cerca de x 78 % e y 39 %. Deja libre de sujetos el área izquierda hasta x 47 % entre y 6 % e y 81 %. La escena secundaria puede ocupar el 17 % inferior. El retrato y el fondo forman una lámina opaca. Lienzo opaco horizontal 16:9, mínimo 1280 × 720 px, de borde a borde, en JPG, PNG o WebP. Sin letras, marcas de agua, números ni logotipos añadidos. El motor incorpora el titular.",
+        "correct": "Si falta espacio, pide un retrato más a la derecha y menos pliegues. Si la mirada se pierde, recupera el brillo de las pupilas y prueba un recorte más próximo."
+      }
+    }
+  },
+  "decision": {
+    "requirement": "El montaje gira en torno a una consigna y muestra su coste humano. Hay una expresión que resume la tensión.",
+    "order": [
+      "portrait"
+    ],
+    "correction": "Si falta espacio, pide un retrato más a la derecha y menos pliegues. Si la mirada se pierde, recupera el brillo de las pupilas y prueba un recorte más próximo.",
+    "alternative": {
+      "id": "sovereign-reel-finale",
+      "condition": "Usa la 42 si el gesto del cuerpo y la bandera expresan mejor la consigna que el rostro."
+    },
+    "onFailure": "Corrige primero la capa o el texto defectuoso. Si sigue sin entenderse, comprueba la alternativa con sus propios requisitos. Si la premisa falla, devuelve revision_pendiente.",
+    "finish": "Comprueba el cuadro en silencio y el recorte móvil con el tiempo de reproducción. Revisa fechas, permisos, atribución y significado antes de publicar."
+  }
+}

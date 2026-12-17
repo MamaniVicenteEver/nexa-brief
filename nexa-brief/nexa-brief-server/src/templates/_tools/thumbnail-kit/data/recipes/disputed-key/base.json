@@ -1,0 +1,165 @@
+{
+  "id": "disputed-key",
+  "identity": "node_tech",
+  "size": [
+    1280,
+    720
+  ],
+  "layers": [
+    {
+      "id": "block",
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "background"
+    },
+    {
+      "id": "grid",
+      "type": "grid",
+      "color": "gray",
+      "opacity": 0.37,
+      "step": 25
+    },
+    {
+      "id": "stroke",
+      "type": "stroke",
+      "stroke": "M32 101 L32 31 L105 31 M1175 31 L1248 31 L1248 100 M32 620 L32 688 L105 688 M1175 688 L1248 688 L1248 620",
+      "thickness": 2.6,
+      "color": "gray"
+    },
+    {
+      "id": "hands",
+      "type": "image",
+      "field": "hands",
+      "box": [
+        0,
+        5.5,
+        100,
+        88.89
+      ],
+      "filter": "grayscale(1) contrast(1.04) brightness(1.12)",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "question",
+      "type": "text",
+      "field": "question",
+      "box": [
+        17,
+        3.4,
+        66,
+        20.6
+      ],
+      "font": "$headline",
+      "shadow": 0,
+      "minimum": 0.71,
+      "maximum": 1.14,
+      "spacing": -6,
+      "align": "center"
+    },
+    {
+      "id": "link",
+      "type": "text",
+      "field": "link",
+      "box": [
+        29,
+        26.3,
+        42,
+        14.1
+      ],
+      "font": "$headline",
+      "shadow": 0,
+      "minimum": 0.71,
+      "maximum": 1.14,
+      "spacing": -6,
+      "align": "center"
+    },
+    {
+      "id": "trazo-2",
+      "type": "stroke",
+      "stroke": "M558 445 L541 420 M596 424 L586 391 M727 437 L745 415 M687 424 L696 389",
+      "thickness": 4,
+      "color": "accent"
+    },
+    {
+      "id": "keycap",
+      "type": "keycap",
+      "field": "keycap",
+      "emphasis": "ink",
+      "box": [
+        28.6,
+        68.6,
+        42.8,
+        23.4
+      ],
+      "font": "$headline",
+      "spacing": -6,
+      "minimum": 0.68,
+      "maximum": 1.13
+    },
+    {
+      "id": "left",
+      "type": "text",
+      "field": "left",
+      "box": [
+        9.8,
+        83.4,
+        13,
+        6.8
+      ],
+      "font": "$handwritten",
+      "shadow": 0,
+      "minimum": 0.71,
+      "maximum": 1.14,
+      "spacing": 0,
+      "color": "text",
+      "align": "center",
+      "rotation": -6,
+      "whenText": "left"
+    },
+    {
+      "id": "right",
+      "type": "text",
+      "field": "right",
+      "box": [
+        74,
+        85.3,
+        11,
+        6.8
+      ],
+      "font": "$handwritten",
+      "shadow": 0,
+      "minimum": 0.71,
+      "maximum": 1.14,
+      "spacing": 0,
+      "color": "text",
+      "align": "center",
+      "rotation": 4,
+      "whenText": "right"
+    },
+    {
+      "id": "trazo-3",
+      "type": "stroke",
+      "stroke": "M137 607 Q69 594 104 523 M78 545 L105 520 L113 548",
+      "thickness": 3,
+      "color": "text",
+      "whenText": "left"
+    },
+    {
+      "id": "trazo-4",
+      "type": "stroke",
+      "stroke": "M1108 636 Q1214 609 1174 513 M1167 546 L1171 509 L1205 530",
+      "thickness": 3,
+      "color": "text",
+      "whenText": "right"
+    }
+  ],
+  "revision": 1
+}

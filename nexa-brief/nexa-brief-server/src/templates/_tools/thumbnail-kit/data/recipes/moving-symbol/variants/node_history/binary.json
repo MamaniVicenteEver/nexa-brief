@@ -1,0 +1,278 @@
+{
+  "id": "binary-symbol",
+  "extends": "moving-symbol",
+  "identity": "node_history",
+  "base_revision": 1,
+  "revision": 2,
+  "size": [
+    1280,
+    720
+  ],
+  "override": {
+    "block": {
+      "blend": "destination-over",
+      "color": "background"
+    },
+    "start": {
+      "spacing": -7,
+      "minimum": 0.6,
+      "outline": 0,
+      "font": "$headline",
+      "maximum": 1.16,
+      "field": "line1",
+      "box": [
+        4.1,
+        36.8,
+        20,
+        23.5
+      ],
+      "shadow": 0
+    },
+    "headline": {
+      "spacing": -7,
+      "minimum": 0.6,
+      "outline": 0,
+      "font": "$headline",
+      "color": "accent",
+      "maximum": 1.16,
+      "field": "line2",
+      "box": [
+        3.7,
+        62.8,
+        92.6,
+        30.5
+      ],
+      "shadow": 0
+    },
+    "symbol": {
+      "blend": "destination-over",
+      "rotation": -4,
+      "filter": "$monochrome",
+      "mirror": false,
+      "box": [
+        37,
+        6.6,
+        51.5,
+        54
+      ]
+    }
+  },
+  "hide": [
+    "paper",
+    "seal"
+  ],
+  "add": [
+    {
+      "id": "titulos",
+      "type": "glyphs",
+      "mode": "mask",
+      "area": [
+        36,
+        254,
+        1212,
+        432
+      ],
+      "opacity": 0.5,
+      "color": "background",
+      "seed": 357
+    },
+    {
+      "id": "velocidad",
+      "type": "glyphs",
+      "mode": "dust",
+      "area": [
+        270,
+        0,
+        927,
+        480
+      ],
+      "opacity": 0.51,
+      "color": "accent",
+      "seed": 103,
+      "blend": "destination-over",
+      "density": 0.83,
+      "whenDetail": "trail",
+      "wave": [
+        240,
+        108,
+        104,
+        36
+      ]
+    },
+    {
+      "id": "frame",
+      "type": "glyphs",
+      "mode": "frame",
+      "area": [
+        421,
+        34,
+        792,
+        408
+      ],
+      "opacity": 0.72,
+      "color": "gray",
+      "seed": 137,
+      "blend": "destination-over"
+    },
+    {
+      "id": "esquinas",
+      "type": "stroke",
+      "stroke": "M410 88V22H474M1156 22H1224V88M1156 455H1224V391M410 391V455H474",
+      "thickness": 3,
+      "color": "gray",
+      "blend": "destination-over"
+    },
+    {
+      "id": "dust",
+      "type": "glyphs",
+      "mode": "dust",
+      "area": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "opacity": 0.7,
+      "color": "secondary",
+      "seed": 103,
+      "blend": "destination-over",
+      "density": 0.34
+    },
+    {
+      "id": "series",
+      "field": "series",
+      "type": "label",
+      "box": [
+        4.5,
+        6.6,
+        22.3,
+        7.4
+      ],
+      "font": "$technical",
+      "color": "accent",
+      "ink": "ink",
+      "spacing": 6,
+      "maximum": 1.12
+    },
+    {
+      "id": "place",
+      "field": "place",
+      "type": "text",
+      "box": [
+        5.1,
+        18.3,
+        23.4,
+        10.8
+      ],
+      "font": "$historical",
+      "color": "accent",
+      "shadow": 0,
+      "maximum": 1.1
+    }
+  ],
+  "order": [
+    "start",
+    "headline",
+    "titulos",
+    "symbol",
+    "velocidad",
+    "frame",
+    "esquinas",
+    "dust",
+    "block",
+    "series",
+    "place"
+  ],
+  "guide": {
+    "name": "Símbolo en movimiento",
+    "format": "16:9",
+    "description": "El emblema en blanco y negro cruza un marco de cifras. La palabra corta ocupa el hueco de la izquierda. Una línea grande de unos y ceros cierra la portada.",
+    "useIf": "Un solo símbolo reconocible por su forma y sus marcas explica el movimiento y permite resumir el acontecimiento en una palabra.",
+    "avoidIf": "Dos bandos tienen el mismo peso, solo el color distingue la bandera o falta una referencia fiable para esa época.",
+    "adaptation": "Usa el lado correcto de la pieza. La variante gira el recorte 4° en sentido antihorario y conserva el anverso. El ejemplo de bandera es una ilustración de la galería. Sustitúyelo por una pieza documentada antes de atribuirla a un periodo.",
+    "images": {
+      "symbol": {
+        "variable": "inputs.images.symbol",
+        "requiresAlpha": true,
+        "background": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+        "search": "Una pieza histórica identificable sin color, de perfil horizontal, con los extremos y pliegues completos.",
+        "query": "[símbolo] [fecha] colección museo bandera ondeando vista completa anverso",
+        "framing": "Recorte horizontal de proporción aproximada 3:2. Centra la pieza, deja un 6 % de aire en puntas y asta y conserva el anverso. El extremo de abajo queda cerca de las letras.",
+        "rejectIf": "El fondo forma un rectángulo, la orientación contradice el original o los pliegues se funden con el titular. Rechaza versiones anacrónicas.",
+        "targetSizePx": [
+          704,
+          458
+        ],
+        "mirrorHorizontal": false,
+        "generation": {
+          "method": "archivo",
+          "name": "Archivo verificado",
+          "allowGeneration": false,
+          "criterion": "Comprueba el anverso, el periodo y las marcas con una fuente de archivo. Un dibujo generado solo sirve de muestra de composición.",
+          "dependencies": [],
+          "variables": [
+            "símbolo",
+            "fecha"
+          ],
+          "instruction": "Busca [símbolo] de [fecha] en un archivo o museo. Verifica procedencia, anverso y permiso de uso. Aísla una sola pieza de perfil horizontal, completa y con margen en las puntas. Conserva el dibujo, las marcas y los huecos. Entrega PNG o WebP de al menos 704 × 458 px con alfa real. Evita reflejos horizontales, fondo pintado, rótulos, marcos y cifras añadidas.",
+          "correct": "Si pierde identidad al pasar a gris, busca otra fotografía con marcas y pliegues claros. Amplía el margen transparente si una punta toca las letras. Si el color es imprescindible, descarta esta variante."
+        }
+      }
+    },
+    "texts": {
+      "line1": {
+        "content": "Artículo o palabra corta que introduce el símbolo.",
+        "suggestedMaxCharacters": 4
+      },
+      "line2": {
+        "content": "Nombre del movimiento, ruptura o acontecimiento.",
+        "suggestedMaxCharacters": 12
+      },
+      "series": {
+        "content": "Etiqueta en mayúsculas. Usa NODEHISTORY o una serie de longitud similar.",
+        "suggestedMaxCharacters": 13
+      },
+      "place": {
+        "content": "Nombre geográfico breve o año comprobado en cursiva.",
+        "suggestedMaxCharacters": 12
+      },
+      "channel": null,
+      "brand": null,
+      "headline": null,
+      "start": null
+    },
+    "colors": {
+      "text": "Blanco suave para el titular. Deja que se distingan los espacios negros entre dígitos.",
+      "accent": "Blanco puro para la etiqueta y el punto de mayor contraste.",
+      "background": "Negro del lienzo y de los espacios entre glifos.",
+      "secondary": "Gris muy oscuro para la profundidad del campo de cifras.",
+      "gray": "Gris de las señales secundarias. Mantén la lectura por debajo del titular.",
+      "ink": "Negro sobre la etiqueta blanca. Comprueba que se lea en pequeño."
+    },
+    "checkAt320px": "Reconoce el símbolo tapando las palabras. Comprueba la orientación y el espacio entre el recorte, la tilde y la palabra inferior.",
+    "decision": {
+      "requirement": "La silueta y sus marcas identifican el acontecimiento incluso en escala de grises. La versión del símbolo concuerda con el periodo.",
+      "correction": "Revisa las puntas tras el giro, separa el objeto del titular con aire transparente y apaga la estela si confunde el contorno.",
+      "alternative": {
+        "id": "binary-question",
+        "condition": "La difusión geográfica explica mejor el relato y se dispone de un globo con las regiones implicadas."
+      },
+      "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+      "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+      "order": [
+        "symbol"
+      ]
+    },
+    "category": "NodeHistory",
+    "design": "Binary",
+    "origin": {
+      "id": "moving-symbol",
+      "name": "Símbolo en movimiento"
+    },
+    "variant": "B",
+    "slug": "moving-symbol",
+    "details": {
+      "trail": "Estela de 0 y 1 detrás del símbolo"
+    }
+  }
+}

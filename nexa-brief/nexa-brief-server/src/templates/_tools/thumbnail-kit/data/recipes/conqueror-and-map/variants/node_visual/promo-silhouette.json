@@ -1,0 +1,258 @@
+{
+  "id": "promo-silhouette-territory",
+  "identity": "node_visual",
+  "revision": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "extends": "conqueror-and-map",
+  "base_revision": 1,
+  "hide": [
+    "cabecera",
+    "eje-izquierdo",
+    "marca-izquierda",
+    "eje-derecho",
+    "marca-derecha",
+    "seal",
+    "bloque-edicion",
+    "part",
+    "edition"
+  ],
+  "override": {
+    "subject": {
+      "focus": null,
+      "shadow": null,
+      "box": [
+        43,
+        -2,
+        65,
+        108
+      ]
+    },
+    "background": {
+      "box": [
+        -1,
+        47,
+        60,
+        60
+      ],
+      "filter": "grayscale(1) blur(2px) brightness(1.32) contrast(90) invert(1)",
+      "blend": "darken",
+      "clip": [
+        [
+          0,
+          53
+        ],
+        [
+          48,
+          47
+        ],
+        [
+          56,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    "panel": {
+      "torn": null,
+      "type": "stroke",
+      "color": "text",
+      "stroke": "M0 0H560L233 335H0Z",
+      "fill": true,
+      "blend": "destination-over"
+    },
+    "name": {
+      "box": [
+        4.7,
+        4.5,
+        46,
+        22.5
+      ],
+      "maximum": 2.2,
+      "font": "NVCondensed",
+      "minimum": 0.53,
+      "spacing": -2,
+      "outline": 0
+    },
+    "epithet": {
+      "box": [
+        5.1,
+        30,
+        40,
+        13.5
+      ],
+      "color": "accent",
+      "maximum": 2.2,
+      "font": "NVCondensed",
+      "minimum": 0.53,
+      "spacing": 3,
+      "outline": 0
+    },
+    "period": {
+      "box": [
+        5,
+        83,
+        22,
+        10.6
+      ],
+      "color": "accent",
+      "font": "NVCondensed",
+      "maximum": 1.55,
+      "spacing": 5
+    }
+  },
+  "add": [
+    {
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "ink",
+      "blend": "source-in",
+      "id": "entintado"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M0 381L614 338L717 720H0Z",
+      "color": "text",
+      "fill": true,
+      "blend": "destination-over",
+      "id": "soporte"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M639 350a325 325 0 1 0 650 0a325 325 0 1 0 -650 0",
+      "color": "accent",
+      "fill": true,
+      "blend": "destination-over",
+      "id": "disco"
+    },
+    {
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "text",
+      "blend": "destination-over",
+      "id": "paper"
+    }
+  ],
+  "order": [
+    "subject",
+    "entintado",
+    "soporte",
+    "background",
+    "disco",
+    "panel",
+    "paper",
+    "name",
+    "epithet",
+    "period"
+  ],
+  "guide": {
+    "name": "Perfil y territorio",
+    "category": "NodeVisual",
+    "description": "El contorno del casco y la costa sustituyen a los detalles del retrato y del relieve. La cabecera se une al mapa y el protagonista entra por la derecha.",
+    "useIf": "Un perfil y una costa bastan para situar la campaña.",
+    "avoidIf": "El mapa es irrelevante o sugiere fronteras sin documentar.",
+    "adaptation": "Usa un mapa de dos valores con tierra clara. La silueta es una recreación simbólica y el círculo marca énfasis, no territorio. Deja visible el relieve que explica el lugar. Revisa periodo, orientación y relación con el personaje. Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja.",
+    "images": {
+      "map": {
+        "variable": "inputs.images.map",
+        "background": "Imagen opaca de borde a borde en JPG, PNG o WebP. Evita franjas y marcos añadidos.",
+        "search": "Mapa físico de la península. Tierra clara y mar oscuro con luminancia muy distinta. La zona relevante queda abajo a la izquierda.",
+        "query": "[lugar y periodo] atlas relieve físico sin texto",
+        "framing": "Caja en porcentajes del lienzo, desde la esquina superior izquierda. X -1 %, Y 47 %, ancho 60 %, alto 60 %. La máscara recorta los bordes. Mantén la atención en el centro. Se ajusta para cubrir la caja.",
+        "rejectIf": "La vista altera la geografía, la orientación o el periodo.",
+        "targetSizePx": [
+          740,
+          420
+        ],
+        "generation": {
+          "name": "Cartografía comprobada",
+          "criterion": "Usa una proyección real. Comprueba las costas y la fecha de toda frontera.",
+          "variables": [
+            "lugar y periodo"
+          ],
+          "instruction": "Exporta desde datos geográficos comprobables de [lugar y periodo]. Mapa físico de la península. Tierra clara y mar oscuro con luminancia muy distinta. La zona relevante queda abajo a la izquierda. Imagen opaca de borde a borde en JPG, PNG o WebP. Evita franjas y marcos añadidos. Tamaño objetivo de 740 × 420 px. Deja los textos, fechas y rótulos al motor. Sin marcas de agua ni collages.",
+          "correct": "Si el umbral borra una costa, busca otra representación de mayor contraste con el mismo encuadre."
+        }
+      },
+      "subject": {
+        "variable": "inputs.images.subject",
+        "background": "PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo.",
+        "search": "Primerísimo plano de perfil mirando a la izquierda. La nariz, la barba y el casco se distinguen por el borde exterior.",
+        "query": "[sujeto del episodio] recorte transparente silueta limpia",
+        "framing": "Caja en porcentajes del lienzo, desde la esquina superior izquierda. X 43 %, Y -2 %, ancho 65 %, alto 108 %. Admite desbordamiento. Comprueba la silueta completa en la vista final.",
+        "rejectIf": "Hay un rectángulo opaco, halo o anatomía cortada. El mapa es irrelevante o sugiere fronteras sin documentar.",
+        "targetSizePx": [
+          662,
+          738
+        ],
+        "generation": {
+          "name": "Recreación con referencia",
+          "criterion": "Ilustra el tema con referentes verificados. Si el episodio presenta pruebas o una identidad real, utiliza material documentado y distingue las recreaciones.",
+          "dependencies": [
+            "map"
+          ],
+          "variables": [
+            "sujeto del episodio"
+          ],
+          "instruction": "Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja. Prepara una sola capa de [sujeto del episodio]. Primerísimo plano de perfil mirando a la izquierda. La nariz, la barba y el casco se distinguen por el borde exterior. PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo. Tamaño objetivo de 662 × 738 px. Deja los textos, fechas y rótulos al motor. Sin marcas de agua ni collages.",
+          "correct": "Si el recorte pierde su forma, selecciona un perfil más marcado. En este estilo solo queda el contorno."
+        }
+      }
+    },
+    "texts": {
+      "brand": null,
+      "channel": null,
+      "part": null,
+      "edition": null,
+      "name": {
+        "content": "Nombre breve del lugar o protagonista en mayúsculas.",
+        "suggestedMaxCharacters": 10
+      },
+      "epithet": {
+        "content": "Acción, lugar o calificativo que diferencia la escena.",
+        "suggestedMaxCharacters": 14
+      },
+      "period": {
+        "content": "Fecha o periodo que sitúa el hecho.",
+        "suggestedMaxCharacters": 16
+      }
+    },
+    "colors": {
+      "paper": null,
+      "text": "Luz o letra clara sobre tinta oscura.",
+      "ink": "Sombra más profunda y contraste del titular claro.",
+      "accent": "Única señal de color intenso. Comprueba el contraste en móvil."
+    },
+    "checkAt320px": "Deja visible el relieve que explica el lugar. Revisa periodo, orientación y relación con el personaje. Comprueba la lectura en silencio y simula el indicador de duración de YouTube en la esquina inferior derecha.",
+    "decision": {
+      "requirement": "Un perfil y una costa bastan para situar la campaña.",
+      "correction": "Usa un mapa de dos valores con tierra clara. La silueta es una recreación simbólica y el círculo marca énfasis, no territorio.",
+      "alternative": {
+        "id": "promo-silhouette-finale",
+        "condition": "Elige esta alternativa si el lugar o la imagen de cierre concentran toda la emoción."
+      }
+    },
+    "design": "Silhouette Sequence",
+    "origin": {
+      "id": "conqueror-and-map",
+      "name": "Conquistador y mapa"
+    },
+    "slug": "promo-silhouette-territory",
+    "variant": "B"
+  }
+}

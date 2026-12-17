@@ -1,0 +1,293 @@
+{
+  "id": "historia-cronica-c",
+  "identity": "node_history",
+  "revision": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "extends": "last-day",
+  "base_revision": 1,
+  "hide": [],
+  "override": {
+    "scene": {
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "filter": "grayscale(.94) sepia(.16) contrast(1.22) brightness(1.12)"
+    },
+    "gradient": {
+      "stops": [
+        [
+          0,
+          "background",
+          "dd"
+        ],
+        [
+          0.235,
+          "background",
+          "00"
+        ],
+        [
+          0.36,
+          "background",
+          "16"
+        ],
+        [
+          0.63,
+          "background",
+          "d7"
+        ],
+        [
+          0.95,
+          "background",
+          "fa"
+        ]
+      ]
+    },
+    "block": {
+      "box": [
+        7.5,
+        57.4,
+        19,
+        0.36
+      ]
+    },
+    "bloque-2": {
+      "box": [
+        73.5,
+        57.4,
+        19,
+        0.36
+      ]
+    },
+    "time": {
+      "outline": null,
+      "box": [
+        27,
+        47.4,
+        46,
+        16.7
+      ],
+      "shadow": 14,
+      "font": "NHGaramond",
+      "minimum": 0.64,
+      "maximum": 1.25,
+      "spacing": -3
+    },
+    "place": {
+      "outline": null,
+      "box": [
+        5,
+        66.4,
+        90,
+        18
+      ],
+      "shadow": 9,
+      "font": "NHGaramond",
+      "maximum": 1.25,
+      "color": "text",
+      "minimum": 0.64,
+      "spacing": -5
+    }
+  },
+  "add": [
+    {
+      "type": "image",
+      "field": "archive",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "blend": "screen",
+      "opacity": 0.12,
+      "id": "archive"
+    },
+    {
+      "type": "gradient",
+      "stops": [
+        [
+          0,
+          "background",
+          "ab"
+        ],
+        [
+          0.3,
+          "background",
+          "00"
+        ],
+        [
+          0.68,
+          "background",
+          "00"
+        ],
+        [
+          1,
+          "background",
+          "b1"
+        ]
+      ],
+      "vertical": false,
+      "id": "veladura"
+    },
+    {
+      "type": "text",
+      "field": "contexto",
+      "box": [
+        24,
+        5,
+        52,
+        5.8
+      ],
+      "color": "text",
+      "font": "JetBrainsMono",
+      "shadow": 10,
+      "minimum": 0.64,
+      "maximum": 1.25,
+      "align": "center",
+      "spacing": 13,
+      "id": "cabecera"
+    },
+    {
+      "type": "seal",
+      "box": [
+        3.1,
+        4.5,
+        5.2,
+        8.528
+      ],
+      "color": "text",
+      "ink": "background",
+      "opacity": 0.94,
+      "id": "seal"
+    }
+  ],
+  "order": [
+    "scene",
+    "archive",
+    "veladura",
+    "gradient",
+    "cabecera",
+    "block",
+    "bloque-2",
+    "time",
+    "place",
+    "seal"
+  ],
+  "guide": {
+    "name": "28 años en una noche",
+    "description": "La multitud forma una silueta panorámica ante las columnas. La serif de CRÓNICA contrapone una duración larga a una noche.",
+    "useIf": "El episodio documenta un periodo extenso y una noche o fecha que transformó su desenlace.",
+    "avoidIf": "La cifra no figura en el guion o la foto pertenece a otro escenario.",
+    "adaptation": "El contraste temporal resume el episodio y las columnas sitúan al espectador en Berlín. Sustituye las imágenes y el texto con datos del episodio. Omite colores para mantener la paleta editorial.",
+    "images": {
+      "scene": {
+        "variable": "inputs.images.scene",
+        "background": "Imagen opaca en JPG, WebP o PNG. El lienzo aplica el corte editorial y el filtro.",
+        "search": "Imagen de archivo que muestre una acción y un lugar reconocibles, con un grupo principal nítido. Muestra de Berlín. Gente sobre el Muro junto a la Puerta de Brandeburgo.",
+        "query": "[sujeto] [lugar y fecha] archivo histórico acreditado",
+        "framing": "Respeta la línea del horizonte y las caras. Mantén en cuadro al grupo que actúa y deja el pie libre para el texto.",
+        "rejectIf": "La autoría es dudosa, la orientación se invirtió, el sujeto queda tapado o la toma sugiere otra fecha o lugar.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "generation": {
+          "method": "archivo",
+          "name": "Archivo de referencia",
+          "allowGeneration": false,
+          "criterion": "Imagen de archivo que muestre una acción y un lugar reconocibles, con un grupo principal nítido.",
+          "variables": [
+            "sujeto",
+            "lugar y fecha"
+          ],
+          "instruction": "Recupera el original de [sujeto] en [lugar y fecha] desde el archivo del episodio o un fondo documental acreditado. Conserva orientación, anatomía y marcas originales. Registra autor, licencia, fecha y lugar. Respeta la línea del horizonte y las caras. Mantén en cuadro al grupo que actúa y deja el pie libre para el texto. Guarda el original sin añadir tipografía, sellos ni acentos. El motor los aplica al renderizar.",
+          "correct": "Desplaza encuadre.escena en los ejes x e y. Revisa el zoom y comprueba el montaje a 320 px. Si la pieza induce a error o pierde el gesto, elige otro original verificado. Si falta la fuente, evalúa la alternativa."
+        }
+      },
+      "archive": {
+        "variable": "inputs.images.archive",
+        "requiresAlpha": false,
+        "mirrorHorizontal": false,
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "background": "Imagen opaca en JPG, WebP o PNG. El lienzo aplica el corte editorial y el filtro.",
+        "search": "Una escena del episodio en CRÓNICA que conserve archivo en blanco y negro, papel desgarrado y serif sobre una base de carbón. Muestra de Berlín. Vecinos junto al Muro en un recorte inclinado del relato.",
+        "query": "[sujeto] [lugar y fecha] archivo histórico acreditado",
+        "framing": "Captura completa 16:9. Elige un plano estable, sin texto que se solape con el titular o la marca.",
+        "rejectIf": "La autoría es dudosa, la orientación se invirtió, el sujeto queda tapado o la toma sugiere otra fecha o lugar.",
+        "generation": {
+          "method": "archivo",
+          "name": "Fotograma de la demo",
+          "allowGeneration": false,
+          "dependencies": [],
+          "variables": [
+            "sujeto",
+            "lugar y fecha"
+          ],
+          "criterion": "Una escena del episodio en CRÓNICA que conserve archivo en blanco y negro, papel desgarrado y serif sobre una base de carbón.",
+          "instruction": "Abre la demo de [sujeto] en [lugar y fecha]. Exporta el instante en que el sujeto esté enfocado. Oculta subtítulos, rótulos duplicados y controles en la copia de captura. Registra la escena, el segundo y los créditos. Captura completa 16:9. Elige un plano estable, sin texto que se solape con el titular o la marca. Guarda el original sin añadir tipografía, sellos ni acentos. El motor los aplica al renderizar.",
+          "correct": "Desplaza encuadre.archivo en los ejes x e y. Revisa el zoom y comprueba el montaje a 320 px. Si la pieza induce a error o pierde el gesto, elige otro original verificado. Si falta la fuente, evalúa la alternativa."
+        }
+      }
+    },
+    "texts": {
+      "time": {
+        "content": "Apertura o momento del desenlace. Cualquier duración u hora debe figurar en el guion.",
+        "suggestedMaxCharacters": 9
+      },
+      "place": {
+        "content": "Remate principal, legible en una sola mirada.",
+        "suggestedMaxCharacters": 14
+      },
+      "contexto": {
+        "content": "Lugar y año del relato o identificación de la edición.",
+        "suggestedMaxCharacters": 19
+      },
+      "brand": {
+        "content": "Nombre corto en la línea superior de la firma.",
+        "suggestedMaxCharacters": 8
+      },
+      "channel": {
+        "content": "Nombre del canal en el pie de la firma.",
+        "suggestedMaxCharacters": 9
+      }
+    },
+    "colors": {
+      "text": "Tinta principal. Verifica su contraste sobre la fotografía.",
+      "accent": "Color de la palabra decisiva o del sello de énfasis.",
+      "background": "Superficie del papel o campo de sombra de la portada.",
+      "secondary": "Placa de papel o panel de apoyo.",
+      "gray": "Filetes, líneas de registro y detalles de menor jerarquía.",
+      "ink": "Color invertido sobre recortes o bandas."
+    },
+    "checkAt320px": "Lee el intervalo y la duración en orden. La arquitectura debe seguir siendo reconocible detrás de las personas. Verifica que el reloj inferior derecho y la firma no compitan con el titular.",
+    "decision": {
+      "requirement": "El episodio documenta un periodo extenso y una noche o fecha que transformó su desenlace.",
+      "correction": "Verifica el foco y los márgenes a 320 px. Lee el intervalo y la duración en orden. La arquitectura debe seguir siendo reconocible detrás de las personas. Ajusta el encuadre antes de reducir el tamaño del texto.",
+      "alternative": {
+        "id": "historia-cronica-a",
+        "condition": "El único recurso confirmado es una escena de la demo y el guion responde a una pregunta clara."
+      },
+      "order": [
+        "scene",
+        "archive"
+      ]
+    },
+    "category": "NodeHistory",
+    "design": "CRÓNICA",
+    "origin": {
+      "id": "last-day",
+      "name": "El último día"
+    },
+    "variant": "C",
+    "slug": "historia-cronica-c"
+  }
+}

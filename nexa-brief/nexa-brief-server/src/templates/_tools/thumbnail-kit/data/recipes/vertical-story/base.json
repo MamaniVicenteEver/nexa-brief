@@ -1,0 +1,100 @@
+{
+  "id": "vertical-story",
+  "identity": "node_atlas",
+  "size": [
+    1080,
+    1920
+  ],
+  "layers": [
+    {
+      "id": "artwork",
+      "type": "image",
+      "field": "artwork",
+      "focus": [
+        0.54,
+        0.5
+      ],
+      "filter": "brightness(1.15)"
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": true,
+      "stops": [
+        [
+          0,
+          "#000a"
+        ],
+        [
+          0.42,
+          "#0000"
+        ]
+      ]
+    },
+    {
+      "id": "line1",
+      "type": "text",
+      "field": "line1",
+      "box": [
+        4,
+        4,
+        92,
+        7.4
+      ],
+      "align": "center",
+      "outline": 11,
+      "shadow": 7,
+      "maximum": 1.12
+    },
+    {
+      "id": "line2",
+      "type": "text",
+      "field": "line2",
+      "box": [
+        4,
+        12.5,
+        92,
+        7.4
+      ],
+      "align": "center",
+      "outline": 11,
+      "shadow": 7,
+      "maximum": 1.12
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "accent",
+      "torn": [
+        [
+          0,
+          78
+        ],
+        [
+          29,
+          86
+        ],
+        [
+          52,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        3,
+        89,
+        29,
+        9
+      ],
+      "color": "text"
+    }
+  ],
+  "revision": 1
+}

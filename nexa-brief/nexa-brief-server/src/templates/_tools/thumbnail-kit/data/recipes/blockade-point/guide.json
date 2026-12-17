@@ -1,0 +1,80 @@
+{
+  "name": "El punto de bloqueo",
+  "format": "16:9",
+  "description": "Una pregunta a la izquierda y una flecha amarilla llevan al punto exacto del problema en una vista cenital. El rótulo superior aclara el lugar.",
+  "useIf": "Una imagen aérea permite ver la causa física de un atasco o una interrupción.",
+  "avoidIf": "La explicación exige varios pasos que no se distinguen desde arriba.",
+  "adaptation": "Al cambiar la foto, alinea la zona de interés con la punta. Si el encuadre no alcanza, modifica el polígono de la capa de color senal.",
+  "images": {
+    "view": {
+      "variable": "datos.imagenes.vista",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Vista aérea de un obstáculo y su entorno a escala reconocible, por ejemplo un barco entre dos orillas.",
+      "query": "[lugar] [incidente] vista aérea cenital obstáculo [fecha]",
+      "framing": "Plano 16:9 con poco detalle en la mitad izquierda. Ubica el obstáculo cerca del 70 % de ancho y a media altura. La punta llega a x 65 %, y 49 %.",
+      "rejectIf": "El obstáculo es minúsculo, falta una de las orillas o la flecha señala otra cosa.",
+      "targetSizePx": [
+        1920,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "archivo",
+        "name": "Archivo verificado",
+        "allowGeneration": false,
+        "criterion": "Usa originales de procedencia y fecha comprobables. Evita fuentes sintéticas para esta comparación o afirmación factual.",
+        "dependencies": [],
+        "variables": [
+          "incidente",
+          "fecha y lugar",
+          "obstáculo",
+          "referencias laterales"
+        ],
+        "instruction": "Recupera una toma cenital verificada de [incidente] en [fecha y lugar]. Confirma la posición relativa de [obstáculo] y [referencias laterales]. Guarda una copia sin anotaciones. Plano 16:9 con poco detalle en la mitad izquierda. Ubica el obstáculo cerca del 70 % de ancho y a media altura. La punta llega a x 65 %, y 49 %. Tamaño objetivo de la capa 1920 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Conserva el contenido original y prepara una sola capa sin rótulos añadidos.",
+        "correct": "Si la flecha falla, modifica el recorte o las coordenadas del polígono en la receta. Evita reconstruir una obstrucción sin evidencia."
+      }
+    }
+  },
+  "texts": {
+    "place": {
+      "content": "Lugar del incidente.",
+      "suggestedMaxCharacters": 9
+    },
+    "start": {
+      "content": "Inicio de la pregunta con signo de apertura.",
+      "suggestedMaxCharacters": 8
+    },
+    "question": {
+      "content": "Acción que el video explica, con cierre.",
+      "suggestedMaxCharacters": 13
+    },
+    "brand": {
+      "content": "Primera línea del sello. Conserva la identidad del canal.",
+      "suggestedMaxCharacters": 5
+    },
+    "channel": {
+      "content": "Segunda línea del sello, sobre la pastilla de color invertido.",
+      "suggestedMaxCharacters": 7
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Lugar y sello. Usa un color distinto al de la flecha.",
+    "signal": "Color de la flecha y del cierre de la pregunta. Debe contrastar con el terreno."
+  },
+  "checkAt320px": "Sigue la flecha con la vista. Debe aclarar el problema sin tapar la causa.",
+  "decision": {
+    "requirement": "El obstáculo es identificable desde arriba y su ubicación explica el incidente.",
+    "correction": "Reencuadra la vista o reposiciona la flecha en la receta. No desplaces el obstáculo en la fotografía.",
+    "alternative": {
+      "id": "map-chronology",
+      "condition": "Una fecha y dos extremos geográficos verificados explican mejor el suceso."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "view"
+    ]
+  }
+}

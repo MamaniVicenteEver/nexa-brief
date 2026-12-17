@@ -156,6 +156,8 @@ class ShowcaseService:
             from src.core.explainer.static_thumbnails import showcase_covers
 
             _, covers = showcase_covers(design_id, category)
+            if design_id == 'rough':
+                covers = {key: value for key, value in covers.items() if key == 'rough.thumbnailTabloid'}
             for component, spec in covers.items():
                 family, _ = component.split(".", 1)
                 catalog.entries.append(Entry(

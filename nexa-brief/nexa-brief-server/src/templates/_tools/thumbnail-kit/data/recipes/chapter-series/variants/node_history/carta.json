@@ -1,0 +1,320 @@
+{
+  "id": "historia-carta-c",
+  "identity": "node_history",
+  "revision": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "extends": "chapter-series",
+  "base_revision": 1,
+  "hide": [],
+  "override": {
+    "background": {
+      "filter": "saturate(1.3) contrast(1.2)",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "gradient": {
+      "stops": [
+        [
+          0,
+          "background",
+          "dd"
+        ],
+        [
+          0.5,
+          "background",
+          "da"
+        ],
+        [
+          0.67,
+          "text",
+          "40"
+        ],
+        [
+          1,
+          "text",
+          "e5"
+        ]
+      ]
+    },
+    "portrait": {
+      "silhouette": null,
+      "shadow": null,
+      "box": [
+        59.3,
+        5.7,
+        34.6,
+        86.95
+      ],
+      "rotation": 8,
+      "filter": "sepia(.58) contrast(1.17) brightness(.98)"
+    },
+    "series": {
+      "box": [
+        4,
+        29,
+        48.8,
+        22
+      ],
+      "outline": 2,
+      "shadow": 0,
+      "color": "text",
+      "font": "NHSpecial",
+      "minimum": 0.64,
+      "maximum": 1.25,
+      "rotation": -3,
+      "spacing": -5
+    },
+    "paper": {
+      "torn": null,
+      "box": [
+        2.8,
+        54,
+        55,
+        16
+      ],
+      "rotation": -3
+    },
+    "chapter": {
+      "outline": null,
+      "box": [
+        4.2,
+        57,
+        52.4,
+        10.2
+      ],
+      "color": "ink",
+      "shadow": 0,
+      "font": "NHSpecial",
+      "minimum": 0.59,
+      "maximum": 1.25,
+      "rotation": -3,
+      "spacing": -5
+    },
+    "period": {
+      "outline": null,
+      "box": [
+        6,
+        17.8,
+        22.3,
+        5.7
+      ],
+      "shadow": 0,
+      "color": "accent",
+      "font": "JetBrainsMono",
+      "minimum": 0.64,
+      "maximum": 1.25,
+      "spacing": 5,
+      "rotation": -3
+    },
+    "seal": {
+      "box": [
+        4.1,
+        84,
+        5.2,
+        8.528
+      ],
+      "color": "text",
+      "ink": "ink",
+      "opacity": 0.94
+    }
+  },
+  "add": [
+    {
+      "type": "block",
+      "box": [
+        60.3,
+        7.3,
+        34.6,
+        86.95
+      ],
+      "color": "text",
+      "rotation": 8,
+      "opacity": 0.52,
+      "id": "sombra-hoja"
+    },
+    {
+      "type": "block",
+      "box": [
+        69.5,
+        2,
+        14,
+        6.3
+      ],
+      "color": "secondary",
+      "opacity": 0.64,
+      "rotation": -12,
+      "id": "cinta"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M358 558 Q497 600 649 540 Q701 516 730 458 M689 477 L732 454 L740 501",
+      "color": "accent",
+      "thickness": 9,
+      "id": "trazo-lapiz"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M53 111H385V191H53Z M62 119H376V183H62Z",
+      "color": "accent",
+      "thickness": 4,
+      "rotation": -3,
+      "box": [
+        0.85,
+        -3.4,
+        100,
+        100
+      ],
+      "id": "sello-fecha"
+    },
+    {
+      "type": "paper",
+      "opacity": 0.4,
+      "color": "#ffffff",
+      "blend": "multiply",
+      "id": "grano-fx-0"
+    },
+    {
+      "type": "stroke",
+      "opacity": 0.13,
+      "stroke": "M1 393l5 1M857 86l1 0M1117 455l1 0M921 562l1 0M1013 53l1 0M304 119l1 0M1119 387l1 1M880 455l1 0M109 44l1 0M543 623l1 0M1068 32l1 0M245 222l1 0M380 696l1 1M259 472l1 0M1110 255l1 0M601 4l1 0M886 567l1 0M359 145l1 0M836 530l1 1M656 599l1 0M690 644l1 0M285 622l2 0M77 535l1 0M578 384l1 0M96 259l1 1M673 548l1 0M840 343l1 0M766 410l1 0M253 388l1 0M711 99l1 0M1020 708l1 1M149 468l1 0M673 571l1 0M812 287l1 0M767 118l1 0M87 610l1 0M888 350l1 1M868 44l1 0M478 431l1 0M924 487l1 0M303 51l1 0M541 551l1 0M1033 203l8 1M369 633l1 0M244 355l1 0M475 249l1 0M362 74l1 0M835 701l1 0M730 547l1 1M1249 357l1 0M184 485l1 0M772 100l1 0M845 257l1 0M365 508l1 0M651 141l1 1M760 74l1 0M931 379l1 0M1277 557l1 0M499 597l1 0M917 304l1 0M531 568l1 1M108 175l1 0M1059 364l1 0M989 47l8 0M252 50l1 0M511 481l1 0M593 577l1 1M1015 162l1 0M262 513l1 0M533 640l1 0M826 457l1 0M1275 468l1 0M703 633l1 1M548 370l1 0M986 119l1 0M18 523l1 0M1109 595l1 0M832 167l1 0M1210 127l1 1M1143 473l1 0M1 97l1 0M174 17l1 0M762 614l1 0M636 631l1 0M1275 626l1 1M656 490l1 0M64 305l1 0M253 203l1 0M991 44l1 0M468 635l1 0M448 592l1 1M202 192l1 0M487 322l1 0M434 471l1 0M353 413l1 0M225 102l1 0M276 680l1 1M361 105l1 0M14 135l1 0M732 20l1 0M1015 559l1 0M685 420l1 0M483 228l1 1M762 32l1 0M1144 407l1 0M1159 649l5 0M744 498l1 0M1190 16l1 0M420 138l1 1M758 677l1 0M182 121l1 0M175 176l1 0M114 354l1 0M891 451l1 0M638 360l1 1M499 640l1 0M663 408l1 0M373 0l1 0M1180 531l1 0M623 593l1 0M1120 473l1 1M1150 651l1 0M107 89l1 0M54 399l1 0M5 647l1 0M296 690l1 0M1205 673l8 1M1085 238l1 0M672 521l1 0M985 110l1 0M140 309l1 0M1054 183l1 0M772 697l1 1M1227 428l1 0M62 387l1 0M671 408l1 0M1003 251l1 0M762 33l1 0M814 296l1 1M744 172l1 0M176 534l1 0M1203 574l1 0M307 215l1 0M333 674l1 0M423 674l1 1M633 98l1 0M80 122l1 0M210 289l3 0M1226 250l1 0M10 682l1 0M866 402l1 1M668 132l1 0M129 652l1 0M618 87l1 0M216 574l1 0M551 210l1 0M858 369l1 1M254 401l1 0M104 378l1 0M1042 665l1 0M63 539l1 0M635 145l1 0M531 5l1 1M129 492l1 0M486 25l1 0M171 578l1 0M923 251l1 0M595 528l1 0M804 151l8 1M720 244l1 0M1179 660l1 0M321 474l1 0M505 69l1 0M263 348l1 0M612 274l1 1M916 664l1 0M138 477l1 0M844 3l1 0M533 426l1 0M1001 568l1 0M0 617l1 1M334 152l1 0M145 479l1 0M870 578l1 0M724 87l1 0M1268 580l1 0M116 296l1 1M377 98l1 0M767 642l1 0M343 715l3 0M514 202l1 0M686 643l1 0M582 75l1 1M545 509l1 0M1218 310l1 0M503 278l1 0M1185 10l1 0M1217 374l1 0M59 316l1 1M947 528l1 0M407 457l1 0M582 287l1 0M149 571l1 0M1228 431l1 0M64 633l1 1M172 266l1 0M588 229l1 0M1222 139l1 0M406 395l1 0M108 335l1 0M56 500l1 1M192 343l1 0M299 520l1 0M178 168l1 0M52 173l1 0M247 565l1 0M785 12l1 1M350 175l1 0M700 385l1 0M757 484l1 0M968 686l1 0M663 235l1 0M220 266l1 1M666 335l1 0M1064 460l1 0M775 350l1 0M316 701l1 0M910 122l1 0M1070 314l1 1M701 20l1 0M158 617l1 0M1039 366l8 0M810 666l1 0M1175 651l1 0M554 174l1 1M228 237l1 0M881 353l1 0M893 195l1 0M911 320l1 0M631 464l1 0M945 82l1 1M901 92l1 0M653 183l1 0M418 14l1 0M1205 271l1 0M892 684l1 0M95 284l1 1M1175 378l1 0M917 245l1 0M790 598l1 0M344 408l1 0M1123 381l1 0M883 564l1 1M730 194l1 0M260 607l1 0M275 312l1 0M1001 685l1 0M508 630l1 0M1026 686l1 1M210 378l1 0M641 31l1 0M1214 660l1 0M592 153l1 0M731 717l1 0M1063 476l1 1M1238 553l1 0M178 439l1 0M416 673l1 0M1168 691l1 0M858 617l1 0M1112 280l1 1M68 50l1 0M211 459l1 0M1154 514l4 0M775 617l1 0M1024 367l1 0M108 265l1 1M388 557l1 0M472 238l1 0M225 704l1 0M539 595l1 0M1067 104l1 0M357 327l1 1M669 519l1 0M1218 246l1 0M1088 647l1 0M276 282l1 0M170 321l1 0M1275 717l1 1M304 620l1 0M566 462l1 0M548 324l1 0M120 56l1 0M503 605l1 0M790 112l6 1M283 7l1 0M118 607l1 0M701 472l1 0M782 534l1 0M1165 238l1 0M447 209l1 1M1021 352l1 0M255 307l1 0M1011 487l1 0M1060 613l1 0M590 142l1 0M529 19l1 1M602 520l1 0M832 516l1 0M1158 153l1 0M427 665l1 0M408 674l1 0M1181 476l1 1M221 718l1 0M511 287l1 0M1244 256l7 0M575 201l1 0M1034 657l1 0M1013 323l1 1M656 440l1 0M188 114l1 0M216 590l1 0M1131 77l1 0M1205 347l1 0M274 50l1 1M780 552l1 0M444 604l1 0M1123 182l1 0M763 452l1 0M756 514l1 0M574 353l1 1M807 649l1 0M208 357l1 0M111 498l1 0M437 149l1 0M783 598l1 0M78 163l2 1M972 455l1 0M1260 380l1 0M1191 357l1 0M69 531l1 0M475 82l1 0M234 585l1 1M759 23l1 0M288 231l1 0M1050 88l1 0M593 200l1 0M782 151l1 0M1207 406l1 1M143 718l1 0M1034 144l1 0M213 626l1 0M1096 254l1 0M796 480l1 0M353 333l1 1M826 467l1 0M222 231l1 0M9 274l4 0M224 575l1 0M376 138l1 0M387 175l1 1M516 544l1 0M115 565l1 0M467 336l1 0M332 599l1 0M576 621l1 0M869 696l1 1M1055 61l1 0M421 210l1 0M590 241l1 0M925 34l1 0M697 137l1 0M39 58l1 1M279 421l1 0M1134 593l1 0M934 458l1 0M1075 589l1 0M544 395l1 0M180 275l8 1M447 577l1 0M630 626l1 0M640 100l1 0M56 1l1 0M852 433l1 0M1027 91l1 1M1065 341l1 0M614 599l1 0M729 466l1 0M91 415l1 0M105 514l1 0M547 187l1 1M809 351l1 0M108 431l1 0M956 628l1 0M610 86l1 0M668 162l1 0M973 453l1 1M243 482l1 0M929 562l1 0M470 692l3 0M161 682l1 0M860 481l1 0M902 553l1 1M763 94l1 0M420 460l1 0M1056 345l1 0M721 295l1 0M1095 426l1 0M1206 162l1 1M1215 682l1 0M211 598l1 0M263 250l1 0M1165 403l1 0M161 431l1 0M839 35l1 1M160 70l1 0M190 715l1 0M603 262l1 0M392 162l1 0M708 325l1 0M572 382l3 1M785 369l1 0M416 85l1 0M707 443l1 0M1031 374l1 0M1189 184l1 0M869 587l1 1M218 56l1 0M742 25l1 0M1173 652l1 0M791 400l1 0M1253 358l1 0M449 307l1 1M1006 538l1 0M708 624l1 0M984 255l1 0M830 77l1 0M199 670l1 0M849 149l1 1M552 662l1 0M175 573l1 0M551 75l1 0M595 268l1 0M414 660l1 0M1008 602l1 1M1095 598l1 0M727 174l1 0M39 391l1 0M690 346l1 0M1108 420l1 0M167 704l1 1M736 649l1 0M801 56l1 0M113 504l1 0M760 148l1 0M713 288l1 0M932 502l1 1M724 463l1 0M71 297l1 0M698 598l1 0M313 417l1 0M481 229l1 0M702 296l6 1M138 24l1 0M372 377l1 0M214 155l1 0M150 521l1 0M32 368l1 0M1085 341l1 1M954 582l1 0M648 692l1 0M1102 335l1 0M853 667l1 0M575 323l1 0M964 223l1 1M628 183l1 0M36 497l1 0M56 715l1 0M853 204l1 0M534 464l1 0M772 399l1 1M478 312l1 0M12 141l1 0M679 473l8 0M918 678l1 0M245 410l1 0M452 82l1 1M598 212l1 0M949 99l1 0M986 592l1 0M36 475l1 0M1250 630l1 0M1202 631l1 1M324 505l1 0M267 612l1 0M122 216l1 0M7 234l1 0M837 65l1 0M1257 395l1 1M699 407l1 0M368 187l1 0M354 327l1 0M1241 294l1 0M524 630l1 0M1208 368l8 1M993 470l1 0M539 501l1 0M354 213l1 0M339 66l1 0M826 664l1 0M530 391l1 1M571 295l1 0M320 661l1 0M719 618l1 0M838 711l1 0M421 75l1 0M470 312l1 1M1087 237l1 0M249 196l1 0M974 345l1 0M273 165l1 0M888 238l1 0M403 100l1 1M672 144l1 0M236 189l1 0M519 497l4 0M475 479l1 0M230 636l1 0M646 645l1 1M1192 293l1 0M1225 660l1 0M659 114l1 0M236 607l1 0M692 475l1 0M91 718l1 1M883 144l1 0M833 467l1 0M811 482l1 0M919 570l1 0M406 694l1 0M291 229l1 1M1051 557l1 0M298 150l1 0M1203 15l1 0M144 132l1 0M849 24l1 0M1218 393l8 1M1000 223l1 0M207 595l1 0M855 248l1 0M1180 527l1 0M1197 140l1 0M311 4l1 1M1157 64l1 0M705 317l1 0M733 333l1 0M190 136l1 0M387 554l1 0M1177 231l1 1M911 365l1 0M1185 540l1 0M610 667l1 0M318 553l1 0M351 304l1 0M1064 49l1 1M819 268l1 0M814 339l1 0M41 399l2 0M800 279l1 0M865 166l1 0M893 428l1 1M367 709l1 0M272 341l1 0M672 216l1 0M638 258l1 0M1012 543l1 0M878 571l1 1M1180 554l1 0M764 593l1 0M5 508l1 0M1046 64l1 0M1088 314l1 0M597 322l1 1M654 680l1 0M110 94l1 0M535 357l1 0M1268 652l1 0M1234 54l1 0M370 350l4 1M736 55l1 0M684 226l1 0M626 169l1 0M511 189l1 0M796 465l1 0M753 63l1 1M190 272l1 0M146 159l1 0M181 559l1 0M708 120l1 0M516 62l1 0M244 673l1 1M1196 564l1 0M1260 141l1 0M1099 385l1 0M852 124l1 0M374 408l1 0M7 106l1 1M22 233l1 0M534 430l1 0M648 135l1 0M646 90l1 0M274 135l1 0M864 527l1 1M944 584l1 0M860 359l1 0M526 194l1 0M685 607l1 0M28 12l1 0M387 445l1 1M284 631l1 0M461 706l1 0M145 573l1 0M5 227l1 0M826 120l1 0M436 509l1 1M422 293l1 0M1093 117l1 0M844 544l1 0M261 443l1 0M889 607l1 0M467 175l5 1M49 373l1 0M1083 382l1 0M513 486l1 0M1171 696l1 0M586 200l1 0M710 250l1 1M1171 302l1 0M1203 174l1 0M807 719l1 0M1116 408l1 0M408 229l1 0M75 506l1 1M688 351l1 0M547 117l1 0M563 306l1 0M935 387l1 0M744 161l1 0M871 63l1 1M1092 524l1 0M767 104l1 0M893 562l1 0M707 592l1 0M641 658l1 0M418 570l1 1M625 229l1 0M858 464l1 0M513 405l1 0M192 426l1 0M666 311l1 0M521 119l1 1M143 548l1 0M191 707l1 0M934 400l1 0M70 152l1 0M280 692l1 0M798 620l1 1M778 375l1 0M1195 714l1 0M524 355l1 0",
+      "thickness": 1.3,
+      "color": "text",
+      "id": "grano-fx-1"
+    },
+    {
+      "type": "stroke",
+      "opacity": 0.13,
+      "stroke": "M30 380l8 1M616 372l1 0M1203 700l1 0M470 547l1 0M556 699l1 0M64 433l1 0M578 377l1 1M424 594l1 0M861 384l1 0M281 377l1 0M598 450l1 0M1215 135l1 0M399 116l1 1M1109 369l1 0M1106 576l1 0M1017 644l1 0M955 90l1 0M8 181l1 0M59 580l1 1M1095 535l1 0M453 195l1 0M967 10l7 0M477 387l1 0M1099 85l1 0M1184 163l1 1M125 694l1 0M768 606l1 0M302 146l1 0M936 548l1 0M1070 675l1 0M1048 296l1 1M244 541l1 0M24 191l1 0M413 274l1 0M1188 86l1 0M1153 442l1 0M466 169l1 1M1216 702l1 0M978 132l1 0M426 485l1 0M1066 44l1 0M271 284l1 0M661 158l7 1M405 236l1 0M819 555l1 0M450 485l1 0M634 67l1 0M708 675l1 0M384 346l1 1M483 459l1 0M1146 164l1 0M266 74l1 0M1159 662l1 0M358 241l1 0M522 57l1 1M875 370l1 0M1272 108l1 0M955 715l1 0M234 128l1 0M1154 384l1 0M866 286l1 1M751 485l1 0M1210 559l1 0M42 421l8 0M1234 304l1 0M667 312l1 0M1185 225l1 1M319 20l1 0M906 178l1 0M755 455l1 0M1208 622l1 0M1160 168l1 0M192 160l1 1M1140 523l1 0M316 232l1 0M1221 301l1 0M1159 356l1 0M927 54l1 0M391 643l1 1M881 190l1 0M1082 317l1 0M517 59l1 0M686 448l1 0M1093 130l1 0M418 84l8 1M971 605l1 0M1127 165l1 0M151 611l1 0M64 312l1 0M607 285l1 0M573 464l1 1M939 700l1 0M342 448l1 0M69 510l1 0M680 511l1 0M159 524l1 0M942 371l1 1M1144 469l1 0M716 71l1 0M1198 520l1 0M299 164l1 0M217 293l1 0M609 686l1 1M710 521l1 0M1131 232l1 0M745 72l2 0M74 336l1 0M1167 381l1 0M249 179l1 1M716 102l1 0M1231 632l1 0M1209 309l1 0M190 217l1 0M959 181l1 0M792 230l1 1M718 75l1 0M953 181l1 0M1160 230l1 0M794 616l1 0M727 44l1 0M88 365l1 1M257 283l1 0M931 162l1 0M1092 703l1 0M1158 253l1 0M557 15l1 0M190 162l4 1M1243 276l1 0M648 46l1 0M710 521l1 0M287 38l1 0M470 416l1 0M1029 43l1 1M308 455l1 0M1130 667l1 0M639 609l1 0M381 337l1 0M72 634l1 0M155 448l1 1M1067 498l1 0M720 99l1 0M731 626l1 0M794 113l1 0M975 113l1 0M1114 374l1 1M1009 689l1 0M1243 337l1 0M32 314l4 0M873 196l1 0M335 311l1 0M1201 395l1 1M930 353l1 0M1022 569l1 0M162 570l1 0M437 662l1 0M38 349l1 0M603 220l1 1M1050 142l1 0M541 343l1 0M1125 465l1 0M775 275l1 0M404 591l1 0M352 158l1 1M981 435l1 0M1234 398l1 0M1218 255l1 0M70 377l1 0M466 472l1 0M760 441l1 1M155 631l1 0M143 209l1 0M226 504l1 0M606 619l1 0M890 403l1 0M154 652l1 1M440 23l1 0M844 49l1 0M277 363l1 0M161 212l1 0M198 644l1 0M1118 217l1 1M1196 390l1 0M790 641l1 0M145 620l1 0M1005 184l1 0M147 425l1 0M1078 590l1 1M1187 199l1 0M1017 403l1 0M1063 261l8 0M310 278l1 0M1164 97l1 0M12 92l1 1M721 10l1 0M719 566l1 0M914 394l1 0M439 668l1 0M667 163l1 0M32 262l1 1M510 518l1 0M869 407l1 0M979 632l1 0M906 376l1 0M830 308l1 0M7 566l1 1M1215 205l1 0M953 97l1 0M105 718l1 0M589 314l1 0M474 526l1 0M307 249l6 1M341 123l1 0M980 294l1 0M103 515l1 0M921 220l1 0M194 534l1 0M438 64l1 1M551 2l1 0M1053 312l1 0M513 421l1 0M952 127l1 0M265 359l1 0M1238 48l1 1M1158 557l1 0M841 270l1 0M104 23l1 0M923 173l1 0M796 690l1 0M475 8l1 1M560 662l1 0M85 612l1 0M1142 659l5 0M421 157l1 0M870 274l1 0M763 131l1 1M1020 610l1 0M1108 167l1 0M325 332l1 0M169 436l1 0M277 382l1 0M241 550l1 1M973 620l1 0M1070 664l1 0M455 36l1 0M844 542l1 0M742 89l1 0M1008 131l1 1M263 557l1 0M331 158l1 0M834 380l1 0M731 53l1 0M153 163l1 0M272 426l2 1M454 251l1 0M735 212l1 0M503 472l1 0M1260 356l1 0M748 174l1 0M547 306l1 1M503 21l1 0M790 403l1 0M379 556l1 0M138 633l1 0M521 379l1 0M483 636l1 1M411 199l1 0M1057 178l1 0M216 313l1 0M1093 85l1 0M1045 252l1 0M691 318l1 1M330 338l1 0M268 635l1 0M535 208l4 0M1177 136l1 0M660 64l1 0M1258 571l1 1M522 94l1 0M695 579l1 0M35 227l1 0M288 519l1 0M1199 277l1 0M1185 199l1 1M1224 122l1 0M771 520l1 0M264 474l1 0M225 620l1 0M622 191l1 0M64 130l1 1M1100 376l1 0M25 679l1 0M695 268l1 0M1195 324l1 0M606 552l1 0M1257 65l8 1M346 663l1 0M967 388l1 0M258 422l1 0M1082 90l1 0M552 135l1 0M1197 74l1 1M1023 204l1 0M100 339l1 0M1104 450l1 0M462 703l1 0M1246 442l1 0M1191 525l1 1M252 593l1 0M836 549l1 0M902 702l1 0M489 534l1 0M503 625l1 0M991 545l1 1M934 140l1 0M188 634l1 0M891 572l7 0M288 545l1 0M166 413l1 0M725 325l1 1M1222 120l1 0M355 512l1 0M864 19l1 0M860 679l1 0M1079 367l1 0M1200 225l1 1M114 483l1 0M1124 465l1 0M207 588l1 0M797 496l1 0M400 660l1 0M964 639l1 1M868 153l1 0M450 382l1 0M1054 455l1 0M906 649l1 0M553 532l1 0M1060 169l7 1M416 17l1 0M1080 28l1 0M579 24l1 0M163 272l1 0M959 593l1 0M569 430l1 1M852 76l1 0M279 251l1 0M431 83l1 0M646 14l1 0M846 147l1 0M836 407l1 1M572 326l1 0M1139 614l1 0M1272 657l1 0M1131 607l1 0M938 554l1 0M162 627l1 1M348 306l1 0M1274 223l1 0M517 665l7 0M869 86l1 0M584 100l1 0M460 541l1 1M841 226l1 0M188 399l1 0M365 507l1 0M818 98l1 0M591 617l1 0M984 708l1 1M1146 206l1 0M951 310l1 0M452 308l1 0M196 275l1 0M123 712l1 0M464 149l1 1M1124 586l1 0M926 665l1 0M1031 212l1 0M443 418l1 0M580 487l1 0M365 444l7 1M1118 702l1 0M1059 362l1 0M194 509l1 0M428 688l1 0M448 355l1 0M1142 224l1 1M585 419l1 0M909 569l1 0M445 471l1 0M510 558l1 0M1000 435l1 0M191 296l1 1M267 593l1 0M688 181l1 0M228 611l1 0M716 397l1 0M894 147l1 0M255 140l1 1M469 137l1 0M1248 508l1 0M1100 487l7 0M294 391l1 0M554 189l1 0M291 306l1 1M1006 147l1 0M1041 317l1 0M994 614l1 0M948 409l1 0M1183 35l1 0M1263 600l1 1M1178 237l1 0M100 477l1 0M73 583l1 0M1149 2l1 0M1004 292l1 0M779 431l1 1M1167 536l1 0M782 61l1 0M1066 293l1 0M1089 335l1 0M210 363l1 0M258 567l5 1M287 246l1 0M518 669l1 0M875 552l1 0M124 58l1 0M462 357l1 0M678 86l1 1M441 241l1 0M634 74l1 0M945 372l1 0M761 526l1 0M439 706l1 0M463 223l1 1M888 330l1 0M1246 152l1 0M264 390l1 0M1227 232l1 0M40 10l1 0M798 439l1 1M1263 359l1 0M282 195l1 0M641 31l8 0M780 280l1 0M1065 662l1 0M802 12l1 1M47 331l1 0M882 565l1 0M1124 568l1 0M839 73l1 0M723 149l1 0M1276 404l1 1M756 523l1 0M1056 88l1 0M586 563l1 0M310 554l1 0M799 555l1 0M1149 26l1 1M918 519l1 0M965 711l1 0M1275 427l1 0M637 516l1 0M401 473l1 0M553 44l2 1M732 375l1 0M921 202l1 0M1098 99l1 0M437 199l1 0M144 307l1 0M1277 145l1 1M797 195l1 0M750 523l1 0M1164 214l1 0M608 438l1 0M571 341l1 0M646 478l1 1M1263 671l1 0M247 88l1 0M208 631l1 0M687 195l1 0M451 102l1 0M1258 665l1 1M1160 162l1 0M568 704l1 0M454 540l3 0M57 272l1 0M1082 552l1 0M439 494l1 1M596 504l1 0M478 291l1 0M870 216l1 0M326 225l1 0M632 438l1 0M509 579l1 1M17 527l1 0M744 338l1 0M1209 589l1 0M103 648l1 0M945 48l1 0M538 300l1 1M21 652l1 0M889 683l1 0M852 159l1 0M748 405l1 0M57 155l1 0M479 477l2 1M1216 530l1 0M634 506l1 0M601 241l1 0M828 11l1 0M246 85l1 0M703 5l1 1M869 147l1 0M1224 582l1 0M1216 360l1 0M1132 481l1 0M1265 12l1 0M715 441l1 1M782 206l1 0M1189 139l1 0M13 327l1 0M1196 1l1 0M1249 355l1 0M452 575l1 1M309 100l1 0M858 76l1 0M1091 347l2 0M969 701l1 0M1141 442l1 0M324 472l1 1M505 76l1 0M761 614l1 0M916 281l1 0M194 544l1 0M141 678l1 0M654 717l1 1M894 578l1 0M187 222l1 0M309 474l1 0M1237 315l1 0M2 392l1 0M240 41l1 1M1147 468l1 0M829 197l1 0M1167 14l1 0M234 80l1 0M357 203l1 0M534 279l7 1M1246 458l1 0M921 299l1 0M690 4l1 0M240 461l1 0M507 272l1 0M1054 77l1 1M877 281l1 0M1242 565l1 0M600 250l1 0M81 626l1 0M126 142l1 0M571 418l1 1M568 175l1 0M48 673l1 0M630 180l1 0M967 444l1 0M511 592l1 0M79 517l1 1M959 529l1 0M176 517l1 0M335 399l7 0M976 444l1 0M270 678l1 0M1082 307l1 1M689 13l1 0M988 181l1 0M461 602l1 0M946 682l1 0M67 92l1 0M421 630l1 1M1257 294l1 0M670 470l1 0M293 156l1 0M991 314l1 0M548 119l1 0M131 489l1 1M1198 305l1 0M1013 713l1 0M0 215l1 0M935 641l1 0M185 316l1 0M1240 667l2 1M328 239l1 0M205 149l1 0M1048 420l1 0M614 234l1 0M109 374l1 0M546 608l1 1M867 570l1 0M1127 50l1 0M606 178l1 0M386 363l1 0M442 127l1 0M794 472l1 1M213 357l1 0M1009 553l1 0M403 328l1 0M691 581l1 0M1006 604l1 0M801 468l1 1M878 619l1 0M367 692l1 0M1220 594l1 0M1086 85l1 0M1222 43l1 0M190 279l1 1M719 224l1 0M452 66l1 0M1225 435l1 0M290 379l1 0M699 41l1 0M53 531l1 1M1255 367l1 0M600 86l1 0M36 316l1 0M72 620l1 0M792 598l1 0M1172 79l1 1M90 210l1 0M19 167l1 0M275 348l1 0M799 424l1 0M342 431l1 0M1138 524l6 1M15 421l1 0M812 17l1 0M379 380l1 0M786 342l1 0M725 346l1 0M830 5l1 1M570 348l1 0M872 643l1 0M584 499l1 0M345 487l1 0M1181 95l1 0M1265 654l1 1M202 230l1 0M1056 409l1 0M461 137l1 0M227 439l1 0M263 361l1 0M181 693l1 1M7 325l1 0M288 522l1 0M626 583l2 0M1057 203l1 0M558 364l1 0M908 133l1 1M1057 102l1 0M557 309l1 0M252 554l1 0M746 390l1 0M875 541l1 0M1130 316l1 1M380 277l1 0M225 544l1 0M698 241l1 0M189 470l1 0M917 475l1 0M78 279l1 1M360 430l1 0M464 88l1 0M770 715l1 0",
+      "thickness": 1.3,
+      "color": "ink",
+      "id": "grano"
+    }
+  ],
+  "order": [
+    "background",
+    "gradient",
+    "sombra-hoja",
+    "portrait",
+    "cinta",
+    "series",
+    "paper",
+    "chapter",
+    "trazo-lapiz",
+    "sello-fecha",
+    "period",
+    "grano-fx-0",
+    "grano-fx-1",
+    "grano",
+    "seal"
+  ],
+  "guide": {
+    "name": "La nota que abrió Berlín",
+    "description": "Manuscrito ampliado sobre una mesa de papel envejecido. Una flecha de lápiz lleva del título mecanografiado al facsímil.",
+    "useIf": "Hay un escrito verificable que explica el giro del episodio.",
+    "avoidIf": "El único documento disponible es una recreación o la fotografía contiene una transcripción dudosa.",
+    "adaptation": "El contraste del papel y la tinta da importancia a la nota real antes de que se lea el título. Sustituye las imágenes y el texto con datos del episodio. Omite colores para mantener la paleta editorial.",
+    "images": {
+      "background": {
+        "variable": "inputs.images.background",
+        "background": "Imagen opaca en JPG, WebP o PNG. El lienzo aplica el corte editorial y el filtro.",
+        "search": "Una escena del episodio en CARTA que conserve papel cálido apaisado, mecanografía y escritura a mano de baja intensidad. Muestra de Berlín. Sala de prensa tratada como recorte sobre papel sepia.",
+        "query": "[sujeto] [lugar y fecha] archivo histórico acreditado",
+        "framing": "Captura completa 16:9. Elige un plano estable, sin texto que se solape con el titular o la marca.",
+        "rejectIf": "La autoría es dudosa, la orientación se invirtió, el sujeto queda tapado o la toma sugiere otra fecha o lugar.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "generation": {
+          "name": "Fotograma de la demo",
+          "criterion": "Una escena del episodio en CARTA que conserve papel cálido apaisado, mecanografía y escritura a mano de baja intensidad.",
+          "variables": [
+            "sujeto",
+            "lugar y fecha"
+          ],
+          "instruction": "Abre la demo de [sujeto] en [lugar y fecha]. Exporta el instante en que el sujeto esté enfocado. Oculta subtítulos, rótulos duplicados y controles en la copia de captura. Registra la escena, el segundo y los créditos. Captura completa 16:9. Elige un plano estable, sin texto que se solape con el titular o la marca. Guarda el original sin añadir tipografía, sellos ni acentos. El motor los aplica al renderizar.",
+          "correct": "Desplaza encuadre.fondo en los ejes x e y. Revisa el zoom y comprueba el montaje a 320 px. Si la pieza induce a error o pierde el gesto, elige otro original verificado. Si falta la fuente, evalúa la alternativa."
+        }
+      },
+      "portrait": {
+        "variable": "inputs.images.portrait",
+        "requiresAlpha": false,
+        "background": "Imagen opaca en JPG, WebP o PNG. El lienzo aplica el corte editorial y el filtro.",
+        "search": "Facsímil íntegro del documento que sostiene la historia, con autor y procedencia verificados. Muestra de Berlín. Manuscrito de Günter Schabowski mostrado en el episodio.",
+        "query": "[sujeto] [lugar y fecha] archivo histórico acreditado",
+        "framing": "Página vertical, sin reflejos, conserva la escritura y las cuatro esquinas. Ninguna marca editorial debe confundirse con el documento.",
+        "rejectIf": "La autoría es dudosa, la orientación se invirtió, el sujeto queda tapado o la toma sugiere otra fecha o lugar.",
+        "targetSizePx": [
+          510,
+          710
+        ],
+        "generation": {
+          "method": "archivo",
+          "name": "Archivo de referencia",
+          "allowGeneration": false,
+          "criterion": "Facsímil íntegro del documento que sostiene la historia, con autor y procedencia verificados.",
+          "variables": [
+            "sujeto",
+            "lugar y fecha"
+          ],
+          "instruction": "Recupera el original de [sujeto] en [lugar y fecha] desde el archivo del episodio o un fondo documental acreditado. Conserva orientación, anatomía y marcas originales. Registra autor, licencia, fecha y lugar. Página vertical, sin reflejos, conserva la escritura y las cuatro esquinas. Ninguna marca editorial debe confundirse con el documento. Guarda el original sin añadir tipografía, sellos ni acentos. El motor los aplica al renderizar.",
+          "correct": "Desplaza encuadre.retrato en los ejes x e y. Revisa el zoom y comprueba el montaje a 320 px. Si la pieza induce a error o pierde el gesto, elige otro original verificado. Si falta la fuente, evalúa la alternativa."
+        }
+      }
+    },
+    "texts": {
+      "series": {
+        "content": "Primera parte del gancho. Debe entenderse al leerla con capitulo.",
+        "suggestedMaxCharacters": 9
+      },
+      "chapter": {
+        "content": "Palabra o remate que explica el giro del episodio.",
+        "suggestedMaxCharacters": 18
+      },
+      "period": {
+        "content": "Fecha o lugar que identifica el hecho, acorde al guion.",
+        "suggestedMaxCharacters": 12
+      },
+      "brand": {
+        "content": "Nombre corto en la línea superior de la firma.",
+        "suggestedMaxCharacters": 8
+      },
+      "channel": {
+        "content": "Nombre del canal en el pie de la firma.",
+        "suggestedMaxCharacters": 9
+      }
+    },
+    "colors": {
+      "text": "Tinta principal. Verifica su contraste sobre la fotografía.",
+      "accent": "Color de la palabra decisiva o del sello de énfasis.",
+      "background": "Superficie del papel o campo de sombra de la portada.",
+      "secondary": "Segundo tono de papel o de impresión.",
+      "gray": "Filetes, líneas de registro y detalles de menor jerarquía.",
+      "ink": "Color invertido sobre recortes o bandas."
+    },
+    "checkAt320px": "Comprueba que la flecha apunte a la hoja y que la fecha editorial quede fuera del original. Verifica que el reloj inferior derecho y la firma no compitan con el titular.",
+    "decision": {
+      "requirement": "Hay un escrito verificable que explica el giro del episodio.",
+      "correction": "Verifica el foco y los márgenes a 320 px. Comprueba que la flecha apunte a la hoja y que la fecha editorial quede fuera del original. Ajusta el encuadre antes de reducir el tamaño del texto.",
+      "alternative": {
+        "id": "historia-carta-a",
+        "condition": "El único recurso confirmado es una escena de la demo y el guion responde a una pregunta clara."
+      }
+    },
+    "category": "NodeHistory",
+    "design": "CARTA",
+    "origin": {
+      "id": "chapter-series",
+      "name": "Serie por capítulos"
+    },
+    "variant": "C",
+    "slug": "historia-carta-c"
+  }
+}

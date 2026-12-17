@@ -148,6 +148,7 @@ _NEXT_TOOLS = {
     "listar_disenos": "v2_list_designs",
     "crear_video": "v2_create_video",
     "ver_instrucciones": "v2_get_stage_instructions",
+    "entregar_direccion": "v2_submit_direction",
     "entregar_investigacion": "v2_submit_research",
     "entregar_guion": "v2_submit_script",
     "entregar_medios": "v2_submit_media",
@@ -165,6 +166,7 @@ _NEXT_TOOLS = {
 }
 
 _STAGES = {
+    "direccion": "direction",
     "investigacion": "research",
     "guion": "script",
     "medios": "media",
@@ -758,6 +760,8 @@ def register(mcp, ctx: RequestContext) -> None:
         locale: Annotated[Literal["en-US", "es-419"] | None, Field(description="Frontline production language. Default: en-US.")] = None,
         editions: Annotated[Literal["all_supported"] | None, Field(description="Persist original preparation and all compatible language editions using Nexa's background executor.")] = None,
         promo_plan: Annotated[dict | None, Field(description="For a packaged NodeMotion Promo. Provide brief, research, guion, media_plan, sources, publication and reply using its stage contracts.")] = None,
+        thumbnail_recipe_id: Annotated[str | None, Field(pattern=r"^[a-z0-9][a-z0-9-]{0,79}$",
+                                                         description="Exact 16:9 recipe ID if the user requested one. Omit to use the design preferences.")] = None,
     ) -> dict:
         """Start a video in the English v2 workflow. Follow the returned design instructions; this does not record or publish."""
         owner = ctx.user("video:create")
@@ -775,6 +779,8 @@ def register(mcp, ctx: RequestContext) -> None:
                 raise ApiError("ERR_NOT_FOUND")
             character = real_character.split("/", 1)[1]
         body = {"categoria": category, "diseno": design, "tema": topic, "detalles": details}
+        if thumbnail_recipe_id:
+            body["thumbnail_recipe_id"] = thumbnail_recipe_id
         if duration_minutes is not None:
             body["duracion_min"] = duration_minutes
         if character:
@@ -846,6 +852,15 @@ def register(mcp, ctx: RequestContext) -> None:
     ) -> dict:
         """Get instructions and the English scene structure for the current design."""
         return await call_job_stage(job_id, "instrucciones", scope="video:read", method="GET")
+
+    @mcp.tool(name="v2_submit_direction", annotations=_WRITE)
+    @masked_v2
+    async def submit_direction(
+        job_id: Annotated[str, Field(pattern=r"^job_[0-9a-f]{10}$")],
+        direction: Annotated[dict, Field(description="Before research compare angles and choose one audience, promise and demonstration per the stage instructions.")],
+    ) -> dict:
+        """Submit the editorial direction only when requested, before searching for sources."""
+        return await call_job_stage(job_id, "direccion", direction)
 
     @mcp.tool(name="v2_submit_research", annotations=_WRITE)
     @masked_v2

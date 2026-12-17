@@ -88,8 +88,11 @@
       const still = new URLSearchParams(location.search).has("tabloidStill");
       const { W, H, u, portrait } = ctx.stage, photo = Boolean(p.src || p.video || p.poster), side = !portrait && p.imageSide === "left" ? "left" : "right";
       const coverAdjusted = portrait && new URLSearchParams(location.search).get("coverSafe") === "1";
-      const brand = p.palette !== "alert", config = ctx.C || K.design?.defaults || {}, colors = config.palette || {};
-      const imperial = brand && config.family === "imperio", red = imperial ? "#b3122f" : RED;
+      const config = ctx.C || K.design?.defaults || {}, colors = config.palette || {};
+      // El fotograma estático conserva la receta. La intro del video usa la identidad del canal.
+      const tech = !still && config.family === "rough", brand = tech || p.palette !== "alert";
+      const badgeInk = tech ? colors.accentInk || BLACK : "white";
+      const imperial = brand && config.family === "imperio", red = tech ? colors.accent || "#c8ff2e" : imperial ? "#b3122f" : RED;
       const bg = imperial ? "#0f1a24" : brand ? (colors.bg || BLACK) : BLACK;
       // Los paquetes antiguos también conservan una palabra carmesí visible.
       if (imperial && (!upper(p.accent) || !upper(p.text).includes(upper(p.accent)))) {
@@ -180,6 +183,7 @@
       layout.style = { palette: brand ? "brand" : "alert", bg, ink, highlight, family, weight };
       root.__tabloidLayout = layout; window.__tabloidLayout = layout;
       ctx.beat.hideCaptions = true;
+      let lastDrawTime = null;
       window.__tabloidFontReady = (brand ? brandFontReady(family) : fontReady()).then(() => {
         const occupied = [], margin = W * .025, gap = Math.max(3, W * .006);
         const validFocus = Array.isArray(p.focus) && p.focus.length === 3 && p.focus.every(Number.isFinite) && p.focus[0] >= 0 && p.focus[0] <= 1 && p.focus[1] >= 0 && p.focus[1] <= 1 && p.focus[2] > 0 && p.focus[2] <= .5;
@@ -285,7 +289,7 @@
         const positions=(w,h)=>[[W-margin-w,margin],[W-margin-w,H-margin-h],[margin,margin],[margin,H-margin-h],[W-margin-w,(H-h)/2],[margin,(H-h)/2]];
         // At 160 px wide, secondary text uses at least 14 px of font size.
         const secondary=Math.max(W*14/160, portrait ? H*.034 : H*.085);
-        if (p.strap) optional("strap",p.strap,secondary,(w,h)=>[[margin,margin],[W-margin-w,margin]],(b,m,pad)=>label(b,m,pad,red,"white",secondary));
+        if (p.strap) optional("strap",p.strap,secondary,(w,h)=>[[margin,margin],[W-margin-w,margin]],(b,m,pad)=>label(b,m,pad,red,badgeInk,secondary));
         if (p.bullet && !portrait && !photo && best) {
           // Use the remaining strip below the full-width headline for the number and its label.
           const parts=upper(p.bullet).split(/\s+/), number=parts.shift(), caption=parts.join(" ");
@@ -298,8 +302,8 @@
             paint("bullet",0,b,() => { const x=b.x+(b.w-textW)/2;
             c.fillStyle=red;
             if (brand) c.fillRect(x-gap,b.y+(h-nm.asc-nm.desc)/2-gap,nm.width+gap*2,nm.asc+nm.desc+gap*2);
-            else { c.fillRect(b.x,b.y,b.w,b.h); c.strokeStyle=imperial ? "#f6f6f8" : YELLOW; c.lineWidth=3; c.strokeRect(b.x+2,b.y+2,b.w-4,b.h-4); }
-            c.fillStyle="white"; font(large); c.fillText(number,x+nm.left,b.y+(h-nm.asc-nm.desc)/2+nm.asc);
+            else { c.fillRect(b.x,b.y,b.w,b.h); c.strokeStyle=tech ? ink : imperial ? "#f6f6f8" : YELLOW; c.lineWidth=3; c.strokeRect(b.x+2,b.y+2,b.w-4,b.h-4); }
+            c.fillStyle=badgeInk; font(large); c.fillText(number,x+nm.left,b.y+(h-nm.asc-nm.desc)/2+nm.asc);
             if (caption) { font(small); c.fillStyle=brand ? ink : "white"; c.fillText(caption,x+nm.width+gap*3+cm.left,b.y+(h-cm.asc-cm.desc)/2+cm.asc); } });
           } else layout.warnings.push("bullet omitido: no hay espacio seguro o legible.");
         } else if (p.bullet) {
@@ -322,8 +326,8 @@
           for (const [x,y] of candidates) {
             const b=box(x,y,w,h,"bullet",{text:upper(p.bullet)});
             if (!canPlace(b)) continue;
-            put(b); placed=true; paint("bullet",0,b,() => { c.fillStyle=red; c.fillRect(x,y,w,h); c.strokeStyle=imperial ? "#f6f6f8" : YELLOW; c.lineWidth=3; c.strokeRect(x+2,y+2,w-4,h-4);
-            font(large); c.fillStyle="white"; c.fillText(number,x+(w-nm.width)/2+nm.left,y+pad+nm.asc);
+            put(b); placed=true; paint("bullet",0,b,() => { c.fillStyle=red; c.fillRect(x,y,w,h); c.strokeStyle=tech ? ink : imperial ? "#f6f6f8" : YELLOW; c.lineWidth=3; c.strokeRect(x+2,y+2,w-4,h-4);
+            font(large); c.fillStyle=badgeInk; c.fillText(number,x+(w-nm.width)/2+nm.left,y+pad+nm.asc);
             if(caption) { font(small); c.fillText(caption,x+(w-cm.width)/2+cm.left,y+pad*2+nm.asc+nm.desc+cm.asc); } });
             break;
           }
@@ -331,7 +335,7 @@
         }
         if (p.seal) {
           if (photo && !validFocus) layout.warnings.push("seal omitido: focus [x,y,r] obligatorio con foto.");
-          else optional("seal",p.seal,secondary,positions,(b,m,pad)=>label(b,m,pad,red,"white",secondary));
+          else optional("seal",p.seal,secondary,positions,(b,m,pad)=>label(b,m,pad,red,badgeInk,secondary));
         }
         if (p.tapeText) optional("tape",p.tapeText,secondary,positions,(b,m,pad)=>{label(b,m,pad,YELLOW,BLACK,secondary); c.strokeStyle=red; c.lineWidth=3; c.strokeRect(b.x+2,b.y+2,b.w-4,b.h-4);});
         if (photo && p.mode === "split") for (const [name,text,half] of [["beforeLabel",p.beforeLabel,0],["afterLabel",p.afterLabel,1]]) {
@@ -357,7 +361,13 @@
           }
         } else if (p.marker) layout.warnings.push("marker omitido: no hay foto.");
         if (coverAdjusted) layout.boxes=layout.boxes.map(shownBox);
+        // En una pausa o un salto de tiempo puede no haber un siguiente cuadro.
+        if (tech && lastDrawTime !== null) paintText(lastDrawTime);
       });
+      function paintText(lt) {
+        motion.clearRect(0, 0, W, H);
+        for (const layer of layers) drawLayer(layer, lt);
+      }
       function drawLayer(layer, lt) {
         const mode = layer.kind === "title" ? p.textIn : layer.kind === "accent" ? p.accentIn : p.bulletIn;
         const delay = layer.kind === "bullet" ? .10 + (layout.boxes.filter(b => b.type === "title").length - 1) * p.stagger + p.inDuration * .7
@@ -400,12 +410,12 @@
               v.style.visibility = (still || lt <= 0) && posterImage ? "hidden" : "visible";
             }
           }
-          motion.clearRect(0, 0, W, H);
-          for (const layer of layers) drawLayer(layer, lt);
+          lastDrawTime = lt;
+          paintText(lt);
           if (logo) logo.render(lt);
           root.style.opacity = still || p.video ? "1" : String(1 - Math.pow(1 - clamp(lt / .58), 3));
         },
-        dispose() { if (activeVideo) { activeVideo.playbackRate = 1; activeVideo.remove(); } if (logo) logo.dispose(); root.remove(); },
+        dispose() { lastDrawTime = null; if (activeVideo) { activeVideo.playbackRate = 1; activeVideo.remove(); } if (logo) logo.dispose(); root.remove(); },
       };
     },
   });

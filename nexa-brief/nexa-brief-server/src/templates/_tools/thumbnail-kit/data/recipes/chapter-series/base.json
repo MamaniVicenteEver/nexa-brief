@@ -1,0 +1,115 @@
+{
+  "id": "chapter-series",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "background",
+      "type": "image",
+      "field": "background",
+      "filter": "grayscale(.6) sepia(.23) contrast(1.15)"
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": false,
+      "stops": [
+        [
+          0,
+          "#060308c9"
+        ],
+        [
+          0.69,
+          "#06030800"
+        ]
+      ]
+    },
+    {
+      "id": "portrait",
+      "type": "image",
+      "field": "portrait",
+      "box": [
+        55,
+        3,
+        50,
+        100
+      ],
+      "silhouette": true,
+      "shadow": 12
+    },
+    {
+      "id": "series",
+      "type": "text",
+      "field": "series",
+      "box": [
+        3,
+        5,
+        55,
+        18
+      ],
+      "outline": 6,
+      "shadow": 10
+    },
+    {
+      "id": "chapter",
+      "type": "text",
+      "field": "chapter",
+      "box": [
+        3,
+        27,
+        43,
+        16
+      ],
+      "color": "accent",
+      "outline": 6,
+      "shadow": 10
+    },
+    {
+      "id": "period",
+      "type": "text",
+      "field": "period",
+      "box": [
+        3,
+        47,
+        32,
+        13
+      ],
+      "outline": 6,
+      "shadow": 10
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "text",
+      "torn": [
+        [
+          0,
+          62
+        ],
+        [
+          34,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        2.1,
+        78.2,
+        14.5,
+        18.5
+      ],
+      "color": "accent"
+    }
+  ],
+  "revision": 1
+}

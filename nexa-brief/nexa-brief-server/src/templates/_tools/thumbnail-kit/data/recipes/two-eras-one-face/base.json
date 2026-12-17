@@ -1,0 +1,69 @@
+{
+  "id": "two-eras-one-face",
+  "identity": "contrast",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "left",
+      "type": "image",
+      "field": "left",
+      "box": [
+        0,
+        0,
+        50,
+        100
+      ]
+    },
+    {
+      "id": "right",
+      "type": "image",
+      "field": "right",
+      "box": [
+        50,
+        0,
+        50,
+        100
+      ]
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": true,
+      "whenText": "headline",
+      "stops": [
+        [
+          0.63,
+          "#16090800"
+        ],
+        [
+          0.79,
+          "#18060660"
+        ],
+        [
+          1,
+          "#110407e6"
+        ]
+      ]
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "field": "headline",
+      "box": [
+        8,
+        81,
+        82,
+        11.2
+      ],
+      "font": "Barlow",
+      "align": "center",
+      "shadow": 12,
+      "outline": 3,
+      "whenText": "headline"
+    }
+  ],
+  "revision": 1
+}

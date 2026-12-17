@@ -1,0 +1,109 @@
+{
+  "name": "Eje de campaña",
+  "format": "16:9",
+  "description": "El año nace en un eje de color al margen izquierdo. Dos líneas con contorno avanzan sobre el mapa hacia un busto situado bajo el rótulo de la serie.",
+  "useIf": "Cierras un arco con una última fecha y un destino.",
+  "avoidIf": "Los nombres de los dos bandos son igual de importantes.",
+  "adaptation": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+  "images": {
+    "map": {
+      "variable": "datos.imagenes.mapa",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Vista regional amplia que permita localizar una fase de la campaña.",
+      "query": "[zona de avance] relieve panorámico costa [época]",
+      "framing": "El encuadre se desplaza y se amplía. Coloca el destino en el centro de la fuente, visible entre la franja y la figura.",
+      "rejectIf": "El destino queda en el extremo izquierdo o hay marcas detrás de las palabras.",
+      "targetSizePx": [
+        2496,
+        1242
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "cartografia",
+        "name": "Motor cartográfico",
+        "allowGeneration": false,
+        "criterion": "Utiliza cartografía comprobable. No inventes costas, rutas ni fronteras mediante generación libre.",
+        "dependencies": [],
+        "variables": [
+          "fase y fecha",
+          "destino"
+        ],
+        "instruction": "Prepara una vista regional ancha para [fase y fecha]. Coloca [destino] en el centro de la fuente y conserva el contexto a ambos lados. El encuadre se desplaza y se amplía. Coloca el destino en el centro de la fuente, visible entre la franja y la figura. Tamaño objetivo de la capa 2496 × 1242 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Conserva el contenido original y prepara una sola capa sin rótulos añadidos.",
+        "correct": "Amplía la cobertura de la fuente si al desplazar la capa se pierde el destino. Vuelve a comprobarlo con la figura encima."
+      }
+    },
+    "portrait": {
+      "variable": "datos.imagenes.retrato",
+      "requiresAlpha": true,
+      "background": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+      "search": "Figura representativa de esa fase con un rasgo de perfil claro.",
+      "query": "[personaje de la fase] busto lateral hacia la izquierda [indumentaria]",
+      "framing": "Busto derecho de altura media. Conserva espacio sobre la cabeza para la serie y deja el centro para el mapa.",
+      "rejectIf": "El tocado roza la etiqueta de serie o la cara invade la segunda línea.",
+      "targetSizePx": [
+        826,
+        929
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "con_referencia",
+        "name": "Generación con referencia",
+        "allowGeneration": true,
+        "criterion": "Usa una referencia visual identificada de la época. Si la imagen debe probar un hecho o no puedes preservar la identidad, busca un original comprobado.",
+        "dependencies": [],
+        "variables": [
+          "persona de la etapa",
+          "rasgo de época"
+        ],
+        "instruction": "Busto de [persona de la etapa] con [rasgo de época] reconocible de perfil, orientado a la izquierda. Espacio sobre el cabello y contorno del pecho compacto. Busto derecho de altura media. Conserva espacio sobre la cabeza para la serie y deja el centro para el mapa. Tamaño objetivo de la capa 826 × 929 px. Entrega PNG o WebP con canal alfa real, incluidos los huecos internos. Sin fondo blanco, tablero dibujado, sombra pegada ni halo. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Si cruza la línea del título, elige un perfil más estrecho y comprueba la visibilidad del destino."
+      }
+    }
+  },
+  "texts": {
+    "series": {
+      "content": "Nombre corto que identifica la colección y se repite en sus episodios.",
+      "suggestedMaxCharacters": 16
+    },
+    "year": {
+      "content": "Año exacto de esta fase, sin prefijos.",
+      "suggestedMaxCharacters": 4
+    },
+    "line1": {
+      "content": "Acción principal del episodio.",
+      "suggestedMaxCharacters": 12
+    },
+    "line2": {
+      "content": "Rival, fase o destino que lo distingue.",
+      "suggestedMaxCharacters": 10
+    },
+    "brand": {
+      "content": "Primera línea del sello. Conserva la identidad del canal.",
+      "suggestedMaxCharacters": 5
+    },
+    "channel": {
+      "content": "Segunda línea del sello, sobre la pastilla de color invertido.",
+      "suggestedMaxCharacters": 7
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Franja del eje temporal y texto de fecha. Mantén contraste con el fondo cartográfico."
+  },
+  "checkAt320px": "Fecha y desenlace deben poder leerse como una secuencia. Revisa el espacio entre frente, rótulo y mapa.",
+  "decision": {
+    "requirement": "Hay una fase final verificable con fecha, destino y personaje representativo.",
+    "correction": "Compensa el desplazamiento del mapa en la receta. Comprueba que entre el título y la figura se vea el destino.",
+    "alternative": {
+      "id": "imperial-header",
+      "condition": "El video cubre un periodo de gobierno y no una fase final."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "map",
+      "portrait"
+    ]
+  }
+}

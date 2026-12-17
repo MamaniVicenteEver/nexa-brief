@@ -1,0 +1,82 @@
+{
+  "id": "year-in-focus",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "background",
+      "type": "image",
+      "field": "background",
+      "filter": "grayscale(1) sepia(.16) brightness(1.07) contrast(1.1)",
+      "focus": [
+        0.5,
+        0.18
+      ]
+    },
+    {
+      "id": "year",
+      "type": "text",
+      "field": "year",
+      "box": [
+        1,
+        1,
+        74,
+        51
+      ],
+      "color": "accent",
+      "maximum": 2.1,
+      "shadow": 9
+    },
+    {
+      "id": "clip",
+      "type": "image",
+      "field": "clip",
+      "box": [
+        40,
+        27,
+        62,
+        79
+      ],
+      "silhouette": true,
+      "shadow": 18
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "accent",
+      "torn": [
+        [
+          0,
+          61
+        ],
+        [
+          18.599999999999998,
+          75
+        ],
+        [
+          31,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        2.1,
+        78.2,
+        14.5,
+        18.5
+      ],
+      "color": "text"
+    }
+  ],
+  "revision": 1
+}

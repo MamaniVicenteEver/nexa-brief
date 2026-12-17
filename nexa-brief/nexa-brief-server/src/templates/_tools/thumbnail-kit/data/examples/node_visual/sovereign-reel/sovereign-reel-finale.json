@@ -1,0 +1,61 @@
+{
+  "inputs": {
+    "id": "sovereign-reel-finale",
+    "texts": {
+      "country": "URSS"
+    },
+    "images": {
+      "scene": "assets/samples/gallery-a425dd22be2951ea0a47.webp"
+    },
+    "framing": {
+      "scene": {
+        "x": 50,
+        "y": 0,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "texture": true
+    },
+    "colors": {
+      "text": "#ff0000",
+      "accent": "#c8201c",
+      "ink": "#16110e"
+    }
+  },
+  "examples": [
+    {
+      "name": "URSS",
+      "inputs": {
+        "texts": {
+          "country": "URSS"
+        },
+        "images": {
+          "scene": "assets/samples/gallery-a425dd22be2951ea0a47.webp"
+        }
+      }
+    },
+    {
+      "name": "EE. UU.",
+      "inputs": {
+        "texts": {
+          "country": "EEUU"
+        },
+        "images": {
+          "scene": "assets/samples/gallery-78038e397a5a846d510b.webp"
+        }
+      }
+    },
+    {
+      "name": "Japón",
+      "inputs": {
+        "texts": {
+          "country": "JAPÓN"
+        },
+        "images": {
+          "scene": "assets/samples/gallery-a5d33780a23ca651796b.webp"
+        }
+      }
+    }
+  ]
+}

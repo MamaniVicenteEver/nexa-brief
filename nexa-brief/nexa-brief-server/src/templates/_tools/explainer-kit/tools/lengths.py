@@ -45,7 +45,7 @@ def domain_components(minutes: float) -> int:
     return need
 
 
-def targets(minutes: float | None, wpm: tuple[int, int] = DEFAULT_WPM, format_id: str | None = None) -> dict:
+def targets(minutes: float | None, wpm: tuple[int, int] = DEFAULT_WPM, format_id: str | None = None, *, minimum=None) -> dict:
     """Rangos [mín, máx] de palabras, segmentos, fotos, letras grandes, planos y capítulos."""
     if format_id:
         sys.path.insert(0, str(KIT.parents[3]))
@@ -54,7 +54,7 @@ def targets(minutes: float | None, wpm: tuple[int, int] = DEFAULT_WPM, format_id
     if not minutes:
         legacy = {k: v for k, v in SPEC["legacy"].items() if not k.startswith("_")}
         return {"minutes": None, "legacy": True, **legacy}
-    m = clamp_minutes(minutes)
+    m = clamp_minutes(minutes) if minimum is None else max(minimum, min(float(minutes), SPEC["max_minutes"]))
     lo, hi = SPEC["words_margin"]
     out = {"minutes": m, "legacy": False, "words": [math.floor(m * wpm[0] * lo), math.ceil(m * wpm[1] * hi)]}
     for key, (a, b) in SPEC["per_minute"].items():
@@ -85,7 +85,11 @@ def of_script(script: dict, design: str | None = None, format_id: str | None = N
                 a, b = profile[key]
                 result[key] = [max(1, math.floor(a * ratio)), max(1, math.ceil(b * ratio))]
         return result
-    return targets(script.get("target_minutes"), design_wpm(design or script.get("design", "binary")))
+    family = design or script.get("design", "binary")
+    minutes = script.get("target_minutes")
+    if family == "rough" and minutes and 4 <= minutes < SPEC["min_minutes"]:
+        return targets(minutes, design_wpm(family), minimum=4)
+    return targets(minutes, design_wpm(family))
 
 
 def agent_timeout_seconds(minutes: float | None) -> int:

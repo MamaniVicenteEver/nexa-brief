@@ -1,0 +1,376 @@
+{
+  "id": "face-of-the-company",
+  "extends": "imperial-header",
+  "identity": "node_tech",
+  "size": [
+    1280,
+    720
+  ],
+  "override": {
+    "background": {
+      "field": "circuit",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "filter": "grayscale(1) contrast(1.15) brightness(.78)",
+      "focus": [
+        0.5,
+        0.42
+      ]
+    },
+    "cabecera": {
+      "torn": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          30
+        ],
+        [
+          0,
+          55
+        ]
+      ]
+    },
+    "eje": {
+      "color": "ink",
+      "box": [
+        2.45,
+        4,
+        0.58,
+        96
+      ]
+    },
+    "marca-superior": {
+      "box": [
+        2.5,
+        57.4,
+        5,
+        0.8
+      ]
+    },
+    "marca-inferior": {
+      "box": [
+        2.5,
+        86,
+        5,
+        0.8
+      ]
+    },
+    "titulo-linea1": {
+      "box": [
+        5.5,
+        4,
+        54,
+        15.5
+      ],
+      "font": "$headline",
+      "shadow": 0,
+      "minimum": 0.71,
+      "maximum": 1.14,
+      "spacing": -6,
+      "color": "ink",
+      "emphasis": "ink"
+    },
+    "titulo-linea2": {
+      "box": [
+        5.5,
+        22,
+        56.4,
+        16.6
+      ],
+      "font": "$headline",
+      "shadow": 0,
+      "minimum": 0.71,
+      "maximum": 1.14,
+      "spacing": -6,
+      "color": "ink",
+      "emphasis": "ink"
+    },
+    "series": {
+      "box": [
+        6,
+        51.8,
+        28.5,
+        9.6
+      ],
+      "ink": "ink",
+      "font": "$technical",
+      "maximum": 1.42,
+      "minimum": 0.68
+    },
+    "period": {
+      "box": [
+        6,
+        63,
+        20.5,
+        8.3
+      ],
+      "color": "background",
+      "ink": "text",
+      "font": "$technical",
+      "maximum": 1.42,
+      "minimum": 0.68
+    },
+    "bloque-sello": {
+      "box": [
+        5.4,
+        77,
+        16.5,
+        23
+      ]
+    },
+    "seal": {
+      "box": [
+        6.9,
+        79.4,
+        13.5,
+        16.5
+      ],
+      "color": "ink",
+      "ink": "accent",
+      "font": "$headline",
+      "spacing": -5
+    },
+    "portrait": {
+      "box": [
+        53,
+        2,
+        49,
+        109.2
+      ],
+      "shadow": 16,
+      "filter": "$monochrome",
+      "softEdge": true,
+      "focus": [
+        0.5,
+        0
+      ]
+    }
+  },
+  "add": [
+    {
+      "id": "fondo-solido",
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "background"
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "stops": [
+        [
+          0,
+          "background",
+          "e8"
+        ],
+        [
+          0.45,
+          "background",
+          "35"
+        ],
+        [
+          1,
+          "background",
+          "88"
+        ]
+      ]
+    },
+    {
+      "id": "grid",
+      "type": "grid",
+      "color": "gray",
+      "opacity": 0.19,
+      "step": 23,
+      "box": [
+        0,
+        55,
+        32,
+        45
+      ]
+    },
+    {
+      "id": "eje-inferior",
+      "type": "block",
+      "box": [
+        2.45,
+        54,
+        0.58,
+        46
+      ],
+      "color": "text"
+    },
+    {
+      "id": "circulo",
+      "type": "stroke",
+      "stroke": "M475 502 Q515 433 624 436 Q757 434 740 525 C729 599 526 619 476 558 Q451 510 501 468 M691 441 Q498 406 466 506",
+      "thickness": 4.4,
+      "color": "accent",
+      "whenText": "note"
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "field": "note",
+      "box": [
+        39.7,
+        65.2,
+        14.2,
+        11.4
+      ],
+      "font": "$handwritten",
+      "shadow": 0,
+      "minimum": 0.71,
+      "maximum": 1.14,
+      "spacing": 0,
+      "color": "accent",
+      "align": "center",
+      "rotation": -7,
+      "whenText": "note"
+    }
+  ],
+  "hide": [],
+  "order": [
+    "fondo-solido",
+    "background",
+    "gradient",
+    "cabecera",
+    "grid",
+    "eje",
+    "eje-inferior",
+    "marca-superior",
+    "marca-inferior",
+    "titulo-linea1",
+    "titulo-linea2",
+    "series",
+    "period",
+    "bloque-sello",
+    "seal",
+    "circulo",
+    "note",
+    "portrait"
+  ],
+  "guide": {
+    "name": "El rostro de la empresa",
+    "category": "NodeTech",
+    "design": "Rough",
+    "origin": {
+      "id": "imperial-header",
+      "name": "Cabecera imperial"
+    },
+    "description": "Una cabecera rasgada de color lima lleva el título en negro. La guía vertical une el nombre y la tecnología con la firma. El rostro del protagonista ocupa el tercio derecho por delante del circuito.",
+    "useIf": "Una empresa y una figura reconocible protagonizan el video y la pieza de hardware explica su negocio.",
+    "avoidIf": "La persona es ajena a lo contado, el video es un tutorial sin protagonista o el nombre de la empresa se pierde en una frase larga.",
+    "adaptation": "Conserva el eje de la 15. Sustituye el mapa por una vista macro del producto. Ajusta el foco de la foto hasta que el detalle aparezca dentro del círculo. Escribe sus siglas en la nota. El retrato de la muestra es una recreación editorial de Jensen Huang y el chip es ilustrativo.",
+    "images": {
+      "circuit": {
+        "variable": "datos.imagenes.circuito",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "requiresAlpha": false,
+        "mirrorHorizontal": false,
+        "search": "Vista superior de un componente o producto reconocible. Para una empresa de chips, pistas metálicas sobre una placa oscura y un procesador en el centro.",
+        "query": "[sector o componente] macro placa electrónica vista superior procesador centrado alto contraste",
+        "framing": "Prioriza el detalle situado alrededor del 46 % del ancho y el 72 % del alto del resultado. Para cambiar su posición ajusta foco. Deja la izquierda oscura.",
+        "background": "Imagen opaca en JPG, PNG o WebP, de borde a borde, sin subtítulos ni marco. El motor la convierte a escala de grises.",
+        "rejectIf": "El círculo queda sobre una zona vacía o identifica un producto distinto del que se menciona.",
+        "generation": {
+          "method": "ilustracion",
+          "name": "Generación editorial",
+          "allowGeneration": true,
+          "criterion": "Usa esta opción para ilustrar el relato. Si el video exige mostrar el objeto o suceso exacto, busca una imagen acreditada.",
+          "dependencies": [],
+          "variables": [
+            "producto o componente"
+          ],
+          "instruction": "Fotografía macro monocroma de [producto o componente], detalle principal bajo el centro del encuadre. Pistas y material reconocibles, reflejos de metal y sombra hacia la izquierda. Detalle principal cerca de x 46 % e y 72 % de la foto. Reserva el tercio izquierdo oscuro. Tamaño objetivo de la capa 1280 × 720 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+          "correct": "Si representa otro modelo, usa una toma real del producto. Si la anotación no señala la pieza, reencuadra o vacía textos.nota."
+        }
+      },
+      "portrait": {
+        "targetSizePx": [
+          610,
+          763
+        ],
+        "search": "Retrato de la persona vinculada a la empresa en la época descrita. Para NVIDIA, Jensen Huang con gafas, cabello cano y chaqueta de cuero.",
+        "query": "[nombre] [empresa] [año] retrato tres cuartos mirando hacia la izquierda cabeza y hombros",
+        "framing": "Formato 4:5. Pelo completo, mirada hacia las letras, ojos en el tercio superior y hombros visibles. Evita rostros pequeños con mucho margen.",
+        "background": "PNG o WebP con canal alfa real. Recorta el contorno y los huecos interiores. Comprueba los bordes sobre negro y sobre lima.",
+        "rejectIf": "Se corta el pelo, las gafas tienen halos, el hombro invade el nombre de la empresa o la imagen induce a atribuir una declaración falsa.",
+        "generation": {
+          "variables": [
+            "persona",
+            "época"
+          ],
+          "instruction": "Retrato editorial monocromo de [persona] en [época], busto vertical 4:5 girado a la izquierda. Luz de contorno en pelo y hombros. Expresión natural y rasgos propios de la referencia. Pelo completo, ojos en el tercio superior y hombros visibles. Evita márgenes grandes. Tamaño objetivo de la capa 610 × 763 px. Entrega PNG o WebP con canal alfa real, incluidos los huecos internos. Sin fondo blanco, tablero dibujado, sombra pegada ni halo. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+          "correct": "Corrige el borde en pelo y gafas sobre lima. Si la identidad es incierta o un modelo concreto importa, sustituye la recreación por un retrato acreditado."
+        }
+      },
+      "map": null
+    },
+    "texts": {
+      "line1": {
+        "content": "Idea principal del episodio. Evita adjetivos que el guion no sustenta."
+      },
+      "line2": {
+        "content": "Nombre corto de la empresa, acompañado por la preposición si hace falta. Usa tinta negra en ambas líneas.",
+        "suggestedMaxCharacters": 12
+      },
+      "series": {
+        "content": "Nombre reconocible de la persona retratada."
+      },
+      "period": {
+        "content": "Sector tecnológico o periodo documentado.",
+        "suggestedMaxCharacters": 11
+      },
+      "note": {
+        "content": "Nombre o siglas del componente que se ilustra, escritos dentro del círculo. Deja el texto vacío para quitar también el círculo.",
+        "suggestedMaxCharacters": 5,
+        "optional": true
+      },
+      "brand": {
+        "content": "Primera línea de la firma. Conserva NODE para el canal."
+      },
+      "channel": {
+        "content": "Segunda línea de la firma. Mantén TECH en esta categoría.",
+        "suggestedMaxCharacters": 5
+      }
+    },
+    "colors": {
+      "background": "Negro de fondo del cuaderno. Mantén el contraste con la fotografía y la tinta clara.",
+      "text": "Blanco cálido. Para la placa del nombre y el eje inferior.",
+      "accent": "Lima de NodeTech. Fondo de la cabecera. Mantén las letras oscuras sin asteriscos para conservar el contraste.",
+      "ink": "Casi negro para los caracteres sobre lima o papel claro. Evita cambiar esta tinta por un tono luminoso.",
+      "gray": "Gris de la cuadrícula de puntos. Mantenla en segundo plano."
+    },
+    "checkAt320px": "Distingue primero la empresa y el rostro. Revisa que el pelo se separe del papel, la mirada apunte al texto y el círculo señale el chip.",
+    "decision": {
+      "requirement": "La persona interviene en el relato y el componente es representativo de la tecnología explicada.",
+      "correction": "Comprueba identidad y producto. Si el círculo señala un componente distinto, reencuadra o deja textos.nota vacío.",
+      "alternative": {
+        "id": "question-and-object",
+        "condition": "El dispositivo explica el episodio y la persona es secundaria o no está confirmada."
+      },
+      "order": [
+        "circuit",
+        "portrait"
+      ]
+    }
+  }
+}

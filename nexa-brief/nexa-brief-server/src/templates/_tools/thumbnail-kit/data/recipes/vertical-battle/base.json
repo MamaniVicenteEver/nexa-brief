@@ -1,0 +1,100 @@
+{
+  "id": "vertical-battle",
+  "identity": "node_atlas",
+  "size": [
+    1080,
+    1920
+  ],
+  "layers": [
+    {
+      "id": "artwork",
+      "type": "image",
+      "field": "artwork",
+      "focus": [
+        0.46,
+        0.5
+      ]
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": true,
+      "stops": [
+        [
+          0,
+          "#000a"
+        ],
+        [
+          0.42,
+          "#0000"
+        ]
+      ]
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "field": "headline",
+      "box": [
+        4,
+        3,
+        92,
+        9.3
+      ],
+      "align": "center",
+      "outline": 11,
+      "shadow": 7,
+      "maximum": 1.12,
+      "color": "accent"
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "field": "subtitle",
+      "box": [
+        3,
+        13.5,
+        94,
+        5.8
+      ],
+      "align": "center",
+      "outline": 11,
+      "shadow": 7,
+      "maximum": 1.12
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "accent",
+      "torn": [
+        [
+          0,
+          78
+        ],
+        [
+          29,
+          86
+        ],
+        [
+          52,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        3,
+        89,
+        29,
+        9
+      ],
+      "color": "text"
+    }
+  ],
+  "revision": 1
+}

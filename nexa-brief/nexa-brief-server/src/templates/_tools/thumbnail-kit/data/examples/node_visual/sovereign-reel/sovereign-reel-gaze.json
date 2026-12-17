@@ -1,0 +1,30 @@
+{
+  "inputs": {
+    "id": "sovereign-reel-gaze",
+    "texts": {
+      "motto": "NI UN PASO",
+      "ending": "ATRÁS",
+      "seal": "URSS"
+    },
+    "images": {
+      "portrait": "assets/samples/gallery-318b529ea94aabc05403.webp"
+    },
+    "framing": {
+      "portrait": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "emblem": true,
+      "texture": true
+    },
+    "colors": {
+      "text": "#efe6d2",
+      "accent": "#c8201c",
+      "ink": "#16110e",
+      "gold": "#e8b931"
+    }
+  }
+}

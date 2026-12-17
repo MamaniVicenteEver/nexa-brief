@@ -1,0 +1,35 @@
+{
+  "inputs": {
+    "id": "historia-carta-b",
+    "texts": {
+      "brand": "NODE",
+      "channel": "HISTORY",
+      "start": "LA NOTA",
+      "headline": "QUE ABRIÓ EL MURO"
+    },
+    "images": {
+      "background": "assets/samples/gallery-13d39aac77ba1fe8316c.webp",
+      "symbol": "assets/samples/gallery-f57f8d65e4c5aa78223e.webp"
+    },
+    "framing": {
+      "background": {
+        "x": 60,
+        "y": 49,
+        "zoom": 1
+      },
+      "symbol": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "colors": {
+      "text": "#1f180d",
+      "accent": "#64523c",
+      "background": "#dcd4be",
+      "secondary": "#ede4ca",
+      "gray": "#9d8965",
+      "ink": "#f3ead3"
+    }
+  }
+}

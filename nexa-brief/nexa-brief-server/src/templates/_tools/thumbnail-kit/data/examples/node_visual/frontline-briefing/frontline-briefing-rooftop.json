@@ -1,0 +1,30 @@
+{
+  "inputs": {
+    "id": "frontline-briefing-rooftop",
+    "texts": {
+      "intro": "LA CAÍDA DE",
+      "city": "BERLÍN",
+      "date": "1945"
+    },
+    "images": {
+      "panorama": "assets/samples/gallery-15e6072d7fb754bf78b7.webp"
+    },
+    "framing": {
+      "panorama": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "lines": true,
+      "texture": true
+    },
+    "colors": {
+      "text": "#f2efe8",
+      "accent": "#a3191b",
+      "ink": "#111111",
+      "shadow": "#6e0b0e"
+    }
+  }
+}

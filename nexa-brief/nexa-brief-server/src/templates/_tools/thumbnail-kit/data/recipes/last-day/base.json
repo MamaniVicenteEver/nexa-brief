@@ -1,0 +1,89 @@
+{
+  "id": "last-day",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "scene",
+      "type": "image",
+      "field": "scene"
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": true,
+      "stops": [
+        [
+          0.45,
+          "#08030300"
+        ],
+        [
+          0.83,
+          "#060200aa"
+        ],
+        [
+          1,
+          "#020000f5"
+        ]
+      ]
+    },
+    {
+      "id": "block",
+      "type": "block",
+      "color": "accent",
+      "box": [
+        13,
+        62,
+        15,
+        0.8
+      ]
+    },
+    {
+      "id": "bloque-2",
+      "type": "block",
+      "color": "accent",
+      "box": [
+        72,
+        62,
+        15,
+        0.8
+      ]
+    },
+    {
+      "id": "time",
+      "type": "text",
+      "field": "time",
+      "box": [
+        29,
+        57,
+        42,
+        10
+      ],
+      "align": "center",
+      "shadow": 13,
+      "outline": 4,
+      "font": "Barlow",
+      "color": "accent"
+    },
+    {
+      "id": "place",
+      "type": "text",
+      "field": "place",
+      "box": [
+        6,
+        71,
+        88,
+        21
+      ],
+      "align": "center",
+      "shadow": 13,
+      "outline": 4,
+      "font": "serif",
+      "maximum": 1.65
+    }
+  ],
+  "revision": 1
+}

@@ -1,0 +1,27 @@
+{
+  "inputs": {
+    "id": "promo-silhouette-year",
+    "texts": {
+      "year": "1945"
+    },
+    "images": {
+      "clip": "assets/samples/gallery-f8293fcb4a9afd60cdfb.webp"
+    },
+    "framing": {
+      "clip": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "trail": true,
+      "star": true
+    },
+    "colors": {
+      "text": "#e6e5dc",
+      "accent": "#bd0000",
+      "ink": "#070707"
+    }
+  }
+}

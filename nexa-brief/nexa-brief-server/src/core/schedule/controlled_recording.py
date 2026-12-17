@@ -79,7 +79,9 @@ async def _launch(row, video, recorder, assignment, now, update):
     token = recovery.attempt.set(assignment)
     deadline_token = night_recording.deadline.set(None if assignment.resume_only else assignment.deadline)
     try:
-        job = recorder.submit(video, duration="full", publish=False, formats=row["formats"], publication_hold=True)
+        cover = {"thumbnail_snapshot": row["thumbnail_snapshot"]} if row.get("thumbnail_snapshot") else {}
+        job = recorder.submit(video, duration="full", publish=False, formats=row["formats"], publication_hold=True,
+                              **cover)
     finally:
         recovery.attempt.reset(token)
         night_recording.deadline.reset(deadline_token)

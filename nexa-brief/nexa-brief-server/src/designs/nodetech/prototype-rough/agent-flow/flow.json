@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "scene_schema": "explainer-storyboard",
   "review_formats": [
     "16x9",
@@ -7,7 +7,7 @@
   ],
   "short_test_minutes": 2,
   "standard_minutes": [
-    5,
+    4,
     30
   ],
   "research_limits": {
@@ -25,8 +25,15 @@
   },
   "stages": [
     {
+      "id": "direction",
+      "prompt": "direction.md"
+    },
+    {
       "id": "research",
-      "prompt": "research.md"
+      "prompt": "research.md",
+      "depends_on": [
+        "direction"
+      ]
     },
     {
       "id": "script",

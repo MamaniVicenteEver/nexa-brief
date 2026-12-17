@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from src.core.agent.registry import DesignPackage
 
 _INPUTS = {
+    "direction": "direccion",
     "research": "investigacion", "script": "guion", "media": "medios",
     "scenes": "escenas", "publication": "publicacion",
 }
@@ -38,7 +39,11 @@ class DesignFlow(BaseModel):
     @model_validator(mode="after")
     def check_stages(self):
         known = set()
-        if not self.stages or self.stages[0].id != "research":
+        ids = [step.id for step in self.stages]
+        if "direction" in ids:
+            if ids[:2] != ["direction", "research"] or "direction" not in self.stages[1].depends_on:
+                raise ValueError("Direction must precede and feed research")
+        elif ids[:1] != ["research"]:
             raise ValueError("The first stage must be research")
         for step in self.stages:
             if step.id not in _STAGE_TYPES or step.id in known:

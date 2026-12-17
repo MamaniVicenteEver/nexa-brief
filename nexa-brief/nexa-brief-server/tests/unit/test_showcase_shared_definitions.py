@@ -334,6 +334,23 @@ def test_reconcile_imports_legacy_state_idempotently_without_moving_files(tmp_pa
     assert not (root / "designs").exists() and not (root / "sandbox/designs").exists()
 
 
+def test_reconcile_only_rough_keeps_profile_fields_and_other_revisions(tmp_path):
+    import runpy
+
+    plan = runpy.run_path(str(TEMPLATES.parent.parent / "scripts/reconcile-showcase-definitions.py"))["plan"]
+    store = Store()
+    adapter = SharedDefinitionsShowcaseAdapter(tmp_path, TEMPLATES, data_store=store)
+    for ident in ("rough", "atlas"):
+        store.records.rows.append(dict(id=ident, definition_ref=ident, state="prueba", revision="prior",
+                                       display_name="Mi diseño", category_path="node_tech", shared_categories=["other"]))
+    changes, unavailable = plan(adapter, "rough")
+    assert unavailable == []
+    assert changes == [{**store.records.rows[0], "revision": adapter._definition("rough")[0]["revision"]}]
+    store.records.rows[0] = changes[0]
+    assert plan(adapter, "rough") == ([], [])
+    assert store.records.rows[1]["revision"] == "prior"
+
+
 def test_new_v3_profile_reconciles_all_shared_designs(tmp_path):
     import json
     import os

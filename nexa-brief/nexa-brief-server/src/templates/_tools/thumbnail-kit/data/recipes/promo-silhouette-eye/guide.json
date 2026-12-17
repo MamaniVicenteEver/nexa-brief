@@ -1,0 +1,69 @@
+{
+  "category": "NodeVisual",
+  "design": "Silhouette Sequence",
+  "colors": {
+    "text": "Blanco del ojo, reflejos, figura y título. Mantén el contraste con la pupila.",
+    "ink": "Fondo y pupila. Usa un tono muy oscuro.",
+    "accent": "Iris, párpado y subrayado."
+  },
+  "name": "El ojo",
+  "description": "El ojo llena el encuadre. Dentro de su pupila una silueta corre, como si no pudiera salir de la mirada. Un único titular cierra el cartel.",
+  "useIf": "La persecución, la vigilancia o la sensación de estar observado es un motivo reconocible del video.",
+  "avoidIf": "El gesto resulta ambiguo en silueta o la frase insinúa una acusación o una amenaza que el video no respalda.",
+  "adaptation": "El ojo es una metáfora gráfica. Para otra historia cambia solo la figura central y el titular. La pupila, los reflejos, las estrías y el párpado se dibujan por código. Se conserva el contorno de la imagen y se sustituye su tinta por el color claro de la paleta.",
+  "texts": {
+    "title": {
+      "content": "Frase breve y concreta de una o dos palabras. Evita acusaciones sin respaldo.",
+      "suggestedMaxCharacters": 12
+    }
+  },
+  "details": {
+    "reflection": "Dos puntos de luz en la parte superior izquierda del iris",
+    "lines": "Estrías del iris y subrayado"
+  },
+  "checkAt320px": "La primera lectura debe ser un ojo y la segunda una figura que corre. Si el brazo se funde con un reflejo, apaga reflejo. Si el borde vibra, apaga lineas. Comprueba el titular con duración simulada.",
+  "slug": "promo-silhouette-eye",
+  "format": "16:9",
+  "images": {
+    "silhouette": {
+      "variable": "inputs.images.silhouette",
+      "targetSizePx": [
+        512,
+        512
+      ],
+      "requiresAlpha": true,
+      "mirrorHorizontal": false,
+      "search": "Recorte de una sola persona de cuerpo entero en plena carrera hacia la derecha. Brazos, barbilla, pies y piernas separados por espacio transparente. Sin otros objetos.",
+      "query": "[figura] silueta perfil [gesto] traje en movimiento cuerpo entero recorte transparente",
+      "framing": "Archivo cuadrado. Centra el cuerpo en el 90 % interior. Mantén libres las esquinas, especialmente la superior izquierda. La silueta se sitúa en la pupila de x 39,5 % a 60,5 % del lienzo.",
+      "background": "PNG o WebP cuadrado de 512 × 512 px o mayor, con canal alfa real en el exterior y en todos los huecos.",
+      "rejectIf": "Hay un rectángulo opaco, tablero de transparencia dibujado, figura truncada, sombra pegada, dos sujetos o un gesto legible solo por el rostro.",
+      "generation": {
+        "method": "ilustracion",
+        "name": "Ilustración editorial",
+        "allowGeneration": true,
+        "criterion": "Usa una representación editorial acorde al episodio. Si el guion identifica a una persona, valida antes la referencia y los permisos.",
+        "dependencies": [],
+        "variables": [
+          "figura",
+          "gesto"
+        ],
+        "instruction": "Recorte de papel negro de [figura] en pleno [gesto], pose dinámica de perfil con los brazos y las piernas separados. Un solo contorno plano como en unos créditos de cine de espionaje. Anatomía coherente y margen alrededor del cuerpo. Genera únicamente la figura, sin ojo, suelo, sombras ni fondo. Archivo cuadrado. Centra el cuerpo en el 90 % interior. Mantén libres las esquinas, especialmente la superior izquierda. La silueta se sitúa en la pupila de x 39,5 % a 60,5 % del lienzo. PNG o WebP cuadrado de 512 × 512 px o mayor, con canal alfa real en el exterior y en todos los huecos. Sin letras, marcas de agua, números ni logotipos añadidos. El motor incorpora el titular.",
+        "correct": "Comprueba el alfa sobre blanco y sobre rojo. Si desaparecen las piernas, cambia el instante de la zancada. Si la figura rebasa el iris, restaura el zoom a 1 y añade margen transparente al archivo."
+      }
+    }
+  },
+  "decision": {
+    "requirement": "La persecución, la vigilancia o la sensación de estar observado es un motivo reconocible del video.",
+    "order": [
+      "silhouette"
+    ],
+    "correction": "Comprueba el alfa sobre blanco y sobre rojo. Si desaparecen las piernas, cambia el instante de la zancada. Si la figura rebasa el iris, restaura el zoom a 1 y añade margen transparente al archivo.",
+    "alternative": {
+      "id": "promo-silhouette-finale",
+      "condition": "Usa la 54 si la acción colectiva explica mejor el episodio o si la mirada del ojo sugiere vigilancia sin fundamento."
+    },
+    "onFailure": "Corrige primero la capa o el texto defectuoso. Si sigue sin entenderse, comprueba la alternativa con sus propios requisitos. Si la premisa falla, devuelve revision_pendiente.",
+    "finish": "Comprueba el cuadro en silencio y el recorte móvil con el tiempo de reproducción. Revisa fechas, permisos, atribución y significado antes de publicar."
+  }
+}

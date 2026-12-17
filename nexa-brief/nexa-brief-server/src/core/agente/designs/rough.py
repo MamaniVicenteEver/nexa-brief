@@ -200,6 +200,9 @@ async def deliver_script(producer, rec, segments, publication):
     targets = _targets(rec)
     if len(rows) > targets['segments'][1] or sum(len(row['text'].split()) for row in rows) > targets['words'][1]:
         raise StageError([{'campo': 'guion', 'problema': 'exceeds the maximum segments or words for the selected duration'}])
+    if rec.get("rough_direction"):
+        flow.adapter(rec).check_dialogue(rows)
+        script["rough_direction"] = rec["rough_direction"]
     script['segments'] = rows
     try:
         file.write_text(json.dumps(script, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -335,6 +338,16 @@ def assemble(root: Path, rec: dict, plan: dict, *, family='rough') -> dict:
             if source in item:
                 beat[target] = clean(item[source], field + '.' + source, max_len=500)
         beats.append(beat)
+    if rec.get("rough_direction"):
+        choices = [b for b in beats if b["use"] == "rough.decision"]
+        questions = [b for b in beats if b["use"] == "common.question"]
+        if (len(choices) != 1 or len(questions) != 1 or beats[-2:] != [choices[0], questions[0]]
+                or not choices[0].get("at") or not questions[0].get("at")
+                or not choices[0].get("until") or choices[0]["until"] != questions[0].get("until")):
+            raise StageError([{"campo": "cierre", "problema": "End with rough.decision anchored to the bridge, then common.question anchored to the spoken question. Both until the outro."}])
+        choices[0]["layer"] = "main"
+        questions[0]["layer"] = "overlay"
+        questions[0]["params"]["y"] = 0.24
     openings = {
         'rough': {'rough.introv1', 'rough.introv2', 'common.tabloid'},
         'atlas': {'atlas.introv1', 'atlas.introv2', 'atlas.title', 'common.tabloid'},

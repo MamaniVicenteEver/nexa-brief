@@ -1,0 +1,35 @@
+{
+  "inputs": {
+    "id": "frontline-briefing-symbol",
+    "texts": {
+      "start": "SOBRE",
+      "headline": "BERLÍN"
+    },
+    "images": {
+      "sky": "assets/samples/sample-28.webp",
+      "symbol": "assets/samples/gallery-f8293fcb4a9afd60cdfb.webp"
+    },
+    "framing": {
+      "sky": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "symbol": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "trail": true,
+      "lines": true,
+      "texture": true
+    },
+    "colors": {
+      "text": "#f2efe8",
+      "accent": "#a3191b",
+      "ink": "#111111"
+    }
+  }
+}

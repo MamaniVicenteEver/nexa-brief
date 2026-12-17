@@ -1,0 +1,495 @@
+{
+  "id": "frontline-briefing-finale",
+  "identity": "node_visual",
+  "revision": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "extends": "last-day",
+  "base_revision": 1,
+  "hide": [],
+  "override": {
+    "scene": {
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "filter": "contrast(1.13) saturate(1.24)",
+      "focus": [
+        0.5,
+        0
+      ]
+    },
+    "gradient": {
+      "stops": [
+        [
+          0,
+          "ink",
+          "00"
+        ],
+        [
+          0.31,
+          "ink",
+          "00"
+        ],
+        [
+          0.68,
+          "ink",
+          "d0"
+        ],
+        [
+          1,
+          "ink",
+          "fa"
+        ]
+      ]
+    },
+    "block": {
+      "color": "text",
+      "box": [
+        8,
+        46,
+        18,
+        0.75
+      ]
+    },
+    "bloque-2": {
+      "color": "text",
+      "box": [
+        74,
+        46,
+        18,
+        0.75
+      ]
+    },
+    "time": {
+      "box": [
+        27,
+        41,
+        46,
+        11
+      ],
+      "shadow": 8,
+      "outline": 0,
+      "font": "NVDisplay",
+      "color": "text",
+      "minimum": 0.53,
+      "maximum": 2.2,
+      "spacing": 8
+    },
+    "place": {
+      "box": [
+        9,
+        53,
+        82,
+        32
+      ],
+      "shadow": 0,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "accent",
+      "ink": "#f1ddd0"
+    }
+  },
+  "add": [
+    {
+      "type": "gradient",
+      "stops": [
+        [
+          0,
+          "ink",
+          "99"
+        ],
+        [
+          0.18,
+          "ink",
+          "00"
+        ],
+        [
+          0.81,
+          "ink",
+          "00"
+        ],
+        [
+          1,
+          "ink",
+          "99"
+        ]
+      ],
+      "vertical": false,
+      "id": "vineta"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        9.7,
+        54.52,
+        82,
+        32
+      ],
+      "align": "center",
+      "shadow": 11,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "shadow",
+      "ink": "#f1ddd0",
+      "emphasis": "shadow",
+      "id": "lugar-fx-0"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        9.641666666666666,
+        54.39333333333333,
+        82,
+        32
+      ],
+      "align": "center",
+      "shadow": 0,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "shadow",
+      "ink": "#f1ddd0",
+      "emphasis": "shadow",
+      "id": "lugar-fx-1"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        9.583333333333334,
+        54.266666666666666,
+        82,
+        32
+      ],
+      "align": "center",
+      "shadow": 0,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "shadow",
+      "ink": "#f1ddd0",
+      "emphasis": "shadow",
+      "id": "lugar-fx-2"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        9.525,
+        54.14,
+        82,
+        32
+      ],
+      "align": "center",
+      "shadow": 0,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "shadow",
+      "ink": "#f1ddd0",
+      "emphasis": "shadow",
+      "id": "lugar-fx-3"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        9.466666666666667,
+        54.013333333333335,
+        82,
+        32
+      ],
+      "align": "center",
+      "shadow": 0,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "shadow",
+      "ink": "#f1ddd0",
+      "emphasis": "shadow",
+      "id": "lugar-fx-4"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        9.408333333333333,
+        53.88666666666666,
+        82,
+        32
+      ],
+      "align": "center",
+      "shadow": 0,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "shadow",
+      "ink": "#f1ddd0",
+      "emphasis": "shadow",
+      "id": "lugar-fx-5"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        9.35,
+        53.76,
+        82,
+        32
+      ],
+      "align": "center",
+      "shadow": 0,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "shadow",
+      "ink": "#f1ddd0",
+      "emphasis": "shadow",
+      "id": "lugar-fx-6"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        9.291666666666666,
+        53.63333333333333,
+        82,
+        32
+      ],
+      "align": "center",
+      "shadow": 0,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "shadow",
+      "ink": "#f1ddd0",
+      "emphasis": "shadow",
+      "id": "lugar-fx-7"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        9.233333333333333,
+        53.50666666666667,
+        82,
+        32
+      ],
+      "align": "center",
+      "shadow": 0,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "shadow",
+      "ink": "#f1ddd0",
+      "emphasis": "shadow",
+      "id": "lugar-fx-8"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        9.175,
+        53.38,
+        82,
+        32
+      ],
+      "align": "center",
+      "shadow": 0,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "shadow",
+      "ink": "#f1ddd0",
+      "emphasis": "shadow",
+      "id": "lugar-fx-9"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        9.116666666666667,
+        53.25333333333333,
+        82,
+        32
+      ],
+      "align": "center",
+      "shadow": 0,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "shadow",
+      "ink": "#f1ddd0",
+      "emphasis": "shadow",
+      "id": "lugar-fx-10"
+    },
+    {
+      "type": "text",
+      "field": "place",
+      "box": [
+        9.058333333333334,
+        53.126666666666665,
+        82,
+        32
+      ],
+      "align": "center",
+      "shadow": 0,
+      "outline": 1,
+      "font": "NVHeavy",
+      "maximum": 2.2,
+      "minimum": 0.53,
+      "spacing": 5,
+      "color": "shadow",
+      "ink": "#f1ddd0",
+      "emphasis": "shadow",
+      "id": "lugar-fx-11"
+    },
+    {
+      "type": "paper",
+      "whenDetail": "texture",
+      "color": "#ffffff",
+      "blend": "multiply",
+      "id": "acabado-fx-0"
+    },
+    {
+      "type": "stroke",
+      "whenDetail": "texture",
+      "stroke": "M0 624l8 1M1241 512l1 0M129 533l1 0M151 96l1 0M747 136l1 0M279 536l1 0M357 704l1 1M766 599l1 0M364 134l1 0M605 321l1 0M525 570l1 0M545 221l1 0M635 289l1 1M249 282l1 0M1208 490l1 0M257 511l1 0M967 169l1 0M185 293l1 0M1263 481l1 1M662 101l1 0M453 531l1 0M1118 76l6 0M474 528l1 0M115 105l1 0M461 486l1 1M1020 123l1 0M374 115l1 0M1 153l1 0M820 173l1 0M604 480l1 0M131 579l1 1M647 199l1 0M1084 257l1 0M86 524l1 0M673 153l1 0M322 584l1 0M768 132l1 1M1044 614l1 0M225 358l1 0M805 459l1 0M751 340l1 0M160 211l1 0M307 604l8 1M1122 452l1 0M427 711l1 0M1268 627l1 0M385 177l1 0M173 694l1 0M473 633l1 1M400 451l1 0M765 495l1 0M193 496l1 0M285 557l1 0M568 250l1 0M879 374l1 1M1225 85l1 0M198 656l1 0M1115 319l1 0M1057 263l1 0M204 79l1 0M420 715l1 1M337 505l1 0M1122 499l1 0M958 589l2 0M719 151l1 0M352 249l1 0M627 330l1 1M929 206l1 0M1067 252l1 0M739 346l1 0M489 89l1 0M316 648l1 0M420 54l1 1M216 403l1 0M848 281l1 0M1039 203l1 0M881 69l1 0M0 513l1 0M217 452l1 1M517 374l1 0M63 260l1 0M998 183l1 0M72 130l1 0M1093 553l1 0M525 0l6 1M662 261l1 0M1278 703l1 0M1083 671l1 0M940 670l1 0M604 79l1 0M1234 104l1 1M806 183l1 0M1090 314l1 0M922 154l1 0M319 695l1 0M131 144l1 0M526 183l1 1M657 354l1 0M1256 377l1 0M401 357l1 0M902 637l1 0M43 595l1 0M408 243l1 1M554 202l1 0M0 117l1 0M612 451l2 0M567 508l1 0M1002 305l1 0M182 296l1 1M507 65l1 0M901 169l1 0M490 659l1 0M48 670l1 0M161 108l1 0M848 436l1 1M1247 362l1 0M873 30l1 0M788 194l1 0M382 609l1 0M653 594l1 0M1238 492l1 1M419 579l1 0M28 23l1 0M785 656l1 0M1036 328l1 0M322 130l1 0M761 682l2 1M847 358l1 0M31 193l1 0M376 657l1 0M1153 719l1 0M494 165l1 0M75 305l1 1M1230 439l1 0M651 535l1 0M3 454l1 0M562 127l1 0M535 70l1 0M486 21l1 1M422 35l1 0M936 170l1 0M697 467l1 0M1070 398l1 0M659 463l1 0M973 85l1 1M620 541l1 0M520 547l1 0M1099 556l4 0M113 96l1 0M511 572l1 0M1144 248l1 1M275 335l1 0M633 544l1 0M253 7l1 0M374 707l1 0M1225 596l1 0M116 434l1 1M438 498l1 0M9 400l1 0M636 547l1 0M216 677l1 0M738 502l1 0M693 384l1 1M778 251l1 0M427 644l1 0M870 284l1 0M1095 14l1 0M20 690l1 0M855 688l1 1M1006 646l1 0M46 96l1 0M601 624l1 0M523 360l1 0M722 571l1 0M923 31l1 1M440 490l1 0M708 104l1 0M1011 149l1 0M1229 622l1 0M1143 92l1 0M290 488l1 1M1104 167l1 0M1045 682l1 0M201 136l1 0M199 395l1 0M1040 494l1 0M947 246l1 1M1142 240l1 0M201 245l1 0M1224 24l4 0M1242 451l1 0M189 168l1 0M815 132l1 1M606 92l1 0M537 709l1 0M350 139l1 0M492 176l1 0M1190 266l1 0M242 547l1 1M493 342l1 0M442 605l1 0M352 509l1 0M211 32l1 0M785 669l1 0M997 712l1 1M1116 488l1 0M1171 172l1 0M665 404l1 0M742 609l1 0M945 271l1 0M259 182l2 1M658 49l1 0M78 488l1 0M110 697l1 0M149 229l1 0M437 97l1 0M1077 228l1 1M681 10l1 0M1236 719l1 0M924 346l1 0M844 328l1 0M382 148l1 0M12 34l1 1M746 220l1 0M896 59l1 0M285 35l1 0M182 510l1 0M919 542l1 0M798 225l1 1M964 148l1 0M304 161l1 0M654 126l8 0M67 312l1 0M1134 676l1 0M735 9l1 1M123 700l1 0M367 337l1 0M715 184l1 0M393 329l1 0M637 520l1 0M1101 159l1 1M0 248l1 0M679 145l1 0M1044 105l1 0M1042 535l1 0M406 465l1 0M206 100l1 1M680 655l1 0M976 355l1 0M797 85l1 0M1170 704l1 0M1048 478l1 0M1230 510l3 1M1262 245l1 0M268 404l1 0M535 275l1 0M199 220l1 0M224 359l1 0M641 430l1 1M436 563l1 0M985 503l1 0M554 433l1 0M745 341l1 0M1181 111l1 0M1141 99l1 1M815 492l1 0M137 288l1 0M436 186l1 0M70 686l1 0M1142 284l1 0M773 293l1 1M508 692l1 0M1072 621l1 0M1147 53l5 0M611 519l1 0M1131 4l1 0M863 370l1 1M955 687l1 0M24 236l1 0M967 118l1 0M1276 8l1 0M788 308l1 0M230 86l1 1M1083 427l1 0M937 657l1 0M830 690l1 0M571 2l1 0M425 303l1 0M461 617l1 1M1051 617l1 0M711 626l1 0M1124 136l1 0M866 270l1 0M867 383l1 0M861 274l3 1M274 272l1 0M203 409l1 0M374 639l1 0M178 216l1 0M877 236l1 0M1279 305l1 1M776 97l1 0M475 622l1 0M202 321l1 0M341 273l1 0M218 624l1 0M1137 321l1 1M248 422l1 0M1089 671l1 0M1193 382l1 0M992 338l1 0M125 381l1 0M627 656l1 1M847 229l1 0M615 402l1 0M217 26l2 0M1140 701l1 0M498 540l1 0M665 513l1 1M90 411l1 0M249 596l1 0M991 507l1 0M160 689l1 0M352 606l1 0M1079 74l1 1M1058 574l1 0M579 148l1 0M104 144l1 0M82 491l1 0M243 701l1 0M731 148l1 1M520 619l1 0M1053 175l1 0M510 667l1 0M922 544l1 0M15 187l1 0M1000 155l2 1M1244 83l1 0M321 79l1 0M848 609l1 0M871 435l1 0M388 430l1 0M914 230l1 1M190 567l1 0M420 428l1 0M747 43l1 0M219 655l1 0M404 621l1 0M380 50l1 1M1236 122l1 0M534 68l1 0M782 435l1 0M723 710l1 0M9 39l1 0M1009 56l1 1M17 541l1 0M366 551l1 0M302 291l3 0M31 452l1 0M915 511l1 0M383 76l1 1M1242 35l1 0M275 276l1 0M658 374l1 0M404 203l1 0M387 76l1 0M228 453l1 1M240 557l1 0M410 172l1 0M962 395l1 0M524 713l1 0M192 710l1 0M446 500l1 1M418 539l1 0M1268 23l1 0M671 171l1 0M73 149l1 0M1223 354l1 0M301 36l8 1M253 427l1 0M1000 1l1 0M1157 97l1 0M668 230l1 0M105 501l1 0M886 182l1 1M125 293l1 0M288 96l1 0M273 15l1 0M441 354l1 0M408 129l1 0M207 519l1 1M412 633l1 0M328 123l1 0M913 287l1 0M51 323l1 0M992 389l1 0M582 517l1 1M753 366l1 0M17 356l1 0M768 380l6 0M350 378l1 0M380 233l1 0M1226 303l1 1M726 693l1 0M1045 59l1 0M631 335l1 0M643 123l1 0M641 719l1 0M235 696l1 1M200 317l1 0M645 606l1 0M386 484l1 0M278 580l1 0M596 77l1 0M338 147l1 1M795 294l1 0M1012 279l1 0M1111 518l1 0M575 650l1 0M866 350l1 0M522 370l1 1M523 50l1 0M1244 706l1 0M131 591l1 0M815 603l1 0M421 569l1 0M337 394l1 1M384 208l1 0M857 11l1 0M798 104l1 0M262 641l1 0M646 574l1 0M1062 596l1 1M1153 304l1 0M412 255l1 0M1084 255l1 0M962 464l1 0M1178 620l1 0M722 692l1 1M299 296l1 0M472 477l1 0M462 566l6 0M782 463l1 0M426 203l1 0M264 50l1 1M169 80l1 0M953 556l1 0M981 608l1 0M771 346l1 0M1026 682l1 0M1206 552l1 1M1237 461l1 0M546 295l1 0M964 489l1 0M480 621l1 0M50 438l1 0M199 417l1 1M262 586l1 0M1090 527l1 0M628 683l1 0M980 456l1 0M81 606l1 0M901 164l5 1M1034 471l1 0M170 165l1 0M1209 10l1 0M1110 330l1 0M63 495l1 0M1247 610l1 1M1112 443l1 0M1068 365l1 0M470 241l1 0M895 68l1 0M259 580l1 0M452 227l1 1M809 609l1 0M1244 636l1 0M532 19l1 0M1013 671l1 0M1011 412l1 0M1237 115l1 1M470 694l1 0M302 154l1 0M432 282l8 0M785 229l1 0M599 597l1 0M345 292l1 1M674 719l1 0M1066 56l1 0M848 99l1 0M1035 186l1 0M37 670l1 0M369 43l1 1M39 612l1 0M624 171l1 0M885 199l1 0M1 10l1 0M337 589l1 0M321 139l1 1M1 459l1 0M922 340l1 0M419 157l1 0M698 245l1 0M482 379l1 0M507 142l6 1M1259 159l1 0M722 19l1 0M83 102l1 0M98 344l1 0M661 593l1 0M102 31l1 1M50 194l1 0M828 505l1 0M733 514l1 0M56 186l1 0M1217 622l1 0M668 526l1 1M276 52l1 0M991 368l1 0M727 192l1 0M879 344l1 0M487 297l1 0M959 194l1 1M394 349l1 0M960 713l1 0M726 682l8 0M569 289l1 0M1068 652l1 0M1222 256l1 1M1084 439l1 0M839 357l1 0M1271 586l1 0M1033 185l1 0M354 604l1 0M1249 576l1 1M558 466l1 0M227 638l1 0M1111 218l1 0M531 318l1 0M1014 207l1 0M948 509l1 1M1220 544l1 0M668 64l1 0M933 438l1 0M1154 39l1 0M286 277l1 0M1182 613l7 1M426 380l1 0M1171 324l1 0M106 504l1 0M455 194l1 0M1040 220l1 0M235 425l1 1M412 159l1 0M348 599l1 0M864 485l1 0M304 81l1 0M283 574l1 0M191 688l1 1M329 473l1 0M1064 44l1 0M713 6l1 0M982 344l1 0M1018 508l1 0M1096 288l1 1M33 708l1 0M204 523l1 0M301 181l2 0M999 78l1 0M45 661l1 0M533 5l1 1M214 395l1 0M1061 523l1 0M412 465l1 0M794 461l1 0M655 474l1 0M1056 670l1 1M881 477l1 0M645 553l1 0M800 705l1 0M819 491l1 0M394 220l1 0M11 436l1 1M825 321l1 0M1200 673l1 0M875 165l1 0M895 161l1 0M823 300l1 0M986 122l2 1M1264 356l1 0M70 217l1 0M227 718l1 0M70 60l1 0M1062 627l1 0M1041 379l1 1M1048 168l1 0M546 41l1 0M728 116l1 0M667 598l1 0M1279 669l1 0M1026 268l1 1M704 199l1 0M112 139l1 0M1078 422l1 0M1231 374l1 0M879 551l1 0M936 681l1 1M595 444l1 0M122 485l1 0M97 643l7 0M24 299l1 0M934 50l1 0M181 562l1 1M810 648l1 0M116 375l1 0M92 433l1 0M969 486l1 0M234 233l1 0M210 617l1 1M555 206l1 0M3 108l1 0M546 196l1 0M609 49l1 0M1233 358l1 0M414 103l1 1M483 112l1 0M314 92l1 0M112 122l1 0M713 85l1 0M61 521l1 0M449 301l5 1M13 164l1 0M1046 330l1 0M270 429l1 0M1006 535l1 0M135 553l1 0M404 229l1 1M98 651l1 0M415 592l1 0M756 719l1 0M1237 316l1 0M1205 341l1 0M464 163l1 1M108 225l1 0M588 214l1 0M11 478l1 0M635 443l1 0M694 379l1 0M546 690l1 1M486 81l1 0M192 267l1 0M143 407l3 0M539 206l1 0M486 382l1 0M627 650l1 1M826 397l1 0M361 530l1 0M279 514l1 0M622 336l1 0M1237 510l1 0M1144 245l1 1M763 491l1 0M41 17l1 0M1071 380l1 0M1180 147l1 0M736 339l1 0M127 24l1 1M449 624l1 0M331 488l1 0M74 164l1 0",
+      "thickness": 1.3,
+      "color": "text",
+      "opacity": 0.38,
+      "id": "acabado-fx-1"
+    },
+    {
+      "type": "stroke",
+      "whenDetail": "texture",
+      "stroke": "M752 53l6 1M425 613l1 0M905 413l1 0M250 337l1 0M1235 188l1 0M979 644l1 0M414 430l1 1M401 28l1 0M743 203l1 0M10 670l1 0M1146 107l1 0M618 719l1 0M159 382l1 1M418 178l1 0M163 192l1 0M566 21l1 0M1203 33l1 0M447 170l1 0M115 90l1 1M1140 503l1 0M364 444l1 0M299 329l1 0M170 101l1 0M669 425l1 0M419 522l1 1M1222 105l1 0M1236 200l1 0M1114 334l1 0M263 338l1 0M598 90l1 0M1092 465l1 1M581 392l1 0M387 428l1 0M153 25l1 0M466 548l1 0M847 59l1 0M1130 80l1 1M1009 572l1 0M1010 182l1 0M493 14l1 0M170 471l1 0M733 222l1 0M582 628l3 1M487 705l1 0M96 462l1 0M998 127l1 0M193 589l1 0M1211 151l1 0M336 111l1 1M81 467l1 0M273 12l1 0M605 320l1 0M495 674l1 0M1201 573l1 0M500 607l1 1M1273 694l1 0M1123 79l1 0M904 591l1 0M1078 523l1 0M12 182l1 0M172 110l1 1M242 653l1 0M590 136l1 0M437 314l1 0M33 662l1 0M57 526l1 0M365 283l1 1M510 643l1 0M165 123l1 0M833 252l1 0M326 265l1 0M59 44l1 0M1266 527l1 1M998 254l1 0M1181 86l1 0M592 222l1 0M703 399l1 0M70 111l1 0M965 301l1 1M240 713l1 0M583 231l1 0M825 367l1 0M1033 454l1 0M50 269l1 0M736 78l6 1M1199 480l1 0M1121 58l1 0M747 502l1 0M452 618l1 0M949 115l1 0M1012 525l1 1M1208 449l1 0M570 163l1 0M989 200l1 0M114 93l1 0M940 20l1 0M20 61l1 1M400 133l1 0M251 131l1 0M1140 631l1 0M187 329l1 0M111 122l1 0M423 98l1 1M957 381l1 0M269 663l1 0M885 468l7 0M1263 353l1 0M551 498l1 0M1218 373l1 1M941 241l1 0M214 334l1 0M1061 505l1 0M22 557l1 0M297 282l1 0M988 208l1 1M1014 530l1 0M1085 522l1 0M486 300l1 0M408 544l1 0M581 491l1 0M1030 223l1 1M1229 33l1 0M1124 441l1 0M450 51l1 0M984 35l1 0M46 708l1 0M1166 333l1 1M289 501l1 0M197 339l1 0M395 570l1 0M493 576l1 0M60 711l1 0M215 36l1 1M580 308l1 0M351 67l1 0M86 119l1 0M899 425l1 0M236 585l1 0M594 87l1 1M879 590l1 0M1106 587l1 0M527 332l1 0M426 427l1 0M1191 366l1 0M1200 241l1 1M1254 78l1 0M1161 599l1 0M117 240l8 0M764 500l1 0M496 15l1 0M841 180l1 1M1170 0l1 0M277 47l1 0M986 6l1 0M1213 178l1 0M845 244l1 0M185 241l1 1M538 216l1 0M949 355l1 0M1275 40l1 0M40 286l1 0M323 619l1 0M1000 67l1 1M883 58l1 0M69 196l1 0M864 199l1 0M654 247l1 0M766 47l1 0M1279 13l7 1M322 543l1 0M1126 361l1 0M50 663l1 0M1048 535l1 0M1068 75l1 0M775 130l1 1M1041 189l1 0M1102 150l1 0M853 621l1 0M941 602l1 0M415 133l1 0M565 429l1 1M404 214l1 0M62 638l1 0M283 4l1 0M708 298l1 0M84 280l1 0M391 246l1 1M329 144l1 0M457 662l1 0M179 124l2 0M635 83l1 0M396 56l1 0M1110 366l1 1M398 319l1 0M960 286l1 0M194 169l1 0M551 486l1 0M837 390l1 0M843 487l1 1M714 74l1 0M491 653l1 0M919 395l1 0M319 634l1 0M789 121l1 0M1 250l1 1M509 579l1 0M159 505l1 0M735 101l1 0M426 250l1 0M1231 138l1 0M271 137l3 1M1206 655l1 0M493 434l1 0M399 681l1 0M650 481l1 0M196 717l1 0M351 604l1 1M389 230l1 0M684 521l1 0M942 156l1 0M1148 339l1 0M6 707l1 0M642 523l1 1M857 391l1 0M656 505l1 0M1044 353l1 0M696 678l1 0M581 497l1 0M88 625l1 1M864 316l1 0M185 502l1 0M1098 520l1 0M564 689l1 0M1181 0l1 0M699 688l1 1M168 476l1 0M690 329l1 0M611 628l1 0M779 231l1 0M635 110l1 0M1207 542l1 1M1199 321l1 0M1061 674l1 0M37 285l1 0M748 392l1 0M412 340l1 0M346 529l1 1M296 304l1 0M313 593l1 0M1235 258l1 0M1190 233l1 0M893 385l1 0M443 111l2 1M1045 111l1 0M102 106l1 0M976 506l1 0M240 415l1 0M514 30l1 0M198 407l1 1M931 393l1 0M652 13l1 0M135 48l1 0M581 339l1 0M508 160l1 0M1243 545l1 1M62 108l1 0M114 394l1 0M20 31l1 0M1185 625l1 0M56 321l1 0M1198 37l1 1M1067 466l1 0M351 656l1 0M1002 499l1 0M36 699l1 0M264 272l1 0M1156 109l1 1M572 662l1 0M282 565l1 0M1062 289l1 0M30 376l1 0M805 425l1 0M138 220l1 1M212 16l1 0M284 146l1 0M350 527l1 0M658 463l1 0M1261 601l1 0M1233 509l1 1M270 573l1 0M841 306l1 0M1072 80l1 0M368 309l1 0M1203 32l1 0M266 103l1 1M136 373l1 0M617 50l1 0M721 468l1 0M701 590l1 0M1143 684l1 0M877 14l1 1M1049 89l1 0M689 533l1 0M943 378l1 0M484 179l1 0M817 555l1 0M376 5l1 1M529 135l1 0M655 608l1 0M263 82l1 0M1009 17l1 0M1048 593l1 0M913 66l1 1M1180 552l1 0M630 636l1 0M1250 170l8 0M166 331l1 0M388 578l1 0M671 611l1 1M1255 215l1 0M701 685l1 0M145 648l1 0M570 408l1 0M210 469l1 0M632 610l1 1M565 555l1 0M957 157l1 0M807 21l1 0M1017 99l1 0M177 9l1 0M833 203l1 1M808 254l1 0M354 28l1 0M648 247l1 0M873 221l1 0M326 645l1 0M895 238l8 1M236 127l1 0M1073 119l1 0M932 215l1 0M623 714l1 0M742 421l1 0M739 271l1 1M114 55l1 0M0 208l1 0M149 277l1 0M432 647l1 0M194 682l1 0M864 71l1 1M122 14l1 0M180 227l1 0M1051 60l1 0M324 297l1 0M1163 309l1 0M178 445l1 1M808 463l1 0M842 625l1 0M671 184l5 0M1244 691l1 0M1206 57l1 0M275 269l1 1M838 661l1 0M339 94l1 0M241 485l1 0M441 592l1 0M91 141l1 0M294 482l1 1M863 677l1 0M585 362l1 0M509 458l1 0M314 138l1 0M96 391l1 0M448 621l1 1M140 92l1 0M279 195l1 0M515 576l1 0M1160 502l1 0M152 613l1 0M86 504l7 1M1019 659l1 0M632 202l1 0M1212 695l1 0M947 303l1 0M1243 374l1 0M426 212l1 1M1152 416l1 0M329 690l1 0M353 353l1 0M1123 156l1 0M571 338l1 0M849 169l1 1M1123 380l1 0M1024 185l1 0M168 73l1 0M950 83l1 0M933 605l1 0M339 322l1 1M640 133l1 0M472 204l1 0M116 485l1 0M295 506l1 0M517 371l1 0M947 647l1 1M563 646l1 0M754 578l1 0M923 549l1 0M1011 117l1 0M310 70l1 0M694 254l1 1M1117 190l1 0M198 84l1 0M128 556l1 0M1091 46l1 0M399 245l1 0M186 11l1 1M1023 467l1 0M60 429l1 0M434 20l1 0M1257 82l1 0M273 713l1 0M85 506l8 1M1110 462l1 0M653 267l1 0M710 68l1 0M531 674l1 0M484 277l1 0M1212 507l1 1M242 390l1 0M275 24l1 0M111 679l1 0M127 291l1 0M841 185l1 0M393 359l1 1M1022 153l1 0M100 397l1 0M450 296l1 0M467 239l1 0M900 201l1 0M318 702l1 1M830 104l1 0M636 102l1 0M159 227l1 0M1039 27l1 0M561 383l1 0M1245 294l1 1M820 541l1 0M313 362l1 0M976 659l1 0M165 591l1 0M398 345l1 0M1079 320l1 1M443 60l1 0M694 53l1 0M1043 357l1 0M353 574l1 0M91 452l1 0M864 492l1 1M1166 621l1 0M80 278l1 0M1106 45l1 0M1265 125l1 0M5 420l1 0M1152 343l1 1M500 205l1 0M568 323l1 0M950 587l1 0M1059 236l1 0M500 60l1 0M1161 359l1 1M1053 709l1 0M469 116l1 0M1231 469l1 0M949 298l1 0M331 579l1 0M1268 18l1 1M685 625l1 0M446 375l1 0M1135 283l1 0M706 82l1 0M708 32l1 0M584 486l1 1M1230 333l1 0M766 664l1 0M691 371l1 0M1122 663l1 0M792 512l1 0M569 160l1 1M1236 428l1 0M189 505l1 0M55 669l1 0M367 329l1 0M1073 58l1 0M79 432l1 1M322 511l1 0M1193 27l1 0M226 77l1 0M589 272l1 0M511 135l1 0M1185 140l1 1M931 508l1 0M224 695l1 0M614 552l1 0M632 249l1 0M232 643l1 0M715 538l1 1M482 568l1 0M466 107l1 0M330 584l1 0M1025 513l1 0M91 379l1 0M102 644l1 1M546 191l1 0M548 387l1 0M564 298l1 0M469 417l1 0M41 253l1 0M1104 69l1 1M60 278l1 0M902 628l1 0M847 249l1 0M940 546l1 0M818 512l1 0M563 441l1 1M662 439l1 0M325 306l1 0M622 479l6 0M563 587l1 0M426 315l1 0M874 6l1 1M123 479l1 0M680 549l1 0M394 655l1 0M1258 357l1 0M917 14l1 0M816 341l1 1M1224 596l1 0M566 517l1 0M879 558l1 0M97 276l1 0M472 623l1 0M535 439l1 1M183 398l1 0M335 603l1 0M787 437l1 0M61 31l1 0M901 400l1 0M693 175l8 1M109 53l1 0M650 538l1 0M616 246l1 0M971 555l1 0M323 362l1 0M1211 444l1 1M257 145l1 0M307 378l1 0M802 254l1 0M1065 41l1 0M496 445l1 0M730 186l1 1M1093 291l1 0M675 421l1 0M1173 251l1 0M326 423l1 0M415 523l1 0M1137 411l1 1M1150 700l1 0M1099 319l1 0M314 707l3 0M692 428l1 0M80 40l1 0M1255 504l1 1M208 647l1 0M985 415l1 0M357 617l1 0M520 444l1 0M435 100l1 0M110 145l1 1M1274 312l1 0M1183 537l1 0M204 276l1 0M913 572l1 0M960 235l1 0M1005 404l1 1M505 386l1 0M610 289l1 0M681 429l1 0M118 91l1 0M856 547l1 0M570 665l5 1M821 532l1 0M916 345l1 0M601 248l1 0M951 15l1 0M255 169l1 0M597 271l1 1M273 614l1 0M668 115l1 0M1012 189l1 0M473 126l1 0M597 661l1 0M335 307l1 1M546 589l1 0M646 83l1 0M1013 321l1 0M1116 566l1 0M1008 500l1 0M1127 266l1 1M121 50l1 0M96 243l1 0M783 314l1 0M1147 706l1 0M938 42l1 0M1139 466l1 1M252 528l1 0M845 303l1 0M1211 624l1 0M484 349l1 0M65 644l1 0M622 512l1 1M1173 632l1 0M738 650l1 0M1253 200l1 0M1026 60l1 0M952 677l1 0M552 117l1 1M323 44l1 0M1275 181l1 0M716 454l1 0M37 433l1 0M979 644l1 0M952 198l4 1M993 616l1 0M340 173l1 0M1161 472l1 0M24 207l1 0M344 167l1 0M535 701l1 1M349 275l1 0M1191 184l1 0M362 319l1 0M1052 225l1 0M727 346l1 0M204 646l1 1M470 203l1 0M767 30l1 0M792 194l1 0M150 283l1 0M731 411l1 0M528 452l1 1M355 39l1 0M1165 60l1 0M790 673l1 0M731 232l1 0M119 162l1 0M256 45l1 1M849 435l1 0M1153 382l1 0M611 421l1 0M677 250l1 0M774 688l1 0M1277 266l1 1M1116 665l1 0M440 387l1 0M782 211l1 0M476 690l1 0M985 180l1 0M1236 681l1 1M993 15l1 0M103 58l1 0M692 540l1 0",
+      "thickness": 1.3,
+      "color": "ink",
+      "opacity": 0.38,
+      "id": "acabado"
+    }
+  ],
+  "order": [
+    "scene",
+    "gradient",
+    "vineta",
+    "block",
+    "bloque-2",
+    "time",
+    "lugar-fx-0",
+    "lugar-fx-1",
+    "lugar-fx-2",
+    "lugar-fx-3",
+    "lugar-fx-4",
+    "lugar-fx-5",
+    "lugar-fx-6",
+    "lugar-fx-7",
+    "lugar-fx-8",
+    "lugar-fx-9",
+    "lugar-fx-10",
+    "lugar-fx-11",
+    "place",
+    "acabado-fx-0",
+    "acabado-fx-1",
+    "acabado"
+  ],
+  "guide": {
+    "description": "Una bandera roja rompe el cielo en gris. El nombre de la ciudad ocupa todo el pie. El foco visual aparece sobre dos líneas de cierre de distinta escala.",
+    "useIf": "La escena documentada representa un desenlace y el lugar se identifica sin más texto.",
+    "avoidIf": "El supuesto desenlace exagera lo ocurrido o la acción queda detrás del texto.",
+    "adaptation": "El cierre es editorial. La imagen recreada no acredita una fecha. Si la historia abarca varios días sustituye la línea de tiempo por el periodo correcto. Deja la acción sobre la línea corta. Reserva la zona inferior para el nombre y evita tapar el gesto. Recreación documental en blanco y negro, grano de película, volumen y negros profundos. Distingue el sujeto con luz de borde y deja el color para las señales de la composición.",
+    "images": {
+      "scene": {
+        "variable": "inputs.images.scene",
+        "background": "Imagen opaca de borde a borde en JPG, PNG o WebP. Evita franjas y marcos añadidos.",
+        "search": "Panorámica de una azotea con un hito rojo reconocible en el tercio superior. La zona baja debe tener sombra y poca actividad.",
+        "query": "[sujeto del episodio] vista completa archivo monocromo",
+        "framing": "Caja en porcentajes del lienzo, desde la esquina superior izquierda. X 0 %, Y 0 %, ancho 100 %, alto 100 %. Se ajusta para cubrir la caja.",
+        "rejectIf": "El punto focal se pierde en el titular o aparece un elemento fuera de época.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "generation": {
+          "name": "Ilustración editorial",
+          "criterion": "Ilustra el tema con referentes verificados. Si el episodio presenta pruebas o una identidad real, utiliza material documentado y distingue las recreaciones.",
+          "variables": [
+            "sujeto del episodio"
+          ],
+          "instruction": "Recreación documental en blanco y negro, grano de película, volumen y negros profundos. Distingue el sujeto con luz de borde y deja el color para las señales de la composición. Prepara una sola capa de [sujeto del episodio]. Panorámica de una azotea con un hito rojo reconocible en el tercio superior. La zona baja debe tener sombra y poca actividad. Imagen opaca de borde a borde en JPG, PNG o WebP. Evita franjas y marcos añadidos. Tamaño objetivo de 1280 × 720 px. Deja los textos, fechas y rótulos al motor. Sin marcas de agua ni collages.",
+          "correct": "Desplaza el foco hacia el hueco libre. Simplifica los detalles que compiten con las letras y prueba en gris."
+        }
+      }
+    },
+    "texts": {
+      "time": {
+        "content": "Momento, circunstancia o primera línea del lema.",
+        "suggestedMaxCharacters": 18
+      },
+      "place": {
+        "content": "Lugar o remate del título, en una o dos palabras.",
+        "suggestedMaxCharacters": 14
+      }
+    },
+    "colors": {
+      "text": "Luz o letra clara sobre tinta oscura.",
+      "accent": "Única señal de color intenso. Comprueba el contraste en móvil.",
+      "ink": "Sombra más profunda y contraste del titular claro.",
+      "shadow": "Sombra del rojo para el volumen."
+    },
+    "checkAt320px": "Deja la acción sobre la línea corta. Reserva la zona inferior para el nombre y evita tapar el gesto. Comprueba la lectura en silencio y simula el indicador de duración de YouTube en la esquina inferior derecha.",
+    "decision": {
+      "requirement": "La escena documentada representa un desenlace y el lugar se identifica sin más texto.",
+      "correction": "El cierre es editorial. La imagen recreada no acredita una fecha. Si la historia abarca varios días sustituye la línea de tiempo por el periodo correcto.",
+      "alternative": {
+        "id": "frontline-briefing-symbol",
+        "condition": "Elige esta alternativa si un emblema o una forma identifica el tema por sí sola."
+      }
+    },
+    "category": "NodeVisual",
+    "design": "Frontline Briefing",
+    "origin": {
+      "id": "last-day",
+      "name": "El último día"
+    },
+    "slug": "frontline-briefing-finale",
+    "variant": "E",
+    "details": {
+      "texture": "Grano y desgaste de impresión"
+    }
+  }
+}

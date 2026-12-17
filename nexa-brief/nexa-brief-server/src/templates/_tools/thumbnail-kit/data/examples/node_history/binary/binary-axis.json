@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "id": "binary-axis",
+    "texts": {
+      "series": "CARTAGO",
+      "year": "218 a. C.",
+      "line1": "ANÍBAL",
+      "line2": "EN ITALIA"
+    },
+    "images": {
+      "map": "assets/samples/sample-19.webp",
+      "portrait": "assets/samples/sample-02.webp"
+    },
+    "framing": {
+      "map": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "portrait": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "frame": true
+    },
+    "colors": {
+      "text": "#f2f2f2",
+      "accent": "#ffffff",
+      "background": "#000000",
+      "secondary": "#151515",
+      "gray": "#8a8a8a",
+      "ink": "#000000"
+    }
+  }
+}

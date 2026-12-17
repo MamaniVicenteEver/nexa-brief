@@ -1,0 +1,139 @@
+{
+  "id": "campaign-rivals",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "map",
+      "type": "image",
+      "field": "map"
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "paper",
+      "torn": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          31
+        ],
+        [
+          0,
+          52
+        ]
+      ]
+    },
+    {
+      "id": "block",
+      "type": "block",
+      "color": "accent",
+      "box": [
+        76,
+        0,
+        24,
+        43
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        78.5,
+        3,
+        18,
+        20
+      ],
+      "color": "text"
+    },
+    {
+      "id": "series",
+      "type": "label",
+      "field": "series",
+      "box": [
+        76,
+        26,
+        23,
+        9
+      ],
+      "color": "#110f0b",
+      "ink": "text"
+    },
+    {
+      "id": "line1",
+      "type": "text",
+      "field": "line1",
+      "box": [
+        4,
+        4,
+        44,
+        16
+      ],
+      "color": "ink",
+      "shadow": 0
+    },
+    {
+      "id": "line2",
+      "type": "text",
+      "field": "line2",
+      "box": [
+        4,
+        23,
+        44,
+        16
+      ],
+      "color": "ink",
+      "shadow": 0
+    },
+    {
+      "id": "year",
+      "type": "label",
+      "field": "year",
+      "box": [
+        3,
+        49,
+        14,
+        11
+      ],
+      "color": "#120f0a",
+      "ink": "text"
+    },
+    {
+      "id": "rival",
+      "type": "image",
+      "field": "rival",
+      "box": [
+        76,
+        38,
+        32,
+        67
+      ],
+      "silhouette": true,
+      "shadow": 15
+    },
+    {
+      "id": "primary",
+      "type": "image",
+      "field": "primary",
+      "box": [
+        41,
+        9,
+        48,
+        93
+      ],
+      "silhouette": true,
+      "shadow": 18
+    }
+  ],
+  "revision": 1
+}

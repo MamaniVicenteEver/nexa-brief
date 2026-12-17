@@ -336,6 +336,8 @@ async def _materialize(row: dict, producer) -> None:
         if motion_revision:
             metadata.update(motion_draft_id=item["video_id"], motion_revision=motion_revision,
                             motion_demo=bool(motion_row.get("original")))
+        if item.get("thumbnail_snapshot"):
+            metadata["thumbnail_snapshot"] = item["thumbnail_snapshot"]
         if item.get("reusable_job_id"):
             metadata.update(reuse_recording_id=item["reusable_job_id"])
         if related:
@@ -393,11 +395,16 @@ async def create_batch(body: RecordingRequest, recorder, producer, *, origin: st
                 video = get_video(candidate.video_id) if candidate.eligible and not motion_revision else None
                 if candidate.eligible and body.overnight and not _supports_overnight(video):
                     raise ValueError(f"No se verificó HyperFrames nocturno para {candidate.title}")
+                from src.core.explainer.static_thumbnails import recording_snapshot
+
+                snapshot = recording_snapshot(video) if video else None
                 items.append({
                     "candidate_id": candidate.candidate_id, "video_id": candidate.video_id,
                     "status": "pending" if video or motion_revision else "excluded", "reason": candidate.reason,
                     "motion_revision": motion_revision,
-                    "reusable_job_id": candidate.reusable_job_id, "revision": recording_revision(video) if video else None,
+                    "reusable_job_id": None if snapshot else candidate.reusable_job_id,
+                    "revision": recording_revision(video) if video else None,
+                    "thumbnail_snapshot": snapshot,
                 })
             now = datetime.now(timezone.utc).isoformat()
             row = {**payload, "batch_id": batch_id, "request_hash": fingerprint,

@@ -982,7 +982,7 @@ def _nodeatlas_cover(folder, fonts, spec):
     return image
 
 
-def compose_youtube_cover(folder, fonts, spec):
+def compose_youtube_cover(folder, fonts, spec, *, image_loader=None):
     """Compose the 16:9 cover directly. Preview and export use this same canvas."""
     layout, params = spec["layout"], spec["params"]
     if layout.get("renderer") == "nodeatlas":
@@ -1013,9 +1013,10 @@ def compose_youtube_cover(folder, fonts, spec):
     text_box = layout["text_box"].copy()
     left_photo = params.get("imageSide") == "left"
     if params.get("image"):
-        media = photo(folder, params["image"])
+        load_image = image_loader or (lambda name: photo(folder, name))
+        media = load_image(params["image"])
         if params.get("imageAfter"):
-            after = photo(folder, params["imageAfter"])
+            after = load_image(params["imageAfter"])
             media = ImageOps.fit(media, (768, 720))
             media.paste(ImageOps.fit(after, (384, 720)), (384, 0))
         focus = params.get("focus") or [0.5, 0.42]

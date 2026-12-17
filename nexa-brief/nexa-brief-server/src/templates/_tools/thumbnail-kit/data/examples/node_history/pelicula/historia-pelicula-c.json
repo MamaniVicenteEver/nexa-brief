@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "id": "historia-pelicula-c",
+    "texts": {
+      "time": "23:30",
+      "place": "ABRIERON EL PASO",
+      "contexto": "BERLÍN  /  1989",
+      "brand": "NODE",
+      "channel": "HISTORY"
+    },
+    "images": {
+      "scene": "assets/samples/binary-bornholmer.jpg",
+      "archive": "assets/samples/gallery-6bfd4f3b81dd964398f4.webp"
+    },
+    "framing": {
+      "scene": {
+        "x": 48,
+        "y": 92,
+        "zoom": 1
+      },
+      "archive": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "colors": {
+      "text": "#fff5da",
+      "accent": "#ff8532",
+      "background": "#110e09",
+      "secondary": "#caaf75",
+      "gray": "#a09270",
+      "ink": "#16120e"
+    }
+  }
+}

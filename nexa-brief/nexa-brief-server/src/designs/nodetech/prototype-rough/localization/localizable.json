@@ -996,6 +996,301 @@
         }
       },
       "notes": "Code is only visual, never executable. Keep punctuation, operators, keywords, line order and intent. Adapt comments and meaningful identifiers when appropriate; preserve historical source verbatim."
+    },
+    "rough.modelDuel": {
+      "source": "designs/rough/components/ai-lab.js",
+      "fields": {
+        "title": {
+          "type": "label",
+          "max_chars": 46,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 44,
+          "translate": true
+        },
+        "left": {
+          "type": "label",
+          "max_chars": 22,
+          "translate": true
+        },
+        "right": {
+          "type": "label",
+          "max_chars": 22,
+          "translate": true
+        },
+        "test": {
+          "type": "label",
+          "max_chars": 27,
+          "translate": true
+        },
+        "first": {
+          "type": "label",
+          "max_chars": 32,
+          "translate": true
+        },
+        "second": {
+          "type": "label",
+          "max_chars": 32,
+          "translate": true
+        },
+        "takeaway": {
+          "type": "label",
+          "max_chars": 46,
+          "translate": true
+        },
+        "focus": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "turn": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        },
+        "resolve": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "rough.agentRun": {
+      "source": "designs/rough/components/ai-lab.js",
+      "fields": {
+        "title": {
+          "type": "label",
+          "max_chars": 46,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 44,
+          "translate": true
+        },
+        "request": {
+          "type": "label",
+          "max_chars": 40,
+          "translate": true
+        },
+        "plan": {
+          "type": "label",
+          "max_chars": 22,
+          "translate": true
+        },
+        "build": {
+          "type": "label",
+          "max_chars": 22,
+          "translate": true
+        },
+        "test": {
+          "type": "label",
+          "max_chars": 22,
+          "translate": true
+        },
+        "result": {
+          "type": "label",
+          "max_chars": 22,
+          "translate": true
+        },
+        "status": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "turn": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        },
+        "resolve": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "rough.evalLoop": {
+      "source": "designs/rough/components/ai-lab.js",
+      "fields": {
+        "title": {
+          "type": "label",
+          "max_chars": 46,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 44,
+          "translate": true
+        },
+        "change": {
+          "type": "label",
+          "max_chars": 26,
+          "translate": true
+        },
+        "test": {
+          "type": "label",
+          "max_chars": 26,
+          "translate": true
+        },
+        "gate": {
+          "type": "label",
+          "max_chars": 26,
+          "translate": true
+        },
+        "outcome": {
+          "type": "label",
+          "max_chars": 36,
+          "translate": true
+        },
+        "decision": {
+          "type": "enum",
+          "max_chars": 0,
+          "translate": false
+        },
+        "turn": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        },
+        "resolve": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "rough.contextLens": {
+      "source": "designs/rough/components/ai-lab.js",
+      "fields": {
+        "title": {
+          "type": "label",
+          "max_chars": 46,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 44,
+          "translate": true
+        },
+        "query": {
+          "type": "label",
+          "max_chars": 30,
+          "translate": true
+        },
+        "file": {
+          "type": "label",
+          "max_chars": 26,
+          "translate": true
+        },
+        "excerpt": {
+          "type": "label",
+          "max_chars": 36,
+          "translate": true
+        },
+        "answer": {
+          "type": "label",
+          "max_chars": 38,
+          "translate": true
+        },
+        "turn": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        },
+        "resolve": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "rough.computeBudget": {
+      "source": "designs/rough/components/ai-lab.js",
+      "fields": {
+        "title": {
+          "type": "label",
+          "max_chars": 46,
+          "translate": true
+        },
+        "source": {
+          "type": "label",
+          "max_chars": 44,
+          "translate": true
+        },
+        "left": {
+          "type": "label",
+          "max_chars": 22,
+          "translate": true
+        },
+        "right": {
+          "type": "label",
+          "max_chars": 22,
+          "translate": true
+        },
+        "a": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        },
+        "b": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        },
+        "unit": {
+          "type": "label",
+          "max_chars": 12,
+          "translate": true
+        },
+        "note": {
+          "type": "label",
+          "max_chars": 47,
+          "translate": true
+        },
+        "turn": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        },
+        "resolve": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
+    },
+    "rough.decision": {
+      "source": "designs/rough/components/ai-lab.js",
+      "fields": {
+        "first": {
+          "type": "label",
+          "max_chars": 25,
+          "translate": true
+        },
+        "second": {
+          "type": "label",
+          "max_chars": 25,
+          "translate": true
+        },
+        "subject": {
+          "type": "label",
+          "max_chars": 35,
+          "translate": true
+        },
+        "turn": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        },
+        "resolve": {
+          "type": "number",
+          "max_chars": 0,
+          "translate": false
+        }
+      }
     }
   },
   "script": {

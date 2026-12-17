@@ -27,6 +27,7 @@ from src.core.agente import designs as design_adapters
 from src.core.agente.designs import atlas_en_mov_catalog as atlas_motion_catalog
 from src.core.agente.designs import docs as design_docs
 from src.core.nodemotion.promo.models import AuthoredPromoPlan
+from src.core.thumbnails import selection as thumbnail_selection
 from src.presentation.api.routers import agent_motion
 from src.presentation.api.routers.explainer import get_producer
 
@@ -89,6 +90,7 @@ class JobRequest(BaseModel):
     image_asset_id: str | None = Field(None, pattern=r"^[A-Za-z0-9_-]{1,128}$")
     video_asset_id: str | None = Field(None, pattern=r"^[A-Za-z0-9_-]{1,128}$")
     promo_plan: AuthoredPromoPlan | None = None
+    thumbnail_recipe_id: str | None = Field(None, pattern=r"^[a-z0-9][a-z0-9-]{0,79}$")
     editions: Literal["all_supported"] | None = None
     edition_actor: str | None = Field(None, pattern=r"^[A-Za-z0-9_.+@:-]{1,200}$")
 
@@ -361,6 +363,12 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
         raise _fail(422, "ERR_INVALID_INPUT", [{"campo": "locale", "problema": "locale is available for Frontline"}])
     if bool(body.editions) != bool(body.edition_actor):
         raise _fail(422, "ERR_INVALID_INPUT")
+    requested_thumbnail = None
+    if body.thumbnail_recipe_id:
+        try:
+            requested_thumbnail = thumbnail_selection.resolve_request(body.category, body.design, body.thumbnail_recipe_id)
+        except ValueError as exc:
+            raise _fail(422, "ERR_INVALID_INPUT", [{"campo": "thumbnail_recipe_id", "problema": str(exc)}]) from exc
     if body.category == agent_motion.CATEGORY:
         if body.editions:
             raise _fail(422, "ERR_INVALID_INPUT")
@@ -418,6 +426,8 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
                                  description=body.details, minutes=minutes, short=short, character=character,
                                  style=body.style, voice=body.voice, **options)
     optional = {key for key in ("locale", "editions", "edition_actor") if getattr(body, key) is None}
+    if body.thumbnail_recipe_id is None:
+        optional.add("thumbnail_recipe_id")
     digest_payload = body.model_dump(by_alias=True, exclude=optional)
     background = {}
     digest = hashlib.sha256(json.dumps(digest_payload, sort_keys=True,
@@ -425,6 +435,8 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
     try:
         if idempotency_key is None:
             record = await go()
+            if requested_thumbnail:
+                await producer._update(record["production_id"], thumbnail_recipe_id=requested_thumbnail)
         else:
             from src.core.explainer import runtime
             async with runtime.named_lock(f"mcp-create-{idempotency_key}"):
@@ -447,7 +459,8 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
                     _, batch = await _persistent_editions(body, producer, record, agent)
                     background = {"edition_batch": {"id": batch["id"], "state": batch["state"]}}
                 if not record.get("mcp_creation_complete"):
-                    await producer._update(record["production_id"], mcp_creation_complete=True)
+                    preference = {"thumbnail_recipe_id": requested_thumbnail} if requested_thumbnail else {}
+                    await producer._update(record["production_id"], mcp_creation_complete=True, **preference)
                     record = producer.get(record["production_id"])
                     if record is None or record.get("mcp_creation_complete") is not True:
                         raise _fail(503, "ERR_UNAVAILABLE")
@@ -459,6 +472,10 @@ async def create_job(body: JobRequest, idempotency_key: Annotated[str | None, He
     except Exception as exc:  # noqa: BLE001
         logger.error("agente_crear_fallo", error=repr(exc)[:300])
         raise _fail(503, "ERR_UNAVAILABLE") from exc
+    if record.get("agente_stage") == "direccion":
+        return {"job_id": record["production_id"], "estado": "processing" if background else "needs_input",
+                "siguiente": "consultar_trabajo" if background else "entregar_direccion",
+                **flow.brief(record, "direccion"), **background}
     return {"job_id": record["production_id"], "estado": "processing" if background else "needs_input", "etapa": "investigacion",
             "siguiente": "consultar_trabajo" if background else "entregar_investigacion",
             **flow.brief(record, "investigacion"), **background}
@@ -489,6 +506,11 @@ async def get_job_instructions(production_id: str) -> dict:
            **flow.brief(record, root=flow.root_of(get_producer(), record))}
     if record["agente_stage"] == "escenas":
         out.update(flow.scene_context(get_producer(), record))
+    if record["agente_stage"] in {"medios", "publicacion"} and flow.publishes_by_stage(record):
+        plan, rows = thumbnail_selection.plan(record["category_path"], record["design"],
+                                              record.get("thumbnail_recipe_id"))
+        if rows:
+            out["thumbnail_plan"] = plan
     if record["agente_stage"] == "medios":
         out["segmentos"] = [{"id": s["id"], "texto": s["text"][:100]} for s in
                             __import__("json").loads((flow.root_of(get_producer(), record) / "assets/script.json").read_text())["segments"]]
@@ -544,6 +566,15 @@ async def get_atlas_component(production_id: str, tipo: str) -> dict:
         }
 
     return await _run_stage(read())
+
+
+@router.post("/jobs/{production_id}/direccion", name="direccion")
+async def submit_direction(production_id: str, body: dict = Body(...)) -> dict:
+    record = _own(production_id)
+    _stage_guard(record, "direccion")
+    fresh = await _run_stage(flow.deliver_direction(get_producer(), record, body))
+    return {"job_id": production_id, "estado": "needs_input", "siguiente": "entregar_investigacion",
+            **flow.brief(fresh, "investigacion")}
 
 
 @router.post("/jobs/{production_id}/investigacion", name="investigacion")
@@ -653,10 +684,11 @@ def list_thumbnail_recipes(production_id: str, scope: Literal["auto", "own", "sh
 
     record = _own(production_id)
     category = record["category_path"].split("/", 1)[0]
-    rows = catalog.scoped_entries(category, record["design"], scope=scope, format=format)
+    plan, rows = thumbnail_selection.plan(category, record["design"], record.get("thumbnail_recipe_id"),
+                                          scope=scope, format=format)
     return {
         "category_id": category, "design_id": record["design"], "scope": scope,
-        "option_count": catalog.option_count(category, record["design"]),
+        **plan,
         "count": len(rows), "recipes": [catalog.agent_entry(row) for row in rows],
     }
 

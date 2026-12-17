@@ -1,0 +1,77 @@
+{
+  "name": "El precio imposible",
+  "format": "16:9",
+  "description": "Una pregunta de tres líneas contrasta un objeto cotidiano con un valor inesperado. La referencia de precio ocupa la línea más grande. Un primer plano iluminado identifica el objeto.",
+  "useIf": "El video investiga una equivalencia económica o cultural sorprendente que puede explicar con contexto.",
+  "avoidIf": "La comparación es inventada, ambigua o ajena al contenido.",
+  "adaptation": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+  "images": {
+    "object": {
+      "variable": "datos.imagenes.objeto",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Primer plano de un único bien u objeto con textura reconocible y una pista discreta de la época.",
+      "query": "[objeto] [época] naturaleza muerta claroscuro sujeto a la derecha fondo oscuro",
+      "framing": "Imagen horizontal. El objeto debe dominar la mitad derecha, con el detalle de identificación sobre el tercio derecho. Deja el 42 % izquierdo oscuro y despejado.",
+      "rejectIf": "El objeto parece otro producto, hay publicidad, etiquetas de precio o compiten varios sujetos.",
+      "targetSizePx": [
+        1920,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "ilustracion",
+        "name": "Generación editorial",
+        "allowGeneration": true,
+        "criterion": "Usa esta opción para ilustrar el relato. Si el video exige mostrar el objeto o suceso exacto, busca una imagen acreditada.",
+        "dependencies": [],
+        "variables": [
+          "bien",
+          "época"
+        ],
+        "instruction": "Naturaleza muerta editorial de [bien] en [época]. Textura nítida e iluminación lateral sobre el objeto a la derecha. Una sola pista de contexto a escala plausible. Imagen horizontal. El objeto debe dominar la mitad derecha, con el detalle de identificación sobre el tercio derecho. Deja el 42 % izquierdo oscuro y despejado. Tamaño objetivo de la capa 1920 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Retira objetos que sugieran un valor distinto o una unidad ajena. Reserva el precio, las cifras y la comparación para el código."
+      }
+    }
+  },
+  "texts": {
+    "object": {
+      "content": "Apertura de la pregunta con el bien visible en la imagen.",
+      "suggestedMaxCharacters": 12
+    },
+    "link": {
+      "content": "Conector que expresa la equivalencia.",
+      "suggestedMaxCharacters": 9
+    },
+    "value": {
+      "content": "Término de comparación breve con cierre interrogativo.",
+      "suggestedMaxCharacters": 8
+    },
+    "brand": {
+      "content": "Primera línea del sello. Conserva la identidad del canal.",
+      "suggestedMaxCharacters": 5
+    },
+    "channel": {
+      "content": "Segunda línea del sello, sobre la pastilla de color invertido.",
+      "suggestedMaxCharacters": 7
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Valor de referencia, filete y sello. Un amarillo cálido destaca sobre un fondo frío."
+  },
+  "checkAt320px": "Se reconoce el objeto y se lee primero la referencia de valor. Comprueba que la pregunta tenga respuesta en el guion.",
+  "decision": {
+    "requirement": "El guion justifica el valor, la unidad y el periodo de la comparación.",
+    "correction": "Corrige primero la equivalencia con la fuente. Si falta fundamento, retira el precio de la promesa.",
+    "alternative": {
+      "id": "two-words",
+      "condition": "El objeto puede presentarse en una escena sin atribuirle un valor."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "object"
+    ]
+  }
+}

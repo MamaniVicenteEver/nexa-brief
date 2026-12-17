@@ -1,0 +1,85 @@
+{
+  "name": "La tecla en disputa",
+  "category": "NodeTech",
+  "format": "16:9",
+  "design": "Rough",
+  "origin": null,
+  "description": "Dos manos convergen sobre una tecla en relieve. La última palabra completa la pregunta dentro de la tecla. Las anotaciones a mano identifican a los dos participantes.",
+  "useIf": "El episodio explica quién decide una acción, como delegar una tarea a la IA, conservar el control o autorizar un cambio.",
+  "avoidIf": "La decisión tiene varios actores difíciles de representar o la imagen inventa un enfrentamiento que el video no aborda.",
+  "adaptation": "Formula una sola pregunta. Reserva la acción o el concepto decisivo para la tecla. Mantén el dedo humano a la izquierda y el robótico a la derecha o sustituye ambos por dos agentes coherentes. Puedes vaciar las dos notas. La tecla, su texto, el brillo y los trazos se dibujan por código.",
+  "images": {
+    "hands": {
+      "variable": "datos.imagenes.manos",
+      "targetSizePx": [
+        1280,
+        640
+      ],
+      "requiresAlpha": true,
+      "mirrorHorizontal": false,
+      "search": "Una pareja de manos enfrentadas, una humana y otra robótica, en un mismo recorte horizontal. Los índices apuntan a la parte superior de una tecla que añadirá el motor.",
+      "query": "mano humana izquierda y mano robótica derecha índices apuntando al centro hacia abajo sin tocarse fondo transparente blanco y negro",
+      "framing": "Lienzo 2:1. Las muñecas entran por lados opuestos. Los índices terminan cerca de x 43 % y 57 %, a un 68 % de la altura del archivo. Deja transparente el tercio superior central y el área inferior entre ambas manos.",
+      "background": "PNG o WebP con canal alfa real. Recorta el contorno y los huecos interiores. Comprueba los bordes sobre negro y sobre lima.",
+      "rejectIf": "Las puntas se cruzan, hay dedos de más, una muñeca flota, la foto ya incluye el botón o las manos tapan la pregunta.",
+      "generation": {
+        "method": "ilustracion",
+        "name": "Generación editorial",
+        "allowGeneration": true,
+        "criterion": "Usa esta opción para ilustrar el relato. Si el video exige mostrar el objeto o suceso exacto, busca una imagen acreditada.",
+        "dependencies": [],
+        "variables": [
+          "actor izquierdo",
+          "actor derecho"
+        ],
+        "instruction": "Composición fotográfica monocroma de dos manos en un único lienzo 2:1. Mano de [actor izquierdo] desde la izquierda y mano de [actor derecho] desde la derecha. Muñecas cortadas por extremos opuestos. Índices separados, dirigidos hacia abajo al mismo punto. Centro libre. Sin tecla, botón, ondas ni flechas. En el archivo, sitúa las puntas de los índices a un 43 % y un 57 % del ancho, ambas a un 68 % de altura. Mantén transparente el tercio superior central y el hueco bajo los dedos. Tamaño objetivo de la capa 1280 × 640 px. Entrega PNG o WebP con canal alfa real, incluidos los huecos internos. Sin fondo blanco, tablero dibujado, sombra pegada ni halo. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Comprueba articulaciones y dedos. Regenera las dos manos juntas si se cruzan o se añade un botón. Conserva transparente el hueco sobre la tecla."
+      }
+    }
+  },
+  "texts": {
+    "question": {
+      "content": "Interrogativo o sujeto de la decisión. Incluye el signo de apertura.",
+      "suggestedMaxCharacters": 8
+    },
+    "link": {
+      "content": "Verbo y nexo que conducen a la tecla.",
+      "suggestedMaxCharacters": 10
+    },
+    "keycap": {
+      "content": "Última palabra con el cierre de la pregunta. Conserva tinta oscura sin asteriscos.",
+      "suggestedMaxCharacters": 10
+    },
+    "left": {
+      "content": "Etiqueta manuscrita breve del actor de la izquierda. Cadena vacía para ocultarla con su flecha.",
+      "suggestedMaxCharacters": 9,
+      "optional": true
+    },
+    "right": {
+      "content": "Etiqueta del actor de la derecha. Se puede dejar vacía para ocultarla y su flecha.",
+      "suggestedMaxCharacters": 9,
+      "optional": true
+    }
+  },
+  "colors": {
+    "background": "Negro de fondo del cuaderno. Mantén el contraste con la fotografía y la tinta clara.",
+    "text": "Blanco cálido. Para la pregunta, los nombres manuscritos y sus flechas.",
+    "accent": "Lima de NodeTech. Reservado a la tecla y a los trazos que sugieren la pulsación.",
+    "ink": "Casi negro para los caracteres sobre lima o papel claro. Evita cambiar esta tinta por un tono luminoso.",
+    "gray": "Gris de la cuadrícula de puntos. Mantenla en segundo plano."
+  },
+  "checkAt320px": "Lee la pregunta de arriba abajo sin saltarte la tecla. Verifica que ambas puntas apunten a la misma acción y las notas correspondan al lado correcto. Deja libre la esquina de duración.",
+  "decision": {
+    "requirement": "El guion plantea quién decide una acción y la pregunta se completa con una sola palabra en la tecla.",
+    "correction": "Si las manos fallan, regenera juntas las dos manteniendo la separación y conserva la tecla en código. Elimina las notas que resten espacio.",
+    "alternative": {
+      "id": "question-and-object",
+      "condition": "Un único dispositivo reconocible permite plantear la misma pregunta sin el duelo visual."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "hands"
+    ]
+  }
+}

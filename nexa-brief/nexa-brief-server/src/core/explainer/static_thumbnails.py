@@ -320,6 +320,39 @@ def exported_path(video, option, version):
     return safe(storage(video), f"thumbnail-{option}-{version}.jpg")
 
 
+def recording_snapshot(video, variants=None):
+    from src.core.explainer import thumbnails
+
+    if variants is None:
+        variants = thumbnails.youtube_specs(video)
+    if not variants or (selected := thumbnails.chosen_youtube_option(video, variants)) not in variants:
+        return None
+    spec = variants[selected]
+    if "recipe" not in spec:
+        return None
+    return {"option": selected, "version": fingerprint(video, spec),
+            "locale": video.locale, "revision": video.revision}
+
+
+def export_snapshot(video, variants, snapshot, destination):
+    selection, version = snapshot["option"], snapshot["version"]
+    if (snapshot["locale"], snapshot["revision"]) != (video.locale, video.revision):
+        raise ValueError("La portada programada pertenece a otra edición del video")
+    cached = exported_path(video, selection, version)
+    preview = safe(storage(video), f"preview-{selection}-{version}.jpg")
+    if cached.is_file():
+        data = cached.read_bytes()
+    elif preview.is_file():
+        data = preview.read_bytes()
+    elif (spec := variants.get(selection)) and fingerprint(video, spec) == version:
+        data = jpeg(video, spec)
+    else:
+        raise ValueError("La portada programada cambió. Revisa la miniatura y vuelve a programar.")
+    selected_path = destination / "thumbnail.jpg"
+    _save_jpeg(selected_path, data)
+    _save_jpeg(destination / "thumbnail-16x9.jpg", data)
+    return selected_path
+
 def jpeg(video, spec):
     if proposal := spec.get("recipe"):
         from src.core.thumbnails import catalog, render

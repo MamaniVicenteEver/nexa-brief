@@ -1,0 +1,136 @@
+{
+  "name": "Rostro y titular",
+  "category": "Nodeconomy",
+  "format": "16:9",
+  "description": "Una cara reconocible mira desde la derecha hacia el objeto que explica el tema. Dos franjas amarillas se ajustan al titular. El canal puede firmar con un logo, con texto o dejar limpia la esquina.",
+  "useIf": "Una decisión económica conecta a un país o empresa con una figura pública y un objeto fácil de reconocer, como un chip, un contenedor o un centro de datos.",
+  "avoidIf": "El rostro solo aporta notoriedad y sugiere una relación inexistente con la historia, o el fondo requiere leer un gráfico diminuto.",
+  "adaptation": "Primero identifica el asunto económico y la persona que interviene en el guion. Elige una escena que muestre el efecto de esa decisión. Escribe una pregunta concreta o una tensión verificable. Los ejemplos de chips, aranceles y energía usan exactamente las mismas capas.",
+  "brand": "El campo marca admite logo, texto o ninguna. Con logo, usa imagenes.logo sobre el medallón amarillo. Con texto, escribe textos.marca. Con ninguna se despeja toda la esquina. Si omites marca, se usa el toro de Nodeconomy.",
+  "images": {
+    "background": {
+      "variable": "datos.imagenes.fondo",
+      "requiresAlpha": false,
+      "background": "Imagen opaca, de borde a borde, sin marcos ni texto incrustado. Admite JPG, PNG o WebP.",
+      "search": "Fotografía o escena editorial del sector con un solo objeto grande, como una fábrica con un chip, un barco de carga o un cable frente a servidores.",
+      "query": "[sector] [objeto o industria del episodio] primer plano apaisado fondo industrial [país]",
+      "framing": "Plano 16:9. El detalle que explica el tema debe estar en x 15–53 %, y 42–84 %. Reserva la derecha para el rostro, la zona superior izquierda para el titular y la esquina inferior para el canal.",
+      "rejectIf": "El objeto reconocible cae debajo de la cara, ya hay palabras grandes o cifras ajenas al relato, u otra persona compite con el protagonista.",
+      "targetSizePx": [
+        1920,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "ilustracion",
+        "name": "Generación editorial",
+        "allowGeneration": true,
+        "criterion": "Usa esta opción para ilustrar el relato. Si el video exige mostrar el objeto o suceso exacto, busca una imagen acreditada.",
+        "dependencies": [],
+        "variables": [
+          "sector",
+          "país o contexto",
+          "Objeto del episodio"
+        ],
+        "instruction": "Foto editorial ilustrativa de [sector] en [país o contexto]. [Objeto del episodio] grande en la mitad inferior izquierda, luz dramática pero creíble y profundidad moderada. Reserva la derecha para un retrato. Plano 16:9. El detalle que explica el tema debe estar en x 15–53 %, y 42–84 %. Reserva la derecha para el rostro, la zona superior izquierda para el titular y la esquina inferior para el canal. Tamaño objetivo de la capa 1920 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Cambia la perspectiva si las franjas o la firma cubren el objeto. Quita gráficos sin fuente, marcas ajenas y cifras inventadas."
+      }
+    },
+    "character": {
+      "variable": "datos.imagenes.personaje",
+      "requiresAlpha": true,
+      "background": "PNG o WebP con transparencia real. Conserva los huecos y el pelo fino. Revisa los bordes sobre blanco y negro.",
+      "search": "Retrato de la figura real vinculada a la decisión. Cara nítida y expresiva, iluminada de lado, con edad, ropa y gesto acordes al episodio.",
+      "query": "[nombre completo] [año] retrato tres cuartos mirando a la izquierda cabeza y hombros alta resolución",
+      "framing": "Busto vertical 3:4 o 4:5. Frente y pelo completos, ojos en el tercio superior y mentón visible. Orienta la mirada hacia el titular. Recorta cerca de los hombros para que el rostro ocupe el tercio derecho.",
+      "rejectIf": "Se recorta un ojo, hay un halo blanco en el pelo, el gesto descontextualiza al personaje o su relación con el asunto no aparece en el video.",
+      "targetSizePx": [
+        864,
+        1145
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "con_referencia",
+        "name": "Generación con referencia",
+        "allowGeneration": true,
+        "criterion": "Usa una referencia visual identificada de la época. Si la imagen debe probar un hecho o no puedes preservar la identidad, busca un original comprobado.",
+        "dependencies": [
+          "background"
+        ],
+        "variables": [
+          "nombre",
+          "periodo"
+        ],
+        "instruction": "Retrato editorial de [nombre] en [periodo], cabeza y hombros hacia la izquierda con expresión natural. Conserva rasgos, edad y vestimenta de la referencia. Luz compatible con la escena del sector. Busto vertical 3:4 o 4:5. Frente y pelo completos, ojos en el tercio superior y mentón visible. Orienta la mirada hacia el titular. Recorta cerca de los hombros para que el rostro ocupe el tercio derecho. Tamaño objetivo de la capa 864 × 1145 px. Entrega PNG o WebP con canal alfa real, incluidos los huecos internos. Sin fondo blanco, tablero dibujado, sombra pegada ni halo. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Descarta un gesto o contexto que sugiera una reacción falsa. Revisa el pelo contra negro y amarillo y la distancia al final de ambas franjas."
+      }
+    },
+    "logo": {
+      "variable": "datos.imagenes.logo",
+      "requiresAlpha": true,
+      "background": "PNG o WebP con transparencia real. Conserva los huecos y el pelo fino. Revisa los bordes sobre blanco y negro.",
+      "search": "Símbolo oficial del canal sin palabras, en una tinta oscura. Se incluye el toro de Nodeconomy.",
+      "query": "[canal] símbolo oficial transparente recursos de marca",
+      "framing": "Imagen cuadrada, ajustada al contorno. El motor conserva la proporción dentro del círculo inferior izquierdo.",
+      "rejectIf": "Se confunde con la empresa del video, incorpora un fondo blanco o el color se pierde sobre amarillo.",
+      "targetSizePx": [
+        170,
+        170
+      ],
+      "mirrorHorizontal": false,
+      "optional": true,
+      "generation": {
+        "method": "marca",
+        "name": "Recurso de marca",
+        "allowGeneration": false,
+        "criterion": "Solo se utiliza si marca vale logo. No redibujes ni regeneres el símbolo.",
+        "dependencies": [],
+        "variables": [
+          "canal"
+        ],
+        "instruction": "Usa el símbolo oficial de [canal] tal como consta en sus recursos de marca. Reutiliza el logo incluido si corresponde. Respeta su proporción y elimina solo márgenes transparentes sobrantes. Imagen cuadrada, ajustada al contorno. El motor conserva la proporción dentro del círculo inferior izquierdo. Tamaño objetivo de la capa 170 × 170 px. Entrega PNG o WebP con canal alfa real, incluidos los huecos internos. Sin fondo blanco, tablero dibujado, sombra pegada ni halo. Conserva el contenido original y prepara una sola capa sin rótulos añadidos.",
+        "correct": "Si falta el archivo autorizado o no contrasta, elige marca en texto o ninguna. No inventes otra versión de la identidad.",
+        "activaSi": {
+          "brand": "logo"
+        }
+      }
+    }
+  },
+  "texts": {
+    "line1": {
+      "content": "Identifica el país, el actor o la pregunta. Usa mayúsculas y pocas palabras.",
+      "suggestedMaxCharacters": 18
+    },
+    "line2": {
+      "content": "Completa la idea con el conflicto económico o el objeto. Puede quedar vacía si la primera línea basta.",
+      "suggestedMaxCharacters": 17,
+      "optional": true
+    },
+    "brand": {
+      "content": "Nombre breve del canal, visible únicamente en modo texto.",
+      "suggestedMaxCharacters": 14,
+      "optional": true
+    }
+  },
+  "colors": {
+    "text": "Negro de la tipografía y borde del medallón. Conserva el contraste sobre amarillo.",
+    "accent": "Amarillo de las franjas y de la firma. Usa la paleta predeterminada para mantener la identidad entre episodios.",
+    "emphasis": "Rojo oscuro reservado a una palabra entre asteriscos sobre la franja amarilla."
+  },
+  "checkAt320px": "Comprueba que se reconozcan cara, titular y objeto en una sola mirada. Las franjas deben terminar antes del rostro y el sello debe quedar separado del objeto.",
+  "decision": {
+    "requirement": "El video explica la participación de la persona y el objeto visible representa el sector correcto.",
+    "correction": "Descarta cualquier rostro usado solo por notoriedad. Prueba una imagen del objeto y el protagonista correcto antes de retocar el titular.",
+    "alternative": {
+      "id": null,
+      "condition": "Si solo falla el logo, usa marca en texto o ninguna. Sin una figura vinculada al guion, solicita otra composición de economía."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "background",
+      "logo",
+      "character"
+    ]
+  }
+}

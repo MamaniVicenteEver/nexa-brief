@@ -229,6 +229,9 @@ def shared_domain_components(config, beats):
     return result
 
 
+CATALOG_LAB = {"rough.modelDuel", "rough.agentRun", "rough.evalLoop", "rough.contextLens", "rough.computeBudget"}
+
+
 def quality_check(proto, config, script, beats, words, total, errs, catalog=None, warns=None):
     """Piso configurable por diseño y métricas; los tiempos son los resueltos por el storyboard."""
     if config.get("quality_policy_version", 1) >= 3:
@@ -504,7 +507,10 @@ def main(proto):
         dur = x["t1"] - x["t0"]
         if x["layer"] == "main" and x["use"] != "common.flash":
             if dur < 1.5: warns.append(f"#{x['i']} {x['use']} dura {dur:.1f}s (< 1,5 s)")
-            if dur > 8.5 and x["i"] != len(beats) - 1 and not any(s.get("type") == "video" and (b.get("params") or {}).get(k) for k, s in (cat.get(x["use"], {}).get("params") or {}).items()): warns.append(f"#{x['i']} {x['use']} dura {dur:.1f}s (> 8 s)")
+            is_lab = C.get("design") == "rough" and x["use"] in CATALOG_LAB
+            if is_lab and dur < 6:
+                warns.append(f"#{x['i']} {x['use']} dura {dur:.1f}s, deja respirar la demostración")
+            if not is_lab and dur > 8.5 and x["i"] != len(beats) - 1 and not any(s.get("type") == "video" and (b.get("params") or {}).get(k) for k, s in (cat.get(x["use"], {}).get("params") or {}).items()): warns.append(f"#{x['i']} {x['use']} dura {dur:.1f}s (> 8 s)")
     # clips de video: que el clip alcance para todo el beat (start + duración × rate) y cuántos hay
     clips = [x for x in beats if x["use"] == "common.clip"]
     playback_beats = resolved_video_beats(C, beats, total) if C.get("quality_policy_version", 1) >= 3 else beats
@@ -534,6 +540,14 @@ def main(proto):
     if not in_range(lyrics, T["lyrics"]): warns.append(f"{lyrics} letras grandes (common.lyric): lo recomendado es {lo}–{hi}")
     if big > hi + 1: warns.append(f"{big} momentos de texto gigante (lyric + punch): más de {hi + 1} cansa y les quita fuerza; dejar solo los del PLAN §6")
     n_main = len([x for x in beats if x["layer"] == "main"])
+    if C.get("design") == "rough" and script.get("rough_direction"):
+        # Cada demostración tiene tres momentos internos, no son carteles inmóviles.
+        n_main += 2 * sum(x["use"] in CATALOG_LAB and x["t1"] - x["t0"] >= 12 for x in beats)
+        if len(beats) >= 2 and beats[-2]["use"] == "rough.decision" and beats[-1]["use"] == "common.question":
+            if beats[-1]["t0"] - beats[-2]["t0"] < 1:
+                errs.append("Deja al menos un segundo de puente hablado antes de mostrar la pregunta.")
+        else:
+            errs.append("El cierre requiere rough.decision y common.question en ese orden.")
     if not T["legacy"]:
         if not in_range(n_main, T["beats"]): warns.append(f"{n_main} planos para {T['minutes']:g} min: lo recomendado es {T['beats'][0]}–{T['beats'][1]} (un plano cada 2,5–6 s)")
         n_words = sum(len(s.get("text", "").split()) for s in script.get("segments", []))

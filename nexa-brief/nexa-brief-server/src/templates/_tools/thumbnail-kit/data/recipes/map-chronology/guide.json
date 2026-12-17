@@ -1,0 +1,99 @@
+{
+  "name": "Cronología del mapa",
+  "format": "16:9",
+  "description": "Un eje cronológico guía desde el año hasta la consecuencia en tres líneas. El mapa de detalle ocupa la derecha con dos puntos y un nombre regional.",
+  "useIf": "Una fecha marca un cambio en una región o frontera.",
+  "avoidIf": "El punto importante del mapa queda bajo el margen izquierdo.",
+  "adaptation": "Usa el fondo del motor cartográfico del episodio. Si cambia el territorio, prepara su encuadre y ajusta las capas punto y los topónimos a las coordenadas reales de la nueva imagen. Comprueba cada asociación antes de exportar.",
+  "images": {
+    "map": {
+      "variable": "datos.imagenes.mapa",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Mapa local del paso, ruta, estrecho o frontera con dos ubicaciones verificables.",
+      "query": "[ruta] [extremo A] [extremo B] mapa de detalle costa relieve",
+      "framing": "Deja la franja izquierda para la cronología. Ambos extremos deben verse en la mitad derecha, separados entre sí y del rótulo superior.",
+      "rejectIf": "Las ubicaciones se confunden entre sí, quedan bajo el panel o existen topónimos ajenos a la época.",
+      "targetSizePx": [
+        1920,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "cartografia",
+        "name": "Motor cartográfico",
+        "allowGeneration": false,
+        "criterion": "Utiliza cartografía comprobable. No inventes costas, rutas ni fronteras mediante generación libre.",
+        "dependencies": [],
+        "variables": [
+          "corredor",
+          "fecha",
+          "lugar norte",
+          "lugar sur"
+        ],
+        "instruction": "Prepara un mapa verificable de [corredor] en [fecha] con [lugar norte] y [lugar sur] a la derecha. Proyecta las dos coordenadas en el encuadre final y registra ambas posiciones. Deja la franja izquierda para la cronología. Ambos extremos deben verse en la mitad derecha, separados entre sí y del rótulo superior. Tamaño objetivo de la capa 1920 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Conserva el contenido original y prepara una sola capa sin rótulos añadidos.",
+        "correct": "Recalcula las dos capas punto y los topónimos. Si quedan demasiado próximos, amplía el área del mapa desde su proyección original."
+      }
+    }
+  },
+  "texts": {
+    "year": {
+      "content": "Año exacto de esta fase, sin prefijos.",
+      "suggestedMaxCharacters": 4
+    },
+    "topic": {
+      "content": "Hecho principal en una o dos palabras.",
+      "suggestedMaxCharacters": 12
+    },
+    "link": {
+      "content": "Parte intermedia que conecta el hecho y el lugar.",
+      "suggestedMaxCharacters": 13
+    },
+    "place": {
+      "content": "Cierre con el lugar destacado.",
+      "suggestedMaxCharacters": 11
+    },
+    "series": {
+      "content": "Región o nombre de la serie.",
+      "suggestedMaxCharacters": 15
+    },
+    "site": {
+      "content": "Accidente geográfico o región interna del mapa.",
+      "suggestedMaxCharacters": 10
+    },
+    "north": {
+      "content": "Nombre del punto superior del encuadre.",
+      "suggestedMaxCharacters": 12
+    },
+    "south": {
+      "content": "Nombre del punto inferior del encuadre.",
+      "suggestedMaxCharacters": 10
+    },
+    "brand": {
+      "content": "Primera línea del sello. Conserva la identidad del canal.",
+      "suggestedMaxCharacters": 5
+    },
+    "channel": {
+      "content": "Segunda línea del sello, sobre la pastilla de color invertido.",
+      "suggestedMaxCharacters": 7
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Panel cronológico, fecha y marcadores. Elige un color intenso frente al agua y la tierra."
+  },
+  "checkAt320px": "La fecha y el suceso se leen primero. Verifica que cada nombre señale su lugar y las letras claras tengan contraste.",
+  "decision": {
+    "requirement": "El cambio ocurrió en una fecha concreta y pueden localizarse dos lugares distintos.",
+    "correction": "Vuelve a proyectar ambos lugares y ajusta puntos y topónimos juntos en la receta. Comprueba el orden norte y sur.",
+    "alternative": {
+      "id": "map-and-headline",
+      "condition": "Interesa el contorno de la región y se pueden omitir los puntos."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "map"
+    ]
+  }
+}

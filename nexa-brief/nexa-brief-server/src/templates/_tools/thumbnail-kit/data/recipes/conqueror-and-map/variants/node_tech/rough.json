@@ -1,0 +1,392 @@
+{
+  "id": "mission-and-alarm",
+  "extends": "conqueror-and-map",
+  "identity": "node_tech",
+  "size": [
+    1280,
+    720
+  ],
+  "override": {
+    "background": {
+      "field": "surface",
+      "box": [
+        0,
+        31,
+        100,
+        72
+      ],
+      "filter": "grayscale(1) contrast(1.21) brightness(.82)",
+      "focus": [
+        0.5,
+        0.62
+      ]
+    },
+    "cabecera": {
+      "color": "background",
+      "torn": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          48
+        ],
+        [
+          60,
+          53
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          12,
+          51
+        ],
+        [
+          0,
+          48
+        ]
+      ]
+    },
+    "panel": {
+      "torn": [
+        [
+          73,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          57
+        ],
+        [
+          78,
+          52
+        ]
+      ]
+    },
+    "eje-izquierdo": {
+      "color": "text",
+      "box": [
+        2.4,
+        6,
+        0.5,
+        94
+      ]
+    },
+    "marca-izquierda": {
+      "color": "text",
+      "box": [
+        2.6,
+        10,
+        2.7,
+        0.9
+      ]
+    },
+    "eje-derecho": {
+      "box": [
+        97.5,
+        0,
+        0.6,
+        30
+      ]
+    },
+    "marca-derecha": {
+      "box": [
+        94,
+        9,
+        3.6,
+        0.98
+      ]
+    },
+    "name": {
+      "box": [
+        6.4,
+        4.5,
+        52,
+        16.5
+      ],
+      "color": "text",
+      "maximum": 1.14,
+      "font": "$headline",
+      "minimum": 0.71,
+      "spacing": -6
+    },
+    "epithet": {
+      "box": [
+        6.1,
+        24,
+        51.3,
+        16.5
+      ],
+      "color": "text",
+      "maximum": 1.14,
+      "font": "$headline",
+      "minimum": 0.71,
+      "spacing": -6
+    },
+    "period": {
+      "box": [
+        6,
+        52,
+        28,
+        8.8
+      ],
+      "color": "background",
+      "font": "$technical",
+      "maximum": 1.42,
+      "minimum": 0.68
+    },
+    "seal": {
+      "box": [
+        78.6,
+        3.9,
+        14.1,
+        15.7
+      ],
+      "font": "$headline",
+      "spacing": -5
+    },
+    "subject": {
+      "box": [
+        56.8,
+        23.5,
+        46.5,
+        103.5
+      ],
+      "shadow": 18,
+      "filter": "$monochrome"
+    },
+    "bloque-edicion": {
+      "color": "background",
+      "box": [
+        88,
+        29,
+        12,
+        17
+      ]
+    },
+    "part": {
+      "box": [
+        89,
+        31,
+        10,
+        6
+      ],
+      "align": "center",
+      "font": "$headline",
+      "minimum": 0.71,
+      "maximum": 1.14,
+      "spacing": -6,
+      "color": "text"
+    },
+    "edition": {
+      "box": [
+        89,
+        38,
+        10,
+        5.8
+      ],
+      "align": "center",
+      "font": "$headline",
+      "minimum": 0.71,
+      "maximum": 1.14,
+      "spacing": -6,
+      "color": "accent"
+    }
+  },
+  "add": [
+    {
+      "id": "fondo-solido",
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "background"
+    },
+    {
+      "id": "grid",
+      "type": "grid",
+      "color": "gray",
+      "opacity": 0.31,
+      "step": 23,
+      "box": [
+        0,
+        0,
+        71,
+        46
+      ]
+    },
+    {
+      "id": "trajectory",
+      "type": "stroke",
+      "stroke": "M46 647 Q118 652 175 613 Q310 508 440 544 T698 522",
+      "thickness": 4,
+      "color": "accent",
+      "dashes": [
+        13,
+        8
+      ],
+      "whenDetail": "trajectory"
+    },
+    {
+      "id": "punta-trayectoria",
+      "type": "stroke",
+      "stroke": "M654 509 L704 517 L678 554",
+      "thickness": 5,
+      "color": "accent",
+      "whenDetail": "trajectory"
+    }
+  ],
+  "hide": [],
+  "order": [
+    "fondo-solido",
+    "background",
+    "cabecera",
+    "grid",
+    "panel",
+    "eje-izquierdo",
+    "marca-izquierda",
+    "eje-derecho",
+    "marca-derecha",
+    "name",
+    "epithet",
+    "period",
+    "seal",
+    "trajectory",
+    "punta-trayectoria",
+    "subject",
+    "bloque-edicion",
+    "part",
+    "edition"
+  ],
+  "guide": {
+    "name": "Misión y alarma",
+    "category": "NodeTech",
+    "design": "Rough",
+    "origin": {
+      "id": "conqueror-and-map",
+      "name": "Conquistador y mapa"
+    },
+    "description": "La portada de expedición conserva la cabecera rasgada y la fecha de la 28. El terreno lunar ocupa el pie y el casco cruza el papel. El código de la alarma recibe el acento lima.",
+    "useIf": "El episodio se centra en un suceso técnico documentado, su fecha y una misión, producto o máquina identificable.",
+    "avoidIf": "La cifra es decorativa, la imagen corresponde a otra misión o el episodio no explica el código.",
+    "adaptation": "Comprueba código y fecha con el guion. El visor de la muestra es una recreación. La foto del suelo procede del archivo lunar del proyecto. La curva orienta la lectura hacia el casco y no representa una trayectoria calculada.",
+    "details": {
+      "trajectory": "Trayectoria dibujada"
+    },
+    "images": {
+      "surface": {
+        "variable": "datos.imagenes.superficie",
+        "targetSizePx": [
+          1280,
+          520
+        ],
+        "requiresAlpha": false,
+        "mirrorHorizontal": false,
+        "search": "Una superficie con relieve que sitúe la misión. Para Apolo usa una vista orbital del terreno lunar con pocos cráteres grandes.",
+        "query": "[misión o producto] [entorno] superficie vista cenital archivo fotográfico detalle sin texto",
+        "framing": "Franja horizontal. Reserva un detalle en la zona inferior izquierda. El título cubre el borde superior y el protagonista la mitad derecha.",
+        "background": "Imagen opaca en JPG, PNG o WebP, de borde a borde, sin subtítulos ni marco. El motor la convierte a escala de grises.",
+        "rejectIf": "Se ve una marca de agua, la escala del terreno confunde, hay estrellas o leyendas sobre las que se pierde la fecha.",
+        "generation": {
+          "method": "archivo",
+          "name": "Archivo verificado",
+          "allowGeneration": false,
+          "criterion": "Usa originales de procedencia y fecha comprobables. Evita fuentes sintéticas para esta comparación o afirmación factual.",
+          "dependencies": [],
+          "variables": [
+            "superficie o entorno de la misión"
+          ],
+          "instruction": "Elige una toma acreditada de [superficie o entorno de la misión] con textura visible. Para una misión espacial, verifica organismo, código de archivo y lugar. Prepara la franja inferior en grises. Franja horizontal. Reserva un detalle en la zona inferior izquierda. El título cubre el borde superior y el protagonista la mitad derecha. Tamaño objetivo de la capa 1280 × 520 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Conserva el contenido original y prepara una sola capa sin rótulos añadidos.",
+          "correct": "Si el terreno no corresponde o los cráteres compiten con las cifras, usa otra toma autorizada del mismo entorno."
+        }
+      },
+      "subject": {
+        "targetSizePx": [
+          621,
+          778
+        ],
+        "search": "Una figura o máquina de la misión. Para un astronauta, casco completo, visor oscuro y hombros claros. Señala las recreaciones en la documentación del episodio.",
+        "query": "[misión] astronauta traje espacial casco tres cuartos mirando a la izquierda visor oscuro recorte",
+        "framing": "Retrato 4:5 que mira hacia el código, casco casi al ras de la parte superior y mochila a la derecha. La capa recorta el pecho por debajo.",
+        "background": "PNG o WebP con canal alfa real. Recorta el contorno y los huecos interiores. Comprueba los bordes sobre negro y sobre lima.",
+        "rejectIf": "El visor toca las cifras, aparece una insignia de otra misión o queda un halo blanco en torno al recorte.",
+        "generation": {
+          "dependencies": [
+            "surface"
+          ],
+          "variables": [
+            "figura o máquina de la misión",
+            "referencia de época"
+          ],
+          "instruction": "Recreación editorial en blanco y negro de [figura o máquina de la misión] según [referencia de época]. Plano 4:5 de perfil hacia la izquierda, volumen principal compacto y reflejos coherentes con el entorno. Lleva la masa principal a la derecha de la silueta, con la zona superior completa y la base a sangre. Tamaño objetivo de la capa 621 × 778 px. Entrega PNG o WebP con canal alfa real, incluidos los huecos internos. Sin fondo blanco, tablero dibujado, sombra pegada ni halo. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+          "correct": "Revisa el visor o la pieza frontal, elimina reflejos imposibles y evita insignias incorrectas. Si toca el código, deja margen adicional hacia el título."
+        }
+      },
+      "map": null
+    },
+    "texts": {
+      "name": {
+        "content": "Nombre más reconocible de la misión o del equipo.",
+        "suggestedMaxCharacters": 10
+      },
+      "epithet": {
+        "content": "Incidente o código. Destaca solo la cifra entre asteriscos.",
+        "suggestedMaxCharacters": 13
+      },
+      "period": {
+        "content": "Fecha documentada con el mes abreviado o número de versión.",
+        "suggestedMaxCharacters": 13
+      },
+      "part": {
+        "content": "Tipo de etapa o de entrega.",
+        "suggestedMaxCharacters": 5
+      },
+      "edition": {
+        "content": "Indica la etapa o el número de parte que cubre el video.",
+        "suggestedMaxCharacters": 6
+      },
+      "brand": {
+        "content": "Primera línea de la firma. Conserva NODE para el canal."
+      },
+      "channel": {
+        "content": "Segunda línea de la firma. Mantén TECH en esta categoría.",
+        "suggestedMaxCharacters": 5
+      }
+    },
+    "colors": {
+      "background": "Negro de fondo del cuaderno. Mantén el contraste con la fotografía y la tinta clara.",
+      "text": "Blanco cálido. Para el nombre, la fecha y los rótulos del episodio.",
+      "accent": "Lima de NodeTech. Para el código importante y la pestaña del canal.",
+      "ink": "Casi negro para los caracteres sobre lima o papel claro. Evita cambiar esta tinta por un tono luminoso.",
+      "gray": "Gris de la cuadrícula de puntos. Mantenla en segundo plano.",
+      "paper": null
+    },
+    "checkAt320px": "El nombre y el código deben leerse primero. Comprueba que la silueta conserve el contorno, que se distinga el terreno y que la pestaña no tape el visor.",
+    "decision": {
+      "requirement": "La misión, la fecha, el incidente y el código están verificados. El visor o la máquina dejan leer el código.",
+      "correction": "Reduce o sustituye la figura si tapa un dígito. Desactiva detalles.trayectoria si sugiere un recorrido erróneo.",
+      "alternative": {
+        "id": "question-and-object",
+        "condition": "La pregunta sobre un dispositivo es suficiente y se pueden omitir el código y la fecha."
+      },
+      "order": [
+        "surface",
+        "subject"
+      ]
+    }
+  }
+}

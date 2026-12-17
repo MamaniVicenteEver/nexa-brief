@@ -1,0 +1,73 @@
+{
+  "name": "Símbolo en movimiento",
+  "format": "16:9",
+  "description": "Una silueta horizontal flota sobre negro y se inclina hacia el titular inferior. Una palabra corta ocupa el hueco izquierdo y otra cruza casi toda la base.",
+  "useIf": "Un emblema basta para identificar el tema.",
+  "avoidIf": "La silueta es rectangular y tapa las letras.",
+  "adaptation": "Si la orientación del símbolo es significativa, desactiva espejo en su capa antes de renderizar. Conserva la forma y los colores propios del emblema.",
+  "images": {
+    "symbol": {
+      "variable": "datos.imagenes.simbolo",
+      "requiresAlpha": true,
+      "background": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+      "search": "Emblema de la época, bandera ondeando, tela u objeto alargado con contorno irregular.",
+      "query": "[símbolo exacto] [periodo] ondeando aislado alta resolución",
+      "framing": "Silueta apaisada, pliegues visibles y margen en las puntas. El motor refleja la imagen y la gira 8°. Revisa la orientación final.",
+      "rejectIf": "Hay letras invertidas, un asta corta el título o queda un rectángulo de fondo.",
+      "targetSizePx": [
+        1306,
+        648
+      ],
+      "mirrorHorizontal": true,
+      "generation": {
+        "method": "archivo",
+        "name": "Archivo verificado",
+        "allowGeneration": false,
+        "criterion": "Usa originales de procedencia y fecha comprobables. Evita fuentes sintéticas para esta comparación o afirmación factual.",
+        "dependencies": [],
+        "variables": [
+          "símbolo",
+          "fecha"
+        ],
+        "instruction": "Recupera la versión exacta de [símbolo] para [fecha] desde una referencia de época. Aísla la pieza sin modificar su dibujo ni invertirla manualmente. Silueta apaisada, pliegues visibles y margen en las puntas. El motor refleja la imagen y la gira 8°. Revisa la orientación final. Tamaño objetivo de la capa 1306 × 648 px. Entrega PNG o WebP con canal alfa real, incluidos los huecos internos. Sin fondo blanco, tablero dibujado, sombra pegada ni halo. Conserva el contenido original y prepara una sola capa sin rótulos añadidos.",
+        "correct": "Comprueba los dos lados del emblema después del giro y el reflejo. Desactiva espejo en la capa si contradice el original. Si no puedes cambiarla, usa otra toma compatible."
+      }
+    }
+  },
+  "texts": {
+    "start": {
+      "content": "Artículo o palabra corta que introduce el símbolo.",
+      "suggestedMaxCharacters": 4
+    },
+    "headline": {
+      "content": "Nombre del movimiento, ruptura o acontecimiento.",
+      "suggestedMaxCharacters": 15
+    },
+    "brand": {
+      "content": "Primera línea del sello. Conserva la identidad del canal.",
+      "suggestedMaxCharacters": 5
+    },
+    "channel": {
+      "content": "Segunda línea del sello, sobre la pastilla de color invertido.",
+      "suggestedMaxCharacters": 7
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Esquina superior del sello y énfasis opcional."
+  },
+  "checkAt320px": "El emblema conserva su orientación correcta y la línea inferior se lee sin interferencias.",
+  "decision": {
+    "requirement": "El símbolo es auténtico para el periodo y se reconoce sin texto auxiliar.",
+    "correction": "Inspecciona el resultado después del reflejo. Si invierte letras o emblemas, desactiva espejo en la receta o descarta la imagen.",
+    "alternative": {
+      "id": "two-words",
+      "condition": "Una escena con un gesto significativo comunica mejor el tema."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "symbol"
+    ]
+  }
+}

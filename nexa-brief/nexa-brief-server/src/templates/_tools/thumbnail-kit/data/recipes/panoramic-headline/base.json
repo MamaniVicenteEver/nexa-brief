@@ -1,0 +1,64 @@
+{
+  "id": "panoramic-headline",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "background",
+      "type": "image",
+      "field": "background"
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "field": "headline",
+      "box": [
+        2.5,
+        5,
+        95,
+        23
+      ],
+      "align": "center",
+      "maximum": 2.1,
+      "shadow": 15
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "accent",
+      "torn": [
+        [
+          0,
+          62
+        ],
+        [
+          17.4,
+          76
+        ],
+        [
+          29,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        2.1,
+        78.2,
+        14.5,
+        18.5
+      ],
+      "color": "text"
+    }
+  ],
+  "revision": 1
+}

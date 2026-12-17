@@ -68,6 +68,18 @@ Al delegar: [PLANTILLA-BRIEF.md](../../../../../skills/PLANTILLA-BRIEF.md). Al e
   `{"use": "rough.chatRedaction", "params": {"title": "DATOS OCULTOS"}}`
 - **`rough.retentionCalendar`** — Dibuja un calendario de siete columnas, destaca una fecha y revela una carpeta; representa plazos de conservación de datos. Parámetros: title
   `{"use": "rough.retentionCalendar", "params": {"title": "TIEMPO DE RETENCIÓN"}}`
+- **`rough.modelDuel`** — Dos soluciones a una misma tarea. Parámetros: title*, source*, left*, right*, test*, first*, second*, takeaway*, focus(both|left|right), turn, resolve
+  `{"use": "rough.modelDuel", "params": {"title": "¿Quién resuelve el doble cobro?", "source": "SIMULACIÓN · MISMA TAREA", "left": "GPT", "right": "Claude", "test": "PULSAR DOS VECES", "first": "Revisa el pedido", "second": "Verifica el pago", "takeaway": "Hay que probar las dos rutas", "focus": "both"}}`
+- **`rough.agentRun`** — Una instrucción atraviesa cuatro herramientas. Parámetros: title*, source*, request*, plan*, build*, test*, result*, status(review|done|blocked), turn, resolve
+  `{"use": "rough.agentRun", "params": {"title": "Del pedido a la tienda", "source": "SIMULACIÓN · MISMA TAREA", "request": "Arma mi tienda de café", "plan": "Lee el catálogo", "build": "Arma la tienda", "test": "Prueba el pago", "result": "Pide permiso", "status": "review"}}`
+- **`rough.evalLoop`** — Un cambio vuelve a pruebas independientes. Parámetros: title*, source*, change*, test*, gate*, outcome*, decision(reject|accept), turn, resolve
+  `{"use": "rough.evalLoop", "params": {"title": "¿Qué está mejorando de verdad?", "source": "SIMULACIÓN · MISMA TAREA", "change": "Nuevo código", "test": "Pedido repetido", "gate": "Revisión humana", "outcome": "Se conserva el original", "decision": "reject"}}`
+- **`rough.contextLens`** — La lupa recorre documentos y selecciona la evidencia que condiciona una respuesta. Parámetros: title*, source*, query*, file*, excerpt*, answer*, turn, resolve
+  `{"use": "rough.contextLens", "params": {"title": "¿Dónde quedó el segundo pago?", "source": "SIMULACIÓN · MISMA TAREA", "query": "Buscar duplicados", "file": "Pedidos de ayer", "excerpt": "ID 041 · dos cargos", "answer": "Un pedido, dos cobros"}}`
+- **`rough.computeBudget`** — Dos mediciones comparables en la misma escala desde cero. Parámetros: title*, source*, left*, right*, a*, b*, unit*, note*, turn, resolve
+  `{"use": "rough.computeBudget", "params": {"title": "¿Cuánto cuesta cada intento?", "source": "SIMULACIÓN · MISMA TAREA", "left": "GPT", "right": "Claude", "a": 3, "b": 12, "unit": "USD", "note": "El costo depende de la tarea"}}`
+- **`rough.decision`** — Dos opciones nacen de la última demostración. Parámetros: first*, second*, subject*, turn, resolve
+  `{"use": "rough.decision", "params": {"first": "Publicar ahora", "second": "Revisar el cobro", "subject": "Tienda en línea"}}`
 - **`rough.outrov1`** — Cierre v1 para NODETECH: gracias, marca, LIKE plano que se activa y desaparece, y suscripción rough con campana y flecha corregida. Parámetros: thanks, channel, cta, support, handle, likeAt, subscribeAt, bellAt, supportAt
   `{"use": "rough.outrov1", "params": {"thanks": "GRACIAS POR VER", "channel": "NODETECH", "cta": "SUSCRÍBETE", "support": "Tu apoyo hace posible que sigamos trayendo nuevas tecnologías, ideas y curiosidades."}}`
 - **`rough.outro`** — Cierre v1 para NODETECH: gracias, marca, LIKE plano que se activa y desaparece, y suscripción rough con campana y flecha corregida. Parámetros: thanks, channel, cta, support, handle, likeAt, subscribeAt, bellAt, supportAt

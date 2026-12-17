@@ -1,0 +1,111 @@
+{
+  "name": "Líder y territorio",
+  "format": "16:9",
+  "description": "Un líder ocupa el lado derecho. Dos líneas con contorno presentan el tema a la izquierda y un punto con su nombre identifica la ciudad clave en el mapa.",
+  "useIf": "Una figura política está vinculada a un territorio.",
+  "avoidIf": "El centro geográfico que quieres mostrar está en el extremo derecho.",
+  "adaptation": "Usa el fondo del motor cartográfico del episodio. Si cambia el territorio, prepara su encuadre y ajusta las capas punto y los topónimos a las coordenadas reales de la nueva imagen. Comprueba cada asociación antes de exportar.",
+  "images": {
+    "map": {
+      "variable": "datos.imagenes.mapa",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Relieve del territorio vinculado al líder con la ciudad de referencia localizada.",
+      "query": "[país] [ciudad] mapa físico relieve costas sin rótulos",
+      "framing": "Sitúa la ciudad en el espacio entre el título y el rostro. La muestra usa x 59 % e y 29 %. Conserva relieve visible bajo el título.",
+      "rejectIf": "Una cara tapa el punto o el mapa ya contiene nombres que duplican las etiquetas.",
+      "targetSizePx": [
+        1920,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "cartografia",
+        "name": "Motor cartográfico",
+        "allowGeneration": false,
+        "criterion": "Utiliza cartografía comprobable. No inventes costas, rutas ni fronteras mediante generación libre.",
+        "dependencies": [],
+        "variables": [
+          "región y fecha",
+          "ciudad"
+        ],
+        "instruction": "Usa la proyección del episodio para [región y fecha]. Registra [ciudad] y sus coordenadas. Obtén la posición en píxeles de esa ciudad sobre el mapa exportado. Sitúa la ciudad en el espacio entre el título y el rostro. La muestra usa x 59 % e y 29 %. Conserva relieve visible bajo el título. Tamaño objetivo de la capa 1920 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Conserva el contenido original y prepara una sola capa sin rótulos añadidos.",
+        "correct": "Reubica punto y etiqueta con las coordenadas reales. La marca del ejemplo está en 59,1 % y 28,6 %. No la arrastres a otra geografía."
+      }
+    },
+    "portrait": {
+      "variable": "datos.imagenes.retrato",
+      "requiresAlpha": true,
+      "background": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+      "search": "Retrato individual con ropa y edad coherentes con el periodo del episodio.",
+      "query": "[nombre] [periodo] retrato de busto mirando a la izquierda",
+      "framing": "Cabeza completa y hombros en tres cuartos. Mirada al centro desde el margen derecho. Deja un pequeño margen arriba y ajusta la base al pecho.",
+      "rejectIf": "Mira hacia fuera, invade las letras o conserva restos del fondo en el pelo.",
+      "targetSizePx": [
+        941,
+        1091
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "con_referencia",
+        "name": "Generación con referencia",
+        "allowGeneration": true,
+        "criterion": "Usa una referencia visual identificada de la época. Si la imagen debe probar un hecho o no puedes preservar la identidad, busca un original comprobado.",
+        "dependencies": [
+          "map"
+        ],
+        "variables": [
+          "líder",
+          "fecha"
+        ],
+        "instruction": "Busto de [líder] en [fecha] mirando hacia la izquierda. Ropa documentada y hombro interior estrecho para dejar visible la ciudad. Cabeza completa y hombros en tres cuartos. Mirada al centro desde el margen derecho. Deja un pequeño margen arriba y ajusta la base al pecho. Tamaño objetivo de la capa 941 × 1091 px. Entrega PNG o WebP con canal alfa real, incluidos los huecos internos. Sin fondo blanco, tablero dibujado, sombra pegada ni halo. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Elige una postura más de perfil si la silueta cubre el punto. Mantén sin cambios la posición geográfica."
+      }
+    }
+  },
+  "texts": {
+    "line1": {
+      "content": "Territorio o sujeto político.",
+      "suggestedMaxCharacters": 11
+    },
+    "line2": {
+      "content": "Nombre corto del líder o su acción.",
+      "suggestedMaxCharacters": 10
+    },
+    "place": {
+      "content": "Nombre geográfico dentro del mapa.",
+      "suggestedMaxCharacters": 11
+    },
+    "city": {
+      "content": "Ciudad que corresponde al punto.",
+      "suggestedMaxCharacters": 10
+    },
+    "brand": {
+      "content": "Primera línea del sello. Conserva la identidad del canal.",
+      "suggestedMaxCharacters": 5
+    },
+    "channel": {
+      "content": "Segunda línea del sello, sobre la pastilla de color invertido.",
+      "suggestedMaxCharacters": 7
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Segunda línea, punto y sello. Busca contraste con el relieve."
+  },
+  "checkAt320px": "El punto cae sobre la ciudad correcta, la etiqueta queda separada del titular y la cara no cubre la referencia.",
+  "decision": {
+    "requirement": "La biografía exige localizar una ciudad comprobada en el territorio del protagonista.",
+    "correction": "Recalcula el punto y el rótulo sobre el mapa final. Conservar las coordenadas de la muestra solo sirve con el mismo encuadre.",
+    "alternative": {
+      "id": "imperial-header",
+      "condition": "Basta una región y el reinado de la figura, sin marcar una ciudad."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "map",
+      "portrait"
+    ]
+  }
+}

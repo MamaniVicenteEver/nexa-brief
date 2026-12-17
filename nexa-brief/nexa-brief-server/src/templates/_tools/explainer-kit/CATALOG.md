@@ -102,6 +102,12 @@
 | `rough.temporaryChat` | main | Dibuja un teléfono con mensajes y revela un reloj en color de acento; representa chats temporales y plazos de retención. |
 | `rough.chatRedaction` | main | Dibuja una conversación y revela tres barras de censura en secuencia; representa datos ocultados o desidentificados. |
 | `rough.retentionCalendar` | main | Dibuja un calendario de siete columnas, destaca una fecha y revela una carpeta; representa plazos de conservación de datos. |
+| `rough.modelDuel` | main | Dos soluciones a una misma tarea. Expón el criterio, los resultados y el límite, sin inventar un ganador. |
+| `rough.agentRun` | main | Una instrucción atraviesa cuatro herramientas. Muestra dónde se detiene para pedir permiso. |
+| `rough.evalLoop` | main | Un cambio vuelve a pruebas independientes. Distingue una nueva respuesta de actualizar los pesos. |
+| `rough.contextLens` | main | La lupa recorre documentos y selecciona la evidencia que condiciona una respuesta. |
+| `rough.computeBudget` | main | Dos mediciones comparables en la misma escala desde cero. Fuente, unidades y conclusión visibles. |
+| `rough.decision` | main | Dos opciones nacen de la última demostración. Deja espacio superior para common.question en y=0.24. |
 | `rough.outrov1` | main | Cierre v1 para NODETECH: gracias, marca, LIKE plano que se activa y desaparece, y suscripción rough con campana y flecha corregida. |
 | `rough.outro` | main | Cierre v1 para NODETECH: gracias, marca, LIKE plano que se activa y desaparece, y suscripción rough con campana y flecha corregida. Alias compatible para rough.outro. |
 | `acuarela.title` | main | Apertura 'THE HISTORY': título condensado en rojo ladrillo con rayas finas a ambos lados y subtítulo, sobre una gran mancha de acuarela que es una foto lavada (florece desde varios focos) y bloques manuscritos. |
@@ -2202,6 +2208,137 @@ Etiquetas: retención, archivo, tiempo · capa: main
 
 ```json
 {"use": "rough.retentionCalendar", "params": {"title": "TIEMPO DE RETENCIÓN"}}
+```
+
+### `rough.modelDuel`
+
+Dos soluciones a una misma tarea. Expón el criterio, los resultados y el límite, sin inventar un ganador.
+
+Etiquetas: tecnología, ia, comparación, GPT, Claude, rivalidad · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `"¿Quién resuelve el doble cobro?"` | Titular · máx. 46 |
+| `source` | string · obligatorio | `"SIMULACIÓN · MISMA TAREA"` | Prueba, fuente o simulación · máx. 44 |
+| `left` | string · obligatorio | `"GPT"` | Nombre izquierdo · máx. 22 |
+| `right` | string · obligatorio | `"Claude"` | Nombre derecho · máx. 22 |
+| `test` | string · obligatorio | `"PULSAR DOS VECES"` | Caso compartido · máx. 27 |
+| `first` | string · obligatorio | `"Revisa el pedido"` | Resultado izquierdo · máx. 32 |
+| `second` | string · obligatorio | `"Verifica el pago"` | Resultado derecho · máx. 32 |
+| `takeaway` | string · obligatorio | `"Hay que probar las dos rutas"` | Conclusión comprobada · máx. 46 |
+| `focus` | enum (both / left / right) | `"both"` | Resultado que se destaca |
+| `turn` | number [0.18–0.45] | `0.33` | Fracción al segundo paso. |
+| `resolve` | number [0.55–0.86] | `0.7` | Fracción a la resolución. |
+
+```json
+{"use": "rough.modelDuel", "params": {"title": "¿Quién resuelve el doble cobro?", "source": "SIMULACIÓN · MISMA TAREA", "left": "GPT", "right": "Claude", "test": "PULSAR DOS VECES", "first": "Revisa el pedido", "second": "Verifica el pago", "takeaway": "Hay que probar las dos rutas", "focus": "both"}}
+```
+
+### `rough.agentRun`
+
+Una instrucción atraviesa cuatro herramientas. Muestra dónde se detiene para pedir permiso.
+
+Etiquetas: tecnología, ia, agentes, automatización, app · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `"Del pedido a la tienda"` | Titular · máx. 46 |
+| `source` | string · obligatorio | `"SIMULACIÓN · MISMA TAREA"` | Prueba, fuente o simulación · máx. 44 |
+| `request` | string · obligatorio | `"Arma mi tienda de café"` | Instrucción · máx. 40 |
+| `plan` | string · obligatorio | `"Lee el catálogo"` | Plan · máx. 22 |
+| `build` | string · obligatorio | `"Arma la tienda"` | Trabajo · máx. 22 |
+| `test` | string · obligatorio | `"Prueba el pago"` | Prueba · máx. 22 |
+| `result` | string · obligatorio | `"Pide permiso"` | Salida · máx. 22 |
+| `status` | enum (review / done / blocked) | `"review"` | Final |
+| `turn` | number [0.18–0.45] | `0.33` | Fracción al segundo paso. |
+| `resolve` | number [0.55–0.86] | `0.7` | Fracción a la resolución. |
+
+```json
+{"use": "rough.agentRun", "params": {"title": "Del pedido a la tienda", "source": "SIMULACIÓN · MISMA TAREA", "request": "Arma mi tienda de café", "plan": "Lee el catálogo", "build": "Arma la tienda", "test": "Prueba el pago", "result": "Pide permiso", "status": "review"}}
+```
+
+### `rough.evalLoop`
+
+Un cambio vuelve a pruebas independientes. Distingue una nueva respuesta de actualizar los pesos.
+
+Etiquetas: tecnología, ia, mejora, evaluación, entrenamiento · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `"¿Qué está mejorando de verdad?"` | Titular · máx. 46 |
+| `source` | string · obligatorio | `"SIMULACIÓN · MISMA TAREA"` | Prueba, fuente o simulación · máx. 44 |
+| `change` | string · obligatorio | `"Nuevo código"` | Qué cambia · máx. 26 |
+| `test` | string · obligatorio | `"Pedido repetido"` | Prueba independiente · máx. 26 |
+| `gate` | string · obligatorio | `"Revisión humana"` | Responsable de aprobar · máx. 26 |
+| `outcome` | string · obligatorio | `"Se conserva el original"` | Qué se conserva · máx. 36 |
+| `decision` | enum (reject / accept) | `"reject"` | Resultado |
+| `turn` | number [0.18–0.45] | `0.33` | Fracción al segundo paso. |
+| `resolve` | number [0.55–0.86] | `0.7` | Fracción a la resolución. |
+
+```json
+{"use": "rough.evalLoop", "params": {"title": "¿Qué está mejorando de verdad?", "source": "SIMULACIÓN · MISMA TAREA", "change": "Nuevo código", "test": "Pedido repetido", "gate": "Revisión humana", "outcome": "Se conserva el original", "decision": "reject"}}
+```
+
+### `rough.contextLens`
+
+La lupa recorre documentos y selecciona la evidencia que condiciona una respuesta.
+
+Etiquetas: tecnología, ia, contexto, datos, evidencia · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `"¿Dónde quedó el segundo pago?"` | Titular · máx. 46 |
+| `source` | string · obligatorio | `"SIMULACIÓN · MISMA TAREA"` | Prueba, fuente o simulación · máx. 44 |
+| `query` | string · obligatorio | `"Buscar duplicados"` | Pregunta de búsqueda · máx. 30 |
+| `file` | string · obligatorio | `"Pedidos de ayer"` | Documento · máx. 26 |
+| `excerpt` | string · obligatorio | `"ID 041 · dos cargos"` | Dato que se recupera · máx. 36 |
+| `answer` | string · obligatorio | `"Un pedido, dos cobros"` | Conclusión · máx. 38 |
+| `turn` | number [0.18–0.45] | `0.33` | Fracción al segundo paso. |
+| `resolve` | number [0.55–0.86] | `0.7` | Fracción a la resolución. |
+
+```json
+{"use": "rough.contextLens", "params": {"title": "¿Dónde quedó el segundo pago?", "source": "SIMULACIÓN · MISMA TAREA", "query": "Buscar duplicados", "file": "Pedidos de ayer", "excerpt": "ID 041 · dos cargos", "answer": "Un pedido, dos cobros"}}
+```
+
+### `rough.computeBudget`
+
+Dos mediciones comparables en la misma escala desde cero. Fuente, unidades y conclusión visibles.
+
+Etiquetas: tecnología, ia, coste, benchmark, comparación, GPT, Claude · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `title` | string · obligatorio | `"¿Cuánto cuesta cada intento?"` | Titular · máx. 46 |
+| `source` | string · obligatorio | `"SIMULACIÓN · MISMA TAREA"` | Prueba, fuente o simulación · máx. 44 |
+| `left` | string · obligatorio | `"GPT"` | Nombre izquierdo · máx. 22 |
+| `right` | string · obligatorio | `"Claude"` | Nombre derecho · máx. 22 |
+| `a` | number · obligatorio [0–1000000000] | `3` | Medición izquierda |
+| `b` | number · obligatorio [0–1000000000] | `12` | Medición derecha |
+| `unit` | string · obligatorio | `"USD"` | Unidad común · máx. 12 |
+| `note` | string · obligatorio | `"El costo depende de la tarea"` | Interpretación · máx. 47 |
+| `turn` | number [0.18–0.45] | `0.33` | Fracción al segundo paso. |
+| `resolve` | number [0.55–0.86] | `0.7` | Fracción a la resolución. |
+
+```json
+{"use": "rough.computeBudget", "params": {"title": "¿Cuánto cuesta cada intento?", "source": "SIMULACIÓN · MISMA TAREA", "left": "GPT", "right": "Claude", "a": 3, "b": 12, "unit": "USD", "note": "El costo depende de la tarea"}}
+```
+
+### `rough.decision`
+
+Dos opciones nacen de la última demostración. Deja espacio superior para common.question en y=0.24.
+
+Etiquetas: tecnología, ia, pregunta, decisión, cierre · capa: main
+
+| parámetro | tipo | por defecto | qué hace |
+|---|---|---|---|
+| `first` | string · obligatorio | `"Publicar ahora"` | Alternativa A · máx. 25 |
+| `second` | string · obligatorio | `"Revisar el cobro"` | Alternativa B · máx. 25 |
+| `subject` | string · obligatorio | `"Tienda en línea"` | Objeto de la elección · máx. 35 |
+| `turn` | number [0.18–0.45] | `0.33` | Fracción al segundo paso. |
+| `resolve` | number [0.55–0.86] | `0.7` | Fracción a la resolución. |
+
+```json
+{"use": "rough.decision", "params": {"first": "Publicar ahora", "second": "Revisar el cobro", "subject": "Tienda en línea"}}
 ```
 
 ### `rough.outrov1`

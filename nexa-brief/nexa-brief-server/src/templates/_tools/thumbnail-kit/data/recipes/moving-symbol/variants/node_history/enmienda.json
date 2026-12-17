@@ -1,0 +1,225 @@
+{
+  "id": "historia-enmienda-b",
+  "identity": "node_history",
+  "revision": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "extends": "moving-symbol",
+  "base_revision": 1,
+  "hide": [
+    "paper"
+  ],
+  "override": {
+    "block": {
+      "color": "background"
+    },
+    "symbol": {
+      "box": [
+        64,
+        16,
+        26.5,
+        68
+      ],
+      "silhouette": false,
+      "rotation": -7,
+      "mirror": false,
+      "shadow": 14
+    },
+    "start": {
+      "box": [
+        5,
+        36,
+        52,
+        20
+      ],
+      "maximum": 1.21,
+      "font": "NVDisplay",
+      "shadow": 0,
+      "minimum": 0.74
+    },
+    "headline": {
+      "box": [
+        5,
+        60,
+        52,
+        14
+      ],
+      "maximum": 1.7,
+      "font": "NVDisplay",
+      "shadow": 0,
+      "minimum": 0.74,
+      "color": "accent"
+    },
+    "seal": {
+      "box": [
+        91.5,
+        4,
+        5.3,
+        8.4
+      ],
+      "ink": "ink",
+      "opacity": 0.94
+    }
+  },
+  "add": [
+    {
+      "type": "image",
+      "field": "background",
+      "opacity": 0.42,
+      "id": "film"
+    },
+    {
+      "type": "gradient",
+      "stops": [
+        [
+          0,
+          "background",
+          "94"
+        ],
+        [
+          0.47,
+          "background",
+          "a1"
+        ],
+        [
+          0.7,
+          "background",
+          "1a"
+        ]
+      ],
+      "id": "velo"
+    },
+    {
+      "type": "block",
+      "box": [
+        5,
+        80,
+        40,
+        0.35
+      ],
+      "color": "gray",
+      "id": "filete"
+    }
+  ],
+  "order": [
+    "block",
+    "film",
+    "velo",
+    "symbol",
+    "start",
+    "headline",
+    "filete",
+    "seal"
+  ],
+  "guide": {
+    "name": "Un papel y ninguna orden",
+    "description": "La nota de época se inclina como objeto protagonista. El fotograma de EXPEDIENTE conserva blanco y negro contrastado, tramas de archivo y rótulos de expediente detrás de dos líneas amplias.",
+    "useIf": "El guion muestra un documento verificable y lo sitúa en el centro del acontecimiento.",
+    "avoidIf": "El documento es difícil de distinguir por su silueta, no aparece en el episodio o su fecha contradice el guion.",
+    "adaptation": "La hoja es la silueta del montaje. Conserva su página, aspecto y sentido de lectura. El titular queda a la izquierda. Conserva la paleta omitiendo colores. Sustituye todos los datos del episodio y registra los créditos de los recursos.",
+    "images": {
+      "symbol": {
+        "variable": "inputs.images.symbol",
+        "requiresAlpha": false,
+        "background": "Documento opaco con borde visible, escaneo JPG, PNG o WebP.",
+        "search": "Nota, carta, boletín o documento de época que el guion cite y que aparezca en el video.",
+        "query": "[autor] [documento] [año] facsímil archivo",
+        "framing": "Página vertical completa, con poco margen. Conserva encabezado, firma y sentido de lectura. Se gira levemente en el lienzo.",
+        "rejectIf": "El documento es genérico, el texto se reconstruyó sin fuente o el borde se confunde con el fondo de la miniatura.",
+        "targetSizePx": [
+          380,
+          500
+        ],
+        "mirrorHorizontal": false,
+        "generation": {
+          "name": "Facsímil verificado",
+          "criterion": "El documento debe ser el que movió el acontecimiento o el que muestra el guion.",
+          "variables": [
+            "documento",
+            "autor",
+            "fecha"
+          ],
+          "instruction": "Abre [documento] de [autor], de [fecha], en el archivo citado por el episodio. Exporta la página completa, nítida, sin reflejos ni perspectiva. Guarda atribución y licencia. Deja el fondo propio del papel. No transcribas ni rellenes a mano marcas faltantes.",
+          "correct": "Recupera la digitalización original si hay reflejos o falta el borde. Revisa que el giro no altere el sentido de lectura. Si el documento carece de fuente o reconocimiento visual, evalúa la Pregunta global hermana."
+        }
+      },
+      "background": {
+        "variable": "inputs.images.background",
+        "requiresAlpha": false,
+        "mirrorHorizontal": false,
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "background": "Fotograma opaco 16:9 del video, en WebP, PNG o JPG.",
+        "search": "Una escena de EXPEDIENTE con blanco y negro contrastado, tramas de archivo y rótulos de expediente. En este ejemplo se muestra pared de ladrillo del montaje de la frontera.",
+        "query": "[video aprobado] [escena decisiva] [persona, lugar u objeto del guion]",
+        "framing": "La toma recorre todo el lienzo con opacidad reducida. Elige papel, pared o material de archivo con el mismo grano y espacio alrededor del documento a la derecha.",
+        "rejectIf": "El punto de interés se pierde en el recorte, la toma está a medio fundido o queda un rótulo integrado que compite con el titular.",
+        "generation": {
+          "method": "archivo",
+          "name": "Fotograma del episodio",
+          "allowGeneration": false,
+          "criterion": "Usa un fotograma del episodio terminado o de su storyboard, renderizado con la identidad EXPEDIENTE. Conserva blanco y negro contrastado, tramas de archivo y rótulos de expediente.",
+          "dependencies": [],
+          "variables": [
+            "video",
+            "escena decisiva",
+            "sujeto",
+            "fecha"
+          ],
+          "instruction": "Abre [video] o su HTML y busca [escena decisiva] de [sujeto] en [fecha]. Detén el reproductor cuando la composición esté estable o usa seek en el HTML. Si existe acceso a la escena sin subtítulos, expórtala así. Captura 1280 × 720 como mínimo sin controles, logos superpuestos ni transiciones. La toma recorre todo el lienzo con opacidad reducida. Elige papel, pared o material de archivo con el mismo grano y espacio alrededor del documento a la derecha. Guarda el minuto, la revisión de origen y los créditos de las imágenes. Comprueba que la fecha visible en portada corresponda al relato y que la foto tenga su propia fecha registrada.",
+          "correct": "Usa una toma con contornos menos contrastados alrededor de la nota. Mantén legible el titular al tamaño de salida. Si un rótulo propio del video sigue compitiendo, busca unos fotogramas antes o después, o exporta el fondo de esa misma escena. Si cambia el hecho que ilustra la imagen, revisa el texto o usa la opción hermana."
+        }
+      }
+    },
+    "texts": {
+      "start": {
+        "content": "Nombre del documento u objeto que se ve.",
+        "suggestedMaxCharacters": 12
+      },
+      "headline": {
+        "content": "Consecuencia narrativa que explica por qué importa el documento.",
+        "suggestedMaxCharacters": 22
+      },
+      "brand": {
+        "content": "Primera línea de la firma, en tamaño discreto. Usa NODE."
+      },
+      "channel": {
+        "content": "Nombre corto del canal. Para esta identidad usa HISTORY.",
+        "suggestedMaxCharacters": 9
+      }
+    },
+    "colors": {
+      "text": "Tinta del titular y del sello. Comprueba su contraste a tamaño de YouTube.",
+      "accent": "Última línea, filete o etiqueta principal según la base. Usa solo un acento dominante.",
+      "background": "Superficie de lectura. Conserva el valor de la identidad si el fotograma ya coincide con la demo.",
+      "secondary": "Placa de papel o panel de apoyo.",
+      "gray": "Filetes, líneas de registro y detalles de menor jerarquía.",
+      "ink": "Texto invertido sobre placas y sobre la segunda línea de la marca."
+    },
+    "checkAt320px": "Lee el título sin ampliar e identifica la escena en un segundo. Revisa que la firma sea discreta y que la duración de YouTube no tape información. Confirma que el fotograma, su fecha de archivo y la premisa del video sean compatibles.",
+    "decision": {
+      "requirement": "El guion muestra un documento verificable y lo sitúa en el centro del acontecimiento.",
+      "correction": "Usa una toma con contornos menos contrastados alrededor de la nota. Mantén legible el titular al tamaño de salida.",
+      "alternative": {
+        "id": "historia-enmienda-a",
+        "condition": "El documento por sí solo resulta genérico, pero la escena aporta una persona, un lugar o una acción reconocible."
+      },
+      "order": [
+        "symbol",
+        "background"
+      ]
+    },
+    "category": "NodeHistory",
+    "design": "EXPEDIENTE",
+    "origin": {
+      "id": "moving-symbol",
+      "name": "Símbolo en movimiento"
+    },
+    "variant": "B",
+    "slug": "historia-enmienda-b"
+  }
+}

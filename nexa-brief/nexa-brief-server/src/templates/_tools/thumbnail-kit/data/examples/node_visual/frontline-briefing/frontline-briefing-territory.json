@@ -1,0 +1,36 @@
+{
+  "inputs": {
+    "id": "frontline-briefing-territory",
+    "texts": {
+      "name": "BERLÍN",
+      "epithet": "EL CERCO",
+      "period": "ABRIL 1945"
+    },
+    "images": {
+      "map": "assets/samples/gallery-8ee5c87e6f73b3b2fad4.jpg",
+      "subject": "assets/samples/gallery-f9dc83f5ab6e8f4d1843.webp"
+    },
+    "framing": {
+      "map": {
+        "x": 34,
+        "y": 38,
+        "zoom": 1.66
+      },
+      "subject": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "lines": true,
+      "texture": true
+    },
+    "colors": {
+      "text": "#f2efe8",
+      "ink": "#111111",
+      "accent": "#a3191b",
+      "shadow": "#6e0b0e"
+    }
+  }
+}

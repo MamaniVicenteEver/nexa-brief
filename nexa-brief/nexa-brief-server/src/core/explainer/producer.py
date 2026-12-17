@@ -318,6 +318,33 @@ READING = {
 }
 
 
+def _rough_guidance(record, phase):
+    from src.core.agente.designs import for_design
+
+    adapter = for_design("rough")
+    if phase == "guion":
+        direction = adapter.brief(record, "direccion")
+        prompts = adapter.PACKAGE_DIR / "agent-flow/prompts"
+        lines = [
+            direction["instrucciones"],
+            f"Guarda la decisión en PLAN.md antes de investigar. Límite de temas para esta duración {direction['limites']['budget']['max_topics']}.",
+            (prompts / "research.md").read_text(encoding="utf-8"),
+            (prompts / "script.md").read_text(encoding="utf-8"),
+        ]
+        if record.get("narrative_id") == "narrative_amarillista_v2":
+            story = narrative.get_service().get(record["narrative_id"])
+            lines += [
+                f"NARRATIVA DEL GUION · {story.label}. La apertura common.tabloid usa la paleta de Rough y muestra la consecuencia de la prueba.",
+                "Abre con una cifra comprobada en segunda persona e intensity de al menos 0.9. Usa una sola voz durante todos los actos.",
+                "Evita especular en golpe y miedo. La pregunta final tiene como máximo ocho palabras.",
+            ]
+            for act in story.spoken_acts:
+                tones = ", ".join(story.voice.allowed_tones.get(act.id, []))
+                lines.append(f"{act.id} · {adapter.ACTS.get(act.id, act.function)} Tonos permitidos {tones}.")
+        return lines
+    return [(adapter.PACKAGE_DIR / "agent-flow/prompts/scenes.md").read_text(encoding="utf-8")]
+
+
 def build_agent_prompt(record: dict, video_dir: Path, *, resume: bool = False, phase: str = "guion", qc: str = "") -> str:
     if record.get("native_engine"):
         from src.core.explainer.native_production import prompt
@@ -359,7 +386,8 @@ def build_agent_prompt(record: dict, video_dir: Path, *, resume: bool = False, p
     if record.get("narrative_id"):
         # Elegida al crear: si su JSON ya no carga, la producción falla con el error claro del módulo.
         story = narrative.get_service().get(record["narrative_id"])
-        lines += narrative.production_lines(story, record["category_path"].split("/", 1)[0], record.get("title_level"))
+        if record["design"] != "rough" or story.id != "narrative_amarillista_v2":
+            lines += narrative.production_lines(story, record["category_path"].split("/", 1)[0], record.get("title_level"))
         lines.append("Cada segmento de script.json necesita act, también en la narrativa documental. Valores válidos: "
                      + ", ".join(act.id for act in story.spoken_acts) + ". Usa el acto correspondiente al contenido; no incluyas el outro en el guion.")
     if media:
@@ -424,6 +452,8 @@ def build_agent_prompt(record: dict, video_dir: Path, *, resume: bool = False, p
         lines.append("Esta categoría no tiene perfil de paquete v2: no busques categories/<categoría>.json ni ejecutes publishing build/check. Conserva publish.json legacy con youtube_title, youtube_description, youtube_tags y los textos por red; usa el tono del brief/categoría.")
     else:
         lines.append("El paquete v2 rechaza claves desconocidas. No agregues production_phase, pending, intro ni thumbnail.tabloid.composition: usa los campos exactos del ejemplo y el esquema; corrige lo que indique publishing check.")
+    if record.get("design") == "rough":
+        lines += _rough_guidance(record, phase)
     if phase == "guion":
         lines += [
             "FASE GUION: investiga y completa PLAN, script.json, medios, componentes y paquete preliminar. No hagas storyboard ni checks que dependan del audio.",
@@ -479,15 +509,22 @@ def _isolated_agent_prompt(record: dict, *, phase: str, resume: bool, qc: str) -
         story = narrative.get_service().get(record['narrative_id'])
         lines.append(f"Narrativa: {story.label}. Cada segmento lleva act, en este orden: " + ', '.join(act.id for act in story.spoken_acts) + '.')
         for act in story.spoken_acts:
+            if record.get("design") == "rough" and story.id == "narrative_amarillista_v2":
+                lines.append(f"Acto {act.id}. Tonos permitidos {story.voice.allowed_tones.get(act.id, [])}.")
+                continue
             tones = story.voice.allowed_tones.get(act.id, [])
             lines.append(f"Acto {act.id}: {act.function} {'; '.join(act.rules)}. "
                          + (f"Tonos permitidos: {', '.join(tones)}." if tones else ''))
-    if record.get('narrative_id'):
+    if record.get('narrative_id') and not (
+        record.get("design") == "rough" and story.id == "narrative_amarillista_v2"
+    ):
         from src.core.explainer.narrative.prompts import script_level_rules
         if rules := script_level_rules(story, record.get('title_level')):
             lines.append("REGLAS PRIORITARIAS DEL DIÁLOGO PARA ESTE NIVEL: " + " ".join(rules))
     if resume:
         lines.append('Retoma los archivos existentes y conserva lo ya válido.')
+    if record.get("design") == "rough":
+        lines += _rough_guidance(record, phase)
     if phase == 'guion':
         lines.extend([
             'FASE GUION: completa PLAN.md y assets/script.json: cada segmento requiere id único, text y tone; usa act cuando corresponda. No escribas el cierre de voz.',
@@ -807,7 +844,8 @@ class ExplainerProducer:
                     production_id=production_id, video_id=video_id,
                 )
             target_minutes = float(minutes) if short_test or (
-                external_editorial and design == "frontline-briefing" and minutes is not None
+                (external_editorial and design == "frontline-briefing" and minutes is not None)
+                or (design == "rough" and minutes is not None and 4 <= minutes < 5)
             ) else clamp_minutes(minutes)
             record = {
                 "production_id": production_id,

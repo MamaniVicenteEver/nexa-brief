@@ -1,0 +1,105 @@
+{
+  "id": "fronteras-bloqueo",
+  "identity": "node_atlas",
+  "revision": 1,
+  "size": [
+    1920,
+    1080
+  ],
+  "extends": "blockade-point",
+  "base_revision": 1,
+  "hide": [],
+  "override": {
+    "gradient": {
+      "stops": [
+        [
+          0,
+          "ink",
+          "fb"
+        ],
+        [
+          0.3,
+          "ink",
+          "b0"
+        ],
+        [
+          0.58,
+          "ink",
+          "00"
+        ]
+      ]
+    },
+    "block": {
+      "color": "text"
+    }
+  },
+  "add": [],
+  "order": [
+    "view",
+    "gradient",
+    "place",
+    "start",
+    "question",
+    "block",
+    "paper",
+    "seal"
+  ],
+  "guide": {
+    "name": "¿Por dónde iba el Muro?",
+    "description": "Mapa satelital de Berlín a 15 s de la demo. La flecha señala el tramo del Muro que muestra el mapa.",
+    "useIf": "El tramo del Muro se reconoce antes de leer el título.",
+    "avoidIf": "La flecha cae fuera del trazado correcto o apunta a otra frontera.",
+    "adaptation": "Satélite oscuro, amarillo del Muro y rojo de la demo. Ajusta la posición del fotograma para que el puntero coincida con el trazado.",
+    "images": {
+      "view": {
+        "variable": "inputs.images.view",
+        "background": "Fotograma original en 16:9, opaco y sin controles.",
+        "search": "Mapa satelital de Berlín con el tramo del Muro dibujado en la propia demo.",
+        "query": "Fronteras, segundo 15 de la demo de mapas satelitales de Nexa.",
+        "framing": "Ajusta la imagen hasta que la punta de la flecha toque el trazado en amarillo.",
+        "rejectIf": "La flecha se superpone a otro límite o la línea no se distingue del terreno.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "generation": {
+          "method": "cartografia",
+          "name": "Fotograma original",
+          "criterion": "Conserva la cartografía y las posiciones de la escena.",
+          "variables": [],
+          "instruction": "Captura el mapa original de Berlín en la demo de Fronteras en torno al segundo 15.",
+          "correct": "Reencuadra el fotograma para que la flecha y el trazado coincidan."
+        }
+      }
+    },
+    "texts": {
+      "place": {
+        "content": "Lugar del trazado con el año documentado.",
+        "suggestedMaxCharacters": 13
+      },
+      "start": {
+        "content": "Inicio de la pregunta sobre el punto señalado.",
+        "suggestedMaxCharacters": 11
+      }
+    },
+    "colors": {
+      "ink": "Tinta oscura de la capa de contraste."
+    },
+    "checkAt320px": "Comprueba que la pregunta y la fecha se lean y que la flecha toque el Muro. Reserva la esquina inferior derecha para el reloj.",
+    "decision": {
+      "requirement": "El fotograma contiene un tramo comprobable del Muro.",
+      "correction": "Reencuadra el mapa antes de mover las capas de la base.",
+      "alternative": {
+        "id": "fronteras-pregunta",
+        "condition": "Usa la pregunta general si el episodio explica la separación de Berlín más allá de un solo punto."
+      }
+    },
+    "origin": {
+      "id": "blockade-point",
+      "name": "El punto de bloqueo"
+    },
+    "slug": "fronteras-bloqueo",
+    "variant": "B",
+    "design": "Mapas satelitales · Fronteras"
+  }
+}

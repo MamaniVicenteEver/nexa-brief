@@ -29,6 +29,12 @@ def _kit_asset(relative: str) -> Path:
 
 def render_png(recipe_id: str, inputs: dict | None = None, media: dict[str, Path] | None = None) -> bytes:
     recipe = resolve(recipe_id)
+    if recipe.get("renderer") == "rough-tabloid":
+        from .rough_tabloid import compose
+
+        with compose(recipe, inputs or {}, media) as image, io.BytesIO() as output:
+            image.save(output, "PNG")
+            return output.getvalue()
     production = media is not None
     media = media or {}
     allowed = {

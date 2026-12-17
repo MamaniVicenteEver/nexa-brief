@@ -424,7 +424,9 @@ async def _process_one(row: dict, recorder, now: datetime, publisher_getter, *, 
                    for j in recorder.list_jobs(active=True)):
                 raise ValueError("Este video ya tiene otra grabación activa")
             await _update(key, record_state="dispatching", record_started_at=now.isoformat(), state="recording")
-            job = recorder.submit(video, duration="full", publish=False, formats=row["formats"], publication_hold=True)
+            cover = {"thumbnail_snapshot": row["thumbnail_snapshot"]} if row.get("thumbnail_snapshot") else {}
+            job = recorder.submit(video, duration="full", publish=False, formats=row["formats"],
+                                  publication_hold=True, **cover)
             row = await _update(key, record_state="recording", record_job_id=job.job_id)
     if not overnight and not motion_recording and row["record_state"] in {"dispatching", "recording"}:
         job = recorder.get_job(row.get("record_job_id"))

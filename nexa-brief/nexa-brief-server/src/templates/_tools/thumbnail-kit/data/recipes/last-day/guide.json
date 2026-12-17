@@ -1,0 +1,66 @@
+{
+  "name": "El último día",
+  "format": "16:9",
+  "description": "Una escena de gran escala concentra la acción en el centro superior. Dos líneas finas enmarcan el momento decisivo. El nombre del lugar ocupa el pie oscuro como en un cartel de cine.",
+  "useIf": "Un lugar y un momento decisivo concentran la historia, como una evacuación, un cierre o una erupción.",
+  "avoidIf": "La idea de un final o un límite temporal exagera lo ocurrido.",
+  "adaptation": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+  "images": {
+    "scene": {
+      "variable": "datos.imagenes.escena",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Escena panorámica del acontecimiento desde un punto de vista humano, con una fuente de luz y referencias de escala.",
+      "query": "[lugar] [suceso] vista panorámica contraluz arquitectura primer plano",
+      "framing": "Acción principal a media anchura y al 35 % de altura. Conserva los laterales como marco y el 45 % inferior oscuro para las dos líneas de texto.",
+      "rejectIf": "La causa del suceso queda debajo de las palabras, hay edificios anacrónicos o la iluminación borra el horizonte.",
+      "targetSizePx": [
+        1920,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "ilustracion",
+        "name": "Generación editorial",
+        "allowGeneration": true,
+        "criterion": "Usa esta opción para ilustrar el relato. Si el video exige mostrar el objeto o suceso exacto, busca una imagen acreditada.",
+        "dependencies": [],
+        "variables": [
+          "lugar",
+          "acontecimiento y fecha",
+          "hito identificable"
+        ],
+        "instruction": "Reconstrucción editorial de [lugar] durante [acontecimiento y fecha]. Cámara a altura humana, [hito identificable] a media anchura y una fuente de luz coherente. Deja oscura la base. Acción principal a media anchura y al 35 % de altura. Conserva los laterales como marco y el 45 % inferior oscuro para las dos líneas de texto. Tamaño objetivo de la capa 1920 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Cambia el encuadre si el texto cubre la referencia del lugar. Elimina daños o efectos dramáticos que el guion no documente."
+      }
+    }
+  },
+  "texts": {
+    "time": {
+      "content": "Momento o intervalo que el guion documenta. Evita inventar una cuenta atrás.",
+      "suggestedMaxCharacters": 17
+    },
+    "place": {
+      "content": "Nombre del lugar o protagonista del desenlace.",
+      "suggestedMaxCharacters": 13
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Momento decisivo y líneas laterales. Escoge un tono de la luz principal que contraste con la sombra."
+  },
+  "checkAt320px": "Comprueba que se distingan tanto el lugar como el acontecimiento, incluso con la línea temporal en pequeño.",
+  "decision": {
+    "requirement": "Un hecho comprobado justifica el límite temporal anunciado y el lugar se reconoce en la imagen.",
+    "correction": "Revisa fecha y alcance del desenlace. Si el cierre es una exageración, cambia la idea de la portada.",
+    "alternative": {
+      "id": "panoramic-headline",
+      "condition": "El episodio muestra una escena colectiva y admite un titular descriptivo."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "scene"
+    ]
+  }
+}

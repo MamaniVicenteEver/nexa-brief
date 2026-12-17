@@ -314,6 +314,7 @@ class RecordJob:
     publish_results: list[dict[str, Any]] = field(default_factory=list)
     render_seconds: float | None = None   # cuánto tardó la grabación (render + copia)
     thumbnail: str | None = None          # opción guardada para esta grabación
+    thumbnail_snapshot: dict | None = None
     progress: float = 0.0                  # fracción global de los formatos solicitados
     progress_format: str | None = None
     progress_phase: str | None = None      # capturing | encoding
@@ -381,6 +382,7 @@ class ExplainerRecorder:
         account_formats: dict[str, list[str] | tuple[str, ...]] | None = None,
         thumbnail: str | None = None,
         publication_hold: bool = False,
+        thumbnail_snapshot: dict | None = None,
     ) -> RecordJob:
         # un canal (account_selector) o varios (account_selectors), sin repetir
         selectors = list(dict.fromkeys([*(account_selectors or []), *([account_selector] if account_selector else [])]))
@@ -473,8 +475,15 @@ class ExplainerRecorder:
                 if thumbnail is not None:
                     thumbnails.choose_youtube(video, thumbnail, variants)
                 job.thumbnail = thumbnails.chosen_youtube_option(video, variants)
+                if duration == "full" and thumbnail_snapshot is None:
+                    from src.core.explainer.static_thumbnails import recording_snapshot
+
+                    thumbnail_snapshot = recording_snapshot(video, variants)
             elif thumbnail is not None:
                 thumbnails.choose(video, thumbnail)
+            job.thumbnail_snapshot = thumbnail_snapshot
+            if thumbnail_snapshot:
+                job.thumbnail = thumbnail_snapshot["option"]
             task = asyncio.create_task(self._run(job, video))
         except BaseException:
             lease.__exit__(None, None, None)
@@ -709,7 +718,7 @@ class ExplainerRecorder:
                                      revision=video.revision, title=video.youtube_title or video.title)
 
         variants = thumbnails.youtube_specs(video)
-        if variants and profile_layout.schema_version >= 3:
+        if (variants or job.thumbnail_snapshot) and profile_layout.schema_version >= 3:
             thumbnail_dir = next(iter(format_paths.values())).parent
         elif managed_v3 and (bundled or video.design in RECORDING_FORMATS):
             thumbnail_dir = out_dir
@@ -720,11 +729,16 @@ class ExplainerRecorder:
         else:
             thumbnail_dir = preview_directory(video.path) if profile_layout.schema_version >= 3 else out_dir
         thumbnail_dir.mkdir(parents=True, exist_ok=True)
-        if variants:
+        if variants or job.thumbnail_snapshot:
             from src.core.explainer import static_thumbnails
 
             selection = job.thumbnail or thumbnails.chosen_youtube_option(video, variants)
-            thumbnail = await asyncio.to_thread(static_thumbnails.export, video, variants, selection, thumbnail_dir)
+            if job.thumbnail_snapshot:
+                thumbnail = await asyncio.to_thread(
+                    static_thumbnails.export_snapshot, video, variants, job.thumbnail_snapshot, thumbnail_dir,
+                )
+            else:
+                thumbnail = await asyncio.to_thread(static_thumbnails.export, video, variants, selection, thumbnail_dir)
             if thumbnail is None:
                 raise RenderError("No se pudo exportar la miniatura de YouTube elegida")
             if "9x16" in job.formats:

@@ -1,0 +1,131 @@
+{
+  "id": "face-and-headline",
+  "identity": "node_economy",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "background",
+      "type": "image",
+      "field": "background"
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "stops": [
+        [
+          0,
+          "#00000005"
+        ],
+        [
+          0.47,
+          "#00000000"
+        ],
+        [
+          1,
+          "#030716b0"
+        ]
+      ]
+    },
+    {
+      "id": "character",
+      "type": "image",
+      "field": "character",
+      "box": [
+        58,
+        1,
+        45,
+        106
+      ],
+      "silhouette": true,
+      "softEdge": true,
+      "focus": [
+        0.5,
+        0
+      ],
+      "shadow": 22
+    },
+    {
+      "id": "line1",
+      "type": "ribbon",
+      "field": "line1",
+      "box": [
+        2.4,
+        3.5,
+        57,
+        17
+      ],
+      "font": "Barlow",
+      "color": "text",
+      "background": "accent",
+      "emphasis": "emphasis",
+      "shadow": 0
+    },
+    {
+      "id": "line2",
+      "type": "ribbon",
+      "field": "line2",
+      "box": [
+        2.4,
+        20.2,
+        57,
+        17
+      ],
+      "font": "Barlow",
+      "color": "text",
+      "background": "accent",
+      "emphasis": "emphasis",
+      "shadow": 0
+    },
+    {
+      "id": "block",
+      "type": "block",
+      "color": "accent",
+      "whenBrand": "logo",
+      "clip": [
+        [
+          0,
+          88
+        ],
+        [
+          43,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "logo",
+      "type": "emblem",
+      "whenBrand": "logo",
+      "field": "logo",
+      "box": [
+        3,
+        78,
+        11,
+        19.56
+      ]
+    },
+    {
+      "id": "brand",
+      "type": "label",
+      "field": "brand",
+      "box": [
+        2.6,
+        84,
+        28,
+        11
+      ],
+      "color": "accent",
+      "ink": "text",
+      "font": "Barlow",
+      "whenBrand": "text"
+    }
+  ],
+  "revision": 1
+}

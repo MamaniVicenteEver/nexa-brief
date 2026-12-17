@@ -139,12 +139,17 @@ def qc(script: dict, wav: pathlib.Path, files=None, language: str = "es") -> dic
     """transcribe con faster-whisper y compara con el guion (alineación por diferencias)."""
     import difflib
     from faster_whisper import WhisperModel
-    m = WhisperModel("large-v3", device="cpu", compute_type="int8")
+    aligned = script.get("design") == "rough" and language == "es" and wav.with_suffix(".mp3").is_file()
+    import rough_alignment
+    m = WhisperModel(rough_alignment.model() if aligned else "large-v3", device="cpu", compute_type="int8")
     # por partes y sin condicionar al texto anterior: en audios largos Whisper a veces "repite"
     # frases que el TTS dijo una sola vez (falso positivo visto en producción)
     hyp_txt = ""
-    for f in (files or [wav]):
-        segs, info = m.transcribe(str(f), language=language, word_timestamps=False, vad_filter=True, beam_size=5, condition_on_previous_text=False)
+    for f in ([wav.with_suffix(".mp3")] if aligned else (files or [wav])):
+        segs, info = m.transcribe(str(f), language=language, word_timestamps=aligned, vad_filter=True, beam_size=5, condition_on_previous_text=False)
+        if aligned:
+            segs = list(segs)
+            rough_alignment.save(f, segs, info.duration)
         hyp_txt += " " + " ".join(s.text for s in segs)
     hyp = []
     ref_txt = " ".join(s["text"] for s in script["segments"])
@@ -203,8 +208,51 @@ def _record_voice(model, started, ok, note):
 EDITION = None    # contexto de edición (otro idioma); None = comportamiento original
 
 
+def ease_fast_delivery(wav, words, upper):
+    """Ajuste único y acotado, conservando el tono y las pausas relativas antes de alinear."""
+    with wave.open(str(wav), "rb") as stream:
+        seconds = stream.getnframes() / stream.getframerate()
+    actual = 60 * words / max(seconds, .01)
+    if actual <= upper or actual > 185:
+        return 1.0
+    rate = round(max(.90, (upper - 2) / actual), 4)
+    temp = wav.with_suffix(".tempo.wav")
+    try:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav),
+                        "-af", f"atempo={rate}", "-c:a", "pcm_s16le", str(temp)], check=True)
+        temp.replace(wav)
+    finally:
+        temp.unlink(missing_ok=True)
+    return rate
+
+
+def continuous_groups(chunks, parts):
+    """Divide por palabras completas, con cortes en fronteras de frase o de acto."""
+    groups = []
+    pending = list(chunks)
+    while parts > 1 and len(pending) > 1:
+        goal = sum(len(c["text"].split()) for c in pending) / parts
+        count, costs = 0, []
+        for i in range(1, len(pending) - parts + 2):
+            count += len(pending[i-1]["text"].split())
+            penalty = goal * 0.08 if pending[i-1].get("act") == pending[i].get("act") else 0
+            costs.append((abs(count-goal) + penalty, i))
+        cut = min(costs)[1]
+        groups.append(pending[:cut])
+        pending = pending[cut:]
+        parts -= 1
+    return [*groups, pending]
+
+
 def _generate_group(script, grp, f, voice, model):
     def call(key):
+        if grp[0].get("continuous"):
+            text = "\n".join(c["text"] for c in grp)
+            style = grp[0]["style"]
+            if "3.1" in model:
+                prompt = f"GENERATE SPEECH AUDIO ONLY.\nAUDIO PROFILE\n{style}\nTRANSCRIPT BEGINS\n{text}\nTRANSCRIPT ENDS"
+                return tts.gemini_director(prompt, f, voice=voice, model=model, api_key=key)
+            return tts.gemini_annotated([{"text": text, "style": style}], f, voice=voice, model=model, api_key=key)
         if "3.1" in model:
             segs = [dict(x, text=c["text"]) for x, c in zip([x for x in script["segments"] if x["id"] in {c["id"] for c in grp}], grp)]
             if EDITION is not None:
@@ -256,28 +304,56 @@ def main():
         count_units = spoken_units
     else:
         count_units = lambda text: len(text.split())
-    cs = chunks_edition(script, EDITION) if EDITION is not None else chunks(script, V.get("base"))
+    continuous = script.get("design") == "rough" and (EDITION is None or EDITION.is_source)
+    if continuous:
+        voice = a.voice or V["voice"]
+        cs = [{"id": seg["id"], "text": seg["text"].strip(), "act": seg.get("act"),
+               "style": V["base"], "continuous": True} for seg in script["segments"]]
+    else:
+        cs = chunks_edition(script, EDITION) if EDITION is not None else chunks(script, V.get("base"))
     if a.dry:
         for c in cs: print(f"[{c['id']}] {c['style']}\n   {c['text']}\n")
         return
     out = pathlib.Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
     if a.parts:
+        if continuous and not 1 <= a.parts <= len(cs):
+            ap.error("partes fuera del rango del guion")
         plans = [a.parts]
     else:
         # un guion largo (10–30 min) en un solo pedido falla o se corta: partes por largo (lengths.json)
         from lengths import voice_parts
         total_units = sum(count_units(c["text"]) for c in cs)
         first = min(len(cs), max(1, (total_units + 1299) // 1300) if chinese else voice_parts(total_units))
-        plans = list(dict.fromkeys([first, min(len(cs), max(3, first * 2))]))
+        if continuous:
+            first = min(len(cs), max(1, (total_units + 719) // 720))
+        plans = list(dict.fromkeys([first, min(len(cs), max(2 if continuous else 3, first * 2))]))
     prov, files, n = [], [], 1
+    if continuous and a.only_part >= 0:
+        prior = out.with_suffix(".qc.json")
+        if not prior.exists():
+            ap.error("Se requiere el control anterior para conservar modelo y voz.")
+        previous = json.loads(prior.read_text())
+        selected = {item["model"] for item in previous["provenance"]}
+        if (previous.get("delivery") != "rough-continuous-v1" or len(selected) != 1
+                or previous.get("voice") != voice or not selected.issubset(models)
+                or a.only_part >= previous["parts"]):
+            ap.error("La toma no corresponde al mismo perfil de voz.")
+        models, plans = list(selected), [previous["parts"]]
     for n in plans:
         size = -(-len(cs) // n); groups = [cs[i:i + size] for i in range(0, len(cs), size)]
+        if continuous:
+            n = max(1, min(n, len(cs)))
+            groups = continuous_groups(cs, n)
         files, prov, ok = [], [], True
         for k, grp in enumerate(groups):
             f = out.with_name(out.name + (f".part{k}" if n > 1 else "") + ".wav"); files.append(f)
-            if a.only_part >= 0 and a.only_part != k: continue
+            if a.only_part >= 0 and a.only_part != k:
+                if continuous:
+                    prov.append(previous["provenance"][k])
+                continue
             done = False
-            for model in models:
+            # No unir dos modelos de locución distintos en el mismo relato.
+            for model in ([prov[0]["model"]] if continuous and prov else models):
                 unit_label = "unidades de locución" if chinese else "palabras"
                 print(f"→ parte {k + 1}/{len(groups)}: {len(grp)} segmentos ({sum(count_units(c['text']) for c in grp)} {unit_label}) · {model} · {voice}", flush=True)
                 try:
@@ -295,6 +371,8 @@ def main():
     wav = out.with_suffix(".wav")
     if n > 1: concat(files, wav)
     elif files[0] != wav: files[0].rename(wav)
+    if continuous:
+        tempo = ease_fast_delivery(wav, sum(len(c["text"].split()) for c in cs), V["target_wpm"][1])
     if chinese:
         from narration_pauses import soften
         pause_adjustment = soften(wav)
@@ -309,12 +387,18 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af",
                     ",".join(filters), "-ar", "44100", "-b:a", "192k", str(out.with_suffix(".mp3"))], check=True)
     r = {"voice": voice, "parts": n, "provenance": prov, "lead": lead, "tail": tail}
+    if continuous:
+        r["tempo"] = tempo
+        r["delivery"] = "rough-continuous-v1"
+        r["boundaries"] = [g[0]["id"] for g in groups[1:]]
     if EDITION is not None:
         r["locale"] = EDITION.locale
     if chinese:
         r["pause_adjustment"] = pause_adjustment
     if not a.no_qc:
         r.update(qc(script, wav, files if n > 1 else None, language=EDITION.whisper_language if EDITION is not None else "es"))
+        if continuous and r.get("wpm"):
+            r["pace_review"] = not V["target_wpm"][0] <= r["wpm"] <= V["target_wpm"][1]
         print(f"QC: {r['dur_s']} s · {r['wpm']} ppm · WER≈{r['wer_aprox']} · faltan {r['faltan'][:6]} · sobran {r['sobran'][:6]}")
     out.with_suffix(".qc.json").write_text(json.dumps(r, ensure_ascii=False, indent=2))
 

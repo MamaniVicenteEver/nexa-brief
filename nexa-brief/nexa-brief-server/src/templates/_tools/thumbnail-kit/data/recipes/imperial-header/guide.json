@@ -1,0 +1,110 @@
+{
+  "name": "Cabecera imperial",
+  "format": "16:9",
+  "description": "Una cabecera de papel de color presenta al gobernante. Debajo aparecen la serie y el periodo sobre el mapa. El busto de la derecha atraviesa la cabecera.",
+  "useIf": "Abres una serie con un emperador o una dinastía.",
+  "avoidIf": "El retrato oculta la mitad izquierda.",
+  "adaptation": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+  "images": {
+    "map": {
+      "variable": "datos.imagenes.mapa",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Relieve regional donde se desarrolló el gobierno, con costa o frontera reconocible.",
+      "query": "[territorio del gobierno] mapa físico relieve [periodo]",
+      "framing": "Coloca la silueta geográfica en la franja inferior central. La cabecera tapa el norte y el personaje ocupa el este de la imagen.",
+      "rejectIf": "Solo es reconocible la parte oculta bajo el papel o muestra fronteras modernas incompatibles.",
+      "targetSizePx": [
+        1920,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "cartografia",
+        "name": "Motor cartográfico",
+        "allowGeneration": false,
+        "criterion": "Utiliza cartografía comprobable. No inventes costas, rutas ni fronteras mediante generación libre.",
+        "dependencies": [],
+        "variables": [
+          "región",
+          "periodo"
+        ],
+        "instruction": "Exporta el relieve de [región] en [periodo]. Comprueba en una fuente histórica las fronteras que decidas representar. Prioriza una forma reconocible bajo la cabecera. Coloca la silueta geográfica en la franja inferior central. La cabecera tapa el norte y el personaje ocupa el este de la imagen. Tamaño objetivo de la capa 1920 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Conserva el contenido original y prepara una sola capa sin rótulos añadidos.",
+        "correct": "Aleja la proyección si el papel oculta la costa. Omite fronteras inciertas."
+      }
+    },
+    "portrait": {
+      "variable": "datos.imagenes.retrato",
+      "requiresAlpha": true,
+      "background": "Recorte sin fondo. Usa PNG o WebP con alfa real alrededor de la silueta y en los huecos. Elimina halos, sombras de estudio y bordes blancos.",
+      "search": "Busto formal del gobernante con atributo distintivo documentado, como corona o manto.",
+      "query": "[gobernante] retrato ceremonial busto corona tres cuartos",
+      "framing": "Personaje a la derecha orientado hacia el título, con todo el tocado dentro del cuadro y el pecho en la base.",
+      "rejectIf": "Falta el extremo superior del tocado, la época de la indumentaria difiere o el rostro tapa una palabra.",
+      "targetSizePx": [
+        902,
+        1091
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "con_referencia",
+        "name": "Generación con referencia",
+        "allowGeneration": true,
+        "criterion": "Usa una referencia visual identificada de la época. Si la imagen debe probar un hecho o no puedes preservar la identidad, busca un original comprobado.",
+        "dependencies": [],
+        "variables": [
+          "gobernante",
+          "época",
+          "atributo documentado"
+        ],
+        "instruction": "Retrato ceremonial de [gobernante] en [época], de pecho hacia arriba, ojos al centro del cuadro final. Reproduce [atributo documentado] con espacio por encima. Personaje a la derecha orientado hacia el título, con todo el tocado dentro del cuadro y el pecho en la base. Tamaño objetivo de la capa 902 × 1091 px. Entrega PNG o WebP con canal alfa real, incluidos los huecos internos. Sin fondo blanco, tablero dibujado, sombra pegada ni halo. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Reduce el volumen del encuadre o cambia el ángulo si el atributo corta el título. Descarta atributos de otra dinastía."
+      }
+    }
+  },
+  "texts": {
+    "line1": {
+      "content": "Ambición, decisión o conflicto.",
+      "suggestedMaxCharacters": 12
+    },
+    "line2": {
+      "content": "Nombre o título breve del gobernante.",
+      "suggestedMaxCharacters": 15
+    },
+    "period": {
+      "content": "Intervalo real del episodio. Separa el inicio y el fin con una raya.",
+      "suggestedMaxCharacters": 15
+    },
+    "series": {
+      "content": "Nombre corto que identifica la colección y se repite en sus episodios.",
+      "suggestedMaxCharacters": 16
+    },
+    "brand": {
+      "content": "Primera línea del sello. Conserva la identidad del canal.",
+      "suggestedMaxCharacters": 5
+    },
+    "channel": {
+      "content": "Segunda línea del sello, sobre la pastilla de color invertido.",
+      "suggestedMaxCharacters": 7
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Cabecera y sello sobre el mapa. Busca contraste fuerte con las letras claras."
+  },
+  "checkAt320px": "La cabeza y la segunda línea no se tocan. Identifica la región bajo la cabecera y distingue el intervalo.",
+  "decision": {
+    "requirement": "Un gobernante, un periodo y una región identifican el inicio de la historia.",
+    "correction": "Busca un perfil que deje aire entre el tocado y la cabecera. Mantén una costa reconocible debajo del papel.",
+    "alternative": {
+      "id": "leader-and-territory",
+      "condition": "La relación con una ciudad concreta es más importante que el periodo."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "map",
+      "portrait"
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "moving-symbol",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "block",
+      "type": "block",
+      "color": "#030303"
+    },
+    {
+      "id": "start",
+      "type": "text",
+      "field": "start",
+      "box": [
+        5,
+        42,
+        13,
+        19
+      ],
+      "maximum": 2.1
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "field": "headline",
+      "box": [
+        4,
+        66,
+        92,
+        28
+      ],
+      "maximum": 2.1
+    },
+    {
+      "id": "symbol",
+      "type": "image",
+      "field": "symbol",
+      "box": [
+        19,
+        6,
+        68,
+        60
+      ],
+      "silhouette": true,
+      "rotation": 8,
+      "mirror": true
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "accent",
+      "torn": [
+        [
+          74,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          38
+        ]
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        81,
+        3,
+        16,
+        20
+      ],
+      "color": "text"
+    }
+  ],
+  "revision": 1
+}

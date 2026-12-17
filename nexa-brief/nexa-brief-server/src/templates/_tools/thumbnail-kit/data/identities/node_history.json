@@ -1,0 +1,178 @@
+{
+  "id": "node_history",
+  "name": "NodeHistory",
+  "design_overrides": {
+    "binary": {
+      "colors": {
+        "background": "#000000",
+        "background2": "#151515",
+        "text": "#f2f2f2",
+        "muted": "#8a8a8a",
+        "accent": "#ffffff",
+        "ink": "#000000",
+        "secondary": "#151515",
+        "gray": "#8a8a8a"
+      },
+      "fonts": {
+        "headline": "InterBlack",
+        "technical": "JetBrainsMono",
+        "historical": "PlayfairItalica"
+      },
+      "treatment": {
+        "monochrome": "grayscale(1) contrast(1.18)",
+        "portrait": "grayscale(1) contrast(1.02) brightness(1.69)",
+        "map": "grayscale(1) contrast(1.34) brightness(.82)"
+      }
+    },
+    "acuarela": {
+      "colors": {
+        "background": "#dcdcd9",
+        "text": "#3f3d3e",
+        "accent": "#6a2f30",
+        "secondary": "#f3f1ec",
+        "gray": "#988481",
+        "ink": "#f3f1ec"
+      },
+      "fonts": {
+        "headline": "NVDisplay",
+        "technical": "JetBrainsMono",
+        "historica": "NVDisplay"
+      }
+    },
+    "carta": {
+      "colors": {
+        "background": "#dcd4be",
+        "text": "#1f180d",
+        "accent": "#64523c",
+        "secondary": "#ede4ca",
+        "gray": "#9d8965",
+        "ink": "#f3ead3"
+      },
+      "fonts": {
+        "headline": "NHSpecial",
+        "technical": "JetBrainsMono",
+        "historica": "NHSpecial"
+      }
+    },
+    "collage": {
+      "colors": {
+        "background": "#e6d6cc",
+        "text": "#2a2226",
+        "accent": "#782944",
+        "secondary": "#f3e6da",
+        "gray": "#aa747b",
+        "ink": "#f7eadf"
+      },
+      "fonts": {
+        "headline": "NHCormorant",
+        "technical": "JetBrainsMono",
+        "historica": "NHCormorant"
+      }
+    },
+    "cronica": {
+      "colors": {
+        "background": "#161616",
+        "text": "#f1f1ef",
+        "accent": "#cbc6bc",
+        "secondary": "#2a2a2a",
+        "gray": "#85827d",
+        "ink": "#191817"
+      },
+      "fonts": {
+        "headline": "NHGaramond",
+        "technical": "JetBrainsMono",
+        "historica": "NHGaramond"
+      }
+    },
+    "enmienda": {
+      "colors": {
+        "background": "#0b0a0a",
+        "text": "#efeeea",
+        "accent": "#d6d0c5",
+        "secondary": "#20201e",
+        "gray": "#77736d",
+        "ink": "#141310"
+      },
+      "fonts": {
+        "headline": "NVDisplay",
+        "technical": "JetBrainsMono",
+        "historica": "NVDisplay"
+      }
+    },
+    "grunge": {
+      "colors": {
+        "background": "#1a1211",
+        "text": "#f0e8d8",
+        "accent": "#f4a02c",
+        "secondary": "#43201a",
+        "gray": "#9b643c",
+        "ink": "#1a1211"
+      },
+      "fonts": {
+        "headline": "NHMontserrat",
+        "technical": "JetBrainsMono",
+        "historica": "NHMontserrat"
+      }
+    },
+    "memorias": {
+      "colors": {
+        "background": "#d8d5cf",
+        "text": "#141313",
+        "accent": "#1d3d72",
+        "secondary": "#ebe8e2",
+        "gray": "#7d91ad",
+        "ink": "#f4f0e8"
+      },
+      "fonts": {
+        "headline": "NHBarlow",
+        "technical": "JetBrainsMono",
+        "historica": "NHBarlow"
+      }
+    },
+    "pelicula": {
+      "colors": {
+        "background": "#17130c",
+        "text": "#f3eadb",
+        "accent": "#ef8a52",
+        "secondary": "#3b3322",
+        "gray": "#a09270",
+        "ink": "#21170f"
+      },
+      "fonts": {
+        "headline": "NHMontserrat",
+        "technical": "JetBrainsMono",
+        "historica": "NHMontserrat"
+      }
+    },
+    "periodico": {
+      "colors": {
+        "background": "#d8d5d9",
+        "text": "#141113",
+        "accent": "#743f5d",
+        "secondary": "#efecef",
+        "gray": "#a37b95",
+        "ink": "#f6f1f5"
+      },
+      "fonts": {
+        "headline": "NHCutive",
+        "technical": "JetBrainsMono",
+        "historica": "NHCutive"
+      }
+    },
+    "pop": {
+      "colors": {
+        "background": "#3ccaaa",
+        "text": "#2a0e70",
+        "accent": "#41118e",
+        "secondary": "#cd697c",
+        "gray": "#5ca994",
+        "ink": "#e8e8e8"
+      },
+      "fonts": {
+        "headline": "NHArchivo",
+        "technical": "JetBrainsMono",
+        "historica": "NHArchivo"
+      }
+    }
+  }
+}

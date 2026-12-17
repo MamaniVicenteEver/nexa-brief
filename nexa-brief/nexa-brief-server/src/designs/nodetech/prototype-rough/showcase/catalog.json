@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "design_id": "rough",
-  "revision": "1659c5bbc2d5ae90dfb43e031d70b923ebacd93e83bf20083bc0f308823e3607",
+  "revision": "7fd21e3ced7f1f5de36031c3c4dae30fbe3b193ad4ce52900b513acf9fa334d1",
   "entries": [
     {
       "id": "common.punch",
@@ -4713,6 +4713,652 @@
       "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.aiInference",
       "data": {
         "native_name": "rough.aiInference"
+      }
+    },
+    {
+      "id": "rough.modelDuel",
+      "name": "rough.modelDuel",
+      "label": "rough.modelDuel",
+      "kind": "component",
+      "summary": "Dos soluciones a una misma tarea. Expón el criterio, los resultados y el límite, sin inventar un ganador.",
+      "tags": [
+        "tecnología",
+        "ia",
+        "comparación",
+        "GPT",
+        "Claude",
+        "rivalidad"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "default": "¿Quién resuelve el doble cobro?",
+          "doc": "Titular · máx. 46"
+        },
+        "source": {
+          "type": "string",
+          "required": true,
+          "default": "SIMULACIÓN · MISMA TAREA",
+          "doc": "Prueba, fuente o simulación · máx. 44"
+        },
+        "left": {
+          "type": "string",
+          "required": true,
+          "default": "GPT",
+          "doc": "Nombre izquierdo · máx. 22"
+        },
+        "right": {
+          "type": "string",
+          "required": true,
+          "default": "Claude",
+          "doc": "Nombre derecho · máx. 22"
+        },
+        "test": {
+          "type": "string",
+          "required": true,
+          "default": "PULSAR DOS VECES",
+          "doc": "Caso compartido · máx. 27"
+        },
+        "first": {
+          "type": "string",
+          "required": true,
+          "default": "Revisa el pedido",
+          "doc": "Resultado izquierdo · máx. 32"
+        },
+        "second": {
+          "type": "string",
+          "required": true,
+          "default": "Verifica el pago",
+          "doc": "Resultado derecho · máx. 32"
+        },
+        "takeaway": {
+          "type": "string",
+          "required": true,
+          "default": "Hay que probar las dos rutas",
+          "doc": "Conclusión comprobada · máx. 46"
+        },
+        "focus": {
+          "type": "enum",
+          "doc": "Resultado que se destaca",
+          "options": [
+            "both",
+            "left",
+            "right"
+          ],
+          "default": "both",
+          "required": false
+        },
+        "turn": {
+          "type": "number",
+          "min": 0.18,
+          "max": 0.45,
+          "default": 0.33,
+          "doc": "Fracción al segundo paso.",
+          "required": false
+        },
+        "resolve": {
+          "type": "number",
+          "min": 0.55,
+          "max": 0.86,
+          "default": 0.7,
+          "doc": "Fracción a la resolución.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Quién resuelve el doble cobro?",
+        "source": "SIMULACIÓN · MISMA TAREA",
+        "left": "GPT",
+        "right": "Claude",
+        "test": "PULSAR DOS VECES",
+        "first": "Revisa el pedido",
+        "second": "Verifica el pago",
+        "takeaway": "Hay que probar las dos rutas",
+        "focus": "both"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.modelDuel&dur=18",
+      "data": {
+        "native_name": "rough.modelDuel",
+        "domain_specific": true,
+        "domain_requirements": {
+          "title": "text",
+          "source": "text",
+          "left": "text",
+          "right": "text",
+          "test": "text",
+          "first": "text",
+          "second": "text",
+          "takeaway": "text"
+        },
+        "max_chars": {
+          "title": 46,
+          "source": 44,
+          "left": 22,
+          "right": 22,
+          "test": 27,
+          "first": 32,
+          "second": 32,
+          "takeaway": 46
+        }
+      }
+    },
+    {
+      "id": "rough.agentRun",
+      "name": "rough.agentRun",
+      "label": "rough.agentRun",
+      "kind": "component",
+      "summary": "Una instrucción atraviesa cuatro herramientas. Muestra dónde se detiene para pedir permiso.",
+      "tags": [
+        "tecnología",
+        "ia",
+        "agentes",
+        "automatización",
+        "app"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "default": "Del pedido a la tienda",
+          "doc": "Titular · máx. 46"
+        },
+        "source": {
+          "type": "string",
+          "required": true,
+          "default": "SIMULACIÓN · MISMA TAREA",
+          "doc": "Prueba, fuente o simulación · máx. 44"
+        },
+        "request": {
+          "type": "string",
+          "required": true,
+          "default": "Arma mi tienda de café",
+          "doc": "Instrucción · máx. 40"
+        },
+        "plan": {
+          "type": "string",
+          "required": true,
+          "default": "Lee el catálogo",
+          "doc": "Plan · máx. 22"
+        },
+        "build": {
+          "type": "string",
+          "required": true,
+          "default": "Arma la tienda",
+          "doc": "Trabajo · máx. 22"
+        },
+        "test": {
+          "type": "string",
+          "required": true,
+          "default": "Prueba el pago",
+          "doc": "Prueba · máx. 22"
+        },
+        "result": {
+          "type": "string",
+          "required": true,
+          "default": "Pide permiso",
+          "doc": "Salida · máx. 22"
+        },
+        "status": {
+          "type": "enum",
+          "doc": "Final",
+          "options": [
+            "review",
+            "done",
+            "blocked"
+          ],
+          "default": "review",
+          "required": false
+        },
+        "turn": {
+          "type": "number",
+          "min": 0.18,
+          "max": 0.45,
+          "default": 0.33,
+          "doc": "Fracción al segundo paso.",
+          "required": false
+        },
+        "resolve": {
+          "type": "number",
+          "min": 0.55,
+          "max": 0.86,
+          "default": 0.7,
+          "doc": "Fracción a la resolución.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "Del pedido a la tienda",
+        "source": "SIMULACIÓN · MISMA TAREA",
+        "request": "Arma mi tienda de café",
+        "plan": "Lee el catálogo",
+        "build": "Arma la tienda",
+        "test": "Prueba el pago",
+        "result": "Pide permiso",
+        "status": "review"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.agentRun&dur=18",
+      "data": {
+        "native_name": "rough.agentRun",
+        "domain_specific": true,
+        "domain_requirements": {
+          "title": "text",
+          "source": "text",
+          "request": "text",
+          "plan": "text",
+          "build": "text",
+          "test": "text",
+          "result": "text"
+        },
+        "max_chars": {
+          "title": 46,
+          "source": 44,
+          "request": 40,
+          "plan": 22,
+          "build": 22,
+          "test": 22,
+          "result": 22
+        }
+      }
+    },
+    {
+      "id": "rough.evalLoop",
+      "name": "rough.evalLoop",
+      "label": "rough.evalLoop",
+      "kind": "component",
+      "summary": "Un cambio vuelve a pruebas independientes. Distingue una nueva respuesta de actualizar los pesos.",
+      "tags": [
+        "tecnología",
+        "ia",
+        "mejora",
+        "evaluación",
+        "entrenamiento"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "default": "¿Qué está mejorando de verdad?",
+          "doc": "Titular · máx. 46"
+        },
+        "source": {
+          "type": "string",
+          "required": true,
+          "default": "SIMULACIÓN · MISMA TAREA",
+          "doc": "Prueba, fuente o simulación · máx. 44"
+        },
+        "change": {
+          "type": "string",
+          "required": true,
+          "default": "Nuevo código",
+          "doc": "Qué cambia · máx. 26"
+        },
+        "test": {
+          "type": "string",
+          "required": true,
+          "default": "Pedido repetido",
+          "doc": "Prueba independiente · máx. 26"
+        },
+        "gate": {
+          "type": "string",
+          "required": true,
+          "default": "Revisión humana",
+          "doc": "Responsable de aprobar · máx. 26"
+        },
+        "outcome": {
+          "type": "string",
+          "required": true,
+          "default": "Se conserva el original",
+          "doc": "Qué se conserva · máx. 36"
+        },
+        "decision": {
+          "type": "enum",
+          "doc": "Resultado",
+          "options": [
+            "reject",
+            "accept"
+          ],
+          "default": "reject",
+          "required": false
+        },
+        "turn": {
+          "type": "number",
+          "min": 0.18,
+          "max": 0.45,
+          "default": 0.33,
+          "doc": "Fracción al segundo paso.",
+          "required": false
+        },
+        "resolve": {
+          "type": "number",
+          "min": 0.55,
+          "max": 0.86,
+          "default": 0.7,
+          "doc": "Fracción a la resolución.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Qué está mejorando de verdad?",
+        "source": "SIMULACIÓN · MISMA TAREA",
+        "change": "Nuevo código",
+        "test": "Pedido repetido",
+        "gate": "Revisión humana",
+        "outcome": "Se conserva el original",
+        "decision": "reject"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.evalLoop&dur=18",
+      "data": {
+        "native_name": "rough.evalLoop",
+        "domain_specific": true,
+        "domain_requirements": {
+          "title": "text",
+          "source": "text",
+          "change": "text",
+          "test": "text",
+          "gate": "text",
+          "outcome": "text"
+        },
+        "max_chars": {
+          "title": 46,
+          "source": 44,
+          "change": 26,
+          "test": 26,
+          "gate": 26,
+          "outcome": 36
+        }
+      }
+    },
+    {
+      "id": "rough.contextLens",
+      "name": "rough.contextLens",
+      "label": "rough.contextLens",
+      "kind": "component",
+      "summary": "La lupa recorre documentos y selecciona la evidencia que condiciona una respuesta.",
+      "tags": [
+        "tecnología",
+        "ia",
+        "contexto",
+        "datos",
+        "evidencia"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "default": "¿Dónde quedó el segundo pago?",
+          "doc": "Titular · máx. 46"
+        },
+        "source": {
+          "type": "string",
+          "required": true,
+          "default": "SIMULACIÓN · MISMA TAREA",
+          "doc": "Prueba, fuente o simulación · máx. 44"
+        },
+        "query": {
+          "type": "string",
+          "required": true,
+          "default": "Buscar duplicados",
+          "doc": "Pregunta de búsqueda · máx. 30"
+        },
+        "file": {
+          "type": "string",
+          "required": true,
+          "default": "Pedidos de ayer",
+          "doc": "Documento · máx. 26"
+        },
+        "excerpt": {
+          "type": "string",
+          "required": true,
+          "default": "ID 041 · dos cargos",
+          "doc": "Dato que se recupera · máx. 36"
+        },
+        "answer": {
+          "type": "string",
+          "required": true,
+          "default": "Un pedido, dos cobros",
+          "doc": "Conclusión · máx. 38"
+        },
+        "turn": {
+          "type": "number",
+          "min": 0.18,
+          "max": 0.45,
+          "default": 0.33,
+          "doc": "Fracción al segundo paso.",
+          "required": false
+        },
+        "resolve": {
+          "type": "number",
+          "min": 0.55,
+          "max": 0.86,
+          "default": 0.7,
+          "doc": "Fracción a la resolución.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Dónde quedó el segundo pago?",
+        "source": "SIMULACIÓN · MISMA TAREA",
+        "query": "Buscar duplicados",
+        "file": "Pedidos de ayer",
+        "excerpt": "ID 041 · dos cargos",
+        "answer": "Un pedido, dos cobros"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.contextLens&dur=18",
+      "data": {
+        "native_name": "rough.contextLens",
+        "domain_specific": true,
+        "domain_requirements": {
+          "title": "text",
+          "source": "text",
+          "query": "text",
+          "file": "text",
+          "excerpt": "text",
+          "answer": "text"
+        },
+        "max_chars": {
+          "title": 46,
+          "source": 44,
+          "query": 30,
+          "file": 26,
+          "excerpt": 36,
+          "answer": 38
+        }
+      }
+    },
+    {
+      "id": "rough.computeBudget",
+      "name": "rough.computeBudget",
+      "label": "rough.computeBudget",
+      "kind": "component",
+      "summary": "Dos mediciones comparables en la misma escala desde cero. Fuente, unidades y conclusión visibles.",
+      "tags": [
+        "tecnología",
+        "ia",
+        "coste",
+        "benchmark",
+        "comparación",
+        "GPT",
+        "Claude"
+      ],
+      "params": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "default": "¿Cuánto cuesta cada intento?",
+          "doc": "Titular · máx. 46"
+        },
+        "source": {
+          "type": "string",
+          "required": true,
+          "default": "SIMULACIÓN · MISMA TAREA",
+          "doc": "Prueba, fuente o simulación · máx. 44"
+        },
+        "left": {
+          "type": "string",
+          "required": true,
+          "default": "GPT",
+          "doc": "Nombre izquierdo · máx. 22"
+        },
+        "right": {
+          "type": "string",
+          "required": true,
+          "default": "Claude",
+          "doc": "Nombre derecho · máx. 22"
+        },
+        "a": {
+          "type": "number",
+          "required": true,
+          "default": 3,
+          "min": 0,
+          "max": 1000000000,
+          "doc": "Medición izquierda"
+        },
+        "b": {
+          "type": "number",
+          "required": true,
+          "default": 12,
+          "min": 0,
+          "max": 1000000000,
+          "doc": "Medición derecha"
+        },
+        "unit": {
+          "type": "string",
+          "required": true,
+          "default": "USD",
+          "doc": "Unidad común · máx. 12"
+        },
+        "note": {
+          "type": "string",
+          "required": true,
+          "default": "El costo depende de la tarea",
+          "doc": "Interpretación · máx. 47"
+        },
+        "turn": {
+          "type": "number",
+          "min": 0.18,
+          "max": 0.45,
+          "default": 0.33,
+          "doc": "Fracción al segundo paso.",
+          "required": false
+        },
+        "resolve": {
+          "type": "number",
+          "min": 0.55,
+          "max": 0.86,
+          "default": 0.7,
+          "doc": "Fracción a la resolución.",
+          "required": false
+        }
+      },
+      "example": {
+        "title": "¿Cuánto cuesta cada intento?",
+        "source": "SIMULACIÓN · MISMA TAREA",
+        "left": "GPT",
+        "right": "Claude",
+        "a": 3,
+        "b": 12,
+        "unit": "USD",
+        "note": "El costo depende de la tarea"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.computeBudget&dur=18",
+      "data": {
+        "native_name": "rough.computeBudget",
+        "domain_specific": true,
+        "domain_requirements": {
+          "title": "text",
+          "source": "text",
+          "left": "text",
+          "right": "text",
+          "a": "number",
+          "b": "number",
+          "unit": "text",
+          "note": "text"
+        },
+        "max_chars": {
+          "title": 46,
+          "source": 44,
+          "left": 22,
+          "right": 22,
+          "unit": 12,
+          "note": 47
+        }
+      }
+    },
+    {
+      "id": "rough.decision",
+      "name": "rough.decision",
+      "label": "rough.decision",
+      "kind": "component",
+      "summary": "Dos opciones nacen de la última demostración. Deja espacio superior para common.question en y=0.24.",
+      "tags": [
+        "tecnología",
+        "ia",
+        "pregunta",
+        "decisión",
+        "cierre"
+      ],
+      "params": {
+        "first": {
+          "type": "string",
+          "required": true,
+          "default": "Publicar ahora",
+          "doc": "Alternativa A · máx. 25"
+        },
+        "second": {
+          "type": "string",
+          "required": true,
+          "default": "Revisar el cobro",
+          "doc": "Alternativa B · máx. 25"
+        },
+        "subject": {
+          "type": "string",
+          "required": true,
+          "default": "Tienda en línea",
+          "doc": "Objeto de la elección · máx. 35"
+        },
+        "turn": {
+          "type": "number",
+          "min": 0.18,
+          "max": 0.45,
+          "default": 0.33,
+          "doc": "Fracción al segundo paso.",
+          "required": false
+        },
+        "resolve": {
+          "type": "number",
+          "min": 0.55,
+          "max": 0.86,
+          "default": 0.7,
+          "doc": "Fracción a la resolución.",
+          "required": false
+        }
+      },
+      "example": {
+        "first": "Publicar ahora",
+        "second": "Revisar el cobro",
+        "subject": "Tienda en línea"
+      },
+      "preview_kind": "iframe",
+      "preview_url": "/api/v1/explainer/files/_tools/explainer-kit/showcase/stage.html?d=rough&c=rough.decision&dur=10",
+      "data": {
+        "native_name": "rough.decision",
+        "domain_specific": false,
+        "domain_requirements": {
+          "first": "text",
+          "second": "text",
+          "subject": "text"
+        },
+        "max_chars": {
+          "first": 25,
+          "second": 25,
+          "subject": 35
+        }
       }
     },
     {

@@ -1,0 +1,31 @@
+{
+  "inputs": {
+    "id": "promo-silhouette-territory",
+    "texts": {
+      "name": "ANÍBAL",
+      "epithet": "EN ITALIA",
+      "period": "218 a. C."
+    },
+    "images": {
+      "map": "assets/samples/sample-19.webp",
+      "subject": "assets/samples/sample-02.webp"
+    },
+    "framing": {
+      "map": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "subject": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "colors": {
+      "text": "#e6e5dc",
+      "ink": "#070707",
+      "accent": "#bd0000"
+    }
+  }
+}

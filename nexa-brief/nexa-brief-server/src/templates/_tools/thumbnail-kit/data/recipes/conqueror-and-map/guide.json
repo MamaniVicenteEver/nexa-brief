@@ -1,0 +1,116 @@
+{
+  "name": "Conquistador y mapa",
+  "category": "NodeAtlas",
+  "format": "16:9",
+  "description": "El nombre y el epíteto se leen en dos líneas sobre papel rasgado. Una fecha abre el mapa inferior. El personaje montado aparece delante del relieve, junto al panel rojo de la serie.",
+  "useIf": "Una campaña o biografía une a una figura reconocible con un territorio y un periodo documentados.",
+  "avoidIf": "El mapa es decorativo, las fechas corresponden a otro suceso o el personaje necesita tapar la extensión geográfica para verse bien.",
+  "adaptation": "Comprueba si las fechas describen la campaña, el reinado o la vida del personaje. Dibuja el territorio de ese periodo con el motor del episodio. En la muestra, el rojo indica de forma aproximada los dominios de Alejandro al final de la campaña. Conserva la forma del panel superior y busca un recorte de perfil cuyo gesto apunte hacia el mapa.",
+  "images": {
+    "map": {
+      "variable": "datos.imagenes.mapa",
+      "requiresAlpha": false,
+      "background": "Imagen opaca, de borde a borde, sin marcos ni texto incrustado. Admite JPG, PNG o WebP.",
+      "search": "Mapa físico centrado en la zona de la campaña. Océanos oscuros, tierra ocre y una sola zona roja que contraste con el fondo.",
+      "query": "[personaje] [campaña] territorio [año final] atlas histórico relieve",
+      "framing": "Concentra el territorio entre x 10–42 % e y 63–96 %. La cabecera cubre la mitad superior y el caballo entra por la derecha. Deja libre el espacio bajo la fecha.",
+      "rejectIf": "La mancha de color usa límites actuales, el mar queda pintado como tierra, el título la tapa o solo se entiende al ampliar.",
+      "targetSizePx": [
+        1920,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "cartografia",
+        "name": "Motor cartográfico",
+        "allowGeneration": false,
+        "criterion": "Utiliza cartografía comprobable. No inventes costas, rutas ni fronteras mediante generación libre.",
+        "dependencies": [],
+        "variables": [
+          "territorio",
+          "fecha final"
+        ],
+        "instruction": "Combina relieve físico y extensión de [territorio] según una referencia histórica de [fecha final]. Delimita una única zona roja con datos contrastados y conserva el agua separada de la tierra. Concentra el territorio entre x 10–42 % e y 63–96 %. La cabecera cubre la mitad superior y el caballo entra por la derecha. Deja libre el espacio bajo la fecha. Tamaño objetivo de la capa 1920 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Conserva el contenido original y prepara una sola capa sin rótulos añadidos.",
+        "correct": "Verifica costas, época y extensión. Si las fronteras son dudosas, usa solo relieve o declara la aproximación antes de la revisión."
+      }
+    },
+    "subject": {
+      "variable": "datos.imagenes.protagonista",
+      "requiresAlpha": true,
+      "background": "PNG o WebP con transparencia real. Conserva los huecos y el pelo fino. Revisa los bordes sobre blanco y negro.",
+      "search": "Representación de época del protagonista de perfil mirando a la izquierda. Para una figura ecuestre busca un único recorte que incluya jinete, riendas y cabeza completa del caballo.",
+      "query": "[nombre] [época] jinete de perfil hacia la izquierda retrato ecuestre ilustración histórica recortada",
+      "framing": "Formato 3:2. Cabeza del jinete en el tercio superior, cerca del 60 % del ancho del recorte. Hocico hacia la izquierda y abajo. Deja aire sobre el casco y espacio a la derecha para los rótulos.",
+      "rejectIf": "El fondo permanece entre riendas, la cabeza queda cortada, el gesto apunta fuera o el personaje cubre las fechas.",
+      "targetSizePx": [
+        1181,
+        788
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "con_referencia",
+        "name": "Generación con referencia",
+        "allowGeneration": true,
+        "criterion": "Usa una referencia visual identificada de la época. Si la imagen debe probar un hecho o no puedes preservar la identidad, busca un original comprobado.",
+        "dependencies": [],
+        "variables": [
+          "figura",
+          "época"
+        ],
+        "instruction": "Ilustración editorial histórica de [figura] a caballo en [época], de perfil hacia la izquierda. Integra jinete, cuello, riendas y cabeza del caballo en un solo recorte de proporción 3:2. Sitúa al jinete cerca del 60 % del ancho del recorte. Hocico a la izquierda, margen sobre el casco. Tamaño objetivo de la capa 1181 × 788 px. Entrega PNG o WebP con canal alfa real, incluidos los huecos internos. Sin fondo blanco, tablero dibujado, sombra pegada ni halo. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Corrige en conjunto manos, riendas y anatomía del caballo. Añade aire sobre el casco si invade la edición o el título."
+      }
+    }
+  },
+  "texts": {
+    "name": {
+      "content": "Nombre más reconocible del protagonista en mayúsculas.",
+      "suggestedMaxCharacters": 13
+    },
+    "epithet": {
+      "content": "Segundo nombre o sobrenombre breve que identifica a la figura.",
+      "suggestedMaxCharacters": 10
+    },
+    "period": {
+      "content": "Fechas del episodio y era cuando proceda.",
+      "suggestedMaxCharacters": 17
+    },
+    "brand": {
+      "content": "Primera línea del sello del canal.",
+      "suggestedMaxCharacters": 5
+    },
+    "channel": {
+      "content": "Segunda línea del sello.",
+      "suggestedMaxCharacters": 7
+    },
+    "part": {
+      "content": "Identificador del contenido, por ejemplo SERIE o PARTE.",
+      "suggestedMaxCharacters": 6
+    },
+    "edition": {
+      "content": "Número o estado de la entrega. Usa COMPLETA solo si incluye todas las partes.",
+      "suggestedMaxCharacters": 9
+    }
+  },
+  "colors": {
+    "text": "Blanco cálido para fecha y edición.",
+    "ink": "Casi negro para el titular, el eje y los rótulos.",
+    "paper": "Marfil cálido para separar letras y mapa.",
+    "accent": "Rojo vivo para identificar la serie y destacar una palabra opcional."
+  },
+  "checkAt320px": "Reconoce nombre, intervalo y perfil del personaje. Comprueba que el mapa siga siendo identificable y que la montura no interrumpa el apellido.",
+  "decision": {
+    "requirement": "Las fechas corresponden a la campaña, el mapa a su alcance y la figura al personaje correcto.",
+    "correction": "Revisa las fronteras y la época. Separa casco, nombre y rótulo de entrega. Usa la indicación de serie completa solo cuando corresponda.",
+    "alternative": {
+      "id": "imperial-header",
+      "condition": "Hay un buen busto y una región verificable, pero falta una figura ecuestre fiable."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "map",
+      "subject"
+    ]
+  }
+}

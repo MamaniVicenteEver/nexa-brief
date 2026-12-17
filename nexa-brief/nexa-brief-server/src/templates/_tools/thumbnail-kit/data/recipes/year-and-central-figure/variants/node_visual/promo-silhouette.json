@@ -1,0 +1,158 @@
+{
+  "id": "promo-silhouette-central",
+  "identity": "node_visual",
+  "revision": 1,
+  "size": [
+    1280,
+    720
+  ],
+  "extends": "year-and-central-figure",
+  "base_revision": 1,
+  "hide": [
+    "background"
+  ],
+  "override": {
+    "portrait": {
+      "shadow": null,
+      "box": [
+        20,
+        13,
+        60,
+        135
+      ]
+    },
+    "year": {
+      "box": [
+        4,
+        5,
+        92,
+        52
+      ],
+      "maximum": 2.2,
+      "shadow": 0,
+      "font": "NVCondensed",
+      "minimum": 0.53,
+      "spacing": 3,
+      "outline": 0,
+      "color": "text",
+      "blend": "destination-over"
+    }
+  },
+  "add": [
+    {
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "ink",
+      "blend": "source-in",
+      "id": "entintado"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M0 690L423 356 520 405 175 720H0ZM1255 720L805 368 829 336 1280 651 1280 720Z",
+      "color": "ink",
+      "fill": true,
+      "blend": "destination-over",
+      "whenDetail": "lines",
+      "id": "frame"
+    },
+    {
+      "type": "stroke",
+      "stroke": "M0 0H1280V410L0 650Z",
+      "color": "accent",
+      "fill": true,
+      "blend": "destination-over",
+      "id": "pared"
+    },
+    {
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "text",
+      "blend": "destination-over",
+      "id": "paper"
+    }
+  ],
+  "order": [
+    "portrait",
+    "entintado",
+    "year",
+    "frame",
+    "pared",
+    "paper"
+  ],
+  "guide": {
+    "name": "El año en sombras",
+    "description": "El año se recorta en blanco sobre el único gran plano rojo de la serie. La figura queda anónima. El año llena el fondo y la figura central queda entre sus cifras.",
+    "useIf": "El año sitúa la historia y el gesto del personaje se entiende incluso de espaldas.",
+    "avoidIf": "La cabeza tapa un número entero o dos figuras compiten por la atención.",
+    "adaptation": "El ejemplo es conceptual. Mantén los cuatro números despejados y comprueba que los hombros se distingan del suelo. Tapa momentáneamente la figura y comprueba que la fecha se lee igual al recuperarla. Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja.",
+    "images": {
+      "background": null,
+      "portrait": {
+        "variable": "inputs.images.portrait",
+        "background": "PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo.",
+        "search": "Busto anónimo de hombros angostos, barbilla inclinada y pelo de contorno irregular. Deja espacio a ambos lados de la silueta.",
+        "query": "[sujeto del episodio] recorte transparente silueta limpia",
+        "framing": "Caja en porcentajes del lienzo, desde la esquina superior izquierda. X 20 %, Y 13 %, ancho 60 %, alto 135 %. Admite desbordamiento. Comprueba la silueta completa en la vista final.",
+        "rejectIf": "Hay un rectángulo opaco, halo o anatomía cortada. La cabeza tapa un número entero o dos figuras compiten por la atención.",
+        "targetSizePx": [
+          635,
+          852
+        ],
+        "generation": {
+          "method": "ilustracion",
+          "name": "Ilustración editorial",
+          "criterion": "Ilustra el tema con referentes verificados. Si el episodio presenta pruebas o una identidad real, utiliza material documentado y distingue las recreaciones.",
+          "dependencies": [],
+          "variables": [
+            "sujeto del episodio"
+          ],
+          "instruction": "Teatro de sombras. Una sola silueta reconocible por su contorno, sin detalles interiores, texturas ni rasgos identificables. Papel, tinta negra y una marca roja. Prepara una sola capa de [sujeto del episodio]. Busto anónimo de hombros angostos, barbilla inclinada y pelo de contorno irregular. Deja espacio a ambos lados de la silueta. PNG o WebP con transparencia real en el contorno y los huecos. Sin sombras externas, fondo ni halo. Tamaño objetivo de 635 × 852 px. Deja los textos, fechas y rótulos al motor. Sin marcas de agua ni collages.",
+          "correct": "Si el recorte pierde su forma, selecciona un perfil más marcado. En este estilo solo queda el contorno."
+        }
+      }
+    },
+    "texts": {
+      "year": {
+        "content": "Año documentado de cuatro cifras. En ficción comprueba la coherencia con el episodio."
+      }
+    },
+    "colors": {
+      "text": "Luz o letra clara sobre tinta oscura.",
+      "accent": "Única señal de color intenso. Comprueba el contraste en móvil.",
+      "ink": "Sombra más profunda y contraste del titular claro."
+    },
+    "checkAt320px": "Tapa momentáneamente la figura y comprueba que la fecha se lee igual al recuperarla. Comprueba la lectura en silencio y simula el indicador de duración de YouTube en la esquina inferior derecha.",
+    "decision": {
+      "requirement": "El año sitúa la historia y el gesto del personaje se entiende incluso de espaldas.",
+      "correction": "El ejemplo es conceptual. Mantén los cuatro números despejados y comprueba que los hombros se distingan del suelo.",
+      "alternative": {
+        "id": "promo-silhouette-year",
+        "condition": "Elige esta alternativa si una fecha y un objeto concentran el episodio."
+      },
+      "order": [
+        "portrait"
+      ]
+    },
+    "category": "NodeVisual",
+    "design": "Silhouette Sequence",
+    "origin": {
+      "id": "year-and-central-figure",
+      "name": "Año con figura central"
+    },
+    "slug": "promo-silhouette-central",
+    "variant": "D",
+    "details": {
+      "lines": "Líneas de la composición"
+    }
+  }
+}

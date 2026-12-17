@@ -1,0 +1,115 @@
+{
+  "id": "neon-eje",
+  "identity": "node_atlas",
+  "revision": 1,
+  "size": [
+    1920,
+    1080
+  ],
+  "extends": "campaign-axis",
+  "base_revision": 1,
+  "hide": [],
+  "override": {
+    "paper": {
+      "color": "paper"
+    },
+    "seal": {
+      "ink": "ink"
+    },
+    "year": {
+      "color": "signal",
+      "ink": "ink"
+    }
+  },
+  "add": [],
+  "order": [
+    "map",
+    "paper",
+    "block",
+    "bloque-2",
+    "seal",
+    "year",
+    "series",
+    "portrait",
+    "line1",
+    "line2"
+  ],
+  "guide": {
+    "name": "La orden que abrió el Muro",
+    "description": "Variante de Eje de campaña con los colores de Atlas · Neón Geopolítica. El plano de Alemania con Schabowski tras la rueda de prensa.",
+    "useIf": "La rueda de prensa y la frase de Schabowski desencadenan la historia.",
+    "avoidIf": "El guion no explica el papel de Schabowski en la apertura de la frontera.",
+    "adaptation": "Carbón y cian del mapa observado. La fecha y el dibujo del propio episodio sitúan la apertura de la frontera. Usa el fotograma de la escena que mejor corresponda al nuevo guion.",
+    "images": {
+      "map": {
+        "variable": "inputs.images.map",
+        "background": "Fotograma panorámico opaco 16:9. Incluye el mapa del propio video y conserva el color del diseño.",
+        "search": "Pausa la escena en el instante donde el lugar, la frontera, la ruta o el dato sean inequívocos.",
+        "query": "Video y storyboard del episodio. En el ejemplo atlas-demo.",
+        "framing": "Conserva el área de mapa visible al lado del titular. El fondo debe llegar al borde en 16:9.",
+        "rejectIf": "El elemento importante queda bajo las letras o el mapa corresponde a otra época, lugar o tramo.",
+        "targetSizePx": [
+          1280,
+          720
+        ],
+        "generation": {
+          "name": "Fotograma del episodio",
+          "criterion": "Usa únicamente recursos del episodio o de una fuente comprobable. Registra el archivo y el momento de captura.",
+          "variables": [],
+          "instruction": "Captura el video o el motor del episodio en 16:9 sin controles del reproductor. Mantén el mapa real y el punto narrativo, preferentemente con pocos rótulos. El plano de Alemania con Schabowski tras la rueda de prensa.",
+          "correct": "Prueba un instante cercano en el mismo capítulo. Reencuadra para mostrar el lugar y deja aire bajo las letras."
+        }
+      },
+      "portrait": {
+        "variable": "inputs.images.portrait",
+        "background": "PNG o WebP con canal alfa visible alrededor del objeto.",
+        "search": "Figura o símbolo principal del capítulo con un vínculo documentado con el episodio. Prepara la silueta, el icono o el medallón del propio diseño.",
+        "query": "Busca la foto, el distintivo o el elemento gráfico dentro del paquete de escena y registra su procedencia.",
+        "framing": "Medallón con el rostro centrado. Usa una fotografía verificable. El retrato de muestra es del 4 de noviembre de 1989, unos días antes del episodio narrado.",
+        "rejectIf": "El símbolo corresponde a otra época o lugar o queda un fondo opaco alrededor.",
+        "targetSizePx": [
+          720,
+          800
+        ],
+        "generation": {
+          "method": "archivo",
+          "name": "Recurso del episodio",
+          "allowGeneration": false,
+          "criterion": "Usa únicamente recursos del episodio o de una fuente comprobable. Registra el archivo y el momento de captura.",
+          "variables": [],
+          "instruction": "Usa una figura, un emblema o una bandera presente en el capítulo. Extrae el recurso con su alfa o reproduce el distintivo con el motor gráfico del diseño. Mantén la proporción y atribución del original.",
+          "correct": "Conserva el margen de alfa y ajusta el encuadre del distintivo. Usa una alternativa sin recorte si no hay material verificable."
+        }
+      }
+    },
+    "texts": {
+      "line1": {
+        "content": "Primera parte de la frase que explica el giro del episodio."
+      },
+      "line2": {
+        "content": "Palabra decisiva de la frase, conservando el sentido de la fuente."
+      }
+    },
+    "colors": {
+      "ink": "Tinta oscura de contraste para las letras pequeñas y los acentos.",
+      "paper": "Tono de soporte del diseño. Conserva el contraste con el titular.",
+      "signal": "Acento claro para la fecha o el marcador de la portada."
+    },
+    "checkAt320px": "El título y la fecha se leen en una mirada. El mapa y el elemento principal conservan su significado. Deja la esquina inferior derecha para la duración.",
+    "decision": {
+      "requirement": "La rueda de prensa y la frase de Schabowski desencadenan la historia.",
+      "correction": "Reemplaza el fotograma si la composición tapa el lugar o si no coincide con los hechos del guion.",
+      "alternative": {
+        "id": "neon-pregunta",
+        "condition": "Compara con la segunda composición de este mismo diseño si el foco visual o el guion cambia."
+      }
+    },
+    "origin": {
+      "id": "campaign-axis",
+      "name": "Eje de campaña"
+    },
+    "slug": "neon-eje",
+    "variant": "B",
+    "design": "Atlas · Neón Geopolítica"
+  }
+}

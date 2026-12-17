@@ -1,0 +1,73 @@
+{
+  "name": "Dos palabras",
+  "format": "16:9",
+  "description": "Dos palabras muy grandes se leen sobre la zona sombreada izquierda. La acción principal permanece en la mitad derecha de una pintura de gran contraste.",
+  "useIf": "El concepto admite dos palabras y la escena tiene un foco a la derecha.",
+  "avoidIf": "Necesitas fechas o una frase larga.",
+  "adaptation": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+  "images": {
+    "artwork": {
+      "variable": "datos.imagenes.obra",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Pintura, grabado o fotografía dramática del acontecimiento con un gesto dominante.",
+      "query": "[acontecimiento] pintura histórica escena panorámica [protagonista]",
+      "framing": "Coloca la acción entre el 60 % y el 90 % del ancho. Elige arquitectura o sombra a la izquierda y conserva el gesto entero.",
+      "rejectIf": "El foco narrativo está a la izquierda, una cara coincide con el título o la obra pierde el sentido al recortarla.",
+      "targetSizePx": [
+        1920,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "ilustracion",
+        "name": "Generación editorial",
+        "allowGeneration": true,
+        "criterion": "Usa esta opción para ilustrar el relato. Si el video exige mostrar el objeto o suceso exacto, busca una imagen acreditada.",
+        "dependencies": [],
+        "variables": [
+          "gesto protagonista",
+          "lugar y periodo"
+        ],
+        "instruction": "Ilustración histórica original con textura de óleo, [gesto protagonista] en [lugar y periodo]. Luz sobre el gesto a la derecha y arquitectura en penumbra a la izquierda. Coloca la acción entre el 60 % y el 90 % del ancho. Elige arquitectura o sombra a la izquierda y conserva el gesto entero. Tamaño objetivo de la capa 1920 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Pide un solo gesto focal, corrige manos y posturas, deja despejada la izquierda. Si se requiere una obra concreta, localiza el original."
+      }
+    }
+  },
+  "texts": {
+    "line1": {
+      "content": "Primer concepto o sustantivo.",
+      "suggestedMaxCharacters": 8
+    },
+    "line2": {
+      "content": "Segundo concepto que completa la expresión.",
+      "suggestedMaxCharacters": 8
+    },
+    "brand": {
+      "content": "Primera línea del sello. Conserva la identidad del canal.",
+      "suggestedMaxCharacters": 5
+    },
+    "channel": {
+      "content": "Segunda línea del sello, sobre la pastilla de color invertido.",
+      "suggestedMaxCharacters": 7
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Esquina del sello. Puede resaltar una palabra marcada con asteriscos."
+  },
+  "checkAt320px": "Se leen dos palabras grandes y el gesto del protagonista queda libre.",
+  "decision": {
+    "requirement": "Dos palabras bastan para explicar un gesto o acontecimiento situado a la derecha.",
+    "correction": "Cambia el recorte de la obra para despejar la izquierda. Si falta información, conserva el sentido del guion antes que la brevedad.",
+    "alternative": {
+      "id": "panoramic-headline",
+      "condition": "El relato necesita una frase y la escena tiene aire arriba."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "artwork"
+    ]
+  }
+}

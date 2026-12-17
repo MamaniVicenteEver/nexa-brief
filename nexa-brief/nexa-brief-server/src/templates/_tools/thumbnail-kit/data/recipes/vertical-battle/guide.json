@@ -1,0 +1,74 @@
+{
+  "name": "Batalla vertical",
+  "format": "9:16",
+  "description": "Un nombre reconocible en color domina la parte superior. Una línea blanca precisa qué ocurrió y el resto de la escena vertical queda disponible para la acción.",
+  "useIf": "Una batalla o ciudad tiene un nombre breve y reconocible.",
+  "avoidIf": "Tu titular principal necesita una frase completa.",
+  "adaptation": "Sustituye los ejemplos por los del episodio. Ajusta las palabras a las líneas disponibles y conserva el orden de las capas.",
+  "images": {
+    "artwork": {
+      "variable": "datos.imagenes.obra",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Escena de acción con movimiento hacia la cámara o varias figuras en profundidad.",
+      "query": "[evento] [lugar] pintura histórica acción frontal composición vertical",
+      "framing": "Coloca las cabezas o el sujeto principal a partir del 27 % de altura. Reserva la quinta parte superior y la esquina del sello para el diseño.",
+      "rejectIf": "Las figuras se dispersan por los laterales del original y el corte vertical elimina el conflicto.",
+      "targetSizePx": [
+        1080,
+        1920
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "ilustracion",
+        "name": "Generación editorial",
+        "allowGeneration": true,
+        "criterion": "Usa esta opción para ilustrar el relato. Si el video exige mostrar el objeto o suceso exacto, busca una imagen acreditada.",
+        "dependencies": [],
+        "variables": [
+          "evento",
+          "lugar y periodo",
+          "sujeto"
+        ],
+        "instruction": "Recreación pictórica vertical de [evento] en [lugar y periodo]. Composición en profundidad con [sujeto] en el eje de avance. Reserva cielo o arquitectura uniforme sobre el grupo. Coloca las cabezas o el sujeto principal a partir del 27 % de altura. Reserva la quinta parte superior y la esquina del sello para el diseño. Tamaño objetivo de la capa 1080 × 1920 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+        "correct": "Pide un plano más abierto para despejar el nombre del evento. Elimina duplicaciones de rostros en primer plano."
+      }
+    }
+  },
+  "texts": {
+    "headline": {
+      "content": "Nombre conocido de la batalla, ciudad o episodio.",
+      "suggestedMaxCharacters": 12
+    },
+    "subtitle": {
+      "content": "Acción concreta que distingue este capítulo.",
+      "suggestedMaxCharacters": 28
+    },
+    "brand": {
+      "content": "Primera línea del sello. Conserva la identidad del canal.",
+      "suggestedMaxCharacters": 5
+    },
+    "channel": {
+      "content": "Segunda línea del sello, sobre la pastilla de color invertido.",
+      "suggestedMaxCharacters": 7
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Título principal y sello. Usa un tono saturado sobre el tercio superior sombreado."
+  },
+  "checkAt320px": "Se reconoce primero el nombre, después el acontecimiento y por último el detalle de la escena.",
+  "decision": {
+    "requirement": "Un nombre corto y una escena vertical reconocible identifican el evento.",
+    "correction": "Recorta desde más lejos para liberar la parte superior. Reescribe el subtítulo sin cambiar el hecho.",
+    "alternative": {
+      "id": "vertical-story",
+      "condition": "Funciona mejor una frase de dos líneas sobre un gesto central."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "artwork"
+    ]
+  }
+}

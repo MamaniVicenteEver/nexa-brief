@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "id": "sovereign-reel-territory",
+    "texts": {
+      "name": "STALIN",
+      "epithet": "LA URSS",
+      "period": "1942"
+    },
+    "images": {
+      "map": "assets/samples/gallery-8ee5c87e6f73b3b2fad4.jpg",
+      "subject": "assets/samples/sample-36.webp"
+    },
+    "framing": {
+      "map": {
+        "x": 35,
+        "y": 28,
+        "zoom": 1
+      },
+      "subject": {
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      }
+    },
+    "details": {
+      "star": true,
+      "texture": true
+    },
+    "colors": {
+      "text": "#efe6d2",
+      "ink": "#16110e",
+      "paper": "#e9d3a8",
+      "accent": "#c8201c",
+      "shadow": "#7e110c",
+      "gold": "#e8b931"
+    }
+  }
+}

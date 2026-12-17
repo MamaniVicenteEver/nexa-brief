@@ -1,0 +1,146 @@
+{
+  "id": "change-of-era",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "present",
+      "type": "image",
+      "field": "present",
+      "box": [
+        -1,
+        -4,
+        102,
+        109
+      ],
+      "focus": [
+        0.48,
+        0.45
+      ],
+      "filter": "brightness(1.23)"
+    },
+    {
+      "id": "past",
+      "type": "image",
+      "field": "past",
+      "box": [
+        -3,
+        0,
+        70,
+        100
+      ],
+      "filter": "grayscale(.6) sepia(.23) contrast(1.15)",
+      "torn": [
+        [
+          0,
+          0
+        ],
+        [
+          65,
+          0
+        ],
+        [
+          33,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "text",
+      "torn": [
+        [
+          0,
+          0
+        ],
+        [
+          37,
+          0
+        ],
+        [
+          0,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": true,
+      "stops": [
+        [
+          0.35,
+          "#0000"
+        ],
+        [
+          1,
+          "#030309de"
+        ]
+      ]
+    },
+    {
+      "id": "portrait",
+      "type": "image",
+      "field": "portrait",
+      "box": [
+        29,
+        2,
+        58,
+        101
+      ],
+      "silhouette": true,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "shadow": 12
+    },
+    {
+      "id": "line1",
+      "type": "text",
+      "field": "line1",
+      "box": [
+        2.3,
+        56,
+        31,
+        17.5
+      ],
+      "color": "accent",
+      "outline": 6,
+      "shadow": 10
+    },
+    {
+      "id": "line2",
+      "type": "text",
+      "field": "line2",
+      "box": [
+        2.3,
+        76,
+        36,
+        18.5
+      ],
+      "outline": 6,
+      "shadow": 10
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        2.3,
+        4,
+        16,
+        20
+      ],
+      "color": "accent"
+    }
+  ],
+  "revision": 1
+}

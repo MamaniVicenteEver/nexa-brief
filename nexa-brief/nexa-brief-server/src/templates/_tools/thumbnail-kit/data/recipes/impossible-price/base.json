@@ -1,0 +1,94 @@
+{
+  "id": "impossible-price",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "object",
+      "type": "image",
+      "field": "object"
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": false,
+      "stops": [
+        [
+          0,
+          "#050c0bc0"
+        ],
+        [
+          0.52,
+          "#05120800"
+        ]
+      ]
+    },
+    {
+      "id": "objeto-2",
+      "type": "text",
+      "field": "object",
+      "box": [
+        4,
+        10,
+        41,
+        17
+      ],
+      "outline": 3,
+      "shadow": 12
+    },
+    {
+      "id": "link",
+      "type": "text",
+      "field": "link",
+      "box": [
+        4,
+        31,
+        29,
+        11
+      ],
+      "font": "Oswald",
+      "shadow": 10
+    },
+    {
+      "id": "value",
+      "type": "text",
+      "field": "value",
+      "box": [
+        4,
+        46,
+        43,
+        28
+      ],
+      "color": "accent",
+      "outline": 4,
+      "shadow": 15
+    },
+    {
+      "id": "block",
+      "type": "block",
+      "color": "accent",
+      "box": [
+        4,
+        79,
+        34,
+        1
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        4,
+        84,
+        11,
+        13
+      ],
+      "color": "accent",
+      "ink": "#10201b"
+    }
+  ],
+  "revision": 1
+}

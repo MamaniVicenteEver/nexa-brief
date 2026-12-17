@@ -1,0 +1,147 @@
+{
+  "id": "global-question",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "image",
+      "type": "image",
+      "field": "globe"
+    },
+    {
+      "id": "shadow",
+      "type": "gradient",
+      "vertical": false,
+      "stops": [
+        [
+          0,
+          "#000a"
+        ],
+        [
+          0.52,
+          "#0000"
+        ]
+      ]
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "accent",
+      "torn": [
+        [
+          0,
+          73
+        ],
+        [
+          39,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "start",
+      "type": "text",
+      "field": "start",
+      "box": [
+        4,
+        5,
+        23,
+        14
+      ],
+      "font": "Oswald"
+    },
+    {
+      "id": "action",
+      "type": "text",
+      "field": "action",
+      "box": [
+        4,
+        21,
+        37,
+        14
+      ],
+      "font": "Oswald"
+    },
+    {
+      "id": "topic",
+      "type": "text",
+      "field": "topic",
+      "box": [
+        4,
+        38,
+        41,
+        16
+      ],
+      "outline": 6,
+      "shadow": 10,
+      "maximum": 1.15
+    },
+    {
+      "id": "regla-horizontal",
+      "type": "block",
+      "color": "text",
+      "box": [
+        3,
+        61,
+        40,
+        1.4
+      ]
+    },
+    {
+      "id": "regla-vertical",
+      "type": "block",
+      "color": "text",
+      "box": [
+        4,
+        61,
+        0.8,
+        29
+      ]
+    },
+    {
+      "id": "series",
+      "type": "label",
+      "field": "series",
+      "box": [
+        4,
+        68,
+        30,
+        9
+      ],
+      "color": "text",
+      "ink": "accent"
+    },
+    {
+      "id": "period",
+      "type": "label",
+      "field": "period",
+      "box": [
+        4,
+        80,
+        26,
+        9
+      ],
+      "color": "text",
+      "ink": "accent"
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        83,
+        3,
+        15,
+        19
+      ],
+      "color": "accent"
+    }
+  ],
+  "revision": 1
+}

@@ -1,0 +1,286 @@
+{
+  "id": "question-and-object",
+  "extends": "global-question",
+  "identity": "node_tech",
+  "size": [
+    1280,
+    720
+  ],
+  "override": {
+    "image": {
+      "field": "object",
+      "box": [
+        45,
+        1,
+        58,
+        128
+      ],
+      "filter": "$monochrome",
+      "focus": [
+        0.5,
+        0
+      ],
+      "blend": "screen"
+    },
+    "shadow": {
+      "stops": [
+        [
+          0,
+          "background",
+          "80"
+        ],
+        [
+          0.5,
+          "background",
+          "00"
+        ]
+      ]
+    },
+    "paper": {
+      "torn": [
+        [
+          0,
+          88
+        ],
+        [
+          16,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    "start": {
+      "box": [
+        4,
+        4.6,
+        45,
+        19.6
+      ],
+      "font": "$headline",
+      "shadow": 0,
+      "minimum": 0.71,
+      "maximum": 1.14,
+      "spacing": -6
+    },
+    "action": {
+      "box": [
+        4,
+        25.4,
+        45,
+        18.4
+      ],
+      "font": "$headline",
+      "shadow": 0,
+      "minimum": 0.71,
+      "maximum": 1.14,
+      "spacing": -6
+    },
+    "topic": {
+      "box": [
+        4,
+        46.6,
+        49,
+        17.5
+      ],
+      "outline": 0,
+      "shadow": 0,
+      "maximum": 1.14,
+      "font": "$headline",
+      "minimum": 0.71,
+      "spacing": -6,
+      "color": "accent"
+    },
+    "regla-vertical": {
+      "box": [
+        4.4,
+        68.5,
+        0.45,
+        19.5
+      ]
+    },
+    "series": {
+      "box": [
+        4.6,
+        72.2,
+        28.8,
+        8.3
+      ],
+      "ink": "ink",
+      "font": "$technical",
+      "maximum": 1.42,
+      "minimum": 0.68
+    },
+    "seal": {
+      "box": [
+        85.3,
+        4.1,
+        11.5,
+        13.4
+      ],
+      "color": "text",
+      "ink": "background",
+      "font": "$headline",
+      "spacing": -5
+    }
+  },
+  "add": [
+    {
+      "id": "fondo-solido",
+      "type": "block",
+      "box": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "color": "background"
+    },
+    {
+      "id": "grid",
+      "type": "grid",
+      "color": "gray",
+      "opacity": 0.31,
+      "step": 23
+    },
+    {
+      "id": "trazo-horizontal",
+      "type": "stroke",
+      "stroke": "M52 493 Q375 482 670 490 Q430 489 58 498",
+      "thickness": 3.4,
+      "color": "text"
+    },
+    {
+      "id": "waveform",
+      "type": "waveform",
+      "whenDetail": "waveform",
+      "box": [
+        7.5,
+        81.5,
+        40.5,
+        12
+      ],
+      "color": "accent"
+    },
+    {
+      "id": "arrow",
+      "type": "stroke",
+      "stroke": "M611 228 Q656 197 705 245 M672 238 L708 248 L702 212",
+      "thickness": 6,
+      "color": "accent",
+      "whenDetail": "arrow"
+    }
+  ],
+  "hide": [
+    "regla-horizontal",
+    "period"
+  ],
+  "order": [
+    "fondo-solido",
+    "grid",
+    "image",
+    "shadow",
+    "paper",
+    "start",
+    "action",
+    "topic",
+    "trazo-horizontal",
+    "regla-vertical",
+    "series",
+    "waveform",
+    "seal",
+    "arrow"
+  ],
+  "guide": {
+    "name": "Pregunta y objeto",
+    "category": "NodeTech",
+    "design": "Rough",
+    "origin": {
+      "id": "global-question",
+      "name": "Pregunta global"
+    },
+    "description": "Tres líneas a la izquierda cierran la pregunta en lima. El objeto en blanco y negro ocupa la otra mitad. La onda de voz y la etiqueta conectan el objeto con el tema.",
+    "useIf": "El espectador reconoce el tema con un solo objeto y el guion responde una pregunta concreta sobre audio, grabaciones o llamadas.",
+    "avoidIf": "La pregunta sugiere que le pasó algo al espectador sin justificación o la forma de onda se podría interpretar como una prueba real.",
+    "adaptation": "Conserva la pregunta de la 04 y sustituye el globo por un objeto visible a tamaño pequeño. El micrófono representa la voz, la onda es decorativa. Para otro sector, envía detalles.onda en false cuando la señal carezca de sentido.",
+    "details": {
+      "waveform": "Onda de audio",
+      "arrow": "Flecha hacia el objeto"
+    },
+    "images": {
+      "object": {
+        "variable": "datos.imagenes.objeto",
+        "targetSizePx": [
+          742,
+          922
+        ],
+        "requiresAlpha": false,
+        "mirrorHorizontal": false,
+        "search": "Un único dispositivo reconocible, con silueta limpia. En la muestra, un micrófono cromado de rejilla grande inclinado hacia el título.",
+        "query": "[objeto del episodio] fotografía de producto vertical sobre negro puro primer plano alto contraste sin texto",
+        "framing": "Formato 4:5. Sitúa la parte que lo identifica cerca del tercio superior. Conserva el extremo superior y deja negro el ángulo superior derecho para la firma. La capa se funde con el fondo mediante trama.",
+        "background": "Imagen opaca en JPG, PNG o WebP, de borde a borde, sin subtítulos ni marco. El motor la convierte a escala de grises.",
+        "rejectIf": "Hay un fondo claro o gris, una segunda pieza importante, brillos blancos en el área de letras o el recorte corta la parte más reconocible.",
+        "generation": {
+          "method": "ilustracion",
+          "name": "Generación editorial",
+          "allowGeneration": true,
+          "criterion": "Usa esta opción para ilustrar el relato. Si el video exige mostrar el objeto o suceso exacto, busca una imagen acreditada.",
+          "dependencies": [],
+          "variables": [
+            "dispositivo"
+          ],
+          "instruction": "Fotografía editorial monocroma de [dispositivo] en estudio, formato vertical 4:5. Fondo negro puro sin horizonte. Detalle metálico o textura iluminada por la izquierda. Parte superior completa e inclinación leve hacia el título. Deja el ángulo superior derecho negro y el extremo inferior del dispositivo cerca del borde. Tamaño objetivo de la capa 742 × 922 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Genera solo esta capa. Sin letras, cifras, logotipos añadidos, interfaz, marcos, marcas de agua ni collage.",
+          "correct": "Si aparece un rectángulo gris, pide negro uniforme y conserva el brillo solo en la pieza. Desactiva la onda si el tema no es sonoro."
+        }
+      },
+      "globe": null
+    },
+    "texts": {
+      "start": {
+        "content": "Abre la pregunta con el signo de apertura y un interrogativo breve.",
+        "suggestedMaxCharacters": 8
+      },
+      "action": {
+        "content": "Un solo verbo concreto en mayúsculas.",
+        "suggestedMaxCharacters": 8
+      },
+      "topic": {
+        "content": "Remata con el objeto o efecto y el signo de cierre. La línea ya se imprime en lima.",
+        "suggestedMaxCharacters": 10
+      },
+      "series": {
+        "content": "Categoría técnica que explica el contexto sin repetir la pregunta."
+      },
+      "brand": {
+        "content": "Primera línea de la firma. Conserva NODE para el canal."
+      },
+      "channel": {
+        "content": "Segunda línea de la firma. Mantén TECH en esta categoría.",
+        "suggestedMaxCharacters": 5
+      },
+      "period": null
+    },
+    "colors": {
+      "background": "Negro de fondo del cuaderno. Mantén el contraste con la fotografía y la tinta clara.",
+      "text": "Blanco cálido. Para el inicio y la acción, la línea y la firma.",
+      "accent": "Lima de NodeTech. Para el final de la pregunta y la señal de audio.",
+      "ink": "Casi negro para los caracteres sobre lima o papel claro. Evita cambiar esta tinta por un tono luminoso.",
+      "gray": "Gris de la cuadrícula de puntos. Mantenla en segundo plano."
+    },
+    "checkAt320px": "Lee la pregunta sin detenerte en la etiqueta. La rejilla del micrófono y el remate en lima deben distinguirse sin tocarse.",
+    "decision": {
+      "requirement": "Un dispositivo explica la pregunta. El público lo identifica incluso sin onda, flecha ni etiqueta.",
+      "correction": "Corrige el fondo del objeto si produce un rectángulo gris. Desactiva detalles.onda o detalles.flecha si no corresponde al episodio.",
+      "alternative": {
+        "id": "face-of-the-company",
+        "condition": "Una empresa y su protagonista son la clave y hay imágenes de ambos y de su producto."
+      },
+      "order": [
+        "object"
+      ]
+    }
+  }
+}

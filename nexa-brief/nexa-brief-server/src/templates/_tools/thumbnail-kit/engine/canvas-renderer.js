@@ -383,7 +383,9 @@
     const historicalFont = recipe.layers.some(layer => layer.font === 'PlayfairItalica')
       ? document.fonts.load('64px PlayfairItalica') : null
     const photos = {}
-    await Promise.all([fonts, historicalFont, ...Object.keys(recipe.inputs.images).map(async key => {
+    const recipeFonts = new Set(recipe.layers.map(layer => layer.font).filter(Boolean))
+    await Promise.all([fonts, historicalFont, ...Array.from(recipeFonts, name => document.fonts.load('64px ' + name)),
+      ...Object.keys(recipe.inputs.images).map(async key => {
       if (isActive(inputs,'images',key)) photos[key] = await loadImage(inputs.images[key])
     })])
     const canvas = document.createElement('canvas')

@@ -1,0 +1,45 @@
+{
+  "inputs": {
+    "id": "frontline-briefing-ensemble",
+    "texts": {
+      "headline": "LA CAÍDA DE *BERLÍN*"
+    },
+    "images": {
+      "left": "assets/samples/gallery-e61320e2a8c705049b8f.webp",
+      "centerLeft": "assets/samples/gallery-da8596ba801f4bab803d.webp",
+      "centerRight": "assets/samples/gallery-d39104435c744d6ba4c3.webp",
+      "right": "assets/samples/gallery-52d98536fd2ae76bb80e.webp"
+    },
+    "framing": {
+      "left": {
+        "x": 47,
+        "y": 8,
+        "zoom": 1.45
+      },
+      "centerLeft": {
+        "x": 21,
+        "y": 4,
+        "zoom": 1.56
+      },
+      "centerRight": {
+        "x": 38,
+        "y": 76,
+        "zoom": 1.33
+      },
+      "right": {
+        "x": 47,
+        "y": 6,
+        "zoom": 1.48
+      }
+    },
+    "details": {
+      "lines": true,
+      "texture": true
+    },
+    "colors": {
+      "text": "#f2efe8",
+      "accent": "#e34137",
+      "ink": "#111111"
+    }
+  }
+}

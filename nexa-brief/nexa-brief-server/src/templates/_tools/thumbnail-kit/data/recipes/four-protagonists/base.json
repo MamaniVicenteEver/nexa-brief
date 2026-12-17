@@ -1,0 +1,237 @@
+{
+  "id": "four-protagonists",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "block",
+      "type": "block",
+      "color": "#141411"
+    },
+    {
+      "id": "left",
+      "type": "image",
+      "field": "left",
+      "box": [
+        0,
+        16,
+        25,
+        84
+      ],
+      "focus": [
+        0.5,
+        0.2
+      ]
+    },
+    {
+      "id": "centerLeft",
+      "type": "image",
+      "field": "centerLeft",
+      "box": [
+        25,
+        16,
+        25,
+        84
+      ],
+      "focus": [
+        0.5,
+        0.2
+      ]
+    },
+    {
+      "id": "centerRight",
+      "type": "image",
+      "field": "centerRight",
+      "box": [
+        50,
+        16,
+        25,
+        84
+      ],
+      "focus": [
+        0.5,
+        0.2
+      ]
+    },
+    {
+      "id": "right",
+      "type": "image",
+      "field": "right",
+      "box": [
+        75,
+        16,
+        25,
+        84
+      ],
+      "focus": [
+        0.5,
+        0.2
+      ]
+    },
+    {
+      "id": "izquierda-2",
+      "type": "image",
+      "field": "left",
+      "box": [
+        -7,
+        0,
+        40,
+        86
+      ],
+      "focus": [
+        0.498,
+        0.2
+      ],
+      "filter": "saturate(.73) contrast(1.1)",
+      "clip": [
+        [
+          0,
+          0
+        ],
+        [
+          29,
+          0
+        ],
+        [
+          21,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "centroIzquierda-2",
+      "type": "image",
+      "field": "centerLeft",
+      "box": [
+        17.8,
+        0,
+        40,
+        86
+      ],
+      "focus": [
+        0.498,
+        0.2
+      ],
+      "filter": "saturate(.73) contrast(1.1)",
+      "clip": [
+        [
+          30,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          46,
+          100
+        ],
+        [
+          22,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "centroDerecha-2",
+      "type": "image",
+      "field": "centerRight",
+      "box": [
+        42.6,
+        0,
+        40,
+        86
+      ],
+      "focus": [
+        0.498,
+        0.2
+      ],
+      "filter": "saturate(.73) contrast(1.1)",
+      "clip": [
+        [
+          55,
+          0
+        ],
+        [
+          79,
+          0
+        ],
+        [
+          71,
+          100
+        ],
+        [
+          47,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "derecha-2",
+      "type": "image",
+      "field": "right",
+      "box": [
+        67.4,
+        0,
+        40,
+        86
+      ],
+      "focus": [
+        0.498,
+        0.2
+      ],
+      "filter": "saturate(.73) contrast(1.1)",
+      "clip": [
+        [
+          80,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          100
+        ],
+        [
+          72,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "bloque-2",
+      "type": "block",
+      "color": "#030303",
+      "box": [
+        0,
+        63,
+        100,
+        27.5
+      ]
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "field": "headline",
+      "box": [
+        1.2,
+        65.2,
+        97.6,
+        23
+      ],
+      "maximum": 2.1,
+      "align": "center",
+      "shadow": 0
+    }
+  ],
+  "revision": 1
+}

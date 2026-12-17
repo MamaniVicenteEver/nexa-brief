@@ -1,0 +1,101 @@
+{
+  "name": "Antes y después",
+  "format": "16:9",
+  "description": "Dos fotografías se unen por una diagonal. Las etiquetas superiores marcan el sentido del tiempo. El nombre grande sobre ambas identifica qué se transformó.",
+  "useIf": "El mismo lugar, objeto o paisaje presenta un cambio visible entre dos momentos.",
+  "avoidIf": "Las vistas representan lugares distintos o el cambio depende de una cifra que la foto no muestra.",
+  "adaptation": "Comprueba fecha, orientación y referencia común de las dos imágenes. Si son recreaciones, identifícalas como tales al describir las fuentes.",
+  "images": {
+    "before": {
+      "variable": "datos.imagenes.antes",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Imagen de la primera etapa con una referencia fija que sobreviva al cambio.",
+      "query": "[lugar] [fecha inicial] archivo vista aérea [hito]",
+      "framing": "Encuadre casi cuadrado para la izquierda. Deja el horizonte a media altura, el hito lejos de la diagonal y espacio en la esquina superior izquierda.",
+      "rejectIf": "Solo el tono sepia distingue esta toma de la siguiente o difiere el lugar.",
+      "targetSizePx": [
+        1037,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "archivo",
+        "name": "Archivo verificado",
+        "allowGeneration": false,
+        "criterion": "Usa originales de procedencia y fecha comprobables. Evita fuentes sintéticas para esta comparación o afirmación factual.",
+        "dependencies": [],
+        "variables": [
+          "lugar u objeto",
+          "fecha inicial",
+          "hito permanente"
+        ],
+        "instruction": "Selecciona una toma acreditada de [lugar u objeto] en [fecha inicial]. Anota altura, ángulo de cámara, horizonte y [hito permanente]. Esta será la referencia para el segundo momento. Encuadre casi cuadrado para la izquierda. Deja el horizonte a media altura, el hito lejos de la diagonal y espacio en la esquina superior izquierda. Tamaño objetivo de la capa 1037 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Conserva el contenido original y prepara una sola capa sin rótulos añadidos.",
+        "correct": "Si no hay hito verificable o la fecha es dudosa, cambia la foto de partida y vuelve a comprobar la pareja."
+      }
+    },
+    "after": {
+      "variable": "datos.imagenes.despues",
+      "requiresAlpha": false,
+      "background": "Imagen opaca de borde a borde, en JPG, WebP o PNG. Evita marcos y franjas.",
+      "search": "Vista reciente del mismo enclave desde una altura y dirección comparables.",
+      "query": "[lugar] [fecha final] vista aérea actual [mismo hito]",
+      "framing": "Encuadre casi cuadrado para la derecha. Alinea el horizonte con la primera toma y reserva la zona entre el centro y el margen derecho para el cambio visible.",
+      "rejectIf": "La diferencia se explica por el ángulo de cámara o el rótulo tapa el hito.",
+      "targetSizePx": [
+        1037,
+        1080
+      ],
+      "mirrorHorizontal": false,
+      "generation": {
+        "method": "archivo",
+        "name": "Archivo verificado",
+        "allowGeneration": false,
+        "criterion": "Usa originales de procedencia y fecha comprobables. Evita fuentes sintéticas para esta comparación o afirmación factual.",
+        "dependencies": [
+          "before"
+        ],
+        "variables": [
+          "mismo lugar u objeto",
+          "fecha posterior"
+        ],
+        "instruction": "Localiza una vista de [mismo lugar u objeto] en [fecha posterior]. Contrasta el hito, el ángulo y la distancia con la primera toma. Conserva la escena real sin añadir cambios. Encuadre casi cuadrado para la derecha. Alinea el horizonte con la primera toma y reserva la zona entre el centro y el margen derecho para el cambio visible. Tamaño objetivo de la capa 1037 × 1080 px. Entrega una imagen opaca de borde a borde en JPG, PNG o WebP. Conserva el contenido original y prepara una sola capa sin rótulos añadidos.",
+        "correct": "Recorta para igualar la perspectiva. Si necesitas deformar o inventar el lugar para que encaje, rechaza el par."
+      }
+    }
+  },
+  "texts": {
+    "start": {
+      "content": "Año inicial o ANTES.",
+      "suggestedMaxCharacters": 7
+    },
+    "end": {
+      "content": "Año final u HOY.",
+      "suggestedMaxCharacters": 6
+    },
+    "actor": {
+      "content": "Nombre común a ambas imágenes.",
+      "suggestedMaxCharacters": 13
+    }
+  },
+  "colors": {
+    "text": "Color claro de lectura y contraste del sello cuando lo haya.",
+    "accent": "Fondo de la fecha final. Mantén la letra oscura.",
+    "ink": "Fondo de la primera etiqueta y letras de la segunda. Usa un tono oscuro."
+  },
+  "checkAt320px": "Identifica el mismo lugar en las dos mitades y entiende el cambio aunque tapes las etiquetas.",
+  "decision": {
+    "requirement": "Dos tomas fechadas comparten lugar, orientación y un hito permanente comprobable.",
+    "correction": "Encaja el horizonte y el hito. Si cambia la ubicación o se desconoce la fecha, sustituye la toma antes de comparar.",
+    "alternative": {
+      "id": "panoramic-headline",
+      "condition": "Solo existe una toma fiable y el guion permite contar ese momento sin afirmar un antes y un después."
+    },
+    "onFailure": "Si el fallo está en un archivo, corrige esa variable y revisa las relacionadas. Si el relato resulta engañoso o el defecto persiste, evalúa la alternativa con sus propios requisitos. Si ninguna opción autorizada sirve, devuelve revision_pendiente.",
+    "finish": "Conserva la paleta si funciona. Contrasta el montaje ampliado y a 320 px con el guion. Comprueba hechos, identidad, permisos y recortes. Distingue las recreaciones de las fuentes documentales y sustituye los datos de muestra que no correspondan.",
+    "order": [
+      "before",
+      "after"
+    ]
+  }
+}

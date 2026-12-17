@@ -270,19 +270,43 @@ def chosen_option(video: ExplainerVideo) -> Option:
     return "A"
 
 
-def youtube_specs(video: ExplainerVideo) -> dict[str, dict]:
-    from src.core.thumbnails.catalog import EXCLUDED_CATEGORIES
+def review_cover_package(video: ExplainerVideo) -> PublishPackage | None:
+    """Expose validated covers for review. Never treat the draft as publication approval."""
+    from src.core.explainer.editions.io import safe
+    from src.core.thumbnails.proposals import prepare
 
-    if video.category_path.split("/", 1)[0] not in EXCLUDED_CATEGORIES:
+    from src.core.thumbnails.catalog import EXCLUDED_CATEGORIES, category_key
+
+    if category_key(video.category_path) in EXCLUDED_CATEGORIES or getattr(video, "edition_path", None):
+        return None
+    root = video.path
+    path = safe(root, "work", "publication-draft.json")
+    if not path.is_file() or safe(root, "publish.json").exists():
+        return None
+    draft = PublishPackage.model_validate_json(path.read_bytes())
+    if draft.category != video.category_path or draft.recipe_thumbnails is None:
+        return None
+    licenses = json.loads(safe(root, "licencias.json").read_text(encoding="utf-8"))
+    prepared = prepare(root, draft.recipe_thumbnails, category_id=video.category_path, design_id=video.design,
+                       licenses=licenses.get("medios", []))
+    if prepared != draft.recipe_thumbnails:
+        raise ValueError("Cambió la receta o el archivo de la portada. Vuelve a preparar las propuestas.")
+    return draft
+
+
+def youtube_specs(video: ExplainerVideo) -> dict[str, dict]:
+    from src.core.thumbnails.catalog import EXCLUDED_CATEGORIES, category_key
+
+    if category_key(video.category_path) not in EXCLUDED_CATEGORIES:
         try:
-            package = _package(video)
+            package = _package(video) or review_cover_package(video)
         except (OSError, ValueError):
             package = None
         if package is not None and package.recipe_thumbnails is not None:
             from src.core.thumbnails.proposals import specs
             return specs(package.recipe_thumbnails)
-    category = video.category_path.split("/", 1)[0]
-    if category in {"node_motion", "node_actualidad"}:
+    category = category_key(video.category_path)
+    if category in EXCLUDED_CATEGORIES:
         return {}
     from src.core.explainer import static_thumbnails
 
@@ -359,7 +383,7 @@ def chosen_youtube_option(video: ExplainerVideo, variants: dict[str, dict]) -> O
     from src.core.explainer import static_thumbnails
 
     try:
-        package = _package(video)
+        package = _package(video) or review_cover_package(video)
     except (ValueError, OSError):
         package = None
     return static_thumbnails.chosen(video, variants, package)

@@ -55,6 +55,7 @@ export interface ImageGuide {
 
 export interface EditorRecipe {
   id: string;
+  renderer?: string;
   size: [number, number];
   layers: unknown[];
   inputs: EditorInputs;

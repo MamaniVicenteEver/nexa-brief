@@ -1,0 +1,144 @@
+{
+  "id": "blockade-point",
+  "identity": "node_atlas",
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "id": "view",
+      "type": "image",
+      "field": "view"
+    },
+    {
+      "id": "gradient",
+      "type": "gradient",
+      "vertical": false,
+      "stops": [
+        [
+          0,
+          "#090904df"
+        ],
+        [
+          0.3,
+          "#1513099c"
+        ],
+        [
+          0.55,
+          "#15130900"
+        ]
+      ]
+    },
+    {
+      "id": "place",
+      "type": "label",
+      "field": "place",
+      "box": [
+        4,
+        7,
+        23,
+        14
+      ],
+      "color": "accent",
+      "ink": "text"
+    },
+    {
+      "id": "start",
+      "type": "text",
+      "field": "start",
+      "box": [
+        4,
+        26,
+        35,
+        18
+      ],
+      "shadow": 10,
+      "outline": 3
+    },
+    {
+      "id": "question",
+      "type": "text",
+      "field": "question",
+      "box": [
+        4,
+        47,
+        46,
+        17.5
+      ],
+      "shadow": 12,
+      "outline": 4,
+      "color": "signal"
+    },
+    {
+      "id": "block",
+      "type": "block",
+      "color": "signal",
+      "clip": [
+        [
+          39,
+          35
+        ],
+        [
+          55,
+          42
+        ],
+        [
+          55.5,
+          37
+        ],
+        [
+          65,
+          49
+        ],
+        [
+          52,
+          50
+        ],
+        [
+          54,
+          45
+        ],
+        [
+          38.8,
+          37
+        ]
+      ]
+    },
+    {
+      "id": "paper",
+      "type": "paper",
+      "color": "accent",
+      "torn": [
+        [
+          0,
+          65
+        ],
+        [
+          17,
+          78
+        ],
+        [
+          29,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "seal",
+      "type": "seal",
+      "box": [
+        2.5,
+        80,
+        13.5,
+        17.5
+      ],
+      "color": "text"
+    }
+  ],
+  "revision": 1
+}
